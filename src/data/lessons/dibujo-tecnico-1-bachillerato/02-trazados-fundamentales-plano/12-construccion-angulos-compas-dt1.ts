@@ -28,7 +28,7 @@ export const construccionAngulosCompasDt1Lesson: InteractiveLesson = {
 
     benchTask("construye-angulos", "Construye 60° y 30°", "construye-angulos-practica", [
       { title: "Clava la punta en O", text: "Toca el vértice $O$." },
-      { title: "Abre el compás", text: "Arrastra la mina hasta una abertura cualquiera (que quepa en la hoja) y pulsa «Fijar abertura».", fact: "Radio r" },
+      { title: "Abre el compás", text: "Arrastra la mina hasta una abertura cualquiera (que quepa en la hoja) y suéltala para fijarla.", fact: "Radio r" },
       { title: "Primer arco", text: "Traza un arco que **corte a la recta** a la derecha de $O$ y suba **hacia arriba**." },
       { title: "Marca A", text: "Toca el corte con la recta: es el punto $A$, con $OA = r$." },
       { title: "Clava la punta en A", text: "Toca $A$, sin cambiar la abertura." },

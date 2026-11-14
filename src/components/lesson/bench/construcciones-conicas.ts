@@ -158,7 +158,8 @@ function elipseHaces(): Construccion {
     pts[`Mr${k}`] = espejoX(M, O[0]);
     pts[`Ml${k}`] = espejoY(M, O[1]);
     pts[`Mq${k}`] = espejoY(espejoX(M, O[0]), O[1]);
-    ops.push({ k: "recta", a: "D", b: `oa${k}` }, { k: "recta", a: "C", b: `ae${k}` }, { k: "marca", p: `M${k}` });
+    // el rayo desde D debe llegar hasta M (y pasar un poco) para ver dónde corta al de C
+    ops.push({ k: "recta", a: "D", b: `oa${k}`, hasta: `M${k}` }, { k: "recta", a: "C", b: `ae${k}`, hasta: `M${k}` }, { k: "marca", p: `M${k}` });
   }
   const ultimo = ops.length - 2;
   for (let k = 1; k <= 4; k += 1) ops.push({ k: "marca", p: `Mr${k}`, sim: true }, { k: "marca", p: `Ml${k}`, sim: true }, { k: "marca", p: `Mq${k}`, sim: true });
@@ -191,7 +192,7 @@ function elipseEnvolventes(): Construccion {
   angulos.forEach((ang, i) => {
     const k = i + 1;
     pts[`ev${k}`] = polar(O, a, ang);
-    ops.push({ k: "marca", p: `ev${k}` });
+    ops.push({ k: "marca", p: `ev${k}`, libre: true });
   });
   angulos.forEach((ang, i) => {
     const k = i + 1;
@@ -213,6 +214,7 @@ function elipseEnvolventes(): Construccion {
     ext: 4,
     ops,
     notas: {
+      [ops.length - 1]: { title: "Se dibuja la elipse", text: "No hay puntos que unir: la elipse es la curva **tangente a todas las rectas** trazadas (su envolvente). Se remarca a mano alzada, o con plantilla, de modo que toque a cada tangente en un solo punto." },
       1: { title: "Circunferencia principal", text: "Con centro en $O$ y radio $OA = a$ se traza la **circunferencia principal**. Sobre ella se eligen, a voluntad, los puntos $L$ de los que saldrán las tangentes: aquí cuatro por encima del eje y otros cuatro por debajo, para envolver también la curva de abajo." },
     },
   };
@@ -302,7 +304,7 @@ function hiperbolaPuntos(): Construccion {
   ops.push({ k: "curvaPuntos", pts: derecha }, { k: "curvaPuntos", pts: izquierda });
   return {
     titulo: "Hipérbola por puntos a partir de los ejes",
-    intro: "La hipérbola es el lugar geométrico de los puntos cuya **diferencia de distancias** a dos puntos fijos, los focos $F$ y $F'$, es constante e igual a $2a$. Se toma, a voluntad, un punto $N$ del eje real, fuera de $AB$ (aquí tres). Con radios $AN$ y $BN$ y centros en $F$ y $F'$ se trazan arcos que se cortan en cuatro puntos de la curva: dos en cada rama, uno encima y otro debajo del eje.",
+    intro: "La hipérbola es el lugar geométrico de los puntos cuya **diferencia de distancias** a dos puntos fijos, los focos $F$ y $F'$, es constante e igual a $2a$. Se toma, a voluntad, un punto $N$ del eje real, fuera de $AB$ (aquí tres). **Datos:** el eje con los focos $F$ y $F'$ y los vértices $A$ y $B$; los puntos $1$, $2$ y $3$ (los $N$) se han elegido a voluntad. Con radios $AN$ y $BN$ y centros en $F$ y $F'$ se trazan arcos que se cortan en cuatro puntos de la curva: dos en cada rama, uno encima y otro debajo del eje.",
     pts,
     dados: ["O", "A", "B", "F", "Fp", "n1", "n2", "n3"],
     datos: [],
@@ -344,12 +346,12 @@ function hiperbolaEnvolventes(): Construccion {
   const trazosI: Op[] = [];
   derechas.forEach(({ t, k }) => {
     const n = tangente(t, k, "d");
-    marcasT.push({ k: "marca", p: n });
+    marcasT.push({ k: "marca", p: n, libre: true });
     trazosD.push({ k: "recta", a: "Fp", b: n }, { k: "perp", recta: ["Fp", n], punto: n, traza: [`_a${k}`, `_b${k}`] });
   });
   derechas.forEach(({ t, k }) => {
     const n = tangente(t, k, "i");
-    marcasT.push({ k: "marca", p: n });
+    marcasT.push({ k: "marca", p: n, libre: true });
     trazosI.push({ k: "recta", a: "F", b: n }, { k: "perp", recta: ["F", n], punto: n, traza: [`_c${k}`, `_d${k}`] });
   });
   ops.push(...marcasT, ...trazosD, ...trazosI);
@@ -386,7 +388,7 @@ function hiperbolaEnvolventes(): Construccion {
   );
   return {
     titulo: "Hipérbola por envolventes y asíntotas",
-    intro: "Se conocen los vértices $A$ y $B$ y los focos. Como en la elipse, basta tomar puntos $T$ de la circunferencia principal (de radio $a$), unirlos con el foco y trazar las perpendiculares, que son **tangentes** a la rama: el foco $F'$ sirve para la rama derecha y $F$ para la izquierda. Las **asíntotas** pasan por el centro $O$ y por el extremo $R$ de la altura $b$ levantada en el vértice.",
+    intro: "Se conocen los vértices $A$ y $B$, los focos $F$ y $F'$ y la medida $b$ (son los **datos**; los puntos $T$ de la circunferencia principal se eligen a voluntad). Como en la elipse, basta tomar puntos $T$ de la circunferencia principal (de radio $a$), unirlos con el foco y trazar las perpendiculares, que son **tangentes** a la rama: el foco $F'$ sirve para la rama derecha y $F$ para la izquierda. Las **asíntotas** pasan por el centro $O$ y por el extremo $R$ de la altura $b$ levantada en el vértice.",
     pts,
     dados: ["O", "A", "B", "Fp", "F"],
     datos: [db.d],
@@ -495,7 +497,7 @@ function parabolaEnvolventes(): Construccion {
   ys.forEach((dy, i) => {
     const k = i + 1;
     pts[`t${k}`] = [140, 200 + dy];
-    ops.push({ k: "marca", p: `t${k}` });
+    ops.push({ k: "marca", p: `t${k}`, libre: true });
   });
   ys.forEach((dy, i) => {
     const k = i + 1;
@@ -522,6 +524,7 @@ function parabolaEnvolventes(): Construccion {
     base: [["_d1", "_d2"], ["_e1", "_e2"]],
     ext: 4,
     ops,
+    notas: { 7: { title: "Tangente en el vértice", text: "Por $V$ se traza la perpendicular al eje: es la **tangente en el vértice** $t_v$, que hace de circunferencia principal. Sobre ella se eligen, a voluntad, seis puntos $N$ (tres a cada lado del eje) de los que saldrán las tangentes a la parábola.", fact: "90°" } },
   };
 }
 

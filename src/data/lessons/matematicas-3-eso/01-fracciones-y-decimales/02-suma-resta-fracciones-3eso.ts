@@ -38,6 +38,28 @@ export const sumaRestaFracciones3esoLesson: InteractiveLesson = {
       visual: { kind: "anim", scene: "fraccion-barras-suma", params: { a: 2, b: 4, c: 3, d: 4, op: "+" } },
     },
     {
+      id: "colorea-resta",
+      type: "fraction_pick",
+      help: [
+        {
+          label: "¿Qué coloreo?",
+          message: "Lo que queda: parte de $7$ décimos y quita $3$. Cuenta los que sobreviven.",
+        },
+        {
+          label: "¿Cambia el denominador?",
+          message: "No: los trozos siguen siendo décimos. Restar solo cambia cuántos hay.",
+        },
+      ],
+      title: "Resta coloreando",
+      question: "Colorea en la barra el resultado de $\\dfrac{7}{10} - \\dfrac{3}{10}$.",
+      shape: "bar",
+      numerator: 4,
+      denominator: 10,
+      hint: "Quedan $7 - 3$ trozos, todos décimos.",
+      explanation:
+        "$\\dfrac{7}{10} - \\dfrac{3}{10} = \\dfrac{4}{10}$: se restan los trozos y el denominador no cambia. Después se simplifica: $\\dfrac{4}{10} = \\dfrac{2}{5}$.",
+    },
+    {
       id: "distinto-denominador",
       type: "slide",
       help: [
@@ -73,6 +95,65 @@ export const sumaRestaFracciones3esoLesson: InteractiveLesson = {
       visual: { kind: "anim", scene: "fraccion-barras-suma", params: { a: 4, b: 3, c: 3, d: 4, op: "-" } },
     },
     {
+      id: "check-resta",
+      type: "fraction_work",
+      help: [
+        {
+          label: "¿Qué denominador común uso?",
+          message: "Busca un múltiplo de $8$ y de $12$. Los múltiplos de $12$ son $12$, $24$, $36$…: ¿cuál es el primero que también es múltiplo de $8$?",
+        },
+        {
+          label: "¿Por cuánto amplifico?",
+          message: "Divide el denominador común entre cada denominador: ese es el factor por el que multiplicas arriba y abajo.",
+        },
+        {
+          label: "Quiero saber si es razonable",
+          message: "$\\frac{5}{8}$ es algo más que la mitad y $\\frac{7}{12}$ también: la suma queda un poco por encima de $1$.",
+        },
+      ],
+      title: "Suma con distinto denominador",
+      question: "Calcula $\\frac{5}{8} + \\frac{7}{12}$ línea a línea.",
+      a: 5,
+      b: 8,
+      c: 7,
+      d: 12,
+      op: "+",
+      hint: "Empieza por un denominador común: un múltiplo de $8$ y de $12$.",
+      explanation:
+        "$\\text{m.c.m.}(8, 12) = 24$, así que $\\frac{5}{8} + \\frac{7}{12} = \\frac{15}{24} + \\frac{14}{24} = \\frac{29}{24}$, que ya es irreducible.",
+    },
+    {
+      id: "signo-del-resultado",
+      type: "classify",
+      help: [
+        {
+          label: "¿En qué me fijo?",
+          message: "En qué fracción es mayor. Si empiezas con la menor y le quitas la mayor, el resultado es negativo.",
+        },
+        {
+          label: "¿Cómo comparo fracciones?",
+          message: "Pásalas a común denominador y compara numeradores, o compáralas con $\\frac{1}{2}$ si es más rápido.",
+        },
+      ],
+      title: "¿Positivo o negativo?",
+      question: "Antes de calcular: ¿qué restas darán un resultado positivo y cuáles negativo?",
+      groups: [
+        { id: "pos", label: "Positivo" },
+        { id: "neg", label: "Negativo" },
+      ],
+      items: [
+        { id: "i1", text: "$\\frac{1}{3} - \\frac{1}{2}$", group: "neg" },
+        { id: "i2", text: "$\\frac{3}{4} - \\frac{2}{3}$", group: "pos" },
+        { id: "i3", text: "$\\frac{2}{5} - \\frac{3}{4}$", group: "neg" },
+        { id: "i4", text: "$\\frac{7}{8} - \\frac{5}{6}$", group: "pos" },
+        { id: "i5", text: "$\\frac{1}{6} - \\frac{1}{4}$", group: "neg" },
+        { id: "i6", text: "$\\frac{5}{6} - \\frac{3}{4}$", group: "pos" },
+      ],
+      hint: "Decide cuál de las dos fracciones es mayor.",
+      explanation:
+        "La resta es positiva si la primera fracción es mayor que la segunda, y negativa si es menor. Por ejemplo, $\\frac{1}{3} - \\frac{1}{2} = \\frac{2}{6} - \\frac{3}{6} = -\\frac{1}{6}$.",
+    },
+    {
       id: "varios-terminos",
       type: "slide",
       help: [
@@ -104,34 +185,32 @@ export const sumaRestaFracciones3esoLesson: InteractiveLesson = {
       arrange: "stack",
     },
     {
-      id: "check-resta",
-      type: "fill_in_blank",
-      answerFormat: "fraction",
-      help: [
-        {
-          label: "Común denominador",
-          message: "$\\text{m.c.m.}(4, 6) = 12$. Pasa $\\frac{3}{4}$ a $\\frac{9}{12}$ y $\\frac{5}{6}$ a $\\frac{10}{12}$.",
-        },
-      ],
-      title: "Suma con distinto denominador",
-      question: "Calcula $\\dfrac{3}{4} + \\dfrac{5}{6}$ y simplifica.",
-      correctAnswers: ["19/12"],
-      explanation: "$\\frac{9}{12} + \\frac{10}{12} = \\frac{19}{12}$, que ya es irreducible.",
-    },
-    {
       id: "check-simplificar",
-      type: "fill_in_blank",
-      answerFormat: "fraction",
+      type: "fraction_work",
       help: [
         {
-          label: "Denominador común",
-          message: "$\\text{m.c.m.}(6, 9) = 18$: $\\frac{5}{6} = \\frac{15}{18}$ y $\\frac{4}{9} = \\frac{8}{18}$.",
+          label: "¿Qué denominador común uso?",
+          message: "$12$ y $15$ comparten el factor $3$: el m.c.m. es menor que $12 \\cdot 15$. Descompón los dos si dudas.",
+        },
+        {
+          label: "¿Cómo sé si se puede simplificar?",
+          message: "Mira si el numerador y el denominador del resultado son divisibles entre un mismo número: aquí, fíjate en el $5$ y en el $3$.",
+        },
+        {
+          label: "Quiero saber si es razonable",
+          message: "$\\frac{11}{12}$ es casi $1$ y $\\frac{7}{15}$ es algo menos que la mitad: el resultado queda un poco por debajo de la mitad.",
         },
       ],
       title: "Resta y simplifica",
-      question: "Calcula $\\dfrac{5}{6} - \\dfrac{4}{9}$ y da la fracción irreducible.",
-      correctAnswers: ["7/18"],
-      explanation: "$\\frac{15}{18} - \\frac{8}{18} = \\frac{7}{18}$.",
+      question: "Calcula $\\frac{11}{12} - \\frac{7}{15}$ línea a línea y termina con la fracción irreducible.",
+      a: 11,
+      b: 12,
+      c: 7,
+      d: 15,
+      op: "-",
+      hint: "Busca el m.c.m. de $12$ y $15$.",
+      explanation:
+        "$\\text{m.c.m.}(12, 15) = 60$, así que $\\frac{11}{12} - \\frac{7}{15} = \\frac{55}{60} - \\frac{28}{60} = \\frac{27}{60} = \\frac{9}{20}$.",
     },
     {
       id: "check-tres",
@@ -142,10 +221,15 @@ export const sumaRestaFracciones3esoLesson: InteractiveLesson = {
           label: "m.c.m. de tres",
           message: "$\\text{m.c.m.}(3, 4, 6) = 12$. Los numeradores quedan $8$, $9$ y $10$.",
         },
+        {
+          label: "Quiero saber si es razonable",
+          message: "Los dos primeros sumandos pasan de $1$ y luego quitas casi $1$: el resultado queda algo más de la mitad.",
+        },
       ],
-      title: "Tres términos",
-      question: "Calcula $\\dfrac{2}{3} + \\dfrac{3}{4} - \\dfrac{5}{6}$ y da la fracción irreducible.",
+      title: "Tres términos, sin guía",
+      question: "Calcula $\\dfrac{2}{3} + \\dfrac{3}{4} - \\dfrac{5}{6}$ (escribe la fracción irreducible).",
       correctAnswers: ["7/12"],
+      hint: "Pasa las tres fracciones a $12$.",
       explanation: "$\\frac{8}{12} + \\frac{9}{12} - \\frac{10}{12} = \\frac{7}{12}$.",
     },
     {

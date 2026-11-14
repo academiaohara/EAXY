@@ -33,7 +33,7 @@ export type Acc = Base &
     | { k: "ang"; v: Pt; a1: number; a2: number; r: number; color: string; texto: string; dr?: number }
   );
 
-const PESO: Record<Acc["k"], number> = { entrar: 0.8, ir: 0.65, salir: 0.6, arco: 1.2, marca: 0.2, rayo: 0.9, recta: 0.9, ang: 0.3 };
+const PESO: Record<Acc["k"], number> = { entrar: 0.8, ir: 0.65, salir: 0.05, arco: 1.2, marca: 0.2, rayo: 0.9, recta: 0.9, ang: 0.3 };
 const peso = (a: Acc) => PESO[a.k] * (a.rapido ? 0.55 : 1);
 const suave = (t: number) => t * t * (3 - 2 * t);
 type Pose = { n: Pt; m: Pt };
@@ -78,10 +78,8 @@ export function montarLinea(accs: Acc[], step: number, p: number): { nodos: Reac
         break;
       }
       case "salir": {
-        if (t > 0 && e.pose) {
-          const q = e.pose;
-          e.pose = t >= 1 ? null : { n: lerpP(q.n, [q.n[0] + FUERA[0], q.n[1] + FUERA[1]], suave(t)), m: lerpP(q.m, [q.m[0] + FUERA[0], q.m[1] + FUERA[1]], suave(t)) };
-        }
+        // el compás se retira sin más: no cruza el lienzo
+        if (t > 0) e.pose = null;
         break;
       }
       case "arco": {

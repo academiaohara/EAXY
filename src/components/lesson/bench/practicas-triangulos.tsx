@@ -344,7 +344,7 @@ const defRecHip: Def = {
   radioLim: () => [rh.a / 2 + 12, rMaxCortes(rh.B, rh.C)],
   radioIni: () => 100,
   rhoIni: (n) => (n === 2 ? -90 : n < 2 ? 35 : -25),
-  validarAbertura: (_est, _a, r) => (r <= rh.a / 2 + 4 ? "Con esa abertura los arcos no llegarían a cortarse: debe ser mayor que la mitad de BC. Ábrela más y vuelve a fijarla." : null),
+  validarAbertura: (_est, _a, r) => (r <= rh.a / 2 + 4 ? "Con esa abertura los arcos no llegarían a cortarse: debe ser mayor que la mitad de BC. Ábrela más y vuelve a soltarla." : null),
   arco: (_est, n, radio, c) => {
     if (n < 2) return arcoPar(c, rh.B, rh.C, radio);
     return n === 2 ? { centro: c, base: 90, signo: 1, rhoMin: -95, rhoMax: 95, req: [-86, 86] } : { centro: c, base: angDe(c, rh.A), signo: 1, rhoMin: -45, rhoMax: 45, req: [-8, 8] };

@@ -47,8 +47,8 @@ export type Op =
   | { k: "arco"; c: string; hacia: string; /** Extensión relativa a la dirección de `hacia`. */ ang?: [number, number]; /** Ángulos absolutos del arco. */ abs?: [number, number] }
   | { k: "circulo"; c: string; hacia: string }
   /** Punto que se marca. Con `sim`, es el simétrico de otro respecto de un eje: aparece solo, sin pedírselo al alumno en la práctica. */
-  | { k: "marca"; p: string; sim?: boolean }
-  | { k: "recta"; a: string; b: string; limpia?: boolean }
+  | { k: "marca"; p: string; sim?: boolean; /** Punto elegido a voluntad (no sale de un corte): se explica así en las notas. */ libre?: boolean }
+  | { k: "recta"; a: string; b: string; limpia?: boolean; /** La recta se prolonga hasta pasar de este punto (p. ej. el corte con la circunferencia). */ hasta?: string }
   | { k: "perp"; recta: [string, string]; punto: string; traza: [string, string] }
   | { k: "angulo"; v: string; base: number; obj: number; signo?: 1 | -1; largo?: number }
   | { k: "paralelas"; recta: [string, string]; marcas: string[]; cortes: string[] }
@@ -80,6 +80,8 @@ export type Construccion = {
   datos: Dato[];
   /** Segmentos finos ya dibujados en la hoja (la base de la construcción). */
   base?: [string, string][];
+  /** Segmentos de `base` que son solo auxiliares (se dibujan más flojos que la figura dada). */
+  suave?: [string, string][];
   /** Circunferencias ya dibujadas (centro y radio). */
   circulos?: { c: string; r: number }[];
   /** Curva ya dibujada (una línea quebrada fina por estos puntos), por ejemplo la curva que se quiere rectificar. */
@@ -620,7 +622,7 @@ function divN(): Construccion {
   const du = dato("u", u, 70);
   return {
     titulo: "Circunferencia en un número cualquiera de partes iguales",
-    intro: "Se tiene una circunferencia con dos diámetros perpendiculares, $AB$ y $CD$. Para dividirla en $n$ partes se divide $CD$ en $n$ partes iguales (aquí, $n = 5$) y con el punto 2 se halla el lado.",
+    intro: "Se tiene una circunferencia con dos diámetros perpendiculares, $AB$ y $CD$. Para dividirla en $n$ partes se divide $CD$ en $n$ partes iguales (aquí, $n = 5$) y con el punto 2 se halla el lado. La semirrecta auxiliar $CX$ y la unidad $u$ son **arbitrarias**: sirven cualesquiera, siempre que quepan $n$ unidades.",
     pts: { ...du.pts, O: O0, A: a, B: b, C, D, E, F, G: V[2], H: V[3], I: V[4], X, "1": Q[1], "2": Q[2], "3": Q[3], "4": Q[4], T1: T[1], T2: T[2], T3: T[3], T4: T[4], T5: T[5] },
     dados: ["O", "C", "D", "A", "B", "X"],
     datos: [du.d],
@@ -641,7 +643,7 @@ function divN(): Construccion {
       { k: "arco", c: "C", hacia: "E", ang: [-14, 14] },
       { k: "arco", c: "D", hacia: "E", ang: [-14, 14] },
       { k: "marca", p: "E" },
-      { k: "recta", a: "E", b: "2" },
+      { k: "recta", a: "E", b: "2", hasta: "F" },
       { k: "marca", p: "F" },
       { k: "medir", de: "C", a: "F" },
       ...marcaArco("F", "G"),
@@ -693,8 +695,13 @@ function pentagonoLado(): Construccion {
       { k: "arco", c: "B", hacia: "E", abs: [102, 150] },
       { k: "marca", p: "D" },
       { k: "medir", de: "A", a: "B" },
-      ...marcaArco("A", "E"),
-      ...marcaArco("B", "C"),
+      // E y C: arcos de radio l desde A y B y desde D; donde se cortan están los vértices
+      { k: "arco", c: "A", hacia: "E" },
+      { k: "arco", c: "D", hacia: "E" },
+      { k: "marca", p: "E" },
+      { k: "arco", c: "B", hacia: "C" },
+      { k: "arco", c: "D", hacia: "C" },
+      { k: "marca", p: "C" },
       { k: "lados", pts: ["A", "B", "C", "D", "E"] },
     ],
     ext: 90,
@@ -928,6 +935,7 @@ function giroSegmento(): Construccion {
     dados: ["O", "A", "B"],
     datos: [],
     base: [["O", "A"], ["O", "B"], ["A", "B"]],
+    suave: [["O", "A"], ["O", "B"]],
     ops: [
       { k: "angulo", v: "O", base: 70, obj: 60, signo: -1, largo: 200 },
       { k: "medir", de: "O", a: "A" },
@@ -982,7 +990,7 @@ function homoteciaDirecta(): Construccion {
     pts: { C, A, B, D, E, Ap: h(A), Bp: h(B), Dp: h(D), Ep: h(E) },
     dados: ["C", "A", "B", "D", "E"],
     datos: [],
-    base: [["A", "B"], ["B", "D"], ["D", "E"]],
+    base: [["A", "B"], ["B", "D"], ["D", "E"], ["E", "A"]],
     ext: 110,
     ops: [
       { k: "recta", a: "C", b: "A" },
@@ -1604,10 +1612,22 @@ export function pasosAnimacion(c: Construccion): number {
 
 /** Fases de la práctica: lo que el alumno hace con los instrumentos, en orden. */
 export type FaseP = "medida" | "centro" | "arco" | "punto" | "trazo" | "perpendicular" | "angulo" | "escuadra" | "auto";
+/** Una medida que repite la abertura que el compás ya tiene (la última tomada) no se vuelve a pedir en la práctica. */
+export function medirRepetido(c: Construccion, i: number): boolean {
+  const o = c.ops[i];
+  if (o.k !== "medir") return false;
+  const d = dist(c.pts[o.de], c.pts[o.a]);
+  for (let j = i - 1; j >= 0; j -= 1) {
+    const q = c.ops[j];
+    if (q.k === "medir") return Math.abs(d - dist(c.pts[q.de], c.pts[q.a])) < 0.5;
+  }
+  return false;
+}
+
 export function fasesPractica(c: Construccion): FaseP[] {
   const f: FaseP[] = [];
-  for (const o of c.ops) {
-    if (o.k === "medir") f.push("medida");
+  for (const [i, o] of c.ops.entries()) {
+    if (o.k === "medir") { if (!medirRepetido(c, i)) f.push("medida"); }
     else if (o.k === "arco" || o.k === "circulo") f.push("centro", "arco");
     else if (o.k === "marca") { if (!o.sim) f.push("punto"); }
     else if (o.k === "recta") f.push("trazo");

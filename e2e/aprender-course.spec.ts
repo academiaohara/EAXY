@@ -51,7 +51,6 @@ async function openCourseTopic(page: Page) {
   );
   await expect(page.getByTestId("course-topic-view")).toBeVisible();
   await expect(page.getByTestId("course-topic-carousel")).toBeVisible();
-  await expect(page.getByTestId("course-topic-quick-access")).toBeVisible();
 }
 
 async function openFirstLesson(page: Page) {

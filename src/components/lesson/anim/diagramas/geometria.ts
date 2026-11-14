@@ -1,3 +1,4 @@
+import { DIAGRAMAS_SISTEMAS } from "./sistemas-representacion";
 import { arc, circ, fl, gira, homo, lerp2, lin, medio, pol, poli, pt, resta, seg, suma, txt, type Diagrama, type Item, type Paso, type Pt } from "./engine";
 
 const T = (p: Pt, d: Pt): Pt => suma(p, d);
@@ -633,48 +634,6 @@ const descriptiva = (): Diagrama => {
   };
 };
 
-const proyecciones = (): Diagrama => {
-  const plano = (x: number): [Pt, Pt] => [[x - 120, 340], [x + 120, 340]];
-  const pts: Pt[] = [[-60, 150], [0, 110], [60, 170]];
-  return {
-    label: "Proyección cilíndrica (paralela) y cónica (central)",
-    pasos: [
-      { texto: "En la proyección **paralela o cilíndrica** los rayos proyectantes son **paralelos**. Si son perpendiculares al plano, es **ortogonal**.", items: [
-        seg(...plano(200), "gris", false, 4), ...pts.map((p) => pt(suma(p, [200, 0]), "", "azul")), ...pts.map((p) => seg(suma(p, [200, 0]), [200 + p[0], 340], "verde", true)),
-        ...pts.map((p) => pt([200 + p[0], 340], "", "naranja")), txt([200, 385], "ortogonal", "verde", 20),
-      ] },
-      { texto: "Si los rayos son paralelos pero **oblicuos** al plano, la proyección es **oblicua**.", items: [
-        ...pts.map((p) => seg(suma(p, [200, 0]), [200 + p[0] + 90 * (340 - p[1]) / 170, 340], "amarillo", true)),
-        ...pts.map((p) => pt([200 + p[0] + 90 * (340 - p[1]) / 170, 340], "", "naranja")), txt([200, 405], "oblicua", "amarillo", 20),
-      ] },
-      { texto: "En la proyección **cónica o central** los rayos parten de un **punto propio** $V$, el punto de vista.", items: [
-        seg(...plano(600), "gris", false, 4), pt([600, 40], "V", "rojo", 12, -6), ...pts.map((p) => seg([600, 40], [600 + p[0] * 1.9, 340], "rojo", true)),
-        ...pts.map((p) => pt([600 + p[0] * 1.9, 340], "", "naranja")), txt([600, 385], "central", "rojo", 20),
-      ] },
-    ],
-  };
-};
-
-const sistemas = (): Diagrama => {
-  const b = (x: number, y: number, s: string, c: "azul" | "verde" | "naranja" | "morado" | "amarillo") => [
-    poli([[x - 105, y - 25], [x + 105, y - 25], [x + 105, y + 25], [x - 105, y + 25]], c, 0.2), txt([x, y + 7], s, c, 19),
-  ];
-  return {
-    label: "Los cinco sistemas de representación y su tipo de proyección",
-    pasos: [
-      { texto: "El **diédrico** y el de **planos acotados** usan la proyección paralela **ortogonal** sobre uno o dos planos: son sistemas de **representación**.", items: [
-        txt([400, 40], "Proyección paralela ortogonal", "verde", 22), ...b(260, 100, "Sistema diédrico", "azul"), ...b(540, 100, "Planos acotados", "azul"),
-      ] },
-      { texto: "El **axonométrico** también es ortogonal; la **caballera** usa proyección paralela **oblicua**. Son sistemas de **perspectiva**.", items: [
-        ...b(260, 190, "Axonométrico", "verde"), txt([400, 160], "ortogonal", "verde", 18), ...b(540, 190, "Perspectiva caballera", "naranja"), txt([540, 160], "oblicua", "naranja", 18),
-      ] },
-      { texto: "La **perspectiva cónica** emplea la proyección **central**, desde un punto de vista.", items: [
-        ...b(400, 300, "Perspectiva cónica", "morado"), txt([400, 270], "central", "morado", 18),
-      ] },
-    ],
-  };
-};
-
 const acotadosIntro = (): Diagrama => {
   const plano: Pt[] = [[80, 330], [520, 330], [640, 270], [200, 270]];
   const A: Pt = [330, 120];
@@ -714,7 +673,12 @@ const tiposTransf = (): Diagrama => {
         poli(TRI, "azul", 0.16), poli(TRI.map((p) => suma(p, d)), "naranja", 0.16), ...TRI.map((p) => fl(p, suma(p, d), "verde", 2.4)), ...rotulos(TRI, "azul"), ...rotulos(TRI.map((p) => suma(p, d)), "naranja", "′"),
       ] },
       { solo: true, texto: "**Giro**: todos los puntos giran el **mismo ángulo** alrededor de un **centro** $O$. La figura tampoco se deforma, pero queda girada.", items: [
-        poli(TRI, "azul", 0.16), poli(G, "naranja", 0.16), pt(O, "O", "verde", -16, 22), arc(O, 90, 0, 65, "verde"), ...TRI.map((p) => seg(O, p, "gris", true, 1.6)), ...G.map((p) => seg(O, p, "gris", true, 1.6)), ...rotulos(TRI, "azul"), ...rotulos(G, "naranja", "′"),
+        poli(TRI, "azul", 0.16), poli(G, "naranja", 0.16), pt(O, "O", "verde", -16, 22), ...TRI.map((p) => seg(O, p, "gris", true, 1.6)), ...G.map((p) => seg(O, p, "gris", true, 1.6)),
+        // cada punto describe un arco alrededor de O hasta su imagen (como las flechas de la traslación, pero curvas)
+        ...TRI.map((p) => {
+          const aP = (Math.atan2(O[1] - p[1], p[0] - O[0]) * 180) / Math.PI;
+          return arc(O, Math.hypot(p[0] - O[0], p[1] - O[1]), aP - 65, aP, "verde", 2.4);
+        }), ...rotulos(TRI, "azul"), ...rotulos(G, "naranja", "′"),
       ] },
       { solo: true, texto: "**Homotecia**: los puntos se alejan o acercan de un **centro** $C$ según una **razón**. Cambia el tamaño pero se conserva la forma: las figuras son **semejantes**.", items: [
         poli(TRI, "azul", 0.16), poli(H, "naranja", 0.16), pt(C, "C", "verde", -16, 22), ...TRI.map((p, i) => seg(C, H[i]!, "gris", true, 1.6)), ...rotulos(TRI, "azul"), ...rotulos(H, "naranja", "′"),
@@ -864,7 +828,6 @@ export const DIAGRAMAS_GEOMETRIA: Record<string, Diagrama> = {
   "d10-hiperbola": hiperbola(),
   "d10-parabola": parabola(),
   "d11-descriptiva": descriptiva(),
-  "d11-proyecciones": proyecciones(),
-  "d11-sistemas": sistemas(),
   "d11-acotados": acotadosIntro(),
+  ...DIAGRAMAS_SISTEMAS,
 };

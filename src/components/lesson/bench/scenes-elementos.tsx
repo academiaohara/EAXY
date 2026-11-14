@@ -3,7 +3,7 @@
 import { type ReactNode } from "react";
 import { angDe, dist, enCirculo, puntoMedio, type Pt } from "./geometry";
 import { BenchDefs, Compas, Desk, poseCompas } from "./instruments";
-import { AMBAR, AZUL, Arco, BenchShell, usePaso, INK, SVG_CLASS, VERDE, type BenchBlock, type BenchSceneName } from "./scenes";
+import { AMBAR, AZUL, Arco, BenchShell, usePaso, INK, SANS, SVG_CLASS, VERDE, type BenchBlock, type BenchSceneName } from "./scenes";
 import { ArcoAnim, MSHEET, MV, ReglaTrazando, lerp, lerpP, tramo, useProgreso } from "./scenes-compas";
 import { Seg, Txt } from "./scenes-proporcion";
 import { ArcoPlano } from "./scenes-trazados";
@@ -11,7 +11,7 @@ import { ArcoPlano } from "./scenes-trazados";
 const AUX = "#6b7480";
 
 /** Hoja de la mesa de dibujo con los pasos en la columna de información. */
-function Hoja({ scene, block, step, setStep, label, testId, children }: { scene: BenchSceneName; block: BenchBlock; step: number; setStep: (n: number) => void; label: string; testId: string; children: ReactNode }) {
+export function Hoja({ scene, block, step, setStep, label, testId, children }: { scene: BenchSceneName; block: BenchBlock; step: number; setStep: (n: number) => void; label: string; testId: string; children: ReactNode }) {
   return (
     <BenchShell scene={scene} notes={block.notes} step={step} setStep={setStep} label={label}>
       <svg viewBox={`0 0 ${MV.w} ${MV.h}`} className={SVG_CLASS} role="group" aria-label={label} data-testid={testId}>
@@ -23,11 +23,14 @@ function Hoja({ scene, block, step, setStep, label, testId, children }: { scene:
   );
 }
 
-const Marca = ({ p, color = INK, r = 3 }: { p: Pt; color?: string; r?: number }) => <circle cx={p[0]} cy={p[1]} r={r} fill={color} />;
+export const Marca = ({ p, color = INK, r = 3 }: { p: Pt; color?: string; r?: number }) => <circle cx={p[0]} cy={p[1]} r={r} fill={color} />;
 
 /* ───────────── 1. Concepto y designación de los elementos ───────────── */
 
 const ELEMENTOS = ["Punto", "Línea recta", "Línea curva", "Segmento", "Semirrecta", "Ángulo", "Plano"];
+/** Ampliación y centro de la hoja donde se dibuja el elemento activo. */
+const ZOOM = 2.1;
+const FOCO: Pt = [310, 180];
 const CENTROS: Pt[] = [[110, 88], [310, 88], [510, 88], [110, 200], [310, 200], [510, 200], [310, 305]];
 
 function DibujoElemento({ i }: { i: number }) {
@@ -100,13 +103,13 @@ export function ElementosGeometricos({ block }: { block: BenchBlock }) {
   const [step, setStep] = usePaso();
   return (
     <Hoja scene="elementos-geometricos" block={block} step={step} setStep={setStep} label="Hoja con los elementos geométricos: punto, recta, curva, segmento, semirrecta, ángulo y plano" testId="bench-elementos-geom">
-      {ELEMENTOS.map((nombre, i) => (
-        <g key={nombre} opacity={i === step ? 1 : 0.22} data-testid={i === step ? "bench-elemento-activo" : undefined}>
-          {i === step ? <rect x={CENTROS[i][0] - 100} y={CENTROS[i][1] - 50} width="200" height="100" rx="10" fill="rgba(255,196,60,0.10)" stroke="#e0a800" strokeWidth="1.2" strokeDasharray="5 4" /> : null}
-          <DibujoElemento i={i} />
-          <Txt p={[CENTROS[i][0] - 38, CENTROS[i][1] + 42]} color={i === step ? AMBAR : INK} size={14}>{nombre}</Txt>
-        </g>
-      ))}
+      {/* un solo elemento por paso, grande y centrado en la hoja */}
+      <g key={step} data-testid="bench-elemento-activo" transform={`translate(${FOCO[0] - CENTROS[step][0] * ZOOM} ${FOCO[1] - CENTROS[step][1] * ZOOM}) scale(${ZOOM})`}>
+        <DibujoElemento i={step} />
+      </g>
+      <text x={MV.w / 2} y={MSHEET.y + MSHEET.h - 26} textAnchor="middle" fontSize="24" fontWeight="800" fill={AMBAR} fontFamily={SANS}>
+        {ELEMENTOS[step]}
+      </text>
     </Hoja>
   );
 }
@@ -115,7 +118,7 @@ export function ElementosGeometricos({ block }: { block: BenchBlock }) {
 
 export function OperacionesReglaCompas({ block }: { block: BenchBlock }) {
   const [step, setStep] = usePaso();
-  const p = useProgreso(step, step === 0 ? 3000 : step === 2 ? 4200 : step === 5 ? 7200 : step === 6 ? 10000 : 1);
+  const p = useProgreso(step, step === 0 ? 3000 : step === 2 ? 4200 : step === 5 ? 5400 : step === 6 ? 8000 : 1);
   const A: Pt = [180, 200];
   const B: Pt = [440, 200];
   const O: Pt = [310, 190];
@@ -161,14 +164,15 @@ export function OperacionesReglaCompas({ block }: { block: BenchBlock }) {
     const b: Pt = [250, 90];
     const C: Pt = [250, 250];
     const D: Pt = [410, 250];
-    const t1 = tramo(p, 0, 0.3);
-    const t2 = tramo(p, 0.4, 0.9);
+    // la medida AB se toma un instante, el compás viaja hasta C y empieza a trazar enseguida
+    const viaje = tramo(p, 0.08, 0.26);
+    const t2 = tramo(p, 0.26, 0.9);
+    const ini = enCirculo(C, 160, -22);
     nodos.push(<Seg key="ab" a={a} b={b} w={2} />, <Marca key="a" p={a} />, <Marca key="b" p={b} />, <Txt key="ta" p={[a[0] - 6, a[1] - 10]}>A</Txt>, <Txt key="tb" p={[b[0] - 4, b[1] - 10]}>B</Txt>);
     nodos.push(<Seg key="r" a={[150, 250]} b={[540, 250]} />, <Marca key="c" p={C} />, <Txt key="tc" p={[C[0] - 6, C[1] + 22]}>C</Txt>);
     nodos.push(<ArcoAnim key="arc" c={C} r={160} a1={-22} a2={22} t={t2} />);
     if (t2 >= 1) nodos.push(<Marca key="d" p={D} color={AMBAR} r={4} />, <Txt key="td" p={[D[0] - 6, D[1] + 22]} color={AMBAR} size={15}>D</Txt>, <Seg key="cd" a={C} b={D} color={AMBAR} w={3} />);
-    comp = p < 0.4 ? poseCompas(a, b) : p < 0.95 ? poseCompas(C, enCirculo(C, 160, lerp(-22, 22, t2))) : null;
-    void t1;
+    comp = p < 0.08 ? poseCompas(a, b) : p < 0.26 ? poseCompas(lerpP(a, C, viaje), lerpP(b, ini, viaje)) : p < 0.95 ? poseCompas(C, enCirculo(C, 160, lerp(-22, 22, t2))) : null;
   } else {
     // transporte de un ángulo: se toma la cuerda entre los dos cortes y se lleva sobre el arco trazado desde B
     const A: Pt = [120, 130];
@@ -180,20 +184,22 @@ export function OperacionesReglaCompas({ block }: { block: BenchBlock }) {
     const cuerda = dist(P1, P2);
     const Q1 = enCirculo(B, r, 0);
     const Q2 = enCirculo(B, r, ang);
-    const tB = tramo(p, 0.22, 0.42);
-    const tQ = tramo(p, 0.45, 0.75);
-    const tR = tramo(p, 0.78, 1);
+    // los arcos y la cuerda son construcción auxiliar (lápiz 2H: finos y grises); solo el lado nuevo, desde B, es trazo normal
+    const fino = { grosor: 0.9, color: "#8f98a3" };
+    const tB = tramo(p, 0.08, 0.3);
+    const tQ = tramo(p, 0.32, 0.62);
+    const tR = tramo(p, 0.66, 1);
     nodos.push(<Seg key="a1" a={A} b={[330, A[1]]} />, <Seg key="a2" a={A} b={enCirculo(A, 230, ang)} />, <Marca key="a" p={A} />, <Txt key="ta" p={[A[0] - 16, A[1] + 18]}>A</Txt>);
-    nodos.push(<ArcoPlano key="arc1" c={A} r={r} a1={-4} a2={ang + 8} />, <Marca key="p1" p={P1} color={AMBAR} r={3.6} />, <Marca key="p2" p={P2} color={AMBAR} r={3.6} />, <Seg key="ch" a={P1} b={P2} color={AMBAR} w={2.4} />);
+    nodos.push(<ArcoPlano key="arc1" c={A} r={r} a1={-4} a2={ang + 8} grosor={fino.grosor} color={fino.color} />, <Marca key="p1" p={P1} color={AMBAR} r={3.6} />, <Marca key="p2" p={P2} color={AMBAR} r={3.6} />, <Seg key="ch" a={P1} b={P2} color={AMBAR} w={2.4} />);
     nodos.push(<Txt key="tc" p={[P1[0] + 20, P1[1] - 40]} color={AMBAR} size={13}>cuerda</Txt>);
     nodos.push(<Seg key="b1" a={B} b={[330, B[1]]} />, <Marca key="b" p={B} />, <Txt key="tb" p={[B[0] - 16, B[1] + 18]}>B</Txt>);
-    if (tB > 0) nodos.push(<ArcoAnim key="arc2" c={B} r={r} a1={-4} a2={ang + 8} t={tB} />);
+    if (tB > 0) nodos.push(<ArcoAnim key="arc2" c={B} r={r} a1={-4} a2={ang + 8} t={tB} grosor={fino.grosor} color={fino.color} />);
     if (tB >= 1) nodos.push(<Marca key="q1" p={Q1} color={AMBAR} r={3.6} />);
-    if (tQ > 0) nodos.push(<ArcoAnim key="arc3" c={Q1} r={cuerda} a1={angDe(Q1, Q2) - 16} a2={angDe(Q1, Q2) + 16} t={tQ} />);
-    if (tQ >= 1) nodos.push(<Marca key="q2" p={Q2} color={AMBAR} r={4} />);
-    if (tR > 0) nodos.push(<ReglaTrazando key="r2" a={B} b={Q2} p={tR} ext={110} color={AMBAR} />);
+    if (tQ > 0) nodos.push(<ArcoAnim key="arc3" c={Q1} r={cuerda} a1={angDe(Q1, Q2) - 16} a2={angDe(Q1, Q2) + 16} t={tQ} grosor={fino.grosor} color={fino.color} />);
+    if (tQ >= 1) nodos.push(<Marca key="q2" p={Q2} color={AMBAR} r={4} />, <Seg key="ch2" a={Q1} b={Q2} color={AMBAR} w={2.4} />, <Txt key="tc2" p={[Q1[0] + 20, Q1[1] - 40]} color={AMBAR} size={13}>cuerda</Txt>);
+    if (tR > 0) nodos.push(<ReglaTrazando key="r2" a={B} b={Q2} p={tR} ext={110} extIni={0} />);
     nodos.push(<Txt key="n" p={[370, 330]} color={AZUL} size={13}>el ángulo en B es igual al de A</Txt>);
-    comp = p < 0.2 ? poseCompas(P1, P2) : tB > 0 && tB < 1 ? poseCompas(B, enCirculo(B, r, lerp(-4, ang + 8, tB))) : tQ > 0 && tQ < 1 ? poseCompas(Q1, enCirculo(Q1, cuerda, lerp(angDe(Q1, Q2) - 16, angDe(Q1, Q2) + 16, tQ))) : null;
+    comp = p < 0.07 ? poseCompas(P1, P2) : tB > 0 && tB < 1 ? poseCompas(B, enCirculo(B, r, lerp(-4, ang + 8, tB))) : tQ > 0 && tQ < 1 ? poseCompas(Q1, enCirculo(Q1, cuerda, lerp(angDe(Q1, Q2) - 16, angDe(Q1, Q2) + 16, tQ))) : null;
   }
   return (
     <Hoja scene="operaciones-regla-compas" block={block} step={step} setStep={setStep} label="Hoja con las operaciones básicas con la regla y el compás" testId="bench-operaciones">
@@ -360,10 +366,16 @@ function Segmento({ y, x0, len, nombre, extremos, color }: { y: number; x0: numb
 const ROJO = "#e5484d";
 
 /** Compás que toma una medida sobre el segmento (extremos `a`, `b`), se lleva al centro `c` y traza el arco hacia `dirAng`. */
-function compasTransporte(a: Pt, b: Pt, c: Pt, dirAng: number, p: number) {
+function compasTransporte(a: Pt, b: Pt, c: Pt, dirAng: number, p: number, salto = false) {
   const len = dist(a, b);
   const ini = enCirculo(c, len, dirAng - 22);
   const t1 = tramo(p, 0, 0.2);
+  if (salto) {
+    // toma la medida donde está el segmento y aparece ya pinchado en `c`, sin recorrer la hoja
+    const t3s = tramo(p, 0.3, 0.85);
+    if (p < 0.3) return { t3: t3s, pose: poseCompas(a, lerpP(a, b, Math.max(t1, 0.08))) };
+    return { t3: t3s, pose: poseCompas(c, enCirculo(c, len, lerp(dirAng - 22, dirAng + 22, t3s))) };
+  }
   const t2 = tramo(p, 0.2, 0.45);
   const t3 = tramo(p, 0.45, 0.85);
   if (t2 <= 0) return { t3, pose: poseCompas(a, lerpP(a, b, Math.max(t1, 0.08))) };
@@ -430,17 +442,23 @@ const DN = 100;
 
 export function DiferenciaSegmentos({ block }: { block: BenchBlock }) {
   const [step, setStep] = usePaso();
-  const p = useProgreso(step, step === 2 ? 5200 : step === 3 ? 2400 : 1);
+  const p = useProgreso(step, step === 1 || step === 2 ? 5200 : step === 3 ? 2400 : 1);
   const A: Pt = [90, 240];
   const B: Pt = [A[0] + DM, 240];
   const E: Pt = [B[0] - DN, 240];
   let comp: ReturnType<typeof poseCompas> | null = null;
   let t3 = 1;
-  if (step === 2) {
-    const r = compasTransporte([90, 125], [90 + DN, 125], B, 180, p);
+  if (step === 1) {
+    // el compás toma la medida de AB y la lleva a la recta desde A
+    const r = compasTransporte([90, 70], [90 + DM, 70], A, 0, p, true);
+    comp = r.pose;
+    t3 = r.t3;
+  } else if (step === 2) {
+    const r = compasTransporte([90, 125], [90 + DN, 125], B, 180, p, true);
     comp = r.pose;
     t3 = r.t3;
   }
+  const tAB = step === 1 ? tramo(p, 0.85, 1) : 1;
   return (
     <Hoja scene="diferencia-segmentos-compas" block={block} step={step} setStep={setStep} label="Hoja con dos segmentos y su diferencia con el compás" testId="bench-dif-segmentos">
       <Segmento y={70} x0={90} len={DM} nombre="m" extremos={["A", "B"]} color={AMBAR} />
@@ -448,11 +466,12 @@ export function DiferenciaSegmentos({ block }: { block: BenchBlock }) {
       <Seg a={[60, 240]} b={[420, 240]} w={1} dash="5 4" />
       {step >= 1 ? (
         <g>
-          <Seg a={A} b={B} color={AMBAR} w={3} />
+          {step === 1 ? <ArcoAnim c={A} r={DM} a1={-22} a2={22} t={t3} /> : null}
+          {tAB > 0 ? <Seg a={A} b={[A[0] + DM * tAB, A[1]]} color={AMBAR} w={3} /> : null}
           <Marca p={A} />
-          <Marca p={B} />
+          {tAB > 0 ? <Marca p={B} /> : null}
           <Txt p={[A[0] - 6, A[1] + 22]}>A</Txt>
-          <Txt p={[B[0] - 4, B[1] + 22]}>B</Txt>
+          {tAB > 0 ? <Txt p={[B[0] - 4, B[1] + 22]}>B</Txt> : null}
         </g>
       ) : null}
       {step >= 2 ? <ArcoAnim c={B} r={DN} a1={158} a2={202} t={step === 2 ? t3 : 1} /> : null}
@@ -478,31 +497,6 @@ export function DiferenciaSegmentos({ block }: { block: BenchBlock }) {
 }
 
 /* ───────────── 5. Aplicaciones de la mediatriz ───────────── */
-
-/** Dos arcos de radio `r` desde `a` y `b` (arriba y abajo) y la mediatriz por sus cortes. */
-function MediatrizDibujada({ a, b, r, p = 1, ext = 20, color = INK, arcos = true }: { a: Pt; b: Pt; r: number; p?: number; ext?: number; color?: string; arcos?: boolean }) {
-  const d = dist(a, b);
-  const th = (Math.acos(d / (2 * r)) * 180) / Math.PI + 12;
-  const ba = angDe(a, b);
-  const bb = angDe(b, a);
-  const cortes: [Pt, Pt] = (() => {
-    const m = puntoMedio(a, b);
-    const h = Math.sqrt(r * r - (d / 2) ** 2);
-    const n: Pt = [-(b[1] - a[1]) / d, (b[0] - a[0]) / d];
-    return [[m[0] + n[0] * h, m[1] + n[1] * h], [m[0] - n[0] * h, m[1] - n[1] * h]];
-  })();
-  return (
-    <g>
-      {arcos ? (
-        <>
-          <ArcoPlano c={a} r={r} a1={ba - th} a2={ba + th} color={AUX} />
-          <ArcoPlano c={b} r={r} a1={bb - th} a2={bb + th} color={AUX} />
-        </>
-      ) : null}
-      {p > 0 ? <ReglaTrazando a={cortes[0]} b={cortes[1]} p={p} ext={ext} color={color} /> : null}
-    </g>
-  );
-}
 
 export function PerpendicularCompas({ block }: { block: BenchBlock }) {
   const [step, setStep] = usePaso();
@@ -619,25 +613,61 @@ export function PerpendicularCompas({ block }: { block: BenchBlock }) {
   );
 }
 
+/**
+ * Mediatriz de `a`–`b` paso a paso: arco desde `a`, arco desde `b` (el compás salta de un extremo al otro con la
+ * misma abertura) y recta por los dos cortes. `p` va de 0 a 1. Si se da `hacia`, la recta se prolonga hasta ese punto.
+ */
+function mediatrizAnim(key: string, a: Pt, b: Pt, r: number, p: number, o: { color?: string; hacia?: Pt; arcos?: boolean } = {}): { nodos: ReactNode[]; comp: ReturnType<typeof poseCompas> | null } {
+  const d = dist(a, b);
+  const th = (Math.acos(d / (2 * r)) * 180) / Math.PI + 12;
+  const ba = angDe(a, b);
+  const bb = angDe(b, a);
+  const m = puntoMedio(a, b);
+  const h = Math.sqrt(r * r - (d / 2) ** 2);
+  const n: Pt = [-(b[1] - a[1]) / d, (b[0] - a[0]) / d];
+  let c0: Pt = [m[0] + n[0] * h, m[1] + n[1] * h];
+  let c1: Pt = [m[0] - n[0] * h, m[1] - n[1] * h];
+  if (o.hacia && (o.hacia[0] - m[0]) * (c1[0] - c0[0]) + (o.hacia[1] - m[1]) * (c1[1] - c0[1]) < 0) [c0, c1] = [c1, c0];
+  const ext = o.hacia ? dist(m, o.hacia) - h + 45 : 24;
+  const tA = tramo(p, 0, 0.28);
+  const tB = tramo(p, 0.3, 0.58);
+  const tR = tramo(p, 0.62, 1);
+  const nodos: ReactNode[] = [];
+  if (o.arcos !== false) {
+    if (tA > 0) nodos.push(<ArcoPlano key={`${key}a`} c={a} r={r} a1={ba - th} a2={ba - th + 2 * th * tA} color={AUX} />);
+    if (tB > 0) nodos.push(<ArcoPlano key={`${key}b`} c={b} r={r} a1={bb - th} a2={bb - th + 2 * th * tB} color={AUX} />);
+  }
+  if (tR > 0) nodos.push(<ReglaTrazando key={`${key}r`} a={c0} b={c1} p={tR} ext={ext} extIni={24} color={o.color ?? INK} />);
+  let comp: ReturnType<typeof poseCompas> | null = null;
+  if (p < 1 && tR <= 0) {
+    if (tB > 0) comp = poseCompas(b, enCirculo(b, r, lerp(bb - th, bb + th, tB)));
+    else if (tA > 0) comp = poseCompas(a, enCirculo(a, r, lerp(ba - th, ba + th, tA)));
+  }
+  return { nodos, comp };
+}
+
 export function ArcoBisecado({ block }: { block: BenchBlock }) {
   const [step, setStep] = usePaso();
-  const p = useProgreso(step, step === 1 || step === 4 ? 4000 : 1);
+  const p = useProgreso(step, step === 1 ? 4800 : step === 4 ? 9000 : 1);
   const nodos: ReactNode[] = [];
+  let comp: ReturnType<typeof poseCompas> | null = null;
   if (step <= 2) {
-    const O: Pt = [250, 300];
-    const R = 220;
-    const A = enCirculo(O, R, 105);
-    const B = enCirculo(O, R, 45);
-    const C = enCirculo(O, R, 75);
-    nodos.push(<ArcoPlano key="arc" c={O} r={R} a1={105} a2={45} color={INK} grosor={1.8} />, <Marca key="a" p={A} />, <Marca key="b" p={B} />, <Txt key="ta" p={[A[0] - 18, A[1] + 14]}>A</Txt>, <Txt key="tb" p={[B[0] + 8, B[1] + 4]}>B</Txt>);
+    const O: Pt = [310, 360];
+    const R = 200;
+    const A = enCirculo(O, R, 115);
+    const B = enCirculo(O, R, 65);
+    const C = enCirculo(O, R, 90);
+    nodos.push(<ArcoPlano key="arc" c={O} r={R} a1={115} a2={65} color={INK} grosor={1.8} />, <Marca key="a" p={A} />, <Marca key="b" p={B} />, <Txt key="ta" p={[A[0] - 18, A[1] + 14]}>A</Txt>, <Txt key="tb" p={[B[0] + 8, B[1] + 14]}>B</Txt>);
     if (step >= 1) {
       nodos.push(<Seg key="ch" a={A} b={B} color={AMBAR} w={2} />);
-      nodos.push(<MediatrizDibujada key="m" a={A} b={B} r={0.62 * dist(A, B)} p={step === 1 ? p : 1} ext={110} color={VERDE} />);
+      const med = mediatrizAnim("m", A, B, 0.62 * dist(A, B), step === 1 ? p : 1, { color: VERDE });
+      nodos.push(...med.nodos);
+      comp = med.comp;
     }
-    if (step >= 2) nodos.push(<Marca key="c" p={C} color={VERDE} r={4.5} />, <Txt key="tc" p={[C[0] + 8, C[1] - 6]} color={VERDE} size={15}>C</Txt>, <Txt key="n" p={[24, 330]} color={VERDE} size={14}>C divide el arco AB en dos partes iguales</Txt>);
+    if (step >= 2) nodos.push(<Marca key="c" p={C} color={VERDE} r={4.5} />, <Txt key="tc" p={[C[0] + 8, C[1] - 8]} color={VERDE} size={15}>C</Txt>, <Txt key="n" p={[24, 330]} color={VERDE} size={14}>C divide el arco AB en dos partes iguales</Txt>);
     nodos.push(<Txt key="tt" p={[24, 34]} color={VERDE} size={15}>División de un arco en dos partes iguales</Txt>);
   } else {
-    const O: Pt = [330, 330];
+    const O: Pt = [385, 335];
     const R = 240;
     const A = enCirculo(O, R, 150);
     const B = enCirculo(O, R, 118);
@@ -645,17 +675,11 @@ export function ArcoBisecado({ block }: { block: BenchBlock }) {
     nodos.push(<Marca key="a" p={A} />, <Marca key="b" p={B} />, <Marca key="c" p={C} />, <Txt key="ta" p={[A[0] - 12, A[1] + 18]}>A</Txt>, <Txt key="tb" p={[B[0] - 16, B[1] - 6]}>B</Txt>, <Txt key="tc" p={[C[0] + 6, C[1] - 6]}>C</Txt>);
     nodos.push(<Seg key="ab" a={A} b={B} color={AMBAR} w={1.6} />, <Seg key="bc" a={B} b={C} color={AMBAR} w={1.6} />);
     if (step >= 4) {
-      const hacia = (key: string, a: Pt, b: Pt, r: number) => {
-        const m = puntoMedio(a, b);
-        const d = dist(m, O);
-        const u: Pt = [(O[0] - m[0]) / d, (O[1] - m[1]) / d];
-        const ini: Pt = [m[0] - u[0] * 40, m[1] - u[1] * 40];
-        const fin: Pt = [O[0] + u[0] * 45, O[1] + u[1] * 45];
-        const t = step === 4 ? p : 1;
-        nodos.push(<MediatrizDibujada key={`${key}a`} a={a} b={b} r={r} p={0} arcos />, <Seg key={`${key}l`} a={ini} b={[ini[0] + (fin[0] - ini[0]) * t, ini[1] + (fin[1] - ini[1]) * t]} color={VERDE} w={2} />);
-      };
-      hacia("n", A, B, 0.7 * dist(A, B));
-      hacia("m", B, C, 0.62 * dist(B, C));
+      // primero la mediatriz de AB y después la de BC; se cortan en el centro del arco
+      const m1 = mediatrizAnim("n", A, B, 0.7 * dist(A, B), step === 4 ? tramo(p, 0, 0.5) : 1, { color: VERDE, hacia: O });
+      const m2 = mediatrizAnim("q", B, C, 0.62 * dist(B, C), step === 4 ? tramo(p, 0.5, 1) : 1, { color: VERDE, hacia: O });
+      nodos.push(...m1.nodos, ...m2.nodos);
+      comp = step === 4 ? (p < 0.5 ? m1.comp : m2.comp) : null;
     }
     if (step >= 5) nodos.push(<Marca key="o" p={O} color={VERDE} r={4.5} />, <Txt key="to" p={[O[0] + 8, O[1] + 18]} color={VERDE} size={15}>O</Txt>, <ArcoPlano key="arc" c={O} r={R} a1={160} a2={68} color={INK} grosor={1.8} />);
     nodos.push(<Txt key="tt" p={[24, 34]} color={VERDE} size={15}>Arco de circunferencia que pasa por tres puntos</Txt>);
@@ -663,26 +687,46 @@ export function ArcoBisecado({ block }: { block: BenchBlock }) {
   return (
     <Hoja scene="arco-bisecado-tres-puntos" block={block} step={step} setStep={setStep} label="Hoja con la división de un arco y el arco por tres puntos" testId="bench-arco-tres">
       {nodos}
+      {comp ? (
+        <g data-testid="bench-compas" pointerEvents="none">
+          <Compas pose={comp.pose} open={comp.open} />
+        </g>
+      ) : null}
     </Hoja>
   );
 }
 
 export function DivisionDos({ block }: { block: BenchBlock }) {
   const [step, setStep] = usePaso();
+  const p = useProgreso(step, [1, 4800, 7600, 10000][step] ?? 1);
   const A: Pt = [90, 200];
   const B: Pt = [530, 200];
   const px = (k: number, n: number): number => A[0] + ((B[0] - A[0]) * k) / n;
   const niveles = step; // 0: segmento; 1: mitades; 2: cuartos; 3: octavos
   const nodos: ReactNode[] = [];
+  let comp: ReturnType<typeof poseCompas> | null = null;
   nodos.push(<Seg key="ab" a={A} b={B} w={2} />, <Marca key="a" p={A} />, <Marca key="b" p={B} />, <Txt key="ta" p={[A[0] - 6, A[1] + 22]}>A</Txt>, <Txt key="tb" p={[B[0] - 4, B[1] + 22]}>B</Txt>);
   for (let n = 1; n <= niveles; n += 1) {
     const total = 2 ** n;
     const color = [AMBAR, AZUL, VERDE][n - 1];
-    for (let k = 1; k < total; k += 2) {
+    const alto = [150, 120, 90][n - 1];
+    const trozo = (B[0] - A[0]) / total;
+    const impares: number[] = [];
+    for (let k = 1; k < total; k += 2) impares.push(k);
+    impares.forEach((k, i) => {
       const x = px(k, total);
-      const alto = [150, 120, 90][n - 1];
-      nodos.push(<Seg key={`m${n}-${k}`} a={[x, 200 - alto]} b={[x, 200 + alto]} color={color} w={1.5} dash="6 4" />, <Marca key={`p${n}-${k}`} p={[x, 200]} color={color} r={3.6} />);
-    }
+      if (n < niveles) {
+        // niveles ya hechos: solo queda su mediatriz
+        nodos.push(<Seg key={`m${n}-${k}`} a={[x, 200 - alto]} b={[x, 200 + alto]} color={color} w={1.5} dash="6 4" />, <Marca key={`p${n}-${k}`} p={[x, 200]} color={color} r={3.6} />);
+        return;
+      }
+      // nivel actual: cada mediatriz se hace con su compás, una detrás de otra
+      const sub = tramo(p, i / impares.length, (i + 1) / impares.length);
+      const med = mediatrizAnim(`m${n}-${k}`, [x - trozo / 2, 200], [x + trozo / 2, 200], 0.55 * trozo, sub, { color });
+      nodos.push(...med.nodos);
+      if (sub > 0.92) nodos.push(<Marca key={`p${n}-${k}`} p={[x, 200]} color={color} r={3.6} />);
+      if (med.comp) comp = med.comp;
+    });
   }
   const etiq = ["", "N: punto medio de AB (mitades)", "L y M: cuartos (mediatrices de AN y NB)", "octavos: de nuevo la mediatriz de cada trozo"][step];
   nodos.push(<Txt key="t" p={[24, 34]} color={VERDE} size={15}>División de un segmento en 2, 4, 8… partes iguales</Txt>);
@@ -690,6 +734,11 @@ export function DivisionDos({ block }: { block: BenchBlock }) {
   return (
     <Hoja scene="division-2n" block={block} step={step} setStep={setStep} label="Hoja con la división de un segmento en 2, 4 y 8 partes iguales con mediatrices" testId="bench-division-2n">
       {nodos}
+      {comp ? (
+        <g data-testid="bench-compas" pointerEvents="none">
+          <Compas pose={(comp as ReturnType<typeof poseCompas>).pose} open={(comp as ReturnType<typeof poseCompas>).open} />
+        </g>
+      ) : null}
     </Hoja>
   );
 }

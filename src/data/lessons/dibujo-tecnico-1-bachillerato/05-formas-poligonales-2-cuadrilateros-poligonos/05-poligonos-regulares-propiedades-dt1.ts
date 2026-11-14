@@ -26,7 +26,7 @@ export const poligonosRegularesPropiedadesDt1Lesson: InteractiveLesson = {
 
     benchTask("apotema-construye", "Traza la apotema", "apotema-practica", [
       { title: "Clava la punta en P", text: "La apotema parte del centro y llega al punto medio de un lado: es su **mediatriz**. Toca el extremo $P$ del lado." },
-      { title: "Abre más de la mitad de PQ", text: "Arrastra la mina hasta una abertura **mayor que la mitad** de $PQ$ y pulsa «Fijar abertura».", fact: "Radio > PQ / 2" },
+      { title: "Abre más de la mitad de PQ", text: "Arrastra la mina hasta una abertura **mayor que la mitad** de $PQ$ y suéltala para fijarla.", fact: "Radio > PQ / 2" },
       { title: "Arco desde P", text: "Arrastra la mina para trazar el arco **por dentro y por fuera** del lado." },
       { title: "Clava la punta en Q", text: "Toca el otro extremo, $Q$, sin cambiar la abertura." },
       { title: "Arco desde Q", text: "Traza el arco que corta al anterior en **dos puntos**." },

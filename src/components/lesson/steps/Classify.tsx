@@ -4,7 +4,9 @@ import { useCallback, useMemo, useState, type DragEvent } from "react";
 import { CheckIcon, XIcon } from "lucide-react";
 import { MathRenderer } from "@/components/lesson/MathRenderer";
 import { useRegisterLessonStepControl } from "@/components/lesson/LessonStepControlContext";
+import { HojaPractica, partesExplicacion } from "@/components/lesson/steps/HojaPractica";
 import { PracticeShell, tallFractions } from "@/components/lesson/steps/PracticeShell";
+import { usePizarra } from "@/components/lesson/slide/SlidePizarra";
 import {
   classifyIsComplete,
   classifyMistakes,
@@ -50,6 +52,7 @@ export function Classify({
   compact = false,
   saved = null,
 }: ClassifyProps) {
+  const pizarra = usePizarra();
   const restored = saved?.kind === "classify" ? saved : null;
   const [assignments, setAssignments] = useState<ClassifyAssignments>(restored?.assignments ?? {});
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -172,6 +175,84 @@ export function Classify({
           </span>
         ) : null}
       </button>
+    );
+  }
+
+  // Prototipo «hoja de libreta» (?pizarra=1): los grupos son columnas dibujadas en la hoja; las tarjetas esperan a la derecha.
+  if (pizarra) {
+    return (
+      <HojaPractica
+        testId="lesson-classify"
+        pregunta={tallFractions(step.question)}
+        consigna={
+          selectedId
+            ? "Ahora toca la columna de la hoja donde va."
+            : pool.length > 0
+              ? "Toca una tarjeta (o arrástrala) y luego su columna en la hoja."
+              : "Todas colocadas. Puedes mover alguna o comprobar."
+        }
+        checked={checked}
+        isCorrect={checked && mistakes.length === 0}
+        control={control}
+        solucion={step.solution}
+        partes={checked ? partesExplicacion({ isCorrect: mistakes.length === 0, explicacion: step.explanation, ayudas: step.help }) : []}
+        lado={
+          <div
+            className={cn(
+              "flex min-h-[4.5rem] flex-wrap content-start gap-2.5 rounded-2xl border-2 border-dashed p-3 transition-colors",
+              pool.length > 0 ? "border-[#3d4f66]" : "border-transparent",
+              selectedId && assignments[selectedId] && "border-[#58c4dd]/60 bg-[#58c4dd]/10",
+            )}
+            onClick={() => selectedId && assignments[selectedId] && place(selectedId, undefined)}
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) => dropOn(event, undefined)}
+            data-testid="classify-pool"
+          >
+            {pool.map(renderChip)}
+          </div>
+        }
+        trabajo={
+          <div className="grid min-h-0 flex-1" style={{ gridTemplateColumns: `repeat(${step.groups.length}, minmax(0, 1fr))` }}>
+            {step.groups.map((group, index) => {
+              const color = groupColor(index);
+              const members = step.items.filter((item) => assignments[item.id] === group.id);
+              const target = Boolean(selectedId) && !locked;
+              return (
+                <div
+                  key={group.id}
+                  role="button"
+                  tabIndex={target ? 0 : -1}
+                  aria-label={`Grupo ${group.label}`}
+                  onClick={() => selectedId && place(selectedId, group.id)}
+                  onKeyDown={(event) => {
+                    if ((event.key === "Enter" || event.key === " ") && selectedId) {
+                      event.preventDefault();
+                      place(selectedId, group.id);
+                    }
+                  }}
+                  onDragOver={(event) => event.preventDefault()}
+                  onDrop={(event) => dropOn(event, group.id)}
+                  style={target ? { backgroundColor: mix(color, 12) } : undefined}
+                  className={cn("flex min-h-0 flex-col gap-3 px-3 transition-colors", index > 0 && "border-l-[3px] border-white/60", target && "cursor-pointer")}
+                  data-testid="classify-group"
+                  data-group-id={group.id}
+                >
+                  <p className="border-b-[3px] pb-2 text-center text-[1.2rem] font-bold" style={{ color, borderColor: color }}>
+                    <MathRenderer text={tallFractions(group.label)} />
+                  </p>
+                  <div className="flex flex-1 flex-wrap content-start justify-center gap-2.5">
+                    {members.length > 0 ? (
+                      members.map(renderChip)
+                    ) : locked ? null : (
+                      <span className="mt-6 text-sm font-medium text-white/35">{target ? "Toca para colocar aquí" : "Suelta aquí"}</span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        }
+      />
     );
   }
 

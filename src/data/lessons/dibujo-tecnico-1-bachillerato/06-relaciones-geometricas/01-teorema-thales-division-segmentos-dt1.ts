@@ -21,7 +21,7 @@ export const teoremaThalesDivisionSegmentosDt1Lesson: InteractiveLesson = {
 
     benchTask("thales-marcas", "Divide AB en tres partes iguales", "thales-practica", [
       { title: "Clava la punta en A", text: "Toca el extremo $A$ para clavar la **punta seca** del compás." },
-      { title: "Abre el compás", text: "Arrastra la mina para elegir una abertura cualquiera y pulsa «Fijar abertura». Cuanto más grande, más lejos llegarán las marcas.", fact: "Una abertura, tres marcas" },
+      { title: "Abre el compás", text: "Arrastra la mina para elegir una abertura cualquiera y suéltala para fijarla. Cuanto más grande, más lejos llegarán las marcas.", fact: "Una abertura, tres marcas" },
       { title: "Marca el punto 1", text: "Arrastra la mina para trazar un arco que **corte la semirrecta**." },
       { title: "Pasa al punto 1", text: "**Sin cambiar la abertura**, toca el punto 1 para clavar allí la punta." },
       { title: "Marca el punto 2", text: "Traza otro arco que corte la semirrecta." },

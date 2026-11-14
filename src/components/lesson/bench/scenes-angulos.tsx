@@ -583,7 +583,7 @@ function accsConstruccion(): Acc[] {
     { k: "marca", paso: 3, p: enCirculo(O, R, 45), color: INK, hasta: 4 },
     { k: "ang", paso: 3, hasta: 3, v: O, a1: 0, a2: 45, r: 80, color: VERDE, texto: "45°" },
     // 22° 30′: bisectriz del ángulo de 45°
-    ...bisecar(4, O, 0, 45, R, VERDE, { len: lado, hastaArcos: 4 }),
+    ...bisecar(4, O, 0, 45, R, VERDE, { len: lado, hastaArcos: 4, hastaRayo: 4 }),
     { k: "ang", paso: 4, hasta: 4, v: O, a1: 0, a2: 22.5, r: 130, color: VERDE, texto: "22° 30′", dr: 18 },
     // 75°: 60° + 15° (la bisectriz de COB = 30°)
     { k: "ir", paso: 5, n: O, m: enCirculo(O, R, 55) },

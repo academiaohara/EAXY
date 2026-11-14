@@ -8,13 +8,6 @@ export const elementosSignosGeometricosDt1Lesson: InteractiveLesson = {
   subtitle: DT1_SUBTITLES[2],
   stage: { theme: "board" },
   steps: [
-    slide("intro", "Cómo estudiar las construcciones", [], bench("dt-como-estudiar", [
-      { title: "Construcciones elementales", text: "Este tema reúne construcciones **sencillas y elementales**, necesarias después en construcciones de mayor dificultad.", fact: "Base de las más difíciles" },
-      { title: "Rapidez y precisión", text: "La **rapidez** y la **precisión** son las dos características principales de un dibujo técnico: a ellas hay que dedicar la mayor atención.", fact: "Rapidez + precisión" },
-      { title: "No se aprenden de memoria", text: "Las construcciones **no se aprenden de memoria**: a partir de los datos y de las propiedades geométricas de cada caso se **razona el problema** y se fija bien **el porqué** de cada operación.", fact: "Razonar el porqué" },
-      { title: "El primer paso", text: "Si se dominan estas construcciones sin consultar apuntes, se ha dado el primer paso seguro en el aprendizaje de este idioma: el dibujo.", fact: "El idioma del dibujo" },
-    ]), "stack"),
-
     slide("el-puntos-lineas", "Punto, recta y línea curva", [], benchParte("elementos-geometricos", 0, [
       { title: "Punto", text: "El **punto** es la intersección de dos rectas. Se designa con **letras mayúsculas** ($A, B, C, \\dots, P, Q, R, \\dots$) o con **números** ($1, 2, 3, \\dots$).", fact: "Mayúsculas o números" },
       { title: "Línea recta", text: "Una **línea recta** es una sucesión de puntos en una misma dirección. Las rectas se designan con **letras minúsculas**: $a, b, c, \\dots, p, q, r, \\dots$", fact: "Minúsculas" },

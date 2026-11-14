@@ -52,7 +52,7 @@ export const ETIQUETAS_CURVAS: Record<string, string> = {
   // los nombres cortos (s2, h1, g3…) chocaban con los de otros temas y se rotulaban con sus etiquetas
   espS1: "", espS2: "", espS3: "", espS4: "", espS5: "", espS6: "", espS7: "",
   helB1: "1'", helB2: "2'", helB3: "3'", helB4: "4'", helB5: "5'", helB6: "6'", helB7: "7'", helB8: "8'",
-  helG1: "1''", helG2: "2''", helG3: "3''", helG4: "4''", helG5: "5''", helG6: "6''", helG7: "7''", helG8: "8''", helG9: "1''",
+  helG1: "1''", helG2: "2''", helG3: "3''", helG4: "4''", helG5: "5''", helG6: "6''", helG7: "7''", helG8: "8''", helG9: "",
   helM2: "", helM3: "", helM4: "", helM5: "", helM6: "", helM7: "", helM8: "",
 };
 

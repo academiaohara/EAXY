@@ -11,6 +11,7 @@ import { DivisibilityGrid } from "@/components/lesson/steps/DivisibilityGrid";
 import { ConceptCard } from "@/components/lesson/steps/ConceptCard";
 import { FillInBlank } from "@/components/lesson/steps/FillInBlank";
 import { FractionPick } from "@/components/lesson/steps/FractionPick";
+import { FractionWork } from "@/components/lesson/steps/FractionWork";
 import { InteractiveToolStepView } from "@/components/lesson/steps/InteractiveToolStep";
 import { BenchTaskStepView } from "@/components/lesson/steps/BenchTaskStep";
 import { NumberLinePick } from "@/components/lesson/steps/NumberLinePick";
@@ -184,6 +185,17 @@ export function InteractiveQuestion({
         disabled={disabled}
         compact={compact}
         saved={savedAttempt?.kind === "fraction_pick" ? savedAttempt : null}
+      />
+    );
+  }
+
+  if (step.type === "fraction_work") {
+    return (
+      <FractionWork
+        step={step}
+        onCheck={onCheck}
+        disabled={disabled}
+        saved={savedAttempt?.kind === "fraction_work" ? savedAttempt : null}
       />
     );
   }

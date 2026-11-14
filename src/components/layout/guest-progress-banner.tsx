@@ -4,7 +4,7 @@ import { CloudOffIcon } from "lucide-react";
 export function GuestProgressBanner() {
   return (
     <div
-      className="flex h-9 items-center justify-center gap-2 border-b border-[#e5d5a2] bg-[#fff4c9]/95 px-4 text-xs text-ink backdrop-blur sm:text-[13px]"
+      className="flex h-9 items-center justify-center gap-2 border-t border-[#e5d5a2] bg-[#fff4c9]/95 px-4 text-xs text-ink backdrop-blur sm:text-[13px]"
       data-testid="guest-progress-banner"
     >
       <CloudOffIcon className="hidden size-3.5 shrink-0 text-[#a56a22] sm:block" aria-hidden />

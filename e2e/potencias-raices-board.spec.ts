@@ -15,7 +15,6 @@ test("tema 2: dos lecciones en pizarra Manim", async ({ page }) => {
   await expect(page.getByTestId("course-topic-view")).toBeVisible({ timeout: 20_000 });
   await expect(page.getByTestId(`lesson-link-${LESSON_POTENCIAS_ID}`)).toBeVisible();
   await expect(page.getByTestId(`lesson-link-${LESSON_RAIZ_ID}`)).toBeVisible();
-  await expect(page.getByTestId("course-topic-quick-access").getByRole("link")).toHaveCount(2);
 
   await page.screenshot({
     path: "/opt/cursor/artifacts/tema2-dos-lecciones.png",

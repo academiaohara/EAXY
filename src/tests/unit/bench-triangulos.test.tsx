@@ -62,7 +62,7 @@ function pantalla(scene: BenchSceneId) {
   const abertura = (c: Pt, r: number) => {
     expect(fase()).toBe("abertura");
     arrastrar(enCirc(c, r, 20));
-    fireEvent.click(screen.getByTestId("bench-fijar"));
+    if (fase() === "abertura") fireEvent.keyDown(svg(), { key: "Enter" }); // al soltar la mina ya queda fijada
   };
   /** Desliza la escuadra con el teclado sobre el cartabón hasta que la perpendicular queda trazada. */
   const perpendicular = () => {

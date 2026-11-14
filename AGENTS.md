@@ -33,6 +33,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - PNG de escenarios: estilo **libro 1.º ESO** (dibujo, no foto), fondo transparente, sin números del ejercicio en la imagen.
 - Flujo: `Assets/` → `public/lesson/<carpeta>/`; detalle, prompts y tamaños en **`docs/lesson-illustrations.md`** (regla Cursor: `.cursor/rules/lesson-illustrations.mdc`).
 
+- **PNG dentro de animaciones**: la escena usa `<Sprite>` (con forma vectorial de reserva) y el encargo se anota en `docs/animaciones-png/<escena>.md`; Codex genera las imágenes leyendo esos `.md`. Formato y estilo: **`docs/animaciones-png/README.md`**.
 
 # EAXY — diapositivas de lección
 

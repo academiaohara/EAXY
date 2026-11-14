@@ -1371,3 +1371,34 @@
 .frac-fig .frac-frame {
   border-color: var(--frac-outline);
 }
+
+/* PROTOTIPO «hoja de libreta» (?pizarra=1): hoja amarilla cuadriculada para las diapositivas y los tests. Las animaciones están
+   pintadas para fondo oscuro, así que se invierten con un filtro (las imágenes se devuelven a su color). La versión definitiva
+   usaría una paleta de tinta propia. */
+.hoja-libreta {
+  background-color: #fdf3ae;
+  background-image:
+    linear-gradient(90deg, transparent 46px, rgba(226, 104, 104, 0.6) 46px, rgba(226, 104, 104, 0.6) 48px, transparent 48px),
+    linear-gradient(rgba(70, 110, 170, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(70, 110, 170, 0.16) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    26px 26px,
+    26px 26px;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 60px rgba(190, 150, 30, 0.14),
+    0 2px 0 #e9dc8c,
+    0 14px 34px rgba(0, 0, 0, 0.4);
+}
+.pizarra-tinta {
+  filter: invert(1) hue-rotate(180deg) saturate(1.5) contrast(1.1);
+}
+.pizarra-tinta img,
+.pizarra-tinta image {
+  filter: invert(1) hue-rotate(180deg);
+}
+.lesson-stage-theme-board .hoja-libreta [data-testid="predict-hoja-porque"] .text-\[\#fc6255\] .katex *,
+.lesson-stage-theme-board .hoja-libreta [data-testid="predict-hoja-porque"] .text-\[\#83c167\] .katex * {
+  color: inherit !important;
+}

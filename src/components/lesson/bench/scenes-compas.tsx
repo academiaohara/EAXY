@@ -3,6 +3,7 @@
 import { useContext, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { ESCUADRA_L, angDe, clamp, dir, dist, dot, enCirculo, interseccionCirculos, puntoMedio, type Pt } from "./geometry";
 import { BenchDefs, Cartabon, Compas, Desk, Escuadra, Regla, Transportador, poseCompas } from "./instruments";
+import { ANCHO_ESTADO_COMPAS, EstadoCompas } from "./estado-compas";
 import { geoDesliza, type DatosDesliza } from "./escuadra-perpendicular";
 import { CompasSobreForma, FormaTrazo, type FormaFinal } from "./formas-finales";
 import { InstrumentosParalela, planParalela, type OpcionesParalela } from "./paralela-plan";
@@ -61,13 +62,13 @@ export function useProgreso(clave: string | number, ms: number) {
 }
 
 /** Arco que se va dibujando de `a1` hacia `a2` según `t` (0–1). */
-export function ArcoAnim({ c, r, a1, a2, t }: { c: Pt; r: number; a1: number; a2: number; t: number }) {
+export function ArcoAnim({ c, r, a1, a2, t, grosor, color }: { c: Pt; r: number; a1: number; a2: number; t: number; grosor?: number; color?: string }) {
   if (t <= 0) return null;
-  return <ArcoPlano c={c} r={r} a1={a1} a2={a1 + (a2 - a1) * t} />;
+  return <ArcoPlano c={c} r={r} a1={a1} a2={a1 + (a2 - a1) * t} grosor={grosor} color={color} />;
 }
 
 /** La regla entra, el lápiz traza la recta por `a` y `b` y la regla se retira. `p` va de 0 a 1. */
-export function ReglaTrazando({ a, b, p, ext = 40, color = INK, testId, w = 1.5 }: { a: Pt; b: Pt; p: number; ext?: number; color?: string; testId?: string; w?: number }) {
+export function ReglaTrazando({ a, b, p, ext = 40, extIni = ext, color = INK, testId, w = 1.5 }: { a: Pt; b: Pt; p: number; ext?: number; /** Cuánto se prolonga el trazo antes de `a` (0: la recta empieza en `a`, como una semirrecta). */ extIni?: number; color?: string; testId?: string; w?: number }) {
   const L = 300;
   const ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
   const rd = (ang * Math.PI) / 180;
@@ -78,7 +79,7 @@ export function ReglaTrazando({ a, b, p, ext = 40, color = INK, testId, w = 1.5 
   const entra = tramo(p, 0, 0.3);
   const traza = tramo(p, 0.3, 0.85);
   const sale = tramo(p, 0.85, 1);
-  const ini: Pt = [a[0] - dir[0] * ext, a[1] - dir[1] * ext];
+  const ini: Pt = [a[0] - dir[0] * extIni, a[1] - dir[1] * extIni];
   const fin: Pt = [b[0] + dir[0] * ext, b[1] + dir[1] * ext];
   const hasta = lerpP(ini, fin, traza);
   const desp = (1 - entra) * 70;
@@ -151,7 +152,7 @@ export function animParalelaCompas(q0: Pt, q1: Pt, n: Pt, r: number, p: number) 
  * desliza rígidamente por él hasta que su borde de dibujo pasa por `P` y el lápiz traza `linea`. La colocación de los
  * instrumentos la planifica `planParalela`. `p` va de 0 a 1.
  */
-export function animParaleloEscuadra(a: Pt, b: Pt, P: Pt, linea: [Pt, Pt], p: number, color = "#1f78b4", modo: "cateto" | "hipotenusa" = "cateto", importantes?: Pt[]) {
+export function animParaleloEscuadra(a: Pt, b: Pt, P: Pt, linea: [Pt, Pt], p: number, color = "#1f78b4", modo: "cateto" | "hipotenusa" = "cateto", importantes?: Pt[], todos?: { marcas: Pt[]; trazos: [Pt, Pt][]; k: number }) {
   const opacidad = tramo(p, 0, 0.14) * (1 - tramo(p, 0.9, 1));
   const trazo = tramo(p, 0.7, 0.9);
   const fin: Pt = [lerp(linea[0][0], linea[1][0], trazo), lerp(linea[0][1], linea[1][1], trazo)];
@@ -162,8 +163,9 @@ export function animParaleloEscuadra(a: Pt, b: Pt, P: Pt, linea: [Pt, Pt], p: nu
   );
   const trazoNodo = trazo > 0 ? <line x1={linea[0][0]} y1={linea[0][1]} x2={fin[0]} y2={fin[1]} stroke={color} strokeWidth="1.6" strokeDasharray="7 5" strokeLinecap="round" /> : null;
   if (modo === "hipotenusa") return { nodos: animHipotenusa(a, b, P, suave, opacidad, trazo, guia, trazoNodo), listo: p >= 0.9 };
-  const plan = planParalela(a, b, [P], { importantes, trazos: [linea] });
-  const s = plan.sps[0] * suave;
+  // con varias paralelas, la colocación se planifica para todas a la vez: así el cartabón queda fijo y la escuadra sobre la recta dibujada
+  const plan = todos ? planParalela(a, b, todos.marcas, { importantes, trazos: todos.trazos }) : planParalela(a, b, [P], { importantes, trazos: [linea] });
+  const s = plan.sps[todos ? todos.k : 0] * suave;
   const [f0, f1] = plan.filo(s);
   const d: Pt = [f1[0] - f0[0], f1[1] - f0[1]];
   const l = Math.hypot(d[0], d[1]);
@@ -387,7 +389,6 @@ export function BisectrizCompas({ block }: { block: BenchBlock }) {
   else if (step === 2) comp = poseCompas(Qp, enCirculo(Qp, r2, lerp(aTQ + S, aTQ - S, tQ)));
 
   const pb = step === 3 ? p : 1;
-  const hastaBorde = lerpP(T, bis, tramo(pb, 0.3, 0.85));
 
   return (
     <BenchShell scene="bisectriz-compas" notes={block.notes} step={step} setStep={setStep} label="Hoja con un ángulo y la construcción de su bisectriz con compás">
@@ -411,9 +412,8 @@ export function BisectrizCompas({ block }: { block: BenchBlock }) {
         ) : null}
         {step >= 3 ? (
           <g data-testid="bench-bisectriz-recta">
-            <ReglaTrazando a={V} b={T} p={pb} ext={0} color={VERDE} />
-            {/* la recta sigue hasta el borde del dibujo */}
-            <line x1={T[0]} y1={T[1]} x2={hastaBorde[0]} y2={hastaBorde[1]} stroke={VERDE} strokeWidth="1.5" strokeLinecap="round" />
+            {/* una sola semirrecta desde V, pasando por T, hasta el borde del dibujo */}
+            <ReglaTrazando a={V} b={bis} p={pb} ext={0} extIni={0} color={VERDE} />
             <g opacity={tramo(pb, 0.85, 1)}>
               <Arco v={V} a1={0} a2={-alfa / 2} r={74} color={AMBAR} text={mitad} textSize={14} dr={16} />
               <Arco v={V} a1={-alfa / 2} a2={-alfa} r={96} color={AZUL} text={mitad} textSize={14} dr={16} />
@@ -438,6 +438,18 @@ export function BisectrizCompas({ block }: { block: BenchBlock }) {
 /** `angulo`: marcar un ángulo con el transportador arrastrando el segundo lado hasta su valor. */
 /** `medida`: tomar con el compás la distancia entre dos puntos (punta en uno, mina en el otro). */
 /** `punto`: tocar un punto concreto de la construcción (solo vale el correcto). */
+/** Prolongación (antes y después de `a`–`b`) del trazo de la regla; llega hasta `hastaTrazo` si la construcción lo pide. */
+function extTrazoDe(def: Def, a: Pt, b: Pt): { e0: number; e1: number } {
+  const base = def.extTrazo ?? 40;
+  const h = def.hastaTrazo?.(a, b);
+  if (!h) return { e0: base, e1: base };
+  const d = dist(a, b) || 1;
+  const t = ((h[0] - a[0]) * (b[0] - a[0]) + (h[1] - a[1]) * (b[1] - a[1])) / d;
+  if (t > d) return { e0: base, e1: t - d + base };
+  if (t < 0) return { e0: -t + base, e1: base };
+  return { e0: base, e1: base };
+}
+
 export type Tipo = "centro" | "abertura" | "medida" | "arco" | "regla" | "angulo" | "punto" | "auto" | "trazo" | "escuadra" | "perpendicular";
 
 export type Est = {
@@ -448,7 +460,8 @@ export type Est = {
   /** Ángulo de la mina respecto de la dirección de referencia del arco en curso. */
   rho: number;
   /** Tramo de ángulos ya trazado en cada arco. */
-  cub: ({ lo: number; hi: number } | null)[];
+  /** Tramo recorrido de cada arco; `u` es el ángulo acumulado sin saltos (para circunferencias completas en cualquier sentido). */
+  cub: ({ lo: number; hi: number; u?: number } | null)[];
   clics: Pt[];
   /** Puntos tocados en una fase `medida`. */
   medida: Pt[];
@@ -528,6 +541,12 @@ export type Def = {
   autoFormas?: () => FormaFinal[];
   /** Cuánto se prolonga la recta de la regla más allá de los puntos tocados (28 por defecto). */
   extRegla?: number;
+  /** Punto hasta el que debe llegar (y pasar) la recta trazada por `a`–`b` en las fases `trazo`. */
+  hastaTrazo?: (a: Pt, b: Pt) => Pt | null;
+  /** Recta de la regla fina y gris (construcción auxiliar), como las demás líneas 2H. */
+  reglaFina?: boolean;
+  /** Dibujo que va por encima de las rectas de la regla (p. ej. el resultado en color); `t` (0–1) anima su aparición al terminar. */
+  encima?: (est: Est, t: number) => ReactNode;
   /** Texto de progreso bajo el paso (por ejemplo, «Lados trazados: 1 de 3»). */
   progreso?: (est: Est) => string | null;
   /** Radio de ajuste de los toques de `punto` y `regla` (14 por defecto). */
@@ -595,6 +614,8 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
   const svgRef = useRef<SVGSVGElement>(null);
   const temporizador = useRef<number | null>(null);
   const dragEsc = useRef<{ inicio: Pt; esc0: number } | null>(null);
+  /** Hay un arrastre en curso (no depende del render: un toque muy corto también cuenta). */
+  const arrastrando = useRef(false);
 
   const hecha = est.fase >= fases.length;
   const tipo = hecha ? undefined : fases[est.fase];
@@ -753,6 +774,7 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
     }
     (ev.currentTarget as Element).setPointerCapture?.(ev.pointerId);
     if (tipo === "escuadra" || tipo === "perpendicular") dragEsc.current = { inicio: p, esc0: est.esc };
+    arrastrando.current = true;
     setAgarrada(true);
   };
 
@@ -805,10 +827,23 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
       if (!cfg) return;
       const rho = rhoDe(cfg, p);
       const cub = [...est.cub];
-      const c0 = cub[n] ?? { lo: rho, hi: rho };
-      cub[n] = { lo: Math.min(c0.lo, rho), hi: Math.max(c0.hi, rho) };
+      const completa = cfg.req[1] - cfg.req[0] >= 340;
+      let hecho: boolean;
+      if (completa) {
+        // circunferencia entera: se acumula el giro sin saltos para que valga en sentido horario y antihorario
+        const c0 = cub[n];
+        const u = c0 ? (c0.u ?? est.rho) + norm180(rho - est.rho) : rho;
+        const lo = Math.min(c0?.lo ?? u, u);
+        const hi = Math.max(c0?.hi ?? u, u);
+        cub[n] = { lo, hi, u };
+        hecho = hi - lo >= cfg.req[1] - cfg.req[0];
+      } else {
+        const c0 = cub[n] ?? { lo: rho, hi: rho };
+        cub[n] = { lo: Math.min(c0.lo, rho), hi: Math.max(c0.hi, rho) };
+        hecho = cub[n]!.lo <= cfg.req[0] && cub[n]!.hi >= cfg.req[1];
+      }
       const nuevo = { ...est, rho, cub };
-      if (cub[n]!.lo <= cfg.req[0] && cub[n]!.hi >= cfg.req[1]) {
+      if (hecho) {
         setAgarrada(false);
         avanzar(nuevo);
       } else setEst(nuevo);
@@ -831,7 +866,14 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
     else if (est.esc > 6) fallar("Todavía no llega: sigue deslizando el instrumento hasta el punto marcado.");
   };
   const onUp = () => {
+    const estabaAgarrada = arrastrando.current;
+    arrastrando.current = false;
     setAgarrada(false);
+    // la abertura se fija al soltar la mina (si no sirve, avisa y se puede seguir ajustando)
+    if (tipo === "abertura") {
+      if (estabaAgarrada) fijar();
+      return;
+    }
     if (tipo === "perpendicular") {
       const estaba = dragEsc.current !== null;
       dragEsc.current = null;
@@ -907,6 +949,11 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
       return;
     }
     if (tipo !== "abertura" || bloqueada) return;
+    if (ev.key === "Enter" || ev.key === " ") {
+      fijar();
+      ev.preventDefault();
+      return;
+    }
     const aIdx = cuentaAb(fases, est.fase);
     const [rMin, rMax] = def.radioLim(aIdx);
     const paso = ev.shiftKey ? 12 : 4;
@@ -930,7 +977,9 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
     const cfg = cfgDe(n, radioDe(n));
     if (!cfg) return null;
     const suave = !def.principales?.includes(n) && (hecha || n < arcosResueltos);
-    return <ArcoPlano key={n} c={cfg.centro} r={radioDe(n)} a1={cfg.base + cfg.signo * cub.lo} a2={cfg.base + cfg.signo * cub.hi} grosor={suave ? 0.9 : 1.3} color={suave ? "#8f98a3" : INK} />;
+    // una circunferencia completa se cierra del todo al terminar de recorrerla
+    const cerrada = cfg.req[1] - cfg.req[0] >= 340 && cub.hi - cub.lo >= cfg.req[1] - cfg.req[0];
+    return <ArcoPlano key={n} c={cfg.centro} r={radioDe(n)} a1={cerrada ? 0 : cfg.base + cfg.signo * cub.lo} a2={cerrada ? 360 : cfg.base + cfg.signo * cub.hi} grosor={suave ? 0.9 : 1.3} color={suave ? "#8f98a3" : INK} />;
   });
 
   let compas: ReactNode = null;
@@ -959,7 +1008,10 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
   const nSegRegla = def.sinRegla ? 0 : def.cadena ? Math.max(0, est.clics.length - 1) : parejas;
   const pRegla = useProgreso((def.cadena ? est.clics.length > 1 : parejas > 0) ? `regla-${est.clics.length}` : "no", 1200);
   const pTrazo = useProgreso(est.trazos.length > 0 ? `trazo-${est.trazos.length}` : "no", 1200);
+  // la regla termina su trazo antes de que salgan la escuadra y el cartabón
+  const reglaOcupada = (nSegRegla > 0 && pRegla < 1) || (est.trazos.length > 0 && pTrazo < 1);
   const pAuto = useProgreso(tipo === "auto" ? "auto" : "no", Math.max(msAuto, 1));
+  const pEncima = useProgreso(def.encima && hecha ? "encima" : "no", 2200);
 
   const nota = Math.min(est.fase, fases.length - 1);
 
@@ -994,7 +1046,7 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
   })();
   const TEXTO_PISTA: Record<string, string> = {
     centro: "toca uno de los puntos resaltados para clavar la punta.",
-    abertura: "arrastra la mina hasta la abertura que pide el paso y pulsa «Fijar abertura».",
+    abertura: "arrastra la mina hasta la abertura que pide el paso y suéltala para fijarla.",
     medida: "toca los dos puntos resaltados, uno tras otro.",
     arco: "arrastra la mina siguiendo el trazo punteado.",
     punto: "toca el punto resaltado.",
@@ -1006,7 +1058,7 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
   };
   const TEXTO_ACCION: Record<string, string> = {
     centro: "toca el punto donde clavar el compás",
-    abertura: "arrastra la mina y pulsa «Fijar abertura»",
+    abertura: "arrastra la mina y suéltala para fijarla",
     medida: "toca dos puntos para tomar la medida",
     arco: "arrastra la mina para trazar el arco",
     punto: "toca el punto que has encontrado",
@@ -1028,16 +1080,6 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
         <p className="text-sm font-semibold text-[#ffd866]" data-testid="bench-pista-texto">
           Pista: {TEXTO_PISTA[tipo]}
         </p>
-      ) : null}
-      {tipo === "abertura" && !bloqueada ? (
-        <button
-          type="button"
-          onClick={fijar}
-          data-testid="bench-fijar"
-          className={`self-start rounded-lg border border-[color:var(--stage-border,#3d4f66)] px-4 py-2 text-sm font-semibold text-[color:var(--stage-ink,#fff)] hover:bg-white/10 ${guiada ? "animate-pulse border-[#ffd866]" : ""}`}
-        >
-          Fijar abertura
-        </button>
       ) : null}
       {def.progreso?.(est) && !bloqueada ? (
         <p className="text-sm font-semibold text-[color:var(--stage-muted,#b8c2d0)]" data-testid="bench-progreso">
@@ -1078,7 +1120,11 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
         onPointerMove={onMove}
         onPointerLeave={() => setHover(null)}
         onPointerUp={onUp}
-        onPointerCancel={onUp}
+        onPointerCancel={() => {
+          if (tipo !== "abertura") return onUp();
+          arrastrando.current = false;
+          setAgarrada(false);
+        }}
         onKeyDown={onKey}
         style={{ cursor: bloqueada || hecha ? "default" : tipo === "abertura" || tipo === "arco" || tipo === "angulo" || tipo === "escuadra" || tipo === "perpendicular" ? (agarrada ? "grabbing" : "grab") : "crosshair", outline: "none" }}
         data-testid="bench-practica"
@@ -1114,7 +1160,7 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
           );
         })() : null}
         {Array.from({ length: nSegRegla }, (_, i) => (
-          <ReglaTrazando key={i} a={def.cadena ? est.clics[i] : est.clics[2 * i]} b={def.cadena ? est.clics[i + 1] : est.clics[2 * i + 1]} p={i === nSegRegla - 1 ? pRegla : 1} ext={def.extRegla ?? 28} testId={i === nSegRegla - 1 ? "bench-regla-trazo" : undefined} />
+          <ReglaTrazando key={i} a={def.cadena ? est.clics[i] : est.clics[2 * i]} b={def.cadena ? est.clics[i + 1] : est.clics[2 * i + 1]} p={i === nSegRegla - 1 ? pRegla : 1} ext={def.extRegla ?? 28} color={def.reglaFina ? "#6b7480" : INK} w={def.reglaFina ? 1.1 : 1.5} testId={i === nSegRegla - 1 ? "bench-regla-trazo" : undefined} />
         ))}
         {def.autoLados && (tipo === "auto" || hecha)
           ? def.autoLados(est).map(([a, b], i, todos) => (
@@ -1132,11 +1178,12 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
               );
             })
           : null}
+        {def.encima ? def.encima(est, hecha ? tramo(pEncima, 0.55, 1) : 0) : null}
         {est.trazos.map(([a, b], i) =>
           (def.ocultarTrazos?.(est) ?? []).includes(i) ? null : TRAZOS_DIRECTOS.has(est.trazos[i]) ? (
-            <line key={`t${i}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={def.trazoFino ? "#6b7480" : INK} strokeWidth={def.trazoFino ? 1.1 : 1.5} strokeLinecap="round" data-testid="bench-trazo-aux" />
+            <line key={`t${i}`} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={def.trazoFino ? "#9aa3ae" : INK} strokeWidth={def.trazoFino ? 0.9 : 1.5} strokeLinecap="round" data-testid="bench-trazo-aux" />
           ) : (
-            <ReglaTrazando key={`t${i}`} a={a} b={b} p={i === est.trazos.length - 1 ? pTrazo : 1} ext={def.extTrazo ?? 40} color={def.trazoFino ? "#6b7480" : INK} w={def.trazoFino ? 1.1 : 1.5} testId="bench-trazo-aux" />
+            <ReglaTrazando key={`t${i}`} a={a} b={b} p={i === est.trazos.length - 1 ? pTrazo : 1} ext={extTrazoDe(def, a, b).e1} extIni={extTrazoDe(def, a, b).e0} color={def.trazoFino ? "#9aa3ae" : INK} w={def.trazoFino ? 0.9 : 1.5} testId="bench-trazo-aux" />
           ),
         )}
         {(() => {
@@ -1187,12 +1234,12 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
             })()}
           </g>
         ) : null}
-        {tipo === "escuadra" && prep ? (
+        {tipo === "escuadra" && prep && !reglaOcupada ? (
           <g data-testid="bench-instrumentos" pointerEvents="none">
             <InstrumentosParalela plan={prep.plan} s={est.esc} />
           </g>
         ) : null}
-        {tipo === "escuadra" && filoEsc && objetivoEsc !== null && datosEsc ? (
+        {tipo === "escuadra" && !reglaOcupada && filoEsc && objetivoEsc !== null && datosEsc ? (
           <g pointerEvents="none" data-testid="bench-filo">
             {(() => {
               const d: Pt = [filoEsc[1][0] - filoEsc[0][0], filoEsc[1][1] - filoEsc[0][1]];
@@ -1221,6 +1268,14 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
           </g>
         ))}
         {compas}
+        {fases.some((f) => f === "centro" || f === "abertura" || f === "medida" || f === "arco") ? (
+          <EstadoCompas
+            x={vista.sheet.x + vista.sheet.w - ANCHO_ESTADO_COMPAS - 10}
+            y={vista.sheet.y + 10}
+            estado={bloqueada || hecha ? null : tipo === "centro" ? "pinchando" : tipo === "abertura" || tipo === "medida" ? "abriendo" : tipo === "arco" ? "dibujando" : null}
+            activo={agarrada}
+          />
+        ) : null}
       </svg>
     </BenchShell>
   );
@@ -1342,7 +1397,7 @@ const defMediatriz: Def = {
     const t = Math.max(th, 20) + 6;
     return { centro: c, base: angDe(c, otro), signo: 1, rhoMin: -100, rhoMax: 100, req: [-t, t] };
   },
-  validarAbertura: (_est, _a, r) => (r <= MAB / 2 + 4 ? "Con esa abertura los arcos no llegarían a cortarse: debe ser mayor que la mitad de AB. Ábrela más y vuelve a fijarla." : null),
+  validarAbertura: (_est, _a, r) => (r <= MAB / 2 + 4 ? "Con esa abertura los arcos no llegarían a cortarse: debe ser mayor que la mitad de AB. Ábrela más y vuelve a soltarla." : null),
   cortes: (est) => {
     const r = est.radios[0];
     return r !== undefined && r > MAB / 2 + 0.5 ? (interseccionCirculos(MA, r, MB, r) as [Pt, Pt]) : [];
@@ -1405,7 +1460,7 @@ function defBisectriz(alfa: number): Def {
     validarAbertura: (est, a, r) => {
       if (a === 0) return null;
       const [P, Q] = lado(est.radios[0] ?? 90);
-      return r <= dist(P, Q) / 2 + 5 ? "Con esa abertura los arcos desde P y desde Q no llegarían a cortarse: debe ser mayor que la mitad de PQ. Ábrela más y vuelve a fijarla." : null;
+      return r <= dist(P, Q) / 2 + 5 ? "Con esa abertura los arcos desde P y desde Q no llegarían a cortarse: debe ser mayor que la mitad de PQ. Ábrela más y vuelve a soltarla." : null;
     },
     radioLim: (a) => (a === 0 ? [50, 170] : [30, 200]),
     radioIni: (a, est) => {
@@ -1498,7 +1553,6 @@ export function TrasladarAnguloCompas({ block }: { block: BenchBlock }) {
   const tQ2 = step === 3 ? p : step > 3 ? 1 : 0;
   const pb = step === 4 ? p : 1;
   const lejos = enCirculo(TV2, 200, alfa);
-  const hastaBorde = lerpP(Q2, lejos, tramo(pb, 0.3, 0.85));
 
   let comp: ReturnType<typeof poseCompas> | null = null;
   if (step === 0) comp = poseCompas(TV1, enCirculo(TV1, r0, lerp(-6, alfa + 6, tV)));
@@ -1528,8 +1582,7 @@ export function TrasladarAnguloCompas({ block }: { block: BenchBlock }) {
         ) : null}
         {step >= 4 ? (
           <g data-testid="bench-trasladado">
-            <ReglaTrazando a={TV2} b={Q2} p={pb} ext={0} color={VERDE} />
-            <line x1={Q2[0]} y1={Q2[1]} x2={hastaBorde[0]} y2={hastaBorde[1]} stroke={VERDE} strokeWidth="1.5" strokeLinecap="round" />
+            <ReglaTrazando a={TV2} b={lejos} p={pb} ext={0} extIni={0} color={VERDE} />
             <g opacity={tramo(pb, 0.85, 1)}>
               <Arco v={TV1} a1={0} a2={-alfa} r={52} color={AMBAR} text={mitad} textSize={14} dr={16} />
               <Arco v={TV2} a1={0} a2={-alfa} r={52} color={AMBAR} text={mitad} textSize={14} dr={16} />

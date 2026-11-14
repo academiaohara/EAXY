@@ -24,7 +24,7 @@ export const paralelaCompasDt1Lesson: InteractiveLesson = {
 
     benchTask("paralelo-compas", "Traza la paralela con el compás", "paralelo-compas-practica", [
       { title: "Clava la punta en P", text: "Toca el punto $P$." },
-      { title: "Abre el compás", text: "Arrastra la mina hasta una abertura **mayor que la distancia de $P$ a la recta** y pulsa «Fijar abertura».", fact: "Radio arbitrario" },
+      { title: "Abre el compás", text: "Arrastra la mina hasta una abertura **mayor que la distancia de $P$ a la recta** y suéltala para fijarla.", fact: "Radio arbitrario" },
       { title: "Primer arco", text: "Traza un arco que **corte a la recta $t$** y llegue a la altura de $P$, hacia la derecha." },
       { title: "Marca N", text: "Toca el corte del arco con $t$: es el punto $N$." },
       { title: "Clava la punta en N", text: "Toca $N$, sin cambiar la abertura." },

@@ -137,7 +137,7 @@ const defTangentes: Def = {
     const fi = Math.abs(angDe(TM, T_ARRIBA) - 180);
     return { centro: c, base: 180, signo: 1, rhoMin: -180, rhoMax: 180, req: [-(fi + 10), fi + 10] };
   },
-  validarAbertura: (_est, _a, r) => (r <= dist(TO, TP) / 2 + 4 ? "Con esa abertura los arcos no llegarían a cortarse: debe ser mayor que la mitad de OP. Ábrela más y vuelve a fijarla." : null),
+  validarAbertura: (_est, _a, r) => (r <= dist(TO, TP) / 2 + 4 ? "Con esa abertura los arcos no llegarían a cortarse: debe ser mayor que la mitad de OP. Ábrela más y vuelve a soltarla." : null),
   cortes: (est) => {
     if (est.fase === 5) {
       const r = est.radios[0];

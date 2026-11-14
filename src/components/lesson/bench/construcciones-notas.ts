@@ -1,20 +1,44 @@
-import { CONSTRUCCIONES, etiqueta, fasesPractica, instrumentoAngulo, type Construccion, type ConstruccionId, type Nota, type Op } from "./construcciones-datos";
+import { CONSTRUCCIONES, etiqueta, fasesPractica, instrumentoAngulo, medirRepetido, type Construccion, type ConstruccionId, type Nota, type Op } from "./construcciones-datos";
 
 /**
  * Textos de las construcciones del tema 5: un texto por paso de la animación y uno por fase de la práctica, generados a
  * partir de las operaciones para que explicación y ejercicio cuenten siempre la misma construcción.
  */
-const L = (p: string) => (etiqueta(p) ? `$${etiqueta(p)}$` : "el punto");
+/** Construcción cuyas notas se están generando (para describir los puntos sin nombre por su origen). */
+let ctx: Construccion | null = null;
+
+/** Cómo llamar a un punto sin rótulo: por de dónde sale (corte de arcos, de una recta…). */
+function desc(c: Construccion, p: string): string {
+  const j = c.ops.findIndex((o) => o.k === "marca" && !o.sim && o.p === p);
+  if (j >= 0) {
+    if ((c.ops[j] as Extract<Op, { k: "marca" }>).libre) return "el punto elegido";
+    let k = j - 1;
+    while (k >= 0 && c.ops[k].k === "marca") k -= 1;
+    const prev = c.ops[k]?.k;
+    if (prev === "arco" || prev === "circulo") return "el corte de los arcos";
+    if (prev === "recta") return "el corte de la recta";
+    if (prev === "perp") return "el corte de la perpendicular";
+    return "el punto marcado";
+  }
+  if (c.ops.some((o) => o.k === "paralelas" && o.cortes.includes(p))) return "el corte de la paralela";
+  return "el punto marcado";
+}
+const L = (p: string) => (etiqueta(p) ? `$${etiqueta(p)}$` : ctx ? desc(ctx, p) : "el punto");
+/** Nombre de una medida entre dos puntos (vacío si alguno no tiene rótulo). */
+const medidaDe = (a: string, b: string) => (etiqueta(a) && etiqueta(b) ? `${etiqueta(a)}${etiqueta(b)}` : "");
 /** Nombre de un punto en un título (los puntos de la recta auxiliar no llevan rótulo). */
 const tit = (p: string) => etiqueta(p) || "la última marca";
 const seg = (a: string, b: string) => `$${etiqueta(a)}${etiqueta(b)}$`;
 
-/** Puntos que se marcan justo después de la operación `i` (las marcas que la siguen). */
-function marcasTras(c: Construccion, i: number): string[] {
-  const out: string[] = [];
+/** Puntos que se marcan justo después de la operación `i`: los nombrados, los elegidos a voluntad y los sin nombre. */
+function marcasTras(c: Construccion, i: number): { nombrados: string[]; libres: number; otros: number } {
+  const out = { nombrados: [] as string[], libres: 0, otros: 0 };
   for (let j = i + 1; j < c.ops.length && c.ops[j].k === "marca"; j += 1) {
     const m = c.ops[j] as Extract<Op, { k: "marca" }>;
-    if (!m.sim) out.push(m.p);
+    if (m.sim) continue;
+    if (m.libre) out.libres += 1;
+    else if (etiqueta(m.p)) out.nombrados.push(m.p);
+    else out.otros += 1;
   }
   return out;
 }
@@ -22,13 +46,16 @@ function marcasTras(c: Construccion, i: number): string[] {
 const esDato = (c: Construccion, p: string) => c.datos.some((d) => d.a === p || d.b === p || d.mitad === p);
 
 function notaOp(c: Construccion, o: Op, i: number): Nota {
-  const marcas = marcasTras(c, i);
-  const donde = marcas.length === 1 ? ` Donde corta está el punto ${L(marcas[0])}.` : marcas.length > 1 ? ` Donde cortan están los puntos ${marcas.map(L).join(" y ")}.` : "";
+  const { nombrados: marcas, libres, otros } = marcasTras(c, i);
+  const donde =
+    (marcas.length === 1 ? ` Donde corta está el punto ${L(marcas[0])}.` : marcas.length > 1 ? ` Donde cortan están los puntos ${marcas.map((q) => L(q)).join(" y ")}.` : otros === 1 ? " Donde corta se marca un punto." : otros > 1 ? ` Donde cortan se marcan ${otros} puntos.` : "") +
+    (marcas.length > 0 && otros > 0 ? " Se marcan también otros puntos de corte sin nombre." : "") +
+    (libres > 0 ? ` Sobre ella se ${libres === 1 ? "elige, a voluntad, un punto" : `eligen, a voluntad, ${libres} puntos`}.` : "");
   switch (o.k) {
     case "medir": {
       const dato = c.datos.find((d) => d.a === o.de || d.b === o.de || d.a === o.a || d.b === o.a);
-      const que = dato ? `la medida del segmento $${dato.nombre}$` : `la distancia ${seg(o.de, o.a)}`;
-      return { title: dato ? `Se toma la medida ${dato.nombre}` : `Se toma la medida ${etiqueta(o.de)}${etiqueta(o.a)}`, text: `Se abre el compás hasta que la punta seca esté en ${L(o.de)} y la mina en ${L(o.a)}: así se toma ${que}.`, fact: `Abertura = ${etiqueta(o.de)}${etiqueta(o.a)}` };
+      const que = dato ? `la medida del segmento $${dato.nombre}$` : (medidaDe(o.de, o.a) ? `la distancia ${seg(o.de, o.a)}` : "la distancia entre esos dos puntos");
+      return { title: dato ? `Se toma la medida ${dato.nombre}` : `Se toma la medida${medidaDe(o.de, o.a) ? ` ${medidaDe(o.de, o.a)}` : ""}`, text: `Se abre el compás hasta que la punta seca esté en ${L(o.de)} y la mina en ${L(o.a)}: así se toma ${que}.`, fact: medidaDe(o.de, o.a) ? `Abertura = ${medidaDe(o.de, o.a)}` : "Abertura tomada" };
     }
     case "arco":
       return { title: `Arco con centro en ${tit(o.c)}`, text: `Se clava la punta seca en ${L(o.c)} y, sin cambiar la abertura, se traza un arco hacia ${esDato(c, o.hacia) ? "el segmento" : L(o.hacia)}.${donde}` };
@@ -37,9 +64,9 @@ function notaOp(c: Construccion, o: Op, i: number): Nota {
     case "marca":
       return { title: etiqueta(o.p) ? `Punto ${etiqueta(o.p)}` : "Marca del corte", text: `Se marca el punto ${L(o.p)}.` };
     case "recta":
-      return { title: `Recta por ${etiqueta(o.a)} y ${etiqueta(o.b)}`, text: `Se apoya la regla en ${L(o.a)} y ${L(o.b)} y se traza la recta.${o.limpia ? " Se borran los arcos auxiliares y queda solo la recta." : ""}${donde}` };
+      return { title: `Recta por ${tit(o.a)} y ${tit(o.b)}`, text: `Se apoya la regla en ${L(o.a)} y ${L(o.b)} y se traza la recta.${o.limpia ? " Se borran los arcos auxiliares y queda solo la recta." : ""}${donde}` };
     case "perp":
-      return { title: `Perpendicular por ${etiqueta(o.punto)}`, text: `Con la escuadra apoyada por un cateto en la recta (y el cartabón de guía, si hace falta) se desliza hasta que su otro cateto pasa por ${L(o.punto)}. Se traza la perpendicular.${donde}`, fact: "90°" };
+      return { title: `Perpendicular por ${tit(o.punto)}`, text: `Con la escuadra apoyada por un cateto en la recta (y el cartabón de guía, si hace falta) se desliza hasta que su otro cateto pasa por ${L(o.punto)}. Se traza la perpendicular.${donde}`, fact: "90°" };
     case "angulo": {
       const inst = instrumentoAngulo(o.obj);
       if (inst) {
@@ -49,7 +76,7 @@ function notaOp(c: Construccion, o: Op, i: number): Nota {
       return { title: `Ángulo de ${o.obj}° en ${etiqueta(o.v)}`, text: `Se centra el transportador en ${L(o.v)}, se marca el ángulo de $${o.obj}^\\circ$ y con la regla se traza su lado.${donde}`, fact: `${o.obj}°` };
     }
     case "paralelas":
-      return { title: "Paralelas con escuadra y cartabón", text: `Por ${o.marcas.map(L).join(", ")} se trazan **paralelas** a ${seg(o.recta[0], o.recta[1])}: el cartabón se apoya en esa recta y la escuadra desliza hasta cada punto. Cortan al segmento en partes iguales.` };
+      return { title: "Paralelas con escuadra y cartabón", text: `Por ${o.marcas.map((q) => L(q)).join(", ")} se trazan **paralelas** a ${seg(o.recta[0], o.recta[1])}: el cartabón se apoya en esa recta y la escuadra desliza hasta cada punto. Cortan al segmento en partes iguales.` };
     case "lados":
       return { title: o.pts.length === 3 && c.ops.filter((x) => x.k === "lados").length > 1 ? "Se unen los vértices alternos" : "Se dibuja la figura", text: `Con la regla se unen ${o.pts.map(L).join(", ")} en orden. Los lados definitivos se dibujan en trazo grueso.` };
     case "solucion":
@@ -72,6 +99,7 @@ function notaOp(c: Construccion, o: Op, i: number): Nota {
 /** Notas de la animación: una por paso (los datos y cada operación salvo las marcas). */
 export function notasAnimacion(id: ConstruccionId): Nota[] {
   const c = CONSTRUCCIONES[id] as Construccion;
+  ctx = c;
   const out: Nota[] = [{ title: "Los datos", text: c.intro }];
   c.ops.forEach((o, i) => {
     if (o.k === "marca") return;
@@ -83,11 +111,13 @@ export function notasAnimacion(id: ConstruccionId): Nota[] {
 /** Notas de la práctica: una por fase. */
 export function notasPractica(id: ConstruccionId): Nota[] {
   const c = CONSTRUCCIONES[id] as Construccion;
+  ctx = c;
   const out: Nota[] = [];
-  for (const o of c.ops) {
+  for (const [i, o] of c.ops.entries()) {
     switch (o.k) {
       case "medir":
-        out.push({ title: `Toma la medida ${etiqueta(o.de)}${etiqueta(o.a)}`, text: `Toca los dos extremos, ${L(o.de)} y ${L(o.a)}, para tomar su medida con el compás.`, fact: "Misma abertura" });
+        if (medirRepetido(c, i)) break;
+        out.push({ title: `Toma la medida${medidaDe(o.de, o.a) ? ` ${medidaDe(o.de, o.a)}` : ""}`, text: `Toca los dos extremos, ${L(o.de)} y ${L(o.a)}, para tomar su medida con el compás.`, fact: "Misma abertura" });
         break;
       case "arco":
       case "circulo":
@@ -95,13 +125,15 @@ export function notasPractica(id: ConstruccionId): Nota[] {
         out.push({ title: o.k === "circulo" ? "Circunferencia" : `Arco desde ${tit(o.c)}`, text: o.k === "circulo" ? "Da la vuelta completa con la mina siguiendo la circunferencia." : "Arrastra la mina para trazar el arco por donde debe cortar." });
         break;
       case "marca":
-        if (!o.sim) out.push({ title: etiqueta(o.p) ? `Marca ${etiqueta(o.p)}` : "Marca el corte", text: `Toca el punto ${L(o.p)} donde se cortan los trazos.` });
+        if (o.sim) break;
+        if (o.libre) out.push({ title: etiqueta(o.p) ? `Elige ${etiqueta(o.p)}` : "Elige un punto", text: `Toca el punto resaltado: ${etiqueta(o.p) ? L(o.p) : "el punto"} se ha elegido a voluntad, no sale de ningún corte.` });
+        else out.push({ title: etiqueta(o.p) ? `Marca ${etiqueta(o.p)}` : "Marca el corte", text: `Toca el punto ${L(o.p)} donde se cortan los trazos.` });
         break;
       case "recta":
-        out.push({ title: `Regla por ${etiqueta(o.a)} y ${etiqueta(o.b)}`, text: `Toca ${L(o.a)} y ${L(o.b)}: la regla traza la recta.${o.limpia ? " Después se borran los arcos auxiliares." : ""}` });
+        out.push({ title: `Regla por ${tit(o.a)} y ${tit(o.b)}`, text: `Toca ${L(o.a)} y ${L(o.b)}: la regla traza la recta.${o.limpia ? " Después se borran los arcos auxiliares." : ""}` });
         break;
       case "perp":
-        out.push({ title: `Perpendicular por ${etiqueta(o.punto)}`, text: `Arrastra la escuadra a lo largo de la recta hasta que su filo pase por ${L(o.punto)}: queda trazada la perpendicular.`, fact: "90°" });
+        out.push({ title: `Perpendicular por ${tit(o.punto)}`, text: `Arrastra la escuadra a lo largo de la recta hasta que su filo pase por ${L(o.punto)}: queda trazada la perpendicular.`, fact: "90°" });
         break;
       case "angulo": {
         const inst = instrumentoAngulo(o.obj);
@@ -109,7 +141,7 @@ export function notasPractica(id: ConstruccionId): Nota[] {
         break;
       }
       case "paralelas":
-        o.marcas.forEach((m) => out.push({ title: `Paralela por ${etiqueta(m)}`, text: `Desliza la escuadra sobre el cartabón hasta que su filo pase por ${L(m)}.`, fact: "Paralela" }));
+        o.marcas.forEach((m) => out.push({ title: `Paralela por ${tit(m)}`, text: `Desliza la escuadra sobre el cartabón hasta que su filo pase por ${L(m)}.`, fact: "Paralela" }));
         break;
       default:
         break;

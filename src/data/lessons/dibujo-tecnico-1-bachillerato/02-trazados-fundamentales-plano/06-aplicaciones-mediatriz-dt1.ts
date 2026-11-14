@@ -23,12 +23,12 @@ export const aplicacionesMediatrizDt1Lesson: InteractiveLesson = {
 
     benchTask("perpendicular-exterior", "Perpendicular por un punto exterior", "perpendicular-exterior-practica", [
       { title: "Clava la punta en P", text: "Toca el punto exterior $P$." },
-      { title: "Abre el compás", text: "Elige una abertura **mayor que la distancia de $P$ a la recta** y pulsa «Fijar abertura».", fact: "Radio arbitrario, mayor que la distancia" },
+      { title: "Abre el compás", text: "Elige una abertura **mayor que la distancia de $P$ a la recta** y suéltala para fijarla.", fact: "Radio arbitrario, mayor que la distancia" },
       { title: "Traza el arco", text: "Arrastra la mina para trazar un arco que **corte a la recta $t$ a los dos lados** (hasta pasar la recta por los dos cortes)." },
       { title: "Marca A", text: "Toca el corte de la **izquierda**: es el punto $A$." },
       { title: "Marca B", text: "Toca el corte de la **derecha**: es el punto $B$. Ahora $PA = PB$." },
       { title: "Clava la punta en A", text: "Para la mediatriz de $AB$, toca $A$ o $B$." },
-      { title: "Abre más", text: "Abre el compás **más que la mitad de $AB$** y pulsa «Fijar abertura».", fact: "Radio > AB/2" },
+      { title: "Abre más", text: "Abre el compás **más que la mitad de $AB$** y suéltala para fijarla.", fact: "Radio > AB/2" },
       { title: "Arco desde A", text: "Traza el arco **por encima y por debajo** de la recta." },
       { title: "Clava la punta en el otro extremo", text: "Toca el otro extremo, sin cambiar la abertura." },
       { title: "Arco desde B", text: "Traza el arco que corta al anterior en **dos puntos**." },
@@ -48,12 +48,12 @@ export const aplicacionesMediatrizDt1Lesson: InteractiveLesson = {
 
     benchTask("perpendicular-punto", "Perpendicular por un punto de la recta", "perpendicular-punto-practica", [
       { title: "Clava la punta en P", text: "Toca el punto $P$ de la recta $r$." },
-      { title: "Abre el compás", text: "Arrastra la mina hasta una abertura cualquiera y pulsa «Fijar abertura».", fact: "Radio arbitrario" },
+      { title: "Abre el compás", text: "Arrastra la mina hasta una abertura cualquiera y suéltala para fijarla.", fact: "Radio arbitrario" },
       { title: "Traza el semicírculo", text: "Arrastra la mina para trazar un arco por encima de la recta que **corte a $r$ a los dos lados** de $P$." },
       { title: "Marca A", text: "Toca el corte de la **izquierda**: es el punto $A$." },
       { title: "Marca B", text: "Toca el corte de la **derecha**: es el punto $B$. Ahora $PA = PB$." },
       { title: "Clava la punta en A", text: "Para la mediatriz de $AB$, toca $A$ o $B$." },
-      { title: "Abre más", text: "Abre el compás **más que antes** (más de la mitad de $AB$) y pulsa «Fijar abertura».", fact: "Radio > PA" },
+      { title: "Abre más", text: "Abre el compás **más que antes** (más de la mitad de $AB$) y suéltala para fijarla.", fact: "Radio > PA" },
       { title: "Arco desde A", text: "Traza el arco **por encima y por debajo** de la recta." },
       { title: "Clava la punta en el otro extremo", text: "Toca el otro extremo, sin cambiar la abertura." },
       { title: "Arco desde B", text: "Traza el arco que corta al anterior en **dos puntos**." },
@@ -74,7 +74,7 @@ export const aplicacionesMediatrizDt1Lesson: InteractiveLesson = {
 
     benchTask("perpendicular-extremo", "Perpendicular en el extremo de una semirrecta", "perpendicular-extremo-practica", [
       { title: "Clava la punta en O", text: "Toca el extremo $O$ de la semirrecta." },
-      { title: "Abre el compás", text: "Elige una abertura cualquiera y pulsa «Fijar abertura». Se usará **la misma** para los tres arcos siguientes.", fact: "Radio arbitrario" },
+      { title: "Abre el compás", text: "Elige una abertura cualquiera y suéltala para fijarla. Se usará **la misma** para los tres arcos siguientes.", fact: "Radio arbitrario" },
       { title: "Traza el arco", text: "Arrastra la mina: el arco debe **cortar a la semirrecta** a la izquierda y subir hasta pasar por encima de $O$." },
       { title: "Marca N", text: "Toca el corte del arco con la semirrecta: es el punto $N$." },
       { title: "Clava la punta en N", text: "Toca $N$, sin cambiar la abertura." },
@@ -84,7 +84,7 @@ export const aplicacionesMediatrizDt1Lesson: InteractiveLesson = {
       { title: "Arco desde M", text: "Traza un arco que **vuelva a cortar al primero**, a la derecha." },
       { title: "Marca L", text: "Toca el corte: es el punto $L$. Ahora $ML = ON$." },
       { title: "Clava la punta en M o en L", text: "Vas a hacer la mediatriz de $ML$: toca $M$ o $L$." },
-      { title: "Abre más", text: "Abre el compás **más que la mitad de $ML$** y pulsa «Fijar abertura».", fact: "Radio > ML/2" },
+      { title: "Abre más", text: "Abre el compás **más que la mitad de $ML$** y suéltala para fijarla.", fact: "Radio > ML/2" },
       { title: "Arco desde M", text: "Traza el arco por encima y por debajo de $ML$." },
       { title: "Clava la punta en el otro extremo", text: "Toca el otro punto, sin cambiar la abertura." },
       { title: "Arco desde L", text: "Traza el arco que corta al anterior en **dos puntos**." },

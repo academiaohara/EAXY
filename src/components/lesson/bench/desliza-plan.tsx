@@ -99,7 +99,16 @@ function calcularPerp(recta: [Pt, Pt], P: Pt, traza: [Pt, Pt], importantes: Pt[]
               });
               for (const p of te) fuera += fueraHoja(p);
             }
-            coste += tapados.size * PESO_TAPADO + fuera * 0.6;
+            coste += tapados.size * PESO_TAPADO + fuera * 6;
+            // el cateto de apoyo debe quedar sobre el segmento dibujado (no sobre su prolongación): así se ve la referencia
+            {
+              const of = originEn(tau);
+              const ta = dot(sub([of[0] + W[Sa][0], of[1] + W[Sa][1]], recta[0]), u);
+              const tb = dot(sub([of[0] + W[Sb][0], of[1] + W[Sb][1]], recta[0]), u);
+              const lSeg = largo(sub(recta[1], recta[0]));
+              const lApoyo = largo(sub(W[Sb], W[Sa]));
+              coste += (1 - solape(ta, tb, 0, lSeg) / Math.max(1, Math.min(lApoyo, lSeg))) * 300;
+            }
             if (mejor && coste >= mejor.coste) continue;
             const pose: Pose = { x: 0, y: 0, rot: rotE, mirror: espejo };
             mejor = {
@@ -207,7 +216,7 @@ function calcularPerp(recta: [Pt, Pt], P: Pt, traza: [Pt, Pt], importantes: Pt[]
                           });
                           for (const t of [te, triC]) for (const p of t) fuera += fueraHoja(p);
                         }
-                        coste += tapados.size * PESO_TAPADO + fuera * 0.6;
+                        coste += tapados.size * PESO_TAPADO + fuera * 6;
                         if (mejor && coste >= mejor.coste) continue;
                         const pose: Pose = { x: 0, y: 0, rot: rotE, mirror: espejo };
                         const cart: Pose = { x: Cx[0], y: Cx[1], rot: rotC, mirror: espejoC };
@@ -305,7 +314,7 @@ function calcularAngulo(v: Pt, base: number, obj: number, signo: 1 | -1, largoTr
             });
             for (const p of t) fuera += fueraHoja(p);
           }
-          coste += tapados.size * PESO_TAPADO + fuera * 0.6;
+          coste += tapados.size * PESO_TAPADO + fuera * 6;
           if (mejor && coste >= mejor.coste) continue;
           const pose = (s: number): Pose => {
             const o = origenEn(s);

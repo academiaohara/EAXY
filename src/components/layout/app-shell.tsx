@@ -26,7 +26,7 @@ export async function AppShell({ children }: AppShellProps) {
   const user = await getSessionUser();
   const isGuest = !user;
 
-  const appChromeHeight = isGuest ? "6.25rem" : "4rem";
+  const appChromeHeight = "4rem";
 
   return (
     <div
@@ -34,7 +34,6 @@ export async function AppShell({ children }: AppShellProps) {
       style={{ "--app-chrome-h": appChromeHeight } as React.CSSProperties}
     >
       <div className="sticky top-0 z-30" data-app-chrome>
-        {isGuest ? <GuestProgressBanner /> : null}
         <header className="border-b border-border/80 bg-paper-raised/82 backdrop-blur-xl">
           <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 sm:px-6 lg:gap-5">
             <BrandLogo className="justify-self-start" />
@@ -108,6 +107,12 @@ export async function AppShell({ children }: AppShellProps) {
       <main className="flex min-h-0 flex-1 flex-col overflow-hidden [&:has([data-testid=interactive-lesson-layout])]:pb-0">
         {children}
       </main>
+
+      {isGuest ? (
+        <div className="sticky bottom-0 z-30" data-app-chrome>
+          <GuestProgressBanner />
+        </div>
+      ) : null}
     </div>
   );
 }

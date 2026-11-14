@@ -181,6 +181,7 @@ import { buildFraccionOperador } from "@/components/lesson/anim/scenes/fraccion-
 import { buildFraccionPartes } from "@/components/lesson/anim/scenes/fraccion-partes";
 import { buildFraccionRecta } from "@/components/lesson/anim/scenes/fraccion-recta";
 import { buildFraccionBarrasSuma } from "@/components/lesson/anim/scenes/fraccion-barras-suma";
+import { buildFraccionSumaPasos } from "@/components/lesson/anim/scenes/fraccion-suma-pasos";
 import { buildFraccionCabe } from "@/components/lesson/anim/scenes/fraccion-cabe";
 import { buildFraccionCombinada } from "@/components/lesson/anim/scenes/fraccion-combinada";
 import { buildFraccionGastoResto } from "@/components/lesson/anim/scenes/fraccion-gasto-resto";
@@ -390,6 +391,7 @@ export const SLIDE_ANIM_REGISTRY: Record<SlideAnimId, Builder> = {
   "fraccion-operador": (p) => buildFraccionOperador(p),
   "fraccion-equivalente": (p) => buildFraccionEquivalente(p),
   "fraccion-barras-suma": (p) => buildFraccionBarrasSuma(p),
+  "fraccion-suma-pasos": (p) => buildFraccionSumaPasos(p),
   "fraccion-de-fraccion": (p) => buildFraccionDeFraccion(p),
   "simplificar-factores": (p) => buildSimplificarFactores(p),
   "simplificar-irreducible": (p) => buildSimplificarIrreducible(p),

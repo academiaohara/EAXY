@@ -1,5 +1,6 @@
 import { Canvas, Fade, Txt } from "@/components/lesson/anim/primitives";
 import { MANIM } from "@/components/lesson/anim/palette";
+import { Sprite } from "@/components/lesson/anim/sprite";
 import type { AnimBuild } from "@/components/lesson/anim/types";
 
 const SLOT_W = 140;
@@ -9,6 +10,8 @@ const CARD_Y = 150;
 const DOT_GAP = 30;
 const CLOUD_COLS = 12;
 const CLOUD_GAP = 28;
+/** PNG de la escena (encargo en docs/animaciones-png/divisibilidad-grupos.md); sin ellos se dibujan los círculos y las tarjetas. */
+const PNG = "/lesson/anim/divisibilidad-grupos";
 
 /**
  * Divisible = los objetos se reparten en grupos completos sin que sobre ninguno.
@@ -58,6 +61,7 @@ export function buildDivisibilidadGrupos(params: { a?: number; b?: number; extra
       <Canvas>
         {Array.from({ length: groups }).map((_, g) => (
           <Fade key={g} show={beat >= 1} dy={10} delay={g * 80}>
+            <Sprite src={`${PNG}/caja-pizza.png`} x={slotX(g) + SLOT_W / 2} y={CARD_Y + CARD_H / 2} w={SLOT_W} h={CARD_H} fallback={null} />
             <rect x={slotX(g)} y={CARD_Y} width={SLOT_W} height={CARD_H} rx={12} fill="rgba(255,255,255,0.04)" stroke={color(g, false)} strokeWidth={2.5} />
           </Fade>
         ))}
@@ -70,12 +74,8 @@ export function buildDivisibilidadGrupos(params: { a?: number; b?: number; extra
         {dots.map((d, i) => {
           const moved = d.isExtra ? beat >= 2 : beat >= 1;
           return (
-            <circle
+            <g
               key={i}
-              cx={d.cloud.x}
-              cy={d.cloud.y}
-              r={9}
-              fill={beat === 0 || (d.isExtra && beat < 2) ? MANIM.muted : color(d.slot, d.isExtra)}
               className="anim-t"
               style={{
                 opacity: d.isExtra && beat < 2 ? 0 : 1,
@@ -83,7 +83,15 @@ export function buildDivisibilidadGrupos(params: { a?: number; b?: number; extra
                 transitionDelay: moved ? `${d.slot * 80 + (i % b) * 20}ms` : "0ms",
                 transitionDuration: "0.8s",
               }}
-            />
+            >
+              <Sprite
+                src={`${PNG}/porcion-pizza.png`}
+                x={d.cloud.x}
+                y={d.cloud.y}
+                w={26}
+                fallback={<circle cx={d.cloud.x} cy={d.cloud.y} r={9} fill={beat === 0 || (d.isExtra && beat < 2) ? MANIM.muted : color(d.slot, d.isExtra)} className="anim-t" />}
+              />
+            </g>
           );
         })}
         <Fade show={beat === 0} dy={8}>

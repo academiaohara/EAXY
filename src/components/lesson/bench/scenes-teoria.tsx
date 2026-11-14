@@ -62,34 +62,6 @@ export const Recto = ({ v, a, b, s = 12 }: { v: Pt; a: Pt; b: Pt; s?: number }) 
 };
 export const T = (p: Pt, txt: string, color = INK, size = 14, dx = 6, dy = -6) => <Txt p={[p[0] + dx, p[1] + dy]} color={color} size={size}>{txt}</Txt>;
 
-/* ───────────── Tema 2: cómo estudiar las construcciones ───────────── */
-
-export function ComoEstudiar({ block }: { block: BenchBlock }) {
-  const [step, setStep] = usePaso();
-  const c: Pt = [310, 200];
-  const nodos: ReactNode[] = [];
-  if (step === 0) {
-    [0, 1, 2].forEach((i) => nodos.push(<rect key={`b${i}`} x={c[0] - 90 + i * 15} y={c[1] + 60 - (i + 1) * 46} width={180 - i * 30} height={40} rx="4" fill={`rgba(31,120,180,${0.2 + i * 0.12})`} stroke={AZUL} strokeWidth="2" />));
-    nodos.push(T([c[0], c[1] + 120], "sencillas, para construir otras más difíciles", AZUL, 14, -140, 14));
-  } else if (step === 1) {
-    nodos.push(<Circ key="s" c={[210, 200]} r={60} color={AZUL} w={3} />, <Seg key="h" a={[210, 200]} b={[240, 160]} color={AZUL} w={3} />, <Seg key="t" a={[210, 130]} b={[210, 142]} color={AZUL} w={3} />, <rect key="b" x={200} y={116} width={20} height={10} fill={AZUL} />);
-    [60, 40, 20].forEach((r) => nodos.push(<Circ key={`g${r}`} c={[420, 200]} r={r} color={AMBAR} w={2.4} />));
-    nodos.push(<Dot key="d" p={[420, 200]} color={AMBAR} r={6} />, T([180, 290], "rapidez", AZUL, 16, 0, 0), T([395, 290], "precisión", AMBAR, 16, 0, 0));
-  } else if (step === 2) {
-    nodos.push(<Circ key="b" c={c} r={52} color={AMBAR} w={3} fill="rgba(224,168,0,0.15)" />, <rect key="p" x={c[0] - 18} y={c[1] + 52} width={36} height={22} rx="3" fill="none" stroke={AMBAR} strokeWidth="3" />);
-    for (let a = -60; a <= 240; a += 30) if (a < 20 || a > 160) nodos.push(<Seg key={`r${a}`} a={enCirculo(c, 66, a)} b={enCirculo(c, 84, a)} color={AMBAR} w={2.4} />);
-    nodos.push(T(c, "¿por qué?", AMBAR, 18, -36, 6), T([c[0], c[1] + 130], "se razona cada operación", INK, 14, -88, 0));
-  } else {
-    [0, 1, 2, 3].forEach((i) => nodos.push(<rect key={`e${i}`} x={150 + i * 70} y={250 - i * 40} width={70} height={40 + i * 40} fill={i === 0 ? "rgba(31,157,85,0.25)" : "rgba(0,0,0,0.04)"} stroke={i === 0 ? VERDE : AUX} strokeWidth="2" />));
-    nodos.push(T([185, 236], "1", VERDE, 18, -4, 0), T([150, 330], "primer paso seguro: el lenguaje del dibujo", VERDE, 14, 0, 0));
-  }
-  return (
-    <Hoja scene="dt-como-estudiar" block={block} step={step} setStep={setStep} label="Hoja con ideas para estudiar las construcciones" testId="bench-como-estudiar" titulo={["Construcciones elementales", "Rapidez y precisión", "No se aprenden de memoria", "El primer paso"][step]}>
-      {nodos}
-    </Hoja>
-  );
-}
-
 /* ───────────── Tema 2: lugares geométricos ───────────── */
 
 export function LugaresInterseccion({ block }: { block: BenchBlock }) {

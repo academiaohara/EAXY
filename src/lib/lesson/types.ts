@@ -12,6 +12,7 @@ export type StepType =
   | "reveal"
   | "fill_in_blank"
   | "fraction_pick"
+  | "fraction_work"
   | "classify"
   | "number_line_pick"
   | "divisibility_grid"
@@ -392,6 +393,11 @@ type PracticeFields = {
   question: string;
   hint?: string;
   explanation?: string;
+  /**
+   * Solución animada paso a paso (una escena de `anim`): tras comprobar se reproduce en la hoja, con el texto de cada paso al
+   * lado, en lugar de dar solo el resultado. De momento la usa la maquetación «hoja de libreta» (`?pizarra=1`).
+   */
+  solution?: Omit<Extract<SlideBlock, { kind: "anim" }>, "kind">;
 };
 
 export type FillInBlankStep = LessonStepBase &
@@ -431,6 +437,20 @@ export type FractionPickStep = LessonStepBase &
     labels?: string[];
     /** Índices de las partes que hay que marcar, cuando no vale cualquiera. */
     correctPieces?: number[];
+  };
+
+/**
+ * Suma o resta de dos fracciones (`a/b ± c/d`) que el alumno hace línea a línea sobre la hoja: denominador común, fracciones
+ * equivalentes, operar numeradores y simplificar. Cada línea se comprueba antes de pasar a la siguiente.
+ */
+export type FractionWorkStep = LessonStepBase &
+  PracticeFields & {
+    type: "fraction_work";
+    a: number;
+    b: number;
+    c: number;
+    d: number;
+    op: "+" | "-";
   };
 
 /** El alumno reparte tarjetas entre dos o más grupos. */
@@ -483,6 +503,7 @@ export type PracticeStep =
   | BenchTaskStep
   | FillInBlankStep
   | FractionPickStep
+  | FractionWorkStep
   | ClassifyStep
   | NumberLinePickStep
   | DivisibilityGridStep;
@@ -660,6 +681,7 @@ export type SlideAnimId =
   | "fraccion-operador"
   | "fraccion-equivalente"
   | "fraccion-barras-suma"
+  | "fraccion-suma-pasos"
   | "fraccion-de-fraccion"
   | "simplificar-factores"
   | "simplificar-irreducible"
@@ -1331,7 +1353,7 @@ export type SlideBlock =
     };
 
 /** Escenas de la «mesa de dibujo» (instrumentos SVG realistas). */
-export type BenchSceneId = import("@/components/lesson/bench/construcciones-datos").ConstruccionEscena | "instrumentos-catalogo" | "escuadra-cartabon-angulos" | "lapices-dureza" | "paralelas-escuadra-cartabon" | "perpendicular-escuadra-cartabon" | "transportador-medir" | "mediatriz-compas" | "bisectriz-compas" | "mediatriz-practica" | "bisectriz-practica" | "trasladar-angulo-compas" | "trasladar-practica" | "traslacion-compas" | "traslacion-practica" | "giro-compas" | "giro-practica" | "simetria-compas" | "simetria-practica" | "homotecia-compas" | "homotecia-practica" | "thales-dividir" | "thales-practica" | "media-compas" | "media-practica" | "aurea-compas" | "aurea-practica" | "equivalencia-triangulos" | "cuadratura-compas" | "cuadratura-practica" | "semejanza-razon" | "puntos-notables" | "circuncentro-practica" | "incentro-practica" | "baricentro-practica" | "ortocentro-practica" | "triangulo-lll-compas" | "triangulo-lll-practica" | "hexagono-compas" | "hexagono-practica" | "rombo-compas" | "rombo-practica" | "poligono-elementos" | "apotema-practica" | "estrella-compas" | "pentagrama-practica" | "tangentes-compas" | "tangentes-practica" | "circunferencias-posiciones" | "circ-tangente-practica" | "enlace-compas" | "enlace-practica" | "ovalo-compas" | "ovalo-practica" | "espiral-compas" | "espiral-practica" | "evolvente-hilo" | "elementos-geometricos" | "operaciones-regla-compas" | "lugar-geometrico" | "suma-segmentos-compas" | "diferencia-segmentos-compas" | "perpendicular-compas" | "arco-bisecado-tres-puntos" | "division-2n" | "angulos-tipos" | "angulos-circunferencia" | "suma-angulos-compas" | "diferencia-angulos-compas" | "bisectriz-segundo-metodo" | "division-angulo-2n" | "construccion-angulos" | "paralelo-compas" | "transporte-segmento-practica" | "suma-segmentos-practica" | "diferencia-segmentos-practica" | "paralelo-compas-practica" | "perpendicular-exterior-practica" | "perpendicular-extremo-practica" | "perpendicular-punto-practica" | "construye-angulos-practica" | "escala-concepto" | "escala-clases" | "escala-grafica" | "triangulo-universal-escalas" | "escala-transversales" | "escala-proporcion" | "escalas-normalizadas" | "escala-detalles" | "escala-fotocopia" | "escalimetro" | "escala-explorador" | "dt-como-estudiar" | "lugares-interseccion" | "mediatriz-aplicaciones" | "rectas-paralelas" | "triangulos-clasificacion" | "triangulo-lineas-notables" | "triangulo-datos" | "triangulo-ala" | "triangulo-lal" | "equilatero-lado" | "equilatero-altura" | "rectangulo-catetos" | "rectangulo-cateto-angulo" | "rectangulo-hipotenusa" | "isosceles-lado-angulo" | "isosceles-desigual" | "isosceles-igual-angulo" | "equilatero-lado-practica" | "triangulo-lal-practica" | "rectangulo-catetos-practica" | "isosceles-lado-angulo-practica" | "triangulo-ala-practica" | "rectangulo-cateto-angulo-practica" | "isosceles-desigual-practica" | "rectangulo-hipotenusa-practica" | "isosceles-igual-angulo-practica" | "equilatero-altura-practica" | "cuadrilateros-familias" | "cuadrilateros-propiedades" | "poligonos-lado-radio" | "construcciones-exactas" | "poligono-dado-lado" | "poligonos-usos" | "tangente-propiedades" | "tangentes-sencillas" | "tangentes-comunes" | "enlace-lugares" | "enlace-casos" | "curvas-ovalo-ovoide" | "ovoide-descripcion" | "espirales-descripcion";
+export type BenchSceneId = import("@/components/lesson/bench/construcciones-datos").ConstruccionEscena | "instrumentos-catalogo" | "escuadra-cartabon-angulos" | "compas-uso" | "compas-uso-practica" | "lapices-dureza" | "paralelas-escuadra-cartabon" | "perpendicular-escuadra-cartabon" | "transportador-medir" | "mediatriz-compas" | "bisectriz-compas" | "mediatriz-practica" | "bisectriz-practica" | "trasladar-angulo-compas" | "trasladar-practica" | "traslacion-compas" | "traslacion-practica" | "giro-compas" | "giro-practica" | "simetria-compas" | "simetria-practica" | "homotecia-compas" | "homotecia-practica" | "thales-dividir" | "thales-practica" | "media-compas" | "media-practica" | "aurea-compas" | "aurea-practica" | "equivalencia-triangulos" | "cuadratura-compas" | "cuadratura-practica" | "semejanza-razon" | "puntos-notables" | "circuncentro-practica" | "incentro-practica" | "baricentro-practica" | "ortocentro-practica" | "triangulo-lll-compas" | "triangulo-lll-practica" | "hexagono-compas" | "hexagono-practica" | "rombo-compas" | "rombo-practica" | "poligono-elementos" | "apotema-practica" | "punto-diedros-practica" | "estrella-compas" | "pentagrama-practica" | "tangentes-compas" | "tangentes-practica" | "circunferencias-posiciones" | "circ-tangente-practica" | "enlace-compas" | "enlace-practica" | "ovalo-compas" | "ovalo-practica" | "espiral-compas" | "espiral-practica" | "evolvente-hilo" | "elementos-geometricos" | "operaciones-regla-compas" | "lugar-geometrico" | "suma-segmentos-compas" | "diferencia-segmentos-compas" | "perpendicular-compas" | "arco-bisecado-tres-puntos" | "division-2n" | "angulos-tipos" | "angulos-circunferencia" | "suma-angulos-compas" | "diferencia-angulos-compas" | "bisectriz-segundo-metodo" | "division-angulo-2n" | "construccion-angulos" | "paralelo-compas" | "transporte-segmento-practica" | "suma-segmentos-practica" | "diferencia-segmentos-practica" | "paralelo-compas-practica" | "perpendicular-exterior-practica" | "perpendicular-extremo-practica" | "perpendicular-punto-practica" | "construye-angulos-practica" | "escala-concepto" | "escala-clases" | "escala-grafica" | "triangulo-universal-escalas" | "escala-transversales" | "escala-proporcion" | "escalas-normalizadas" | "escala-detalles" | "escala-fotocopia" | "escalimetro" | "escala-explorador" | "lugares-interseccion" | "mediatriz-aplicaciones" | "rectas-paralelas" | "triangulos-clasificacion" | "triangulo-lineas-notables" | "triangulo-datos" | "triangulo-ala" | "triangulo-lal" | "equilatero-lado" | "equilatero-altura" | "rectangulo-catetos" | "rectangulo-cateto-angulo" | "rectangulo-hipotenusa" | "isosceles-lado-angulo" | "isosceles-desigual" | "isosceles-igual-angulo" | "equilatero-lado-practica" | "triangulo-lal-practica" | "rectangulo-catetos-practica" | "isosceles-lado-angulo-practica" | "triangulo-ala-practica" | "rectangulo-cateto-angulo-practica" | "isosceles-desigual-practica" | "rectangulo-hipotenusa-practica" | "isosceles-igual-angulo-practica" | "equilatero-altura-practica" | "cuadrilateros-familias" | "cuadrilateros-propiedades" | "poligonos-lado-radio" | "construcciones-exactas" | "poligono-dado-lado" | "poligonos-usos" | "tangente-propiedades" | "tangentes-sencillas" | "tangentes-comunes" | "enlace-lugares" | "enlace-casos" | "curvas-ovalo-ovoide" | "ovoide-descripcion" | "espirales-descripcion";
 
 /** Herramientas interactivas disponibles para `{ kind: "tool", tool }`. */
 export type SlideToolId =
@@ -2298,7 +2320,7 @@ export type SlideStep = LessonStepBase &
      * columnas arriba y la visual a todo el ancho debajo (para animaciones anchas).
      * `stack`: todo en una columna.
      */
-    arrange?: "split" | "visual-top" | "text-top" | "stack";
+    arrange?: "split" | "visual-left" | "visual-top" | "text-top" | "stack";
   };
 
 export type StoryboardHighlight = {
@@ -2349,6 +2371,7 @@ export type FeedbackStatus = "correct" | "incorrect";
 const PRACTICE_TYPES: ReadonlySet<StepType> = new Set([
   "fill_in_blank",
   "fraction_pick",
+  "fraction_work",
   "classify",
   "number_line_pick",
   "divisibility_grid",

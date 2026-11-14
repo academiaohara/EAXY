@@ -1,6 +1,5 @@
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { CourseTopicCarousel } from "@/components/learning/course-topic-carousel";
-import { CourseTopicQuickAccess } from "@/components/learning/course-topic-quick-access";
 import { LearningPathWithLocalProgress } from "@/components/learning/learning-path-with-local-progress";
 import { TopicExercisesSection } from "@/components/learning/topic-exercises-section";
 import { buildLearningTrail } from "@/lib/navigation/learning-trail";
@@ -40,8 +39,6 @@ export function CourseTopicView({ outline, courseModule, moduleNumber }: CourseT
         </p>
       ) : (
         <>
-          <CourseTopicQuickAccess courseModule={courseModule} moduleNumber={moduleNumber} />
-
           {hasLessons ? (
             <section id="course-lessons" className="scroll-mt-6 space-y-4">
               <header className="space-y-0.5">

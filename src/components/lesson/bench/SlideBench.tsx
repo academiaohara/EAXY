@@ -16,14 +16,16 @@ import { AngulosCircunferencia, AngulosTipos, BisectrizSegundoMetodo, Construcci
 import { EquilateroLadoPractica, TrianguloLalPractica, RectanguloCatetosPractica, IsoscelesLadoAnguloPractica, TrianguloAlaPractica, RectanguloCatetoAnguloPractica, IsoscelesDesigualPractica, RectanguloHipotenusaPractica, IsoscelesIgualAnguloPractica, EquilateroAlturaPractica } from "./practicas-triangulos";
 import { CONSTRUCCIONES, type ConstruccionId } from "./construcciones-datos";
 import { ConstruccionAnim, ConstruccionPractica } from "./construcciones";
+import { PuntoDiedrosPractica } from "./practica-punto-diedros";
 import { BaricentroPractica, CircuncentroPractica, IncentroPractica, OrtocentroPractica } from "./practicas-notables";
 import { TrianguloLineasNotables, TrianguloDatos } from "./scenes-triangulos";
 import { TrianguloAla, TrianguloLal, EquilateroLado, EquilateroAltura, RectanguloCatetos, RectanguloCatetoAngulo, RectanguloHipotenusa, IsoscelesLadoAngulo, IsoscelesDesigual, IsoscelesIgualAngulo } from "./scenes-construcciones";
-import { ComoEstudiar, LugaresInterseccion, MediatrizAplicaciones, RectasParalelas, TriangulosClasificacion, CuadrilaterosFamilias, CuadrilaterosPropiedades, PoligonosLadoRadio, ConstruccionesExactas, PoligonoDadoLado, PoligonosUsos, TangentePropiedades, TangentesSencillas, TangentesComunes, EnlaceLugares, EnlaceCasos, OvaloCurvas, OvoideDescripcion, EspiralesDescripcion } from "./scenes-teoria";
+import { LugaresInterseccion, MediatrizAplicaciones, RectasParalelas, TriangulosClasificacion, CuadrilaterosFamilias, CuadrilaterosPropiedades, PoligonosLadoRadio, ConstruccionesExactas, PoligonoDadoLado, PoligonosUsos, TangentePropiedades, TangentesSencillas, TangentesComunes, EnlaceLugares, EnlaceCasos, OvaloCurvas, OvoideDescripcion, EspiralesDescripcion } from "./scenes-teoria";
 import { EscalaExplorador } from "./scenes-escalas";
 import { EscalaClases, EscalaConcepto, EscalaDetalles, EscalaFotocopia, EscalaGrafica, EscalaProporcion, EscalaTransversales, Escalimetro, EscalasNormalizadas, TrianguloUniversal } from "./scenes-escalas";
-import { PerpendicularExteriorPractica, PerpendicularExtremoPractica, ConstruyeAngulosPractica, DiferenciaSegmentosPractica, ParaleloCompasPractica, PerpendicularPuntoPractica, SumaSegmentosPractica, TransporteSegmentoPractica } from "./practicas-trazados";
+import { CompasUsoPractica, PerpendicularExteriorPractica, PerpendicularExtremoPractica, ConstruyeAngulosPractica, DiferenciaSegmentosPractica, ParaleloCompasPractica, PerpendicularPuntoPractica, SumaSegmentosPractica, TransporteSegmentoPractica } from "./practicas-trazados";
 import { PerpendicularEscuadraCartabon, TransportadorMedir } from "./scenes-trazados";
+import { CompasUso } from "./scenes-compas-uso";
 import { ReproProvider } from "./reproduccion";
 import { EscuadraCartabonAngulos, InstrumentosCatalogo, RangoCtx, LapicesDureza, ParalelasEscuadraCartabon } from "./scenes";
 
@@ -38,6 +40,10 @@ function Escena({ block }: { block: Extract<SlideBlock, { kind: "bench" }> }) {
       return <InstrumentosCatalogo block={block} />;
     case "escuadra-cartabon-angulos":
       return <EscuadraCartabonAngulos block={block} />;
+    case "compas-uso-practica":
+      return <CompasUsoPractica block={block} />;
+    case "compas-uso":
+      return <CompasUso block={block} />;
     case "lapices-dureza":
       return <LapicesDureza block={block} />;
     case "paralelas-escuadra-cartabon":
@@ -118,6 +124,8 @@ function Escena({ block }: { block: Extract<SlideBlock, { kind: "bench" }> }) {
       return <RomboPractica block={block} />;
     case "poligono-elementos":
       return <PoligonoElementos block={block} />;
+    case "punto-diedros-practica":
+      return <PuntoDiedrosPractica block={block} />;
     case "apotema-practica":
       return <ApotemaPractica block={block} />;
     case "estrella-compas":
@@ -186,8 +194,6 @@ function Escena({ block }: { block: Extract<SlideBlock, { kind: "bench" }> }) {
       return <DiferenciaSegmentosPractica block={block} />;
     case "paralelo-compas-practica":
       return <ParaleloCompasPractica block={block} />;
-    case "dt-como-estudiar":
-      return <ComoEstudiar block={block} />;
     case "lugares-interseccion":
       return <LugaresInterseccion block={block} />;
     case "mediatriz-aplicaciones":

@@ -5,7 +5,7 @@ import { LessonStepControlProvider } from "@/components/lesson/LessonStepControl
 import { BenchPracticeContext } from "@/components/lesson/bench/practice";
 import { BENCH_STEPS } from "@/components/lesson/bench/scenes";
 import { SlideBench } from "@/components/lesson/bench/SlideBench";
-import { CONSTRUCCIONES, fasesPractica, instrumentoAngulo, pasosAnimacion, type Construccion, type ConstruccionId, type Op, type P } from "@/components/lesson/bench/construcciones-datos";
+import { CONSTRUCCIONES, fasesPractica, instrumentoAngulo, medirRepetido, pasosAnimacion, type Construccion, type ConstruccionId, type Op, type P } from "@/components/lesson/bench/construcciones-datos";
 import { notasAnimacion, notasPractica } from "@/components/lesson/bench/construcciones-notas";
 
 afterEach(cleanup);
@@ -78,6 +78,8 @@ describe("construcciones del tema 5: animación y práctica", () => {
       const donde = `${id} op ${i} (${o.k})`;
       switch (o.k) {
         case "medir":
+          // si repite la abertura que el compás ya tiene, no se pide otra vez
+          if (medirRepetido(c, i)) break;
           expect(tipo(), donde).toBe("medida");
           radio = dist(pt(o.de), pt(o.a));
           tocar(pt(o.de));
