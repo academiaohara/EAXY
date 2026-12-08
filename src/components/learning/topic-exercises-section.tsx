@@ -85,22 +85,22 @@ export function TopicExercisesSection({
       <section
         id="topic-exercises"
         className={cn(
-          "scroll-mt-6 space-y-4",
+          "scroll-mt-24 space-y-4",
           layout === "full"
-            ? "rounded-2xl border border-slate-200 bg-paper-raised/40 p-4 sm:p-6"
+            ? "space-y-6"
             : "space-y-3 rounded-2xl border border-slate-200 bg-white/60 p-4 sm:p-5 lg:min-w-0",
         )}
         data-testid="topic-exercises"
       >
         <div className="space-y-1">
           {layout === "full" ? (
-            <h2 className="flex flex-wrap items-center gap-2 font-display text-xl font-bold tracking-tight text-ink">
+            <h2 className="flex flex-wrap items-center gap-3 font-brand text-3xl font-medium tracking-[-0.015em] text-ink">
               <DumbbellIcon
-                className="size-5 shrink-0 text-cobalt"
+                className="size-6 shrink-0 text-indigo-brand"
                 aria-hidden
               />
               Ejercicios del tema
-              <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
+              <span className="rounded-full bg-cobalt-tint px-2.5 py-0.5 font-sans text-xs font-semibold tabular-nums text-indigo-brand">
                 {exercises.length}
               </span>
             </h2>
@@ -122,7 +122,7 @@ export function TopicExercisesSection({
         <div
           className={cn(
             "grid gap-2",
-            layout === "full" && "gap-3 sm:grid-cols-2 xl:grid-cols-3",
+            layout === "full" && "gap-4 sm:grid-cols-2 xl:grid-cols-3",
           )}
         >
           {exercises.map((exercise, index) => (
@@ -133,11 +133,16 @@ export function TopicExercisesSection({
               onClick={() => openExercise(index)}
               data-testid={`topic-exercise-${exercise.id}`}
             >
-              <Card className="h-full border-slate-200 p-3 shadow-none transition-all group-hover:-translate-y-0.5 group-hover:border-cobalt/40 group-hover:shadow-sm sm:p-3.5">
-                <p className="text-[11px] font-medium tabular-nums text-muted-foreground">
-                  Ejercicio {index + 1}
+              <Card
+                className={cn(
+                  "h-full border-border shadow-none transition-all group-hover:-translate-y-0.5 group-hover:border-indigo-brand/30 group-hover:shadow-[0_18px_40px_-30px_rgb(88_86_214/0.6)]",
+                  layout === "full" ? "rounded-2xl p-5" : "p-3 sm:p-3.5",
+                )}
+              >
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] tabular-nums text-ink-muted">
+                  Ejercicio {String(index + 1).padStart(2, "0")}
                 </p>
-                <p className="mt-0.5 text-sm font-medium leading-snug text-ink group-hover:text-cobalt">
+                <p className="mt-1 text-sm font-medium leading-snug text-ink group-hover:text-indigo-brand">
                   {exercise.title}
                 </p>
               </Card>

@@ -255,7 +255,7 @@ export function buildComplejoProductoPolar(params: { a?: number; b?: number; c?:
         </Fade>
         <Fade show={beat >= 2}>
           <Arc from={t1} deg={t1 + t2} r={Math.min(rp * u * 0.5, 64) + 14} color={MANIM.yellow} />
-          <Txt x={CX} y={404} size={24} color={MANIM.yellow}>{`módulos: ${fmtEs(r1, 2)} · ${fmtEs(r2, 2)} = ${fmtEs(rp, 2)}   ·   ángulos: ${t1}° + ${t2}° = ${sum}°`}</Txt>
+          <Txt x={CX} y={404} size={24} color={MANIM.yellow}>{`módulos: ${fmtEs(r1, 2)} · ${fmtEs(r2, 2)} = ${fmtEs(rp, 2)}   |   ángulos: ${t1}° + ${t2}° = ${sum}°`}</Txt>
         </Fade>
         <Fade show={beat >= 3}>
           <Arrow from={o} to={P(zp)} color={MANIM.green} width={5} />

@@ -1,6 +1,8 @@
 "use client";
 
 import { useContext, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { puntoEnLugar, trazoDeLugar } from "./construcciones-libres";
+import type { Lugar } from "./construcciones-datos";
 import { ESCUADRA_L, angDe, clamp, dir, dist, dot, enCirculo, interseccionCirculos, puntoMedio, type Pt } from "./geometry";
 import { BenchDefs, Cartabon, Compas, Desk, Escuadra, Regla, Transportador, poseCompas } from "./instruments";
 import { ANCHO_ESTADO_COMPAS, EstadoCompas } from "./estado-compas";
@@ -68,7 +70,7 @@ export function ArcoAnim({ c, r, a1, a2, t, grosor, color }: { c: Pt; r: number;
 }
 
 /** La regla entra, el lápiz traza la recta por `a` y `b` y la regla se retira. `p` va de 0 a 1. */
-export function ReglaTrazando({ a, b, p, ext = 40, extIni = ext, color = INK, testId, w = 1.5 }: { a: Pt; b: Pt; p: number; ext?: number; /** Cuánto se prolonga el trazo antes de `a` (0: la recta empieza en `a`, como una semirrecta). */ extIni?: number; color?: string; testId?: string; w?: number }) {
+export function ReglaTrazando({ a, b, p, ext = 40, extIni = ext, color = INK, testId, w = 1.5, sinRegla = false }: { a: Pt; b: Pt; p: number; ext?: number; /** Cuánto se prolonga el trazo antes de `a` (0: la recta empieza en `a`, como una semirrecta). */ extIni?: number; color?: string; testId?: string; w?: number; /** Solo el trazo, sin la regla (se repasa una línea que ya se ha trazado con ella). */ sinRegla?: boolean }) {
   const L = 300;
   const ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
   const rd = (ang * Math.PI) / 180;
@@ -86,7 +88,7 @@ export function ReglaTrazando({ a, b, p, ext = 40, extIni = ext, color = INK, te
   return (
     <g data-testid={testId}>
       {traza > 0 ? <line x1={ini[0]} y1={ini[1]} x2={hasta[0]} y2={hasta[1]} stroke={color} strokeWidth={w} strokeLinecap="round" /> : null}
-      {p < 1 ? (
+      {p < 1 && !sinRegla ? (
         <g opacity={entra * (1 - sale)} transform={`translate(${n[0] * desp} ${n[1] * desp})`} pointerEvents="none">
           <Regla pose={pose} len={L} />
         </g>
@@ -529,6 +531,12 @@ export type Def = {
   cadena?: boolean;
   /** Puntos que se resaltan como guía (por defecto, los de `cortes`): en una cadena, solo los destinos válidos. */
   guia?: (est: Est) => Pt[];
+  /**
+   * Fase `punto` con un punto libre (no sale de ningún corte, p. ej. «otro punto de r»): el alumno toca cualquier
+   * punto de este lugar, que se resalta siempre. `elegir` recibe el punto tomado (ya sobre el lugar).
+   */
+  lugar?: (est: Est) => Lugar | null;
+  elegir?: (est: Est, p: Pt) => void;
   /** Texto de «Tu turno» propio del paso actual (por ejemplo, según cuántos puntos se han tocado ya). */
   accion?: (est: Est) => string | null;
   /** Cada fase `escuadra` empieza con la escuadra en su posición inicial (rectas de apoyo distintas en cada una). */
@@ -739,6 +747,18 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
       setAviso(null);
       if (!est.pend) setEst({ ...est, pend: cand });
       else avanzar({ ...est, trazos: [...est.trazos, [est.pend, cand]], pend: null });
+      return;
+    }
+    const libre = tipo === "punto" ? def.lugar?.(est) : null;
+    if (libre) {
+      const q = puntoEnLugar(libre, p);
+      if (!q) {
+        fallar("Toca un punto del tramo resaltado: ahí puedes elegirlo donde quieras.");
+        return;
+      }
+      setAviso(null);
+      def.elegir?.(est, q);
+      avanzar(est);
       return;
     }
     if (tipo === "punto" || tipo === "regla") {
@@ -1020,7 +1040,8 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
   const filoEsc = prep ? prep.plan.filo(est.esc) : null;
 
   // Guía: con la pista pedida o tras dos fallos seguidos, la escena resalta lo que hay que tocar o trazar.
-  const guiada = (pista || fallos >= 2) && !bloqueada && !hecha && tipo !== undefined && tipo !== "auto";
+  const lugarLibre = tipo === "punto" && !bloqueada && !hecha ? (def.lugar?.(est) ?? null) : null;
+  const guiada = (pista || fallos >= 2) && !lugarLibre && !bloqueada && !hecha && tipo !== undefined && tipo !== "auto";
   const anillos: Pt[] = (() => {
     if (!guiada) return [];
     if (tipo === "centro") return def.candidatos(est, cuenta(fases, est.fase, "centro"));
@@ -1068,7 +1089,7 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
     escuadra: "arrastra la escuadra hasta la marca",
     perpendicular: "desliza el instrumento hasta el punto",
   };
-  const accion = !bloqueada && !hecha && tipo && tipo !== "auto" ? (def.accion?.(est) ?? TEXTO_ACCION[tipo]) : null;
+  const accion = !bloqueada && !hecha && tipo && tipo !== "auto" ? (def.accion?.(est) ?? (lugarLibre ? "elige un punto del tramo resaltado" : TEXTO_ACCION[tipo])) : null;
   const extra = (
     <div className="flex flex-col gap-2">
       {alineada ? (
@@ -1164,7 +1185,17 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
         ))}
         {def.autoLados && (tipo === "auto" || hecha)
           ? def.autoLados(est).map(([a, b], i, todos) => (
-              <ReglaTrazando key={`auto${i}`} a={a} b={b} p={hecha ? 1 : tramo(pAuto, i / todos.length, (i + 1) / todos.length)} ext={0} w={def.grosorAuto ?? 1.5} testId={i === 0 ? "bench-regla-trazo" : undefined} />
+              <ReglaTrazando
+                key={`auto${i}`}
+                a={a}
+                b={b}
+                p={hecha ? 1 : tramo(pAuto, i / todos.length, (i + 1) / todos.length)}
+                ext={0}
+                w={def.grosorAuto ?? 1.5}
+                testId={i === 0 ? "bench-regla-trazo" : undefined}
+                // Si el alumno ya ha trazado ese segmento con la regla, solo se repasa en grueso: no sale otra regla encima.
+                sinRegla={est.trazos.some(([u, v]) => (dist(u, a) < 1 && dist(v, b) < 1) || (dist(u, b) < 1 && dist(v, a) < 1))}
+              />
             ))
           : null}
         {def.autoFormas && (tipo === "auto" || hecha)
@@ -1259,6 +1290,18 @@ export function Practica({ block, def, vista }: { block: BenchBlock; def: Def; v
           </g>
         ) : null}
         {arcoGuia ? <path d={arcoGuia} fill="none" stroke="#ffb400" strokeWidth="3.4" strokeDasharray="2 7" strokeLinecap="round" pointerEvents="none" data-testid="bench-guia-arco" /> : null}
+        {lugarLibre ? (
+          <path
+            d={trazoDeLugar(lugarLibre)}
+            fill={lugarLibre.k === "zona" ? "#5856d61f" : "none"}
+            stroke="#5856d6"
+            strokeOpacity={0.55}
+            strokeWidth={lugarLibre.k === "zona" ? 1.6 : 9}
+            strokeLinecap="round"
+            pointerEvents="none"
+            data-testid="bench-lugar-libre"
+          />
+        ) : null}
         {anillos.map((c, i) => (
           <g key={`g${i}`} data-testid="bench-guia" pointerEvents="none">
             <circle cx={c[0]} cy={c[1]} r="12" fill="none" stroke="#ffb400" strokeWidth="2.6">

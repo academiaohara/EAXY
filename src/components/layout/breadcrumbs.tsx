@@ -6,9 +6,12 @@ import { cn } from "@/lib/utils";
 type BreadcrumbsProps = {
   items: BreadcrumbItem[];
   className?: string;
+  /** «dark» para usarlas dentro de una cabecera nocturna. */
+  tone?: "light" | "dark";
 };
 
-export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
+export function Breadcrumbs({ items, className, tone = "light" }: BreadcrumbsProps) {
+  const dark = tone === "dark";
   const parent = [...items].reverse().find((item) => item.href);
 
   return (
@@ -31,12 +34,20 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
           return (
             <li key={`${item.label}-${index}`} className="flex min-w-0 items-center gap-1">
               {!isFirst ? (
-                <ChevronRightIcon className="size-3.5 shrink-0 text-ink-muted/50" aria-hidden />
+                <ChevronRightIcon
+                  className={cn("size-3.5 shrink-0", dark ? "text-white/30" : "text-ink-muted/50")}
+                  aria-hidden
+                />
               ) : null}
               {item.href ? (
                 <Link
                   href={item.href}
-                  className="inline-flex max-w-[16rem] items-center gap-1.5 truncate rounded-md px-1.5 py-0.5 font-medium text-ink-muted transition-colors hover:bg-cobalt-tint hover:text-cobalt"
+                  className={cn(
+                    "inline-flex max-w-[16rem] items-center gap-1.5 truncate rounded-md px-1.5 py-0.5 font-medium transition-colors",
+                    dark
+                      ? "text-white/55 hover:bg-white/10 hover:text-white"
+                      : "text-ink-muted hover:bg-cobalt-tint hover:text-indigo-brand",
+                  )}
                 >
                   {isFirst ? <HomeIcon className="size-3.5 shrink-0" aria-hidden /> : null}
                   <span className="truncate">{item.label}</span>
@@ -44,7 +55,8 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
               ) : (
                 <span
                   className={cn(
-                    "max-w-[20rem] truncate px-1.5 py-0.5 font-semibold text-ink",
+                    "max-w-[20rem] truncate px-1.5 py-0.5 font-semibold",
+                    dark ? "text-white" : "text-ink",
                     isCurrent && "cursor-default",
                   )}
                   aria-current="page"

@@ -45,8 +45,25 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Antes de escribir la lección, valora si algún concepto de teoría gana con una **herramienta interactiva** dentro de la diapositiva: un manipulable que muestra lo que se enseña y donde el alumno cambia los valores (deslizadores, campos numéricos, botones +/−) y ve el resultado al instante.
 - Es **opcional**: solo cuando explorar valores ayude a entender (relaciones, proporciones, signos, escalas, fórmulas con parámetros). No se fuerza en cada diapositiva ni sustituye a la animación ni a los ejercicios.
 - Criterios y límites: **`docs/lessons-slides.md`** (sección «Herramienta interactiva en la diapositiva»; regla Cursor: `.cursor/rules/new-lessons.mdc`).
+- **Matemáticas como Dibujo**: cada tema tiene un objeto visual (balanza, barras de fracción, fichas de álgebra…). La teoría se explica animándolo, como un PowerPoint, y la práctica es manipularlo (paso `mesa`). **Sin preguntas de «escribe el resultado» ni de test**: si el tema no tiene práctica manipulativa, la lección no lleva pregunta. Guía: **`docs/lessons-slides.md`** → «Matemáticas como Dibujo».
+
+# EAXY — Matemáticas en formato libreta
+
+- **Desde el 25-11-2026, las lecciones de Matemáticas se hacen en formato libreta** (`src/components/lesson/notebook/`, rutas `/aprender/cuaderno/*`). Las antiguas se migran tema a tema. **Desde el 01-12-2026, Física y Química y Tecnología también pasan a libreta**, con las mismas reglas (lecciones en `notebook/fq2/`, `notebook/tec1/`…). Dibujo Técnico no cambia.
+- En la práctica («Construye y comprueba») la respuesta **solo se alcanza manipulando el dibujo**, nunca tecleando un número. Notación con `notebook/format.ts`: coma decimal, «=» si es exacto y «≈» solo si se redondea. Matrices con paréntesis.
+- Para objetos reales que aporten calidez visual en animaciones y escenas de la libreta, se puede usar `<Sketch>` (`src/components/lesson/notebook/primitives.tsx`) con PNG estilo **garabato de apuntes en libreta** (contornos negros irregulares y rayados imperfectos de color, fondo transparente incluyendo espacios vacíos interiores; referencia `docs/animaciones-png/referencia-libreta-garabato.png`), siempre con `fallback` vectorial obligatorio y anotando el encargo en `docs/animaciones-png/libreta-<tema>.md`.
+- **Interactivos** (balanza, ábaco y los que vengan, también los de Física cuando pase a libreta): piezas en `notebook/interactivos/`, dibujadas en el marco 480 × 320 de la hoja y manipuladas sobre el propio dibujo. Reglas y catálogo en `docs/cuaderno-libreta.md` → «Interactivos de la libreta».
+- El cuaderno anterior está retirado y archivado en `_archivo/cuaderno-anterior/` (fuera de `src/`, sin compilar): no se recupera ni se amplía.
+- **Símbolos manuscritos en la pizarra de ejercicios**: todo símbolo matemático nuevo que se use en `tex` o `answerTex` de un ejercicio y que no exista en la fuente *Caveat* (`latin`) debe tener su versión manuscrita en `src/components/lesson/notebook/ejercicios/hand-math.tsx` (`SHAPES`, `INLINE_GLYPHS`, `MATHBB_GLYPHS` o `handTex`). Lo comprueba automáticamente `src/tests/unit/lesson/notebook-ejercicios-hand-math.test.tsx`.
+- Guía, reglas y plan de migración: **`docs/cuaderno-libreta.md`**.
 
 # EAXY — convertir un PDF de libro en un tema
 
 - Receta completa y ejemplo de referencia (unidad 10 de Tecnología Industrial II): **`docs/pdf-a-tema.md`** (regla Cursor: `.cursor/rules/pdf-a-tema.mdc`).
 - Revisar un tema hecho por otro agente: **`docs/revision-tema.md`** (`scripts/review-tema.ts` y `scripts/review-visual.mjs`).
+
+# EAXY — equipo de agentes y /swarm
+
+- Subagentes y skills del proyecto viven en `.agents/` (`.agents/agents/verifier.md`, `.agents/skills/*/SKILL.md`).
+- **Archivos compartidos protegidos** (los *workers* paralelos no deben editarlos a la vez sin coordinar; los actualiza el coordinador al integrar): `src/components/lesson/notebook/registry.ts`, `src/components/lesson/notebook/NotebookTopicView.tsx`, `src/components/lesson/anim/registry.tsx`, índices/seeds generados y `.env*`.
+- **Definición de «hecho»**: tests unitarios afectados + `eslint` sobre archivos tocados + `tsc --noEmit` pasando, rutas relativas con línea base 1 en los reportes y salida real de los comandos (sin datos inventados).

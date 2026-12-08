@@ -42,7 +42,7 @@ export function buildFactorCambio(params: { a?: number; b?: number; c?: number; 
       <Canvas>
         <Fade show dy={-10}>
           <rect x={X0} y={Y1} width={base1} height={H} rx={8} fill={MANIM.blue} fillOpacity={0.85} />
-          <Txt x={X0 + base1 / 2} y={Y1 + 34} size={24} color={MANIM.surface} weight={700}>{`${numEs(p1)} €  ·  100 %`}</Txt>
+          <Txt x={X0 + base1 / 2} y={Y1 + 34} size={24} color={MANIM.surface} weight={700}>{`${numEs(p1)} €  (100 %)`}</Txt>
         </Fade>
         <Fade show={beat >= 1} dx={-12}>
           <rect x={X0 + base1} y={Y1} width={ext} height={H} rx={8} fill={MANIM.orange} fillOpacity={0.9} />
@@ -57,7 +57,7 @@ export function buildFactorCambio(params: { a?: number; b?: number; c?: number; 
 
         <Fade show={beat >= 3} dy={-10}>
           <rect x={X0} y={Y2} width={MAXW - cut} height={H} rx={8} fill={MANIM.blue} fillOpacity={0.85} />
-          <Txt x={X0 + (MAXW - cut) / 2} y={Y2 + 34} size={24} color={MANIM.surface} weight={700}>{`${numEs(p2)} €  ·  ${100 - down} %`}</Txt>
+          <Txt x={X0 + (MAXW - cut) / 2} y={Y2 + 34} size={24} color={MANIM.surface} weight={700}>{`${numEs(p2)} €  (${100 - down} %)`}</Txt>
           <rect x={X0 + MAXW - cut} y={Y2} width={cut} height={H} rx={8} fill={MANIM.red} fillOpacity={0.55} stroke={MANIM.red} strokeWidth={2} strokeDasharray="6 5" />
           <Txt x={X0 + MAXW - cut / 2} y={Y2 + 34} size={22} color={MANIM.ink} weight={700}>{`− ${down} %`}</Txt>
           <Txt x={X0 + MAXW} y={Y2 - 14} size={22} color={MANIM.yellow} anchor="end">100 %</Txt>

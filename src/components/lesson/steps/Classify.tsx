@@ -4,9 +4,7 @@ import { useCallback, useMemo, useState, type DragEvent } from "react";
 import { CheckIcon, XIcon } from "lucide-react";
 import { MathRenderer } from "@/components/lesson/MathRenderer";
 import { useRegisterLessonStepControl } from "@/components/lesson/LessonStepControlContext";
-import { HojaPractica, partesExplicacion } from "@/components/lesson/steps/HojaPractica";
 import { PracticeShell, tallFractions } from "@/components/lesson/steps/PracticeShell";
-import { usePizarra } from "@/components/lesson/slide/SlidePizarra";
 import {
   classifyIsComplete,
   classifyMistakes,
@@ -35,6 +33,15 @@ const TONE_COLOR: Record<VisualTone, string> = {
   rose: "#fc6255",
 };
 
+/** Colores de grupo en tinta nativa sobre el papel del Cuaderno de Matemáticas. */
+const TONE_INK: Record<VisualTone, string> = {
+  cobalt: "#1d5bbf",
+  violet: "#6d28d9",
+  emerald: "#167a3f",
+  amber: "#b45309",
+  rose: "#c53030",
+};
+
 function mix(color: string, pct: number): string {
   return `color-mix(in srgb, ${color} ${pct}%, transparent)`;
 }
@@ -52,15 +59,16 @@ export function Classify({
   compact = false,
   saved = null,
 }: ClassifyProps) {
-  const pizarra = usePizarra();
   const restored = saved?.kind === "classify" ? saved : null;
   const [assignments, setAssignments] = useState<ClassifyAssignments>(restored?.assignments ?? {});
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [checked, setChecked] = useState(Boolean(restored));
   const [mistakes, setMistakes] = useState<string[]>(restored?.mistakes ?? []);
 
-  const groupColor = (index: number) =>
-    TONE_COLOR[step.groups[index]?.tone ?? DEFAULT_TONES[index % DEFAULT_TONES.length]!];
+  const groupColor = (index: number, ink = false) => {
+    const tone = step.groups[index]?.tone ?? DEFAULT_TONES[index % DEFAULT_TONES.length]!;
+    return (ink ? TONE_INK : TONE_COLOR)[tone];
+  };
 
   const locked = disabled || checked;
   const complete = classifyIsComplete(step, assignments);
@@ -119,13 +127,13 @@ export function Classify({
     }
   }
 
-  function renderChip(item: ClassifyStep["items"][number]) {
+  function renderChip(item: ClassifyStep["items"][number], enHoja = false) {
     const isSelected = selectedId === item.id;
     const wrong = checked && mistakes.includes(item.id);
     const right = checked && !wrong;
     const correctGroup = step.groups.find((group) => group.id === item.group);
     const groupIndex = step.groups.findIndex((group) => group.id === assignments[item.id]);
-    const tint = groupIndex >= 0 ? groupColor(groupIndex) : null;
+    const tint = groupIndex >= 0 ? groupColor(groupIndex, enHoja) : null;
 
     return (
       <button
@@ -152,107 +160,54 @@ export function Classify({
         aria-pressed={isSelected}
         style={
           !isSelected && !wrong && !right && tint
-            ? { borderColor: mix(tint, 70), backgroundColor: mix(tint, 14) }
+            ? { borderColor: mix(tint, enHoja ? 65 : 70), backgroundColor: mix(tint, enHoja ? 10 : 14) }
             : undefined
         }
         className={cn(
-          "lesson-idea-enter relative inline-flex min-h-12 items-center gap-2 rounded-xl border-2 px-4 py-2 text-base font-semibold text-[color:var(--stage-ink,#fff)] shadow-[0_2px_0_rgba(0,0,0,0.35)] transition-all sm:text-lg",
-          "border-[#3d4f66] bg-[#222f43]",
-          !locked && "cursor-grab hover:-translate-y-0.5 hover:border-[#58c4dd]/70 active:cursor-grabbing",
-          isSelected && "-translate-y-1 border-[#58c4dd] bg-[#58c4dd]/15 ring-4 ring-[#58c4dd]/25",
-          right && "border-[#83c167] bg-[#83c167]/15",
-          wrong && "border-[#ffd866] bg-[#ffd866]/15 animate-shake",
+          "lesson-idea-enter relative inline-flex min-h-12 items-center gap-2 rounded-xl border-2 px-4 py-2 text-base font-semibold transition-all sm:text-lg",
+          enHoja
+            ? "border-[#b8c4d4] bg-white/95 text-[#1b2433] shadow-sm"
+            : "border-[#3d4f66] bg-[#222f43] text-[color:var(--stage-ink,#fff)] shadow-[0_2px_0_rgba(0,0,0,0.35)]",
+          !locked &&
+            (enHoja
+              ? "cursor-grab hover:-translate-y-0.5 hover:border-[#1d5bbf] active:cursor-grabbing"
+              : "cursor-grab hover:-translate-y-0.5 hover:border-[#58c4dd]/70 active:cursor-grabbing"),
+          isSelected &&
+            (enHoja
+              ? "-translate-y-1 border-[#1d5bbf] bg-[#1d5bbf]/10 ring-4 ring-[#1d5bbf]/20"
+              : "-translate-y-1 border-[#58c4dd] bg-[#58c4dd]/15 ring-4 ring-[#58c4dd]/25"),
+          right &&
+            (enHoja
+              ? "border-[#167a3f] bg-[#167a3f]/12 text-[#14532d]"
+              : "border-[#83c167] bg-[#83c167]/15"),
+          wrong &&
+            (enHoja
+              ? "border-[#c53030] bg-[#c53030]/10 text-[#991b1b] animate-shake"
+              : "border-[#ffd866] bg-[#ffd866]/15 animate-shake"),
         )}
         data-testid="classify-item"
         data-item-id={item.id}
       >
         <MathRenderer text={tallFractions(item.text)} />
-        {right ? <CheckIcon className="size-4 text-[#83c167]" strokeWidth={3} aria-label="Bien" /> : null}
+        {right ? (
+          <CheckIcon
+            className={cn("size-4", enHoja ? "text-[#167a3f]" : "text-[#83c167]")}
+            strokeWidth={3}
+            aria-label="Bien"
+          />
+        ) : null}
         {wrong ? (
-          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#ffd866]">
+          <span
+            className={cn(
+              "inline-flex items-center gap-1 text-xs font-semibold",
+              enHoja ? "text-[#b45309]" : "text-[#ffd866]",
+            )}
+          >
             <XIcon className="size-3.5" strokeWidth={3} aria-hidden />
             va en «{correctGroup?.label}»
           </span>
         ) : null}
       </button>
-    );
-  }
-
-  // Prototipo «hoja de libreta» (?pizarra=1): los grupos son columnas dibujadas en la hoja; las tarjetas esperan a la derecha.
-  if (pizarra) {
-    return (
-      <HojaPractica
-        testId="lesson-classify"
-        pregunta={tallFractions(step.question)}
-        consigna={
-          selectedId
-            ? "Ahora toca la columna de la hoja donde va."
-            : pool.length > 0
-              ? "Toca una tarjeta (o arrástrala) y luego su columna en la hoja."
-              : "Todas colocadas. Puedes mover alguna o comprobar."
-        }
-        checked={checked}
-        isCorrect={checked && mistakes.length === 0}
-        control={control}
-        solucion={step.solution}
-        partes={checked ? partesExplicacion({ isCorrect: mistakes.length === 0, explicacion: step.explanation, ayudas: step.help }) : []}
-        lado={
-          <div
-            className={cn(
-              "flex min-h-[4.5rem] flex-wrap content-start gap-2.5 rounded-2xl border-2 border-dashed p-3 transition-colors",
-              pool.length > 0 ? "border-[#3d4f66]" : "border-transparent",
-              selectedId && assignments[selectedId] && "border-[#58c4dd]/60 bg-[#58c4dd]/10",
-            )}
-            onClick={() => selectedId && assignments[selectedId] && place(selectedId, undefined)}
-            onDragOver={(event) => event.preventDefault()}
-            onDrop={(event) => dropOn(event, undefined)}
-            data-testid="classify-pool"
-          >
-            {pool.map(renderChip)}
-          </div>
-        }
-        trabajo={
-          <div className="grid min-h-0 flex-1" style={{ gridTemplateColumns: `repeat(${step.groups.length}, minmax(0, 1fr))` }}>
-            {step.groups.map((group, index) => {
-              const color = groupColor(index);
-              const members = step.items.filter((item) => assignments[item.id] === group.id);
-              const target = Boolean(selectedId) && !locked;
-              return (
-                <div
-                  key={group.id}
-                  role="button"
-                  tabIndex={target ? 0 : -1}
-                  aria-label={`Grupo ${group.label}`}
-                  onClick={() => selectedId && place(selectedId, group.id)}
-                  onKeyDown={(event) => {
-                    if ((event.key === "Enter" || event.key === " ") && selectedId) {
-                      event.preventDefault();
-                      place(selectedId, group.id);
-                    }
-                  }}
-                  onDragOver={(event) => event.preventDefault()}
-                  onDrop={(event) => dropOn(event, group.id)}
-                  style={target ? { backgroundColor: mix(color, 12) } : undefined}
-                  className={cn("flex min-h-0 flex-col gap-3 px-3 transition-colors", index > 0 && "border-l-[3px] border-white/60", target && "cursor-pointer")}
-                  data-testid="classify-group"
-                  data-group-id={group.id}
-                >
-                  <p className="border-b-[3px] pb-2 text-center text-[1.2rem] font-bold" style={{ color, borderColor: color }}>
-                    <MathRenderer text={tallFractions(group.label)} />
-                  </p>
-                  <div className="flex flex-1 flex-wrap content-start justify-center gap-2.5">
-                    {members.length > 0 ? (
-                      members.map(renderChip)
-                    ) : locked ? null : (
-                      <span className="mt-6 text-sm font-medium text-white/35">{target ? "Toca para colocar aquí" : "Suelta aquí"}</span>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        }
-      />
     );
   }
 
@@ -270,7 +225,7 @@ export function Classify({
         data-testid="classify-pool"
       >
         {pool.length > 0 ? (
-          pool.map(renderChip)
+          pool.map((item) => renderChip(item, false))
         ) : checked ? null : (
           <span className="text-sm text-[color:var(--stage-muted,#b8c2d0)]">Todas colocadas. ¡Comprueba!</span>
         )}
@@ -322,7 +277,7 @@ export function Classify({
               </p>
               <div className="flex flex-1 flex-wrap content-start justify-center gap-2.5 px-3">
                 {members.length > 0 ? (
-                  members.map(renderChip)
+                  members.map((item) => renderChip(item, false))
                 ) : (
                   <span className="m-auto text-sm font-medium" style={{ color: mix(color, 55) }}>
                     {target ? "Toca para colocar aquí" : "Suelta aquí"}

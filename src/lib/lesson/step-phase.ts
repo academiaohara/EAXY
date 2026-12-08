@@ -14,7 +14,6 @@ const PHASE_BY_STEP_TYPE: Record<LessonStep["type"], LessonStepPhase> = {
   reveal: "explanation",
   fill_in_blank: "practice",
   fraction_pick: "practice",
-  fraction_work: "practice",
   classify: "practice",
   number_line_pick: "practice",
   divisibility_grid: "practice",

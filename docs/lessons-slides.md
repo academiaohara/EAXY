@@ -26,6 +26,7 @@ Formato declarativo para **teoría nueva**: título + bloques de texto con forma
 - Contextos reales (precios, recibos, listas de espera, mapas…) mejor que «Juan tiene 5 manzanas».
 - Cuando haya un **proceso** (canjear, redondear, repartir, reescribir una expresión) → animación. Cuando sea una **definición** → bloque de texto; no se anima por animar.
 - Cada diapositiva con preguntas debajo: tras 2–3 diapositivas de teoría, un `predict` con una decisión matemática con contexto (≥ 40 caracteres de enunciado, opciones con `incorrectFeedback` que explican el error típico).
+- En Matemáticas, la teoría se explica animando un objeto y la práctica es manipularlo; sin preguntas de «escribe el resultado». Ver «Matemáticas como Dibujo» al final de esta guía. **Desde el 25-11-2026 las lecciones de Matemáticas se hacen en formato libreta, no con pasos `slide`**: ver `docs/cuaderno-libreta.md`.
 
 ## Bloques (`blocks`)
 
@@ -689,12 +690,6 @@ Una animación es una lista de **pasos** (beats). Cada paso es un estado del lie
 | `dt1-cubo-isometrico` | Cubo en isométrica: ejes a 120°, medidas sobre los ejes y circunferencias convertidas en elipses | — |
 | `dt1-perspectiva-frontal` | Perspectiva cónica frontal de un cubo con un punto de fuga | — |
 | `dt1-vistas-pieza` | Alzado, planta y perfil izquierdo de una pieza en el sistema europeo | — |
-| `dt2-homologia-construccion` | Construcción de la figura homóloga con eje, centro y un par de homólogos | — |
-| `dt2-elipse-circunferencias` | Elipse punto a punto con las circunferencias de diámetros 2a y 2b | — |
-| `dt2-parabola-foco-directriz` | Parábola punto a punto desde el foco y la directriz | — |
-| `dt2-eje-radical-construccion` | Eje radical de dos circunferencias con una auxiliar | — |
-| `dt2-abatimiento-punto` | Abatimiento de un punto con el triángulo de abatimiento | — |
-| `dt2-desarrollo-cono` | Desarrollo de un cono: sector circular | — |
 | `fq2-metodo-cientifico` | Etapas del método científico y su carácter cíclico | — |
 | `fq2-particulas-estados` | Partículas de un sólido, un líquido y un gas | — |
 | `fq2-destilacion` | Destilación de una mezcla de alcohol y agua | — |
@@ -1460,47 +1455,6 @@ Al preparar una lección nueva, plantéate si un concepto se entiende mejor **to
 | `dt1-transformaciones-explorador` | Simetría, escala, giro y traslación de un triángulo | `a` factor de escala, `b` giro (°) |
 | `dt1-booleanas-explorador` | Unión, diferencia e intersección de una caja y un cilindro con sus volúmenes | `a`, `b` largo y ancho de la caja (cm) |
 | `dt1-pieza-compuesta-explorador` | Volumen y masa de una pieza compuesta por base, saliente y taladro | `a` largo de la base (mm) |
-| `dt2-catenaria-explorador` | Catenaria y parábola: parámetro, longitud y separación entre curvas | `a` luz, `b` flecha (m) |
-| `dt2-hiperboloide-explorador` | Hiperboloide de una hoja generado por rectas: garganta y longitud de las barras | `a` radio, `b` altura (m) |
-| `dt2-fachada-parametrica-explorador` | Fachada paramétrica con huecos que dependen de un atractor | `a` paneles por lado |
-| `dt2-transformaciones-generales-explorador` | Matriz de una transformación del plano: tipo, determinante y ángulos | `n` ejemplo (0–4) |
-| `dt2-afinidad-explorador` | Afinidad plana de eje, dirección y razón sobre un triángulo | `a` razón k, `b` dirección (°) |
-| `dt2-elipse-afinidad-explorador` | Elipse como afín de una circunferencia: razón, área y focos | `a`, `b` semiejes (cm) |
-| `dt2-homologia-explorador` | Homología plana: homólogos alineados con el centro y rectas límite | `a` parámetro μ (%), `b` posición x del centro |
-| `dt2-abatimiento-afinidad-explorador` | Proyección de una figura plana inclinada como afinidad de razón cos φ | `a` inclinación φ (°) |
-| `dt2-potencia-punto-explorador` | Potencia de un punto: PA·PB = PT² para cualquier secante | `a` radio, `b` distancia, `c` giro (°) |
-| `dt2-eje-radical-explorador` | Eje radical de dos circunferencias y potencias iguales de sus puntos | `a` r₁, `b` r₂, `c` distancia entre centros |
-| `dt2-circulo-dos-puntos-tangente-explorador` | Circunferencias por dos puntos tangentes a una recta (PT² = PA·PB) | `a` altura de A, `b` posición de B |
-| `dt2-tangente-recta-circulo-explorador` | Circunferencias tangentes a una recta en T y a otra circunferencia | `a` posición de T, `b` radio |
-| `dt2-corte-cono-explorador` | Corte de un cono con un plano: tipo de cónica y excentricidad | `a` ángulo del plano β, `b` semiángulo α |
-| `dt2-elipse-focos-explorador` | Elipse: suma de distancias a los focos constante | `a` a, `b` b, `c` posición de P (°) |
-| `dt2-hiperbola-explorador` | Hipérbola: diferencia de distancias a los focos y asíntotas | `a` a, `b` b, `c` posición de P |
-| `dt2-parabola-explorador` | Parábola: equidistancia del foco y de la directriz | `a` f, `b` posición de P |
-| `dt2-tangentes-conicas-explorador` | Tangente a la cónica y ángulos con los radios focales | `n` cónica (0–2), `a` parámetro, `b` posición (°) |
-| `dt2-abatimiento-punto-explorador` | Abatimiento de un punto de un plano: cota, distancia horizontal y distancia real | `a` cota z, `b` inclinación φ (°) |
-| `dt2-verdadera-forma-explorador` | Verdadera forma de un triángulo y sus proyecciones deformadas | `a` inclinación φ (°) |
-| `dt2-giro-recta-explorador` | Giro de una recta alrededor de un eje vertical hasta hacerla frontal | `a` ángulo de giro (°) |
-| `dt2-cambio-plano-explorador` | Cambio de plano vertical: nueva proyección y nuevo alejamiento | `a` ángulo ψ, `b` posición x |
-| `dt2-magnitud-angulos-explorador` | Triángulo de abatimiento: longitud real y ángulos con PH y PV | `a` x de B, `b` alejamiento, `c` cota |
-| `dt2-distancia-punto-recta-explorador` | Distancia de un punto a una recta, vista de punta | `a` x de P, `b` alejamiento, `c` cota |
-| `dt2-solido-diedrico-explorador` | Prisma o pirámide regular en planta y alzado, con volumen y área lateral | `n` 0 prisma / 1 pirámide, `a` lados, `b` radio, `c` altura |
-| `dt2-seccion-prisma-explorador` | Sección de un prisma por un plano proyectante y su verdadera forma | `a` lados, `b` inclinación α, `c` altura de corte |
-| `dt2-seccion-revolucion-explorador` | Sección elíptica de un cilindro o un cono por un plano proyectante | `n` 0 cilindro / 1 cono, `a` α, `b` altura de corte |
-| `dt2-poliedros-regulares-explorador` | Los cinco poliedros regulares: caras, aristas, vértices, área y volumen | `n` poliedro (0–4), `a` arista |
-| `dt2-desarrollo-cuerpos-explorador` | Desarrollo de un cilindro, un cono o una pirámide | `n` cuerpo (0–2), `a` radio, `b` altura |
-| `dt2-solido-isometrico-explorador` | Prisma o pirámide en isométrica con aristas vistas y ocultas | `n` 0 prisma / 1 pirámide, `a` lados, `b` radio, `c` altura |
-| `dt2-caballera-circulos-explorador` | Circunferencias en las tres caras de un cubo en caballera | `a` ángulo α, `b` coeficiente k |
-| `dt2-conica-casa-explorador` | Casa con tejado a dos aguas en perspectiva cónica oblicua | `a` giro (°), `b` distancia, `c` altura del horizonte |
-| `dt2-explanacion-explorador` | Perfil de una explanación: desmonte, terraplén y pie del talud | `a` cota de la plataforma, `b` pendiente del talud, `c` pendiente del terreno |
-| `dt2-elegir-sistema-explorador` | Comparador de sistemas de representación según la necesidad | `n` necesidad (0–4) |
-| `dt2-rosca-metrica-explorador` | Rosca métrica: paso, núcleo, flanco y broca previa | `a` índice de rosca (0–9), `b` longitud (mm) |
-| `dt2-cortes-pieza-explorador` | Pieza con taladro: vista sin corte, corte total y medio corte, con rayado | `n` modo (0–2), `a` diámetro, `b` separación del rayado |
-| `dt2-perfiles-seccion-explorador` | Sección rayada de un perfil: área y masa por metro | `n` perfil (0–3), `a` tamaño, `b` espesor |
-| `dt2-ajuste-tolerancias-explorador` | Ajuste eje–agujero: juego mínimo, máximo y tipo | `a` ES (µm), `b` es (µm) |
-| `dt2-lista-piezas-explorador` | Lista de piezas de un conjunto atornillado con cantidades y masa | `a` número de tornillos |
-| `dt2-huella-material-explorador` | Masa y huella de carbono orientativa según material, volumen y reciclado | `n` material (0–2), `a` volumen, `b` reciclado (%) |
-| `dt2-croquis-restricciones-explorador` | Croquis paramétrico: grados de libertad y estado según las restricciones | `a` lados horizontales, `b` lados verticales |
-| `dt2-modelo-a-vistas-explorador` | Perfil en L extruido: vistas generadas, volumen y masa | `a` ancho, `b` alto, `c` espesor |
 | `fq2-experimento-variables-explorador` | Experimento controlado: variables independiente, dependiente y controladas | `a` masa de agua (g), `b` potencia (W) |
 | `fq2-unidades-prefijos-explorador` | Conversión de unidades con prefijos del SI y notación científica | `a` valor, `b` prefijo origen, `c` prefijo destino |
 | `fq2-medidas-error-explorador` | Media, error absoluto y relativo y cifras significativas de una serie de medidas | `a` número de medidas, `b` cifras significativas |
@@ -1741,7 +1695,9 @@ Las escenas de construcción con compás describen cada paso como una lista de a
 
 En DT I no se usan diapositivas de solo texto ni la herramienta apilada («tool» con el lienzo arriba y el texto debajo). Toda idea de teoría va en una escena de la mesa de dibujo (`bench`): la figura se destaca paso a paso a la izquierda y el texto va a la derecha. Si hay controles (deslizadores), van en la columna derecha (`extra` de `BenchShell`, ejemplo `escala-explorador`). Escenas de teoría de los temas 2, 4, 5, 8 y 9 en `bench/scenes-teoria.tsx`; las del tema 3, en `bench/scenes-escalas.tsx`.
 
-## Ejercicio hecho en la hoja: `fraction_work`
+## Ejercicio hecho en la hoja: `fraction_work` (retirado)
+
+> Retirado el 30-11-2026 con el cuaderno anterior: el código está en `_archivo/cuaderno-anterior/`. Las fracciones se practican ahora en la libreta (`docs/cuaderno-libreta.md`).
 
 Paso de práctica en el que el alumno resuelve `a/b ± c/d` **línea a línea sobre la hoja de libreta**, en vez de elegir una opción: denominador común → fracciones equivalentes → operar numeradores → simplificar (esta última solo si hace falta). Campos: `a`, `b`, `c`, `d`, `op` (`"+"` o `"-"`), más `question`, `hint`, `explanation` y `help` como en cualquier práctica.
 
@@ -1749,3 +1705,52 @@ Paso de práctica en el que el alumno resuelve `a/b ± c/d` **línea a línea so
 - Como denominador común vale **cualquier múltiplo común**, no solo el m.c.m.; el resto de líneas se adapta al que elija y al final se le dice que con el m.c.m. salen números más pequeños.
 - Tras dos fallos en una línea aparece «Escríbeme esta línea»: la línea queda escrita en naranja y el ejercicio termina como no correcto.
 - Lógica en `src/lib/lesson/fraction-work.ts`, componente en `src/components/lesson/steps/FractionWork.tsx`, tests en `src/tests/unit/lesson/fraction-work.test.tsx`. Lección de referencia: «2. Suma y resta de fracciones» (1.º ESO, tema 8).
+
+## Matemáticas como Dibujo: explicar con un objeto y practicar con las manos
+
+Las lecciones de Matemáticas siguen el modelo de la mesa de dibujo de DT:
+
+1. **Cada tema tiene su objeto visual.** La teoría se explica animándolo paso a paso, como un PowerPoint: cada diapositiva es una idea y la animación la enseña ocurriendo sobre el objeto. El texto de la derecha solo pone nombre a lo que se ve.
+2. **La práctica es hacer con las manos sobre ese mismo objeto**, con respuesta al momento en el propio dibujo (la balanza se inclina, la pieza no encaja…). Es un paso `mesa`.
+3. **Sin preguntas de «escribe el resultado» ni de test.** Si un tema no tiene una forma de practicar que no sea «pon la respuesta correcta», la lección **no lleva pregunta**: solo diapositivas. Los ejercicios resueltos irán fuera de la lección, para verlos.
+
+### Objeto de cada tema (orientativo)
+
+| Tema | Objeto | Qué hace el alumno en la mesa |
+|---|---|---|
+| Ecuaciones | Balanza con cajas `x`, bolitas y globos | Quita objetos de los platos hasta dejar una caja sola equilibrada |
+| Fracciones | Barras o tartas en trozos | Corta, junta y compara trozos; para sumar tiene que trocear igual |
+| Enteros | Ascensor o termómetro | Sube y baja; restar un negativo se ve como un movimiento |
+| Álgebra | Fichas de álgebra (x², x, 1) | Construye productos como rectángulos |
+| Funciones | Cuadrícula con puntos | Arrastra pendiente y ordenada hasta pasar por los puntos |
+| Porcentajes | Etiqueta y ticket | Aplica descuentos e IVA en el ticket |
+
+### Reglas de dibujo
+
+- Pocos objetos a la vez y grandes (nada saturado). Un paso de animación = un cambio visible.
+- El objeto **reacciona a la regla**, no a la respuesta: la balanza solo sabe cuánto pesa cada plato; la regla «lo mismo en los dos platos» la descubre el alumno al verla inclinarse.
+- Lo prohibido se explica con el propio objeto («si quitas la última caja no queda nada que averiguar»), y siempre hay «Deshacer» y «Empezar de nuevo».
+- Nada de deslizadores en la teoría salvo que sean imprescindibles.
+
+### La balanza (lección de referencia: «1. Ecuaciones», 2.º ESO)
+
+- Dibujo compartido: `src/components/lesson/anim/scenes/balanza-dibujo.tsx` (`Balanza`). Se inclina según el peso de cada plato; cajas, bolitas, globos (−1) y trozos de caja (`x/n`).
+- Animaciones (`balanza-escenas.tsx`):
+
+| Escena | Parámetros | Qué cuenta |
+|---|---|---|
+| `balanza-igualdad` | — | Igualdad = equilibrio; cambiar un plato la inclina, hacer lo mismo en los dos no |
+| `balanza-probar` | — | Se prueban pesos para la caja: la solución es el que equilibra |
+| `balanza-quitar` | `b`, `c` | `x + b = c`: quitar de un plato inclina; de los dos, equilibra |
+| `balanza-globos` | `b`, `c` | `x − b = c`: globos que tiran hacia arriba; se añaden bolitas a los dos platos |
+| `balanza-repartir` | `a`, `c` | `a·x = c`: bolitas repartidas en `a` grupos, una caja por grupo |
+| `balanza-trozos` | `a`, `c` | `x / a = c`: un trozo de caja; se pone `a` veces lo mismo en cada plato |
+
+- Práctica (retirada el 30-11-2026; `MesaBalanza` está en `_archivo/cuaderno-anterior/` y la balanza manipulable vive en la libreta): paso `type: "mesa"` con `mesa: { kind: "balanza", retos: [{ a, b, c }] }` (resuelve `a·x + b = c`; `c − b` divisible entre `a`). El alumno toca cajas y bolitas para quitarlas; con varias cajas descubre la división quitando una caja y buscando cuántas bolitas equilibran. Lógica en `src/lib/lesson/mesa-balanza.ts`, componente `src/components/lesson/steps/MesaBalanza.tsx`.
+
+### Añadir una mesa nueva
+
+1. Dibujo del objeto como componente SVG reutilizable (como `Balanza`), con huecos fijos y `Fade` para que los cambios se animen.
+2. Escenas de animación que lo usan, registradas en `registry.tsx` y en `SlideAnimId`.
+3. Lógica pura del objeto en `src/lib/lesson/mesa-<objeto>.ts`, con test.
+4. Nuevo `kind` en `MesaStep["mesa"]` y su componente; `InteractiveQuestion` lo elige por `step.mesa.kind`.

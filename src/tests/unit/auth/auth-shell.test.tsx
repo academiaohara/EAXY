@@ -13,7 +13,7 @@ describe("AuthShell", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByText("Guarda tu progreso.")).toBeVisible();
     expect(
-      screen.getByRole("link", { name: "Eaxy, ir al inicio" }),
+      screen.getByRole("link", { name: "illi education, ir al inicio" }),
     ).toHaveAttribute("href", "/");
     expect(
       screen.getByRole("region", { name: "Iniciar sesión" }),

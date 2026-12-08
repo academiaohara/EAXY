@@ -1,5 +1,6 @@
-import { abatimientoAfinidadAplicacionesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/02-homologia-afinidad/05-abatimiento-afinidad-aplicaciones-dt2";
-import { abatimientoPlanoPuntoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/05-diedrico-avanzado/01-abatimiento-plano-punto-dt2";
+import { abatimientoAfinidadAplicacionesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-transformaciones-geometricas/05-abatimiento-afinidad-aplicaciones-dt2";
+import { abatimientoPlanoPuntoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/10-diedrico-abatimientos-giros/01-abatimiento-plano-punto-dt2";
+import { ejerciciosDiedricoAvanzadoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/10-diedrico-abatimientos-giros/06-ejercicios-diedrico-avanzado-dt2";
 import { accesibilidadDisenoUniversal4esoLesson } from "@/data/lessons/tecnologia-4-eso/07-tecnologia-sostenible/06-accesibilidad-diseno-universal-4eso";
 import { aceitePropiedadesFlujoLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/09-automatismos-oleohidraulicos/03-aceite-propiedades-flujo";
 import { aceleracionFq3Lesson } from "@/data/lessons/fisica-3-eso/06-el-movimiento/02-aceleracion-fq3";
@@ -8,11 +9,20 @@ import { acerosTratamientosTermicos4esoLesson } from "@/data/lessons/tecnologia-
 import { acidosBasesNeutralizacionFq4Lesson } from "@/data/lessons/fisica-4-eso/05-reacciones-quimicas/05-acidos-bases-neutralizacion-fq4";
 import { acidosBasesPhFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/07-reacciones-quimicas/03-acidos-bases-ph-fb1";
 import { acotacionEscalasNormalizadas2esoLesson } from "@/data/lessons/tecnologia-2-eso/02-dibujo-tecnico-diseno-digital/02-acotacion-escalas-normalizadas-2eso";
+import { rotulacionNormalizadaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/17-rotulacion-normalizada/01-rotulacion-normalizada-dt1";
+import { escrituraNormalizadaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/17-rotulacion-normalizada/02-escritura-normalizada-dt1";
+import { rotulacionManoPlantillaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/17-rotulacion-normalizada/03-rotulacion-mano-plantilla-dt1";
+import { ejerciciosRotulacionDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/17-rotulacion-normalizada/04-ejercicios-rotulacion-dt1";
 import { acotacionNormalizadaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/18-normalizacion-acotacion/01-acotacion-normalizada-dt1";
+import { acotacionElementosDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/18-normalizacion-acotacion/02-acotacion-elementos-dt1";
+import { acotacionCifrasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/18-normalizacion-acotacion/03-acotacion-cifras-dt1";
+import { acotacionDisposicionDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/18-normalizacion-acotacion/04-acotacion-disposicion-dt1";
+import { acotacionEspecialesDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/18-normalizacion-acotacion/05-acotacion-especiales-dt1";
+import { ejerciciosAcotacionDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/18-normalizacion-acotacion/06-ejercicios-acotacion-dt1";
 import { acotacionPiezasLesson } from "@/data/lessons/tecnologia-1-eso/02-expresion-comunicacion-grafica/03-acotacion-piezas";
 import { actuadoresAceleradorLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/11-componentes-sistema-control/11-actuadores-acelerador";
 import { actuadoresElementosSalidaLesson } from "@/data/lessons/tecnologia-ingenieria-1-bachillerato/06-sistemas-automaticos-control/04-actuadores-elementos-salida";
-import { afinidadEjeDireccionRazonDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/02-homologia-afinidad/02-afinidad-eje-direccion-razon-dt2";
+import { afinidadEjeDireccionRazonDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-transformaciones-geometricas/03-afinidad-eje-direccion-razon-dt2";
 import { ahorroMaterialesEnergiaEsoLesson } from "@/data/lessons/tecnologia-1-eso/08-tecnologia-sostenible/03-ahorro-materiales-energia-eso";
 import { aislamientoRendimientoFq3Lesson } from "@/data/lessons/fisica-3-eso/08-energia-y-calor/05-aislamiento-rendimiento-fq3";
 import { ajusteEstequiometriaFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/07-reacciones-quimicas/01-ajuste-estequiometria-fb1";
@@ -85,6 +95,7 @@ import { arbolesTablas2bachLesson } from "@/data/lessons/matematicas-2-bachiller
 import { arbolesTablasCcss2Lesson } from "@/data/lessons/matematicas-ccss-2-bachillerato/07-probabilidad/06-arboles-tablas-ccss2";
 import { archivosCarpetasRutas2esoLesson } from "@/data/lessons/tecnologia-2-eso/07-digitalizacion-entorno-personal/02-archivos-carpetas-rutas-2eso";
 import { arcoCapazDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/20-historia-fundamentos-geometricos/04-arco-capaz-dt1";
+import { ejerciciosHistoriaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/20-historia-fundamentos-geometricos/05-ejercicios-historia-dt1";
 import { areaBajoCurvaRiemann2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/10-integrales/09-area-bajo-curva-riemann-2bach";
 import { areaBajoCurvaRiemannCcss2Lesson } from "@/data/lessons/matematicas-ccss-2-bachillerato/06-integrales/08-area-bajo-curva-riemann-ccss2";
 import { areaCilindroCono3esoLesson } from "@/data/lessons/matematicas-3-eso/10-cuerpos-geometricos/04-area-cilindro-cono-3eso";
@@ -133,7 +144,10 @@ import { isometricaPiezasElipsesDt1Lesson } from "@/data/lessons/dibujo-tecnico-
 import { puntoPlanoAxonometriaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/14-sistema-axonometrico/04-punto-plano-axonometria-dt1";
 import { puntoPlanoAxonometriaIIDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/14-sistema-axonometrico/05-punto-plano-axonometria-ii-dt1";
 import { puntoPlanoAxonometriaIIIDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/14-sistema-axonometrico/06-punto-plano-axonometria-iii-dt1";
-import { axonometriaSolidosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-axonometrico-conico-acotados/01-axonometria-solidos-dt2";
+import { axonometriaSolidosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/13-axonometrico-ortogonal/02-axonometria-solidos-dt2";
+import { ejerciciosSistemasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/12-planos-acotados/04-ejercicios-sistemas-dt2";
+import { acotadosPuntoRectaPlanoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/12-planos-acotados/01-acotados-punto-recta-plano-dt2";
+import { acotadosInterseccionCubiertasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/12-planos-acotados/02-acotados-interseccion-cubiertas-dt2";
 import { basesDatosSqlTi2Lesson } from "@/data/lessons/tecnologia-ingenieria-2-bachillerato/04-sistemas-informaticos-emergentes/02-bases-datos-sql-ti2";
 import { basesOrtonormales1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/05-geometria/04-bases-ortonormales-1bach";
 import { bielaManivelaCremallera4esoLesson } from "@/data/lessons/tecnologia-4-eso/03-sistemas-mecanicos/03-biela-manivela-cremallera-4eso";
@@ -154,11 +168,12 @@ import { buclesForWhileLesson } from "@/data/lessons/tecnologia-ingenieria-1-bac
 import { busquedaCreacionContenidos2esoLesson } from "@/data/lessons/tecnologia-2-eso/07-digitalizacion-entorno-personal/04-busqueda-creacion-contenidos-2eso";
 import { busquedaInformacionFuentesFiablesLesson } from "@/data/lessons/tecnologia-1-eso/09-digitalizacion-entorno-personal/04-busqueda-informacion-fuentes-fiables";
 import { busquedaOrdenacionAlgoritmos4esoLesson } from "@/data/lessons/tecnologia-4-eso/05-pensamiento-computacional/06-busqueda-ordenacion-algoritmos-4eso";
-import { caballeraCircunferenciasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-axonometrico-conico-acotados/02-caballera-circunferencias-dt2";
+import { caballeraCircunferenciasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/14-perspectiva-caballera/03-caballera-circunferencias-dt2";
 import { cad2dDisenoAsistido2esoLesson } from "@/data/lessons/tecnologia-2-eso/02-dibujo-tecnico-diseno-digital/05-cad-2d-diseno-asistido-2eso";
 import { cad2dIniciacionLesson } from "@/data/lessons/tecnologia-1-eso/10-comunicacion-difusion-ideas/02-cad-2d-iniciacion";
 import { cad3dExtrusionLesson } from "@/data/lessons/tecnologia-1-eso/10-comunicacion-difusion-ideas/03-cad-3d-extrusion";
 import { cadVectorialCoordenadasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/22-sistemas-cad/01-cad-vectorial-coordenadas-dt1";
+import { ejerciciosCadDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/22-sistemas-cad/05-ejercicios-cad-dt1";
 import { cadenasSinFinTransmisionLesson } from "@/data/lessons/tecnologia-ingenieria-1-bachillerato/03-sistemas-mecanicos/04-cadenas-sin-fin-transmision";
 import { caidaLibreFrenadaFq3Lesson } from "@/data/lessons/fisica-3-eso/06-el-movimiento/05-caida-libre-frenada-fq3";
 import { caidaLibreMovimientoParabolicoFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/09-cinematica/03-caida-libre-movimiento-parabolico-fb1";
@@ -175,7 +190,7 @@ import { cambioDeVariableCcss2Lesson } from "@/data/lessons/matematicas-ccss-2-b
 import { cambiosDeEstadoFq2Lesson } from "@/data/lessons/fisica-2-eso/02-materia-propiedades/04-cambios-de-estado-fq2";
 import { cambiosEstadoCalorLatenteFq3Lesson } from "@/data/lessons/fisica-3-eso/08-energia-y-calor/04-cambios-estado-calor-latente-fq3";
 import { cambiosFisicosQuimicosFq2Lesson } from "@/data/lessons/fisica-2-eso/05-cambios-fisicos-quimicos/01-cambios-fisicos-quimicos-fq2";
-import { cambiosPlanoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/05-diedrico-avanzado/04-cambios-plano-dt2";
+import { cambiosPlanoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/10-diedrico-abatimientos-giros/03-cambios-plano-dt2";
 import { campoInduccionBiotSavartLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/07-magnetismo-motores-electricos/02-campo-induccion-biot-savart";
 import { carbonoCadenasFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/08-quimica-organica/01-carbono-cadenas-fb1";
 import { cargaElectricaElectrizacionFq3Lesson } from "@/data/lessons/fisica-3-eso/09-electricidad/01-carga-electrica-electrizacion-fq3";
@@ -189,7 +204,7 @@ import { cicloVidaSeguridadMateriales4esoLesson } from "@/data/lessons/tecnologi
 import { ciclosOttoDieselLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/06-motores-termicos-circuitos-frigorificos/06-ciclos-otto-diesel";
 import { ciclosReversiblesFocosLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/06-motores-termicos-circuitos-frigorificos/01-ciclos-reversibles-focos";
 import { cienciaTecnicaTecnologiaIngenieriaLesson } from "@/data/lessons/tecnologia-1-eso/01-tecnologia-proceso-tecnologico/03-ciencia-tecnica-tecnologia-ingenieria";
-import { cilindroConoSeccionesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/06-cuerpos-diedrico/03-cilindro-cono-secciones-dt2";
+import { cilindroConoSeccionesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/11-diedrico-poliedros-secciones/04-cilindro-cono-secciones-dt2";
 import { cilindros2esoLesson } from "@/data/lessons/matematicas-2-eso/09-cuerpos-geometricos/08-cilindros-2eso";
 import { cilindrosMotoresSimbologiaLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/09-automatismos-oleohidraulicos/09-cilindros-motores-simbologia";
 import { circuitoElectricoComponentesLesson } from "@/data/lessons/tecnologia-1-eso/06-iniciacion-electricidad/02-circuito-electrico-componentes";
@@ -288,10 +303,13 @@ import { condicionesDecisionesEsoLesson } from "@/data/lessons/tecnologia-1-eso/
 import { configuracionElectronicaFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/01-estructura-atomica/04-configuracion-electronica-fb1";
 import { configuracionElectronicaFq4Lesson } from "@/data/lessons/fisica-4-eso/02-el-atomo-y-la-tabla-periodica/01-configuracion-electronica-fq4";
 import { conformadoFundicionForjaLaminado3esoLesson } from "@/data/lessons/tecnologia-3-eso/02-materiales-procesos/02-conformado-fundicion-forja-laminado-3eso";
-import { conicaSolidosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-axonometrico-conico-acotados/03-conica-solidos-dt2";
+import { conicaSolidosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/15-sistema-conico/04-conica-solidos-dt2";
 import { conicas3esoLesson } from "@/data/lessons/matematicas-3-eso/09-problemas-metricos-en-el-plano/04-conicas-3eso";
 import { conicasGenerales1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/05-geometria/13-conicas-generales-1bach";
-import { conicasSeccionesConoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-curvas-conicas/01-conicas-secciones-cono-dt2";
+import { conicasSeccionesConoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-curvas-conicas/01-conicas-secciones-cono-dt2";
+import { ejerciciosConicasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-curvas-conicas/08-ejercicios-conicas-dt2";
+import { elipseConjugadosCurvaturaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-curvas-conicas/03-elipse-conjugados-curvatura-dt2";
+import { parabolaTangentesCurvaturaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-curvas-conicas/06-parabola-tangentes-curvatura-dt2";
 import { conos2esoLesson } from "@/data/lessons/matematicas-2-eso/09-cuerpos-geometricos/09-conos-2eso";
 import { conservacionEnergiaFq2Lesson } from "@/data/lessons/fisica-2-eso/08-la-energia/03-conservacion-energia-fq2";
 import { conservacionEnergiaMecanicaFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/11-trabajo-energia-potencia/04-conservacion-energia-mecanica-fb1";
@@ -332,7 +350,7 @@ import { corrosionPilaElectroquimicaLesson } from "@/data/lessons/tecnologia-ind
 import { corteUnionAcabado2esoLesson } from "@/data/lessons/tecnologia-2-eso/03-materiales-fabricacion/06-corte-union-acabado-2eso";
 import { cortesSigno1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/06-funciones/03-cortes-signo-1bach";
 import { cortesSignoCcss1Lesson } from "@/data/lessons/matematicas-ccss-1-bachillerato/04-funciones/03-cortes-signo-ccss1";
-import { cortesTotalMedioDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/08-normalizacion-proyecto/02-cortes-total-medio-dt2";
+import { cortesTotalMedioDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/17-dibujo-industrial/04-cortes-total-medio-dt2";
 import { crecimientoDecrecimiento1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/08-derivadas/13-crecimiento-decrecimiento-1bach";
 import { crecimientoDecrecimientoCcss1Lesson } from "@/data/lessons/matematicas-ccss-1-bachillerato/06-derivadas/10-crecimiento-decrecimiento-ccss1";
 import { crecimientoExtremos2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/08-derivadas/10-crecimiento-extremos-2bach";
@@ -386,7 +404,7 @@ import { derivadaPunto1bachLesson } from "@/data/lessons/matematicas-1-bachiller
 import { derivadaPuntoCcss1Lesson } from "@/data/lessons/matematicas-ccss-1-bachillerato/06-derivadas/02-derivada-punto-ccss1";
 import { derivadasTrigInversas2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/08-derivadas/05-derivadas-trig-inversas-2bach";
 import { desarrolloAdjuntos2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/02-determinantes/06-desarrollo-adjuntos-2bach";
-import { desarrollosCuerposDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/06-cuerpos-diedrico/05-desarrollos-cuerpos-dt2";
+import { desarrollosCuerposDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/11-diedrico-poliedros-secciones/06-desarrollos-cuerpos-dt2";
 import { descomposicionAlgoritmos4esoLesson } from "@/data/lessons/tecnologia-4-eso/05-pensamiento-computacional/01-descomposicion-algoritmos-4eso";
 import { desigualdadChebychev2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/12-distribuciones-de-probabilidad/05-desigualdad-chebychev-2bach";
 import { desigualdadesInecuaciones1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/01-numeros-reales-y-complejos/04-desigualdades-inecuaciones-1bach";
@@ -417,7 +435,7 @@ import { disenoConceptualIdeasLesson } from "@/data/lessons/tecnologia-ingenieri
 import { disenoImpresion3dPrototipado4esoLesson } from "@/data/lessons/tecnologia-4-eso/02-materiales-fabricacion/06-diseno-impresion-3d-prototipado-4eso";
 import { disenoPiezasTrabajoGrupoDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/22-sistemas-cad/04-diseno-piezas-trabajo-grupo-dt1";
 import { disenoSimulacionMecanismos4esoLesson } from "@/data/lessons/tecnologia-4-eso/03-sistemas-mecanicos/06-diseno-simulacion-mecanismos-4eso";
-import { disenoSostenibilidadProyectoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/08-normalizacion-proyecto/06-diseno-sostenibilidad-proyecto-dt2";
+import { disenoSostenibilidadProyectoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/22-proyecto-cad/02-diseno-sostenibilidad-proyecto-dt2";
 import { disolucionesConcentracionFq2Lesson } from "@/data/lessons/fisica-2-eso/03-sustancias-puras-mezclas/02-disoluciones-concentracion-fq2";
 import { dispersion1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/10-estadistica/07-dispersion-1bach";
 import { dispersion2esoLesson } from "@/data/lessons/matematicas-2-eso/12-estadistica/04-dispersion-2eso";
@@ -427,7 +445,7 @@ import { distanciaPlanosRectaPlano2bachLesson } from "@/data/lessons/matematicas
 import { distanciaPuntoPlano2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/06-geometria-metrica/07-distancia-punto-plano-2bach";
 import { distanciaPuntoRecta1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/05-geometria/07-distancia-punto-recta-1bach";
 import { distanciaPuntoRecta2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/06-geometria-metrica/08-distancia-punto-recta-2bach";
-import { distanciaPuntoRectaCambioPlanoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/05-diedrico-avanzado/06-distancia-punto-recta-cambio-plano-dt2";
+import { distanciaPuntoRectaCambioPlanoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/09-diedrico-paralelismo-distancias/03-distancia-punto-recta-cambio-plano-dt2";
 import { distanciaRectas2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/06-geometria-metrica/10-distancia-rectas-2bach";
 import { distribucionBinomial2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/12-distribuciones-de-probabilidad/03-distribucion-binomial-2bach";
 import { distribucionBinomialCcss1Lesson } from "@/data/lessons/matematicas-ccss-1-bachillerato/10-distribuciones/03-distribucion-binomial-ccss1";
@@ -505,12 +523,15 @@ import { eficienciaAhorroHogar3esoLesson } from "@/data/lessons/tecnologia-3-eso
 import { eficienciaEnergeticaLesson } from "@/data/lessons/tecnologia-ingenieria-1-bachillerato/07-tecnologia-sostenible/03-eficiencia-energetica";
 import { eficienciaEnergeticaCogeneracionTi2Lesson } from "@/data/lessons/tecnologia-ingenieria-2-bachillerato/05-impacto-sostenibilidad-ingenieria/02-eficiencia-energetica-cogeneracion-ti2";
 import { eficienciaEnergeticaEtiqueta2esoLesson } from "@/data/lessons/tecnologia-2-eso/08-tecnologia-sostenible/02-eficiencia-energetica-etiqueta-2eso";
-import { ejeRadicalCentroRadicalDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/03-potencia-eje-radical-tangencias/02-eje-radical-centro-radical-dt2";
+import { ejeRadicalCentroRadicalDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/02-potencia/02-eje-radical-centro-radical-dt2";
+import { coaxialesCentroRadicalDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/02-potencia/03-coaxiales-centro-radical-dt2";
+import { seccionAureaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/02-potencia/04-seccion-aurea-dt2";
+import { rectanguloAureoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/02-potencia/05-rectangulo-aureo-dt2";
 import { ejerciciosEscalasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/03-escalas/06-ejercicios-escalas-dt1";
 import { elCarbonoYSusEnlacesFq4Lesson } from "@/data/lessons/fisica-4-eso/06-quimica-del-carbono/01-el-carbono-y-sus-enlaces-fq4";
 import { elSonidoFq2Lesson } from "@/data/lessons/fisica-2-eso/09-la-luz-y-el-sonido/04-el-sonido-fq2";
 import { eleccionMaterialMatrizDecision2esoLesson } from "@/data/lessons/tecnologia-2-eso/03-materiales-fabricacion/05-eleccion-material-matriz-decision-2eso";
-import { eleccionSistemaRepresentacionDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-axonometrico-conico-acotados/05-eleccion-sistema-representacion-dt2";
+import { eleccionSistemaRepresentacionDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/22-proyecto-cad/01-eleccion-sistema-representacion-dt2";
 import { electronegatividadReactividadLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/01-estructura-materiales-ensayos/03-electronegatividad-reactividad";
 import { electronicaDigitalBoole4esoLesson } from "@/data/lessons/tecnologia-4-eso/04-electricidad-electronica/07-electronica-digital-boole-4eso";
 import { elementosControlCableadoLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/13-circuitos-secuenciales-control-cableado/05-elementos-control-cableado";
@@ -523,8 +544,8 @@ import { elementosTiposEstructurasTi2Lesson } from "@/data/lessons/tecnologia-in
 import { elevadorMaquinaCotidiana2esoLesson } from "@/data/lessons/tecnologia-2-eso/04-estructuras-mecanismos/08-elevador-maquina-cotidiana-2eso";
 import { elipse1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/05-geometria/10-elipse-1bach";
 import { elipseDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/10-curvas-conicas-dt1/01-elipse-dt1";
-import { elipseFocosEjesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-curvas-conicas/02-elipse-focos-ejes-dt2";
-import { elipsePorAfinidadDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/02-homologia-afinidad/03-elipse-por-afinidad-dt2";
+import { elipseFocosEjesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-curvas-conicas/02-elipse-focos-ejes-dt2";
+import { elipsePorAfinidadDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-transformaciones-geometricas/04-elipse-por-afinidad-dt2";
 import { emprendimientoViabilidadComunicacionTi2Lesson } from "@/data/lessons/tecnologia-ingenieria-2-bachillerato/01-proyectos-id/05-emprendimiento-viabilidad-comunicacion-ti2";
 import { energiaCineticaPotencialLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/05-principios-generales-maquinas/04-energia-cinetica-potencial";
 import { energiaCineticaPotencialFq2Lesson } from "@/data/lessons/fisica-2-eso/08-la-energia/02-energia-cinetica-potencial-fq2";
@@ -645,18 +666,12 @@ import { fasesProyectoTecnologicoLesson } from "@/data/lessons/tecnologia-1-eso/
 import { fenomenosAstronomicosFq4Lesson } from "@/data/lessons/fisica-4-eso/09-fuerzas-gravitatorias/04-fenomenos-astronomicos-fq4";
 import { puntoDiedricoCuadrantesDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/01-punto-diedrico-cuadrantes-dt1";
 import { puntoDiedricoCuadrantesIIDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/02-punto-diedrico-cuadrantes-ii-dt1";
-import { puntoDiedricoCuadrantesIIIDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/03-punto-diedrico-cuadrantes-iii-dt1";
-import { puntoDiedricoCuadrantesIVDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/04-punto-diedrico-cuadrantes-iv-dt1";
-import { rectaDiedricoTrazasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/05-recta-diedrico-trazas-dt1";
-import { posicionesRectaDiedricoDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/06-posiciones-recta-diedrico-dt1";
-import { posicionesRectaDiedricoIIDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/07-posiciones-recta-diedrico-ii-dt1";
-import { planoDiedricoTrazasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/08-plano-diedrico-trazas-dt1";
-import { pertenenciaPuntoRectaPlanoDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/09-pertenencia-punto-recta-plano-dt1";
-import { pertenenciaPuntoRectaPlanoIIDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/10-pertenencia-punto-recta-plano-ii-dt1";
-import { rectasPerfilTerceraProyeccionDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/11-rectas-perfil-tercera-proyeccion-dt1";
-import { rectasPerfilTerceraProyeccionIIDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/12-rectas-perfil-tercera-proyeccion-ii-dt1";
-import { planosEspecialesDiedricoDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/13-planos-especiales-diedrico-dt1";
-import { figuraPlanaDiedricoDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/14-figura-plana-diedrico-dt1";
+import { rectaDiedricoTrazasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/03-recta-diedrico-trazas-dt1";
+import { posicionesRectaDiedricoDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/04-posiciones-recta-diedrico-dt1";
+import { planoDiedricoTrazasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/05-plano-diedrico-trazas-dt1";
+import { pertenenciaPuntoRectaPlanoDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/06-pertenencia-punto-recta-plano-dt1";
+import { rectasPerfilTerceraProyeccionDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/07-rectas-perfil-tercera-proyeccion-dt1";
+import { figuraPlanaDiedricoDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/12-sistema-diedrico/08-figura-plana-diedrico-dt1";
 import { figurasGeometricasCircunferenciaLesson } from "@/data/lessons/matematicas-1-eso/12-figuras-geometricas/04-figuras-geometricas-circunferencia";
 import { figurasGeometricasCuadrilaterosLesson } from "@/data/lessons/matematicas-1-eso/12-figuras-geometricas/02-figuras-geometricas-cuadrilateros";
 import { figurasGeometricasPoligonosRegularesLesson } from "@/data/lessons/matematicas-1-eso/12-figuras-geometricas/03-figuras-geometricas-poligonos-regulares";
@@ -670,7 +685,7 @@ import { formaExponencialRadicales4esobLesson } from "@/data/lessons/matematicas
 import { formaGeneralRecta3esoLesson } from "@/data/lessons/matematicas-3-eso/08-funciones-lineales/06-forma-general-recta-3eso";
 import { formasCanonicasLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/12-circuitos-combinacionales-boole/08-formas-canonicas";
 import { formasTransformacionesEnergiaFq2Lesson } from "@/data/lessons/fisica-2-eso/08-la-energia/01-formas-transformaciones-energia-fq2";
-import { formatosPlegadoDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/16-normalizacion-principios-generales/02-formatos-plegado-dt1";
+import { formatosPlegadoDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/16-normalizacion-principios-generales/05-formatos-plegado-dt1";
 import { formulaEmpiricaMolecularFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/05-cantidad-de-sustancia/03-formula-empirica-molecular-fb1";
 import { formulasMasaMolecularMolFq3Lesson } from "@/data/lessons/fisica-3-eso/03-elementos-y-compuestos-quimicos/05-formulas-masa-molecular-mol-fq3";
 import { fraccionADecimal4esoLesson } from "@/data/lessons/matematicas-4-eso/02-numeros-decimales/01-fraccion-a-decimal-4eso";
@@ -754,11 +769,12 @@ import { gaussEliminacionCcss2Lesson } from "@/data/lessons/matematicas-ccss-2-b
 import { generacionIdeasScamper2esoLesson } from "@/data/lessons/tecnologia-2-eso/01-proyecto-tecnologico/02-generacion-ideas-scamper-2eso";
 import { geometriaGriegaPitagorasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/20-historia-fundamentos-geometricos/02-geometria-griega-pitagoras-dt1";
 import { geometriaMolecularPolaridadFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/03-enlace-quimico/03-geometria-molecular-polaridad-fb1";
-import { geometriaRevolucionIndustrialDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/01-geometria-arquitectura-ingenieria/01-geometria-revolucion-industrial-dt2";
+import { geometriaRevolucionIndustrialDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/21-geometria-arquitectura-ingenieria/01-geometria-revolucion-industrial-dt2";
+import { ejerciciosGeometriaArquitecturaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/21-geometria-arquitectura-ingenieria/04-ejercicios-geometria-arquitectura-dt2";
 import { gestionCostesViabilidad4esoLesson } from "@/data/lessons/tecnologia-4-eso/01-proyectos-ingenieria/05-gestion-costes-viabilidad-4eso";
 import { gestionRecursosCostes3esoLesson } from "@/data/lessons/tecnologia-3-eso/01-desarrollo-proyectos/03-gestion-recursos-costes-3eso";
 import { giroDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/07-transformaciones-geometricas/02-giro-dt1";
-import { girosDiedricoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/05-diedrico-avanzado/03-giros-diedrico-dt2";
+import { girosDiedricoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/10-diedrico-abatimientos-giros/04-giros-diedrico-dt2";
 import { graficasAjusteInformeFq3Lesson } from "@/data/lessons/fisica-3-eso/01-el-trabajo-cientifico/04-graficas-ajuste-informe-fq3";
 import { graficasCalentamientoFq2Lesson } from "@/data/lessons/fisica-2-eso/02-materia-propiedades/05-graficas-calentamiento-fq2";
 import { graficasPosicionTiempoFq2Lesson } from "@/data/lessons/fisica-2-eso/06-el-movimiento/04-graficas-posicion-tiempo-fq2";
@@ -786,12 +802,12 @@ import { hidroxidosOxoacidosFb1Lesson } from "@/data/lessons/fisica-1-bachillera
 import { hidroxidosOxoacidosFq4Lesson } from "@/data/lessons/fisica-4-eso/04-formulacion-y-nomenclatura/05-hidroxidos-oxoacidos-fq4";
 import { hidrurosHidracidosFq4Lesson } from "@/data/lessons/fisica-4-eso/04-formulacion-y-nomenclatura/03-hidruros-hidracidos-fq4";
 import { hiperbola1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/05-geometria/11-hiperbola-1bach";
-import { hiperbolaAsintotasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-curvas-conicas/03-hiperbola-asintotas-dt2";
+import { hiperbolaAsintotasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-curvas-conicas/04-hiperbola-asintotas-dt2";
 import { hiperbolaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/10-curvas-conicas-dt1/02-hiperbola-dt1";
 import { historiaDibujoTecnicoCamposDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/20-historia-fundamentos-geometricos/01-historia-dibujo-tecnico-campos-dt1";
 import { historiaTecnologiaEvolucionLesson } from "@/data/lessons/tecnologia-1-eso/01-tecnologia-proceso-tecnologico/02-historia-tecnologia-evolucion";
 import { hojaCalculoFormulas2esoLesson } from "@/data/lessons/tecnologia-2-eso/07-digitalizacion-entorno-personal/03-hoja-calculo-formulas-2eso";
-import { homologiaEjeCentroDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/02-homologia-afinidad/04-homologia-eje-centro-dt2";
+import { homologiaEjeCentroDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-transformaciones-geometricas/02-homologia-eje-centro-dt2";
 import { homoteciaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/07-transformaciones-geometricas/03-homotecia-dt1";
 import { iaLimitacionesSesgosTi2Lesson } from "@/data/lessons/tecnologia-ingenieria-2-bachillerato/04-sistemas-informaticos-emergentes/05-ia-limitaciones-sesgos-ti2";
 import { ideaLimiteFuncion1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/07-limites-y-continuidad/01-idea-limite-funcion-1bach";
@@ -1001,10 +1017,63 @@ import { minimoComunMultiploLesson } from "@/data/lessons/matematicas-1-eso/03-d
 import { minimoComunMultiplo2esoLesson } from "@/data/lessons/matematicas-2-eso/01-divisibilidad-y-numeros-enteros/04-minimo-comun-multiplo-2eso";
 import { modelado3dOperaciones2esoLesson } from "@/data/lessons/tecnologia-2-eso/02-dibujo-tecnico-diseno-digital/06-modelado-3d-operaciones-2eso";
 import { modelado3dPrimitivasBooleanasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/22-sistemas-cad/03-modelado-3d-primitivas-booleanas-dt1";
-import { modeladoParametricoRestriccionesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/09-sistemas-cad/01-modelado-parametrico-restricciones-dt2";
+import { modeladoParametricoRestriccionesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/22-proyecto-cad/03-modelado-parametrico-restricciones-dt2";
+import { ejerciciosCadDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/22-proyecto-cad/05-ejercicios-cad-dt2";
+import { formatosEleccionDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/20-formatos/01-formatos-eleccion-dt2";
+import { margenesSenalesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/20-formatos/02-margenes-senales-dt2";
+import { plegadoArchivoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/20-formatos/03-plegado-archivo-dt2";
+import { ejerciciosFormatosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/20-formatos/04-ejercicios-formatos-dt2";
+import { vistasSimplificadasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/19-simplificacion-dibujos/01-vistas-simplificadas-dt2";
+import { taladrosAcotacionSimplificadaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/19-simplificacion-dibujos/02-taladros-acotacion-simplificada-dt2";
+import { simbologiaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/19-simplificacion-dibujos/03-simbologia-dt2";
+import { ejerciciosSimplificacionDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/19-simplificacion-dibujos/04-ejercicios-simplificacion-dt2";
+import { conicoPoliedrosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/16-sistema-conico-ii/01-conico-poliedros-dt2";
+import { conicoRevolucionDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/16-sistema-conico-ii/02-conico-revolucion-dt2";
+import { conicoExterioresInterioresDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/16-sistema-conico-ii/03-conico-exteriores-interiores-dt2";
+import { ejerciciosConicoIiDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/16-sistema-conico-ii/04-ejercicios-conico-ii-dt2";
+import { interseccionPlanosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/08-diedrico-intersecciones/01-interseccion-planos-dt2";
+import { interseccionCasosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/08-diedrico-intersecciones/02-interseccion-casos-dt2";
+import { segundoBisectorAfinidadDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/08-diedrico-intersecciones/03-segundo-bisector-afinidad-dt2";
+import { interseccionRectaPlanoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/08-diedrico-intersecciones/04-interseccion-recta-plano-dt2";
+import { ejerciciosInterseccionesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/08-diedrico-intersecciones/05-ejercicios-intersecciones-dt2";
+import { cicloideDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/06-curvas-tecnicas/01-cicloide-dt2";
+import { epicicloideHipocicloideDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/06-curvas-tecnicas/02-epicicloide-hipocicloide-dt2";
+import { envolventeCircunferenciaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/06-curvas-tecnicas/03-envolvente-circunferencia-dt2";
+import { ejerciciosCurvasTecnicasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/06-curvas-tecnicas/04-ejercicios-curvas-tecnicas-dt2";
+import { puntosNotablesTrianguloDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/03-poligonos/01-puntos-notables-triangulo-dt2";
+import { triangulosDatosCombinadosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/03-poligonos/02-triangulos-datos-combinados-dt2";
+import { triangulosRectangulosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/03-poligonos/03-triangulos-rectangulos-dt2";
+import { cuadradosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/03-poligonos/04-cuadrados-dt2";
+import { poligonosRegularesEstrelladosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/03-poligonos/05-poligonos-regulares-estrellados-dt2";
+import { ejerciciosPoligonosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/03-poligonos/06-ejercicios-poligonos-dt2";
+import { trazadosFundamentalesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/01-trazados-plano/01-trazados-fundamentales-dt2";
+import { angulosCompasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/01-trazados-plano/02-angulos-compas-dt2";
+import { arcoCapazDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/01-trazados-plano/03-arco-capaz-dt2";
+import { proporcionalesCatetoAlturaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/01-trazados-plano/04-proporcionales-cateto-altura-dt2";
+import { maximosMinimosEquivalenciasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/01-trazados-plano/05-maximos-minimos-equivalencias-dt2";
+import { ejerciciosTrazadosPlanoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/01-trazados-plano/06-ejercicios-trazados-plano-dt2";
+import { ejerciciosRoscasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/18-roscas/04-ejercicios-roscas-dt2";
+import { clasificacionRoscasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/18-roscas/01-clasificacion-roscas-dt2";
+import { designacionRoscasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/18-roscas/03-designacion-roscas-dt2";
+import { ejerciciosConicoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/15-sistema-conico/05-ejercicios-conico-dt2";
+import { conicoFundamentosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/15-sistema-conico/01-conico-fundamentos-dt2";
+import { conicoPlanosEscalasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/15-sistema-conico/02-conico-planos-escalas-dt2";
+import { conicoFrontalOblicuaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/15-sistema-conico/03-conico-frontal-oblicua-dt2";
+import { ejerciciosCaballeraDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/14-perspectiva-caballera/05-ejercicios-caballera-dt2";
+import { caballeraPuntoRectaPlanoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/14-perspectiva-caballera/01-caballera-punto-recta-plano-dt2";
+import { caballeraDistanciasFigurasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/14-perspectiva-caballera/02-caballera-distancias-figuras-dt2";
+import { caballeraInterseccionRectaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/14-perspectiva-caballera/04-caballera-interseccion-recta-dt2";
+import { ejerciciosAxonometricoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/13-axonometrico-ortogonal/05-ejercicios-axonometrico-dt2";
+import { escalaCircunferenciaIsometricaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/13-axonometrico-ortogonal/01-escala-circunferencia-isometrica-dt2";
+import { seccionesInterseccionesAxonometricoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/13-axonometrico-ortogonal/03-secciones-intersecciones-axonometrico-dt2";
+import { diedricoAxonometricoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/13-axonometrico-ortogonal/04-diedrico-axonometrico-dt2";
+import { ejerciciosDiedricoDistanciasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/09-diedrico-paralelismo-distancias/04-ejercicios-diedrico-distancias-dt2";
+import { paralelismoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/09-diedrico-paralelismo-distancias/01-paralelismo-dt2";
+import { perpendicularidadDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/09-diedrico-paralelismo-distancias/02-perpendicularidad-dt2";
+import { ejerciciosPotenciaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/02-potencia/06-ejercicios-potencia-dt2";
 import { modeloCineticoMolecularFq2Lesson } from "@/data/lessons/fisica-2-eso/02-materia-propiedades/03-modelo-cinetico-molecular-fq2";
 import { modeloMecanocuanticoFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/01-estructura-atomica/03-modelo-mecanocuantico-fb1";
-import { modeloPlanosFabricacionDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/09-sistemas-cad/02-modelo-planos-fabricacion-dt2";
+import { modeloPlanosFabricacionDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/22-proyecto-cad/04-modelo-planos-fabricacion-dt2";
 import { modelosAtomicosBohrFq3Lesson } from "@/data/lessons/fisica-3-eso/02-el-atomo-y-el-sistema-periodico/01-modelos-atomicos-bohr-fq3";
 import { modelosAtomicosFq2Lesson } from "@/data/lessons/fisica-2-eso/04-estructura-materia/01-modelos-atomicos-fq2";
 import { modelosAtomicosParticulasFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/01-estructura-atomica/01-modelos-atomicos-particulas-fb1";
@@ -1050,7 +1119,7 @@ import { noFerreosResistenciaEspecificaLesson } from "@/data/lessons/tecnologia-
 import { nomenclaturaCompuestosFq3Lesson } from "@/data/lessons/fisica-3-eso/03-elementos-y-compuestos-quimicos/06-nomenclatura-compuestos-fq3";
 import { nomenclaturasComposicionStockFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/04-formulacion-inorganica/04-nomenclaturas-composicion-stock-fb1";
 import { normalEstandarTablaCcss1Lesson } from "@/data/lessons/matematicas-ccss-1-bachillerato/10-distribuciones/07-normal-estandar-tabla-ccss1";
-import { normalizacionTiposLineaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/16-normalizacion-principios-generales/01-normalizacion-tipos-linea-dt1";
+import { normalizacionTiposLineaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/16-normalizacion-principios-generales/04-normalizacion-tipos-linea-dt1";
 import { notacionCientifica1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/01-numeros-reales-y-complejos/07-notacion-cientifica-1bach";
 import { notacionCientifica3esoLesson } from "@/data/lessons/matematicas-3-eso/02-potencias-y-raices/05-notacion-cientifica-3eso";
 import { notacionCientifica4esoLesson } from "@/data/lessons/matematicas-4-eso/02-numeros-decimales/06-notacion-cientifica-4eso";
@@ -1128,7 +1197,7 @@ import { paquetesProtocolosInternet3esoLesson } from "@/data/lessons/tecnologia-
 import { parPotenciaReductoras4esoLesson } from "@/data/lessons/tecnologia-4-eso/03-sistemas-mecanicos/02-par-potencia-reductoras-4eso";
 import { parabola1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/05-geometria/12-parabola-1bach";
 import { parabolaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/10-curvas-conicas-dt1/03-parabola-dt1";
-import { parabolaFocoDirectrizDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-curvas-conicas/04-parabola-foco-directriz-dt2";
+import { parabolaFocoDirectrizDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-curvas-conicas/05-parabola-foco-directriz-dt2";
 import { paralelaCompasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/02-trazados-fundamentales-plano/07-paralela-compas-dt1";
 import { parametrosBinomial2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/12-distribuciones-de-probabilidad/04-parametros-binomial-2bach";
 import { parentesisEnterosLesson } from "@/data/lessons/matematicas-1-eso/04-numeros-enteros/03-parentesis-enteros";
@@ -1141,13 +1210,16 @@ import { percentilesCuartilesCcss1Lesson } from "@/data/lessons/matematicas-ccss
 import { periodicosMixtosRacionales4esoLesson } from "@/data/lessons/matematicas-4-eso/02-numeros-decimales/03-periodicos-mixtos-racionales-4eso";
 import { perpendicularesTransportadorDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/01-instrumentos-de-dibujo/02-perpendiculares-transportador-dt1";
 import { perspectivaCaballeraLesson } from "@/data/lessons/tecnologia-1-eso/02-expresion-comunicacion-grafica/06-perspectiva-caballera";
-import { perspectivaConicaOblicuaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/21-sistema-conico/02-perspectiva-conica-oblicua-dt1";
+import { perspectivaConicaOblicuaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/21-sistema-conico/03-perspectiva-conica-oblicua-dt1";
 import { perspectivaIsometricaPiezasLesson } from "@/data/lessons/tecnologia-1-eso/02-expresion-comunicacion-grafica/07-perspectiva-isometrica-piezas";
 import { perspectivasIsometricaCaballeraConica2esoLesson } from "@/data/lessons/tecnologia-2-eso/02-dibujo-tecnico-diseno-digital/03-perspectivas-isometrica-caballera-conica-2eso";
 import { pesoCuerposCelestesFq4Lesson } from "@/data/lessons/fisica-4-eso/09-fuerzas-gravitatorias/02-peso-cuerpos-celestes-fq4";
 import { pesoMasaGravedadFq2Lesson } from "@/data/lessons/fisica-2-eso/07-las-fuerzas/02-peso-masa-gravedad-fq2";
 import { pesoNormalRozamientoFq4Lesson } from "@/data/lessons/fisica-4-eso/08-dinamica/02-peso-normal-rozamiento-fq4";
-import { piezasNormalizadasRoscasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/08-normalizacion-proyecto/01-piezas-normalizadas-roscas-dt2";
+import { piezasNormalizadasRoscasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/18-roscas/02-piezas-normalizadas-roscas-dt2";
+import { ejerciciosNormalizacionProyectoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/17-dibujo-industrial/07-ejercicios-normalizacion-proyecto-dt2";
+import { acotacionFuncionalDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/17-dibujo-industrial/01-acotacion-funcional-dt2";
+import { dibujoArquitecturaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/17-dibujo-industrial/03-dibujo-arquitectura-dt2";
 import { piramides2esoLesson } from "@/data/lessons/matematicas-2-eso/09-cuerpos-geometricos/07-piramides-2eso";
 import { planificacionGanttPresupuesto2esoLesson } from "@/data/lessons/tecnologia-2-eso/01-proyecto-tecnologico/04-planificacion-gantt-presupuesto-2eso";
 import { planificacionGestionProyectosLesson } from "@/data/lessons/tecnologia-ingenieria-1-bachillerato/01-proyectos-investigacion-desarrollo/05-planificacion-gestion-proyectos";
@@ -1159,10 +1231,10 @@ import { planoInclinadoFq4Lesson } from "@/data/lessons/fisica-4-eso/08-dinamica
 import { planoInclinadoRozamientoFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/10-estatica-y-dinamica/02-plano-inclinado-rozamiento-fb1";
 import { planoTresPuntosCoplanarios2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/05-rectas-y-planos/05-plano-tres-puntos-coplanarios-2bach";
 import { planoVectorialParametricas2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/05-rectas-y-planos/03-plano-vectorial-parametricas-2bach";
-import { planosAcotadosExplanacionesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-axonometrico-conico-acotados/04-planos-acotados-explanaciones-dt2";
+import { planosAcotadosExplanacionesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/12-planos-acotados/03-planos-acotados-explanaciones-dt2";
 import { planosAcotadosRectaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/13-sistema-planos-acotados/01-planos-acotados-recta-dt1";
-import { planosMontajeDespieceDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/08-normalizacion-proyecto/05-planos-montaje-despiece-dt2";
-import { planosTallerToleranciasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/08-normalizacion-proyecto/04-planos-taller-tolerancias-dt2";
+import { planosMontajeDespieceDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/17-dibujo-industrial/06-planos-montaje-despiece-dt2";
+import { planosTallerToleranciasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/17-dibujo-industrial/02-planos-taller-tolerancias-dt2";
 import { planteamientoPlCcss2Lesson } from "@/data/lessons/matematicas-ccss-2-bachillerato/03-programacion-lineal/04-planteamiento-pl-ccss2";
 import { plantearRestriccionesCcss2Lesson } from "@/data/lessons/matematicas-ccss-2-bachillerato/03-programacion-lineal/11-plantear-restricciones-ccss2";
 import { plasticosBasicoLesson } from "@/data/lessons/tecnologia-1-eso/03-materiales-uso-tecnico/05-plasticos-basico";
@@ -1176,7 +1248,7 @@ import { poleasCuerposEnlazadosFb1Lesson } from "@/data/lessons/fisica-1-bachill
 import { poleasPolipastoBasicoLesson } from "@/data/lessons/tecnologia-1-eso/05-mecanismos-basicos/03-poleas-polipasto-basico";
 import { poliedros2esoLesson } from "@/data/lessons/matematicas-2-eso/09-cuerpos-geometricos/05-poliedros-2eso";
 import { poliedros3esoLesson } from "@/data/lessons/matematicas-3-eso/10-cuerpos-geometricos/01-poliedros-3eso";
-import { poliedrosRegularesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/06-cuerpos-diedrico/04-poliedros-regulares-dt2";
+import { poliedrosRegularesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/11-diedrico-poliedros-secciones/01-poliedros-regulares-dt2";
 import { poliedrosSemirregulares3esoLesson } from "@/data/lessons/matematicas-3-eso/10-cuerpos-geometricos/02-poliedros-semirregulares-3eso";
 import { poligonosEstrelladosDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/05-formas-poligonales-2-cuadrilateros-poligonos/12-poligonos-estrellados-dt1";
 import { poligonosRegulares2esoLesson } from "@/data/lessons/matematicas-2-eso/09-cuerpos-geometricos/03-poligonos-regulares-2eso";
@@ -1205,7 +1277,10 @@ import { potenciaEnergiaElectrica4esoLesson } from "@/data/lessons/tecnologia-4-
 import { potenciaEnergiaElectricaFq3Lesson } from "@/data/lessons/fisica-3-eso/09-electricidad/05-potencia-energia-electrica-fq3";
 import { potenciaParRendimiento3esoLesson } from "@/data/lessons/tecnologia-3-eso/03-mecanismos-maquinas/05-potencia-par-rendimiento-3eso";
 import { potenciaPerdidaCargaLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/09-automatismos-oleohidraulicos/06-potencia-perdida-carga";
-import { potenciaPuntoCircunferenciaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/03-potencia-eje-radical-tangencias/01-potencia-punto-circunferencia-dt2";
+import { potenciaPuntoCircunferenciaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/02-potencia/01-potencia-punto-circunferencia-dt2";
+import { ejerciciosPotenciaTangenciasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/05-tangencias/05-ejercicios-potencia-tangencias-dt2";
+import { tangenciasDosRectasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/05-tangencias/02-tangencias-dos-rectas-dt2";
+import { tangenciasPorInversionDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/05-tangencias/04-tangencias-por-inversion-dt2";
 import { potenciaRendimientoLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/05-principios-generales-maquinas/07-potencia-rendimiento";
 import { potenciaRendimientoFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/11-trabajo-energia-potencia/05-potencia-rendimiento-fb1";
 import { potenciaRendimientoMotorLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/06-motores-termicos-circuitos-frigorificos/07-potencia-rendimiento-motor";
@@ -1229,7 +1304,9 @@ import { primerosPasosPythonLesson } from "@/data/lessons/tecnologia-ingenieria-
 import { primitivaIntegralIndefinida2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/10-integrales/01-primitiva-integral-indefinida-2bach";
 import { primitivaIntegralIndefinidaCcss2Lesson } from "@/data/lessons/matematicas-ccss-2-bachillerato/06-integrales/01-primitiva-integral-indefinida-ccss2";
 import { prismas2esoLesson } from "@/data/lessons/matematicas-2-eso/09-cuerpos-geometricos/06-prismas-2eso";
-import { prismasPiramidesDiedricoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/06-cuerpos-diedrico/01-prismas-piramides-diedrico-dt2";
+import { prismasPiramidesDiedricoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/11-diedrico-poliedros-secciones/02-prismas-piramides-diedrico-dt2";
+import { ejerciciosCuerposDiedricoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/11-diedrico-poliedros-secciones/07-ejercicios-cuerpos-diedrico-dt2";
+import { interseccionRectaCuerposDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/11-diedrico-poliedros-secciones/05-interseccion-recta-cuerpos-dt2";
 import { probArbol4esoLesson } from "@/data/lessons/matematicas-4-eso/14-calculo-de-probabilidades/07-prob-arbol-4eso";
 import { probArbol4esobLesson } from "@/data/lessons/matematicas-4-eso-b/10-calculo-de-probabilidades/07-prob-arbol-4esob";
 import { probCompuestas4esoLesson } from "@/data/lessons/matematicas-4-eso/14-calculo-de-probabilidades/04-prob-compuestas-4eso";
@@ -1477,8 +1554,8 @@ import { ruffiniResto1bachLesson } from "@/data/lessons/matematicas-1-bachillera
 import { ruffiniRestoCcss1Lesson } from "@/data/lessons/matematicas-ccss-1-bachillerato/03-algebra/03-ruffini-resto-ccss1";
 import { salesBinariasFq4Lesson } from "@/data/lessons/fisica-4-eso/04-formulacion-y-nomenclatura/04-sales-binarias-fq4";
 import { satelitesOrbitasFb1Lesson } from "@/data/lessons/fisica-1-bachillerato/12-fuerzas-gravitatorias/03-satelites-orbitas-fb1";
-import { seccionesPoliedrosPlanoProyectanteDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/06-cuerpos-diedrico/02-secciones-poliedros-plano-proyectante-dt2";
-import { seccionesRoturasPerfilesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/08-normalizacion-proyecto/03-secciones-roturas-perfiles-dt2";
+import { seccionesPoliedrosPlanoProyectanteDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/11-diedrico-poliedros-secciones/03-secciones-poliedros-plano-proyectante-dt2";
+import { seccionesRoturasPerfilesDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/17-dibujo-industrial/05-secciones-roturas-perfiles-dt2";
 import { secuenciasInstruccionesRobotLesson } from "@/data/lessons/tecnologia-1-eso/07-pensamiento-computacional/02-secuencias-instrucciones-robot";
 import { segundaLeyNewtonRozamientoFq3Lesson } from "@/data/lessons/fisica-3-eso/07-las-fuerzas-y-sus-efectos/03-segunda-ley-newton-rozamiento-fq3";
 import { seguridadElectricaConsumoFq3Lesson } from "@/data/lessons/fisica-3-eso/09-electricidad/06-seguridad-electrica-consumo-fq3";
@@ -1521,7 +1598,7 @@ import { sensoresDivisorTension3esoLesson } from "@/data/lessons/tecnologia-3-es
 import { sensoresTransductoresLesson } from "@/data/lessons/tecnologia-ingenieria-1-bachillerato/06-sistemas-automaticos-control/03-sensores-transductores";
 import { separacionMezclasEtapasFq3Lesson } from "@/data/lessons/fisica-3-eso/05-disoluciones/04-separacion-mezclas-etapas-fq3";
 import { simbologiaCilindrosLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/08-automatizacion-neumatica/05-simbologia-cilindros";
-import { simbologiaIndustrialArquitectonicaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/16-normalizacion-principios-generales/04-simbologia-industrial-arquitectonica-dt1";
+import { simbologiaIndustrialArquitectonicaDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/16-normalizacion-principios-generales/06-simbologia-industrial-arquitectonica-dt1";
 import { simbolosEsquemasElectricosLesson } from "@/data/lessons/tecnologia-1-eso/06-iniciacion-electricidad/03-simbolos-esquemas-electricos";
 import { simetriaAxialDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/06-relaciones-geometricas/07-simetria-axial-dt1";
 import { simetriaCentralDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/06-relaciones-geometricas/06-simetria-central-dt1";
@@ -1537,7 +1614,9 @@ import { simulacionDigitalSoluciones3esoLesson } from "@/data/lessons/tecnologia
 import { simulacionMontajeProyecto4esoLesson } from "@/data/lessons/tecnologia-4-eso/04-electricidad-electronica/09-simulacion-montaje-proyecto-4eso";
 import { simulacionSeguridadElectrica2esoLesson } from "@/data/lessons/tecnologia-2-eso/05-electricidad/08-simulacion-seguridad-electrica-2eso";
 import { simulacionToleranciasSoftware4esoLesson } from "@/data/lessons/tecnologia-4-eso/08-taller-simulacion-fabricacion/03-simulacion-tolerancias-software-4eso";
-import { sistemaConicoFrontalDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/21-sistema-conico/01-sistema-conico-frontal-dt1";
+import { sistemaConicoFrontalDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/21-sistema-conico/02-sistema-conico-frontal-dt1";
+import { sistemaConicoFundamentosDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/21-sistema-conico/01-sistema-conico-fundamentos-dt1";
+import { ejerciciosConicoDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/21-sistema-conico/04-ejercicios-conico-dt1";
 import { sistemaInversa2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/03-sistemas-de-ecuaciones/05-sistema-inversa-2bach";
 import { sistemaInversaCcss2Lesson } from "@/data/lessons/matematicas-ccss-2-bachillerato/02-sistemas-de-ecuaciones/08-sistema-inversa-ccss2";
 import { sistemaMatricial2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/03-sistemas-de-ecuaciones/02-sistema-matricial-2bach";
@@ -1603,7 +1682,7 @@ import { sumaRestaNaturalesLesson } from "@/data/lessons/matematicas-1-eso/01-nu
 import { sumaRestaPolinomios4esoLesson } from "@/data/lessons/matematicas-4-eso/05-expresiones-algebraicas/04-suma-resta-polinomios-4eso";
 import { sumaRestaPolinomios4esobLesson } from "@/data/lessons/matematicas-4-eso-b/02-polinomios-y-fracciones-algebraicas/02-suma-resta-polinomios-4esob";
 import { sumadoresBinariosLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/12-circuitos-combinacionales-boole/13-sumadores-binarios";
-import { superficiesRegladasHiperboloideDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/01-geometria-arquitectura-ingenieria/02-superficies-regladas-hiperboloide-dt2";
+import { superficiesRegladasHiperboloideDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/21-geometria-arquitectura-ingenieria/02-superficies-regladas-hiperboloide-dt2";
 import { sustanciasPurasMezclasFq2Lesson } from "@/data/lessons/fisica-2-eso/03-sustancias-puras-mezclas/01-sustancias-puras-mezclas-fq2";
 import { tablaPeriodicaConfiguracionFq4Lesson } from "@/data/lessons/fisica-4-eso/02-el-atomo-y-la-tabla-periodica/02-tabla-periodica-configuracion-fq4";
 import { tablaPeriodicaFq2Lesson } from "@/data/lessons/fisica-2-eso/04-estructura-materia/04-tabla-periodica-fq2";
@@ -1621,16 +1700,16 @@ import { tablasGraficasParametrosEstadisticosLesson } from "@/data/lessons/matem
 import { tablasGraficasProporcionalidadFq2Lesson } from "@/data/lessons/fisica-2-eso/01-actividad-cientifica/04-tablas-graficas-proporcionalidad-fq2";
 import { taeCcss1Lesson } from "@/data/lessons/matematicas-ccss-1-bachillerato/02-matematica-financiera/05-tae-ccss1";
 import { tamanoRepresentatividadCcss2Lesson } from "@/data/lessons/matematicas-ccss-2-bachillerato/08-estimacion/03-tamano-representatividad-ccss2";
-import { tangenciasPorPotenciaDosPuntosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/03-potencia-eje-radical-tangencias/03-tangencias-por-potencia-dos-puntos-dt2";
-import { tangenciasRectaCircunferenciaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/03-potencia-eje-radical-tangencias/04-tangencias-recta-circunferencia-dt2";
+import { tangenciasPorPotenciaDosPuntosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/05-tangencias/01-tangencias-por-potencia-dos-puntos-dt2";
+import { tangenciasRectaCircunferenciaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/05-tangencias/03-tangencias-recta-circunferencia-dt2";
 import { tangenteNormal2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/08-derivadas/07-tangente-normal-2bach";
 import { tangenteNormalCcss2Lesson } from "@/data/lessons/matematicas-ccss-2-bachillerato/05-derivadas/05-tangente-normal-ccss2";
-import { tangentesPropiedadReflexivaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-curvas-conicas/05-tangentes-propiedad-reflexiva-dt2";
+import { tangentesPropiedadReflexivaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/07-curvas-conicas/07-tangentes-propiedad-reflexiva-dt2";
 import { tasaVariacionMedia1bachLesson } from "@/data/lessons/matematicas-1-bachillerato/08-derivadas/01-tasa-variacion-media-1bach";
 import { tasaVariacionMediaCcss1Lesson } from "@/data/lessons/matematicas-ccss-1-bachillerato/06-derivadas/01-tasa-variacion-media-ccss1";
 import { tasasNumerosIndiceCcss1Lesson } from "@/data/lessons/matematicas-ccss-1-bachillerato/02-matematica-financiera/01-tasas-numeros-indice-ccss1";
 import { tecnicasDeUnion3esoLesson } from "@/data/lessons/tecnologia-3-eso/02-materiales-procesos/04-tecnicas-de-union-3eso";
-import { tecnicasDigitalesDisenoParametricoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/01-geometria-arquitectura-ingenieria/03-tecnicas-digitales-diseno-parametrico-dt2";
+import { tecnicasDigitalesDisenoParametricoDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/21-geometria-arquitectura-ingenieria/03-tecnicas-digitales-diseno-parametrico-dt2";
 import { tecnicasSeparacionMezclasFq2Lesson } from "@/data/lessons/fisica-2-eso/03-sustancias-puras-mezclas/04-tecnicas-separacion-mezclas-fq2";
 import { tecnologiaNecesidadesHumanasLesson } from "@/data/lessons/tecnologia-ingenieria-1-bachillerato/01-proyectos-investigacion-desarrollo/01-tecnologia-necesidades-humanas";
 import { tecnologiaSociedadSostenibilidadLesson } from "@/data/lessons/tecnologia-ingenieria-1-bachillerato/07-tecnologia-sostenible/01-tecnologia-sociedad-sostenibilidad";
@@ -1680,7 +1759,10 @@ import { transductoresVelocidadLesson } from "@/data/lessons/tecnologia-industri
 import { transformacionMovimientoLesson } from "@/data/lessons/tecnologia-ingenieria-1-bachillerato/03-sistemas-mecanicos/05-transformacion-movimiento";
 import { transformacionMovimiento2esoLesson } from "@/data/lessons/tecnologia-2-eso/04-estructuras-mecanismos/07-transformacion-movimiento-2eso";
 import { transformacionesGasLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/05-principios-generales-maquinas/09-transformaciones-gas";
-import { transformacionesGeometricasClasificacionDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/02-homologia-afinidad/01-transformaciones-geometricas-clasificacion-dt2";
+import { transformacionesGeometricasClasificacionDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-transformaciones-geometricas/01-transformaciones-geometricas-clasificacion-dt2";
+import { ejerciciosHomologiaAfinidadDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-transformaciones-geometricas/08-ejercicios-homologia-afinidad-dt2";
+import { inversionDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-transformaciones-geometricas/06-inversion-dt2";
+import { figurasInversasDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/04-transformaciones-geometricas/07-figuras-inversas-dt2";
 import { transformadaLaplaceLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/10-sistemas-automaticos/05-transformada-laplace";
 import { transformadorFuenteAlimentacion4esoLesson } from "@/data/lessons/tecnologia-4-eso/04-electricidad-electronica/04-transformador-fuente-alimentacion-4eso";
 import { transistorGananciaConmutacion4esoLesson } from "@/data/lessons/tecnologia-4-eso/04-electricidad-electronica/05-transistor-ganancia-conmutacion-4eso";
@@ -1744,12 +1826,15 @@ import { velocidadAceleracionCcss1Lesson } from "@/data/lessons/matematicas-ccss
 import { velocidadLinealAngularLesson } from "@/data/lessons/tecnologia-ingenieria-1-bachillerato/03-sistemas-mecanicos/07-velocidad-lineal-angular";
 import { velocidadMediaFq2Lesson } from "@/data/lessons/fisica-2-eso/06-el-movimiento/02-velocidad-media-fq2";
 import { velocidadReaccionFq3Lesson } from "@/data/lessons/fisica-3-eso/04-la-reaccion-quimica/03-velocidad-reaccion-fq3";
-import { verdaderaFormaFiguraPlanaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/05-diedrico-avanzado/02-verdadera-forma-figura-plana-dt2";
-import { verdaderaMagnitudAngulosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/05-diedrico-avanzado/05-verdadera-magnitud-angulos-dt2";
+import { verdaderaFormaFiguraPlanaDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/10-diedrico-abatimientos-giros/02-verdadera-forma-figura-plana-dt2";
+import { verdaderaMagnitudAngulosDt2Lesson } from "@/data/lessons/dibujo-tecnico-2-bachillerato/10-diedrico-abatimientos-giros/05-verdadera-magnitud-angulos-dt2";
 import { viscosidadIndiceLesson } from "@/data/lessons/tecnologia-industrial-2-bachillerato/09-automatismos-oleohidraulicos/02-viscosidad-indice";
 import { vistasAlzadoPlantaPerfilLesson } from "@/data/lessons/tecnologia-1-eso/02-expresion-comunicacion-grafica/05-vistas-alzado-planta-perfil";
 import { vistasNormalizadasCroquis2esoLesson } from "@/data/lessons/tecnologia-2-eso/02-dibujo-tecnico-diseno-digital/01-vistas-normalizadas-croquis-2eso";
-import { vistasNormalizadasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/16-normalizacion-principios-generales/03-vistas-normalizadas-dt1";
+import { vistasNormalizadasDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/16-normalizacion-principios-generales/02-vistas-normalizadas-dt1";
+import { normalizacionDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/16-normalizacion-principios-generales/01-normalizacion-dt1";
+import { vistasPosicionDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/16-normalizacion-principios-generales/03-vistas-posicion-dt1";
+import { ejerciciosNormalizacionDt1Lesson } from "@/data/lessons/dibujo-tecnico-1-bachillerato/16-normalizacion-principios-generales/07-ejercicios-normalizacion-dt1";
 import { volumenEsfera2esoLesson } from "@/data/lessons/matematicas-2-eso/10-medida-del-volumen/04-volumen-esfera-2eso";
 import { volumenEsfera3esoLesson } from "@/data/lessons/matematicas-3-eso/10-cuerpos-geometricos/08-volumen-esfera-3eso";
 import { volumenParalelepipedoTetraedro2bachLesson } from "@/data/lessons/matematicas-2-bachillerato/04-vectores-en-el-espacio/10-volumen-paralelepipedo-tetraedro-2bach";
@@ -1763,6 +1848,7 @@ import { wifiConexionInternet3esoLesson } from "@/data/lessons/tecnologia-3-eso/
 export const interactiveLessons = {
   "abatimiento-afinidad-aplicaciones-dt2": abatimientoAfinidadAplicacionesDt2Lesson,
   "abatimiento-plano-punto-dt2": abatimientoPlanoPuntoDt2Lesson,
+  "ejercicios-diedrico-avanzado-dt2": ejerciciosDiedricoAvanzadoDt2Lesson,
   "accesibilidad-diseno-universal-4eso": accesibilidadDisenoUniversal4esoLesson,
   "aceite-propiedades-flujo": aceitePropiedadesFlujoLesson,
   "aceleracion-fq3": aceleracionFq3Lesson,
@@ -1771,7 +1857,16 @@ export const interactiveLessons = {
   "acidos-bases-neutralizacion-fq4": acidosBasesNeutralizacionFq4Lesson,
   "acidos-bases-ph-fb1": acidosBasesPhFb1Lesson,
   "acotacion-escalas-normalizadas-2eso": acotacionEscalasNormalizadas2esoLesson,
+  "rotulacion-normalizada-dt1": rotulacionNormalizadaDt1Lesson,
+  "escritura-normalizada-dt1": escrituraNormalizadaDt1Lesson,
+  "rotulacion-mano-plantilla-dt1": rotulacionManoPlantillaDt1Lesson,
+  "ejercicios-rotulacion-dt1": ejerciciosRotulacionDt1Lesson,
   "acotacion-normalizada-dt1": acotacionNormalizadaDt1Lesson,
+  "acotacion-elementos-dt1": acotacionElementosDt1Lesson,
+  "acotacion-cifras-dt1": acotacionCifrasDt1Lesson,
+  "acotacion-disposicion-dt1": acotacionDisposicionDt1Lesson,
+  "acotacion-especiales-dt1": acotacionEspecialesDt1Lesson,
+  "ejercicios-acotacion-dt1": ejerciciosAcotacionDt1Lesson,
   "acotacion-piezas": acotacionPiezasLesson,
   "actuadores-acelerador": actuadoresAceleradorLesson,
   "actuadores-elementos-salida": actuadoresElementosSalidaLesson,
@@ -1848,6 +1943,7 @@ export const interactiveLessons = {
   "arboles-tablas-ccss2": arbolesTablasCcss2Lesson,
   "archivos-carpetas-rutas-2eso": archivosCarpetasRutas2esoLesson,
   "arco-capaz-dt1": arcoCapazDt1Lesson,
+  "ejercicios-historia-dt1": ejerciciosHistoriaDt1Lesson,
   "area-bajo-curva-riemann-2bach": areaBajoCurvaRiemann2bachLesson,
   "area-bajo-curva-riemann-ccss2": areaBajoCurvaRiemannCcss2Lesson,
   "area-cilindro-cono-3eso": areaCilindroCono3esoLesson,
@@ -1892,6 +1988,9 @@ export const interactiveLessons = {
   "axiomas-probabilidad-ccss1": axiomasProbabilidadCcss1Lesson,
   "axonometria-ortogonal-coeficientes-dt1": axonometriaOrtogonalCoeficientesDt1Lesson,
   "axonometria-solidos-dt2": axonometriaSolidosDt2Lesson,
+  "acotados-punto-recta-plano-dt2": acotadosPuntoRectaPlanoDt2Lesson,
+  "acotados-interseccion-cubiertas-dt2": acotadosInterseccionCubiertasDt2Lesson,
+  "ejercicios-sistemas-dt2": ejerciciosSistemasDt2Lesson,
   "bases-datos-sql-ti2": basesDatosSqlTi2Lesson,
   "bases-ortonormales-1bach": basesOrtonormales1bachLesson,
   "biela-manivela-cremallera-4eso": bielaManivelaCremallera4esoLesson,
@@ -1917,6 +2016,7 @@ export const interactiveLessons = {
   "cad-2d-iniciacion": cad2dIniciacionLesson,
   "cad-3d-extrusion": cad3dExtrusionLesson,
   "cad-vectorial-coordenadas-dt1": cadVectorialCoordenadasDt1Lesson,
+  "ejercicios-cad-dt1": ejerciciosCadDt1Lesson,
   "cadenas-sin-fin-transmision": cadenasSinFinTransmisionLesson,
   "caida-libre-frenada-fq3": caidaLibreFrenadaFq3Lesson,
   "caida-libre-movimiento-parabolico-fb1": caidaLibreMovimientoParabolicoFb1Lesson,
@@ -2037,6 +2137,9 @@ export const interactiveLessons = {
   "conicas-3eso": conicas3esoLesson,
   "conicas-generales-1bach": conicasGenerales1bachLesson,
   "conicas-secciones-cono-dt2": conicasSeccionesConoDt2Lesson,
+  "elipse-conjugados-curvatura-dt2": elipseConjugadosCurvaturaDt2Lesson,
+  "parabola-tangentes-curvatura-dt2": parabolaTangentesCurvaturaDt2Lesson,
+  "ejercicios-conicas-dt2": ejerciciosConicasDt2Lesson,
   "conos-2eso": conos2esoLesson,
   "conservacion-energia-fq2": conservacionEnergiaFq2Lesson,
   "conservacion-energia-mecanica-fb1": conservacionEnergiaMecanicaFb1Lesson,
@@ -2254,6 +2357,9 @@ export const interactiveLessons = {
   "eficiencia-energetica-cogeneracion-ti2": eficienciaEnergeticaCogeneracionTi2Lesson,
   "eficiencia-energetica-etiqueta-2eso": eficienciaEnergeticaEtiqueta2esoLesson,
   "eje-radical-centro-radical-dt2": ejeRadicalCentroRadicalDt2Lesson,
+  "coaxiales-centro-radical-dt2": coaxialesCentroRadicalDt2Lesson,
+  "seccion-aurea-dt2": seccionAureaDt2Lesson,
+  "rectangulo-aureo-dt2": rectanguloAureoDt2Lesson,
   "ejercicios-escalas-dt1": ejerciciosEscalasDt1Lesson,
   "el-carbono-y-sus-enlaces-fq4": elCarbonoYSusEnlacesFq4Lesson,
   "el-sonido-fq2": elSonidoFq2Lesson,
@@ -2493,6 +2599,7 @@ export const interactiveLessons = {
   "geometria-griega-pitagoras-dt1": geometriaGriegaPitagorasDt1Lesson,
   "geometria-molecular-polaridad-fb1": geometriaMolecularPolaridadFb1Lesson,
   "geometria-revolucion-industrial-dt2": geometriaRevolucionIndustrialDt2Lesson,
+  "ejercicios-geometria-arquitectura-dt2": ejerciciosGeometriaArquitecturaDt2Lesson,
   "gestion-costes-viabilidad-4eso": gestionCostesViabilidad4esoLesson,
   "gestion-recursos-costes-3eso": gestionRecursosCostes3esoLesson,
   "giro-dt1": giroDt1Lesson,
@@ -2741,6 +2848,59 @@ export const interactiveLessons = {
   "modelado-3d-operaciones-2eso": modelado3dOperaciones2esoLesson,
   "modelado-3d-primitivas-booleanas-dt1": modelado3dPrimitivasBooleanasDt1Lesson,
   "modelado-parametrico-restricciones-dt2": modeladoParametricoRestriccionesDt2Lesson,
+  "ejercicios-cad-dt2": ejerciciosCadDt2Lesson,
+  "formatos-eleccion-dt2": formatosEleccionDt2Lesson,
+  "margenes-senales-dt2": margenesSenalesDt2Lesson,
+  "plegado-archivo-dt2": plegadoArchivoDt2Lesson,
+  "ejercicios-formatos-dt2": ejerciciosFormatosDt2Lesson,
+  "vistas-simplificadas-dt2": vistasSimplificadasDt2Lesson,
+  "taladros-acotacion-simplificada-dt2": taladrosAcotacionSimplificadaDt2Lesson,
+  "simbologia-dt2": simbologiaDt2Lesson,
+  "ejercicios-simplificacion-dt2": ejerciciosSimplificacionDt2Lesson,
+  "conico-poliedros-dt2": conicoPoliedrosDt2Lesson,
+  "conico-revolucion-dt2": conicoRevolucionDt2Lesson,
+  "conico-exteriores-interiores-dt2": conicoExterioresInterioresDt2Lesson,
+  "ejercicios-conico-ii-dt2": ejerciciosConicoIiDt2Lesson,
+  "interseccion-planos-dt2": interseccionPlanosDt2Lesson,
+  "interseccion-casos-dt2": interseccionCasosDt2Lesson,
+  "segundo-bisector-afinidad-dt2": segundoBisectorAfinidadDt2Lesson,
+  "interseccion-recta-plano-dt2": interseccionRectaPlanoDt2Lesson,
+  "ejercicios-intersecciones-dt2": ejerciciosInterseccionesDt2Lesson,
+  "cicloide-dt2": cicloideDt2Lesson,
+  "epicicloide-hipocicloide-dt2": epicicloideHipocicloideDt2Lesson,
+  "envolvente-circunferencia-dt2": envolventeCircunferenciaDt2Lesson,
+  "ejercicios-curvas-tecnicas-dt2": ejerciciosCurvasTecnicasDt2Lesson,
+  "puntos-notables-triangulo-dt2": puntosNotablesTrianguloDt2Lesson,
+  "triangulos-datos-combinados-dt2": triangulosDatosCombinadosDt2Lesson,
+  "triangulos-rectangulos-dt2": triangulosRectangulosDt2Lesson,
+  "cuadrados-dt2": cuadradosDt2Lesson,
+  "poligonos-regulares-estrellados-dt2": poligonosRegularesEstrelladosDt2Lesson,
+  "ejercicios-poligonos-dt2": ejerciciosPoligonosDt2Lesson,
+  "trazados-fundamentales-dt2": trazadosFundamentalesDt2Lesson,
+  "angulos-compas-dt2": angulosCompasDt2Lesson,
+  "arco-capaz-dt2": arcoCapazDt2Lesson,
+  "proporcionales-cateto-altura-dt2": proporcionalesCatetoAlturaDt2Lesson,
+  "maximos-minimos-equivalencias-dt2": maximosMinimosEquivalenciasDt2Lesson,
+  "ejercicios-trazados-plano-dt2": ejerciciosTrazadosPlanoDt2Lesson,
+  "clasificacion-roscas-dt2": clasificacionRoscasDt2Lesson,
+  "designacion-roscas-dt2": designacionRoscasDt2Lesson,
+  "ejercicios-roscas-dt2": ejerciciosRoscasDt2Lesson,
+  "conico-fundamentos-dt2": conicoFundamentosDt2Lesson,
+  "conico-planos-escalas-dt2": conicoPlanosEscalasDt2Lesson,
+  "conico-frontal-oblicua-dt2": conicoFrontalOblicuaDt2Lesson,
+  "ejercicios-conico-dt2": ejerciciosConicoDt2Lesson,
+  "caballera-punto-recta-plano-dt2": caballeraPuntoRectaPlanoDt2Lesson,
+  "caballera-distancias-figuras-dt2": caballeraDistanciasFigurasDt2Lesson,
+  "caballera-interseccion-recta-dt2": caballeraInterseccionRectaDt2Lesson,
+  "ejercicios-caballera-dt2": ejerciciosCaballeraDt2Lesson,
+  "escala-circunferencia-isometrica-dt2": escalaCircunferenciaIsometricaDt2Lesson,
+  "secciones-intersecciones-axonometrico-dt2": seccionesInterseccionesAxonometricoDt2Lesson,
+  "diedrico-axonometrico-dt2": diedricoAxonometricoDt2Lesson,
+  "ejercicios-axonometrico-dt2": ejerciciosAxonometricoDt2Lesson,
+  "paralelismo-dt2": paralelismoDt2Lesson,
+  "perpendicularidad-dt2": perpendicularidadDt2Lesson,
+  "ejercicios-diedrico-distancias-dt2": ejerciciosDiedricoDistanciasDt2Lesson,
+  "ejercicios-potencia-dt2": ejerciciosPotenciaDt2Lesson,
   "modelo-cinetico-molecular-fq2": modeloCineticoMolecularFq2Lesson,
   "modelo-mecanocuantico-fb1": modeloMecanocuanticoFb1Lesson,
   "modelo-planos-fabricacion-dt2": modeloPlanosFabricacionDt2Lesson,
@@ -2890,11 +3050,13 @@ export const interactiveLessons = {
   "perspectiva-isometrica-piezas": perspectivaIsometricaPiezasLesson,
   "perspectivas-isometrica-caballera-conica-2eso": perspectivasIsometricaCaballeraConica2esoLesson,
   "pertenencia-punto-recta-plano-dt1": pertenenciaPuntoRectaPlanoDt1Lesson,
-  "pertenencia-punto-recta-plano-ii-dt1": pertenenciaPuntoRectaPlanoIIDt1Lesson,
   "peso-cuerpos-celestes-fq4": pesoCuerposCelestesFq4Lesson,
   "peso-masa-gravedad-fq2": pesoMasaGravedadFq2Lesson,
   "peso-normal-rozamiento-fq4": pesoNormalRozamientoFq4Lesson,
   "piezas-normalizadas-roscas-dt2": piezasNormalizadasRoscasDt2Lesson,
+  "acotacion-funcional-dt2": acotacionFuncionalDt2Lesson,
+  "dibujo-arquitectura-dt2": dibujoArquitecturaDt2Lesson,
+  "ejercicios-normalizacion-proyecto-dt2": ejerciciosNormalizacionProyectoDt2Lesson,
   "piramides-2eso": piramides2esoLesson,
   "planificacion-gantt-presupuesto-2eso": planificacionGanttPresupuesto2esoLesson,
   "planificacion-gestion-proyectos": planificacionGestionProyectosLesson,
@@ -2909,7 +3071,6 @@ export const interactiveLessons = {
   "plano-vectorial-parametricas-2bach": planoVectorialParametricas2bachLesson,
   "planos-acotados-explanaciones-dt2": planosAcotadosExplanacionesDt2Lesson,
   "planos-acotados-recta-dt1": planosAcotadosRectaDt1Lesson,
-  "planos-especiales-diedrico-dt1": planosEspecialesDiedricoDt1Lesson,
   "planos-montaje-despiece-dt2": planosMontajeDespieceDt2Lesson,
   "planos-taller-tolerancias-dt2": planosTallerToleranciasDt2Lesson,
   "planteamiento-pl-ccss2": planteamientoPlCcss2Lesson,
@@ -2946,7 +3107,6 @@ export const interactiveLessons = {
   "porcentajes-3eso": porcentajes3esoLesson,
   "posicion-velocidad-aceleracion-fq4": posicionVelocidadAceleracionFq4Lesson,
   "posiciones-recta-diedrico-dt1": posicionesRectaDiedricoDt1Lesson,
-  "posiciones-recta-diedrico-ii-dt1": posicionesRectaDiedricoIIDt1Lesson,
   "posiciones-relativas-1bach": posicionesRelativas1bachLesson,
   "postulados-morgan": postuladosMorganLesson,
   "potencia-electrica-hidraulica": potenciaElectricaHidraulicaLesson,
@@ -2957,6 +3117,9 @@ export const interactiveLessons = {
   "potencia-par-rendimiento-3eso": potenciaParRendimiento3esoLesson,
   "potencia-perdida-carga": potenciaPerdidaCargaLesson,
   "potencia-punto-circunferencia-dt2": potenciaPuntoCircunferenciaDt2Lesson,
+  "tangencias-dos-rectas-dt2": tangenciasDosRectasDt2Lesson,
+  "tangencias-por-inversion-dt2": tangenciasPorInversionDt2Lesson,
+  "ejercicios-potencia-tangencias-dt2": ejerciciosPotenciaTangenciasDt2Lesson,
   "potencia-rendimiento": potenciaRendimientoLesson,
   "potencia-rendimiento-fb1": potenciaRendimientoFb1Lesson,
   "potencia-rendimiento-motor": potenciaRendimientoMotorLesson,
@@ -2981,6 +3144,8 @@ export const interactiveLessons = {
   "primitiva-integral-indefinida-ccss2": primitivaIntegralIndefinidaCcss2Lesson,
   "prismas-2eso": prismas2esoLesson,
   "prismas-piramides-diedrico-dt2": prismasPiramidesDiedricoDt2Lesson,
+  "interseccion-recta-cuerpos-dt2": interseccionRectaCuerposDt2Lesson,
+  "ejercicios-cuerpos-diedrico-dt2": ejerciciosCuerposDiedricoDt2Lesson,
   "prob-arbol-4eso": probArbol4esoLesson,
   "prob-arbol-4esob": probArbol4esobLesson,
   "prob-compuestas-4eso": probCompuestas4esoLesson,
@@ -3115,8 +3280,6 @@ export const interactiveLessons = {
   "puertas-or-and-not": puertasOrAndNotLesson,
   "punto-diedrico-cuadrantes-dt1": puntoDiedricoCuadrantesDt1Lesson,
   "punto-diedrico-cuadrantes-ii-dt1": puntoDiedricoCuadrantesIIDt1Lesson,
-  "punto-diedrico-cuadrantes-iii-dt1": puntoDiedricoCuadrantesIIIDt1Lesson,
-  "punto-diedrico-cuadrantes-iv-dt1": puntoDiedricoCuadrantesIVDt1Lesson,
   "punto-plano-axonometria-dt1": puntoPlanoAxonometriaDt1Lesson,
   "punto-plano-axonometria-ii-dt1": puntoPlanoAxonometriaIIDt1Lesson,
   "punto-plano-axonometria-iii-dt1": puntoPlanoAxonometriaIIIDt1Lesson,
@@ -3170,7 +3333,6 @@ export const interactiveLessons = {
   "recta-vectorial-parametricas-2bach": rectaVectorialParametricas2bachLesson,
   "rectas-nivel-ccss2": rectasNivelCcss2Lesson,
   "rectas-perfil-tercera-proyeccion-dt1": rectasPerfilTerceraProyeccionDt1Lesson,
-  "rectas-perfil-tercera-proyeccion-ii-dt1": rectasPerfilTerceraProyeccionIIDt1Lesson,
   "rectas-y-angulos-angulos": rectasYAngulosAngulosLesson,
   "rectas-y-angulos-mediatriz-bisectriz": rectasYAngulosMediatrizBisectrizLesson,
   "rectas-y-angulos-medida": rectasYAngulosMedidaLesson,
@@ -3299,6 +3461,8 @@ export const interactiveLessons = {
   "simulacion-seguridad-electrica-2eso": simulacionSeguridadElectrica2esoLesson,
   "simulacion-tolerancias-software-4eso": simulacionToleranciasSoftware4esoLesson,
   "sistema-conico-frontal-dt1": sistemaConicoFrontalDt1Lesson,
+  "sistema-conico-fundamentos-dt1": sistemaConicoFundamentosDt1Lesson,
+  "ejercicios-conico-dt1": ejerciciosConicoDt1Lesson,
   "sistema-inversa-2bach": sistemaInversa2bachLesson,
   "sistema-inversa-ccss2": sistemaInversaCcss2Lesson,
   "sistema-matricial-2bach": sistemaMatricial2bachLesson,
@@ -3444,6 +3608,9 @@ export const interactiveLessons = {
   "transformacion-movimiento-2eso": transformacionMovimiento2esoLesson,
   "transformaciones-gas": transformacionesGasLesson,
   "transformaciones-geometricas-clasificacion-dt2": transformacionesGeometricasClasificacionDt2Lesson,
+  "inversion-dt2": inversionDt2Lesson,
+  "figuras-inversas-dt2": figurasInversasDt2Lesson,
+  "ejercicios-homologia-afinidad-dt2": ejerciciosHomologiaAfinidadDt2Lesson,
   "transformada-laplace": transformadaLaplaceLesson,
   "transformador-fuente-alimentacion-4eso": transformadorFuenteAlimentacion4esoLesson,
   "transistor-ganancia-conmutacion-4eso": transistorGananciaConmutacion4esoLesson,
@@ -3513,6 +3680,9 @@ export const interactiveLessons = {
   "vistas-alzado-planta-perfil": vistasAlzadoPlantaPerfilLesson,
   "vistas-normalizadas-croquis-2eso": vistasNormalizadasCroquis2esoLesson,
   "vistas-normalizadas-dt1": vistasNormalizadasDt1Lesson,
+  "normalizacion-dt1": normalizacionDt1Lesson,
+  "vistas-posicion-dt1": vistasPosicionDt1Lesson,
+  "ejercicios-normalizacion-dt1": ejerciciosNormalizacionDt1Lesson,
   "volumen-esfera-2eso": volumenEsfera2esoLesson,
   "volumen-esfera-3eso": volumenEsfera3esoLesson,
   "volumen-paralelepipedo-tetraedro-2bach": volumenParalelepipedoTetraedro2bachLesson,

@@ -20,29 +20,29 @@ export function HomeContinueCard({ entry }: HomeContinueCardProps) {
 
   return (
     <aside
-      className="relative overflow-hidden rounded-[1.75rem] border border-white/70 bg-[#fffdf8]/95 p-6 text-ink shadow-[0_28px_60px_-35px_rgb(25_58_50/0.55)] backdrop-blur"
+      className="relative overflow-hidden rounded-[1.75rem] border border-white/15 bg-white p-7 text-ink shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]"
       data-testid="home-continue-card"
     >
-      <div className="pointer-events-none absolute -right-8 -top-12 size-36 rounded-full bg-[var(--sun)]/45" aria-hidden />
+      <div className="pointer-events-none absolute -right-10 -top-14 size-44 rounded-full bg-[radial-gradient(closest-side,rgb(90_200_250/0.35),transparent)]" aria-hidden />
       <div className="relative">
-        <p className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-[#a55439]">
+        <p className="inline-flex items-center gap-1.5 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-indigo-brand">
           <SparklesIcon className="size-3.5" aria-hidden />
           {entry.actionLabel === "Continuar" ? "Retoma tu estudio" : "Tu siguiente paso"}
         </p>
         <p className="mt-6 text-sm font-bold text-ink-muted">
           {subject?.label} · {formatCourseLevel(entry.courseTitle)}
         </p>
-        <h2 className="mt-2 max-w-sm font-display text-2xl font-extrabold leading-tight tracking-tight">
+        <h2 className="mt-2 max-w-sm font-brand text-[1.75rem] font-medium leading-tight tracking-tight">
           {entry.lessonTitle}
         </h2>
         <p className="mt-3 flex items-center gap-2 text-sm text-ink-muted">
-          <BookOpenCheckIcon className="size-4 text-[#2b7664]" aria-hidden />
+          <BookOpenCheckIcon className="size-4 text-indigo-brand" aria-hidden />
           Tema {entry.moduleNumber} · {lessonMeta}
         </p>
         <Button
-          variant="sun"
+          variant="brand"
           size="lg"
-          className="mt-6 rounded-full"
+          className="mt-7 h-11 rounded-full px-6"
           nativeButton={false}
           render={<Link href={entry.lessonHref} />}
         >

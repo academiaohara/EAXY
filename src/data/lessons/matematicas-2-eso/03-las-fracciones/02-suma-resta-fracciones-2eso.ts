@@ -91,34 +91,6 @@ export const sumaRestaFracciones2esoLesson: InteractiveLesson = {
       visual: { kind: "anim", scene: "fraccion-barras-suma", params: { a: 4, b: 3, c: 3, d: 4, op: "-" } },
     },
     {
-      id: "check-suma",
-      type: "fraction_work",
-      help: [
-        {
-          label: "¿Qué denominador común uso?",
-          message: "Uno que sea múltiplo de $4$ y de $6$. Mira los múltiplos de $6$ ($6$, $12$, $18$…) y quédate con el primero que también sea múltiplo de $4$.",
-        },
-        {
-          label: "¿Por cuánto amplifico?",
-          message: "Divide el denominador común entre cada denominador: ese es el número por el que multiplicas numerador y denominador.",
-        },
-        {
-          label: "Quiero saber si es razonable",
-          message: "$\\frac{3}{4}$ es casi $1$ y $\\frac{5}{6}$ también: la suma tiene que quedar cerca de $2$, y desde luego mayor que $1$.",
-        },
-      ],
-      title: "Suma con denominadores distintos",
-      question: "Calcula $\\frac{3}{4} + \\frac{5}{6}$ línea a línea.",
-      a: 3,
-      b: 4,
-      c: 5,
-      d: 6,
-      op: "+",
-      hint: "Empieza por un denominador común: un múltiplo de $4$ y de $6$.",
-      explanation:
-        "$\\text{m.c.m.}(4, 6) = 12$, así que $\\frac{3}{4} + \\frac{5}{6} = \\frac{9}{12} + \\frac{10}{12} = \\frac{19}{12}$. No se simplifica: $19$ es primo.",
-    },
-    {
       id: "mayor-o-menor-que-uno",
       type: "classify",
       help: [
@@ -148,34 +120,6 @@ export const sumaRestaFracciones2esoLesson: InteractiveLesson = {
       hint: "Fíjate en cuánto suman las dos fracciones: ¿pasan de la unidad?",
       explanation:
         "$\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}$, $\\frac{5}{6} - \\frac{1}{4} = \\frac{7}{12}$ y $\\frac{1}{4} + \\frac{1}{6} = \\frac{5}{12}$ son menores que $1$. $\\frac{2}{3} + \\frac{3}{4} = \\frac{17}{12}$, $\\frac{7}{4} - \\frac{1}{2} = \\frac{5}{4}$ y $\\frac{5}{6} + \\frac{1}{2} = \\frac{4}{3}$ son mayores.",
-    },
-    {
-      id: "resta-simplifica",
-      type: "fraction_work",
-      help: [
-        {
-          label: "¿Qué denominador común uso?",
-          message: "Los denominadores $10$ y $6$ comparten el factor $2$, así que no hace falta llegar a $60$: busca un múltiplo común más pequeño.",
-        },
-        {
-          label: "¿Cómo sé si se puede simplificar?",
-          message: "Busca un número que divida al numerador y al denominador del resultado. Si no existe, la fracción ya es irreducible.",
-        },
-        {
-          label: "Quiero saber si es razonable",
-          message: "$\\frac{9}{10}$ es casi $1$ y $\\frac{1}{6}$ es poco más de una décima: el resultado queda algo por encima de $\\frac{2}{3}$.",
-        },
-      ],
-      title: "Una resta, hasta el final",
-      question: "Calcula $\\frac{9}{10} - \\frac{1}{6}$ línea a línea y termina con la fracción irreducible.",
-      a: 9,
-      b: 10,
-      c: 1,
-      d: 6,
-      op: "-",
-      hint: "Busca el m.c.m. de $10$ y $6$.",
-      explanation:
-        "$\\text{m.c.m.}(10, 6) = 30$, así que $\\frac{9}{10} - \\frac{1}{6} = \\frac{27}{30} - \\frac{5}{30} = \\frac{22}{30} = \\frac{11}{15}$.",
     },
     {
       id: "check-resta",

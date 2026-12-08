@@ -1,3 +1,4 @@
+import { FRACTION_PUZZLES, isPuzzleAreaCorrect } from "@/lib/lesson/fraction-puzzles";
 import type { ClassifyStep, FractionPickStep, NumberLinePickStep } from "@/lib/lesson/types";
 
 export const FRACTION_PARTS_MIN = 1;
@@ -14,6 +15,9 @@ function gcd(a: number, b: number): number {
 
 /** Partes con las que empieza cada unidad. */
 export function initialFractionParts(step: FractionPickStep): number {
+  if (step.shape === "puzzle" && step.puzzle) {
+    return FRACTION_PUZZLES[step.puzzle].pieces.length;
+  }
   if (step.adjustableParts) {
     return FRACTION_PARTS_MIN;
   }
@@ -28,6 +32,7 @@ export function fractionWholes(step: Pick<FractionPickStep, "numerator" | "denom
 /**
  * `marked` partes de `parts` en cada unidad equivalen a la fracción pedida.
  * Con `correctPieces`, además, han de ser justo esas partes (`markedIndices`).
+ * En modo `puzzle` suma exactamente las áreas racionales de cada pieza marcada.
  */
 export function isFractionPickCorrect(
   step: FractionPickStep,
@@ -35,6 +40,11 @@ export function isFractionPickCorrect(
   marked: number,
   markedIndices?: number[],
 ): boolean {
+  if (step.shape === "puzzle" && step.puzzle && markedIndices) {
+    const count = FRACTION_PUZZLES[step.puzzle].pieces.length;
+    const flags = Array.from({ length: count }, (_, idx) => markedIndices.includes(idx));
+    return isPuzzleAreaCorrect(step.puzzle, flags, step.numerator, step.denominator);
+  }
   if (parts < 1) {
     return false;
   }

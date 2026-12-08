@@ -16,7 +16,11 @@ import { AngulosCircunferencia, AngulosTipos, BisectrizSegundoMetodo, Construcci
 import { EquilateroLadoPractica, TrianguloLalPractica, RectanguloCatetosPractica, IsoscelesLadoAnguloPractica, TrianguloAlaPractica, RectanguloCatetoAnguloPractica, IsoscelesDesigualPractica, RectanguloHipotenusaPractica, IsoscelesIgualAnguloPractica, EquilateroAlturaPractica } from "./practicas-triangulos";
 import { CONSTRUCCIONES, type ConstruccionId } from "./construcciones-datos";
 import { ConstruccionAnim, ConstruccionPractica } from "./construcciones";
-import { PuntoDiedrosPractica } from "./practica-punto-diedros";
+import { FiguraPlanaPractica, RectasCortanPractica, RectasCruzanPractica, PerfilTerceraPractica, PlanosEspecialesPractica, PerfilTrazasPractica, PlanoLineasPractica, PlanoPertenenciaPractica } from "./practica-plano-pertenencia";
+import { PlanoTrazasPractica } from "./practica-plano-trazas";
+import { RectaPosicionPractica } from "./practica-recta-posicion";
+import { RectaTrazas2Practica, RectaTrazasPractica } from "./practica-recta-trazas";
+import { PuntoDiedrosPractica, PuntoEspecialesPractica, PuntoOctantesPractica } from "./practica-punto-diedros";
 import { BaricentroPractica, CircuncentroPractica, IncentroPractica, OrtocentroPractica } from "./practicas-notables";
 import { TrianguloLineasNotables, TrianguloDatos } from "./scenes-triangulos";
 import { TrianguloAla, TrianguloLal, EquilateroLado, EquilateroAltura, RectanguloCatetos, RectanguloCatetoAngulo, RectanguloHipotenusa, IsoscelesLadoAngulo, IsoscelesDesigual, IsoscelesIgualAngulo } from "./scenes-construcciones";
@@ -124,6 +128,34 @@ function Escena({ block }: { block: Extract<SlideBlock, { kind: "bench" }> }) {
       return <RomboPractica block={block} />;
     case "poligono-elementos":
       return <PoligonoElementos block={block} />;
+    case "rectas-cortan-practica":
+      return <RectasCortanPractica block={block} />;
+    case "rectas-cruzan-practica":
+      return <RectasCruzanPractica block={block} />;
+    case "figura-plana-practica":
+      return <FiguraPlanaPractica block={block} />;
+    case "plano-especiales-practica":
+      return <PlanosEspecialesPractica block={block} />;
+    case "perfil-trazas-practica":
+      return <PerfilTrazasPractica block={block} />;
+    case "perfil-tercera-practica":
+      return <PerfilTerceraPractica block={block} />;
+    case "plano-lineas-practica":
+      return <PlanoLineasPractica block={block} />;
+    case "plano-pertenencia-practica":
+      return <PlanoPertenenciaPractica block={block} />;
+    case "plano-trazas-practica":
+      return <PlanoTrazasPractica block={block} />;
+    case "recta-posicion-practica":
+      return <RectaPosicionPractica block={block} />;
+    case "recta-trazas-2-practica":
+      return <RectaTrazas2Practica block={block} />;
+    case "recta-trazas-practica":
+      return <RectaTrazasPractica block={block} />;
+    case "punto-octantes-practica":
+      return <PuntoOctantesPractica block={block} />;
+    case "punto-especiales-practica":
+      return <PuntoEspecialesPractica block={block} />;
     case "punto-diedros-practica":
       return <PuntoDiedrosPractica block={block} />;
     case "apotema-practica":

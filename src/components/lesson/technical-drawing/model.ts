@@ -84,7 +84,15 @@ export function projectSteppedBlock(block: SteppedBlock): {
     left: {
       outline: rectangle(depth, height),
       visible: [],
-      hidden: [],
+      // desde la izquierda el bloque alto tapa el escalón: su arista queda oculta
+      hidden: isPrism
+        ? []
+        : [
+            [
+              [0, baseHeight],
+              [depth, baseHeight],
+            ],
+          ],
       size: [depth, height],
     },
   };
@@ -101,7 +109,8 @@ export type LinearDimensionGeometry = {
   extensions: TechnicalSegment[];
   dimensionLines: TechnicalSegment[];
   arrows: readonly [TechnicalPoint[], TechnicalPoint[]];
-  label: { at: TechnicalPoint; text: string };
+  /** Cifra de cota (Método 1): encima de la línea de cota; en las verticales, girada para leerse desde la derecha. */
+  label: { at: TechnicalPoint; text: string; rotate: number };
 };
 
 export function linearDimensionGeometry({
@@ -116,7 +125,6 @@ export function linearDimensionGeometry({
   const horizontal = Math.abs(to[0] - from[0]) >= Math.abs(to[1] - from[1]);
   const arrowLength = 7;
   const arrowHalfWidth = 3;
-  const textGap = Math.max(14, String(value).length * 4 + 2);
 
   if (horizontal) {
     const y = from[1] + offset;
@@ -132,13 +140,10 @@ export function linearDimensionGeometry({
           [to[0], y + 4],
         ],
       ],
+      // Método 1: la línea de cota es continua y la cifra va encima, sin que la cruce ninguna línea
       dimensionLines: [
         [
           [from[0], y],
-          [middle - textGap / 2, y],
-        ],
-        [
-          [middle + textGap / 2, y],
           [to[0], y],
         ],
       ],
@@ -154,7 +159,7 @@ export function linearDimensionGeometry({
           [to[0] - arrowLength, y + arrowHalfWidth],
         ],
       ],
-      label: { at: [middle, y + 3], text: String(value) },
+      label: { at: [middle, y - 6], text: String(value), rotate: 0 },
     };
   }
 
@@ -174,10 +179,6 @@ export function linearDimensionGeometry({
     dimensionLines: [
       [
         [x, from[1]],
-        [x, middle - textGap / 2],
-      ],
-      [
-        [x, middle + textGap / 2],
         [x, to[1]],
       ],
     ],
@@ -193,6 +194,6 @@ export function linearDimensionGeometry({
         [x + arrowHalfWidth, to[1] - arrowLength],
       ],
     ],
-    label: { at: [x + 3, middle], text: String(value) },
+    label: { at: [x - 6, middle], text: String(value), rotate: -90 },
   };
 }

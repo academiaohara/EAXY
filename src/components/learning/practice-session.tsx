@@ -81,18 +81,18 @@ export function PracticeSession({
     >
       <Breadcrumbs
         items={[
-          { label: "Aprender", href: "/aprender" },
+          { label: "Mi curso", href: "/aprender" },
           { label: `Práctica: ${conceptTitle}` },
         ]}
       />
 
-      <header className="relative space-y-3 overflow-hidden rounded-[2rem] bg-ink p-8 text-white shadow-[0_24px_64px_-44px_rgb(25_58_50/0.75)]">
+      <header className="relative space-y-3 overflow-hidden rounded-[2rem] bg-night-sky p-8 text-white shadow-[0_24px_64px_-44px_rgb(18_26_61/0.75)]">
         <span
-          className="absolute -right-12 -top-20 size-56 rounded-full bg-sun"
+          className="absolute -right-12 -top-20 size-56 rounded-full bg-[radial-gradient(closest-side,rgb(90_200_250/0.5),transparent)]"
           aria-hidden
         />
         <div className="relative space-y-3">
-          <p className="text-sm font-semibold text-sun">
+          <p className="text-sm font-semibold text-sky">
             {moduleTitle} — {lessonTitle}
           </p>
           <div className="flex flex-wrap items-center gap-3">

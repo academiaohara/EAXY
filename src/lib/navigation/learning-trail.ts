@@ -26,6 +26,11 @@ export function interactiveLessonHref(
   return `${topicHref(courseSlug, moduleSlug)}/leccion/${lessonSlug}`;
 }
 
+/** Ejercicio suelto de un tema (no pertenece a ninguna lección). */
+export function topicPracticeHref(courseSlug: string, moduleSlug: string, practiceId: string): string {
+  return `${topicHref(courseSlug, moduleSlug)}/practica/${practiceId}`;
+}
+
 export function courseShortTitle(title: string): string {
   return (
     title
@@ -91,7 +96,7 @@ export function buildLearningTrail({
   leaves?: string[];
 }): BreadcrumbItem[] {
   const items: BreadcrumbItem[] = [
-    { label: "Aprender", href: APRENDER_HOME_HREF },
+    { label: "Mi curso", href: APRENDER_HOME_HREF },
   ];
 
   if (course) {
@@ -119,12 +124,4 @@ export function buildLearningTrail({
   }
 
   return items;
-}
-
-export function subjectBlocksHref(subjectKey: string): string {
-  return `/aprender/materia/${subjectKey}/contenido`;
-}
-
-export function blockHref(subjectKey: string, blockSlug: string): string {
-  return `${subjectBlocksHref(subjectKey)}/${blockSlug}`;
 }

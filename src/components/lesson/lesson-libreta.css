@@ -1,0 +1,421 @@
+/*
+ * Marco «libreta» para las lecciones de Dibujo Técnico: el mismo lenguaje que el cuaderno de
+ * Matemáticas (`lesson/notebook/notebook.css`). Solo cambia lo que rodea al lienzo: fondo claro,
+ * cabecera con volver + título centrado, hoja blanca con cuadrícula y paginación con puntos.
+ *
+ * Los pasos interiores siguen pintándose con las variables `--stage-*`; aquí se pasan a la paleta
+ * clara, también dentro de los `StageViewport` que vuelven a poner `.lesson-stage-theme-board`.
+ */
+.lesson-look-libreta.lesson-stage-theme-board,
+.lesson-look-libreta .lesson-stage-theme-board {
+  --ink: #121a3d;
+  --ink-muted: #5a6385;
+  --indigo: #5856d6;
+  --cobalt: #5856d6;
+  --cobalt-tint: #ecebfc;
+  --foreground: #121a3d;
+  --muted-foreground: #5a6385;
+  --border: #e3e5f3;
+  --stage-surface: #ffffff;
+  --stage-ink: #121a3d;
+  --stage-muted: #5a6385;
+  --stage-border: #dfe2f1;
+  --stage-accent: #5856d6;
+  --stage-accent-muted: #1f7a5a;
+  --stage-highlight: #f5d85a;
+  --stage-chalk: #5856d6;
+  --amber: #8a5a00;
+  --amber-bg: #f5d85a75;
+  --teal: #1f6f63;
+  --teal-bg: #bfe8df99;
+  --nb-blue: #121a3d;
+  --nb-purple: #5856d6;
+  --nb-green: #1f7a5a;
+  --nb-muted: #5a6385;
+  --nb-line: #e3e5f3;
+}
+
+.lesson-look-libreta {
+  color: #121a3d;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, #e4ecff 0%, transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, #ece8ff 0%, transparent 55%),
+    #f6f7fc;
+  font-family: var(--font-sans), sans-serif;
+}
+
+/* ── Cabecera: volver · título · acciones ── */
+.lesson-libreta-bar {
+  position: relative;
+  z-index: 50;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 28px 4px;
+}
+.lesson-libreta-back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--nb-muted);
+  border-radius: 999px;
+  padding: 6px 12px 6px 8px;
+  transition: background 0.15s, color 0.15s;
+}
+.lesson-libreta-back span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lesson-libreta-back:hover {
+  color: var(--nb-purple);
+  background: #ecebfc;
+}
+.lesson-libreta-title {
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-brand), serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--nb-blue);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lesson-libreta-actions {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lesson-libreta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.2em;
+  padding: 0.25em 0.85em;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--nb-muted);
+  border: 1px solid var(--nb-line);
+  background: #ffffffb3;
+  transition: background 0.15s, color 0.15s;
+}
+.lesson-libreta-ghost:hover {
+  background: #ecebfc;
+  color: var(--nb-purple);
+}
+
+/* ── Mesa y hoja ── */
+.lesson-libreta-desk {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 10px 28px;
+}
+.lesson-libreta-sheet {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 34px 16px;
+  color: var(--stage-ink);
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(#5856d60b 1px, transparent 1px),
+    linear-gradient(90deg, #5856d60b 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid var(--nb-line);
+  border-radius: 28px;
+  box-shadow:
+    0 1px 2px #121a3d0a,
+    0 18px 40px -18px #121a3d29;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.lesson-libreta-sheet.is-correct {
+  border-color: #1f7a5a66;
+  box-shadow:
+    0 0 0 3px #1f7a5a1f,
+    0 18px 40px -18px #121a3d29;
+}
+.lesson-libreta-sheet.is-incorrect {
+  border-color: #b3423d55;
+  box-shadow:
+    0 0 0 3px #b3423d14,
+    0 18px 40px -18px #121a3d29;
+}
+/* Controles de la animación y aviso de Comprobar: abajo, dentro de la hoja. */
+.lesson-libreta-sheet-dock {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 14px;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding-inline: 16px;
+}
+.lesson-libreta-sheet-dock > * {
+  pointer-events: auto;
+}
+.lesson-libreta-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--nb-line);
+  background: #fffffff2;
+  box-shadow: 0 8px 24px -12px #121a3d33;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Paginación: anterior · puntos y título del paso · siguiente ── */
+.lesson-libreta-pagination {
+  position: relative;
+  z-index: 50;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, auto) 1fr;
+  align-items: center;
+  gap: 24px;
+  min-height: 52px;
+  padding: 2px 28px 8px;
+}
+.lesson-libreta-nav {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.2em;
+  padding: 0.45em 1.1em;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--nb-line);
+  background: #fff;
+  color: var(--nb-blue);
+  transition: background 0.15s, filter 0.15s;
+}
+.lesson-libreta-nav:hover:not(:disabled) {
+  background: #ecebfc;
+}
+.lesson-libreta-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.lesson-libreta-next-group {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lesson-libreta-next {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(120deg, var(--sky, #6cc7f5) 0%, #4f8ef0 45%, var(--indigo, #5856d6) 100%);
+}
+.lesson-libreta-next:hover:not(:disabled) {
+  background: linear-gradient(120deg, var(--sky, #6cc7f5) 0%, #4f8ef0 45%, var(--indigo, #5856d6) 100%);
+  filter: brightness(1.06);
+}
+.lesson-libreta-round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--nb-line);
+  background: #fff;
+  color: var(--nb-muted);
+  transition: background 0.15s, color 0.15s;
+}
+.lesson-libreta-round:hover {
+  background: #ecebfc;
+  color: var(--nb-purple);
+}
+.lesson-libreta-progress {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.lesson-libreta-dots {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lesson-libreta-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  min-height: 22px;
+  padding: 0;
+  border-radius: 999px;
+  color: #fff;
+}
+.lesson-libreta-dot::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #c9cde6;
+  transition: width 0.2s, background 0.2s;
+}
+.lesson-libreta-dot > svg {
+  position: relative;
+  z-index: 1;
+}
+.lesson-libreta-dot[data-visited]::before {
+  background: #9aa0d8;
+}
+.lesson-libreta-dot[aria-current="step"]::before {
+  width: 22px;
+  background: var(--nb-purple);
+}
+.lesson-libreta-dot[data-done]::before {
+  width: 15px;
+  height: 15px;
+  background: var(--nb-green);
+}
+.lesson-libreta-dot:hover:not(:disabled)::before {
+  background: var(--nb-purple);
+}
+.lesson-libreta-dot:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.lesson-libreta-progress-label {
+  max-width: 34em;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--nb-muted);
+}
+.lesson-libreta-progress-label > span:first-child {
+  font-weight: 600;
+  color: var(--nb-blue);
+  margin-right: 0.6em;
+}
+
+.lesson-look-libreta :is(button, a):focus-visible {
+  outline: 2px solid var(--nb-purple);
+  outline-offset: 3px;
+}
+
+/* ── Contenido de la hoja: texto oscuro y subrayado de rotulador como en la libreta ── */
+.lesson-look-libreta .lesson-libreta-sheet mark {
+  background: linear-gradient(transparent 48%, #f5d85a75 48%, #f5d85a75 90%, transparent 90%);
+  color: inherit;
+  font-weight: inherit;
+  padding: 0 0.15em;
+  border-radius: 0;
+}
+.lesson-look-libreta .lesson-libreta-sheet mark.suma {
+  background: linear-gradient(transparent 48%, #9fdccf99 48%, #9fdccf99 90%, transparent 90%);
+}
+/* Rótulo pequeño sobre la explicación (morado) y explicación en la serif de la libreta. */
+.lesson-look-libreta :is([data-testid="anim-lienzo-titulo"], [data-testid="bench-titulo"]) {
+  color: var(--nb-purple);
+}
+.lesson-look-libreta .lesson-libreta-sheet .math-prose.font-semibold {
+  font-family: var(--font-brand), serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+/* Botones de los pasos (Pausar, Repetir, Anterior, Siguiente…): píldoras blancas. */
+.lesson-look-libreta .lesson-libreta-sheet button.rounded-lg.border {
+  border-radius: 999px;
+  background-color: #fff;
+}
+.lesson-look-libreta .lesson-libreta-sheet button.rounded-lg.border:hover:not(:disabled),
+.lesson-look-libreta .hover\:bg-white\/10:hover,
+.lesson-look-libreta .hover\:bg-white\/\[0\.04\]:hover {
+  background-color: #ecebfc;
+}
+
+/*
+ * Colores fijos pensados para la pizarra oscura (cian #58c4dd y amarillo #ffd866): en la hoja blanca
+ * pasan a morado y ámbar oscuro. Solo HTML: los dibujos SVG del lienzo no se tocan.
+ */
+.lesson-look-libreta .lesson-libreta-sheet .text-\[\#ffd866\] {
+  color: #8a5a00;
+}
+.lesson-look-libreta .lesson-libreta-sheet .text-\[\#58c4dd\] {
+  color: var(--nb-purple);
+}
+.lesson-look-libreta .lesson-libreta-sheet .bg-\[\#58c4dd\] {
+  background-color: var(--nb-purple);
+}
+.lesson-look-libreta .lesson-libreta-sheet .bg-\[\#58c4dd\]\/50 {
+  background-color: #9aa0d8;
+}
+.lesson-look-libreta .lesson-libreta-sheet :is(.bg-\[\#58c4dd\]\/10, .bg-\[\#58c4dd\]\/12) {
+  background-color: #ecebfc;
+}
+.lesson-look-libreta .lesson-libreta-sheet :is(.border-\[\#58c4dd\]\/50, .border-l-\[\#58c4dd\]) {
+  border-color: #c9c8f3;
+}
+.lesson-look-libreta .lesson-libreta-sheet .border-l-\[\#58c4dd\] {
+  border-left-color: var(--nb-purple);
+}
+.lesson-look-libreta .lesson-libreta-sheet .bg-white\/20 {
+  background-color: #c9cde6;
+}
+.lesson-look-libreta .lesson-libreta-sheet .bg-white\/5 {
+  background-color: #f6f7fc;
+}
+.lesson-look-libreta .lesson-libreta-sheet .text-\[\#1a2332\] {
+  color: #fff;
+}
+
+/*
+ * Avisos y textos con colores claros de Tailwind pensados para la pizarra oscura (verde, ámbar, rosa, cian…):
+ * sobre la hoja blanca apenas se leían (p. ej. el «Correcto» de la mesa de dibujo). Pasan al tono oscuro de cada
+ * color. Solo HTML: los dibujos SVG del lienzo no se tocan.
+ */
+.lesson-look-libreta .lesson-libreta-sheet :is(.text-emerald-100, .text-emerald-200, .text-emerald-300, .text-\[\#83c167\]),
+.lesson-look-libreta .lesson-libreta-sheet :is(.text-emerald-200\/90) {
+  color: #166a4e;
+}
+.lesson-look-libreta .lesson-libreta-sheet :is(.text-amber-100, .text-amber-200, .text-amber-200\/90) {
+  color: #8a5a00;
+}
+.lesson-look-libreta .lesson-libreta-sheet :is(.text-rose-200, .text-rose-400, .text-\[\#fc6255\]) {
+  color: #b42318;
+}
+.lesson-look-libreta .lesson-libreta-sheet :is(.text-cyan-300, .text-sky-200) {
+  color: var(--nb-purple);
+}
+.lesson-look-libreta .lesson-libreta-sheet :is(.text-slate-200, .text-slate-400) {
+  color: var(--nb-muted);
+}
+/* Recuadro del resultado de la mesa: fondo y borde algo más marcados para que se distinga en blanco. */
+.lesson-look-libreta .lesson-libreta-sheet [data-testid="bench-resultado"][data-ok="true"] {
+  border-color: #6cc4a1;
+  background-color: #e8f6ef;
+}
+.lesson-look-libreta .lesson-libreta-sheet [data-testid="bench-resultado"][data-ok="false"] {
+  border-color: #e2b65a;
+  background-color: #fdf4dc;
+}

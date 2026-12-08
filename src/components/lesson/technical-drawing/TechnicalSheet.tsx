@@ -187,6 +187,7 @@ export function LinearDimension({
         data-testid="dimension-label"
         x={geometry.label.at[0]}
         y={geometry.label.at[1]}
+        transform={geometry.label.rotate ? `rotate(${geometry.label.rotate} ${geometry.label.at[0]} ${geometry.label.at[1]})` : undefined}
         textAnchor="middle"
         dominantBaseline="middle"
         fontSize="10"

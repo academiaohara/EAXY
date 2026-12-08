@@ -41,7 +41,7 @@ export function buildAumentoBarra(params: { a?: number; b?: number; sign?: "+" |
         <Fade show dy={-10}>
           <rect x={X0} y={110} width={base} height={56} rx={10} fill={MANIM.blue} fillOpacity={0.85} />
           <Txt x={X0 + base / 2} y={147} size={26} color={MANIM.surface} weight={700}>
-            {`${numEs(price)} €  ·  100 %`}
+            {`${numEs(price)} €  (100 %)`}
           </Txt>
         </Fade>
         <Fade show={beat >= 1 && beat <= 2 ? true : false} dy={-6}>

@@ -143,6 +143,29 @@ function helpTopics(step: LessonStep, feedback: FeedbackStatus | null): HelpTopi
     });
   }
 
+  if (step.type === "slide" && step.blocks.length > 0) {
+    const resumen: string[] = [];
+    const formulas: string[] = [];
+    for (const block of step.blocks) {
+      if (block.kind === "definition" || block.kind === "warning") resumen.push(block.text);
+      else if (block.kind === "rule") {
+        if (block.text) resumen.push(block.text);
+        if (block.formula) formulas.push(block.formula);
+      } else if (block.kind === "formula") {
+        formulas.push(block.tex);
+      }
+    }
+    if (resumen.length || formulas.length) {
+      topics.push({
+        id: "theory",
+        label: "Resúmeme la idea clave",
+        message: "Quédate con lo esencial de esta pantalla:",
+        detail: resumen.length ? resumen : undefined,
+        math: formulas.length ? formulas : undefined,
+      });
+    }
+  }
+
   if (step.warning) {
     topics.push({
       id: "warning",
@@ -176,12 +199,18 @@ function branchId(path: number[]): string {
 /**
  * Convierte el árbol escrito a mano en nodos. Cada nodo ofrece sus ramas más
  * concretas y, si no basta, pasa a la siguiente hermana (y al final al atasco).
+ * Las ramas que cuelgan de otra ofrecen además volver a la lista de su madre,
+ * para preguntar por otra sin empezar la ayuda de nuevo.
  */
 function branchNodes(
   branches: HelpBranch[],
   parent: number[],
   fallbackNext: string,
+  madre?: HelpBranch,
 ): HelpNode[] {
+  const otra: HelpOption[] = madre
+    ? [{ id: "other", label: madre.otherLabel ?? "Preguntar otra cosa", next: branchId(parent) }]
+    : [];
   return branches.flatMap((branch, index) => {
     const path = [...parent, index];
     const sibling = branches[index + 1] ? branchId([...parent, index + 1]) : fallbackNext;
@@ -199,10 +228,11 @@ function branchNodes(
           next: branchId([...path, childIndex]),
         })),
         { id: "got-it", label: "Ahora sí, sigo", next: null },
+        ...otra,
         { id: "more", label: "Sigo sin verlo", next: sibling },
       ],
     };
-    return [node, ...branchNodes(children, path, sibling)];
+    return [node, ...branchNodes(children, path, sibling, branch)];
   });
 }
 

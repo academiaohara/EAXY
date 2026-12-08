@@ -84,7 +84,7 @@ export function Dt1Workshop({
     >
       <div className="overflow-hidden rounded-xl bg-slate-50 text-slate-900 shadow-xl">
         <div className="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-3 text-xs font-semibold tracking-wide">
-          <span>EAXY / ESTUDIO TÉCNICO</span>
+          <span>OHARA / ESTUDIO TÉCNICO</span>
           <span>{isPlan ? "PLANO DE FABRICACIÓN" : "MESA DE GEOMETRÍA"}</span>
         </div>
         <svg

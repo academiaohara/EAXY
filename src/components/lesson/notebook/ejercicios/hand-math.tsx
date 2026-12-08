@@ -1,0 +1,836 @@
+"use client";
+
+import katex from "katex";
+import { Fragment, useMemo, useState, type ReactNode } from "react";
+
+/**
+ * Cuentas de la pizarra con todos los signos «a mano». La letra manuscrita
+ * (Caveat) no trae flechas, letras griegas, conjuntos ni signos matemáticos
+ * como ≤, ≈, ≠, ∈, ∉, ∩, ∪, ∞, ⊥, ∘, ±, ∼, ℝ, α, π, Δ, λ, μ, σ, ′, ∗, ∑ o ∫:
+ * los operadores sueltos se sustituyen por `<HandSign>`, □/·/×/÷/| se
+ * reescriben en TeX y cualquier otro símbolo dentro de KaTeX se sustituye por
+ * su glifo SVG manuscrito en `renderHandKatex`.
+ *
+ * `\cancel{…}` tacha en rojo, con una raya diagonal a mano, lo que se va arriba y abajo.
+ * `\paso{texto}` entre dos expresiones dibuja una flecha morada de paso
+ * («de esto sale esto»); al pasar por encima o pulsarla dice qué se ha hecho.
+ */
+
+export type HandSymbol = "implies" | "to" | "iff" | "approx" | "le" | "ge" | "neq" | "in" | "notin";
+
+const COMMANDS: Record<string, HandSymbol> = {
+  Rightarrow: "implies",
+  Longrightarrow: "implies",
+  implies: "implies",
+  rightarrow: "to",
+  to: "to",
+  longrightarrow: "to",
+  Leftrightarrow: "iff",
+  iff: "iff",
+  approx: "approx",
+  le: "le",
+  leq: "le",
+  ge: "ge",
+  geq: "ge",
+  ne: "neq",
+  neq: "neq",
+  in: "in",
+  notin: "notin",
+};
+
+export type HandPiece = { tex: string } | { symbol: HandSymbol } | { step: string };
+
+const DELIMITER_PREFIXES = new Set([
+  "left",
+  "right",
+  "middle",
+  "big",
+  "Big",
+  "bigg",
+  "Bigg",
+  "bigl",
+  "bigr",
+  "Bigl",
+  "Bigr",
+  "biggl",
+  "biggr",
+  "Biggl",
+  "Biggr",
+]);
+
+function readBraced(tex: string, start: number): number {
+  let depth = 0;
+  for (let i = start; i < tex.length; i++) {
+    if (tex[i] === "\\") {
+      i += 1;
+      continue;
+    }
+    if (tex[i] === "{") depth += 1;
+    else if (tex[i] === "}" && --depth === 0) return i + 1;
+  }
+  return tex.length;
+}
+
+/**
+ * Reescribe barras `|`, `\lvert`, `\rvert`, `\vert` y `\mid` a `\text{|}` para
+ * que usen la barra ASCII de Caveat en lugar de `∣` (U+2223), respetando
+ * `\begin{array}{...}`, delimitadores con tamaño (`\left|`, `\big|`), `\|` y
+ * bloques `\text{...}` / `\textrm{...}` ya existentes.
+ */
+function replaceHandBars(tex: string): string {
+  let out = "";
+  for (let i = 0; i < tex.length; i++) {
+    const ch = tex[i]!;
+    if (ch === "\\") {
+      const name = /^[a-zA-Z]+/.exec(tex.slice(i + 1))?.[0];
+      if (!name) {
+        out += ch + (tex[i + 1] ?? "");
+        i += 1;
+        continue;
+      }
+      const afterName = i + 1 + name.length;
+
+      if (name === "begin" && tex.slice(afterName).startsWith("{array}")) {
+        let j = afterName + "{array}".length;
+        while (tex[j] === " ") j += 1;
+        if (tex[j] === "{") j = readBraced(tex, j);
+        out += tex.slice(i, j);
+        i = j - 1;
+        continue;
+      }
+
+      if (name === "text" || name === "textrm") {
+        let j = afterName;
+        while (tex[j] === " ") j += 1;
+        if (tex[j] === "{") {
+          j = readBraced(tex, j);
+          out += tex.slice(i, j);
+          i = j - 1;
+          continue;
+        }
+      }
+
+      if (DELIMITER_PREFIXES.has(name)) {
+        let j = afterName;
+        while (tex[j] === " ") j += 1;
+        if (tex[j] === "\\") {
+          const delimName = /^[a-zA-Z]+/.exec(tex.slice(j + 1))?.[0];
+          j += delimName ? 1 + delimName.length : Math.min(2, tex.length - j);
+        } else if (j < tex.length) {
+          j += 1;
+        }
+        out += tex.slice(i, j);
+        i = j - 1;
+        continue;
+      }
+
+      if (name === "mid") {
+        out += String.raw`\mathrel{\text{|}}`;
+        i = afterName - 1;
+        continue;
+      }
+
+      if (name === "lvert" || name === "rvert" || name === "vert") {
+        out += String.raw`\text{|}`;
+        i = afterName - 1;
+        continue;
+      }
+
+      out += `\\${name}`;
+      i = afterName - 1;
+      continue;
+    }
+
+    if (ch === "|") {
+      out += String.raw`\text{|}`;
+      continue;
+    }
+
+    out += ch;
+  }
+  return out;
+}
+
+/** □ como hueco recuadrado, ° de Caveat, ·/×/÷ y barras | con el trazo de la letra manuscrita. */
+export function handTex(tex: string): string {
+  return replaceHandBars(tex)
+    .replace(/\^(?:\{\\circ\}|\\circ(?![a-zA-Z]))/g, String.raw`\text{°}`)
+    .replace(/\\square(?![a-zA-Z])/g, String.raw`\boxed{\phantom{0}}`)
+    .replace(/\\cdot(?![a-zA-Z])/g, String.raw`\mathbin{\text{·}}`)
+    .replace(/\\times(?![a-zA-Z])/g, String.raw`\mathbin{\text{×}}`)
+    .replace(/\\div(?![a-zA-Z])/g, String.raw`\mathbin{\text{÷}}`);
+}
+
+/** Parte la cuenta por los signos sueltos (fuera de llaves) que hay que dibujar a mano. */
+export function splitHandMath(tex: string): HandPiece[] {
+  const pieces: HandPiece[] = [];
+  let depth = 0;
+  let current = "";
+  for (let i = 0; i < tex.length; i++) {
+    const ch = tex[i]!;
+    if (ch === "\\") {
+      const name = /^[a-zA-Z]+/.exec(tex.slice(i + 1))?.[0];
+      if (name === "paso" && depth === 0) {
+        // \paso{explicación}: flecha de paso con su explicación (las llaves son texto, no TeX).
+        let j = i + 1 + name.length;
+        while (tex[j] === " ") j += 1;
+        let note = "";
+        if (tex[j] === "{") {
+          let level = 0;
+          let k = j;
+          for (; k < tex.length; k++) {
+            if (tex[k] === "{") level += 1;
+            if (tex[k] === "}" && --level === 0) break;
+          }
+          note = tex.slice(j + 1, k).trim();
+          j = k + 1;
+        }
+        if (current.trim()) pieces.push({ tex: current });
+        pieces.push({ step: note });
+        current = "";
+        i = j - 1;
+        continue;
+      }
+      if (name) {
+        const symbol = COMMANDS[name];
+        if (symbol && depth === 0) {
+          if (current.trim()) pieces.push({ tex: current });
+          pieces.push({ symbol });
+          current = "";
+        } else current += `\\${name}`;
+        i += name.length;
+        continue;
+      }
+      current += ch + (tex[i + 1] ?? "");
+      i += 1;
+      continue;
+    }
+    if (ch === "{") depth += 1;
+    if (ch === "}") depth -= 1;
+    current += ch;
+  }
+  if (current.trim()) pieces.push({ tex: current });
+  return pieces.map((piece) => ("tex" in piece ? { tex: handTex(piece.tex) } : piece));
+}
+
+const HAND_STROKE = 1.7;
+
+const SHAPES: Record<HandSymbol, { w: number; d: string; label: string }> = {
+  implies: {
+    w: 32,
+    d: "M2.5,7.9 Q14,7.1 25,7.5 M2.5,13.1 Q14,12.4 25,12.8 M21,4 Q25.2,7.1 29.2,10.2 Q25.2,13.2 20.6,16.4",
+    label: "implica",
+  },
+  to: {
+    w: 30,
+    d: "M2.5,11.6 Q14.5,10.1 26.8,9.8 M20.8,5.8 Q24.2,8.1 27.3,9.7 M27.2,9.8 Q23.8,12.1 20.4,14.9",
+    label: "da",
+  },
+  iff: {
+    w: 38,
+    d: "M8.2,7.9 Q19,7.1 29.8,7.5 M8.2,13.1 Q19,12.4 29.8,12.8 M11.4,4 Q7.1,7.1 3.2,10.2 Q7.1,13.2 11.6,16.4 M26.6,4 Q30.9,7.1 34.8,10.2 Q30.9,13.2 26.4,16.4",
+    label: "equivale a",
+  },
+  approx: { w: 26, d: "M3,8 Q7.5,3.6 12.5,7.6 T23,7.2 M3,14.2 Q7.5,9.8 12.5,13.8 T23,13.4", label: "aproximadamente" },
+  le: { w: 22, d: "M18.5,2.8 L4,8.6 L18.5,13.6 M4,17.6 Q11,17 18.5,17.3", label: "menor o igual que" },
+  ge: { w: 22, d: "M3.5,2.8 L18,8.6 L3.5,13.6 M3.5,17.3 Q11,17 18,17.6", label: "mayor o igual que" },
+  neq: { w: 24, d: "M3,7.6 Q12,7 21,7.4 M3,13.4 Q12,12.9 21,13.2 M15.5,2.5 Q12.4,10 8.6,18", label: "distinto de" },
+  in: {
+    w: 20,
+    d: "M16.5,4.2 C10,3.6 3.8,5.8 3.6,10.3 C3.4,15.2 9.5,16.9 16.2,16.2 M4.2,10.3 Q10,9.7 15.5,10.1",
+    label: "pertenece a",
+  },
+  notin: {
+    w: 22,
+    d: "M17.5,4.2 C11,3.6 4.8,5.8 4.6,10.3 C4.4,15.2 10.5,16.9 17.2,16.2 M5.2,10.3 Q11,9.7 16.5,10.1 M15.2,2.2 Q11.2,10.2 6.8,18.2",
+    label: "no pertenece a",
+  },
+};
+
+type InlineGlyph = { name: string; w: number; h: number; va: number; d: string };
+
+const INLINE_GLYPHS: Record<string, InlineGlyph> = {
+  "∩": { name: "cap", w: 18, h: 0.78, va: -0.08, d: "M3.2,16.4 L3.8,9.2 C4.2,4.4 13.8,4.2 14.4,9.2 L14.8,16.2" },
+  "∪": { name: "cup", w: 18, h: 0.78, va: -0.08, d: "M3.2,4.2 L3.8,11.2 C4.3,16.2 13.7,16.4 14.4,11.2 L14.8,4.0" },
+  "∞": {
+    name: "infty",
+    w: 28,
+    h: 0.68,
+    va: -0.06,
+    d: "M14,10.2 C10.8,5.2 4.2,5.0 3.6,10.0 C3.2,14.8 9.8,15.2 14,10.2 C17.8,5.4 24.4,5.0 24.6,9.8 C24.8,14.8 18.2,15.0 14,10.2",
+  },
+  "⊥": { name: "perp", w: 18, h: 0.84, va: -0.06, d: "M9.4,3.2 Q9,9.6 8.8,16.4 M2.5,16.6 Q9,16.1 15.6,16.5" },
+  "∘": {
+    name: "circ",
+    w: 14,
+    h: 0.56,
+    va: 0.04,
+    d: "M7.4,5.2 C4.0,5.0 3.2,10.8 5.2,13.4 C7.4,15.6 11.4,13.6 11.2,9.4 C11.0,6.2 9.2,5.3 7.4,5.2",
+  },
+  "±": {
+    name: "pm",
+    w: 18,
+    h: 0.88,
+    va: -0.1,
+    d: "M9.3,3.2 Q9,7.6 8.8,12.0 M3.4,7.8 Q9,7.3 14.8,7.6 M3.4,15.8 Q9,15.2 14.8,15.6",
+  },
+  "∼": { name: "sim", w: 24, h: 0.62, va: 0.02, d: "M2.5,11.4 Q7.2,5.4 12.0,10.2 T21.6,9.4" },
+  "′": { name: "prime", w: 8, h: 0.72, va: 0.05, d: "M5.4,3.2 Q4.2,8.4 2.8,13.4" },
+  "∗": { name: "ast", w: 16, h: 0.72, va: 0.02, d: "M8.2,3.4 L7.8,16.6 M2.8,6.8 L13.2,13.2 M13.2,6.8 L2.8,13.2" },
+  "∑": { name: "sum", w: 18, h: 1.45, va: -0.35, d: "M15.4,3.4 Q9.4,2.8 3.0,3.2 L10.2,10.0 L2.8,16.8 Q9.6,16.4 15.6,16.8" },
+  "∫": {
+    name: "int",
+    w: 14,
+    h: 1.85,
+    va: -0.45,
+    d: "M11.6,3.0 C9.6,1.8 7.8,3.6 7.4,7.6 L6.2,13.6 C5.8,17.2 4.2,18.4 2.4,17.2",
+  },
+  "⋅": { name: "cdot", w: 8, h: 0.72, va: -0.06, d: "M3.8,10.0 L4.2,10.0" },
+  "α": {
+    name: "alpha",
+    w: 17,
+    h: 0.76,
+    va: -0.08,
+    d: "M15.0,4.6 C12.4,11.6 8.0,16.6 4.6,15.8 C1.8,15.0 2.4,7.8 6.8,4.8 C10.6,2.4 11.4,10.2 13.0,14.8 Q13.9,16.4 15.6,14.8",
+  },
+  "π": {
+    name: "pi",
+    w: 19,
+    h: 0.76,
+    va: -0.08,
+    d: "M2.6,6.4 Q10.6,4.2 17.8,4.8 M7.8,5.8 Q6.4,11.2 4.4,16.4 M13.6,5.2 Q12.2,11.4 13.0,15.2 Q13.8,16.6 15.6,15.0",
+  },
+  "Δ": {
+    name: "Delta",
+    w: 19,
+    h: 0.94,
+    va: -0.06,
+    d: "M11.8,2.4 Q7.0,9.8 2.4,16.8 Q9.6,16.2 16.4,16.2 Q14.2,9.2 11.8,2.4",
+  },
+  "λ": {
+    name: "lambda",
+    w: 16,
+    h: 0.98,
+    va: -0.06,
+    d: "M5.6,3.0 Q8.4,2.4 9.6,7.0 L13.4,16.4 M9.4,8.6 Q6.2,12.8 2.6,16.8",
+  },
+  "μ": {
+    name: "mu",
+    w: 17,
+    h: 0.9,
+    va: -0.24,
+    d: "M6.6,4.2 Q4.6,11.2 2.4,18.4 M5.4,9.8 C5.0,13.6 9.4,14.2 12.6,9.0 M13.8,4.6 Q12.2,10.2 12.6,13.2 Q13.2,14.4 15.2,13.2",
+  },
+  "σ": {
+    name: "sigma",
+    w: 17,
+    h: 0.76,
+    va: -0.08,
+    d: "M15.8,4.6 Q11.8,4.0 8.8,4.6 C4.4,5.4 2.4,11.4 4.4,15.0 C6.4,17.4 11.0,15.6 11.8,10.4 C12.4,7.4 11.0,5.2 8.8,4.6",
+  },
+  // Máquinas Eléctricas (University): tensiones de cortocircuito, ángulos, rendimiento, ohmios y paralelo.
+  "ε": {
+    name: "epsilon",
+    w: 16,
+    h: 0.76,
+    va: -0.08,
+    d: "M14.0,5.4 C10.6,3.6 4.8,4.4 5.0,7.8 C5.2,9.6 7.8,10.0 10.2,10.0 M10.2,10.0 C6.4,10.0 3.4,11.6 3.8,14.0 C4.4,16.8 10.4,16.8 14.0,14.6",
+  },
+  "φ": {
+    name: "phi",
+    w: 18,
+    h: 1.0,
+    va: -0.26,
+    d: "M5.2,6.2 C1.8,9.6 3.4,15.6 9.6,15.4 C15.0,15.2 16.6,8.4 13.0,5.6 C10.8,4.0 9.0,8.2 8.6,12.0 Q8.0,16.6 7.0,20.4",
+  },
+  "η": {
+    name: "eta",
+    w: 16,
+    h: 1.0,
+    va: -0.26,
+    d: "M2.8,6.4 Q4.0,4.2 5.0,6.2 L4.0,15.8 M4.6,10.2 C6.4,4.6 12.8,3.2 13.0,8.0 Q12.8,14.0 12.0,20.0",
+  },
+  "Ω": {
+    name: "Omega",
+    w: 20,
+    h: 0.94,
+    va: -0.06,
+    d: "M3.8,16.6 L7.6,16.6 Q3.2,13.0 3.6,8.6 C4.2,3.4 15.4,3.0 15.8,8.6 Q16.2,13.0 11.8,16.6 L15.6,16.6",
+  },
+  "δ": {
+    name: "delta",
+    w: 16,
+    h: 0.98,
+    va: -0.06,
+    d: "M12.8,3.4 C10.4,1.8 5.6,2.4 6.2,5.0 C6.8,7.4 12.8,8.0 13.0,12.2 C13.2,15.6 9.6,17.2 6.6,16.4 C3.2,15.4 3.0,10.4 6.6,8.6 Q8.0,7.8 9.4,7.6",
+  },
+  "Φ": {
+    // Óvalo a mano, algo inclinado y sin cerrar del todo, cruzado por un palo que sobresale arriba y abajo.
+    name: "Phi",
+    w: 16,
+    h: 0.98,
+    va: -0.06,
+    d: "M8.9,1.6 Q8.4,9.8 7.6,18.4 M9.6,5.6 C4.2,5.0 1.4,8.8 2.2,11.8 C3.0,14.6 7.8,14.6 10.8,13.0 C14.2,11.0 14.4,6.6 10.6,5.6 Q9.4,5.3 8.2,5.5",
+  },
+  "ω": {
+    name: "omega",
+    w: 19,
+    h: 0.76,
+    va: -0.08,
+    d: "M5.2,5.0 C2.0,8.4 2.6,16.0 6.4,15.8 C8.8,15.6 9.4,12.6 9.6,9.6 C9.8,12.6 10.6,15.8 13.0,15.8 C16.8,15.6 17.2,8.0 14.0,5.0",
+  },
+  "θ": {
+    name: "theta",
+    w: 15,
+    h: 0.98,
+    va: -0.06,
+    d: "M8.0,2.4 C3.2,2.8 2.6,16.6 7.6,16.8 C12.8,16.8 12.8,2.4 8.0,2.4 M3.6,9.6 Q7.8,9.4 11.8,9.4",
+  },
+  "∥": { name: "parallel", w: 19, h: 0.94, va: -0.12, d: "M7.0,2.6 Q6.8,10.0 6.6,17.6 M12.6,2.6 Q12.4,10.0 12.2,17.6" },
+  "→": { name: "to", w: SHAPES.to.w, h: 0.92, va: -0.14, d: SHAPES.to.d },
+  "⇒": { name: "implies", w: SHAPES.implies.w, h: 0.92, va: -0.14, d: SHAPES.implies.d },
+  "⇔": { name: "iff", w: SHAPES.iff.w, h: 0.92, va: -0.14, d: SHAPES.iff.d },
+  "⟺": { name: "iff", w: SHAPES.iff.w, h: 0.92, va: -0.14, d: SHAPES.iff.d },
+  "≈": { name: "approx", w: SHAPES.approx.w, h: 0.86, va: -0.12, d: SHAPES.approx.d },
+  "≤": { name: "le", w: SHAPES.le.w, h: 0.9, va: -0.14, d: SHAPES.le.d },
+  "≥": { name: "ge", w: SHAPES.ge.w, h: 0.9, va: -0.14, d: SHAPES.ge.d },
+  "≠": { name: "neq", w: SHAPES.neq.w, h: 0.88, va: -0.12, d: SHAPES.neq.d },
+  "∈": { name: "in", w: SHAPES.in.w, h: 0.88, va: -0.12, d: SHAPES.in.d },
+  "∉": { name: "notin", w: SHAPES.notin.w, h: 0.88, va: -0.12, d: SHAPES.notin.d },
+  "ˉ": { name: "bar", w: 18, h: 0.48, va: 0.32, d: "M1.8,13.4 Q9.4,8.6 16.4,8.2" },
+  "√": {
+    name: "sqrt-inline",
+    w: 21,
+    h: 0.98,
+    va: -0.14,
+    d: "M1.6,12.2 Q4.2,9.8 5.6,11.6 Q7.0,14.8 8.0,17.6 Q11.8,8.4 16.4,2.6 Q17.8,2.2 19.6,2.4",
+  },
+};
+
+const MATHBB_GLYPHS: Record<string, InlineGlyph> = {
+  R: {
+    name: "mathbb-R",
+    w: 22,
+    h: 0.94,
+    va: -0.06,
+    d: "M5.0,3.2 Q4.2,10.0 3.6,16.8 M8.2,3.4 Q7.4,10.0 6.8,16.8 M4.8,3.4 C11.4,2.8 16.2,4.4 15.8,7.8 C15.4,10.6 11.2,11.2 7.6,10.8 M10.6,10.9 Q13.4,13.8 17.4,16.8",
+  },
+  N: {
+    name: "mathbb-N",
+    w: 22,
+    h: 0.94,
+    va: -0.06,
+    d: "M4.2,16.8 L5.6,3.4 L14.4,16.4 L16.0,3.2 M7.6,4.0 L16.2,16.0",
+  },
+  Z: {
+    name: "mathbb-Z",
+    w: 20,
+    h: 0.94,
+    va: -0.06,
+    d: "M4.2,3.8 Q10.4,3.2 16.4,3.6 L4.2,16.4 Q10.4,16.0 16.6,16.4 M13.4,4.0 L6.8,16.0",
+  },
+  Q: {
+    name: "mathbb-Q",
+    w: 22,
+    h: 0.94,
+    va: -0.06,
+    d: "M11.6,3.4 C5.4,3.4 3.2,9.2 4.4,13.6 C5.8,17.4 12.2,17.6 15.6,14.2 C18.4,11.2 17.4,3.6 11.6,3.4 M7.8,5.2 Q6.6,10.2 7.8,15.2 M12.2,12.6 Q15.2,15.2 18.2,17.4",
+  },
+  I: {
+    name: "mathbb-I",
+    w: 14,
+    h: 0.94,
+    va: -0.06,
+    d: "M3.2,3.6 Q7.0,3.2 10.8,3.6 M5.6,3.6 Q5.4,10.0 5.2,16.4 M8.6,3.6 Q8.4,10.0 8.2,16.4 M3.0,16.6 Q7.0,16.2 11.0,16.6",
+  },
+};
+
+const UNICODE_MATHBB: Record<string, keyof typeof MATHBB_GLYPHS> = {
+  "ℝ": "R",
+  "ℕ": "N",
+  "ℤ": "Z",
+  "ℚ": "Q",
+  "𝕀": "I",
+};
+
+const SUPERSCRIPT_MAP: Record<string, string> = {
+  "⁰": "0",
+  "¹": "1",
+  "²": "2",
+  "³": "3",
+  "⁴": "4",
+  "⁵": "5",
+  "⁶": "6",
+  "⁷": "7",
+  "⁸": "8",
+  "⁹": "9",
+  "⁻": "-",
+  "⁺": "+",
+  "ⁿ": "n",
+};
+
+const SUBSCRIPT_MAP: Record<string, string> = {
+  "₀": "0",
+  "₁": "1",
+  "₂": "2",
+  "₃": "3",
+  "₄": "4",
+  "₅": "5",
+  "₆": "6",
+  "₇": "7",
+  "₈": "8",
+  "₉": "9",
+  "ₙ": "n",
+};
+
+const DELIM_SHAPES: Record<string, { name: string; vbW: number; d: string }> = {
+  "(": { name: "lparen", vbW: 18, d: "M15.4,1.6 C6.8,10.2 3.8,23.6 6.2,33.2 Q7.4,36.8 11.4,38.6" },
+  ")": { name: "rparen", vbW: 18, d: "M6.8,1.6 C12.8,8.4 13.2,22.4 6.2,33.8 Q4.2,36.8 2.4,38.6" },
+  "[": { name: "lbrack", vbW: 16, d: "M14.4,2.8 Q9.8,2.0 7.2,3.4 Q5.6,19.4 3.4,36.6 Q7.2,37.8 11.8,36.2" },
+  "]": { name: "rbrack", vbW: 16, d: "M4.4,3.4 Q8.4,2.0 12.2,2.8 Q10.2,19.4 8.2,36.6 Q5.4,37.8 1.8,37.0" },
+  "{": {
+    name: "lbrace",
+    vbW: 20,
+    d: "M16.4,2.0 C11.2,1.4 9.6,5.2 9.0,11.6 C8.4,16.2 7.2,18.6 3.0,20.2 C6.8,21.4 7.6,24.8 6.6,30.8 C5.8,36.2 7.4,38.6 12.6,37.6",
+  },
+  "}": {
+    name: "rbrace",
+    vbW: 20,
+    d: "M5.4,2.4 C10.4,1.6 12.0,4.8 11.2,11.2 C10.4,16.0 11.4,18.4 15.8,19.8 C11.6,21.2 10.0,24.6 9.2,30.8 C8.4,36.2 6.8,38.6 2.2,37.8",
+  },
+};
+
+/** Anchura del gancho de la raíz respecto a la de KaTeX. */
+const SQRT_HOOK_SCALE = 0.82;
+
+const FRAC_LINES = [
+  "M1,5.8 C24,4.2 52,6.4 76,4.8 Q88,4.1 99,5.3",
+  "M1,5.1 C28,6.3 56,4.1 80,5.6 Q90,6.1 99,4.8",
+] as const;
+
+const RULE_LINES = ["M1,7.8 Q44,3.4 99,3.6", "M1,7.2 C34,4.2 68,5.6 99,3.2"] as const;
+
+function inlineGlyphSvg(glyph: InlineGlyph): string {
+  const width = ((glyph.w / 20) * glyph.h).toFixed(3);
+  return `<svg class="pz-glyph" data-hand-glyph="${glyph.name}" aria-hidden="true" viewBox="0 0 ${glyph.w} 20" style="height:${glyph.h}em;width:${width}em;vertical-align:${glyph.va}em"><path d="${glyph.d}" fill="none" stroke="currentColor" stroke-width="${HAND_STROKE}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+/** Sustituye en `<span class="katex-html">` los glifos que Caveat no trae, delimitadores grandes, flechas y rayas por trazos SVG manuscritos. */
+function replaceHandGlyphsInHtml(html: string): string {
+  const htmlStart = html.indexOf('<span class="katex-html"');
+  if (htmlStart === -1) return html;
+  const head = html.slice(0, htmlStart);
+  let body = html.slice(htmlStart);
+  body = body.replace(
+    /<span class="([^"]*\bmathbb\b[^"]*)"([^>]*)>([RNZQI])<\/span>/g,
+    (full, cls, attrs, letter: string) => {
+      const glyph = MATHBB_GLYPHS[letter];
+      return glyph ? `<span class="${cls}"${attrs}>${inlineGlyphSvg(glyph)}</span>` : full;
+    },
+  );
+  body = body.replace(/>([^<]+)</g, (full, text: string) => {
+    let out = "";
+    let changed = false;
+    for (const ch of text) {
+      const glyph = INLINE_GLYPHS[ch];
+      if (glyph) {
+        out += inlineGlyphSvg(glyph);
+        changed = true;
+      } else {
+        out += ch;
+      }
+    }
+    return changed ? `>${out}<` : full;
+  });
+  let lineIndex = 0;
+  body = body.replace(/<span class="frac-line"([^>]*)><\/span>/g, (_full, attrs: string) => {
+    const d = FRAC_LINES[lineIndex++ % FRAC_LINES.length]!;
+    return `<span class="frac-line"${attrs}><svg class="pz-frac-line" data-hand-glyph="frac-line" aria-hidden="true" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="currentColor" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>`;
+  });
+  body = body.replace(/<span class="(overline-line|underline-line)"([^>]*)><\/span>/g, (_full, cls: string, attrs: string) => {
+    const kind = cls === "overline-line" ? "overline" : "underline";
+    const d = RULE_LINES[lineIndex++ % RULE_LINES.length]!;
+    return `<span class="${cls}"${attrs}><svg class="pz-rule-line" data-hand-glyph="${kind}" aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="currentColor" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>`;
+  });
+  body = body.replace(/<span class="vertical-separator"([^>]*)><\/span>/g, (_full, attrs: string) => {
+    return `<span class="vertical-separator"${attrs}><svg class="pz-vsep-line" data-hand-glyph="vertical-separator" aria-hidden="true" viewBox="0 0 14 100" preserveAspectRatio="none"><path d="M9.6,1.5 Q7.4,48 4.6,98.5" fill="none" stroke="currentColor" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>`;
+  });
+  // \cancel{…}: lo que se simplifica arriba y abajo, tachado con una raya diagonal a mano, en rojo.
+  body = body.replace(
+    /<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="100%" height="([0-9.]+em)"><line x1="0" y1="100%" x2="100%" y2="0"[^>]*\/><\/svg>/g,
+    (_full, height: string) =>
+      `<svg class="pz-cancel" data-hand-glyph="cancel" aria-hidden="true" width="100%" height="${height}" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M2,96 Q40,62 98,4" fill="none" stroke="currentColor" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`,
+  );
+  body = body.replace(
+    /<span class="katex-overlay"([^>]*)><svg[^>]*viewBox="0 0 471 714"[\s\S]*?<\/svg><\/span>/g,
+    (_full, attrs: string) =>
+      `<span class="katex-overlay"${attrs}><svg class="pz-vec-arrow" data-hand-glyph="vec" aria-hidden="true" viewBox="0 0 24 12" preserveAspectRatio="none"><path d="M1.4,7.0 Q11.6,5.6 21.8,6.0 M16.4,2.2 Q19.4,4.4 22.0,6.0 Q19.0,7.8 16.0,10.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>`,
+  );
+  body = body.replace(
+    /<span class="(hide-tail(?:\s+[^"]*)?)"([^>]*)><svg([^>]*)width="400em"([\s\S]*?)<\/svg><\/span>/g,
+    (_full, cls: string, attrs: string, svgAttrs: string, svgBody: string) => {
+      const isOverArrow = /viewBox="0 0 400000 522"/.test(svgAttrs) || svgBody.includes("M0 241v40h399891");
+      if (isOverArrow) {
+        return `<span class="${cls}"${attrs}><svg class="pz-overarrow-shaft" data-hand-glyph="overrightarrow" aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M1,8.2 Q36,5.2 98,4.0" fill="none" stroke="currentColor" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><svg class="pz-overarrow-head" aria-hidden="true" viewBox="0 0 14 14" preserveAspectRatio="xMaxYMid meet"><path d="M3.2,1.6 Q7.4,3.8 11.8,5.2 M11.6,5.4 Q7.2,8.0 2.6,11.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>`;
+      }
+      // El gancho, algo más estrecho que el de KaTeX: el radicando se arrima al palo (más abajo, su `padding-left`).
+      const minW = parseFloat(/min-width:\s*([0-9.]+)em/.exec(attrs)?.[1] ?? "0.853");
+      const hookW = `${(minW * SQRT_HOOK_SCALE).toFixed(3)}em`;
+      return `<span class="${cls}"${attrs}><svg class="pz-sqrt-hook" data-hand-glyph="sqrt" aria-hidden="true" viewBox="0 0 18 24" preserveAspectRatio="none" style="width:${hookW}"><path d="M1.0,15.2 Q3.6,11.8 5.2,13.6 Q7.0,18.2 8.2,23.2 Q12.6,11.2 18,1.0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><svg class="pz-sqrt-bar" aria-hidden="true" viewBox="0 0 100 12" preserveAspectRatio="none" style="left:${hookW};width:calc(100% - ${hookW})"><path d="M0,4.2 Q42,1.8 97.5,2.6 Q99.2,3.4 98.4,5.4" fill="none" stroke="currentColor" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>`;
+    },
+  );
+  // Radicando: más pegado al gancho y con sitio a la derecha para que la raya le pase por encima entero.
+  body = body.replace(
+    /(<span class="svg-align"[^>]*><span class="pstrut"[^>]*><\/span><span class="mord" style="padding-left:)([0-9.]+)em;/g,
+    (_full, pre: string, pad: string) =>
+      `${pre}${(parseFloat(pad) * SQRT_HOOK_SCALE + 0.03).toFixed(3)}em;padding-right:0.14em;`,
+  );
+  body = body.replace(
+    /<span class="delimsizing (size[1-4])"([^>]*)>([()\[\]{}])<\/span>/g,
+    (full, size: string, attrs: string, ch: string) => {
+      const shape = DELIM_SHAPES[ch];
+      if (!shape) return full;
+      return `<span class="delimsizing ${size}"${attrs}><svg class="pz-delim pz-delim-${size}" data-hand-glyph="delim-${shape.name}" aria-hidden="true" viewBox="0 0 ${shape.vbW} 40" preserveAspectRatio="none"><path d="${shape.d}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span>`;
+    },
+  );
+  body = body.replace(
+    /<svg([^>]*?)viewBox="0 0 (333|875) (\d+)"([^>]*)>([\s\S]*?)<\/svg>/g,
+    (_full, pre: string, vbW: string, _vbH: string, post: string, inner: string) => {
+      const attrs = `${pre} ${post}`;
+      const width = /\bwidth="([^"]+)"/.exec(attrs)?.[1] ?? (vbW === "333" ? "0.333em" : "0.875em");
+      const height = /\bheight="([^"]+)"/.exec(attrs)?.[1] ?? "2.4em";
+      if (vbW === "333") {
+        return `<svg class="pz-delim-svg" data-hand-glyph="delim-bar" aria-hidden="true" width="${width}" height="${height}" viewBox="0 0 14 100" preserveAspectRatio="none"><path d="M9.8,1.5 Q7.2,48 4.4,98.5" fill="none" stroke="currentColor" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+      }
+      const isLeft = inner.includes("M863");
+      const name = isLeft ? "delim-lparen" : "delim-rparen";
+      const d = isLeft
+        ? "M21.4,1.6 C9.4,22 4.2,64 8.6,86 Q10.8,95 16.4,98.6"
+        : "M8.6,1.6 C18.2,18 19.6,58 10.8,84 Q7.4,93 3.2,98.6";
+      return `<svg class="pz-delim-svg" data-hand-glyph="${name}" aria-hidden="true" width="${width}" height="${height}" viewBox="0 0 24 100" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+    },
+  );
+  return head + body;
+}
+
+/** Renderiza TeX con KaTeX sustituyendo todos los símbolos ausentes en Caveat por trazos a mano. */
+export function renderHandKatex(tex: string): string {
+  try {
+    const raw = katex.renderToString(tex, {
+      displayMode: true,
+      throwOnError: false,
+      strict: "ignore",
+    });
+    return replaceHandGlyphsInHtml(raw);
+  } catch {
+    return tex;
+  }
+}
+
+function HandKatex({ tex }: { tex: string }) {
+  const html = useMemo(() => renderHandKatex(tex), [tex]);
+  return (
+    <div
+      className="math-display py-1 text-center"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+}
+
+/** Signo dibujado a mano, del color y tamaño de la cuenta. */
+export function HandSign({ symbol }: { symbol: HandSymbol }) {
+  const shape = SHAPES[symbol];
+  return (
+    <svg
+      className="pz-sign"
+      viewBox={`0 0 ${shape.w} 20`}
+      style={{ width: `${(shape.w / 20) * 0.95}em` }}
+      role="img"
+      aria-label={shape.label}
+      data-symbol={symbol}
+    >
+      <path d={shape.d} fill="none" stroke="currentColor" strokeWidth={HAND_STROKE} strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** Flecha de paso: al pasar por encima, enfocarla o pulsarla, explica qué se ha hecho para llegar a lo siguiente. */
+export function StepArrow({ note }: { note: string }) {
+  const [open, setOpen] = useState(false);
+  if (!note) {
+    return (
+      <span className="pz-step" data-testid="step-arrow">
+        <HandSign symbol="to" />
+      </span>
+    );
+  }
+  return (
+    <button
+      type="button"
+      className="pz-step"
+      aria-label={`Paso: ${note}`}
+      aria-expanded={open}
+      onClick={() => setOpen((value) => !value)}
+      onBlur={() => setOpen(false)}
+      data-notebook-interactive="true"
+      data-testid="step-arrow"
+    >
+      <HandSign symbol="to" />
+      <span className="pz-step-note" role="tooltip">
+        {note}
+      </span>
+    </button>
+  );
+}
+
+function handGlyphNode(glyph: InlineGlyph, key: number, label: string): ReactNode {
+  const width = ((glyph.w / 20) * glyph.h).toFixed(3);
+  return (
+    <span key={key} className="pz-hand-char">
+      <svg
+        className="pz-glyph"
+        data-hand-glyph={glyph.name}
+        aria-hidden="true"
+        viewBox={`0 0 ${glyph.w} 20`}
+        style={{ height: `${glyph.h}em`, width: `${width}em`, verticalAlign: `${glyph.va}em` }}
+      >
+        <path
+          d={glyph.d}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={HAND_STROKE}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <span className="sr-only">{label}</span>
+    </span>
+  );
+}
+
+/**
+ * Texto en prosa escrito con letra manuscrita (Caveat): sustituye cualquier
+ * símbolo que Caveat no trae (π, √, ℝ, α, Δ, ≤, ≥, ≈, ∘, ∩…) por su glifo
+ * SVG a mano y convierte superíndices/subíndices Unicode (², ⁻¹, ₀, ₁…) a
+ * `<sup>`/`<sub>` con caracteres de Caveat, conservando el `textContent`.
+ */
+export function HandText({ text }: { text: string }) {
+  const chars = Array.from(text);
+  let hasSpecial = false;
+  for (const ch of chars) {
+    if (INLINE_GLYPHS[ch] || UNICODE_MATHBB[ch] || SUPERSCRIPT_MAP[ch] || SUBSCRIPT_MAP[ch]) {
+      hasSpecial = true;
+      break;
+    }
+  }
+  if (!hasSpecial) return text;
+
+  const nodes: ReactNode[] = [];
+  let buffer = "";
+  let key = 0;
+
+  const flush = () => {
+    if (buffer) {
+      nodes.push(<Fragment key={key++}>{buffer}</Fragment>);
+      buffer = "";
+    }
+  };
+
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i]!;
+    if (SUPERSCRIPT_MAP[ch]) {
+      flush();
+      let mapped = "";
+      while (i < chars.length && SUPERSCRIPT_MAP[chars[i]!]) {
+        mapped += SUPERSCRIPT_MAP[chars[i]!]!;
+        i += 1;
+      }
+      i -= 1;
+      nodes.push(
+        <sup key={key++} className="pz-hand-sup">
+          {mapped}
+        </sup>,
+      );
+      continue;
+    }
+    if (SUBSCRIPT_MAP[ch]) {
+      flush();
+      let mapped = "";
+      while (i < chars.length && SUBSCRIPT_MAP[chars[i]!]) {
+        mapped += SUBSCRIPT_MAP[chars[i]!]!;
+        i += 1;
+      }
+      i -= 1;
+      nodes.push(
+        <sub key={key++} className="pz-hand-sub">
+          {mapped}
+        </sub>,
+      );
+      continue;
+    }
+    const bbKey = UNICODE_MATHBB[ch];
+    const glyph = bbKey ? MATHBB_GLYPHS[bbKey] : INLINE_GLYPHS[ch];
+    if (glyph) {
+      flush();
+      nodes.push(handGlyphNode(glyph, key++, ch));
+      continue;
+    }
+    buffer += ch;
+  }
+  flush();
+  return <>{nodes}</>;
+}
+
+/** Glifo manuscrito dentro de una figura SVG (`<g>`), en coordenadas del dibujo. */
+export function HandSvgGlyph({
+  glyph,
+  x,
+  y,
+  size = 15,
+  color,
+  anchor = "start",
+}: {
+  glyph: "pi" | "alpha";
+  x: number;
+  y: number;
+  size?: number;
+  color: string;
+  anchor?: "start" | "middle" | "end";
+}) {
+  const g = glyph === "pi" ? INLINE_GLYPHS["π"]! : INLINE_GLYPHS["α"]!;
+  const scale = (size * g.h) / 20;
+  const width = g.w * scale;
+  const dx = anchor === "middle" ? -width / 2 : anchor === "end" ? -width : 0;
+  const dy = -(16 + g.va * 20) * scale;
+  return (
+    <g transform={`translate(${(x + dx).toFixed(2)}, ${(y + dy).toFixed(2)}) scale(${scale.toFixed(4)})`} data-hand-glyph={g.name}>
+      <path
+        d={g.d}
+        fill="none"
+        stroke={color}
+        strokeWidth={HAND_STROKE}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </g>
+  );
+}
+
+/** Cuenta de la pizarra: trozos en KaTeX (con letra manuscrita), signos dibujados y flechas de paso. */
+export function HandMath({ tex }: { tex: string }) {
+  return (
+    <div className="pz-math" data-testid="hand-math">
+      {splitHandMath(tex).map((piece, index) =>
+        "tex" in piece ? (
+          <HandKatex key={index} tex={piece.tex} />
+        ) : "step" in piece ? (
+          <StepArrow key={index} note={piece.step} />
+        ) : (
+          <HandSign key={index} symbol={piece.symbol} />
+        ),
+      )}
+    </div>
+  );
+}

@@ -6,6 +6,8 @@ import { MathRenderer } from "@/components/lesson/MathRenderer";
 import { useRegisterLessonStepControl } from "@/components/lesson/LessonStepControlContext";
 import { PracticeShell } from "@/components/lesson/steps/PracticeShell";
 import { FractionFigure } from "@/components/lesson/visuals/FractionFigure";
+import { FractionPuzzleFigure } from "@/components/lesson/visuals/FractionPuzzleFigure";
+import { sumPuzzleArea } from "@/lib/lesson/fraction-puzzles";
 import {
   describeMarkedFraction,
   FRACTION_PARTS_MAX,
@@ -30,6 +32,7 @@ const UNIT_NAME: Record<FractionPickStep["shape"], string> = {
   circle: "la tarta",
   grid: "la cuadrícula",
   set: "el grupo",
+  puzzle: "la figura",
 };
 
 export function FractionPick({
@@ -93,8 +96,16 @@ export function FractionPick({
 
   useRegisterLessonStepControl(control);
 
-  const readoutTex =
-    step.shape === "set"
+  const puzzleId = step.shape === "puzzle" ? step.puzzle : undefined;
+  const puzzleArea = useMemo(
+    () => (puzzleId ? sumPuzzleArea(puzzleId, marked) : null),
+    [marked, puzzleId],
+  );
+  const readoutTex = puzzleArea
+    ? puzzleArea.denominator === 1
+      ? String(puzzleArea.numerator)
+      : `\\dfrac{${puzzleArea.numerator}}{${puzzleArea.denominator}}`
+    : step.shape === "set"
       ? `\\dfrac{${reading.numerator}}{${parts * wholes}}`
       : `\\dfrac{${reading.numerator}}{${reading.denominator}}`;
 
@@ -136,19 +147,31 @@ export function FractionPick({
         </div>
       ) : null}
 
-      <FractionFigure
-        shape={step.shape}
-        parts={parts}
-        wholes={wholes}
-        marked={marked}
-        onToggle={toggle}
-        disabled={locked}
-        columns={step.columns}
-        itemLabel={step.itemLabel}
-        labels={step.adjustableParts ? undefined : step.labels}
-        tone={checked ? (isCorrect ? "emerald" : "amber") : "cobalt"}
-        status={checked ? (isCorrect ? "correct" : "incorrect") : null}
-      />
+      {puzzleId ? (
+        <FractionPuzzleFigure
+          puzzleId={puzzleId}
+          marked={marked}
+          onToggle={toggle}
+          onReset={() => setMarked(Array(parts).fill(false))}
+          disabled={locked}
+          showWeights={checked}
+          status={checked ? (isCorrect ? "correct" : "incorrect") : null}
+        />
+      ) : (
+        <FractionFigure
+          shape={step.shape === "puzzle" ? "grid" : step.shape}
+          parts={parts}
+          wholes={wholes}
+          marked={marked}
+          onToggle={toggle}
+          disabled={locked}
+          columns={step.columns}
+          itemLabel={step.itemLabel}
+          labels={step.adjustableParts ? undefined : step.labels}
+          tone={checked ? (isCorrect ? "emerald" : "amber") : "cobalt"}
+          status={checked ? (isCorrect ? "correct" : "incorrect") : null}
+        />
+      )}
 
       {checked ? (
         <div className="flex flex-wrap items-center justify-center gap-4">

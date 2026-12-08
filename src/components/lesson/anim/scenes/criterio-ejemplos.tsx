@@ -89,7 +89,7 @@ function checkFor(n: number, d: number): Check {
         ...marksOf(indices(0, Math.max(0, len - 2)), MANIM.blue),
         ...marksOf(indices(Math.max(0, len - 2), len), MANIM.yellow),
       },
-      work: `${digits.join("+")} = ${total}  ·  ${shown}`,
+      work: `${digits.join("+")} = ${total}  →  ${shown}`,
       reading: `${by3 ? "3 ✓" : "3 ✗"}  ${by4 ? "4 ✓" : "4 ✗"}`,
       ok,
       caption: `Con el $3$: $${digits.join(" + ")} = ${total}$, ${by3 ? "múltiplo de $3$" : "no múltiplo de $3$"}. Con el $4$: $${shown}$, ${by4 ? "múltiplo de $4$" : "no múltiplo de $4$"}. ${head}`,

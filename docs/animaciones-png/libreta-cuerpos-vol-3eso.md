@@ -1,0 +1,12 @@
+# libreta-cuerpos-vol-3eso — Matemáticas 3.º ESO · 10 Cuerpos geométricos (lecciones 6–9)
+
+Estilo: **garabato de apuntes de estudiante en libreta** (referencia `docs/animaciones-png/referencia-libreta-garabato.png`; contornos negros ligeramente irregulares y naturales, coloreado mediante rayados imperfectos con lápices/bolígrafos de color, formas simples sin realismo ni 3D, sin textos/cifras/marcos/cuadrículas, fondo 100 % transparente incluyendo espacios vacíos interiores procesado con `--mode=ink`, sin parecer pegatina ni libro comercial). Ver detalles en `docs/animaciones-png/README.md`.
+
+Las lecciones `n3e-62`, `n3e-63` y `n3e-65` usan `<Sketch>` en objetos cotidianos para situar la capacidad de un depósito cilíndrico, un embudo cónico (tronco de cono), el globo terráqueo y una brújula de orientación antes de trabajar fórmulas, semejanza, coordenadas y husos horarios en SVG.
+
+| Archivo (`public/lesson/notebook/cuerpos-vol-3eso/…`) | Estado | Proporción | Generar a | Entregar a | Se ve a | Contenido | Notas de estilo |
+|---|---|---|---|---|---|---|---|
+| `deposito-cilindrico.png` | pendiente | 1 : 1 | 1024 × 1024 | 256 × 256 | 76–92 px | Un depósito cilíndrico vertical sencillo con tapa superior y pequeño grifo lateral en la parte baja. Sin números, etiquetas ni marcas. | Garabato con contorno negro irregular de bolígrafo, rayado azul suave en un costado y centro despejado transparente. |
+| `embudo-conico.png` | pendiente | 3 : 4 | 768 × 1024 | 216 × 288 | 72–86 px de alto | Un embudo cónico de laboratorio o cocina visto de frente en perspectiva simple, con boca circular arriba, cuerpo truncado y tubo estrecho abajo. Sin líquidos ni letras. | Contorno negro sencillo de apuntes con rayados suaves color crema/ámbar en un lado y boca hueca transparente. |
+| `bola-mundo.png` | pendiente | 3 : 4 | 768 × 1024 | 216 × 288 | 70–84 px de alto | Una bola del mundo escolar sobre soporte semicircular inclinado y pie sencillo, con siluetas simples de continentes y sin textos. | Garabato con trazos negros naturales, rayados azul claro para mares y verde suave para continentes; soporte rayado en negro. |
+| `brujula-viaje.png` | pendiente | 1 : 1 | 1024 × 1024 | 256 × 256 | 56–64 px | Una brújula circular sencilla vista desde arriba con aguja bi-color (punta roja y cola azul) y esfera limpia sin letras cardinales ni números. | Contorno negro algo tembloroso, aro con rayado amarillo suave y aguja rayada en rojo y azul; fondo interior transparente. |

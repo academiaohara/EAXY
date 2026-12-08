@@ -1,0 +1,229 @@
+/**
+ * Ejercicios resueltos de cada tema (sin React, para usarlo también en el
+ * servidor). La clave es `curso/tema` con los slugs del currículo; el
+ * componente de cada cuaderno se registra en `ExercisesView.tsx`.
+ */
+
+export type ExerciseSetId =
+  | "e1e-naturales"
+  | "e1e-potencias"
+  | "e1e-divisibilidad"
+  | "e1e-enteros"
+  | "e1e-decimales"
+  | "e1e-fracciones"
+  | "e1e-metrico"
+  | "e1e-opfracciones"
+  | "e1e-proporcionalidad"
+  | "e1e-algebra"
+  | "e1e-rectas"
+  | "e1e-figuras"
+  | "e1e-areas"
+  | "e1e-graficas"
+  | "e1e-probabilidad"
+  | "e2e-enteros"
+  | "e2e-sexagesimal"
+  | "e2e-fracciones"
+  | "e2e-proporcionalidad"
+  | "e2e-algebra"
+  | "e2e-ecuaciones"
+  | "e2e-sistemas"
+  | "e2e-pitagoras"
+  | "e2e-cuerpos"
+  | "e2e-volumen"
+  | "e2e-funciones"
+  | "e2e-estadistica"
+  | "e3e-fracciones"
+  | "e3e-potencias"
+  | "e3e-progresiones"
+  | "e3e-algebra"
+  | "e3e-ecuaciones"
+  | "e3e-sistemas"
+  | "e3e-graficas"
+  | "e3e-lineales"
+  | "e3e-metricos"
+  | "e3e-cuerpos"
+  | "e4e-enteros"
+  | "e4e-decimales"
+  | "e4e-reales"
+  | "e4e-aritmeticos"
+  | "e4e-expresiones"
+  | "e4e-ecuaciones"
+  | "e4e-sistemas"
+  | "e4e-funciones"
+  | "e4e-lineales"
+  | "e4e-elementales"
+  | "e4e-semejanza"
+  | "e4e-analitica"
+  | "e4e-estadistica"
+  | "e4e-probabilidad"
+  | "e4b-reales"
+  | "e4b-polinomios"
+  | "e4b-ecuaciones"
+  | "e4b-trigonometria"
+  | "e4b-combinatoria"
+  | "e1b-numeros"
+  | "e1b-algebra"
+  | "e1b-sucesiones"
+  | "e1b-trigonometria"
+  | "e1b-geometria"
+  | "e1b-funciones"
+  | "e1b-limites"
+  | "e1b-derivadas"
+  | "e1b-probabilidad"
+  | "e1b-estadistica"
+  | "e2b-matrices"
+  | "e2b-determinantes"
+  | "e2b-sistemas"
+  | "e2b-vectores"
+  | "e2b-rectasplanos"
+  | "e2b-metrica"
+  | "e2b-limites"
+  | "e2b-derivadas"
+  | "e2b-representacion"
+  | "e2b-integrales"
+  | "e2b-probabilidad"
+  | "e2b-distribuciones"
+  | "e1c-numeros"
+  | "e1c-financiera"
+  | "e1c-derivadas"
+  | "e1c-combinatoria"
+  | "e2c-programacion"
+  | "e2c-estimacion"
+  | "f2e-cientifica"
+  | "f2e-materia"
+  | "f2e-mezclas"
+  | "f2e-estructura";
+
+export type ExerciseSet = {
+  id: ExerciseSetId;
+  /** Número de ejercicios del cuaderno. */
+  count: number;
+};
+
+const SETS: Record<string, ExerciseSet> = {
+  "matematicas-1-eso/numeros-naturales": { id: "e1e-naturales", count: 6 },
+  "matematicas-1-eso/potencias-y-raices": { id: "e1e-potencias", count: 6 },
+  "matematicas-1-eso/divisibilidad": { id: "e1e-divisibilidad", count: 6 },
+  "matematicas-1-eso/numeros-enteros": { id: "e1e-enteros", count: 6 },
+  "matematicas-1-eso/numeros-decimales": { id: "e1e-decimales", count: 6 },
+  "matematicas-1-eso/fracciones": { id: "e1e-fracciones", count: 6 },
+  "matematicas-1-eso/sistema-metrico-decimal": { id: "e1e-metrico", count: 6 },
+  "matematicas-1-eso/operaciones-con-fracciones": { id: "e1e-opfracciones", count: 6 },
+  "matematicas-1-eso/proporcionalidad-y-porcentajes": { id: "e1e-proporcionalidad", count: 6 },
+  "matematicas-1-eso/algebra": { id: "e1e-algebra", count: 6 },
+  "matematicas-1-eso/rectas-y-angulos": { id: "e1e-rectas", count: 6 },
+  "matematicas-1-eso/figuras-geometricas": { id: "e1e-figuras", count: 6 },
+  "matematicas-1-eso/areas-y-perimetros": { id: "e1e-areas", count: 6 },
+  "matematicas-1-eso/tablas-y-graficas": { id: "e1e-graficas", count: 6 },
+  "matematicas-1-eso/probabilidad": { id: "e1e-probabilidad", count: 6 },
+  "matematicas-2-eso/divisibilidad-y-numeros-enteros": { id: "e2e-enteros", count: 6 },
+  "matematicas-2-eso/sistema-decimal-y-sexagesimal": { id: "e2e-sexagesimal", count: 6 },
+  "matematicas-2-eso/las-fracciones": { id: "e2e-fracciones", count: 6 },
+  "matematicas-2-eso/proporcionalidad-y-porcentajes": { id: "e2e-proporcionalidad", count: 6 },
+  "matematicas-2-eso/algebra": { id: "e2e-algebra", count: 6 },
+  "matematicas-2-eso/ecuaciones": { id: "e2e-ecuaciones", count: 6 },
+  "matematicas-2-eso/sistemas-de-ecuaciones": { id: "e2e-sistemas", count: 6 },
+  "matematicas-2-eso/teorema-de-pitagoras-y-semejanza": { id: "e2e-pitagoras", count: 6 },
+  "matematicas-2-eso/cuerpos-geometricos": { id: "e2e-cuerpos", count: 6 },
+  "matematicas-2-eso/medida-del-volumen": { id: "e2e-volumen", count: 6 },
+  "matematicas-2-eso/funciones": { id: "e2e-funciones", count: 6 },
+  "matematicas-2-eso/estadistica": { id: "e2e-estadistica", count: 6 },
+  "matematicas-3-eso/fracciones-y-decimales": { id: "e3e-fracciones", count: 6 },
+  "matematicas-3-eso/potencias-y-raices": { id: "e3e-potencias", count: 6 },
+  "matematicas-3-eso/progresiones": { id: "e3e-progresiones", count: 6 },
+  "matematicas-3-eso/lenguaje-algebraico": { id: "e3e-algebra", count: 6 },
+  "matematicas-3-eso/ecuaciones": { id: "e3e-ecuaciones", count: 6 },
+  "matematicas-3-eso/sistemas-de-ecuaciones": { id: "e3e-sistemas", count: 6 },
+  "matematicas-3-eso/funciones-y-graficas": { id: "e3e-graficas", count: 6 },
+  "matematicas-3-eso/funciones-lineales": { id: "e3e-lineales", count: 6 },
+  "matematicas-3-eso/problemas-metricos-en-el-plano": { id: "e3e-metricos", count: 6 },
+  "matematicas-3-eso/cuerpos-geometricos": { id: "e3e-cuerpos", count: 6 },
+  "matematicas-4-eso/numeros-enteros-y-racionales": { id: "e4e-enteros", count: 6 },
+  "matematicas-4-eso/numeros-decimales": { id: "e4e-decimales", count: 6 },
+  "matematicas-4-eso/numeros-reales": { id: "e4e-reales", count: 6 },
+  "matematicas-4-eso/problemas-aritmeticos": { id: "e4e-aritmeticos", count: 6 },
+  "matematicas-4-eso/expresiones-algebraicas": { id: "e4e-expresiones", count: 6 },
+  "matematicas-4-eso/ecuaciones-e-inecuaciones": { id: "e4e-ecuaciones", count: 6 },
+  "matematicas-4-eso/sistemas-de-ecuaciones": { id: "e4e-sistemas", count: 6 },
+  "matematicas-4-eso/funciones-caracteristicas": { id: "e4e-funciones", count: 6 },
+  "matematicas-4-eso/las-funciones-lineales": { id: "e4e-lineales", count: 6 },
+  "matematicas-4-eso/otras-funciones-elementales": { id: "e4e-elementales", count: 6 },
+  "matematicas-4-eso/la-semejanza-aplicaciones": { id: "e4e-semejanza", count: 6 },
+  "matematicas-4-eso/geometria-analitica": { id: "e4e-analitica", count: 6 },
+  "matematicas-4-eso/estadistica": { id: "e4e-estadistica", count: 6 },
+  "matematicas-4-eso/calculo-de-probabilidades": { id: "e4e-probabilidad", count: 6 },
+  "matematicas-4-eso-b/numeros-reales": { id: "e4b-reales", count: 6 },
+  "matematicas-4-eso-b/polinomios-y-fracciones-algebraicas": { id: "e4b-polinomios", count: 6 },
+  "matematicas-4-eso-b/ecuaciones-inecuaciones-y-sistemas": { id: "e4b-ecuaciones", count: 6 },
+  "matematicas-4-eso-b/trigonometria": { id: "e4b-trigonometria", count: 6 },
+  "matematicas-4-eso-b/combinatoria": { id: "e4b-combinatoria", count: 6 },
+  // Temas de 4.º ESO B iguales a los de 4.º ESO: comparten cuaderno de ejercicios.
+  "matematicas-4-eso-b/funciones-caracteristicas": { id: "e4e-funciones", count: 6 },
+  "matematicas-4-eso-b/funciones-elementales": { id: "e4e-elementales", count: 6 },
+  "matematicas-4-eso-b/la-semejanza-aplicaciones": { id: "e4e-semejanza", count: 6 },
+  "matematicas-4-eso-b/geometria-analitica": { id: "e4e-analitica", count: 6 },
+  "matematicas-4-eso-b/estadistica": { id: "e4e-estadistica", count: 6 },
+  "matematicas-4-eso-b/calculo-de-probabilidades": { id: "e4e-probabilidad", count: 6 },
+  "matematicas-1-bachillerato/numeros-reales-y-complejos": { id: "e1b-numeros", count: 6 },
+  "matematicas-1-bachillerato/algebra": { id: "e1b-algebra", count: 6 },
+  "matematicas-1-bachillerato/sucesiones": { id: "e1b-sucesiones", count: 6 },
+  "matematicas-1-bachillerato/trigonometria": { id: "e1b-trigonometria", count: 6 },
+  "matematicas-1-bachillerato/geometria": { id: "e1b-geometria", count: 6 },
+  "matematicas-1-bachillerato/funciones": { id: "e1b-funciones", count: 6 },
+  "matematicas-1-bachillerato/limites-y-continuidad": { id: "e1b-limites", count: 6 },
+  "matematicas-1-bachillerato/derivadas": { id: "e1b-derivadas", count: 6 },
+  "matematicas-1-bachillerato/probabilidad": { id: "e1b-probabilidad", count: 6 },
+  "matematicas-1-bachillerato/estadistica": { id: "e1b-estadistica", count: 6 },
+  "matematicas-2-bachillerato/matrices": { id: "e2b-matrices", count: 6 },
+  "matematicas-2-bachillerato/determinantes": { id: "e2b-determinantes", count: 6 },
+  "matematicas-2-bachillerato/sistemas-de-ecuaciones": { id: "e2b-sistemas", count: 6 },
+  "matematicas-2-bachillerato/vectores-en-el-espacio": { id: "e2b-vectores", count: 6 },
+  "matematicas-2-bachillerato/rectas-y-planos": { id: "e2b-rectasplanos", count: 6 },
+  "matematicas-2-bachillerato/geometria-metrica": { id: "e2b-metrica", count: 6 },
+  "matematicas-2-bachillerato/limites-y-continuidad": { id: "e2b-limites", count: 6 },
+  "matematicas-2-bachillerato/derivadas": { id: "e2b-derivadas", count: 6 },
+  "matematicas-2-bachillerato/representacion-de-funciones": { id: "e2b-representacion", count: 6 },
+  "matematicas-2-bachillerato/integrales": { id: "e2b-integrales", count: 6 },
+  "matematicas-2-bachillerato/probabilidad-y-combinatoria": { id: "e2b-probabilidad", count: 6 },
+  "matematicas-2-bachillerato/distribuciones-de-probabilidad": { id: "e2b-distribuciones", count: 6 },
+  "matematicas-ccss-1-bachillerato/numeros-reales": { id: "e1c-numeros", count: 6 },
+  "matematicas-ccss-1-bachillerato/matematica-financiera": { id: "e1c-financiera", count: 6 },
+  "matematicas-ccss-1-bachillerato/derivadas": { id: "e1c-derivadas", count: 6 },
+  "matematicas-ccss-1-bachillerato/combinatoria": { id: "e1c-combinatoria", count: 6 },
+  // Temas de 1.º CCSS con el mismo contenido que en 1.º y 2.º de Bachillerato: comparten cuaderno.
+  "matematicas-ccss-1-bachillerato/algebra": { id: "e1b-algebra", count: 6 },
+  "matematicas-ccss-1-bachillerato/funciones": { id: "e1b-funciones", count: 6 },
+  "matematicas-ccss-1-bachillerato/limites-y-continuidad": { id: "e1b-limites", count: 6 },
+  "matematicas-ccss-1-bachillerato/estadistica": { id: "e1b-estadistica", count: 6 },
+  "matematicas-ccss-1-bachillerato/probabilidad": { id: "e1b-probabilidad", count: 6 },
+  "matematicas-ccss-1-bachillerato/distribuciones": { id: "e2b-distribuciones", count: 6 },
+  "matematicas-ccss-2-bachillerato/programacion-lineal": { id: "e2c-programacion", count: 6 },
+  "matematicas-ccss-2-bachillerato/estimacion": { id: "e2c-estimacion", count: 6 },
+  // Temas de 2.º CCSS con el mismo contenido que en 2.º de Bachillerato: comparten cuaderno.
+  "matematicas-ccss-2-bachillerato/matrices": { id: "e2b-matrices", count: 6 },
+  "matematicas-ccss-2-bachillerato/sistemas-de-ecuaciones": { id: "e2b-sistemas", count: 6 },
+  "matematicas-ccss-2-bachillerato/limites-y-continuidad": { id: "e2b-limites", count: 6 },
+  "matematicas-ccss-2-bachillerato/derivadas": { id: "e2b-derivadas", count: 6 },
+  "matematicas-ccss-2-bachillerato/integrales": { id: "e2b-integrales", count: 6 },
+  "matematicas-ccss-2-bachillerato/probabilidad": { id: "e2b-probabilidad", count: 6 },
+  // Física y Química
+  "fisica-2-eso/actividad-cientifica": { id: "f2e-cientifica", count: 6 },
+  "fisica-2-eso/materia-propiedades": { id: "f2e-materia", count: 6 },
+  "fisica-2-eso/sustancias-puras-mezclas": { id: "f2e-mezclas", count: 6 },
+  "fisica-2-eso/estructura-materia": { id: "f2e-estructura", count: 6 },
+};
+
+export function exerciseSetFor(courseSlug: string, moduleSlug: string): ExerciseSet | null {
+  return SETS[`${courseSlug}/${moduleSlug}`] ?? null;
+}
+
+export function exercisesHref(courseSlug: string, moduleSlug: string): string {
+  return `/aprender/curso/${courseSlug}/tema/${moduleSlug}/ejercicios`;
+}
+
+/** Un ejercicio suelto del tema (`numero` desde 1), para abrirlo directamente desde la página del tema. */
+export function exerciseHref(courseSlug: string, moduleSlug: string, numero: number): string {
+  return `${exercisesHref(courseSlug, moduleSlug)}/${numero}`;
+}
+
+export const EXERCISE_SET_KEYS = Object.keys(SETS);

@@ -2,6 +2,7 @@
 
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
+import { MANIM } from "@/components/lesson/anim/palette";
 import { MathRenderer } from "@/components/lesson/MathRenderer";
 
 export const FRACTION_TOOL_MAX_DEN = 8;
@@ -77,43 +78,43 @@ export function FractionProductTool({ initial }: { initial?: number[] }) {
 
   return (
     <div
-      className="rounded-xl border border-[color:var(--stage-border,#3d4f66)] bg-black/25 px-5 py-4"
+      className="rounded-xl border border-[color:var(--stage-border,#3d4f66)] bg-[color:var(--anim-panel,rgba(0,0,0,0.25))] px-5 py-4"
       data-slide-block="tool"
       data-testid="fraction-product-tool"
     >
       <p className="mb-3 text-sm text-[color:var(--stage-muted,#b8c2d0)]">
-        Cambia los numeradores y los denominadores y observa qué zona queda en amarillo.
+        Cambia los numeradores y los denominadores y observa qué zona queda marcada en la esquina.
       </p>
       <div className="flex flex-wrap items-start gap-6">
         <svg viewBox={`-4 -4 ${SIZE + 8} ${SIZE + 8}`} className="w-60 shrink-0" role="img" aria-label={`Cuadrado unidad con ${num} de ${den} partes en la zona solapada`}>
-          <rect x={0} y={0} width={SIZE} height={SIZE} fill="#222f43" stroke="#fff" strokeWidth={3} rx={3} />
-          <rect x={0} y={0} width={a * cw} height={SIZE} fill="#58c4dd" fillOpacity={0.4} />
-          <rect x={0} y={0} width={SIZE} height={c * ch} fill="#83c167" fillOpacity={0.4} />
-          <rect x={0} y={0} width={a * cw} height={c * ch} fill="#ffd866" fillOpacity={0.7} />
+          <rect x={0} y={0} width={SIZE} height={SIZE} fill={MANIM.surface} stroke={MANIM.ink} strokeWidth={3} rx={3} />
+          <rect x={0} y={0} width={a * cw} height={SIZE} fill={MANIM.blue} fillOpacity={0.32} />
+          <rect x={0} y={0} width={SIZE} height={c * ch} fill={MANIM.green} fillOpacity={0.32} />
+          <rect x={0} y={0} width={a * cw} height={c * ch} fill={MANIM.yellow} fillOpacity={0.62} />
           {Array.from({ length: b - 1 }, (_, i) => (
-            <line key={`c${i}`} x1={(i + 1) * cw} x2={(i + 1) * cw} y1={0} y2={SIZE} stroke="#58c4dd" strokeWidth={2} />
+            <line key={`c${i}`} x1={(i + 1) * cw} x2={(i + 1) * cw} y1={0} y2={SIZE} stroke={MANIM.blue} strokeWidth={2} />
           ))}
           {Array.from({ length: d - 1 }, (_, j) => (
-            <line key={`r${j}`} x1={0} x2={SIZE} y1={(j + 1) * ch} y2={(j + 1) * ch} stroke="#83c167" strokeWidth={2} />
+            <line key={`r${j}`} x1={0} x2={SIZE} y1={(j + 1) * ch} y2={(j + 1) * ch} stroke={MANIM.green} strokeWidth={2} />
           ))}
-          <rect x={0} y={0} width={SIZE} height={SIZE} fill="none" stroke="#fff" strokeWidth={3} rx={3} />
+          <rect x={0} y={0} width={SIZE} height={SIZE} fill="none" stroke={MANIM.ink} strokeWidth={3} rx={3} />
         </svg>
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-5">
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <div className="flex flex-col items-center gap-2">
-              <Stepper label="numerador 1" value={a} min={0} max={b} color="#58c4dd" onChange={(n) => set({ a: n })} />
+              <Stepper label="numerador 1" value={a} min={0} max={b} color={MANIM.blue} onChange={(n) => set({ a: n })} />
               <div className="h-0.5 w-full rounded bg-[color:var(--stage-ink,#fff)]" />
-              <Stepper label="denominador 1" value={b} min={1} max={FRACTION_TOOL_MAX_DEN} color="#58c4dd" onChange={(n) => set({ b: n })} />
+              <Stepper label="denominador 1" value={b} min={1} max={FRACTION_TOOL_MAX_DEN} color={MANIM.blue} onChange={(n) => set({ b: n })} />
             </div>
-            <span className="text-2xl text-[color:var(--stage-ink,#fff)]">·</span>
+            <span className="text-2xl font-bold text-[color:var(--stage-ink,#fff)]">·</span>
             <div className="flex flex-col items-center gap-2">
-              <Stepper label="numerador 2" value={c} min={0} max={d} color="#83c167" onChange={(n) => set({ c: n })} />
+              <Stepper label="numerador 2" value={c} min={0} max={d} color={MANIM.green} onChange={(n) => set({ c: n })} />
               <div className="h-0.5 w-full rounded bg-[color:var(--stage-ink,#fff)]" />
-              <Stepper label="denominador 2" value={d} min={1} max={FRACTION_TOOL_MAX_DEN} color="#83c167" onChange={(n) => set({ d: n })} />
+              <Stepper label="denominador 2" value={d} min={1} max={FRACTION_TOOL_MAX_DEN} color={MANIM.green} onChange={(n) => set({ d: n })} />
             </div>
           </div>
-          <div className="text-xl text-[color:var(--stage-ink,#fff)]" data-testid="fraction-tool-result">
-            <MathRenderer text={`$\\dfrac{${a}}{${b}} \\cdot \\dfrac{${c}}{${d}} = \\dfrac{${num}}{${den}}${g > 1 || num === 0 ? ` = ${simple}` : ""}$`} />
+          <div className="text-lg leading-[2.2] text-[color:var(--stage-ink,#fff)]" data-testid="fraction-tool-result">
+            <MathRenderer text={`$\\dfrac{${a}}{${b}} \\cdot \\dfrac{${c}}{${d}} = \\dfrac{${num}}{${den}}$${g > 1 || num === 0 ? ` $= ${simple}$` : ""}`} />
           </div>
         </div>
       </div>

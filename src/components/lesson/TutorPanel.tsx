@@ -159,9 +159,7 @@ export function TutorPanel({
       return;
     }
     const node = listRef.current;
-    if (node) {
-      node.scrollTo({ top: node.scrollHeight, behavior: "smooth" });
-    }
+    node?.scrollTo?.({ top: node.scrollHeight, behavior: "smooth" });
   }, [open, log.length, helpNode?.id]);
 
   if (!open) {
@@ -171,24 +169,15 @@ export function TutorPanel({
   let previousStepId: string | undefined;
 
   return (
-    <>
-      <button
-        type="button"
-        className="fixed inset-0 z-40 cursor-default bg-slate-900/20 lg:hidden"
-        onClick={onClose}
-        aria-label={`Cerrar el panel de ${TUTOR_NICKNAME}`}
-        data-testid="tutor-panel-backdrop"
-      />
-
-      <aside
-        className={cn(
-          "tutor-panel-slide-in fixed inset-y-0 left-0 z-50 flex w-full max-w-[26rem] flex-col text-ink [--stage-border:#cbd5e1] [--stage-ink:#0f172a] [--stage-muted:#475569] [--stage-surface:#ffffff] border-r border-slate-200 bg-gradient-to-b from-white to-slate-50 shadow-xl lg:w-[24rem]",
-        )}
-        role="dialog"
-        aria-modal="false"
-        aria-label={`Mensajes de ${TUTOR_NICKNAME}`}
-        data-testid="tutor-panel"
-      >
+    <aside
+      className={cn(
+        "tutor-panel-slide-in fixed inset-y-0 left-0 z-50 flex w-full max-w-[26rem] flex-col text-ink [--stage-border:#cbd5e1] [--stage-ink:#0f172a] [--stage-muted:#475569] [--stage-surface:#ffffff] border-r border-slate-200 bg-gradient-to-b from-white to-slate-50 shadow-xl lg:w-[24rem]",
+      )}
+      role="dialog"
+      aria-modal="false"
+      aria-label={`Mensajes de ${TUTOR_NICKNAME}`}
+      data-testid="tutor-panel"
+    >
         {/* Tirador a media altura en el borde derecho del panel. */}
         <button
           type="button"
@@ -205,7 +194,7 @@ export function TutorPanel({
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-ink">{TUTOR_NICKNAME}</p>
             <p className="truncate text-xs text-ink-muted">
-              Pulsa un mensaje y te explico lo que quieras
+              Tu tutor de dudas paso a paso
             </p>
           </div>
           <Button
@@ -264,30 +253,86 @@ export function TutorPanel({
         </div>
 
         <footer className="shrink-0 border-t border-slate-200 bg-slate-50/80 px-4 py-3">
-          {helpNode ? (
-            <div className="flex flex-col gap-2" data-testid="tutor-help-options">
-              <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
-                Elige una
-              </p>
-              {helpNode.options.map((option, index) => (
-                <button
-                  key={option.id}
-                  type="button"
-                  onClick={() => onChooseOption(option)}
-                  className={cn(
-                    "lesson-chat-enter rounded-xl border-2 px-4 py-2.5 text-left text-sm font-medium transition-all",
-                    option.next === null
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-900 hover:border-emerald-300"
-                      : "border-slate-200 bg-white text-ink hover:-translate-y-0.5 hover:border-cobalt/40 hover:shadow-sm",
-                  )}
-                  style={{ animationDelay: `${index * 60}ms` }}
-                  data-testid={`tutor-help-option-${option.id}`}
-                >
-                  <MathRenderer text={option.label} />
-                </button>
-              ))}
-            </div>
-          ) : (
+          {helpNode ? (() => {
+            const soloConfirmacion =
+              helpNode.options.length === 2 &&
+              helpNode.options.some((o) => o.id === "got-it") &&
+              helpNode.options.some((o) => o.id === "more");
+            const ramasEspecificas = helpNode.options.filter((o) => o.id !== "got-it" && o.id !== "more");
+            const accionesCierre = helpNode.options.filter((o) => o.id === "got-it" || o.id === "more");
+            const tieneConfirmacion =
+              accionesCierre.length === 2 && ramasEspecificas.length > 0;
+
+            return (
+              <div className="flex flex-col gap-2" data-testid="tutor-help-options">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">
+                  {soloConfirmacion ? "¿Te ha quedado claro?" : "Elige qué quieres ver"}
+                </p>
+
+                {soloConfirmacion ? (
+                  <div className="grid grid-cols-2 gap-2">
+                    {helpNode.options.map((option, index) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => onChooseOption(option)}
+                        className={cn(
+                          "lesson-chat-enter rounded-xl border-2 px-3 py-2.5 text-center text-sm font-semibold transition-all",
+                          option.next === null
+                            ? "border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-400"
+                            : "border-slate-200 bg-white text-ink hover:border-cobalt/45 hover:shadow-sm",
+                        )}
+                        style={{ animationDelay: `${index * 60}ms` }}
+                        data-testid={`tutor-help-option-${option.id}`}
+                      >
+                        <MathRenderer text={option.label} />
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <>
+                    {(tieneConfirmacion ? ramasEspecificas : helpNode.options).map((option, index) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => onChooseOption(option)}
+                        className={cn(
+                          "lesson-chat-enter rounded-xl border-2 px-4 py-2.5 text-left text-sm font-medium transition-all",
+                          option.next === null
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-900 hover:border-emerald-300"
+                            : "border-slate-200 bg-white text-ink hover:-translate-y-0.5 hover:border-cobalt/40 hover:shadow-sm",
+                        )}
+                        style={{ animationDelay: `${index * 60}ms` }}
+                        data-testid={`tutor-help-option-${option.id}`}
+                      >
+                        <MathRenderer text={option.label} />
+                      </button>
+                    ))}
+                    {tieneConfirmacion ? (
+                      <div className="mt-1 grid grid-cols-2 gap-2">
+                        {accionesCierre.map((option) => (
+                          <button
+                            key={option.id}
+                            type="button"
+                            onClick={() => onChooseOption(option)}
+                            className={cn(
+                              "rounded-xl border-2 px-3 py-2 text-center text-xs font-semibold transition-all",
+                              option.next === null
+                                ? "border-emerald-300 bg-emerald-50 text-emerald-900 hover:border-emerald-400"
+                                : "border-slate-200 bg-white text-ink hover:border-cobalt/45",
+                            )}
+                            data-testid={`tutor-help-option-${option.id}`}
+                          >
+                            <MathRenderer text={option.label} />
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
+                  </>
+                )}
+              </div>
+            );
+          })() : (
             <button
               type="button"
               onClick={onStartHelp}
@@ -295,11 +340,10 @@ export function TutorPanel({
               className="w-full rounded-xl bg-cobalt px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt/90 disabled:bg-slate-200 disabled:text-slate-500"
               data-testid="tutor-panel-help-button"
             >
-              {canAskForHelp ? "No entiendo algo" : "Nada que repasar en este paso"}
+              {canAskForHelp ? `Pregúntale una duda a ${TUTOR_NICKNAME}` : "Nada que repasar en este paso"}
             </button>
           )}
         </footer>
       </aside>
-    </>
   );
 }

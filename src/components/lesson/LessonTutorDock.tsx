@@ -19,6 +19,8 @@ type LessonTutorDockProps = {
   solidSpeechBubble?: boolean;
   /** Abre el panel con el historial de mensajes. */
   onOpenPanel: () => void;
+  /** Nombre accesible de la bola, si pulsarla no abre el historial de mensajes. */
+  openLabel?: string;
   /** Avisa de cada frase que el tutor dice, para guardarla en el historial. */
   onSpeak?: (index: number, line: string) => void;
   panelOpen?: boolean;
@@ -146,6 +148,7 @@ export function LessonTutorDock({
   reaction = "idle",
   solidSpeechBubble = false,
   onOpenPanel,
+  openLabel,
   onSpeak,
   panelOpen = false,
   className,
@@ -175,7 +178,8 @@ export function LessonTutorDock({
           onPointerEnter={onPointerEnter}
           onPointerLeave={onPointerLeave}
           className="pointer-events-auto relative shrink-0 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
-          aria-label={`Ver los mensajes de ${TUTOR_NICKNAME}`}
+          aria-label={openLabel ?? `Ver los mensajes de ${TUTOR_NICKNAME}`}
+          title={openLabel}
           aria-expanded={false}
           data-testid="lesson-tutor-button"
           data-hover-reaction={hoverMood ?? undefined}

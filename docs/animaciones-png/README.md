@@ -22,11 +22,30 @@ import { Sprite } from "@/components/lesson/anim/sprite";
 />
 ```
 
+- En los **diagramas de teoría** (`src/components/lesson/anim/diagramas/`) se usa el elemento `img(src, centro, ancho, alto, reserva)`
+  del motor, que hace lo mismo que `<Sprite>`: `reserva` son los elementos vectoriales que se ven mientras falta el PNG.
 - `fallback` es obligatorio: es lo que se ve mientras falta el PNG (y en los tests).
 - El movimiento lo pone el grupo que envuelve al `Sprite` (`<g className="anim-t" style={{ transform }}>`), igual que con las formas.
 - El PNG **no lleva números, letras ni signos**: todo lo que cambia con los parámetros (cantidades, rótulos, colores de grupo) lo
   sigue dibujando la escena encima.
 - Archivos en `public/lesson/anim/<escena>/<nombre>.png`, en minúsculas y con guiones.
+
+### En libretas de Matemáticas (`<Sketch>`)
+
+```tsx
+import { Sketch } from "@/components/lesson/notebook/primitives";
+
+<Sketch
+  src="/lesson/notebook/proporcionalidad-2eso/balon.png"
+  x={90} y={110}
+  w={36}
+  fallback={<circle cx={90} cy={110} r={14} fill="#ecebfc" stroke="#121a3d" strokeWidth={1.8} />}
+/>
+```
+
+- `Sketch` lleva siempre `pointerEvents="none"` para no tapar asas `DraggablePoint` y acepta `opacity` y `rotate`.
+- `fallback` es obligatorio: es la reserva vectorial que se dibuja mientras no exista el PNG.
+- Archivos en `public/lesson/notebook/<tema>/<nombre>.png` y encargos en `docs/animaciones-png/libreta-<tema>.md`.
 
 ## Para Codex: cómo generar
 
@@ -45,6 +64,25 @@ filas con estado `pendiente`, guarda el archivo en la ruta exacta y cambia el es
 - Muchos de estos dibujos se ven **muy pequeños** (el encargo dice a cuántos píxeles): pocas piezas, formas grandes, nada de
   detalle fino que desaparezca al reducir.
 - Las piezas de una misma escena comparten paleta, grosor de contorno y punto de vista.
+
+### Estilo cuaderno (para archivos `libreta-*.md`)
+
+A diferencia de las escenas de diapositivas sobre hoja amarilla (`#fdf3ae`), las libretas de Matemáticas simulan el cuaderno de clase del alumno sobre hoja blanca (`#ffffff`):
+
+- **Referencia visual oficial:** [`docs/animaciones-png/referencia-libreta-garabato.png`](referencia-libreta-garabato.png).
+- **Estilo:** garabato dibujado a mano por un estudiante mientras toma apuntes:
+  - Trazos de bolígrafo ligeramente irregulares y naturales.
+  - Contornos negros, sencillos y reconocibles.
+  - Coloreado mediante rayados imperfectos, como si se hubiera realizado con lápices de colores o bolígrafos.
+  - Estética desenfadada, minimalista y juvenil, sin resultar excesivamente infantil; formas simples, sin detalles innecesarios.
+  - Sin realismo, efectos 3D, degradados ni sombras digitales.
+  - Objeto completamente aislado y centrado, sin textos, títulos, números, fórmulas, explicaciones, marcos, hojas de papel ni cuadrículas.
+  - **Fondo completamente transparente, incluyendo los espacios vacíos del interior del dibujo cuando corresponda** (debe parecer un dibujo realizado directamente sobre la libreta, no una pegatina ni una ilustración de libro comercial).
+- **Prompt base para generar el bruto sobre `#FFFFFF` antes de quitar el fondo:**
+  ```text
+  Genera una ilustración de [OBJETO] para utilizar como recurso gráfico en una plataforma educativa de matemáticas cuya interfaz simula una libreta de clase de un alumno. La ilustración debe parecer un garabato dibujado a mano por un estudiante mientras toma apuntes: trazos de bolígrafo ligeramente irregulares y naturales, contornos negros sencillos y reconocibles, coloreado mediante rayados imperfectos como si se hubiera realizado con lápices de colores o bolígrafos, estética desenfadada, minimalista y juvenil sin resultar excesivamente infantil, formas simples sin detalles innecesarios, sin realismo, efectos 3D, degradados ni sombras digitales. Objeto completamente aislado y centrado sobre fondo blanco puro uniforme (#FFFFFF). No incluyas textos, títulos, números, fórmulas, explicaciones, marcos, hojas de papel ni cuadrículas.
+  ```
+- **Procesado obligatorio con `scripts/notebook-sketch-png.mjs --mode=ink`:** convierte la luminancia blanca en canal alfa con desmezclado para eliminar el fondo exterior y dejar también transparentes los espacios vacíos del interior del dibujo, recortando al margen del 6 % y exportando a las medidas de `Entregar a`. (El modo `--mode=floodfill` queda reservado solo si algún dibujo puntual requiriera conservar blancos opacos interiores.)
 
 ### Tamaños
 

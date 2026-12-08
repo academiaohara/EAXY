@@ -83,6 +83,20 @@ export type BenchSceneName =
   | "poligono-elementos"
   | "apotema-practica"
   | "punto-diedros-practica"
+  | "punto-especiales-practica"
+  | "punto-octantes-practica"
+  | "recta-trazas-practica"
+  | "recta-trazas-2-practica"
+  | "recta-posicion-practica"
+  | "plano-trazas-practica"
+  | "plano-pertenencia-practica"
+  | "plano-lineas-practica"
+  | "perfil-tercera-practica"
+  | "perfil-trazas-practica"
+  | "plano-especiales-practica"
+  | "figura-plana-practica"
+  | "rectas-cortan-practica"
+  | "rectas-cruzan-practica"
   | "estrella-compas"
   | "pentagrama-practica"
   | "tangentes-compas"
@@ -221,6 +235,20 @@ export const BENCH_STEPS: Record<BenchSceneName, number> = {
   "poligono-elementos": 5,
   "apotema-practica": 6,
   "punto-diedros-practica": 4,
+  "punto-especiales-practica": 5,
+  "punto-octantes-practica": 4,
+  "recta-trazas-practica": 2,
+  "recta-trazas-2-practica": 2,
+  "recta-posicion-practica": 1,
+  "plano-trazas-practica": 3,
+  "plano-pertenencia-practica": 2,
+  "plano-lineas-practica": 3,
+  "perfil-tercera-practica": 2,
+  "perfil-trazas-practica": 2,
+  "plano-especiales-practica": 3,
+  "figura-plana-practica": 1,
+  "rectas-cortan-practica": 1,
+  "rectas-cruzan-practica": 1,
   "estrella-compas": 4,
   "pentagrama-practica": 1,
   "tangentes-compas": 5,

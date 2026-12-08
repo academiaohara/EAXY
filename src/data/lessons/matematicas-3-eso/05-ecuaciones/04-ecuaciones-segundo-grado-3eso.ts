@@ -122,20 +122,6 @@ export const ecuacionesSegundoGrado3esoLesson: InteractiveLesson = {
       explanation: "$\\Delta = (-4)^2 - 4 \\cdot 1 \\cdot (-5) = 16 + 20 = 36$.",
     },
     {
-      id: "check-soluciones",
-      type: "fill_in_blank",
-      help: [
-        {
-          label: "Aplica la fórmula",
-          message: "$x = \\frac{4 \\pm 6}{2}$. Calcula el valor con $+$ y el valor con $-$.",
-        },
-      ],
-      title: "Las dos soluciones",
-      question: "Resuelve $x^2 - 4x - 5 = 0$. Escribe las dos soluciones separadas por coma, de menor a mayor (por ejemplo -2,3).",
-      correctAnswers: ["-1,5", "-1, 5", "-1;5", "-1 y 5"],
-      explanation: "$x = \\frac{4 \\pm \\sqrt{36}}{2} = \\frac{4 \\pm 6}{2}$: $x_1 = -1$ y $x_2 = 5$.",
-    },
-    {
       id: "check-numero",
       type: "predict",
       help: [

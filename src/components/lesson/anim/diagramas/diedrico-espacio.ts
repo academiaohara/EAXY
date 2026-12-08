@@ -11,7 +11,14 @@ import {
  */
 
 const AUX: Color = "gris";
-const RES: Color = "amarillo";
+const RES: Color = "rojo";
+
+/** Punto de corte de la recta ab con la recta cd (en el dibujo). */
+const corte = (a: Pt, b: Pt, c: Pt, d: Pt): Pt => {
+  const r = [b[0] - a[0], b[1] - a[1]], s = [d[0] - c[0], d[1] - c[1]];
+  const t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / (r[0] * s[1] - r[1] * s[0]);
+  return [a[0] + r[0] * t, a[1] + r[1] * t];
+};
 
 /** Marca de ángulo recto en `p`, con lados hacia `a` y hacia `b`. */
 const recto = (p: Pt, a: Pt, b: Pt, c: Color = AUX, t = 9): Item => {
@@ -146,7 +153,30 @@ const puntoDiedros = (): Diagrama => {
       { texto: "Al abatir el plano vertical, su mitad **superior** cae sobre el horizontal **posterior** y la **inferior** sobre el horizontal **anterior**. De ahí sale cómo quedan las proyecciones de un punto en cada diedro.", dura: 1, base: vistaPerfil(), items: [...giro(90), ...giro(270), rot(L(-110, 100), "PV superior", C_V, 0, 0, 15), rot(L(-110, -108), "PV inferior", C_V, 0, 0, 15)] },
       { texto: "Cuatro puntos, uno en cada diedro, vistos **de perfil**: $A$ en el primero, $B$ en el segundo, $C$ en el tercero y $D$ en el cuarto. Cada uno tiene una **cota** (distancia al PH) y un **alejamiento** (distancia al PV).", items: perfil() },
       { texto: "Y sus proyecciones en el dibujo. $A$ (1.º): $A''$ encima de la L.T. y $A'$ debajo. $B$ (2.º): las dos **encima**. $C$ (3.º): $C'$ encima y $C''$ debajo, **al revés** que en el primero. $D$ (4.º): las dos **debajo**.", items: dibujo() },
-      { texto: "Regla: encima de la L.T. queda lo que está sobre el PH (cota $+$) en el alzado o detrás del PV (alejamiento $-$) en la planta; debajo, lo contrario. Solo el primer diedro es visto; los puntos de los otros tres son ocultos.", items: [poli([[DX - 60, DY - 130], [DX + DS * 320, DY - 130], [DX + DS * 320, DY], [DX - 60, DY]], C_V, 0.07), poli([[DX - 60, DY], [DX + DS * 320, DY], [DX + DS * 320, DY + 130], [DX - 60, DY + 130]], C_H, 0.07), rot([DX - 20, DY - 112], "PH posterior = PV superior", C_V, 20, 0, 14), rot([DX - 20, DY + 122], "PH anterior = PV inferior", C_H, 20, 0, 14)] },
+      { texto: "Regla: encima de la L.T. queda lo que está sobre el PH (cota $+$) en el alzado o detrás del PV (alejamiento $-$) en la planta; debajo, lo contrario. Solo el primer diedro es visto; los puntos de los otros tres son ocultos.", items: [poli([[DX - 60, DY - 130], [DX + DS * 320, DY - 130], [DX + DS * 320, DY], [DX - 60, DY]], C_V, 0.07), poli([[DX - 60, DY], [DX + DS * 320, DY], [DX + DS * 320, DY + 130], [DX - 60, DY + 130]], C_H, 0.07), rot([DX - 20, DY - 146], "PH posterior = PV superior", C_V, 20, 0, 14), rot([DX - 20, DY + 156], "PH anterior = PV inferior", C_H, 20, 0, 14)] },
+    ],
+  };
+};
+
+
+/* ───────────── Cómo se sitúa un punto: del espacio, a la vista de perfil y a la épura ───────────── */
+
+const metodoPunto = (): Diagrama => {
+  const A: P3 = [130, 80, 90];
+  const C: P3 = [215, -50, -60];
+  const enPerfil = (n: string, [, al, co]: P3): Item[] => [
+    seg(L(al, co), L(0, co), C_H, true, 2.2), seg(L(al, co), L(al, 0), C_V, true, 2.2),
+    pt(L(al, co), n, C_E, al > 0 ? 14 : -14, co > 0 ? -8 : 20),
+    rot(L(al / 2, co), "alejamiento", C_H, 0, -8, 14), rot(L(al, co / 2), "cota", C_V, al > 0 ? 24 : -24, 4, 14),
+  ];
+  const medidas = (p: P3): Item[] => [seg(o(p), v(p), C_V, false, 3.2), seg(o(p), h(p), C_H, false, 3.2)];
+  return {
+    label: "Cómo se sitúan las proyecciones de un punto: espacio, vista de perfil y dibujo",
+    pasos: [
+      { texto: "Un punto $A$ en el espacio, en el **primer diedro**: está sobre el plano horizontal y delante del vertical. Sus proyecciones $A'$ y $A''$ salen de bajar y de llevar $A$ perpendicularmente a cada plano.", dura: 1, base: ltDibujo(), items: [...planosEspacio(), ...rotulos(), pE(A, "A", 14, -8), ...proyH(A, "A′", 14, 20), ...proyV(A, "A″", -16, -6)] },
+      { texto: "Si nos colocamos en la L.T. y miramos de perfil, **los dos planos se ven como líneas**. Ahora se ve de qué lado de cada plano está $A$: su **cota** es la distancia al PH y su **alejamiento**, la distancia al PV.", dura: 2, base: vistaPerfil(), items: enPerfil("A", A) },
+      { texto: "En el dibujo, sobre la perpendicular a la L.T. por $O$: $A''$ va **encima** de la L.T. (cota positiva), a la distancia de la cota; y $A'$ va **debajo** (alejamiento positivo), a la distancia del alejamiento.", items: [...medidas(A), refD(A), pH(A, "A′", 16, 16), pV(A, "A″", 16, -6), pt(o(A), "O", "blanco", -12, 20)] },
+      { texto: "Con un punto del **tercer diedro**, $C$, se hace igual: se mira de perfil de qué lado de cada plano queda. Está bajo el PH y detrás del PV, así que $C''$ va **debajo** de la L.T. y $C'$ **encima**: al revés que en el primero.", dura: 1, items: [...enPerfil("C", C), ...medidas(C), refD(C), pH(C, "C′", 16, -4), pV(C, "C″", 16, 16)] },
     ],
   };
 };
@@ -206,12 +236,15 @@ const trazas = (): Diagrama => ({
     ] },
     { texto: "$V$ está en el plano vertical: coincide con su proyección vertical $V''$, y su proyección horizontal $V'$ cae **en la L.T.** La proyección $r'$ va de $V'$ a $H'$.", items: [sE(RV, enLT(RV), AUX, true, 1.6), pt(S(enLT(RV)), "V′", C_H, -16, 18), sE(enLT(RV), RH, C_H), rot(S(mix(enLT(RV), RH, 0.5)), "r′", C_H, -4, 22)] },
     { texto: "$H$ está en el plano horizontal: coincide con $H'$, y su proyección vertical $H''$ cae **en la L.T.** La proyección $r''$ va de $V''$ a $H''$.", items: [sE(RH, enLT(RH), AUX, true, 1.6), pt(S(enLT(RH)), "H″", C_V, 16, -8), sE(RV, enLT(RH), C_V), rot(S(mix(RV, enLT(RH), 0.4)), "r″", C_V, 14, -8)] },
-    { texto: "En el dibujo, $r''$ llega a la L.T. en $H''$ y $r'$ llega a la L.T. en $V'$. Las líneas de referencia $V'$-$V''$ y $H'$-$H''$ son perpendiculares a la L.T.", items: [
-      sH(enLT(RV), RH), sV(RV, enLT(RH)), rot(h(mix(enLT(RV), RH, 0.5)), "r′", C_H, -8, 24), rot(v(mix(RV, enLT(RH), 0.5)), "r″", C_V, 12, -8),
-      refD(RV), refD(RH), pV(RV, "V″", -16, -4), pH(RV, "V′", -16, 20), pH(RH, "H′", 16, 16), pV(RH, "H″", 16, -8),
+    { texto: "Al abatir el plano vertical, el dibujo guarda solo un trozo de las dos proyecciones, $r'$ y $r''$. Las trazas no se ven todavía: hay que **buscarlas** prolongándolas.", items: [
+      sH(r(0.3), r(0.7)), sV(r(0.3), r(0.7)), rot(h(r(0.5)), "r′", C_H, 14, 22), rot(v(r(0.5)), "r″", C_V, 14, -8),
     ] },
-    { texto: "Para hallar la **traza horizontal** de una recta dada, se prolonga $r''$ hasta la L.T. ($H''$) y la perpendicular por ese punto corta a $r'$ en $H'$.", dura: 1, items: [seg(v(RV), o(RH), RES, false, 5.5), seg(o(RH), h(RH), RES, false, 5.5)] },
-    { texto: "Para hallar la **traza vertical**, se prolonga $r'$ hasta la L.T. ($V'$) y la perpendicular por ese punto corta a $r''$ en $V''$.", dura: 1, items: [seg(h(RH), o(RV), RES, false, 5.5), seg(o(RV), v(RV), RES, false, 5.5)] },
+    { texto: "Se **prolongan** hasta la L.T. Como $H$ está en el plano horizontal, su proyección vertical **$H''$ cae en la L.T.**: es donde $r''$ la corta. Y como $V$ está en el plano vertical, **$V'$ cae en la L.T.**: es donde $r'$ la corta.", items: [
+      sH(enLT(RV), r(0.3), true, 2), sV(r(0.7), enLT(RH), true, 2), pH(RV, "V′", -16, 20), pV(RH, "H″", 16, -8),
+    ] },
+    { texto: "Las otras dos proyecciones salen **a partir de ellas**: la perpendicular a la L.T. por $H''$ corta a $r'$ (prolongada) en $H'$, y la perpendicular por $V'$ corta a $r''$ (prolongada) en $V''$. Así quedan las dos trazas, $H$ y $V$.", items: [
+      sH(r(0.7), RH, true, 2), sV(RV, r(0.3), true, 2), refD(RV), refD(RH), pV(RV, "V″", -16, -4), pH(RH, "H′", 16, 16),
+    ] },
   ],
 });
 
@@ -256,75 +289,122 @@ const cortan = (): Diagrama => {
 
 /* ───────────── Posiciones particulares de la recta (págs. 100-103) ───────────── */
 
+/**
+ * Los dibujos de las posiciones de la recta se leen con trazo y letra más marcados, y cada paso añade a la vez lo que pasa en el
+ * espacio y lo que queda en el dibujo, para que las dos mitades vayan siempre a la par.
+ */
+const nitido = (d: Diagrama): Diagrama => ({ ...d, grosor: 1.45, letra: 1.2 });
+
 const perpendiculares = (): Diagrama => {
   const aH: P3 = [70, 75, 0], aT: P3 = [70, 75, 140];
   const dV: P3 = [185, 0, 95], dT: P3 = [185, 125, 95];
-  return {
+  return nitido({
     label: "Rectas perpendiculares a los planos de proyección (rectas de punta)",
     pasos: [
-      { texto: "Una recta $a$ **perpendicular al plano horizontal**: todos sus puntos se proyectan sobre el mismo punto del PH. Solo tiene traza horizontal, $H$.", items: [...escena(), sE(aH, aT, C_E, false, 3.6), rot(S(aT), "a", C_E, 12, 4), pE(aH, "H", -14, 18, C_H), sE(enLT(aH), enV(aT), C_V), sE(aH, enLT(aH), AUX, true, 1.6), rot(S(enV(aT)), "a″", C_V, 14, 8)] },
-      { texto: "En el dibujo, su proyección horizontal $a'$ es **un punto** y su proyección vertical $a''$ es una recta **perpendicular a la L.T.**", items: [pH(aH, "a′", 14, 6), sV(enLT(aH), aT), rot(v(aT), "a″", C_V, 14, 10), seg(o(aH), h(aH), AUX, true, 1.4)] },
-      { texto: "Una recta $d$ **perpendicular al plano vertical**: todos sus puntos se proyectan sobre el mismo punto del PV. Solo tiene traza vertical, $V$.", items: [sE(dV, dT, C_E, false, 3.6), rot(S(dT), "d", C_E, -12, 2), pE(dV, "V", 14, -8, C_V), sE(enLT(dV), enH(dT), C_H), sE(dV, enLT(dV), AUX, true, 1.6), rot(S(enH(dT)), "d′", C_H, 14, 8)] },
-      { texto: "En el dibujo, su proyección vertical $d''$ es **un punto** y su proyección horizontal $d'$ es **perpendicular a la L.T.** En las dos rectas, una proyección es un punto y la otra es perpendicular a la L.T.", items: [pV(dV, "d″", 14, -6), sH(enLT(dV), dT), rot(h(dT), "d′", C_H, 14, 0), seg(o(dV), v(dV), AUX, true, 1.4)] },
+      { texto: "Una recta $a$ **perpendicular al plano horizontal**: todos sus puntos se proyectan sobre el mismo punto del PH. Por eso, en el dibujo, su proyección horizontal $a'$ es **un punto**, que es también su traza $H$.", items: [
+        ...escena(), sE(aH, aT, C_E, false, 3.6), rot(S(aT), "a", C_E, 12, 4), pE(aH, "H", -16, 18, C_H),
+        pH(aH, "a′ ≡ H′", 30, 22),
+      ] },
+      { texto: "Su proyección vertical $a''$ es una recta **perpendicular a la L.T.**, en el espacio y en el dibujo. La recta no corta al plano vertical: no tiene traza $V$.", items: [
+        sE(enLT(aH), enV(aT), C_V), sE(aH, enLT(aH), AUX, true, 1.6), sE(aT, enV(aT), AUX, true, 1.6), rot(S(enV(aT)), "a″", C_V, 16, 8),
+        sV(enLT(aH), aT), rot(v(aT), "a″", C_V, 16, 10), seg(o(aH), h(aH), AUX, true, 1.4),
+      ] },
+      { texto: "Una recta $d$ **perpendicular al plano vertical**: todos sus puntos se proyectan sobre el mismo punto del PV. En el dibujo, $d''$ es **un punto**, que es también su traza $V$.", items: [
+        sE(dV, dT, C_E, false, 3.6), rot(S(dT), "d", C_E, -12, 2), pE(dV, "V", 16, -8, C_V),
+        pV(dV, "d″ ≡ V″", 32, -8),
+      ] },
+      { texto: "Su proyección horizontal $d'$ es **perpendicular a la L.T.** En las dos rectas, una proyección es un punto y la otra es perpendicular a la L.T.", items: [
+        sE(enLT(dV), enH(dT), C_H), sE(dV, enLT(dV), AUX, true, 1.6), sE(dT, enH(dT), AUX, true, 1.6), rot(S(enH(dT)), "d′", C_H, 16, 8),
+        sH(enLT(dV), dT), rot(h(dT), "d′", C_H, 16, 2), seg(o(dV), v(dV), AUX, true, 1.4),
+      ] },
     ],
-  };
+  });
 };
 
 const paralelaLT = (): Diagrama => {
   const a: P3 = [25, 75, 95], b: P3 = [235, 75, 95], A: P3 = [130, 75, 95];
-  return {
+  return nitido({
     label: "Recta paralela a la línea de tierra",
     pasos: [
-      { texto: "Una recta $r$ **paralela a la L.T.** es paralela a los dos planos de proyección a la vez: no corta a ninguno, así que **no tiene trazas**.", items: [...escena(), sE(a, b, C_E, false, 3.6), rot(S(b), "r", C_E, 14, 4)] },
-      { texto: "Sus proyecciones en el espacio, $r'$ y $r''$, son también paralelas a la L.T. Un punto $A$ de la recta se proyecta sobre ellas.", items: [sE(enH(a), enH(b), C_H), sE(enV(a), enV(b), C_V), rot(S(enH(b)), "r′", C_H, 16, 4), rot(S(enV(b)), "r″", C_V, 16, 4), pE(A, "A", 0, -12), ...proyH(A, "A′", 0, 22), ...proyV(A, "A″", 0, -12)] },
-      { texto: "En el dibujo, la recta paralela a la L.T. tiene **sus dos proyecciones paralelas a la L.T.**: $r''$ a la altura de su cota y $r'$ a la distancia de su alejamiento.", items: [sH(a, b), sV(a, b), rot(h(b), "r′", C_H, 16, 4), rot(v(b), "r″", C_V, 16, 4), ...pD(A, "A")] },
+      { texto: "Una recta $r$ **paralela a la L.T.** es paralela a los dos planos de proyección: no corta a ninguno, así que **no tiene trazas**. Un punto $A$ de la recta se proyecta en $A'$ y $A''$, como cualquier punto.", items: [
+        ...escena(), sE(a, b, C_E, false, 3.6), rot(S(b), "r", C_E, 14, 4), pE(A, "A", 0, -14), ...proyH(A, "A′", 0, 24), ...proyV(A, "A″", 0, -14),
+        ...pD(A, "A"),
+      ] },
+      { texto: "Todos los puntos de $r$ tienen la **cota y el alejamiento de $A$**: sus dos proyecciones son **paralelas a la L.T.**, $r''$ a la altura de la cota y $r'$ a la distancia del alejamiento.", items: [
+        sE(enH(a), enH(b), C_H), sE(enV(a), enV(b), C_V), rot(S(enH(b)), "r′", C_H, 18, 4), rot(S(enV(b)), "r″", C_V, 18, 4),
+        sH(a, b), sV(a, b), rot(h(b), "r′", C_H, 18, 4), rot(v(b), "r″", C_V, 18, 4),
+      ] },
     ],
-  };
+  });
 };
 
 const horizontal = (): Diagrama => {
   const V: P3 = [45, 0, 90], B: P3 = [215, 120, 90];
   const A = mix(V, B, 0.55);
-  return {
+  return nitido({
     label: "Recta horizontal: paralela al plano horizontal",
     pasos: [
-      { texto: "Una **recta horizontal** es paralela al plano horizontal: todos sus puntos tienen **la misma cota**. No corta al PH, de modo que solo tiene **traza vertical**, $V$.", items: [...escena(), sE(V, B, C_E, false, 3.6), rot(S(B), "r", C_E, -4, -12), pE(V, "V", -16, -4, C_V)] },
-      { texto: "Como la cota no cambia, su proyección vertical $r''$ es **paralela a la L.T.** La proyección horizontal $r'$ puede tener cualquier dirección y parte de $V'$, en la L.T.", items: [sE(V, enV(B), C_V), rot(S(enV(B)), "r″", C_V, 14, -8), sE(enLT(V), enH(B), C_H), rot(S(enH(B)), "r′", C_H, 18, 4), sE(V, enLT(V), AUX, true, 1.6), pt(S(enLT(V)), "V′", C_H, -16, 18), sE(B, enH(B), AUX, true, 1.6), sE(B, enV(B), AUX, true, 1.6)] },
-      { texto: "En el dibujo: $r''$ paralela a la L.T., a la altura de la cota, y $r'$ oblicua. La traza vertical está donde $r'$ corta a la L.T. ($V'$), y de ahí se sube a $r''$ ($V''$).", items: [sV(V, B), sH(enLT(V), B), rot(v(B), "r″", C_V, 16, 4), rot(h(B), "r′", C_H, 16, 6), refD(V), pV(V, "V″", -16, -6), pH(V, "V′", -16, 20)] },
-      { texto: "Un punto $A$ de la recta tiene $A''$ en $r''$ y $A'$ en $r'$. Además, como $r$ es paralela al PH, $r'$ mide lo mismo que la recta: está en **verdadera magnitud**.", items: [...pD(A, "A")] },
+      { texto: "Una **recta horizontal** es paralela al plano horizontal: todos sus puntos tienen **la misma cota**. No corta al PH, de modo que solo tiene **traza vertical**, $V$: en el dibujo, $V''$ a la altura de la cota y $V'$ en la L.T.", items: [
+        ...escena(), sE(V, B, C_E, false, 3.6), rot(S(B), "r", C_E, -4, -14), pE(V, "V", -18, -4, C_V),
+        refD(V), pV(V, "V″", -18, -6), pH(V, "V′", -18, 22),
+      ] },
+      { texto: "Como la cota no cambia, $r''$ es **paralela a la L.T.** La proyección horizontal $r'$ puede tener cualquier dirección y parte de $V'$.", items: [
+        sE(V, enV(B), C_V), rot(S(enV(B)), "r″", C_V, 16, -8), sE(enLT(V), enH(B), C_H), rot(S(enH(B)), "r′", C_H, 20, 4),
+        sE(V, enLT(V), AUX, true, 1.6), sE(B, enH(B), AUX, true, 1.6), sE(B, enV(B), AUX, true, 1.6),
+        sV(V, B), sH(enLT(V), B), rot(v(B), "r″", C_V, 18, 4), rot(h(B), "r′", C_H, 18, 6),
+      ] },
+      { texto: "Un punto $A$ de la recta tiene $A''$ en $r''$ y $A'$ en $r'$. Como $r$ es paralela al PH, $r'$ mide lo mismo que la recta: está en **verdadera magnitud**.", items: [
+        pE(A, "A", 2, -14), ...proyH(A, "A′", 14, 22), ...pD(A, "A"),
+      ] },
     ],
-  };
+  });
 };
 
 const frontal = (): Diagrama => {
-  const H: P3 = [55, 80, 0], B: P3 = [185, 80, 145];
+  /* Inclinada hacia la izquierda: así, en la perspectiva, la recta y su proyección r'' no se solapan. */
+  const H: P3 = [195, 80, 0], B: P3 = [65, 80, 145];
   const A = mix(H, B, 0.55);
-  return {
+  return nitido({
     label: "Recta frontal: paralela al plano vertical",
     pasos: [
-      { texto: "Una **recta frontal** es paralela al plano vertical: todos sus puntos tienen **el mismo alejamiento**. No corta al PV, de modo que solo tiene **traza horizontal**, $H$.", items: [...escena(), sE(H, B, C_E, false, 3.6), rot(S(B), "r", C_E, 12, 2), pE(H, "H", -14, 18, C_H)] },
-      { texto: "Como el alejamiento no cambia, su proyección horizontal $r'$ es **paralela a la L.T.** La proyección vertical $r''$ tiene la misma inclinación que la recta y parte de $H''$, en la L.T.", items: [sE(H, enH(B), C_H), rot(S(enH(B)), "r′", C_H, 16, 6), sE(enLT(H), enV(B), C_V), rot(S(enV(B)), "r″", C_V, 14, 4), sE(H, enLT(H), AUX, true, 1.6), pt(S(enLT(H)), "H″", C_V, -8, -12), sE(B, enH(B), AUX, true, 1.6), sE(B, enV(B), AUX, true, 1.6)] },
-      { texto: "En el dibujo: $r'$ paralela a la L.T., a la distancia del alejamiento, y $r''$ oblicua. La traza horizontal está donde $r''$ corta a la L.T. ($H''$), y de ahí se baja a $r'$ ($H'$).", items: [sH(H, B), sV(enLT(H), B), rot(h(B), "r′", C_H, 16, 4), rot(v(B), "r″", C_V, 14, 4), refD(H), pH(H, "H′", -16, 18), pV(H, "H″", -16, -8)] },
-      { texto: "Un punto $A$ de la recta tiene $A'$ en $r'$ y $A''$ en $r''$. Ahora es $r''$ la que está en **verdadera magnitud**.", items: [...pD(A, "A")] },
+      { texto: "Una **recta frontal** es paralela al plano vertical: todos sus puntos tienen **el mismo alejamiento**. No corta al PV, de modo que solo tiene **traza horizontal**, $H$: en el dibujo, $H'$ a la distancia del alejamiento y $H''$ en la L.T.", items: [
+        ...escena(), sE(H, B, C_E, false, 3.6), rot(S(B), "r", C_E, -14, 0), pE(H, "H", 16, 20, C_H),
+        refD(H), pH(H, "H′", 18, 20), pV(H, "H″", 18, -8),
+      ] },
+      { texto: "Como el alejamiento no cambia, $r'$ es **paralela a la L.T.** La proyección vertical $r''$ tiene la misma inclinación que la recta y parte de $H''$.", items: [
+        sE(H, enH(B), C_H), rot(S(enH(B)), "r′", C_H, -18, 6), sE(enLT(H), enV(B), C_V), rot(S(enV(B)), "r″", C_V, -16, -4),
+        sE(H, enLT(H), AUX, true, 1.6), sE(B, enH(B), AUX, true, 1.6), sE(B, enV(B), AUX, true, 1.6),
+        sH(H, B), sV(enLT(H), B), rot(h(B), "r′", C_H, -18, 4), rot(v(B), "r″", C_V, -16, -4),
+      ] },
+      { texto: "Un punto $A$ de la recta tiene $A'$ en $r'$ y $A''$ en $r''$. Ahora es $r''$ la que está en **verdadera magnitud**.", items: [
+        pE(A, "A", -16, 14), ...proyV(A, "A″", 18, -6), ...pD(A, "A"),
+      ] },
     ],
-  };
+  });
 };
 
 const oblicuas = (): Diagrama => {
   const O: P3 = [95, 0, 0], A: P3 = [215, 95, 115];
   const Z = mix(A, O, 1.36);
   const O2: P3 = [150, 0, 0], B: P3 = [95, -42, 70], C: P3 = [205, 42, -70];
-  return {
+  return nitido({
     label: "Rectas oblicuas que cortan a la línea de tierra",
     pasos: [
-      { texto: "Una recta $s$ oblicua a los dos planos que **corta a la L.T.**: en ese punto atraviesa a la vez el plano vertical y el horizontal, así que sus **dos trazas coinciden** en la L.T.", dura: 2, items: [...planosEspacio({ detras: 50, bajo: 75 }), ...ltDibujo(), ...rotulos(), sE(O, A, C_E, false, 3.6), sE(O, Z, C_E, true, 2.2), rot(S(A), "s", C_E, 12, 2), pE(O, "V ≡ H", -34, -12, "blanco")] },
-      { texto: "En el dibujo, $s'$ y $s''$ **concurren en el mismo punto de la L.T.** Esta recta pasa del primer diedro al tercero: se ve la mitad del primer diedro y la otra es oculta.", dura: 1, items: [sH(O, A), sV(O, A), sH(O, Z, true, 2.2), sV(O, Z, true, 2.2), rot(h(A), "s′", C_H, 14, 6), rot(v(A), "s″", C_V, 14, 0), pt(o(O), "", "blanco")] },
+      { texto: "Una recta $s$ oblicua a los dos planos que **corta a la L.T.** en $O$: ahí atraviesa a la vez el plano vertical y el horizontal, así que sus **dos trazas coinciden** en ese punto de la L.T., en el espacio y en el dibujo.", dura: 2, items: [
+        ...planosEspacio({ detras: 50, bajo: 75 }), ...ltDibujo(), ...rotulos(), sE(O, A, C_E, false, 3.6), sE(O, Z, C_E, true, 2.2), rot(S(A), "s", C_E, 12, 2), pE(O, "O ≡ H ≡ V", -44, -14, "blanco"),
+        pt(o(O), "O", "blanco", -4, 24),
+      ] },
+      { texto: "Sus proyecciones $s'$ y $s''$ **concurren en $O$**. La recta pasa del primer diedro al tercero: la parte del primer diedro es vista y el resto, oculta (de trazos).", dura: 1, items: [
+        sE(O, enH(A), C_H), sE(O, enV(A), C_V), sE(A, enH(A), AUX, true, 1.6), sE(A, enV(A), AUX, true, 1.6), rot(S(enH(A)), "s′", C_H, 16, 6), rot(S(enV(A)), "s″", C_V, 16, 0),
+        sH(O, A), sV(O, A), sH(O, Z, true, 2.2), sV(O, Z, true, 2.2), rot(h(A), "s′", C_H, 16, 6), rot(v(A), "s″", C_V, 16, 0),
+      ] },
       { texto: "Otra posición: la recta $s_1$ pasa del **segundo diedro al cuarto**. No tiene ningún punto en el primer diedro: es **toda oculta** y sus dos proyecciones se dibujan de trazos.", items: [
-        ...planosEspacio({ detras: 50, bajo: 75 }), ...ltDibujo(), ...rotulos(), sE(B, C, C_E, true, 2.4), rot(S(B), "s₁", C_E, -16, -2), pE(O2, "", 0, 0, "blanco"),
-        sH(B, C, true, 2.6), sV(B, C, true, 2.6), rot(h(C), "s₁′", C_H, 20, 6), rot(v(B), "s₁″", C_V, -20, 0), pt(o(O2), "", "blanco"),
+        ...planosEspacio({ detras: 50, bajo: 75 }), ...ltDibujo(), ...rotulos(), sE(B, C, C_E, true, 2.6), rot(S(B), "s₁", C_E, -18, -2),
+        sE(enH(B), enH(C), C_H, true, 2), sE(enV(B), enV(C), C_V, true, 2), pE(O2, "", 0, 0, "blanco"),
+        sH(B, C, true, 2.6), sV(B, C, true, 2.6), rot(h(C), "s₁′", C_H, 22, 6), rot(v(B), "s₁″", C_V, -22, 0), pt(o(O2), "", "blanco"),
       ] },
     ],
-  };
+  });
 };
 
 /** Plano de perfil en el espacio, en la abscisa `x`. */
@@ -334,15 +414,23 @@ const perfil = (): Diagrama => {
   const X = 140;
   const V: P3 = [X, 0, 135], H: P3 = [X, 135, 0], O: P3 = [X, 0, 0];
   const V2: P3 = [X, 0, 60], H2: P3 = [X, 70, 0];
-  return {
+  return nitido({
     label: "Recta de perfil: las dos proyecciones en una misma perpendicular a la L.T.",
     pasos: [
-      { texto: "Una **recta de perfil** está contenida en un **plano de perfil**, es decir, perpendicular a la L.T. Aquí la recta $s$ va de su traza vertical $V$ a su traza horizontal $H$.", items: [...escena(), perfilEspacio(X, 150, 165), sE(V, H, C_E, false, 3.6), rot(S(mix(V, H, 0.5)), "s", C_E, -14, -8), pE(V, "V", 14, -6, C_V), pE(H, "H", -16, 8, C_H)] },
-      { texto: "Sus dos proyecciones caen sobre las trazas del plano de perfil: $s'$ y $s''$ son **perpendiculares a la L.T.** y están en la misma línea.", items: [sE(O, H, C_H), sE(O, V, C_V), rot(S(mix(O, H, 0.45)), "s′", C_H, 10, 24), rot(S(mix(O, V, 0.55)), "s″", C_V, 18, 0)] },
-      { texto: "En el dibujo, $s'$ y $s''$ quedan **confundidas** en una misma perpendicular a la L.T.", items: [sV(O, [X, 0, 155]), sH(O, [X, 150, 0]), rot(v([X, 0, 155]), "s″", C_V, 16, 8), rot(h([X, 150, 0]), "s′", C_H, 16, -2), pV(V, "V″", -18, 4), pH(H, "H′", -18, 6)] },
-      { texto: "Pero otra recta $t$ del mismo plano de perfil tiene **las mismas proyecciones**: con ellas solas la recta no queda definida. Una recta de perfil se da por **dos de sus puntos** o por **sus dos trazas**, y para trabajar con ella hace falta una **tercera proyección**.", items: [sE(V2, H2, "rojo", true, 2.6), rot(S(mix(V2, H2, 0.5)), "t", "rojo", -12, -8)] },
+      { texto: "Una **recta de perfil** está contenida en un **plano de perfil**, perpendicular a la L.T. Aquí la recta $s$ va de su traza vertical $V$ a su traza horizontal $H$. En el dibujo, $V''$ y $H'$ quedan en **la misma perpendicular a la L.T.**", items: [
+        ...escena(), perfilEspacio(X, 150, 165), sE(V, H, C_E, false, 3.6), rot(S(mix(V, H, 0.5)), "s", C_E, -16, -8), pE(V, "V", 16, -6, C_V), pE(H, "H", -18, 8, C_H),
+        seg(v(V), h(H), AUX, true, 1.4), pV(V, "V″", -20, 4), pH(H, "H′", -20, 6),
+      ] },
+      { texto: "Sus dos proyecciones caen sobre las trazas del plano de perfil: $s'$ y $s''$ son **perpendiculares a la L.T.** y, en el dibujo, quedan **confundidas** en una misma línea.", items: [
+        sE(O, H, C_H), sE(O, V, C_V), rot(S(mix(O, H, 0.45)), "s′", C_H, 12, 24), rot(S(mix(O, V, 0.55)), "s″", C_V, 20, 0),
+        sV(O, V), sH(O, H), rot(v(mix(O, V, 0.6)), "s″", C_V, 18, 0), rot(h(mix(O, H, 0.6)), "s′", C_H, 18, 0),
+      ] },
+      { texto: "Pero otra recta $t$ del mismo plano de perfil tiene **las mismas proyecciones**: con ellas solas la recta no queda definida. Una recta de perfil se da por **dos de sus puntos** o por **sus dos trazas**, y para trabajar con ella hace falta una **tercera proyección**.", items: [
+        sE(V2, H2, "rojo", true, 2.6), rot(S(mix(V2, H2, 0.5)), "t", "rojo", -14, -8),
+        pt(v(V2), "", "rojo"), pt(h(H2), "", "rojo"),
+      ] },
     ],
-  };
+  });
 };
 
 const perfilBisectores = (): Diagrama => {
@@ -359,7 +447,7 @@ const perfilBisectores = (): Diagrama => {
   return {
     label: "Rectas de perfil perpendiculares a los bisectores",
     pasos: [
-      { texto: "Mirando en la dirección de la L.T., los planos de proyección se ven como dos rectas y la recta de perfil aparece **tal como es**. Las de perfil se clasifican por su posición respecto de los **bisectores**.", items: [...vistaPerfil(), seg(L(-105, -105), L(125, 125), RES, true, 1.8), seg(L(-105, 105), L(105, -105), "morado", true, 1.8), rot(L(125, 125), "1.er bisector", RES, 0, -8, 15), rot(L(-105, 105), "2.º bisector", "morado", 0, -8, 15)] },
+      { texto: "Mirando en la dirección de la L.T., los planos de proyección se ven como dos rectas y la recta de perfil aparece **tal como es**. Las de perfil se clasifican por su posición respecto de los **bisectores**.", items: [...vistaPerfil(), seg(L(-105, -105), L(125, 125), "amarillo", true, 1.8), seg(L(-105, 105), L(105, -105), "morado", true, 1.8), rot(L(125, 125), "1.er bisector", "amarillo", 0, -8, 15), rot(L(-105, 105), "2.º bisector", "morado", 0, -8, 15)] },
       { texto: "La recta $s$ es **perpendicular al primer bisector**: sus trazas $H'$ y $V''$ **equidistan** de la L.T., una a cada lado.", dura: 1, items: [...s.dib, ...s.lado] },
       { texto: "La recta $r$ es **perpendicular al segundo bisector**: corta al plano horizontal por detrás del vertical, y en el dibujo sus trazas $H'$ y $V''$ **coinciden**. Solo es oculta la parte comprendida entre las trazas.", dura: 1, items: [...q.dib, ...q.lado] },
       { texto: "Si las trazas **ni equidistan ni coinciden**, como en la recta $a$, la recta de perfil **no es perpendicular** a ningún bisector.", items: [...a.dib, ...a.lado] },
@@ -485,7 +573,7 @@ const definir = (): Diagrama => {
     label: "Formas de definir un plano",
     pasos: [
       { texto: "Un plano queda definido por **tres puntos no alineados**.", dura: 1, items: [hoja(marco), pt(q(-70, 30), "A", C_E, -14, -8), pt(q(10, -40), "B", C_E, 12, -10), pt(q(70, 30), "C", C_E, 14, -6)] },
-      { texto: "Por **dos rectas que se cortan**.", dura: 1, items: [hoja(marco), seg(q(-100, 40), q(90, -30), C_E, false, 3.4), seg(q(-70, -40), q(70, 50), C_E, false, 3.4), pt(q(-11.6, 7.5), "P", C_E, 0, -14)] },
+      { texto: "Por **dos rectas que se cortan**.", dura: 1, items: [hoja(marco), seg(q(-100, 40), q(90, -30), C_E, false, 3.4), seg(q(-70, -40), q(70, 50), C_E, false, 3.4), pt(corte(q(-100, 40), q(90, -30), q(-70, -40), q(70, 50)), "P", C_E, 0, -14)] },
       { texto: "Por **dos rectas paralelas**.", dura: 1, items: [hoja(marco), seg(q(-110, 30), q(60, -40), C_E, false, 3.4), seg(q(-60, 55), q(110, -15), C_E, false, 3.4)] },
       { texto: "Por **un punto y una recta** que no se pertenecen.", dura: 1, items: [hoja(marco), seg(q(-110, 30), q(60, -40), C_E, false, 3.4), pt(q(40, 30), "P", C_E, 14, -6)] },
       { texto: "En diédrico el plano se define, en general, por **dos rectas que se cortan: sus trazas**. Si viene dado de otra forma, se hallan sus trazas, que son el lugar geométrico de las trazas de todas las rectas del plano.", items: [
@@ -693,7 +781,7 @@ const figuraPlana = (): Diagrama => {
 
 export const DIAGRAMAS_DIEDRICO_ESPACIO: Record<string, Diagrama> = {
   "d12-fundamentos": fundamentos(), "d12-diedros": diedros(), "d12-abatimiento": abatimiento(), "d12-perfil-punto": perfilPunto(), "d12-alfabeto": alfabeto(),
-  "d12-cota-alej": cotaAlej(), "d12-punto-diedros": puntoDiedros(), "d12-especiales": especiales(),
+  "d12-cota-alej": cotaAlej(), "d12-punto-diedros": puntoDiedros(), "d12-punto-metodo": metodoPunto(), "d12-especiales": especiales(),
   "d12-recta": recta(), "d12-trazas": trazas(), "d12-vistas": vistas(), "d12-cortan": cortan(),
   "d12-perpendiculares": perpendiculares(), "d12-paralela-lt": paralelaLT(), "d12-horizontal": horizontal(), "d12-frontal": frontal(), "d12-oblicuas": oblicuas(),
   "d12-perfil": perfil(), "d12-perfil-bisectores": perfilBisectores(), "d12-tercera": tercera(), "d12-p12": p12(), "d12-p13": p13(), "d12-p14": p14(),

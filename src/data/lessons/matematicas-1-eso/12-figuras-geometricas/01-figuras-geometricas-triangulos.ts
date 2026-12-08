@@ -200,6 +200,45 @@ export const figurasGeometricasTriangulosLesson: InteractiveLesson = {
         "Dos lados iguales lo hacen **isósceles**. Su ángulo mayor es $88^\\circ < 90^\\circ$, así que los tres ángulos son agudos: **acutángulo**.",
     },
     {
+      id: "angulo-desconocido-triangulo",
+      type: "predict",
+      help: [
+        {
+          label: "¿Cuánto suman los tres ángulos?",
+          message: "En cualquier triángulo, los tres ángulos interiores suman siempre exactamente $180^\\circ$.",
+        },
+        {
+          label: "Dos pasos rápidos",
+          message: "Suma primero los dos ángulos conocidos ($55^\\circ + 65^\\circ$) y resta el resultado de $180^\\circ$.",
+        },
+      ],
+      title: "El ángulo que falta",
+      question:
+        "En este triángulo dos ángulos miden $55^\\circ$ y $65^\\circ$. ¿Cuánto mide el tercer ángulo marcado con «?»?",
+      mode: "choice",
+      choices: [
+        { id: "a", label: "$60^\\circ$" },
+        {
+          id: "b",
+          label: "$120^\\circ$",
+          incorrectFeedback: "$120^\\circ$ es la suma de los dos ángulos conocidos ($55^\\circ + 65^\\circ$). Falta restar eso de $180^\\circ$.",
+        },
+        {
+          id: "c",
+          label: "$70^\\circ$",
+          incorrectFeedback: "Comprueba la suma: $55^\\circ + 65^\\circ + 70^\\circ = 190^\\circ$, que se pasa de los $180^\\circ$ de un triángulo.",
+        },
+        {
+          id: "d",
+          label: "$50^\\circ$",
+          incorrectFeedback: "Con $50^\\circ$ los tres ángulos sumarían solo $170^\\circ$, y en un triángulo siempre suman $180^\\circ$.",
+        },
+      ],
+      correctChoiceId: "a",
+      shuffleChoices: true,
+      explanation: "Los tres ángulos de un triángulo suman $180^\\circ$: $55^\\circ + 65^\\circ = 120^\\circ$, así que falta $180^\\circ - 120^\\circ = 60^\\circ$.",
+    },
+    {
       id: "baricentro",
       type: "fill_in_blank",
       help: [

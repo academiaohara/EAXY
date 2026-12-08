@@ -202,20 +202,6 @@ export const resolucionEcuaciones2esoLesson: InteractiveLesson = {
       explanation: "$5x = 2 + 3 = 5$; $x = 1$.",
     },
     {
-      id: "check-dos-lados",
-      type: "fill_in_blank",
-      help: [
-        {
-          label: "Junta las x",
-          message: "Resta $x$ en los dos miembros y resta $7$ también: $3x - x = 15 - 7$.",
-        },
-      ],
-      title: "Incógnita en los dos lados",
-      question: "Resuelve $3x + 7 = x + 15$ (solo el valor de $x$)",
-      correctAnswers: ["4"],
-      explanation: "$3x - x = 15 - 7$; $2x = 8$; $x = 4$.",
-    },
-    {
       id: "check-signo",
       type: "predict",
       help: [

@@ -98,7 +98,7 @@ describe("learning-trail", () => {
         course: { slug: "matematicas-1-eso", title: "Matemáticas 1º ESO" },
       }),
     ).toEqual([
-      { label: "Aprender", href: "/aprender" },
+      { label: "Mi curso", href: "/aprender" },
       { label: "Matemáticas", href: "/aprender/materia/matematicas" },
       { label: "1 ESO" },
     ]);
@@ -112,7 +112,7 @@ describe("learning-trail", () => {
         leaves: ["Fracciones equivalentes"],
       }),
     ).toEqual([
-      { label: "Aprender", href: "/aprender" },
+      { label: "Mi curso", href: "/aprender" },
       { label: "Matemáticas", href: "/aprender/materia/matematicas" },
       { label: "1 ESO", href: "/aprender/curso/matematicas-1-eso" },
       {

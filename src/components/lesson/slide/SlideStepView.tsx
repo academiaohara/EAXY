@@ -7,7 +7,6 @@ import {
 } from "@/components/lesson/LessonStepControlContext";
 import { AnimLienzo } from "@/components/lesson/slide/AnimLienzo";
 import { SlideBlockView } from "@/components/lesson/slide/SlideBlocks";
-import { SlidePizarra, usePizarra } from "@/components/lesson/slide/SlidePizarra";
 import { StageViewport } from "@/components/lesson/stage/StageViewport";
 import type { LessonStageTheme, SlideStep } from "@/lib/lesson/types";
 import { cn } from "@/lib/utils";
@@ -33,7 +32,6 @@ export function SlideStepView({ step, theme, onContinue }: SlideStepViewProps) {
   );
   useRegisterLessonStepControl(control);
 
-  const pizarra = usePizarra();
   const arrange = step.arrange ?? (step.visual ? "split" : "stack");
 
   // Mesa de dibujo sola: ocupa todo el escenario, sin scroll (los textos van en sus pasos).
@@ -45,21 +43,6 @@ export function SlideStepView({ step, theme, onContinue }: SlideStepViewProps) {
         stage={
           <div className="lesson-slide min-h-0 flex-1 pb-2" data-testid="lesson-slide" data-arrange="bench">
             <SlideBlockView block={step.visual} />
-          </div>
-        }
-      />
-    );
-  }
-
-  // Prototipo «pizarra blanca» (?pizarra=1): visual a la izquierda sobre fondo blanco y explicación a la derecha.
-  if (pizarra && step.visual?.kind !== "bench") {
-    return (
-      <StageViewport
-        theme={theme}
-        className="min-h-0 flex-1"
-        stage={
-          <div className="lesson-slide min-h-0 flex-1 pb-2" data-testid="lesson-slide" data-arrange="pizarra">
-            <SlidePizarra key={step.id} step={step} />
           </div>
         }
       />
