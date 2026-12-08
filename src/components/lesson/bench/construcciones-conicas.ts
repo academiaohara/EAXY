@@ -1,4 +1,5 @@
-import type { Construccion, Dato, Op, P } from "./construcciones-datos";
+import type { Construccion, Dato, Lugar, Op, P } from "./construcciones-datos";
+import { conLibres } from "./construcciones-libres";
 
 /**
  * Construcciones del tema 10 (curvas cónicas): elipse, hipérbola y parábola trazadas por puntos, por haces proyectivos y por
@@ -158,7 +159,8 @@ function elipseHaces(): Construccion {
     pts[`Mr${k}`] = espejoX(M, O[0]);
     pts[`Ml${k}`] = espejoY(M, O[1]);
     pts[`Mq${k}`] = espejoY(espejoX(M, O[0]), O[1]);
-    ops.push({ k: "recta", a: "D", b: `oa${k}` }, { k: "recta", a: "C", b: `ae${k}` }, { k: "marca", p: `M${k}` });
+    // el rayo desde D debe llegar hasta M (y pasar un poco) para ver dónde corta al de C
+    ops.push({ k: "recta", a: "D", b: `oa${k}`, hasta: `M${k}` }, { k: "recta", a: "C", b: `ae${k}`, hasta: `M${k}` }, { k: "marca", p: `M${k}` });
   }
   const ultimo = ops.length - 2;
   for (let k = 1; k <= 4; k += 1) ops.push({ k: "marca", p: `Mr${k}`, sim: true }, { k: "marca", p: `Ml${k}`, sim: true }, { k: "marca", p: `Mq${k}`, sim: true });
@@ -178,24 +180,30 @@ function elipseHaces(): Construccion {
 }
 
 /** §7 (Fig. 12): elipse por envolventes (tangentes: perpendiculares a FL por los puntos L de la circunferencia principal). */
-function elipseEnvolventes(): Construccion {
-  const O: P = [310, 210];
-  const a = 150;
+const ELE_ENV = { O: [310, 210] as P, a: 150, angulos: [25, 65, 115, 155, -25, -65, -115, -155] };
+/** Cada punto L se toma en un arco de ±15° alrededor de su ángulo por defecto (los ocho arcos no se pisan). */
+const lugaresElipseEnv: Record<string, Lugar> = Object.fromEntries(
+  ELE_ENV.angulos.map((ang, i) => [`ev${i + 1}`, { k: "arco", c: ELE_ENV.O, r: ELE_ENV.a, desde: ang - 15, hasta: ang + 15 } satisfies Lugar]),
+);
+
+/** `e.ev1` … `e.ev8`: los puntos L que ha tocado el alumno en la circunferencia principal. */
+function elipseEnvolventes(e: Record<string, P> = {}): Construccion {
+  const { O, a, angulos } = ELE_ENV;
   const b = 90;
   const c = 120;
   const F: P = [O[0] - c, O[1]];
   const Fp: P = [O[0] + c, O[1]];
-  const angulos = [25, 65, 115, 155, -25, -65, -115, -155];
   const pts: Record<string, P> = { O, F, Fp, A: [O[0] - a, O[1]], B: [O[0] + a, O[1]] };
   const ops: Op[] = [{ k: "medir", de: "O", a: "A" }, { k: "circulo", c: "O", hacia: "A" }];
-  angulos.forEach((ang, i) => {
+  const Ls = angulos.map((ang, i) => e[`ev${i + 1}`] ?? polar(O, a, ang));
+  angulos.forEach((_ang, i) => {
     const k = i + 1;
-    pts[`ev${k}`] = polar(O, a, ang);
-    ops.push({ k: "marca", p: `ev${k}` });
+    pts[`ev${k}`] = Ls[i];
+    ops.push({ k: "marca", p: `ev${k}`, libre: true });
   });
-  angulos.forEach((ang, i) => {
+  angulos.forEach((_ang, i) => {
     const k = i + 1;
-    const L = polar(O, a, ang);
+    const L = Ls[i];
     const u = unit(resta(L, F));
     const t: P = [-u[1], u[0]];
     pts[`_a${k}`] = resta(L, por(t, 85));
@@ -213,6 +221,7 @@ function elipseEnvolventes(): Construccion {
     ext: 4,
     ops,
     notas: {
+      [ops.length - 1]: { title: "Se dibuja la elipse", text: "No hay puntos que unir: la elipse es la curva **tangente a todas las rectas** trazadas (su envolvente). Se remarca a mano alzada, o con plantilla, de modo que toque a cada tangente en un solo punto." },
       1: { title: "Circunferencia principal", text: "Con centro en $O$ y radio $OA = a$ se traza la **circunferencia principal**. Sobre ella se eligen, a voluntad, los puntos $L$ de los que saldrán las tangentes: aquí cuatro por encima del eje y otros cuatro por debajo, para envolver también la curva de abajo." },
     },
   };
@@ -302,7 +311,7 @@ function hiperbolaPuntos(): Construccion {
   ops.push({ k: "curvaPuntos", pts: derecha }, { k: "curvaPuntos", pts: izquierda });
   return {
     titulo: "Hipérbola por puntos a partir de los ejes",
-    intro: "La hipérbola es el lugar geométrico de los puntos cuya **diferencia de distancias** a dos puntos fijos, los focos $F$ y $F'$, es constante e igual a $2a$. Se toma, a voluntad, un punto $N$ del eje real, fuera de $AB$ (aquí tres). Con radios $AN$ y $BN$ y centros en $F$ y $F'$ se trazan arcos que se cortan en cuatro puntos de la curva: dos en cada rama, uno encima y otro debajo del eje.",
+    intro: "La hipérbola es el lugar geométrico de los puntos cuya **diferencia de distancias** a dos puntos fijos, los focos $F$ y $F'$, es constante e igual a $2a$. Se toma, a voluntad, un punto $N$ del eje real, fuera de $AB$ (aquí tres). **Datos:** el eje con los focos $F$ y $F'$ y los vértices $A$ y $B$; los puntos $1$, $2$ y $3$ (los $N$) se han elegido a voluntad. Con radios $AN$ y $BN$ y centros en $F$ y $F'$ se trazan arcos que se cortan en cuatro puntos de la curva: dos en cada rama, uno encima y otro debajo del eje.",
     pts,
     dados: ["O", "A", "B", "F", "Fp", "n1", "n2", "n3"],
     datos: [],
@@ -313,11 +322,32 @@ function hiperbolaPuntos(): Construccion {
 }
 
 /** §13 (Fig. 18): hipérbola por envolventes y asíntotas. */
-function hiperbolaEnvolventes(): Construccion {
-  const O: P = [250, 200];
-  const a = 60;
-  const b = 80;
-  const c = 100;
+const HIP_ENV = { O: [250, 200] as P, a: 60, b: 80, c: 100, ts: [-1.1, -0.5, 0.5, 1.1] };
+/** Pie, sobre la circunferencia principal, de la perpendicular desde el foco a la tangente en el punto de parámetro `t`. */
+function pieHiperbola(t: number, lado: "d" | "i"): P {
+  const { O, a, b, c } = HIP_ENV;
+  const P0: P = [O[0] + (lado === "d" ? 1 : -1) * a * Math.cosh(t), O[1] - b * Math.sinh(t)];
+  const dir = unit([(lado === "d" ? 1 : -1) * a * Math.sinh(t), -b * Math.cosh(t)]);
+  const foco: P = [O[0] + (lado === "d" ? c : -c), O[1]];
+  return suma(P0, por(dir, dot(resta(foco, P0), dir)));
+}
+/**
+ * Cada pie T se toma en un arco de ±7° de la circunferencia principal alrededor del suyo por defecto: lejos de los
+ * pies sobre las asíntotas (donde la tangente se iría al infinito) y sin pisarse unos con otros.
+ */
+const lugaresHiperbolaEnv: Record<string, Lugar> = Object.fromEntries(
+  (["d", "i"] as const).flatMap((lado) =>
+    HIP_ENV.ts.map((t, i) => {
+      const T = pieHiperbola(t, lado);
+      const ang = (Math.atan2(-(T[1] - HIP_ENV.O[1]), T[0] - HIP_ENV.O[0]) * 180) / Math.PI;
+      return [lado === "d" ? `t${i + 1}` : `tl${i + 1}`, { k: "arco", c: HIP_ENV.O, r: HIP_ENV.a, desde: ang - 7, hasta: ang + 7 } satisfies Lugar];
+    }),
+  ),
+);
+
+/** `e.t1` … `e.t4` (rama derecha) y `e.tl1` … `e.tl4` (izquierda): los pies que ha tocado el alumno. */
+function hiperbolaEnvolventes(e: Record<string, P> = {}): Construccion {
+  const { O, a, b, c } = HIP_ENV;
   const A: P = [O[0] - a, O[1]];
   const B: P = [O[0] + a, O[1]];
   const Fp: P = [O[0] + c, O[1]];
@@ -328,12 +358,12 @@ function hiperbolaEnvolventes(): Construccion {
   const ts = [-1.1, -0.5, 0.5, 1.1];
   const derechas: { t: number; k: number }[] = ts.map((t, i) => ({ t, k: i + 1 }));
   const tangente = (t: number, k: number, lado: "d" | "i") => {
-    const P0: P = [O[0] + (lado === "d" ? 1 : -1) * a * Math.cosh(t), O[1] - b * Math.sinh(t)];
-    const dir = unit([(lado === "d" ? 1 : -1) * a * Math.sinh(t), -b * Math.cosh(t)]);
     const foco = lado === "d" ? Fp : F;
-    const v = resta(foco, P0);
-    const T = suma(P0, por(dir, dot(v, dir)));
     const nombre = lado === "d" ? `t${k}` : `tl${k}`;
+    const T = e[nombre] ?? pieHiperbola(t, lado);
+    // La tangente es la perpendicular a foco–T por T.
+    const v = unit(resta(T, foco));
+    const dir: P = [-v[1], v[0]];
     pts[nombre] = T;
     pts[`_${lado === "d" ? "a" : "c"}${k}`] = resta(T, por(dir, 90));
     pts[`_${lado === "d" ? "b" : "d"}${k}`] = suma(T, por(dir, 90));
@@ -344,12 +374,12 @@ function hiperbolaEnvolventes(): Construccion {
   const trazosI: Op[] = [];
   derechas.forEach(({ t, k }) => {
     const n = tangente(t, k, "d");
-    marcasT.push({ k: "marca", p: n });
+    marcasT.push({ k: "marca", p: n, libre: true });
     trazosD.push({ k: "recta", a: "Fp", b: n }, { k: "perp", recta: ["Fp", n], punto: n, traza: [`_a${k}`, `_b${k}`] });
   });
   derechas.forEach(({ t, k }) => {
     const n = tangente(t, k, "i");
-    marcasT.push({ k: "marca", p: n });
+    marcasT.push({ k: "marca", p: n, libre: true });
     trazosI.push({ k: "recta", a: "F", b: n }, { k: "perp", recta: ["F", n], punto: n, traza: [`_c${k}`, `_d${k}`] });
   });
   ops.push(...marcasT, ...trazosD, ...trazosI);
@@ -386,7 +416,7 @@ function hiperbolaEnvolventes(): Construccion {
   );
   return {
     titulo: "Hipérbola por envolventes y asíntotas",
-    intro: "Se conocen los vértices $A$ y $B$ y los focos. Como en la elipse, basta tomar puntos $T$ de la circunferencia principal (de radio $a$), unirlos con el foco y trazar las perpendiculares, que son **tangentes** a la rama: el foco $F'$ sirve para la rama derecha y $F$ para la izquierda. Las **asíntotas** pasan por el centro $O$ y por el extremo $R$ de la altura $b$ levantada en el vértice.",
+    intro: "Se conocen los vértices $A$ y $B$, los focos $F$ y $F'$ y la medida $b$ (son los **datos**; los puntos $T$ de la circunferencia principal se eligen a voluntad). Como en la elipse, basta tomar puntos $T$ de la circunferencia principal (de radio $a$), unirlos con el foco y trazar las perpendiculares, que son **tangentes** a la rama: el foco $F'$ sirve para la rama derecha y $F$ para la izquierda. Las **asíntotas** pasan por el centro $O$ y por el extremo $R$ de la altura $b$ levantada en el vértice.",
     pts,
     dados: ["O", "A", "B", "Fp", "F"],
     datos: [db.d],
@@ -484,22 +514,29 @@ function parabolaVerticePunto(): Construccion {
 }
 
 /** §17 (Fig. 21): parábola por envolventes (la tangente en el vértice es la circunferencia principal). */
-function parabolaEnvolventes(): Construccion {
+const PAR_ENV = { x: 140, y: 200, ys: [-140, -100, -60, 60, 100, 140] };
+/** Cada punto N se toma en un tramo de ±15 de la tangente en el vértice alrededor del suyo por defecto. */
+const lugaresParabolaEnv: Record<string, Lugar> = Object.fromEntries(
+  PAR_ENV.ys.map((dy, i) => [`t${i + 1}`, { k: "segmento", a: [PAR_ENV.x, PAR_ENV.y + dy - 15], b: [PAR_ENV.x, PAR_ENV.y + dy + 15] } satisfies Lugar]),
+);
+
+/** `e.t1` … `e.t6`: los puntos N que ha tocado el alumno sobre la tangente en el vértice. */
+function parabolaEnvolventes(e: Record<string, P> = {}): Construccion {
   const A: P = [100, 200];
   const F: P = [180, 200];
   const V: P = [140, 200];
   const par = cortes(A, dist(A, F), F, dist(A, F));
-  const ys = [-140, -100, -60, 60, 100, 140];
+  const ys = PAR_ENV.ys;
   const pts: Record<string, P> = { A, F, V, m1: par[0], m2: par[1], _d1: [100, 25], _d2: [100, 365], _t1: [140, 25], _t2: [140, 365], _e1: [60, 200], _e2: [560, 200] };
   const ops: Op[] = [...mediatriz("A", "F", "m1", "m2", "V"), { k: "perp", recta: ["_e1", "_e2"], punto: "V", traza: ["_t1", "_t2"] }];
   ys.forEach((dy, i) => {
     const k = i + 1;
-    pts[`t${k}`] = [140, 200 + dy];
-    ops.push({ k: "marca", p: `t${k}` });
+    pts[`t${k}`] = e[`t${k}`] ?? [140, 200 + dy];
+    ops.push({ k: "marca", p: `t${k}`, libre: true });
   });
   ys.forEach((dy, i) => {
     const k = i + 1;
-    const N: P = [140, 200 + dy];
+    const N: P = e[`t${k}`] ?? [140, 200 + dy];
     const u = unit(resta(N, F));
     const t: P = [-u[1], u[0]];
     pts[`_a${k}`] = resta(N, por(t, 40));
@@ -522,17 +559,18 @@ function parabolaEnvolventes(): Construccion {
     base: [["_d1", "_d2"], ["_e1", "_e2"]],
     ext: 4,
     ops,
+    notas: { 7: { title: "Tangente en el vértice", text: "Por $V$ se traza la perpendicular al eje: es la **tangente en el vértice** $t_v$, que hace de circunferencia principal. Sobre ella se eligen, a voluntad, seis puntos $N$ (tres a cada lado del eje) de los que saldrán las tangentes a la parábola.", fact: "90°" } },
   };
 }
 
 export const CONSTRUCCIONES_CONICAS = {
   "elipse-puntos": elipsePuntos(),
   "elipse-haces": elipseHaces(),
-  "elipse-envolventes": elipseEnvolventes(),
+  "elipse-envolventes": conLibres(elipseEnvolventes, lugaresElipseEnv),
   "elipse-circunferencias": elipseCircunferencias(),
   "hiperbola-puntos": hiperbolaPuntos(),
-  "hiperbola-envolventes": hiperbolaEnvolventes(),
+  "hiperbola-envolventes": conLibres(hiperbolaEnvolventes, lugaresHiperbolaEnv),
   "parabola-puntos": parabolaPuntos(),
   "parabola-vertice-punto": parabolaVerticePunto(),
-  "parabola-envolventes": parabolaEnvolventes(),
+  "parabola-envolventes": conLibres(parabolaEnvolventes, lugaresParabolaEnv),
 } satisfies Record<string, Construccion>;

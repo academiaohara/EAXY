@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { hostOfSite, normalizeRootDomain, resolveHostRoute } from "@/lib/brand/hosts";
 
 const LEARNING_PREFIXES = ["/aprender", "/practicar", "/progreso", "/perfil"];
 
@@ -18,6 +19,23 @@ function isStudentLoginPath(pathname: string): boolean {
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // Subdominios de illi (school. / university.): solo si ILLI_ROOT_DOMAIN está configurado.
+  const rootDomain = normalizeRootDomain(process.env.ILLI_ROOT_DOMAIN);
+  const host = request.headers.get("host") ?? request.nextUrl.host;
+  const route = resolveHostRoute(host, pathname, rootDomain);
+  if (route.kind === "rewrite") {
+    const url = request.nextUrl.clone();
+    url.pathname = route.pathname;
+    return NextResponse.rewrite(url);
+  }
+  if (route.kind === "redirect" && rootDomain) {
+    const url = request.nextUrl.clone();
+    const port = host.match(/:(\d+)$/)?.[1];
+    url.host = hostOfSite(route.site, rootDomain, port);
+    url.pathname = route.pathname;
+    return NextResponse.redirect(url);
+  }
 
   if (isClassroomPath(pathname) || isStudentLoginPath(pathname)) {
     return NextResponse.redirect(new URL("/aprender", request.url));

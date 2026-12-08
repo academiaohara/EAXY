@@ -59,7 +59,7 @@ export function rMaxCortes(P: Pt, Q: Pt): number {
   return Math.min(190, Math.sqrt(Math.max(0, h) ** 2 + (d / 2) ** 2));
 }
 
-const mensajeMitad = "Con esa abertura los arcos no llegarían a cortarse: debe ser mayor que la mitad del segmento. Ábrela más y vuelve a fijarla.";
+const mensajeMitad = "Con esa abertura los arcos no llegarían a cortarse: debe ser mayor que la mitad del segmento. Ábrela más y vuelve a soltarla.";
 
 function Triangulo({ nombres = true }: { nombres?: boolean }) {
   return (

@@ -49,6 +49,27 @@ export const operacionesFraccionesSumaRestaLesson: InteractiveLesson = {
       visual: { kind: "anim", scene: "fraccion-barras-suma", params: { a: 2, b: 4, c: 3, d: 4, op: "+" } },
     },
     {
+      id: "colorea-suma",
+      type: "fraction_pick",
+      help: [
+        {
+          label: "¿Cuántos trozos coloreo?",
+          message: "Primero los $2$ séptimos y, a continuación, otros $3$ séptimos. Cuenta cuántos llevas en total.",
+        },
+        {
+          label: "¿Y el denominador?",
+          message: "La barra sigue partida en $7$ trozos: sumar no cambia el tamaño de cada trozo, solo cuántos hay coloreados.",
+        },
+      ],
+      title: "Suma coloreando",
+      question: "Colorea en la barra el resultado de $\\frac{2}{7} + \\frac{3}{7}$.",
+      shape: "bar",
+      numerator: 5,
+      denominator: 7,
+      hint: "Colorea $2$ trozos y luego $3$ más: todos son séptimos.",
+      explanation: "$\\dfrac{2}{7} + \\dfrac{3}{7} = \\dfrac{5}{7}$: se cuentan trozos ($2 + 3$) y el denominador no cambia.",
+    },
+    {
       id: "distinto-denominador",
       type: "slide",
       help: [
@@ -88,51 +109,35 @@ export const operacionesFraccionesSumaRestaLesson: InteractiveLesson = {
       visual: { kind: "anim", scene: "fraccion-barras-suma", params: { a: 4, b: 3, c: 3, d: 4, op: "-" } },
     },
     {
-      id: "gasto-manuel",
-      type: "predict",
+      id: "directa-o-igualar",
+      type: "classify",
       help: [
         {
-          label: "¿Qué operación hago?",
-          message: "Las dos fracciones son partes del mismo dinero, y te piden lo que se ha gastado en total: se juntan, es decir, se suma.",
+          label: "¿En qué me fijo?",
+          message: "Solo en los denominadores. Si son iguales, los trozos ya son del mismo tamaño y se opera directamente.",
         },
         {
-          label: "¿Puedo sumar medios y tercios tal cual?",
-          message: "No: son trozos de distinto tamaño. Escríbelos con un denominador que sea múltiplo de $2$ y de $3$.",
-        },
-        {
-          label: "Quiero saber si es razonable",
-          message: "Un medio y un tercio es más que la mitad pero menos que $1$. Compara con tus opciones.",
+          label: "¿Y si uno es múltiplo del otro?",
+          message: "Siguen siendo trozos distintos: tercios y sextos no son lo mismo. Hay que igualar, aunque solo cambie una de las dos fracciones.",
         },
       ],
-      title: "Cine y hamburguesa",
-      question:
-        "Manuel gasta la mitad de su dinero en el cine y la tercera parte en una hamburguesa. ¿Qué fracción de su dinero ha gastado?",
-      mode: "choice",
-      choices: [
-        { id: "a", label: "$\\dfrac{5}{6}$" },
-        {
-          id: "b",
-          label: "$\\dfrac{2}{5}$",
-          incorrectFeedback:
-            "Has sumado numeradores con numeradores y denominadores con denominadores. Los denominadores no se suman: hay que igualar los trozos.",
-        },
-        {
-          id: "c",
-          label: "$\\dfrac{1}{6}$",
-          incorrectFeedback:
-            "Eso es lo que le **queda** ($1 - \\frac{5}{6}$), no lo que ha gastado.",
-        },
-        {
-          id: "d",
-          label: "$\\dfrac{2}{6}$",
-          incorrectFeedback:
-            "Has sumado los numeradores ($1 + 1$) sin convertir las fracciones. Medios y tercios no son trozos del mismo tamaño.",
-        },
+      title: "¿Se puede operar ya?",
+      question: "Antes de calcular nada: ¿cuáles se pueden operar directamente y en cuáles hay que igualar los denominadores primero?",
+      groups: [
+        { id: "ya", label: "Directamente" },
+        { id: "igualar", label: "Antes hay que igualar" },
       ],
-      correctChoiceId: "a",
-      shuffleChoices: true,
+      items: [
+        { id: "i1", text: "$\\frac{3}{8} + \\frac{1}{8}$", group: "ya" },
+        { id: "i2", text: "$\\frac{2}{3} + \\frac{1}{6}$", group: "igualar" },
+        { id: "i3", text: "$\\frac{5}{4} - \\frac{1}{4}$", group: "ya" },
+        { id: "i4", text: "$\\frac{1}{2} + \\frac{1}{5}$", group: "igualar" },
+        { id: "i5", text: "$\\frac{7}{10} - \\frac{3}{10}$", group: "ya" },
+        { id: "i6", text: "$\\frac{3}{4} - \\frac{2}{3}$", group: "igualar" },
+      ],
+      hint: "Mira solo los denominadores de cada operación.",
       explanation:
-        "m.c.m.$(2, 3) = 6$: $\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$. Le queda $1 - \\frac{5}{6} = \\frac{1}{6}$.",
+        "Con el **mismo denominador** se operan los numeradores sin más. Si los denominadores son distintos (aunque uno sea múltiplo del otro), primero se pasan a un denominador común.",
     },
     {
       id: "tres-fracciones",
@@ -239,12 +244,13 @@ export const operacionesFraccionesSumaRestaLesson: InteractiveLesson = {
           message: "$\\frac{1}{2} + \\frac{1}{5}$ es más que $\\frac{1}{2}$ y menos que $1$: el resultado queda entre medio y uno.",
         },
       ],
-      title: "Suma con distinto denominador",
+      title: "Ahora, sin guía",
       question: "Calcula $\\dfrac{1}{2} + \\dfrac{1}{5}$ (escribe la fracción, ya simplificada).",
       answerFormat: "fraction",
       correctAnswers: ["7/10"],
       hint: "Denominador común $10$: $\\frac{5}{10} + \\frac{2}{10}$.",
       explanation: "$\\dfrac{5}{10} + \\dfrac{2}{10} = \\dfrac{7}{10}$.",
+      solution: { scene: "fraccion-suma-pasos", params: { a: 1, b: 2, c: 1, d: 5, op: "+" } },
     },
     {
       id: "botella",

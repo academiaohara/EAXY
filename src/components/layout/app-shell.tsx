@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LogOutIcon, UserRoundIcon } from "lucide-react";
 import { AppNav } from "@/components/layout/app-nav";
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { SearchCommand } from "@/components/search/search-command";
 import { GuestProgressBanner } from "@/components/layout/guest-progress-banner";
 import { signOut } from "@/lib/auth/adult-actions";
 import { getSessionUser } from "@/lib/auth/session";
@@ -26,7 +27,7 @@ export async function AppShell({ children }: AppShellProps) {
   const user = await getSessionUser();
   const isGuest = !user;
 
-  const appChromeHeight = isGuest ? "6.25rem" : "4rem";
+  const appChromeHeight = "4rem";
 
   return (
     <div
@@ -34,14 +35,14 @@ export async function AppShell({ children }: AppShellProps) {
       style={{ "--app-chrome-h": appChromeHeight } as React.CSSProperties}
     >
       <div className="sticky top-0 z-30" data-app-chrome>
-        {isGuest ? <GuestProgressBanner /> : null}
-        <header className="border-b border-border/80 bg-paper-raised/82 backdrop-blur-xl">
-          <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-3 px-4 sm:px-6 lg:gap-5">
+        <header className="border-b border-border/80 bg-white/80 backdrop-blur-xl">
+          <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-6 lg:px-8">
             <BrandLogo className="justify-self-start" />
 
             <AppNav />
 
             <div className="flex items-center justify-self-end gap-2 sm:gap-3">
+              <SearchCommand />
               {user ? (
                 <>
                   <Link
@@ -51,7 +52,7 @@ export async function AppShell({ children }: AppShellProps) {
                     className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 outline-none transition-colors hover:bg-cobalt-tint focus-visible:ring-2 focus-visible:ring-cobalt/40 lg:pr-3"
                   >
                     <span
-                      className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-cobalt-tint to-violet-100 text-xs font-bold text-cobalt ring-1 ring-cobalt/15"
+                      className="flex size-8 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-white shadow-sm ring-2 ring-white"
                       aria-hidden
                     >
                       {initials(user.displayName)}
@@ -78,7 +79,7 @@ export async function AppShell({ children }: AppShellProps) {
                     data-testid="app-profile-link"
                     aria-label="Mi progreso"
                     title="Mi progreso"
-                    className="flex size-8 items-center justify-center rounded-full text-ink-muted outline-none transition-colors hover:bg-cobalt-tint hover:text-cobalt focus-visible:ring-2 focus-visible:ring-cobalt/40"
+                    className="flex size-8 items-center justify-center rounded-full text-ink-muted outline-none transition-colors hover:bg-cobalt-tint hover:text-indigo-brand focus-visible:ring-2 focus-visible:ring-cobalt/40"
                   >
                     <UserRoundIcon className="size-[18px]" aria-hidden />
                   </Link>
@@ -92,8 +93,9 @@ export async function AppShell({ children }: AppShellProps) {
                   </Button>
                   <Button
                     size="sm"
+                    variant="brand"
                     nativeButton={false}
-                    className="hidden lg:inline-flex"
+                    className="hidden rounded-full px-4 lg:inline-flex"
                     render={<Link href="/registro" />}
                   >
                     Crear cuenta
@@ -108,6 +110,12 @@ export async function AppShell({ children }: AppShellProps) {
       <main className="flex min-h-0 flex-1 flex-col overflow-hidden [&:has([data-testid=interactive-lesson-layout])]:pb-0">
         {children}
       </main>
+
+      {isGuest ? (
+        <div className="sticky bottom-0 z-30" data-app-chrome>
+          <GuestProgressBanner />
+        </div>
+      ) : null}
     </div>
   );
 }

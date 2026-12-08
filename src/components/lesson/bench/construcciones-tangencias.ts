@@ -61,7 +61,7 @@ function dato(id: string, largo: number, y: number, color?: "azul" | "ambar") {
 }
 
 /** Mediatriz de `a`–`b` con arcos del mismo radio que el segmento (la distancia debe ser menor de unos 190). */
-function mediatriz(a: string, b: string, p1: string, p2: string, m: string): Op[] {
+function mediatriz(a: string, b: string, p1: string, p2: string, m: string | null): Op[] {
   return [
     { k: "medir", de: a, a: b },
     { k: "arco", c: a, hacia: b, ang: [-66, 66] },
@@ -69,7 +69,8 @@ function mediatriz(a: string, b: string, p1: string, p2: string, m: string): Op[
     { k: "marca", p: p1 },
     { k: "marca", p: p2 },
     { k: "recta", a: p1, b: p2, limpia: true },
-    { k: "marca", p: m },
+    // el punto medio solo se marca si luego se usa (p. ej. como centro de una circunferencia)
+    ...(m ? [{ k: "marca", p: m } as Op] : []),
   ];
 }
 /** Puntos `m1` y `m2` (cortes de los arcos) y punto medio de una mediatriz. */
@@ -307,7 +308,7 @@ function circRectaPuntoPasa(): Construccion {
     base: [["_r1", "r"]],
     ops: [
       perp(["_r1", "r"], "T", ["_a", "_b"]),
-      ...mediatriz("T", "P", "m1", "m2", "M"),
+      ...mediatriz("T", "P", "m1", "m2", null),
       { k: "marca", p: "O" },
       { k: "solucion", c: "O", hacia: "T" },
     ],
@@ -526,7 +527,7 @@ function circOtraTP(arco: boolean): Construccion {
     ext: 120,
     ops: [
       { k: "recta", a: "O", b: "T" },
-      ...mediatriz("T", "P", "m1", "m2", "M"),
+      ...mediatriz("T", "P", "m1", "m2", null),
       { k: "marca", p: "O1" },
       arco ? { k: "solucion", c: "O1", hacia: "T", hasta: "P" } : { k: "solucion", c: "O1", hacia: "T" },
     ],
@@ -727,7 +728,7 @@ function enlaceArcoRectaT(): Construccion {
       { k: "arco", c: "T", hacia: "N" },
       { k: "marca", p: "N" },
       { k: "recta", a: "O1", b: "N" },
-      ...mediatriz("O1", "N", "m1", "m2", "M"),
+      ...mediatriz("O1", "N", "m1", "m2", null),
       { k: "marca", p: "O" },
       { k: "recta", a: "O1", b: "O" },
       { k: "marca", p: "Tc" },

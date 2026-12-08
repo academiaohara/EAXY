@@ -17,7 +17,7 @@ export const mediatrizBisectrizCompasDt1Lesson: InteractiveLesson = {
 
     benchTask("mediatriz-practica", "Traza la mediatriz", "mediatriz-practica", [
       { title: "Clava la punta seca", text: "Toca uno de los extremos, $A$ o $B$, para clavar la **punta seca** del compás." },
-      { title: "Abre el compás", text: "Arrastra la mina para elegir la abertura: debe ser **mayor que la mitad de $AB$**. Cuando te guste, pulsa «Fijar abertura».", fact: "Abertura mayor que AB/2" },
+      { title: "Abre el compás", text: "Arrastra la mina para elegir la abertura: debe ser **mayor que la mitad de $AB$**. Al soltarla, la abertura queda fijada.", fact: "Abertura mayor que AB/2" },
       { title: "Traza el primer arco", text: "Arrastra la mina para dibujar un arco **por encima y por debajo** del segmento." },
       { title: "Cambia de extremo", text: "**Sin cambiar la abertura**, toca el otro extremo para clavar allí la punta seca." },
       { title: "Traza el segundo arco", text: "Dibuja otro arco por encima y por debajo: debe cortar al primero en dos puntos." },
@@ -37,10 +37,10 @@ export const mediatrizBisectrizCompasDt1Lesson: InteractiveLesson = {
 
     benchTask("bisectriz-practica", "Traza la bisectriz", "bisectriz-practica", [
       { title: "Clava la punta en el vértice", text: "Toca el vértice $V$ para clavar la **punta seca** del compás." },
-      { title: "Abre el compás", text: "Arrastra la mina para elegir una abertura que **corte a los dos lados**. Después pulsa «Fijar abertura»." },
+      { title: "Abre el compás", text: "Arrastra la mina para elegir una abertura que **corte a los dos lados**. Al soltar, la abertura queda fijada." },
       { title: "Traza el primer arco", text: "Arrastra la mina para trazar un arco que **corte los dos lados**: así quedan marcados $P$ y $Q$." },
       { title: "Clava la punta en P o en Q", text: "Toca uno de los dos puntos donde el arco corta a los lados." },
-      { title: "Abre el compás otra vez", text: "Ahora la abertura debe ser **mayor que la mitad de $PQ$**. Arrastra la mina y pulsa «Fijar abertura».", fact: "Abertura mayor que PQ/2" },
+      { title: "Abre el compás otra vez", text: "Ahora la abertura debe ser **mayor que la mitad de $PQ$**. Arrastra la mina y suéltala para fijar la abertura.", fact: "Abertura mayor que PQ/2" },
       { title: "Traza un arco dentro del ángulo", text: "Arrastra la mina para dibujar un arco **hacia el interior** del ángulo." },
       { title: "Cambia de punto", text: "**Sin cambiar la abertura**, toca el otro punto, $Q$ o $P$." },
       { title: "Traza el segundo arco", text: "Dibuja otro arco que **corte al anterior**: ese corte es el punto $T$." },

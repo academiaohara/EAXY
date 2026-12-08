@@ -111,6 +111,78 @@ export const fraccionesParteUnidadLesson: InteractiveLesson = {
         "Se han comido $3 + 2 = 5$ de las $8$ porciones; quedan $8 - 5 = 3$: $\\frac{3}{8}$ de la pizza.",
     },
     {
+      id: "puzle-mitad-desigual",
+      type: "fraction_pick",
+      help: [
+        {
+          label: "¿Qué significa $\\frac{1}{2}$ aquí?",
+          message: "Una fracción mide la **proporción de superficie** que coloreas, no cuántas piezas cuentas. La pieza de arriba ocupa el doble que cada una de las de abajo.",
+        },
+        {
+          label: "Fíjate en la línea horizontal",
+          message: "La línea horizontal corta el cuadrado justo por la mitad: la parte superior es $\\frac{1}{2}$ y las dos inferiores juntas forman el otro $\\frac{1}{2}$.",
+        },
+      ],
+      title: "Buscar la mitad en piezas desiguales",
+      question: "Toca las piezas necesarias para colorear $\\frac{1}{2}$ de la figura.",
+      shape: "puzzle",
+      puzzle: "mitad-desigual",
+      numerator: 1,
+      denominator: 2,
+      hint: "La línea horizontal divide el cuadrado en dos mitades iguales: vale la pieza grande superior ($\\frac{1}{2}$) o las dos pequeñas inferiores ($\\frac{1}{4} + \\frac{1}{4}$).",
+      explanation:
+        "La pieza superior ocupa $\\frac{1}{2}$ del cuadrado y cada pieza inferior ocupa $\\frac{1}{4}$. Tanto la de arriba como las dos de abajo suman $\\frac{1}{2}$.",
+      solution: { scene: "fraccion-areas", params: { preset: 0 } },
+    },
+    {
+      id: "puzle-tercios-sextos",
+      type: "fraction_pick",
+      help: [
+        {
+          label: "¿Cuánto vale cada banda?",
+          message: "Hay $3$ bandas horizontales del mismo tamaño ($\\frac{1}{3}$ cada una), y la central está partida en dos mitades ($\\frac{1}{6}$ cada trozo).",
+        },
+        {
+          label: "Pasa todo a sextos",
+          message: "Si divides mentalmente cada banda entera en dos, todo el cuadrado tiene $6$ trozos iguales. Para colorear la mitad necesitas $3$ de esos sextos.",
+        },
+      ],
+      title: "Combinar tercios y sextos",
+      question: "Combina piezas para colorear exactamente $\\frac{1}{2}$ de la figura.",
+      shape: "puzzle",
+      puzzle: "tercios-sextos",
+      numerator: 1,
+      denominator: 2,
+      hint: "Cada banda entera equivale a dos mitades de la fila central: una banda entera ($\\frac{1}{3} = \\frac{2}{6}$) más una pieza central ($\\frac{1}{6}$) suman $\\frac{3}{6} = \\frac{1}{2}$.",
+      explanation:
+        "Cada banda completa es $\\frac{1}{3} = \\frac{2}{6}$ y cada media banda central es $\\frac{1}{6}$. Al juntar una de cada una obtienes $\\frac{2}{6} + \\frac{1}{6} = \\frac{3}{6} = \\frac{1}{2}$.",
+      solution: { scene: "fraccion-areas", params: { preset: 1 } },
+    },
+    {
+      id: "puzle-triangulo-medianas",
+      type: "fraction_pick",
+      help: [
+        {
+          label: "¿Tienen la misma área?",
+          message: "Sí: las tres medianas dividen siempre cualquier triángulo en $6$ triángulos más pequeños de **exactamente la misma área** ($\\frac{1}{6}$ cada uno).",
+        },
+        {
+          label: "¿Cuántos necesitas?",
+          message: "Si el triángulo entero son $6$ partes iguales, la mitad son $3$ partes cualesquiera.",
+        },
+      ],
+      title: "La mitad de un triángulo",
+      question: "Colorea $\\frac{1}{2}$ del triángulo tocando sus piezas.",
+      shape: "puzzle",
+      puzzle: "triangulo-medianas",
+      numerator: 1,
+      denominator: 2,
+      hint: "Las tres medianas dividen el triángulo en $6$ regiones de igual área ($\\frac{1}{6}$ cada una). Colorea $3$ cualesquiera.",
+      explanation:
+        "Las $6$ piezas tienen igual área ($\\frac{1}{6}$), así que cualquier elección de $3$ piezas cubre $\\frac{3}{6} = \\frac{1}{2}$ del triángulo.",
+      solution: { scene: "fraccion-areas", params: { preset: 2 } },
+    },
+    {
       id: "recta",
       type: "slide",
       help: [

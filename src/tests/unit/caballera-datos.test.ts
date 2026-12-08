@@ -55,13 +55,14 @@ describe("perspectiva caballera (tema 15)", () => {
 describe("tema 15: distancias, polígonos, óvalo y elipse ZOY", () => {
   it("distancia XOY: la hipotenusa construida es la distancia real entre N y B", () => {
     const k = c("cab-distancia-xoy");
-    const real = Math.hypot(110 - 30, 90 - 20);
+    const real = Math.hypot(150 - 40, 100 - 30);
     expect(dist(k.dV, k.dW2)).toBeCloseTo(real, 6);
-    expect(dist(k.dU, k.dV)).toBeCloseTo(k.a2[0] - k.a1[0], 6);
+    expect(dist(k.dU, k.dV)).toBeCloseTo(dist(k.dN, k.dT), 6);
+    expect(dist(k.dU, k.dW2)).toBeCloseTo(2 * dist(k.dT, k.dB), 6);
   });
   it("distancia oblicua: D es la hipotenusa de d₀ y la diferencia de cotas", () => {
     const k = c("cab-distancia-oblicua");
-    const d0 = Math.hypot(110 - 30, 90 - 20);
+    const d0 = Math.hypot(150 - 40, 100 - 30);
     expect(dist(k.dV2, k.dW3)).toBeCloseTo(Math.hypot(d0, k.h2[0] - k.h1[0]), 6);
   });
   it("seis lados: los vértices están a ±R, ±R/2 y las ordenadas son la mitad de las reales", () => {
@@ -99,7 +100,7 @@ describe("tema 15: distancias, polígonos, óvalo y elipse ZOY", () => {
 describe("tema 15: abatimiento y elipse por haces", () => {
   it("abatimiento: N₀B₀ es la distancia real y las rectas de abatimiento son paralelas a 1–(1)₀", () => {
     const k = c("cab-abatimiento-xoy");
-    expect(dist(k.abN0, k.abB0)).toBeCloseTo(Math.hypot(110 - 30, 90 - 20), 6);
+    expect(dist(k.abN0, k.abB0)).toBeCloseTo(Math.hypot(190 - 60, 140 - 80), 6);
     const d: P = [k.ab1[0] - k.abV2[0], k.ab1[1] - k.abV2[1]];
     expect(col([0, 0], d, [k.abN[0] - k.abN0[0], k.abN[1] - k.abN0[1]])).toBeLessThan(1e-6);
     expect(col([0, 0], d, [k.abB[0] - k.abB0[0], k.abB[1] - k.abB0[1]])).toBeLessThan(1e-6);

@@ -1,12 +1,39 @@
 import type { InteractiveLesson } from "@/lib/lesson/types";
 import { TEMA_2ESO_6_SUBTITLE } from "@/data/lessons/shared";
 
+/**
+ * Lección hecha como las de Dibujo Técnico: cada idea se explica con una animación sobre un objeto (la balanza) y la
+ * práctica es manipular ese objeto. No hay preguntas de «escribe el resultado»: los ejercicios resueltos irán fuera.
+ */
 export const ecuaciones2esoLesson: InteractiveLesson = {
   slug: "ecuaciones-2eso",
   title: "1. Ecuaciones",
   subtitle: TEMA_2ESO_6_SUBTITLE,
   stage: { theme: "board" },
   steps: [
+    {
+      id: "igualdad-balanza",
+      type: "slide",
+      help: [
+        {
+          label: "Por qué una balanza",
+          message: "El signo $=$ dice que los dos lados valen lo mismo. Una balanza equilibrada dice lo mismo con pesos: por eso cualquier cambio tiene que hacerse en los dos platos.",
+        },
+      ],
+      title: "Una igualdad es una balanza",
+      blocks: [
+        {
+          kind: "definition",
+          text: "Una **igualdad** es como una balanza en **equilibrio**: lo que hay a cada lado del $=$ pesa lo mismo.",
+        },
+        {
+          kind: "rule",
+          title: "La única regla",
+          text: "Si sumas, restas, multiplicas o divides **lo mismo en los dos lados**, la igualdad se mantiene.",
+        },
+      ],
+      visual: { kind: "anim", scene: "balanza-igualdad" },
+    },
     {
       id: "identidad-ecuacion",
       type: "slide",
@@ -15,10 +42,6 @@ export const ecuaciones2esoLesson: InteractiveLesson = {
           label: "Prueba con valores",
           message: "Sustituye varios números. Si la igualdad sale siempre, es identidad; si solo sale con alguno, es ecuación.",
         },
-        {
-          label: "Qué es cada una",
-          message: "$6x - 4x = 2x$ es cierta para cualquier $x$: es solo otra forma de escribir lo mismo. $3x - 4 = 8$ plantea una pregunta: ¿qué $x$ lo cumple?",
-        },
       ],
       title: "Identidad y ecuación",
       blocks: [
@@ -26,13 +49,13 @@ export const ecuaciones2esoLesson: InteractiveLesson = {
           kind: "compare",
           left: {
             title: "Identidad",
-            text: "Igualdad algebraica que se cumple **siempre**, para cualquier valor de las letras.",
+            text: "Se cumple **siempre**, para cualquier valor de las letras.",
             math: ["6x - 4x = 2x"],
             tone: "ok",
           },
           right: {
             title: "Ecuación",
-            text: "Igualdad que se cumple **solo para ciertos valores** de las letras.",
+            text: "Se cumple **solo para ciertos valores** de las letras.",
             math: ["3x - 4 = 8 \\quad (x = 4)"],
             tone: "info",
           },
@@ -41,194 +64,110 @@ export const ecuaciones2esoLesson: InteractiveLesson = {
       visual: { kind: "anim", scene: "ecuacion-identidad" },
     },
     {
-      id: "elementos",
+      id: "solucion-equilibra",
       type: "slide",
       help: [
         {
           label: "Los miembros",
-          message: "El signo igual divide la ecuación en dos: lo de la izquierda es el primer miembro y lo de la derecha, el segundo.",
-        },
-        {
-          label: "Solución",
-          message: "Es el valor de la incógnita que hace cierta la igualdad. Se comprueba sustituyéndolo.",
+          message: "El signo igual divide la ecuación en dos: lo de la izquierda es el primer miembro (un plato) y lo de la derecha, el segundo (el otro plato).",
         },
       ],
-      title: "Elementos de una ecuación",
+      title: "La solución equilibra la balanza",
       blocks: [
-        {
-          kind: "facts",
-          items: [
-            { tex: "7x - 2x + 4 \\ =\\  8 + 3x + 2", label: "primer miembro = segundo miembro" },
-          ],
-        },
         {
           kind: "steps",
           items: [
-            "**Miembros**: las expresiones a cada lado del igual.",
-            "**Términos**: los sumandos de cada miembro.",
-            "**Incógnita**: la letra cuyo valor se busca.",
-            "**Solución**: el valor de la incógnita que cumple la igualdad.",
+            "**Miembros**: lo que hay a cada lado del $=$, cada uno en un plato.",
+            "**Incógnita**: la caja $x$, cuyo peso no conocemos.",
+            "**Solución**: el peso de la caja que deja la balanza equilibrada.",
           ],
         },
         {
           kind: "text",
-          text: "Para **comprobar** una solución se sustituye en los dos miembros: si dan lo mismo, es solución.",
+          text: "Para **comprobar** una solución se sustituye: si los dos miembros dan lo mismo, la balanza queda equilibrada.",
         },
       ],
-      visual: { kind: "anim", scene: "comprobar-solucion" },
+      visual: { kind: "anim", scene: "balanza-probar" },
     },
     {
-      id: "check-clasificar",
-      type: "classify",
-      help: [
-        {
-          label: "Simplifica primero",
-          message: "Reduce cada miembro. Si quedan idénticos, es identidad. Si no, hay un valor concreto de $x$.",
-        },
-      ],
-      title: "Identidad o ecuación",
-      question: "Clasifica cada igualdad.",
-      groups: [
-        { id: "identidad", label: "Identidad", tone: "cobalt" },
-        { id: "ecuacion", label: "Ecuación", tone: "amber" },
-      ],
-      items: [
-        { id: "a", text: "$2x + x = 3x$", group: "identidad" },
-        { id: "b", text: "$x + 5 = 9$", group: "ecuacion" },
-        { id: "c", text: "$3(x + 1) = 3x + 3$", group: "identidad" },
-        { id: "d", text: "$2x = 10$", group: "ecuacion" },
-      ],
-      explanation: "En las identidades, ambos miembros se reducen a la misma expresión. En las ecuaciones, la igualdad solo se cumple para un valor de $x$.",
-    },
-    {
-      id: "suma-resta",
+      id: "suma-pasa-restando",
       type: "slide",
       help: [
         {
-          label: "Misma operación en los dos lados",
-          message: "Si a una balanza en equilibrio le quitas lo mismo en cada plato, sigue en equilibrio.",
-        },
-        {
           label: "Un atajo",
-          message: "Quitar $4$ a los dos miembros equivale a «pasar» el $4$ al otro lado cambiando la operación: lo que suma pasa restando.",
+          message: "Quitar $4$ en los dos platos es lo mismo que «pasar» el $4$ al otro lado cambiando la operación: lo que suma pasa restando.",
         },
       ],
-      title: "Resolver $x + a = b$ y $x - a = b$",
+      title: "Lo que suma, pasa restando",
       blocks: [
         {
-          kind: "compare",
-          left: {
-            title: "$x + a = b$",
-            text: "Se **resta** $a$ en los dos miembros: lo que suma, pasa restando.",
-            math: ["x + 4 = 7 \\to x = 7 - 4 = 3"],
-            tone: "ok",
-          },
-          right: {
-            title: "$x - a = b$",
-            text: "Se **suma** $a$ en los dos miembros: lo que resta, pasa sumando.",
-            math: ["x - 2 = 6 \\to x = 6 + 2 = 8"],
-            tone: "info",
-          },
+          kind: "rule",
+          title: "Si a la x le suman",
+          text: "Se **quita** $a$ de los dos platos. Lo que suma a la $x$ pasa al otro miembro **restando**.",
+          formula: "x + 4 = 7 \\;\\to\\; x = 7 - 4 = 3",
         },
       ],
-      visual: { kind: "anim", scene: "balanza-ecuacion", params: { a: 1, b: 4, c: 7, sign: "+" } },
+      visual: { kind: "anim", scene: "balanza-quitar", params: { b: 4, c: 7 } },
     },
     {
-      id: "producto-cociente",
+      id: "resta-pasa-sumando",
+      type: "slide",
+      help: [
+        {
+          label: "Por qué globos",
+          message: "Restar es quitar peso. Un globo atado al plato hace justo eso: tira hacia arriba. Una bolita y un globo juntos no pesan nada.",
+        },
+      ],
+      title: "Lo que resta, pasa sumando",
+      blocks: [
+        {
+          kind: "rule",
+          title: "Si a la x le restan",
+          text: "Se **añade** $a$ a los dos platos para anular lo que resta. Lo que resta pasa al otro miembro **sumando**.",
+          formula: "x - 2 = 6 \\;\\to\\; x = 6 + 2 = 8",
+        },
+      ],
+      visual: { kind: "anim", scene: "balanza-globos", params: { b: 2, c: 6 } },
+    },
+    {
+      id: "multiplica-pasa-dividiendo",
       type: "slide",
       help: [
         {
           label: "Operación inversa",
-          message: "Para dejar la $x$ sola se aplica la operación contraria a la que le afecta: dividir deshace multiplicar y multiplicar deshace dividir.",
-        },
-        {
-          label: "Comprueba",
-          message: "Sustituye: con $x = 5$, $3x = 15$ ✓. Con $x = 15$, $\\frac{x}{3} = 5$ ✓.",
+          message: "Si $3$ cajas iguales pesan $12$, cada una pesa la tercera parte: dividir deshace multiplicar.",
         },
       ],
-      title: "Resolver $ax = b$ y $x / a = b$",
+      title: "Lo que multiplica, pasa dividiendo",
       blocks: [
         {
-          kind: "compare",
-          left: {
-            title: "$ax = b$",
-            text: "Se **divide** entre $a$ los dos miembros: lo que multiplica, pasa dividiendo.",
-            math: ["3x = 15 \\to x = \\dfrac{15}{3} = 5"],
-            tone: "ok",
-          },
-          right: {
-            title: "$\\dfrac{x}{a} = b$",
-            text: "Se **multiplica** por $a$ los dos miembros: lo que divide, pasa multiplicando.",
-            math: ["\\dfrac{x}{3} = 5 \\to x = 5 \\cdot 3 = 15"],
-            tone: "info",
-          },
+          kind: "rule",
+          title: "Si la x está multiplicada",
+          text: "Se **reparte** en $a$ grupos iguales: se divide entre $a$ en los dos miembros.",
+          formula: "3x = 12 \\;\\to\\; x = \\dfrac{12}{3} = 4",
         },
       ],
-      visual: { kind: "anim", scene: "balanza-ecuacion", params: { a: 3, b: 0, c: 15 } },
+      visual: { kind: "anim", scene: "balanza-repartir", params: { a: 3, c: 12 } },
     },
     {
-      id: "check-suma",
-      type: "fill_in_blank",
+      id: "divide-pasa-multiplicando",
+      type: "slide",
       help: [
         {
-          label: "Pasa el 9",
-          message: "El $9$ suma en el primer miembro: pasa restando al segundo.",
+          label: "Operación inversa",
+          message: "Si un tercio de la caja pesa $5$, la caja entera son tres tercios: multiplicar deshace dividir.",
         },
       ],
-      title: "Una suma",
-      question: "Resuelve $x + 9 = 15$ (solo el valor de $x$)",
-      correctAnswers: ["6"],
-      explanation: "$x = 15 - 9 = 6$. Comprobación: $6 + 9 = 15$.",
-    },
-    {
-      id: "check-resta",
-      type: "predict",
-      help: [
+      title: "Lo que divide, pasa multiplicando",
+      blocks: [
         {
-          label: "Resta que pasa sumando",
-          message: "En $x - 5 = 2$, el $5$ resta: pasa sumando al otro miembro.",
+          kind: "rule",
+          title: "Si la x está dividida",
+          text: "Se pone $a$ veces lo mismo en cada plato: se multiplica por $a$ en los dos miembros.",
+          formula: "\\dfrac{x}{3} = 5 \\;\\to\\; x = 5 \\cdot 3 = 15",
         },
       ],
-      title: "Una resta",
-      question: "¿Cuál es la solución de $x - 5 = 2$?",
-      mode: "choice",
-      choices: [
-        { id: "7", label: "$x = 7$" },
-        { id: "-3", label: "$x = -3$", incorrectFeedback: "Has restado el $5$ otra vez: lo que resta pasa sumando." },
-        { id: "3", label: "$x = 3$", incorrectFeedback: "Has hecho $5 - 2$; el $5$ pasa sumando al segundo miembro." },
-        { id: "10", label: "$x = 10$", incorrectFeedback: "Has multiplicado $5 \\cdot 2$; aquí la operación es una resta." },
-      ],
-      correctChoiceId: "7",
-      shuffleChoices: true,
-      explanation: "$x = 2 + 5 = 7$. Comprobación: $7 - 5 = 2$.",
-    },
-    {
-      id: "check-producto",
-      type: "fill_in_blank",
-      help: [
-        {
-          label: "Dividir",
-          message: "El $4$ multiplica a la $x$: pasa dividiendo.",
-        },
-      ],
-      title: "Un producto",
-      question: "Resuelve $4x = 28$ (solo el valor de $x$)",
-      correctAnswers: ["7"],
-      explanation: "$x = 28 : 4 = 7$.",
-    },
-    {
-      id: "check-cociente",
-      type: "fill_in_blank",
-      help: [
-        {
-          label: "Multiplicar",
-          message: "La $x$ está dividida entre $3$: el $3$ pasa multiplicando.",
-        },
-      ],
-      title: "Un cociente",
-      question: "Resuelve $\\dfrac{x}{3} = 5$ (solo el valor de $x$)",
-      correctAnswers: ["15"],
-      explanation: "$x = 5 \\cdot 3 = 15$.",
+      visual: { kind: "anim", scene: "balanza-trozos", params: { a: 3, c: 5 } },
     },
   ],
 };

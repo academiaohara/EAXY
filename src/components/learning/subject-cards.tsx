@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
 import { SUBJECT_ICONS } from "@/components/layout/subject-icons";
+import { SectionHeading } from "@/components/layout/page-hero";
 import type { CourseCatalogEntry } from "@/lib/curriculum/types";
 import { groupCoursesByLevel } from "@/lib/navigation/course-levels";
 import {
@@ -16,35 +17,21 @@ type SubjectCardsProps = {
 
 export function SubjectCards({ courses }: SubjectCardsProps) {
   return (
-    <section
-      className="space-y-4"
-      data-testid="subject-cards"
-      aria-labelledby="materias-title"
-    >
-      <header className="space-y-1">
-        <h2
-          id="materias-title"
-          className="font-display text-xl font-bold tracking-tight text-ink"
-        >
-          Tus materias
-        </h2>
-        <p className="text-sm text-ink-muted">
-          Elige una materia para ver sus cursos y temarios.
-        </p>
-      </header>
+    <section className="space-y-6" data-testid="subject-cards" aria-labelledby="materias-title">
+      <SectionHeading
+        id="materias-title"
+        eyebrow="Materias"
+        title="Tus materias"
+        description="Elige una materia para ver sus cursos y temarios."
+      />
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {SUBJECTS.map((subject) => {
           const theme = SUBJECT_THEME[subject.key];
           const Icon = SUBJECT_ICONS[subject.key];
-          const own = courses.filter(
-            (course) => subjectOfCourse(course) === subject.key,
-          );
+          const own = courses.filter((course) => subjectOfCourse(course) === subject.key);
           const available = own.filter((course) => course.lessonCount > 0);
-          const lessons = available.reduce(
-            (sum, course) => sum + course.lessonCount,
-            0,
-          );
+          const lessons = available.reduce((sum, course) => sum + course.lessonCount, 0);
           const levels = groupCoursesByLevel(own);
 
           return (
@@ -52,72 +39,75 @@ export function SubjectCards({ courses }: SubjectCardsProps) {
               key={subject.key}
               href={subject.href}
               data-testid={`subject-card-${subject.key}`}
-              className="group relative flex min-h-[25rem] flex-col overflow-hidden rounded-[2rem] border border-border bg-paper-raised shadow-[0_18px_50px_-38px_rgb(25_58_50/0.55)] outline-none transition-all hover:-translate-y-1 hover:border-ink/15 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-cobalt/40"
+              className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-white p-7 outline-none transition duration-300 hover:-translate-y-1 hover:border-indigo-brand/20 hover:shadow-[0_34px_60px_-40px_rgb(88_86_214/0.6)] focus-visible:ring-2 focus-visible:ring-indigo-brand/40"
             >
-              <div
+              <span
+                className={cn("absolute inset-x-0 top-0 h-1 bg-gradient-to-r opacity-80", theme.bar)}
+                aria-hidden
+              />
+              <span
                 className={cn(
-                  "relative flex h-32 items-end justify-between overflow-hidden bg-gradient-to-br p-5 text-white",
-                  theme.gradient,
+                  "pointer-events-none absolute -bottom-8 -right-2 select-none font-brand text-[9rem] leading-none opacity-[0.06]",
+                  theme.text,
                 )}
+                aria-hidden
               >
-                <span
-                  className="pointer-events-none absolute -right-2 -top-6 select-none font-mono text-[7rem] font-medium leading-none text-white/15"
-                  aria-hidden
-                >
-                  {subject.glyph}
-                </span>
-                <span className="relative flex size-11 items-center justify-center rounded-2xl bg-white/20 ring-1 ring-white/30 backdrop-blur-sm">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                {available.length === 0 ? (
-                  <span className="relative rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-semibold backdrop-blur-sm">
-                    Próximamente
-                  </span>
-                ) : null}
-              </div>
+                {subject.glyph}
+              </span>
 
-              <div className="flex flex-1 flex-col gap-3 p-5">
-                <div className="space-y-1">
-                  <h3 className="font-display text-xl font-bold text-ink">
-                    {subject.label}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-ink-muted">
-                    {subject.description}
-                  </p>
-                </div>
-                <div
-                  className="flex flex-wrap gap-1.5"
-                  aria-label={`Años de ${subject.label}`}
-                >
-                  {levels.map((level) => (
-                    <span
-                      key={level.key}
-                      className={cn(
-                        "rounded-full px-2.5 py-1 text-xs font-bold",
-                        level.courses.some((course) => course.lessonCount > 0)
-                          ? theme.badge
-                          : "bg-paper text-ink-muted",
-                      )}
-                    >
-                      {level.label}
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-auto flex items-center justify-between pt-1">
-                  <p className="text-xs font-medium text-ink-muted">
-                    {available.length > 0
-                      ? `${lessons} ${lessons === 1 ? "lección" : "lecciones"}`
-                      : `${own.length} cursos en preparación`}
-                  </p>
+              <div className="relative flex items-start justify-between gap-4">
+                <div className="flex items-center gap-4">
                   <span
                     className={cn(
-                      "flex size-8 items-center justify-center rounded-full transition-colors group-hover:bg-ink group-hover:text-white",
-                      theme.badge,
+                      "flex size-12 items-center justify-center rounded-2xl shadow-sm",
+                      theme.solid,
                     )}
                   >
-                    <ArrowRightIcon className="size-4" aria-hidden />
+                    <Icon className="size-5" aria-hidden />
                   </span>
+                  <div>
+                    <h3 className="font-brand text-2xl font-medium tracking-tight text-ink">
+                      {subject.label}
+                    </h3>
+                    <p className="text-sm text-ink-muted">{subject.tagline}</p>
+                  </div>
                 </div>
+                <span
+                  className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border text-ink-muted transition group-hover:rotate-45 group-hover:border-transparent group-hover:bg-ink group-hover:text-white"
+                  aria-hidden
+                >
+                  <ArrowUpRightIcon className="size-4" />
+                </span>
+              </div>
+
+              <p className="relative mt-5 max-w-md text-[0.95rem] leading-relaxed text-ink-muted">
+                {subject.description}
+              </p>
+
+              <div className="relative mt-6 flex items-center justify-between gap-4 border-t border-border/70 pt-5">
+                <div className="flex flex-wrap gap-1.5" aria-label={`Años de ${subject.label}`}>
+                  {levels.map((level) => {
+                    const open = level.courses.some((course) => course.lessonCount > 0);
+                    return (
+                      <span
+                        key={level.key}
+                        className={cn(
+                          "rounded-full px-2.5 py-1 text-xs font-semibold",
+                          open
+                            ? theme.badge
+                            : "border border-dashed border-border text-ink-muted/60",
+                        )}
+                      >
+                        {level.label}
+                      </span>
+                    );
+                  })}
+                </div>
+                <p className="shrink-0 text-xs font-semibold text-ink-muted">
+                  {available.length > 0
+                    ? `${lessons} ${lessons === 1 ? "lección" : "lecciones"}`
+                    : "Próximamente"}
+                </p>
               </div>
             </Link>
           );

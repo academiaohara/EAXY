@@ -32,7 +32,6 @@ import { buildRutherford } from "@/components/lesson/anim/scenes/industrial/fq2-
 import { buildDestilacion } from "@/components/lesson/anim/scenes/industrial/fq2-destilacion";
 import { buildParticulasEstados } from "@/components/lesson/anim/scenes/industrial/fq2-materia";
 import { buildMetodoCientifico } from "@/components/lesson/anim/scenes/industrial/fq2-metodo";
-import { buildHomologiaConstruccion, buildElipseCircunferencias, buildParabolaFocoDirectriz, buildEjeRadicalConstruccion, buildAbatimientoPunto, buildDesarrolloConoDt2 } from "@/components/lesson/anim/scenes/industrial/dt2-construcciones";
 import { buildVistasPieza } from "@/components/lesson/anim/scenes/industrial/dt1-vistas";
 import { buildPerspectivaFrontal } from "@/components/lesson/anim/scenes/industrial/dt1-conico";
 import { buildCuboIsometrico } from "@/components/lesson/anim/scenes/industrial/dt1-axonometria";
@@ -179,8 +178,10 @@ import { buildTablaUnidades } from "@/components/lesson/anim/scenes/tabla-unidad
 import { buildFraccionEquivalente } from "@/components/lesson/anim/scenes/fraccion-equivalente";
 import { buildFraccionOperador } from "@/components/lesson/anim/scenes/fraccion-operador";
 import { buildFraccionPartes } from "@/components/lesson/anim/scenes/fraccion-partes";
+import { buildFraccionAreas } from "@/components/lesson/anim/scenes/fraccion-areas";
 import { buildFraccionRecta } from "@/components/lesson/anim/scenes/fraccion-recta";
 import { buildFraccionBarrasSuma } from "@/components/lesson/anim/scenes/fraccion-barras-suma";
+import { buildFraccionSumaPasos } from "@/components/lesson/anim/scenes/fraccion-suma-pasos";
 import { buildFraccionCabe } from "@/components/lesson/anim/scenes/fraccion-cabe";
 import { buildFraccionCombinada } from "@/components/lesson/anim/scenes/fraccion-combinada";
 import { buildFraccionGastoResto } from "@/components/lesson/anim/scenes/fraccion-gasto-resto";
@@ -198,6 +199,11 @@ import { buildReglaTresCruz } from "@/components/lesson/anim/scenes/regla-tres-c
 import { buildTablaRazon } from "@/components/lesson/anim/scenes/tabla-razon";
 
 import { buildBalanzaEcuacion } from "@/components/lesson/anim/scenes/balanza-ecuacion";
+import {
+  buildBalanzaIgualdad,
+  buildBalanzaProbar,
+  buildBalanzaResolver,
+} from "@/components/lesson/anim/scenes/balanza-escenas";
 import { buildMaquinaFuncion } from "@/components/lesson/anim/scenes/maquina-funcion";
 import { buildSemejantesAgrupar } from "@/components/lesson/anim/scenes/semejantes-agrupar";
 import { buildLetrasValores } from "@/components/lesson/anim/scenes/letras-valores";
@@ -386,10 +392,12 @@ export const SLIDE_ANIM_REGISTRY: Record<SlideAnimId, Builder> = {
   "cuadricula-porcentaje": (p) => buildCuadriculaPorcentaje(p),
   "aumento-barra": (p) => buildAumentoBarra(p),
   "fraccion-partes": (p) => buildFraccionPartes(p),
+  "fraccion-areas": (p) => buildFraccionAreas(p),
   "fraccion-recta": (p) => buildFraccionRecta(p),
   "fraccion-operador": (p) => buildFraccionOperador(p),
   "fraccion-equivalente": (p) => buildFraccionEquivalente(p),
   "fraccion-barras-suma": (p) => buildFraccionBarrasSuma(p),
+  "fraccion-suma-pasos": (p) => buildFraccionSumaPasos(p),
   "fraccion-de-fraccion": (p) => buildFraccionDeFraccion(p),
   "simplificar-factores": (p) => buildSimplificarFactores(p),
   "simplificar-irreducible": (p) => buildSimplificarIrreducible(p),
@@ -397,6 +405,12 @@ export const SLIDE_ANIM_REGISTRY: Record<SlideAnimId, Builder> = {
   "fraccion-combinada": (p) => buildFraccionCombinada(p),
   "fraccion-gasto-resto": (p) => buildFraccionGastoResto(p),
   "balanza-ecuacion": (p) => buildBalanzaEcuacion(p),
+  "balanza-igualdad": () => buildBalanzaIgualdad(),
+  "balanza-probar": () => buildBalanzaProbar(),
+  "balanza-quitar": (p) => buildBalanzaResolver({ op: "+", b: p.b, c: p.c }),
+  "balanza-globos": (p) => buildBalanzaResolver({ op: "-", b: p.b, c: p.c }),
+  "balanza-repartir": (p) => buildBalanzaResolver({ op: "*", a: p.a, c: p.c }),
+  "balanza-trozos": (p) => buildBalanzaResolver({ op: "/", a: p.a, c: p.c }),
   "maquina-funcion": (p) => buildMaquinaFuncion(p),
   "semejantes-agrupar": (p) => buildSemejantesAgrupar(p),
   "letras-valores": () => buildLetrasValores(),
@@ -859,12 +873,6 @@ export const SLIDE_ANIM_REGISTRY: Record<SlideAnimId, Builder> = {
   "dt1-cubo-isometrico": () => buildCuboIsometrico(),
   "dt1-perspectiva-frontal": () => buildPerspectivaFrontal(),
   "dt1-vistas-pieza": () => buildVistasPieza(),
-  "dt2-homologia-construccion": () => buildHomologiaConstruccion(),
-  "dt2-elipse-circunferencias": () => buildElipseCircunferencias(),
-  "dt2-parabola-foco-directriz": () => buildParabolaFocoDirectriz(),
-  "dt2-eje-radical-construccion": () => buildEjeRadicalConstruccion(),
-  "dt2-abatimiento-punto": () => buildAbatimientoPunto(),
-  "dt2-desarrollo-cono": () => buildDesarrolloConoDt2(),
   "fq2-metodo-cientifico": () => buildMetodoCientifico(),
   "fq2-particulas-estados": () => buildParticulasEstados(),
   "fq2-destilacion": () => buildDestilacion(),

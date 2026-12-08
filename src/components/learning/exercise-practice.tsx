@@ -37,7 +37,7 @@ export function ExercisePractice({
       <header className="space-y-4">
         <Breadcrumbs
           items={[
-            { label: "Aprender", href: APRENDER_HOME_HREF },
+            { label: "Mi curso", href: APRENDER_HOME_HREF },
             ...(lessonId && lessonTitle
               ? [
                   {
@@ -49,8 +49,8 @@ export function ExercisePractice({
             { label: "Ejercicio" },
           ]}
         />
-        <div className="rounded-[2rem] bg-ink p-8 text-white shadow-[0_24px_64px_-44px_rgb(25_58_50/0.75)]">
-          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-sun">
+        <div className="rounded-[2rem] bg-night-sky p-8 text-white shadow-[0_24px_64px_-44px_rgb(18_26_61/0.75)]">
+          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-sky">
             Zona de práctica
           </p>
           <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight">

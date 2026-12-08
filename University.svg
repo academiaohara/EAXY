@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="100mm"
+   height="100mm"
+   viewBox="0 0 100 100"
+   version="1.1"
+   id="svg1"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1">
+    <linearGradient
+       id="linearGradient29">
+      <stop
+         style="stop-color:#aee9fd;stop-opacity:1;"
+         offset="0"
+         id="stop27" />
+      <stop
+         style="stop-color:#5ac4f9;stop-opacity:1;"
+         offset="0.37398374"
+         id="stop28" />
+      <stop
+         style="stop-color:#5974e0;stop-opacity:1;"
+         offset="1"
+         id="stop29" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient26">
+      <stop
+         style="stop-color:#fdfdfd;stop-opacity:1;"
+         offset="0"
+         id="stop24" />
+      <stop
+         style="stop-color:#5ac4f9;stop-opacity:1;"
+         offset="0.47126001"
+         id="stop25" />
+      <stop
+         style="stop-color:#5974e0;stop-opacity:1;"
+         offset="1"
+         id="stop26" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient23">
+      <stop
+         style="stop-color:#5abbf6;stop-opacity:1;"
+         offset="0"
+         id="stop21" />
+      <stop
+         style="stop-color:#8fdffd;stop-opacity:0.30810812;"
+         offset="0.49416342"
+         id="stop22" />
+      <stop
+         style="stop-color:#8fdffd;stop-opacity:0;"
+         offset="1"
+         id="stop23" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient17">
+      <stop
+         style="stop-color:#5aaaf1;stop-opacity:1;"
+         offset="0"
+         id="stop16" />
+      <stop
+         style="stop-color:#8fdffd;stop-opacity:0.30810812;"
+         offset="0.49416342"
+         id="stop17" />
+      <stop
+         style="stop-color:#8fdffd;stop-opacity:0;"
+         offset="1"
+         id="stop20" />
+    </linearGradient>
+    <linearGradient
+       id="linearGradient32">
+      <stop
+         style="stop-color:#90e0fd;stop-opacity:1;"
+         offset="0"
+         id="stop32" />
+      <stop
+         style="stop-color:#5ac4f9;stop-opacity:1;"
+         offset="0.37398374"
+         id="stop34" />
+      <stop
+         style="stop-color:#5974e0;stop-opacity:1;"
+         offset="1"
+         id="stop33" />
+    </linearGradient>
+    <linearGradient
+       xlink:href="#linearGradient29"
+       id="linearGradient34"
+       gradientUnits="userSpaceOnUse"
+       x1="20.961823"
+       y1="50.098843"
+       x2="78.592621"
+       y2="50.098843"
+       gradientTransform="translate(1.6561338,0.36802974)" />
+    <linearGradient
+       xlink:href="#linearGradient32"
+       id="linearGradient35"
+       gradientUnits="userSpaceOnUse"
+       x1="20.961823"
+       y1="50.098843"
+       x2="78.592621"
+       y2="50.098843"
+       gradientTransform="translate(1.6561338,0.36802974)" />
+    <linearGradient
+       xlink:href="#linearGradient32"
+       id="linearGradient36"
+       gradientUnits="userSpaceOnUse"
+       x1="20.961823"
+       y1="50.098843"
+       x2="78.592621"
+       y2="50.098843"
+       gradientTransform="translate(1.6561338,0.36802974)" />
+    <linearGradient
+       xlink:href="#linearGradient32"
+       id="linearGradient37"
+       gradientUnits="userSpaceOnUse"
+       x1="20.961823"
+       y1="50.098843"
+       x2="78.592621"
+       y2="50.098843"
+       gradientTransform="translate(1.6561338,0.36802974)" />
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath1">
+      <path
+         id="path1"
+         style="fill:#ffffff;fill-opacity:1;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke"
+         class="powerclip"
+         d="M 17.617957,24.346106 H 85.248753 V 76.587641 H 17.617957 Z M 10.764404,58.270611 V 81.431643 H 91.30755 V 58.270611 Z" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath2">
+      <path
+         id="path2"
+         style="fill:#ffffff;fill-opacity:1;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke"
+         class="powerclip"
+         d="M 17.617957,24.346106 H 85.248753 V 76.587641 H 17.617957 Z M 10.764404,58.270611 V 81.431643 H 91.30755 V 58.270611 Z" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath3">
+      <path
+         id="path3"
+         style="fill:#ffffff;fill-opacity:1;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke"
+         class="powerclip"
+         d="M 17.617957,24.346106 H 85.248753 V 76.587641 H 17.617957 Z M 10.764404,58.270611 V 81.431643 H 91.30755 V 58.270611 Z" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath4">
+      <path
+         id="path4"
+         style="fill:#ffffff;fill-opacity:1;stroke-width:0.3;stroke-linecap:round;stroke-linejoin:round;paint-order:fill markers stroke"
+         class="powerclip"
+         d="M 17.617957,24.346106 H 85.248753 V 76.587641 H 17.617957 Z M 10.764404,58.270611 V 81.431643 H 91.30755 V 58.270611 Z" />
+    </clipPath>
+    <linearGradient
+       xlink:href="#linearGradient26"
+       id="linearGradient13"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(-0.89352811,-1.4045268)"
+       x1="20.961823"
+       y1="50.098843"
+       x2="78.592621"
+       y2="50.098843" />
+    <linearGradient
+       xlink:href="#linearGradient23"
+       id="linearGradient16"
+       x1="17.34222"
+       y1="63.610146"
+       x2="22.21224"
+       y2="63.610146"
+       gradientUnits="userSpaceOnUse" />
+    <linearGradient
+       xlink:href="#linearGradient17"
+       id="linearGradient2"
+       gradientUnits="userSpaceOnUse"
+       x1="17.34222"
+       y1="63.610146"
+       x2="22.21224"
+       y2="63.610146" />
+  </defs>
+  <g
+     id="layer1">
+    <g
+       id="g31"
+       transform="translate(-1.4332941,4.2889913)">
+      <path
+         id="rect1"
+         clip-path="url(#clipPath4)"
+         style="fill:url(#linearGradient34);fill-opacity:1;stroke:none;stroke-opacity:1"
+         d="M 22.617741,71.587497 V 47.090801 h 4.594035 v 8.7297 h 2.270145 v -8.7297 h 4.599203 v 24.496696 z"
+         transform="matrix(1,0,0,-1,0,108.71598)" />
+      <path
+         id="rect2"
+         clip-path="url(#clipPath3)"
+         style="fill:url(#linearGradient35);fill-opacity:1;stroke:none;stroke-opacity:1"
+         d="M 38.006982,71.587575 V 47.090879 41.280381 h 3.567225 v 8.7297 h 2.270145 v -6.98252 h 1.380794 v -1.74718 h 4.245219 v 5.810498 24.496696 z"
+         transform="matrix(1,0,0,-1,0,102.90556)" />
+      <path
+         id="rect4"
+         clip-path="url(#clipPath2)"
+         style="fill:url(#linearGradient36);fill-opacity:1;stroke:none;stroke-opacity:1"
+         d="M 53.396224,71.587575 V 47.090879 41.280381 35.313303 h 4.225582 v 8.7297 h 2.270145 v -6.98252 h 1.380278 v -1.74718 h 3.587378 v 5.967078 5.810498 24.496696 z"
+         transform="matrix(1,0,0,-1,0,96.938481)" />
+      <path
+         id="rect7"
+         clip-path="url(#clipPath1)"
+         style="fill:url(#linearGradient37);fill-opacity:1;stroke:none;stroke-opacity:1"
+         d="M 68.785465,71.587574 V 47.090878 41.28038 35.313303 29.346225 h 4.527373 v 8.7297 h 2.270145 v -8.7297 h 4.665865 v 5.967078 5.967077 5.810498 24.496696 z"
+         transform="matrix(1,0,0,-1,0,90.971404)" />
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:Impact;-inkscape-font-specification:Impact;font-variation-settings:normal;text-align:center;word-spacing:0.268872px;writing-mode:lr-tb;direction:ltr;text-anchor:middle;opacity:1;vector-effect:none;fill:url(#linearGradient13);fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;paint-order:fill markers stroke;stop-color:#000000;stop-opacity:1"
+         x="51.433292"
+         y="70.19841"
+         id="text4"><tspan
+           id="tspan4"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7.76111px;font-family:Mileast;-inkscape-font-specification:Mileast;vector-effect:none;fill:url(#linearGradient13);fill-opacity:1;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;stop-color:#000000;stop-opacity:1"
+           x="51.433292"
+           y="70.19841">UNIVERSITY</tspan></text>
+      <path
+         style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:url(#linearGradient2);stroke-width:0.616642;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;paint-order:fill markers stroke;stop-color:#000000;stop-opacity:1"
+         d="m 18.989501,63.610145 c -3.8665,0 0.03118,0 1.964431,0 1.93325,0 1.90207,0 -1.964431,0 z"
+         id="path9"
+         transform="matrix(1.6943298,0,0,1,-5.8235135,3.8294365)" />
+      <path
+         style="font-variation-settings:normal;opacity:1;vector-effect:none;fill:none;fill-opacity:1;stroke:url(#linearGradient16);stroke-width:0.616642;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;-inkscape-stroke:none;paint-order:fill markers stroke;stop-color:#000000;stop-opacity:1"
+         d="m 18.989501,63.610145 c -3.8665,0 0.03118,0 1.964431,0 1.93325,0 1.90207,0 -1.964431,0 z"
+         id="path9-9"
+         transform="matrix(-1.6156768,0,0,1,106.97277,3.8294365)" />
+    </g>
+  </g>
+</svg>

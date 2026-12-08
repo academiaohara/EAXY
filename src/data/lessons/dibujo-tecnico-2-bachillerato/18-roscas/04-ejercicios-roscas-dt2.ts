@@ -1,0 +1,46 @@
+import type { InteractiveLesson } from "@/lib/lesson/types";
+import { DT2_SUBTITLES } from "@/data/lessons/shared";
+import { calc, nums, pick, sort } from "@/data/lessons/tec1-helpers";
+
+/** Ejercicios del tema 18 de Dibujo Técnico 2º Bachillerato (roscas), separados de las lecciones de teoría. */
+export const ejerciciosRoscasDt2Lesson: InteractiveLesson = {
+  slug: "ejercicios-roscas-dt2",
+  title: "4. Ejercicios del tema",
+  subtitle: DT2_SUBTITLES[18],
+  stage: { theme: "board" },
+  steps: [
+    calc("t18-08l1-calc-broca", "Broca para M10", "Para roscar un agujero M10 de paso grueso (1,5 mm), la broca previa es aproximadamente d − P. ¿Cuántos mm mide?", nums(8.5), "10 − 1,5 = 8,5 mm.", "Resta el paso del diámetro."),
+    calc("t18-08l1-calc-nucleo", "Núcleo de M8", "Una rosca M8 tiene paso 1,25 mm. ¿Cuál es el diámetro del núcleo d − 1,2269·P, en mm? (dos decimales)", nums(6.47, 6.466), "8 − 1,2269 · 1,25 ≈ 6,47 mm.", "Multiplica el paso por 1,2269."),
+    sort("t18-08l1-clasifica", "Representación de roscas", "Clasifica cada trazo de una rosca exterior (tornillo) según su tipo de línea.",
+      [["gru", "Línea gruesa", "cobalt"], ["fin", "Línea fina", "amber"]],
+      [["Diámetro exterior en vista lateral", "gru"], ["Círculo exterior en vista frontal", "gru"], ["Límite de la parte roscada", "gru"], ["Diámetro del núcleo en vista lateral", "fin"], ["Arco de tres cuartos en vista frontal", "fin"], ["Fondo de los filetes", "fin"]],
+      "En una rosca exterior, grueso para el diámetro mayor y fino para el núcleo.",
+    ),
+    pick("t18-08l1-check", "Designación", "¿Qué significa «M12» en la designación de un tornillo?",
+      "Rosca métrica de 12 mm de diámetro nominal",
+      [["Material de 12 kg", "M no es material."], ["Medida de 12 cm de longitud", "El diámetro es 12 mm."], ["Mecanizado de clase 12", "No es esa su función."]],
+      "M indica rosca métrica ISO y 12 el diámetro nominal en mm.",
+    ),
+    pick("t18-04-m10", "Designación métrica", "Actividad 1: rosca métrica de 10 mm de diámetro exterior, paso normal y hélice a derechas. ¿Cómo se designa?",
+      "M10",
+      [["M10 × 1,5", "El paso normal no se escribe."], ["M10 dcha.", "La hélice a derechas se omite."], ["W10", "W es Whitworth."]],
+      "En la métrica normal, de una entrada y a derechas, basta con M y el diámetro.",
+    ),
+    pick("t18-04-fina", "Rosca fina", "Actividad 2: rosca métrica de 42 mm con paso 3 mm (fino). ¿Cómo se designa?",
+      "M42 × 3",
+      [["M42", "Falta el paso, que no es el normal."], ["M3 × 42", "Primero va el diámetro."], ["Tr 42 × 3", "Tr es trapecial."]],
+      "El paso fino se añade con «×».",
+    ),
+    pick("t18-04-trapecial", "Rosca trapecial de dos entradas", "Actividad 5: rosca trapecial de 44 mm de diámetro, paso 7 mm y dos entradas. ¿Cómo se designa?",
+      "Tr 44 × 7 (2 entr.)",
+      [["Tr 44 × 14", "El avance (14) no es el paso."], ["M44 × 7 (2 entr.)", "M es métrica."], ["Tr 7 × 44", "Primero el diámetro."]],
+      "Se indica el paso y, aparte, el número de entradas.",
+    ),
+    calc("t18-04-avance", "Avance", "Una rosca trapecial de paso 7 mm tiene dos entradas. ¿Cuánto avanza la tuerca en una vuelta, en mm?", nums(14), "Avance = n.º de entradas · paso = 2 · 7 = 14 mm.", "Multiplica el paso por las entradas."),
+    sort("t18-04-letras", "¿Qué rosca?", "Asocia cada letra con el tipo de rosca.",
+      [["m", "Métrica", "cobalt"], ["w", "Whitworth", "amber"], ["tr", "Trapecial", "emerald"], ["s", "Diente de sierra", "rose"]],
+      [["M", "m"], ["Diámetros en mm, perfil triangular a 60°", "m"], ["W", "w"], ["Diámetros en pulgadas", "w"], ["Tr", "tr"], ["Husillos de movimiento", "tr"], ["S", "s"], ["Esfuerzos en un solo sentido", "s"]],
+      "La letra va delante de las medidas.",
+    ),
+  ],
+};

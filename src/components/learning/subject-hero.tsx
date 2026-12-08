@@ -1,6 +1,5 @@
 import { SUBJECT_ICONS } from "@/components/layout/subject-icons";
-import { Breadcrumbs } from "@/components/layout/breadcrumbs";
-import { APRENDER_HOME_HREF } from "@/lib/navigation/learning-trail";
+import { HeroChips, PageHero } from "@/components/layout/page-hero";
 import { SUBJECT_THEME, type Subject } from "@/lib/navigation/subjects";
 import { cn } from "@/lib/utils";
 
@@ -10,68 +9,41 @@ type SubjectHeroProps = {
   lessonCount: number;
 };
 
-export function SubjectHero({
-  subject,
-  courseCount,
-  lessonCount,
-}: SubjectHeroProps) {
+export function SubjectHero({ subject, courseCount, lessonCount }: SubjectHeroProps) {
   const theme = SUBJECT_THEME[subject.key];
   const Icon = SUBJECT_ICONS[subject.key];
 
   return (
-    <div className="space-y-5">
-      <Breadcrumbs
-        items={[
-          { label: "Aprender", href: APRENDER_HOME_HREF },
-          { label: subject.label },
-        ]}
-      />
-      <section
-        className={cn(
-          "relative overflow-hidden rounded-[2rem] border border-border bg-paper-raised p-6 shadow-[0_24px_60px_-44px_rgb(25_58_50/0.55)] sm:p-8",
-          theme.hoverBorder,
-        )}
-        data-testid="subject-hero"
-      >
+    <PageHero
+      testId="subject-hero"
+      breadcrumbs={[{ label: "Explorar", href: "/aprender/explorar" }, { label: subject.label }]}
+      leading={
         <span
           className={cn(
-            "pointer-events-none absolute -bottom-10 right-6 select-none font-mono text-[11rem] leading-none opacity-[0.08]",
-            theme.text,
+            "flex size-14 items-center justify-center rounded-2xl shadow-[0_14px_30px_-12px_rgb(0_0_0/0.6)] ring-1 ring-white/20",
+            theme.solid,
           )}
-          aria-hidden
         >
-          {subject.glyph}
+          <Icon className="size-6" aria-hidden />
         </span>
-        <div className="relative flex items-start gap-5">
-          <span
-            className={cn(
-              "flex size-14 shrink-0 items-center justify-center rounded-2xl",
-              theme.badge,
-            )}
-          >
-            <Icon className="size-7" aria-hidden />
-          </span>
-          <div className="space-y-2">
-            <p
-              className={cn(
-                "text-xs font-bold uppercase tracking-[0.14em]",
-                theme.text,
-              )}
-            >
-              Materia
-            </p>
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-              {subject.label}
-            </h1>
-            <p className="max-w-xl text-ink-muted">{subject.description}</p>
-            <p className="pt-1 text-sm font-semibold text-ink-muted">
-              {courseCount > 0
-                ? `${courseCount} ${courseCount === 1 ? "curso disponible" : "cursos disponibles"} · ${lessonCount} ${lessonCount === 1 ? "lección" : "lecciones"}`
-                : "Cursos en preparación"}
-            </p>
-          </div>
-        </div>
-      </section>
-    </div>
+      }
+      eyebrow="Materia"
+      title={subject.label}
+      description={
+        <>
+          <p>{subject.description}</p>
+          <HeroChips
+            items={
+              courseCount > 0
+                ? [
+                    `${courseCount} ${courseCount === 1 ? "curso" : "cursos"}`,
+                    `${lessonCount} ${lessonCount === 1 ? "lección" : "lecciones"}`,
+                  ]
+                : ["Cursos en preparación"]
+            }
+          />
+        </>
+      }
+    />
   );
 }

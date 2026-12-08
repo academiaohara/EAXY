@@ -16,6 +16,13 @@
   --color-cobalt-tint: var(--cobalt-tint);
   --color-sun: var(--sun);
   --color-coral: var(--coral);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-sky: var(--sky);
+  --color-sky-tint: var(--sky-tint);
+  --color-indigo-brand: var(--indigo);
+  --color-university: var(--university);
+  --font-brand: var(--font-brand);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-display: var(--font-display);
@@ -59,17 +66,73 @@
 }
 
 :root {
+  /* Ohara — paleta de marca (logo: blanco → cielo → índigo) */
+  --night: #0a0f2e;
+  --night-2: #141b48;
+  --sky: #5ac8fa;
+  --sky-tint: #e7f6fe;
+  --indigo: #5856d6;
+  --indigo-deep: #3f3cb8;
+  --university: #e0291a;
+  --sun: #f6c453;
+  --coral: #ff7a66;
+  --ink: #121a3d;
+  --ink-muted: #5a6385;
+  --paper: #f5f7fc;
+  --paper-raised: #ffffff;
+  --cobalt: var(--indigo);
+  --cobalt-tint: #ecebfc;
+  --border: #e0e4f0;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-raised);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--cobalt-tint);
+  --secondary-foreground: var(--ink);
+  --muted: var(--cobalt-tint);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--cobalt-tint);
+  --accent-foreground: var(--ink);
+  --destructive: #c0392b;
+  --input: var(--border);
+  --ring: var(--indigo);
+  --radius: 0.75rem;
+  --sidebar: var(--paper-raised);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--indigo);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--cobalt-tint);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--indigo);
+  --chart-1: var(--indigo);
+  --chart-2: var(--sky);
+  --chart-3: var(--ink);
+  --chart-4: var(--border);
+  --chart-5: var(--cobalt-tint);
+}
+
+/**
+ * Paleta original (bosque/marfil) que siguen usando las lecciones interactivas.
+ * Se aplica en los layouts de lección para que el cambio de marca a Ohara no las altere.
+ */
+.lesson-legacy-palette {
   --forest: #193a32;
   --ivory: #f4f3ec;
   --surface: #fffdf8;
   --sun: #f4c95d;
   --coral: #e9785c;
   --muted-ink: #60736c;
-  --ink: var(--forest);
-  --ink-muted: var(--muted-ink);
-  --paper: var(--ivory);
-  --paper-raised: var(--surface);
-  --cobalt: var(--forest);
+  --ink: #193a32;
+  --ink-muted: #60736c;
+  --paper: #f4f3ec;
+  --paper-raised: #fffdf8;
+  --cobalt: #193a32;
   --cobalt-tint: #e5eee9;
   --border: #d8dfd9;
 
@@ -452,12 +515,12 @@
   background-image:
     radial-gradient(
       60rem 28rem at 15% -10%,
-      rgb(67 83 255 / 0.1),
+      rgb(88 86 214 / 0.1),
       transparent 70%
     ),
     radial-gradient(
       40rem 24rem at 95% 0%,
-      rgb(16 185 129 / 0.08),
+      rgb(90 200 250 / 0.12),
       transparent 70%
     );
   background-repeat: no-repeat;
@@ -1370,4 +1433,369 @@
 
 .frac-fig .frac-frame {
   border-color: var(--frac-outline);
+}
+
+/* ──────────────────────────────────────────────────────────────
+ * Cuaderno de Matemáticas: hoja cuadriculada con tinta nativa real
+ * (sin filter: invert). Todas las animaciones (MANIM), KaTeX, bloques
+ * de diapositiva y figuras de fracciones heredan esta paleta de tinta.
+ * ────────────────────────────────────────────────────────────── */
+.hoja-cuaderno,
+.hoja-libreta {
+  --ink-main: #1b2433;
+  --ink-muted: #526077;
+  --ink-blue: #1d5bbf;
+  --ink-green: #167a3f;
+  --ink-amber: #b45309;
+  --ink-red: #c53030;
+  --ink-purple: #6d28d9;
+  --ink-grid: #b8c9e0;
+  --ink-surface: #fdfaf0;
+  --ink-panel: #f3eedc;
+
+  /* Paleta nativa de animaciones SVG (MANIM) sobre papel */
+  --anim-ink: var(--ink-main);
+  --anim-muted: var(--ink-muted);
+  --anim-blue: var(--ink-blue);
+  --anim-green: var(--ink-green);
+  --anim-yellow: var(--ink-amber);
+  --anim-orange: #c2590a;
+  --anim-red: var(--ink-red);
+  --anim-purple: var(--ink-purple);
+  --anim-grid: var(--ink-grid);
+  --anim-surface: var(--ink-surface);
+  --anim-panel: var(--ink-panel);
+
+  /* Variables de escenario heredadas por bloques y figuras */
+  --stage-ink: var(--ink-main);
+  --stage-muted: var(--ink-muted);
+  --stage-border: #d6cfb9;
+  --stage-surface: var(--ink-surface);
+  --stage-panel: rgba(255, 255, 255, 0.88);
+  --stage-accent: var(--ink-blue);
+  --stage-accent-muted: var(--ink-green);
+
+  color: var(--ink-main);
+  background-color: #fdfaf0;
+  /* Solo la cuadrícula: sin raya de margen roja, para aprovechar todo el ancho de la hoja. */
+  background-image:
+    linear-gradient(rgba(74, 118, 178, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 118, 178, 0.14) 1px, transparent 1px);
+  background-size:
+    26px 26px,
+    26px 26px;
+  border: 1px solid #e6dec4;
+  border-radius: 10px;
+  box-shadow:
+    inset 0 0 48px rgba(180, 155, 85, 0.1),
+    0 2px 0 #e6dec4,
+    0 16px 36px rgba(0, 0, 0, 0.36);
+}
+
+/* Figuras de fracciones dentro del cuaderno: paleta de papel y tinta nativa */
+.lesson-stage-theme-board .hoja-cuaderno .frac-fig {
+  --frac-off: #f5f0df;
+  --frac-edge: #fdfaf0;
+  --frac-outline: #7b8ba1;
+  --frac-ink: #1b2433;
+  --frac-on: #1d5bbf;
+  --frac-on-ink: #ffffff;
+  --frac-hover: rgb(29 91 191 / 0.16);
+}
+.lesson-stage-theme-board .hoja-cuaderno .frac-fig[data-tone="emerald"] {
+  --frac-on: #167a3f;
+}
+.lesson-stage-theme-board .hoja-cuaderno .frac-fig[data-tone="amber"] {
+  --frac-on: #d97706;
+  --frac-on-ink: #ffffff;
+}
+.lesson-stage-theme-board .hoja-cuaderno .frac-fig[data-tone="violet"] {
+  --frac-on: #6d28d9;
+}
+.lesson-stage-theme-board .hoja-cuaderno .frac-fig[data-tone="rose"] {
+  --frac-on: #c53030;
+}
+
+/* Resaltados (mark) legibles con alto contraste en el Cuaderno (escritorio oscuro y papel claro) */
+[data-arrange="cuaderno"] mark {
+  background: var(--amber-bg, rgba(255, 193, 7, 0.22));
+  color: var(--amber, #ffd866);
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+[data-arrange="cuaderno"] mark.suma {
+  background: var(--teal-bg, rgba(45, 212, 191, 0.2));
+  color: var(--teal, #5eead4);
+}
+[data-arrange="cuaderno"] mark .katex,
+.lesson-slide mark .katex {
+  color: inherit;
+}
+.lesson-slide .hoja-cuaderno mark,
+.hoja-cuaderno mark {
+  background: rgba(217, 119, 6, 0.16);
+  color: #92400e;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.lesson-slide .hoja-cuaderno mark.suma,
+.hoja-cuaderno mark.suma {
+  background: rgba(29, 91, 191, 0.14);
+  color: #1e40af;
+}
+
+/* Bloques de diapositiva cuando viven sobre el papel del cuaderno */
+.hoja-cuaderno [data-slide-block="definition"] {
+  background: rgba(29, 91, 191, 0.08);
+  border-color: rgba(29, 91, 191, 0.35);
+  border-left-color: #1d5bbf;
+  color: var(--ink-main);
+}
+.hoja-cuaderno [data-slide-block="rule"] {
+  background: rgba(180, 83, 9, 0.08);
+  border-color: rgba(180, 83, 9, 0.4);
+  color: var(--ink-main);
+}
+.hoja-cuaderno [data-slide-block="example"],
+.hoja-cuaderno [data-slide-block="story"],
+.hoja-cuaderno [data-slide-block="facts"] > li {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: #d6cfb9;
+  color: var(--ink-main);
+}
+.hoja-cuaderno [data-slide-block="warning"] {
+  background: rgba(197, 48, 48, 0.08);
+  border-color: rgba(197, 48, 48, 0.38);
+  color: var(--ink-main);
+}
+.hoja-cuaderno [data-slide-block="formula"] > span {
+  background: rgba(29, 91, 191, 0.08);
+  border-color: rgba(29, 91, 191, 0.35);
+  color: var(--ink-main);
+}
+.hoja-cuaderno [data-slide-block="steps"] ol > li > span:first-child {
+  background: #1d5bbf;
+  color: #ffffff;
+}
+.hoja-cuaderno .text-\[\#58c4dd\] {
+  color: #1d5bbf;
+}
+.hoja-cuaderno .text-\[\#ffd866\] {
+  color: #b45309;
+}
+.hoja-cuaderno .text-\[\#83c167\] {
+  color: #167a3f;
+}
+.hoja-cuaderno .text-\[\#fc6255\] {
+  color: #c53030;
+}
+.hoja-cuaderno .katex {
+  color: inherit;
+}
+
+/* Ajuste óptico de expresiones matemáticas (KaTeX) para que armonicen con el texto */
+.math-prose .katex {
+  font-size: 1.04em;
+  line-height: 1.15;
+}
+.math-prose .katex .mfrac {
+  vertical-align: 0.04em;
+  margin: 0 0.08em;
+}
+.math-prose .katex .mfrac .sizing.reset-size6.size3 {
+  font-size: 0.78em;
+}
+.math-prose .katex .mfrac .frac-line {
+  border-bottom-width: 0.06em;
+}
+.math-standalone .katex {
+  font-size: 1.08em;
+}
+.hoja-cuaderno svg {
+  max-height: 100%;
+}
+
+/* Herramientas interactivas (`SlideTool`) dentro de la hoja del Cuaderno: tinta y papel nativos */
+.hoja-cuaderno [data-testid="lesson-tool"] {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: #d6cfb9;
+}
+.hoja-cuaderno [data-testid="lesson-tool"] .bg-black\/20,
+.hoja-cuaderno [data-testid="lesson-tool"] .bg-black\/25 {
+  background: rgba(27, 36, 51, 0.05);
+}
+.hoja-cuaderno [data-testid="lesson-tool"] button:not(:disabled):hover,
+.hoja-cuaderno [data-slide-block="tool"] button:not(:disabled):hover {
+  background: rgba(29, 91, 191, 0.1);
+}
+.hoja-cuaderno [data-testid="lesson-tool"] button[aria-pressed="true"] {
+  border-color: #1d5bbf;
+  background: rgba(29, 91, 191, 0.15);
+  color: #1d5bbf;
+}
+
+/* Deslizador estilizado (limpio y preciso) */
+.tool-slider {
+  height: 6px;
+  border-radius: 9999px;
+}
+.tool-slider::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+/* ──────────────────────────────────────────────────────────────
+ * Ohara — utilidades de marca (landing, cabecera, acceso)
+ * ────────────────────────────────────────────────────────────── */
+
+@utility bg-night-sky {
+  background-color: var(--night);
+  background-image:
+    radial-gradient(52rem 30rem at 82% -8%, rgb(88 86 214 / 0.55), transparent 70%),
+    radial-gradient(40rem 26rem at 8% 108%, rgb(90 200 250 / 0.28), transparent 70%),
+    radial-gradient(30rem 20rem at 50% 40%, rgb(20 27 72 / 0.9), transparent 80%);
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(120deg, var(--sky) 0%, #4f8ef0 45%, var(--indigo) 100%);
+}
+
+@utility text-brand-gradient {
+  background-image: linear-gradient(100deg, #bfeaff 0%, var(--sky) 40%, #8b89ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-brand-gradient-strong {
+  background-image: linear-gradient(100deg, #2fa8e6 0%, #4f8ef0 45%, var(--indigo) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Modo ejercicios del curso: mismo trazo que la marca, en tonos coral. */
+/* illi university: mismas superficies que School, en rojo. */
+@utility bg-night-university {
+  background-color: #14040a;
+  background-image:
+    radial-gradient(52rem 30rem at 82% -8%, rgb(224 41 26 / 0.5), transparent 70%),
+    radial-gradient(40rem 26rem at 8% 108%, rgb(122 0 32 / 0.55), transparent 70%),
+    radial-gradient(30rem 20rem at 50% 40%, rgb(40 6 14 / 0.9), transparent 80%);
+}
+
+@utility bg-university-gradient {
+  background-image: linear-gradient(120deg, #ff7a5c 0%, var(--university) 55%, #a3001f 100%);
+}
+
+@utility text-university-gradient-strong {
+  background-image: linear-gradient(100deg, #ff8a6a 0%, var(--university) 50%, #a3001f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-exercise-gradient-strong {
+  background-image: linear-gradient(100deg, #ff9a5c 0%, var(--coral) 45%, #e5484d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Campo de estrellas discreto: puntos fijos en capas de gradiente. */
+.ohara-stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgb(255 255 255 / 0.75), transparent 60%),
+    radial-gradient(1px 1px at 28% 72%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 41% 32%, rgb(191 234 255 / 0.7), transparent 60%),
+    radial-gradient(1px 1px at 57% 12%, rgb(255 255 255 / 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 66% 64%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1px 1px at 78% 28%, rgb(191 234 255 / 0.8), transparent 60%),
+    radial-gradient(1.5px 1.5px at 89% 82%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(1px 1px at 94% 9%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(1px 1px at 6% 56%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 35% 92%, rgb(191 234 255 / 0.6), transparent 60%);
+  animation: ohara-twinkle 6s ease-in-out infinite alternate;
+}
+
+/* Rejilla fina tipo papel milimetrado para secciones claras. */
+.ohara-grid {
+  background-image:
+    linear-gradient(to right, rgb(18 26 61 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(18 26 61 / 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.ohara-orbit {
+  transform-origin: center;
+  animation: ohara-orbit-spin 60s linear infinite;
+}
+
+.ohara-orbit-reverse {
+  transform-origin: center;
+  animation: ohara-orbit-spin 90s linear infinite reverse;
+}
+
+.ohara-float {
+  animation: ohara-float 7s ease-in-out infinite;
+}
+
+.ohara-rise {
+  animation: ohara-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes ohara-twinkle {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ohara-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ohara-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ohara-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ohara-stars,
+  .ohara-orbit,
+  .ohara-orbit-reverse,
+  .ohara-float,
+  .ohara-rise {
+    animation: none;
+  }
 }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Caveat, IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Caveat, Fraunces, IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { DesktopOnlyGate } from "@/components/layout/desktop-only-gate";
 import "./globals.css";
 
@@ -21,6 +21,13 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
+const fraunces = Fraunces({
+  variable: "--font-brand",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz", "SOFT"],
+});
+
 const caveat = Caveat({
   variable: "--font-caveat",
   subsets: ["latin"],
@@ -29,18 +36,19 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   title: {
-    default: "Eaxy — Matemáticas, física y tecnología",
-    template: "%s — Eaxy",
+    default: "illi education — illi school e illi university",
+    template: "%s — illi school",
   },
   description:
-    "Plataforma de aprendizaje de matemáticas, física, tecnología y dibujo técnico para ESO y Bachillerato. Aprende con lecciones interactivas y practica a tu ritmo.",
+    "illi education: illi school (matemáticas, física, tecnología y dibujo técnico para ESO y Bachillerato) e illi university (asignaturas de ingeniería), con lecciones interactivas y práctica guiada.",
+  applicationName: "illi education",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="es"
-      className={`${plusJakarta.variable} ${inter.variable} ${ibmPlexMono.variable} ${caveat.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${inter.variable} ${ibmPlexMono.variable} ${caveat.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-paper text-ink">
         <DesktopOnlyGate>{children}</DesktopOnlyGate>

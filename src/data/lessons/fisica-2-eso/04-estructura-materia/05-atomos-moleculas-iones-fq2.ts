@@ -21,7 +21,7 @@ export const atomosMoleculasIonesFq2Lesson: InteractiveLesson = {
     ], tool("fq2-formulas-moleculas-explorador"), "visual-top"),
     slide("formula", "Leer una fórmula", [
       { kind: "steps", items: [
-        "Los **símbolos** dicen qué elementos hay; los **subíndices**, **cuántos átomos** de cada uno (H₂O: 2 H y 1 O).",
+        "Los **símbolos** dicen qué elementos hay; los **subíndices**, **cuántos átomos** de cada uno (H₂O: 2H y O).",
         "Si no hay subíndice, es **1**. El **coeficiente** delante de la fórmula (2 H₂O) indica cuántas moléculas hay.",
         "**Sustancia simple**: un solo elemento (O₂, H₂). **Compuesto**: varios elementos (H₂O, CO₂).",
         "La **masa molecular** es la **suma** de las masas atómicas de sus átomos (en u).",

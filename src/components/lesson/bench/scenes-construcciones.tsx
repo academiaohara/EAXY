@@ -235,7 +235,7 @@ export function TrianguloAla({ block }: Props) {
   const { step, setStep, p, u } = usePasoAnim([1, MS_TOMA, MS_LLEVA, MS_TRANSP, MS_REGLA, MS_TRANSP, MS_REGLA, 1]);
   const { B, C, aB, aCext, aC, A, a, dato } = GEO.ala;
   const nodos: ReactNode[] = [<Dato key="a" a={dato[0]} b={dato[1]} nombre="a" />];
-  if (step === 0) nodos.push(<AnguloDato key="b" v={[380, 150]} ang={aB} nombre="B" />, <AnguloDato key="c" v={[500, 150]} ang={aCext} nombre="C" />);
+  nodos.push(<AnguloDato key="b" v={[380, 150]} ang={aB} nombre="B" />, <AnguloDato key="c" v={[500, 150]} ang={aCext} nombre="C" />);
   if (step === 1) nodos.push(<CompasEn key="c1" n={dato[0]} m={dato[1]} opacidad={tramo(p, 0, 0.3)} />);
   if (step >= 2) nodos.push(<Seg key="rec" a={[130, 290]} b={[480, 290]} color={AUX} w={1.2} />, <Marca key="mb" p={B} color={INK} />, <Nombre key="B" p={B} n="B" dx={-16} dy={18} />);
   if (step === 2) nodos.push(<ArcoCompas key="ar" c={B} r={a} a1={14} a2={-6} t={u(2)} />);
@@ -258,7 +258,7 @@ export function TrianguloLal({ block }: Props) {
   const { step, setStep, p, u } = usePasoAnim([1, MS_TOMA, MS_LLEVA, MS_TRANSP, MS_REGLA, MS_TOMA, MS_LLEVA, MS_REGLA]);
   const { B, C, aB, c, A, a, datoA, datoC } = GEO.lal;
   const nodos: ReactNode[] = [<Dato key="a" a={datoA[0]} b={datoA[1]} nombre="a" />, <Dato key="c" a={datoC[0]} b={datoC[1]} nombre="c" color={AMBAR} />];
-  if (step === 0) nodos.push(<AnguloDato key="b" v={[400, 150]} ang={aB} nombre="B" />);
+  nodos.push(<AnguloDato key="b" v={[400, 150]} ang={aB} nombre="B" />);
   if (step === 1) nodos.push(<CompasEn key="c1" n={datoA[0]} m={datoA[1]} opacidad={tramo(p, 0, 0.3)} />);
   if (step >= 2) nodos.push(<Seg key="rec" a={[120, 290]} b={[470, 290]} color={AUX} w={1.2} />, <Marca key="mb" p={B} color={INK} />, <Nombre key="B" p={B} n="B" dx={-16} dy={18} />);
   if (step === 2) nodos.push(<ArcoCompas key="ar" c={B} r={a} a1={14} a2={-6} t={u(2)} />);
@@ -269,7 +269,7 @@ export function TrianguloLal({ block }: Props) {
   if (step === 6) nodos.push(<ArcoCompas key="ar2" c={B} r={c} a1={aB - 14} a2={aB + 14} t={u(6)} />);
   if (step >= 7) nodos.push(<ArcoPlano key="ar2f" c={B} r={c} a1={aB - 14} a2={aB + 14} color={AUX} grosor={1.2} />, <Marca key="da" p={A} color={VERDE} />, <Nombre key="A" p={A} n="A" dx={-18} dy={-6} />);
   if (step === 7) nodos.push(<ReglaTrazando key="rac" a={A} b={C} p={p} ext={0} color={INK} w={3} />);
-  if (step === 7 && p > 0.85) nodos.push(<Poli key="t7" pts={[B, C, A]} color={INK} w={3} fill={VERDE_RELLENO} />);
+  if (step === 7 && p >= 1) nodos.push(<Poli key="t7" pts={[B, C, A]} color={INK} w={3} fill={VERDE_RELLENO} />);
   return (
     <Lamina scene="triangulo-lal" block={block} step={step} setStep={setStep} label="Construcción de un triángulo dados dos lados y el ángulo comprendido" testId="bench-triangulo-lal" titulo={["Los datos: a, c y B", "Se toma la medida a", "Se lleva a la recta: BC = a", "El ángulo B con el transportador", "Se traza el lado desde B", "Se toma la medida c", "Se lleva c sobre el lado: A", "Se une A con C"][step]}>
       {nodos}
@@ -292,7 +292,7 @@ export function EquilateroLado({ block }: Props) {
   if (step === 4) nodos.push(<ArcoCompas key="a2" c={C} r={a} a1={140} a2={100} t={u(4)} />);
   if (step >= 5) nodos.push(<ArcoPlano key="a2f" c={C} r={a} a1={140} a2={100} color={AUX} grosor={1.2} />, <Marca key="da" p={A} color={VERDE} />, <Nombre key="A" p={A} n="A" dx={8} dy={-8} />);
   if (step === 5) nodos.push(<ReglaTrazando key="ra" a={A} b={B} p={tramo(p, 0, 0.5)} ext={0} color={INK} w={3} />, <ReglaTrazando key="rc" a={A} b={C} p={tramo(p, 0.5, 1)} ext={0} color={INK} w={3} />);
-  if (step === 5 && p > 0.9) nodos.push(<Poli key="t5" pts={[B, C, A]} color={INK} w={3} fill={VERDE_RELLENO} />);
+  if (step === 5 && p >= 1) nodos.push(<Poli key="t5" pts={[B, C, A]} color={INK} w={3} fill={VERDE_RELLENO} />);
   return (
     <Lamina scene="equilatero-lado" block={block} step={step} setStep={setStep} label="Construcción de un triángulo equilátero dado su lado" testId="bench-equilatero-lado" titulo={["El dato: el lado a", "Se toma la medida a", "Se lleva a la recta: BC = a", "Arco de radio a desde B", "Arco de radio a desde C", "Se une A con B y con C"][step]}>
       {nodos}
@@ -320,7 +320,8 @@ export function EquilateroAltura({ block }: Props) {
   if (step >= 7) nodos.push(<ArcoPlano key="rhf" c={N} r={h} a1={72} a2={108} color={AUX} grosor={1.2} />, <Marca key="da" p={A} color={VERDE} />, <Nombre key="A" p={A} n="A" dx={8} dy={-6} />);
   if (step === 7) nodos.push(<ReglaTrazando key="pc" a={A} b={C} p={u(7)} ext={0} color={INK} w={3} />);
   if (step >= 8) nodos.push(<ReglaTrazando key="pc2" a={A} b={C} p={1} ext={0} color={INK} w={3} />, <ReglaTrazando key="pb" a={A} b={B} p={u(8)} ext={0} color={INK} w={3} />, <Nombre key="C" p={C} n="C" dx={-16} dy={18} />, <Nombre key="B" p={B} n="B" dx={8} dy={18} />);
-  if (step >= 8) nodos.push(<Poli key="t" pts={[C, B, A]} color={INK} w={3} fill={p > 0.9 || step > 8 ? VERDE_RELLENO : "none"} />);
+  if (step >= 8) nodos.push(<Seg key="cb" a={C} b={B} color={INK} w={3} />);
+  if (step >= 8 && p >= 1) nodos.push(<Poli key="t" pts={[C, B, A]} color={INK} w={3} fill={VERDE_RELLENO} />);
   return (
     <Lamina scene="equilatero-altura" block={block} step={step} setStep={setStep} label="Construcción de un triángulo equilátero dada su altura" testId="bench-equilatero-altura" titulo={["El dato: la altura h", "Un equilátero cualquiera: arco desde 1", "Arco desde 2 con la misma abertura", "Su altura 3-N", "Se prolonga la recta 3-N", "Se toma la medida h", "Se lleva h desde N: vértice A", "Paralela a 1-3 por A", "Paralela a 2-3 por A"][step]}>
       {nodos}
@@ -343,7 +344,7 @@ export function RectanguloCatetos({ block }: Props) {
   if (step === 5) nodos.push(<ArcoCompas key="rb" c={A} r={b} a1={78} a2={102} t={u(5)} />);
   if (step >= 6) nodos.push(<ArcoPlano key="rbf" c={A} r={b} a1={78} a2={102} color={AUX} grosor={1.2} />, <Marca key="dc" p={C} color={VERDE} />, <Nombre key="C" p={C} n="C" dx={-16} dy={-4} />);
   if (step === 6) nodos.push(<ReglaTrazando key="rcb" a={C} b={B} p={p} ext={0} color={INK} w={3} />);
-  if (step === 6 && p > 0.9) nodos.push(<Poli key="t6" pts={[A, B, C]} color={INK} w={3} fill={VERDE_RELLENO} />);
+  if (step === 6 && p >= 1) nodos.push(<Poli key="t6" pts={[A, B, C]} color={INK} w={3} fill={VERDE_RELLENO} />);
   return (
     <Lamina scene="rectangulo-catetos" block={block} step={step} setStep={setStep} label="Construcción de un triángulo rectángulo dados los dos catetos" testId="bench-rectangulo-catetos" titulo={["Los datos: catetos b y c", "Se toma la medida c", "Se lleva a la recta: AB = c", "La perpendicular por A", "Se toma la medida b", "Se lleva b sobre la perpendicular: C", "Se une C con B"][step]}>
       {nodos}
@@ -357,7 +358,7 @@ export function RectanguloCatetoAngulo({ block }: Props) {
   const { step, setStep, p, u } = usePasoAnim([1, MS_TOMA, MS_LLEVA, MS_TRANSP, MS_REGLA, MS_REGLA, 1]);
   const { b, aC, A, B, C, dato } = GEO.recCatAng;
   const nodos: ReactNode[] = [<Dato key="b" a={dato[0]} b={dato[1]} nombre="b" />];
-  if (step === 0) nodos.push(<AnguloDato key="ang" v={[400, 150]} ang={aC} nombre="C" />);
+  nodos.push(<AnguloDato key="ang" v={[400, 150]} ang={aC} nombre="C" />);
   if (step === 1) nodos.push(<CompasEn key="c1" n={dato[0]} m={dato[1]} opacidad={tramo(p, 0, 0.3)} />);
   if (step >= 2) nodos.push(<Seg key="rec" a={[120, 290]} b={[440, 290]} color={AUX} w={1.2} />, <Marca key="ma" p={A} color={INK} />, <Nombre key="A" p={A} n="A" dx={-16} dy={18} />);
   if (step === 2) nodos.push(<ArcoCompas key="ar" c={A} r={b} a1={14} a2={-6} t={u(2)} />);
@@ -395,7 +396,7 @@ export function RectanguloHipotenusa({ block }: Props) {
   if (step === 6) nodos.push(<ArcoCompas key="rb" c={C} r={b} a1={angDe(C, A) - 14} a2={angDe(C, A) + 14} t={u(6)} />);
   if (step >= 7) nodos.push(<ArcoPlano key="rbf" c={C} r={b} a1={angDe(C, A) - 14} a2={angDe(C, A) + 14} color={AUX} grosor={1.2} />, <Marca key="da" p={A} color={VERDE} />, <Nombre key="A" p={A} n="A" dx={-6} dy={-10} />);
   if (step === 7) nodos.push(<ReglaTrazando key="rab" a={A} b={B} p={tramo(p, 0, 0.5)} ext={0} color={INK} w={3} />, <ReglaTrazando key="rac" a={A} b={C} p={tramo(p, 0.5, 1)} ext={0} color={INK} w={3} />);
-  if (step === 7 && p > 0.9) nodos.push(<Poli key="t7" pts={[A, B, C]} color={INK} w={3} fill={VERDE_RELLENO} />, <Recto key="rr" v={A} a={B} b={C} />);
+  if (step === 7 && p >= 1) nodos.push(<Poli key="t7" pts={[A, B, C]} color={INK} w={3} fill={VERDE_RELLENO} />, <Recto key="rr" v={A} a={B} b={C} />);
   return (
     <Lamina scene="rectangulo-hipotenusa" block={block} step={step} setStep={setStep} label="Construcción de un triángulo rectángulo dados un cateto y la hipotenusa" testId="bench-rectangulo-hipotenusa" titulo={["Los datos: hipotenusa a y cateto b", "Se toma la medida a", "Se lleva a la recta: BC = a", "El punto medio O de BC", "La semicircunferencia de diámetro BC", "Se toma la medida b", "Arco de radio b desde C: A", "Se une A con B y con C"][step]}>
       {nodos}
@@ -409,7 +410,7 @@ export function IsoscelesLadoAngulo({ block }: Props) {
   const { step, setStep, p, u } = usePasoAnim([1, MS_TOMA, MS_LLEVA, MS_TRANSP, MS_REGLA, MS_LLEVA, MS_REGLA]);
   const { a, aB, B, C, A, dato } = GEO.isoLadoAng;
   const nodos: ReactNode[] = [<Dato key="a" a={dato[0]} b={dato[1]} nombre="a" />];
-  if (step === 0) nodos.push(<AnguloDato key="ang" v={[400, 150]} ang={aB} nombre="B" />);
+  nodos.push(<AnguloDato key="ang" v={[400, 150]} ang={aB} nombre="B" />);
   if (step === 1) nodos.push(<CompasEn key="c1" n={dato[0]} m={dato[1]} opacidad={tramo(p, 0, 0.3)} />);
   if (step >= 2) nodos.push(<Seg key="rec" a={[130, 290]} b={[420, 290]} color={AUX} w={1.2} />, <Marca key="mb" p={B} color={INK} />, <Nombre key="B" p={B} n="B" dx={-16} dy={18} />);
   if (step === 2) nodos.push(<ArcoCompas key="ar" c={B} r={a} a1={14} a2={-6} t={u(2)} />);
@@ -419,7 +420,7 @@ export function IsoscelesLadoAngulo({ block }: Props) {
   if (step === 5) nodos.push(<ArcoCompas key="ra" c={B} r={a} a1={aB - 14} a2={aB + 14} t={u(5)} />);
   if (step >= 6) nodos.push(<ArcoPlano key="raf" c={B} r={a} a1={aB - 14} a2={aB + 14} color={AUX} grosor={1.2} />, <Marca key="da" p={A} color={VERDE} />, <Nombre key="A" p={A} n="A" dx={8} dy={-6} />);
   if (step === 6) nodos.push(<ReglaTrazando key="rac" a={A} b={C} p={p} ext={0} color={INK} w={3} />);
-  if (step === 6 && p > 0.9) nodos.push(<Poli key="t6" pts={[B, C, A]} color={INK} w={3} fill={VERDE_RELLENO} />, <Tick key="k1" a={B} b={C} color={VERDE} />, <Tick key="k2" a={B} b={A} color={VERDE} />);
+  if (step === 6 && p >= 1) nodos.push(<Poli key="t6" pts={[B, C, A]} color={INK} w={3} fill={VERDE_RELLENO} />, <Tick key="k1" a={B} b={C} color={VERDE} />, <Tick key="k2" a={B} b={A} color={VERDE} />);
   return (
     <Lamina scene="isosceles-lado-angulo" block={block} step={step} setStep={setStep} label="Construcción de un triángulo isósceles dado el lado igual y el ángulo desigual" testId="bench-isosceles-lado-angulo" titulo={["Los datos: lado a y ángulo B", "Se toma la medida a", "Se lleva a la recta: BC = a", "El ángulo B con el transportador", "Se traza el lado desde B", "Con la misma abertura, arco desde B", "Se une A con C"][step]}>
       {nodos}
@@ -433,7 +434,7 @@ export function IsoscelesDesigual({ block }: Props) {
   const { step, setStep, p, u } = usePasoAnim([1, MS_TOMA, MS_LLEVA, MS_TRANSP, MS_REGLA, MS_TRANSP, MS_REGLA, 1]);
   const { b, aA, A, C, B, dato } = GEO.isoDesigual;
   const nodos: ReactNode[] = [<Dato key="b" a={dato[0]} b={dato[1]} nombre="b" />];
-  if (step === 0) nodos.push(<AnguloDato key="ang" v={[400, 150]} ang={aA} nombre="A" />);
+  nodos.push(<AnguloDato key="ang" v={[400, 150]} ang={aA} nombre="A" />);
   if (step === 1) nodos.push(<CompasEn key="c1" n={dato[0]} m={dato[1]} opacidad={tramo(p, 0, 0.3)} />);
   if (step >= 2) nodos.push(<Seg key="rec" a={[110, 290]} b={[420, 290]} color={AUX} w={1.2} />, <Marca key="ma" p={A} color={INK} />, <Nombre key="A" p={A} n="A" dx={-16} dy={18} />);
   if (step === 2) nodos.push(<ArcoCompas key="ar" c={A} r={b} a1={14} a2={-6} t={u(2)} />);
@@ -456,7 +457,7 @@ export function IsoscelesIgualAngulo({ block }: Props) {
   const { step, setStep, p, u } = usePasoAnim([1, MS_TRANSP, MS_REGLA, MS_TOMA, MS_LLEVA, MS_LLEVA, MS_REGLA]);
   const { a, aC, C, B, A, dato } = GEO.isoIgualAng;
   const nodos: ReactNode[] = [<Dato key="a" a={dato[0]} b={dato[1]} nombre="a" />];
-  if (step === 0) nodos.push(<AnguloDato key="ang" v={[400, 150]} ang={aC} nombre="C" />);
+  nodos.push(<AnguloDato key="ang" v={[400, 150]} ang={aC} nombre="C" />);
   if (step >= 1) nodos.push(<Seg key="rec" a={[130, 290]} b={[500, 290]} color={AUX} w={1.2} />, <Marca key="mc" p={C} color={INK} />, <Nombre key="C" p={C} n="C" dx={8} dy={18} />);
   if (step === 1) nodos.push(<TransportadorMarca key="tc" v={C} base={180} signo={-1} objetivo={aC} t={u(1)} />);
   if (step >= 2) nodos.push(<ReglaTrazando key="rc" a={C} b={enCirculo(C, a + 40, 180 - aC)} p={u(2)} ext={0} color={AUX} w={1.1} />);
@@ -466,7 +467,7 @@ export function IsoscelesIgualAngulo({ block }: Props) {
   if (step === 5) nodos.push(<ArcoCompas key="ra" c={B} r={a} a1={angDe(B, A) - 14} a2={angDe(B, A) + 14} t={u(5)} />);
   if (step >= 6) nodos.push(<ArcoPlano key="raf" c={B} r={a} a1={angDe(B, A) - 14} a2={angDe(B, A) + 14} color={AUX} grosor={1.2} />, <Marca key="da" p={A} color={VERDE} />, <Nombre key="A" p={A} n="A" dx={-16} dy={18} />);
   if (step === 6) nodos.push(<ReglaTrazando key="rba" a={B} b={A} p={p} ext={0} color={INK} w={3} />);
-  if (step === 6 && p > 0.9) nodos.push(<Poli key="t6" pts={[A, C, B]} color={INK} w={3} fill={VERDE_RELLENO} />, <Tick key="k1" a={C} b={B} color={VERDE} />, <Tick key="k2" a={A} b={B} color={VERDE} />);
+  if (step === 6 && p >= 1) nodos.push(<Poli key="t6" pts={[A, C, B]} color={INK} w={3} fill={VERDE_RELLENO} />, <Tick key="k1" a={C} b={B} color={VERDE} />, <Tick key="k2" a={A} b={B} color={VERDE} />);
   return (
     <Lamina scene="isosceles-igual-angulo" block={block} step={step} setStep={setStep} label="Construcción de un triángulo isósceles dado el lado igual y un ángulo igual" testId="bench-isosceles-igual-angulo" titulo={["Los datos: lado a y ángulo C", "El ángulo C con el transportador", "Se traza el lado desde C", "Se toma la medida a", "Se lleva a sobre el lado: B", "Con la misma abertura, arco desde B: A", "Se une B con A"][step]}>
       {nodos}

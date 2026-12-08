@@ -1,0 +1,12 @@
+# libreta-areas-3eso — Matemáticas 3.º ESO · 09 Problemas métricos en el plano (5–9)
+
+Estilo: **garabato de apuntes de estudiante en libreta** (referencia `docs/animaciones-png/referencia-libreta-garabato.png`; contornos negros ligeramente irregulares y naturales, coloreado mediante rayados imperfectos con lápices/bolígrafos de color, formas simples sin realismo ni 3D, sin textos/cifras/marcos/cuadrículas, fondo 100 % transparente incluyendo espacios vacíos interiores procesado con `--mode=ink`, sin parecer pegatina ni libro comercial). Ver detalles en `docs/animaciones-png/README.md`.
+
+Las lecciones `n3e-52`, `n3e-53` y `n3e-56` usan `<Sketch>` para aportar objetos cotidianos cercanos (cometa romboidal, señal triangular, abanico y disco/aro) mientras el SVG de la escena dibuja polígonos, diagonales, alturas y figuras curvas limpias.
+
+| Archivo (`public/lesson/notebook/areas-3eso/…`) | Estado | Proporción | Generar a | Entregar a | Se ve a | Contenido | Notas de estilo |
+|---|---|---|---|---|---|---|---|
+| `cometa-rombo.png` | pendiente | 4 : 5 | 896 × 1120 | 256 × 320 | 64–84 px | Cometa romboidal clásica vista de frente con dos varillas cruzadas en diagonal (vertical y horizontal) y cola corta ondulada con dos lazos pequeños. | Contorno de bolígrafo negro ligeramente irregular y rayados suaves morado y azul claro dentro del rombo, fondo 100 % transparente. |
+| `cartel-triangular.png` | pendiente | 1 : 1 | 1024 × 1024 | 256 × 256 | 56–72 px | Señal de tráfico triangular equilátera vista de frente con borde ancho rojo y centro hueco vacío, sin símbolo, texto ni poste. | Trazos de bolígrafo negro sencillos, rayado rojo imperfecto solo en el marco triangular y centro totalmente transparente (`--mode=ink`). |
+| `abanico-sector.png` | pendiente | 5 : 4 | 1120 × 896 | 320 × 256 | 68–92 px | Abanico plegable abierto en sector circular de unos 120°, visto de frente, con varillas radiales finas y tela superior sencilla sin dibujos ni letras. | Contorno negro natural de libreta y rayado cálido ocre/azul en la tela, dejando transparentes los huecos entre las varillas inferiores. |
+| `disco-corona.png` | pendiente | 1 : 1 | 1024 × 1024 | 256 × 256 | 60–76 px | Aro o disco plano (como un CD visto de frente) con borde circular exterior y agujero circular central claramente vacío, sin brillos 3D ni texto. | Trazos de bolígrafo negro ligeramente irregulares, rayado suave azul/gris en la corona circular y centro totalmente transparente. |

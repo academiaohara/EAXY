@@ -21,13 +21,31 @@ export const instrumentosParalelasDt1Lesson: InteractiveLesson = {
       { title: "La escuadra: 90°, 45° y 45°", text: "Es la mitad de un **cuadrado** cortado por su diagonal, por eso tiene dos ángulos iguales.", fact: "Isósceles: dos lados iguales" },
       { title: "El cartabón: 90°, 60° y 30°", text: "Es la mitad de un **triángulo equilátero** cortado por una altura, por eso sus lados son todos distintos.", fact: "Escaleno: tres lados distintos" },
       { title: "Se fabrican a juego", text: "El cateto largo del cartabón mide **lo mismo** que la hipotenusa de la escuadra. Así se apoyan un lado contra el otro y se deslizan con holgura." },
-      { title: "15°: restando 45° − 30°", text: "El cartabón apoyado por su cateto largo deja su hipotenusa a 30°. Si apoyas **un cateto de la escuadra** en esa hipotenusa, la hipotenusa de la escuadra queda a $45^\\circ - 30^\\circ = 15^\\circ$ de la horizontal (y $165^\\circ$ por el otro lado).", fact: "15° y 165°" },
+      { title: "15°: restando 45° − 30°", text: "El cartabón deja su hipotenusa a 30°. Apoya **un cateto de la escuadra** sobre ella y traza una horizontal por el extremo del cateto: los 45° de la escuadra se reparten en 30° y el resto, así que su hipotenusa queda a $45^\\circ - 30^\\circ = 15^\\circ$ de la horizontal (y $165^\\circ$ por el otro lado).", fact: "15° y 165°" },
       { title: "30°: el cartabón solo", text: "Con el **cateto largo** sobre la horizontal, la hipotenusa del cartabón marca $30^\\circ$; dándole la vuelta, $150^\\circ$.", fact: "30° y 150°" },
       { title: "45°: la escuadra sola", text: "Con un **cateto** de la escuadra sobre la horizontal, su hipotenusa marca $45^\\circ$ y el otro cateto, $90^\\circ$.", fact: "45° y 90°" },
       { title: "60°: el cartabón sobre su cateto corto", text: "Apoyado por su **cateto corto**, la hipotenusa del cartabón marca $60^\\circ$; al revés, $120^\\circ$.", fact: "60° y 120°" },
-      { title: "75°: sumando 45° + 30°", text: "Con el cartabón en su hipotenusa, apoya el cateto de la escuadra **por el otro lado**: la hipotenusa de la escuadra queda a $45^\\circ + 30^\\circ = 75^\\circ$ (y $105^\\circ$ por el otro lado).", fact: "75° y 105°" },
+      { title: "75°: sumando 45° + 30°", text: "Da la vuelta a la escuadra y apoya su vértice **justo en el del cartabón**, sobre la horizontal. La cuña la levanta 30° y el ángulo se abre de 45° a $45^\\circ + 30^\\circ = 75^\\circ$ (y $105^\\circ$ por el otro lado).", fact: "75° y 105°" },
       { title: "135°: la escuadra al revés", text: "Dándole la vuelta a la escuadra, su hipotenusa marca $135^\\circ$ (o $45^\\circ$ medidos desde el otro lado). Con las **seis posiciones** salen todos los múltiplos de 15° entre 0° y 180°.", fact: "135° y 45°" },
     ]), "stack"),
+
+    slide("compas", "Cómo se usa el compás", [], bench("compas-uso", [
+      { title: "Las partes del compás", text: "Dos patas unidas por una **bisagra**. Una termina en la **punta seca** (de acero, se clava en el centro) y la otra lleva la **mina**. Se maneja siempre por el **asa**.", fact: "Punta seca + mina" },
+      { title: "Abre la abertura con la regla", text: "Apoya la punta seca en la marca **0** de la regla y abre el compás hasta que la mina marque la medida. Esa **abertura** es el **radio** del arco que vas a trazar.", fact: "Abertura = radio" },
+      { title: "Clava la punta seca", text: "Coloca la punta seca justo sobre el **centro** y baja la mina al papel. La punta **no debe resbalar**: si el centro se mueve, el arco sale mal." },
+      { title: "Gira y traza el arco", text: "Sujeta el compás por el **asa**, inclínalo un poco hacia el sentido del giro y hazlo girar **de una pasada**. Todos los puntos del arco quedan a la misma distancia del centro; si sigues girando, sale la **circunferencia**.", fact: "Todos los puntos, a distancia r" },
+      { title: "Traslada una distancia", text: "Para copiar un segmento $AB$ sin medirlo, pon la punta seca en $A$ y abre hasta $B$. **Sin cambiar la abertura**, clávala en $N$ y traza un arco sobre la recta: el corte es $M$ y $NM = AB$.", fact: "La abertura no cambia" },
+    ]), "stack"),
+
+    benchTask("compas-practica", "Clava, abre y traza", "compas-uso-practica", [
+      { title: "Clava la punta seca", text: "Toca el punto $C$: ahí se clava la **punta seca** y el compás queda apoyado sobre el papel." },
+      { title: "Abre hasta P", text: "Arrastra la mina hasta que quede **justo sobre $P$** y suéltala: esa **abertura** será el radio del arco.", fact: "Abertura = distancia de C a P" },
+      { title: "Traza el arco", text: "Arrastra la mina **de una pasada** alrededor de $C$, pasando por $P$. La abertura no cambia mientras giras." },
+    ], {
+      question: "Con el compás, traza desde C un arco que pase por P.",
+      hint: "Clava la punta en C, abre la mina hasta P y gira de una pasada.",
+      explanation: "Todos los puntos del arco están a la misma distancia de C. Como la abertura es la distancia de C a P, el arco pasa por P.",
+    }),
 
     slide("lapiz", "El lápiz también es un instrumento", [], bench("lapices-dureza", [
       { title: "Dureza de la mina", text: "**H** (del inglés hard: dura) deja un trazo **fino y claro**; **B** (black: blanda) deja un trazo **grueso y oscuro**; **HB** está en medio.", fact: "2H; H; HB; B; 2B" },

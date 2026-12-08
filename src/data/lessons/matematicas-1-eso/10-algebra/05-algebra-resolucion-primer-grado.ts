@@ -207,36 +207,6 @@ export const algebraResolucionPrimerGradoLesson: InteractiveLesson = {
       },
     },
     {
-      id: "check",
-      type: "fill_in_blank",
-      help: [
-        {
-          label: "¿Qué es transponer?",
-          message: "Pasar un término al otro lado con la operación contraria. Piensa en una balanza: lo que haces en un platillo, lo haces en el otro.",
-          branches: [
-            {
-              label: "¿Qué muevo primero?",
-              message: "Reúne las $x$ en un lado. Si mueves la que tiene menor coeficiente evitas trabajar con números negativos.",
-            },
-          ],
-        },
-        {
-          label: "Quiero un orden claro",
-          message: "Tres pasos: (1) las $x$ juntas en un miembro, (2) los números en el otro, (3) dividir entre el coeficiente de $x$.",
-        },
-        {
-          label: "¿Cómo compruebo?",
-          message: "Sustituye tu valor en los dos miembros de la ecuación original: tienen que dar lo mismo.",
-        },
-      ],
-      title: "Comprueba lo aprendido",
-      question: "Resuelve $6x + 5 = 21 + 2x$. ¿Cuánto vale $x$? (escribe solo el número)",
-      correctAnswers: ["4", "x=4"],
-      hint: "Primero agrupa las $x$ en un solo miembro transponiendo $2x$; después transpón el $5$ y divide.",
-      explanation:
-        "Transponemos $2x$: $6x - 2x + 5 = 21 \\Rightarrow 4x + 5 = 21$. Transponemos $5$: $4x = 16$. Dividimos: $x = 4$. Comprobación: $6 \\cdot 4 + 5 = 29 = 21 + 2 \\cdot 4$.",
-    },
-    {
       id: "check-2",
       type: "fill_in_blank",
       help: [

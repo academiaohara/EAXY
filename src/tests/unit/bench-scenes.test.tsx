@@ -69,7 +69,10 @@ function pantalla(scene: BenchSceneId, params?: { a?: number; b?: number }) {
     fireEvent.pointerUp(svg(), { pointerId: 1 });
   };
   const fase = () => svg().getAttribute("data-tipo");
-  const fijar = () => fireEvent.click(screen.getByTestId("bench-fijar"));
+  /** La abertura se fija al soltar la mina; con el teclado, con Intro. Si ya está fijada, no hace nada. */
+  const fijar = () => {
+    if (fase() === "abertura") fireEvent.keyDown(svg(), { key: "Enter" });
+  };
   const aviso = () => screen.queryByTestId("bench-aviso")?.textContent ?? null;
   const superada = () => {
     expect(m.onCheck).toHaveBeenCalledTimes(1);
@@ -387,6 +390,22 @@ describe("práctica guiada · paralelas, perpendicular y transportador", () => {
     expect(screen.getByTestId("bench-trazo")).toBeTruthy();
   });
 
+  it("perpendicular: cerca de P (unos 4 mm) se marca en azul antes de soltar y al soltar se da por hecha", () => {
+    const t = montar("perpendicular-escuadra-cartabon", { a: 0, b: 80 });
+    t.siguiente(2);
+    const esc = screen.getByTestId("bench-escuadra");
+    fireEvent.pointerDown(esc, { clientX: 100, clientY: 100, pointerId: 1 });
+    fireEvent.pointerMove(esc, { clientX: 255, clientY: 100, pointerId: 1 }); // 155 mm: P está a 160
+    expect(screen.queryByTestId("bench-atinado")).toBeNull();
+    fireEvent.pointerMove(esc, { clientX: 257, clientY: 100, pointerId: 1 }); // 157 mm: a 3 mm de P
+    expect(screen.getByTestId("bench-atinado")).toBeTruthy();
+    expect(screen.getByTestId("bench-accion").textContent).toContain("suéltala");
+    expect(t.onCheck).not.toHaveBeenCalled();
+    fireEvent.pointerUp(esc, { pointerId: 1 });
+    expect(t.onCheck).toHaveBeenCalledWith({ correct: true, snapshot: { kind: "bench_task", isCorrect: true } });
+    expect(screen.queryByTestId("bench-atinado")).toBeNull();
+  });
+
   it("perpendicular: tiene tope", () => {
     const t = montar("perpendicular-escuadra-cartabon", { a: 0 });
     t.siguiente(2);
@@ -497,6 +516,17 @@ describe("práctica guiada · mediatriz", () => {
     t.tocar([310, 190 - h]);
     expect(t.aviso()).toContain("ya lo has usado");
     expect(screen.queryAllByTestId("bench-clic")).toHaveLength(1);
+  });
+
+  it("la abertura se fija al soltar la mina (sin botón); si no sirve, avisa y se puede seguir ajustando", () => {
+    const t = pantalla("mediatriz-practica");
+    t.tocar(A);
+    expect(screen.queryByTestId("bench-fijar")).toBeNull();
+    t.arrastrar(enCirc(A, 70, 35)); // menor que la mitad de AB: no sirve
+    expect(t.fase()).toBe("abertura");
+    expect(t.aviso()).toContain("soltarla");
+    t.arrastrar(enCirc(A, 130, 35));
+    expect(t.fase()).toBe("arco");
   });
 
   it("con una abertura menor que la mitad se rechaza al fijarla y se puede corregir", () => {
@@ -1648,7 +1678,7 @@ describe("mesa de dibujo · guía, «Tu turno» y construcciones auxiliares", ()
     const t = pantalla("tangentes-practica");
     expect(screen.getByTestId("bench-accion").textContent).toContain("toca el punto donde clavar el compás");
     t.tocar(G.TO);
-    expect(screen.getByTestId("bench-accion").textContent).toContain("Fijar abertura");
+    expect(screen.getByTestId("bench-accion").textContent).toContain("suéltala para fijarla");
   });
 
   it("las escenas de arrastre con instrumentos también dicen qué hacer", () => {
@@ -1741,7 +1771,9 @@ describe("mesa de dibujo · ángulos con escuadra y cartabón (figura 14 del lib
       const g = screen.getByTestId("bench-posicion-angulos");
       expect(Number(g.getAttribute("data-angulo")), `posición ${i + 1}`).toBe(a);
       expect(g.textContent).toContain(`${a}°`);
-      expect(g.textContent).toContain(`${180 - a}°`);
+      // 15°: la figura reparte los 45° de la escuadra en 30° + 15° (sin el suplementario); el resto marca a y 180 − a
+      if (i === 0) expect(g.textContent).toContain("30°");
+      else expect(g.textContent).toContain(`${180 - a}°`);
       if (i < esperados.length - 1) siguiente();
     });
   });
@@ -2071,5 +2103,56 @@ describe("escala-explorador: la mayor escala normalizada que cabe", () => {
     fireEvent.change(screen.getByTestId("escala-explorador-real"), { target: { value: "100" } });
     fireEvent.change(screen.getByTestId("escala-explorador-espacio"), { target: { value: "500" } });
     expect(screen.getByTestId("escala-explorador-escala").textContent).toBe("5:1");
+  });
+});
+
+describe("práctica del compás: clavar, abrir hasta P y trazar el arco", () => {
+  const C: Pt = [190, 250];
+  const R = 120;
+  const AN = 25;
+
+  it("avisa si la mina no llega a P o se pasa, y al acertar la abertura se traza el arco y se supera", () => {
+    const t = pantalla("compas-uso-practica");
+    expect(t.fase()).toBe("centro");
+    t.tocar(C);
+    expect(t.fase()).toBe("abertura");
+    t.arrastrar(enCirc(C, 70, AN));
+    expect(t.fase()).toBe("abertura");
+    expect(t.aviso()).toContain("Todavía no llega");
+    t.arrastrar(enCirc(C, 160, AN));
+    expect(t.fase()).toBe("abertura");
+    expect(t.aviso()).toContain("Te has pasado");
+    t.arrastrar(enCirc(C, R, AN));
+    expect(t.fase()).toBe("arco");
+    t.sinSuperar();
+    t.arrastrar(enCirc(C, R, AN - 30), enCirc(C, R, AN + 15));
+    t.superada();
+  });
+});
+
+describe("estado del compás en la hoja (pinchando, abriendo, dibujando)", () => {
+  const C: Pt = [190, 250];
+  const estado = () => screen.getByTestId("bench-estado-compas").getAttribute("data-estado");
+
+  it("en la práctica cambia con la fase: pinchando al clavar, abriendo al elegir la abertura y dibujando al trazar", () => {
+    const t = pantalla("compas-uso-practica");
+    expect(estado()).toBe("pinchando");
+    t.tocar(C);
+    expect(estado()).toBe("abriendo");
+    t.arrastrar(enCirc(C, 120, 25));
+    expect(estado()).toBe("dibujando");
+    t.arrastrar(enCirc(C, 120, -5), enCirc(C, 120, 40));
+    expect(estado()).toBe("ninguno");
+  });
+
+  it("la diapositiva del compás lo muestra en los pasos con compás y no en el de las partes", () => {
+    const { siguiente } = montar("compas-uso");
+    expect(estado()).toBe("ninguno");
+    siguiente();
+    expect(estado()).toBe("abriendo");
+    siguiente();
+    expect(estado()).toBe("pinchando");
+    siguiente();
+    expect(estado()).toBe("dibujando");
   });
 });

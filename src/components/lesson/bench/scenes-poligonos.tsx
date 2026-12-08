@@ -203,7 +203,7 @@ export function TrianguloLllCompas({ block }: { block: BenchBlock }) {
         {step >= 3 ? <ArcoAnim c={LB} r={LC_A} a1={aB + 24} a2={aB - 24} t={step === 3 ? p : 1} /> : null}
         {step >= 4 ? (
           <g data-testid="bench-lll-final">
-            <path d={poligono([LA, LB, LC])} fill="rgba(31,157,85,0.14)" stroke={VERDE} strokeWidth="2" strokeLinejoin="round" />
+            {p >= 1 ? <path d={poligono([LA, LB, LC])} fill="rgba(31,157,85,0.14)" stroke={VERDE} strokeWidth="2" strokeLinejoin="round" /> : null}
             <Punto p={LC} nombre="C" dx={8} dy={-8} />
             <Txt p={[LA[0] + 14, 230]} color={AMBAR}>b</Txt>
             <Txt p={[LB[0] - 30, 230]} color={AZUL}>a</Txt>
@@ -533,16 +533,22 @@ const defApotema: Def = {
       <Txt p={[EO[0] - 16, EO[1] + 16]} color={INK}>O</Txt>
       <Punto p={AP} nombre="P" dx={8} dy={-8} />
       <Punto p={AQ} nombre="Q" dx={8} dy={-8} />
-      {est.fase >= 6 ? (
-        <g data-testid="bench-apotema">
-          <Seg a={EO} b={AM} color={VERDE} w={3.2} />
-          <circle cx={AM[0]} cy={AM[1]} r="3" fill={VERDE} />
-          <Txt p={[AM[0] - 4, AM[1] - 20]} color={VERDE}>M</Txt>
-          <Txt p={[EO[0] + 14, EO[1] - 22]} color={VERDE}>apotema</Txt>
-        </g>
-      ) : null}
     </g>
   ),
+  reglaFina: true,
+  encima: (est, t) =>
+    est.fase >= 6 && t > 0 ? (
+      <g data-testid="bench-apotema">
+        <Seg a={EO} b={[EO[0] + (AM[0] - EO[0]) * t, EO[1] + (AM[1] - EO[1]) * t]} color={VERDE} w={3.2} />
+        {t >= 1 ? (
+          <>
+            <circle cx={AM[0]} cy={AM[1]} r="3" fill={VERDE} />
+            <Txt p={[AM[0] - 4, AM[1] - 20]} color={VERDE}>M</Txt>
+            <Txt p={[EO[0] + 14, EO[1] - 22]} color={VERDE}>apotema</Txt>
+          </>
+        ) : null}
+      </g>
+    ) : null,
   candidatos: (est, idx) => (idx === 0 ? [AP, AQ] : [dist(est.centros[0], AP) < 1 ? AQ : AP]),
   radioLim: () => [40, 200],
   radioIni: () => 70,
@@ -553,7 +559,7 @@ const defApotema: Def = {
     const t = Math.max(th, 20) + 6;
     return { centro: c, base: angDe(c, otro), signo: 1, rhoMin: -100, rhoMax: 100, req: [-t, t] };
   },
-  validarAbertura: (_est, _a, r) => (r <= ACHORD / 2 + 4 ? "Con esa abertura los arcos no llegarían a cortarse: debe ser mayor que la mitad del lado PQ. Ábrela más y vuelve a fijarla." : null),
+  validarAbertura: (_est, _a, r) => (r <= ACHORD / 2 + 4 ? "Con esa abertura los arcos no llegarían a cortarse: debe ser mayor que la mitad del lado PQ. Ábrela más y vuelve a soltarla." : null),
   cortes: (est) => {
     const r = est.radios[0];
     return r !== undefined && r > ACHORD / 2 + 0.5 ? (interseccionCirculos(AP, r, AQ, r) as [Pt, Pt]) : [];

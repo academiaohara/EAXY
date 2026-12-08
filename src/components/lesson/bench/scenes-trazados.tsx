@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from "react";
 import {
+  ESCUADRA_L,
   PERP_S_MAX,
   angDe,
   apoyarTriangulo,
@@ -15,7 +16,7 @@ import {
   type Pt,
 } from "./geometry";
 import { useBenchCheck } from "./practice";
-import { AMBAR, AZUL, Arco, BENCH_STEPS, BenchShell, INK, SANS, SVG_CLASS, VERDE, Resultado, type BenchBlock } from "./scenes";
+import { AMBAR, ATINO, AZUL, Arco, BENCH_STEPS, BenchShell, INK, SANS, SVG_CLASS, VERDE, Resultado, type BenchBlock } from "./scenes";
 import { BenchDefs, CARTABON_PTS, Cartabon, Desk, ESCUADRA_PTS, Escuadra, Transportador } from "./instruments";
 
 /** Punto del puntero en coordenadas del dibujo (en jsdom, sin matriz, se usan las del cliente). */
@@ -29,6 +30,8 @@ export function puntero(svg: SVGSVGElement | null, ev: ReactPointerEvent): Pt {
 
 /** Arco de circunferencia (ángulos antihorarios, 0° = derecha) en trazo de grafito. */
 export function ArcoPlano({ c, r, a1, a2, grosor = 1.1, color = INK }: { c: Pt; r: number; a1: number; a2: number; grosor?: number; color?: string }) {
+  // una vuelta completa: el arco de 360° tendría el mismo punto de salida y de llegada y no se dibujaría
+  if (Math.abs(a2 - a1) >= 359.9) return <circle cx={c[0]} cy={c[1]} r={r} fill="none" stroke={color} strokeWidth={grosor} />;
   const s = enCirculo(c, r, a1);
   const e = enCirculo(c, r, a2);
   return <path d={`M${s[0]} ${s[1]} A${r} ${r} 0 ${Math.abs(a2 - a1) > 180 ? 1 : 0} ${a2 > a1 ? 0 : 1} ${e[0]} ${e[1]}`} fill="none" stroke={color} strokeWidth={grosor} strokeLinecap="round" />;
@@ -106,7 +109,7 @@ export function PerpendicularEscuadraCartabon({ block }: { block: BenchBlock }) 
   const extra = resultado === null ? null : <Resultado ok>Correcto: el cateto es perpendicular a r porque la escuadra solo se ha deslizado a lo largo de r.</Resultado>;
 
   return (
-    <BenchShell scene="perpendicular-escuadra-cartabon" notes={block.notes} step={shown} setStep={goStep} extra={extra} accion={mueve ? "arrastra la escuadra hasta que su cateto pase por P" : null} label="Hoja con la recta r, el punto P, el cartabón y la escuadra">
+    <BenchShell scene="perpendicular-escuadra-cartabon" notes={block.notes} step={shown} setStep={goStep} extra={extra} accion={mueve ? (ok ? "¡ahí está! suéltala para trazar" : "arrastra la escuadra hasta que su cateto pase por P") : null} label="Hoja con la recta r, el punto P, el cartabón y la escuadra">
       <svg ref={svgRef} viewBox={`0 0 ${PV.w} ${PV.h}`} className={`${SVG_CLASS} touch-none select-none`} role="group" aria-label="Hoja con la recta r, el punto P, el cartabón y la escuadra" data-testid="bench-perpendicular">
         <BenchDefs />
         <clipPath id="bench-perp-clip">
@@ -147,7 +150,13 @@ export function PerpendicularEscuadraCartabon({ block }: { block: BenchBlock }) 
                 <Escuadra pose={esc} />
               </g>
             </g>
-            <circle cx={px} cy={-dP} r="2.6" fill={resultado === true ? "#1f9d55" : "#c0392b"} />
+            {mueve && ok ? (
+              <g data-testid="bench-atinado" pointerEvents="none">
+                <line x1={perpEx(s)} y1={0} x2={perpEx(s)} y2={-ESCUADRA_L} stroke={ATINO} strokeWidth="2.6" strokeLinecap="round" />
+                <circle cx={px} cy={-dP} r="8" fill="none" stroke={ATINO} strokeWidth="1.6" opacity="0.6" />
+              </g>
+            ) : null}
+            <circle cx={px} cy={-dP} r="2.6" fill={resultado === true ? "#1f9d55" : mueve && ok ? ATINO : "#c0392b"} />
             <text x={px + 8} y={-dP - 6} fontSize="13" fontWeight="700" fill={INK} fontFamily={SANS}>
               P
             </text>

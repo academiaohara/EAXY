@@ -38,6 +38,28 @@ export const sumaRestaFracciones3esoLesson: InteractiveLesson = {
       visual: { kind: "anim", scene: "fraccion-barras-suma", params: { a: 2, b: 4, c: 3, d: 4, op: "+" } },
     },
     {
+      id: "colorea-resta",
+      type: "fraction_pick",
+      help: [
+        {
+          label: "¿Qué coloreo?",
+          message: "Lo que queda: parte de $7$ décimos y quita $3$. Cuenta los que sobreviven.",
+        },
+        {
+          label: "¿Cambia el denominador?",
+          message: "No: los trozos siguen siendo décimos. Restar solo cambia cuántos hay.",
+        },
+      ],
+      title: "Resta coloreando",
+      question: "Colorea en la barra el resultado de $\\dfrac{7}{10} - \\dfrac{3}{10}$.",
+      shape: "bar",
+      numerator: 4,
+      denominator: 10,
+      hint: "Quedan $7 - 3$ trozos, todos décimos.",
+      explanation:
+        "$\\dfrac{7}{10} - \\dfrac{3}{10} = \\dfrac{4}{10}$: se restan los trozos y el denominador no cambia. Después se simplifica: $\\dfrac{4}{10} = \\dfrac{2}{5}$.",
+    },
+    {
       id: "distinto-denominador",
       type: "slide",
       help: [
@@ -73,6 +95,37 @@ export const sumaRestaFracciones3esoLesson: InteractiveLesson = {
       visual: { kind: "anim", scene: "fraccion-barras-suma", params: { a: 4, b: 3, c: 3, d: 4, op: "-" } },
     },
     {
+      id: "signo-del-resultado",
+      type: "classify",
+      help: [
+        {
+          label: "¿En qué me fijo?",
+          message: "En qué fracción es mayor. Si empiezas con la menor y le quitas la mayor, el resultado es negativo.",
+        },
+        {
+          label: "¿Cómo comparo fracciones?",
+          message: "Pásalas a común denominador y compara numeradores, o compáralas con $\\frac{1}{2}$ si es más rápido.",
+        },
+      ],
+      title: "¿Positivo o negativo?",
+      question: "Antes de calcular: ¿qué restas darán un resultado positivo y cuáles negativo?",
+      groups: [
+        { id: "pos", label: "Positivo" },
+        { id: "neg", label: "Negativo" },
+      ],
+      items: [
+        { id: "i1", text: "$\\frac{1}{3} - \\frac{1}{2}$", group: "neg" },
+        { id: "i2", text: "$\\frac{3}{4} - \\frac{2}{3}$", group: "pos" },
+        { id: "i3", text: "$\\frac{2}{5} - \\frac{3}{4}$", group: "neg" },
+        { id: "i4", text: "$\\frac{7}{8} - \\frac{5}{6}$", group: "pos" },
+        { id: "i5", text: "$\\frac{1}{6} - \\frac{1}{4}$", group: "neg" },
+        { id: "i6", text: "$\\frac{5}{6} - \\frac{3}{4}$", group: "pos" },
+      ],
+      hint: "Decide cuál de las dos fracciones es mayor.",
+      explanation:
+        "La resta es positiva si la primera fracción es mayor que la segunda, y negativa si es menor. Por ejemplo, $\\frac{1}{3} - \\frac{1}{2} = \\frac{2}{6} - \\frac{3}{6} = -\\frac{1}{6}$.",
+    },
+    {
       id: "varios-terminos",
       type: "slide",
       help: [
@@ -104,36 +157,6 @@ export const sumaRestaFracciones3esoLesson: InteractiveLesson = {
       arrange: "stack",
     },
     {
-      id: "check-resta",
-      type: "fill_in_blank",
-      answerFormat: "fraction",
-      help: [
-        {
-          label: "Común denominador",
-          message: "$\\text{m.c.m.}(4, 6) = 12$. Pasa $\\frac{3}{4}$ a $\\frac{9}{12}$ y $\\frac{5}{6}$ a $\\frac{10}{12}$.",
-        },
-      ],
-      title: "Suma con distinto denominador",
-      question: "Calcula $\\dfrac{3}{4} + \\dfrac{5}{6}$ y simplifica.",
-      correctAnswers: ["19/12"],
-      explanation: "$\\frac{9}{12} + \\frac{10}{12} = \\frac{19}{12}$, que ya es irreducible.",
-    },
-    {
-      id: "check-simplificar",
-      type: "fill_in_blank",
-      answerFormat: "fraction",
-      help: [
-        {
-          label: "Denominador común",
-          message: "$\\text{m.c.m.}(6, 9) = 18$: $\\frac{5}{6} = \\frac{15}{18}$ y $\\frac{4}{9} = \\frac{8}{18}$.",
-        },
-      ],
-      title: "Resta y simplifica",
-      question: "Calcula $\\dfrac{5}{6} - \\dfrac{4}{9}$ y da la fracción irreducible.",
-      correctAnswers: ["7/18"],
-      explanation: "$\\frac{15}{18} - \\frac{8}{18} = \\frac{7}{18}$.",
-    },
-    {
       id: "check-tres",
       type: "fill_in_blank",
       answerFormat: "fraction",
@@ -142,10 +165,15 @@ export const sumaRestaFracciones3esoLesson: InteractiveLesson = {
           label: "m.c.m. de tres",
           message: "$\\text{m.c.m.}(3, 4, 6) = 12$. Los numeradores quedan $8$, $9$ y $10$.",
         },
+        {
+          label: "Quiero saber si es razonable",
+          message: "Los dos primeros sumandos pasan de $1$ y luego quitas casi $1$: el resultado queda algo más de la mitad.",
+        },
       ],
-      title: "Tres términos",
-      question: "Calcula $\\dfrac{2}{3} + \\dfrac{3}{4} - \\dfrac{5}{6}$ y da la fracción irreducible.",
+      title: "Tres términos, sin guía",
+      question: "Calcula $\\dfrac{2}{3} + \\dfrac{3}{4} - \\dfrac{5}{6}$ (escribe la fracción irreducible).",
       correctAnswers: ["7/12"],
+      hint: "Pasa las tres fracciones a $12$.",
       explanation: "$\\frac{8}{12} + \\frac{9}{12} - \\frac{10}{12} = \\frac{7}{12}$.",
     },
     {

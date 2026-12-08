@@ -47,9 +47,11 @@ function ExprLine({ step, dim, compact }: { step: ExprStep; dim: boolean; compac
           className={cn(
             "inline-flex items-baseline rounded-lg px-2 transition-colors duration-500 motion-reduce:transition-none",
             compact ? "gap-x-1.5" : "gap-x-2.5",
-            group.kind === "active" && "bg-[#ffd866]/25 text-[#ffd866] ring-2 ring-[#ffd866]/60",
-            group.kind === "fresh" && "bg-[#83c167]/25 text-[#83c167] ring-2 ring-[#83c167]/60",
-            group.kind === "plain" && "px-1",
+            group.kind === "active" &&
+              "bg-[color:color-mix(in_srgb,var(--anim-yellow,#ffd866)_20%,transparent)] text-[color:var(--anim-yellow,#ffd866)] ring-2 ring-[color:color-mix(in_srgb,var(--anim-yellow,#ffd866)_55%,transparent)]",
+            group.kind === "fresh" &&
+              "bg-[color:color-mix(in_srgb,var(--anim-green,#83c167)_20%,transparent)] text-[color:var(--anim-green,#83c167)] ring-2 ring-[color:color-mix(in_srgb,var(--anim-green,#83c167)_55%,transparent)]",
+            group.kind === "plain" && "px-1 text-[color:var(--anim-ink,#ffffff)]",
           )}
           data-group={group.kind}
         >
@@ -77,7 +79,7 @@ function Derivation({ steps, beat, title, compact }: { steps: ExprStep[]; beat: 
   const last = Math.min(beat, steps.length - 1);
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      {title ? <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-[#58c4dd]">{title}</p> : null}
+      {title ? <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-[color:var(--anim-blue,#58c4dd)]">{title}</p> : null}
       {steps.map((step, i) => {
         if (i > last) {
           return <div key={i} className="h-[3.4rem]" aria-hidden />;
@@ -89,7 +91,7 @@ function Derivation({ steps, beat, title, compact }: { steps: ExprStep[]; beat: 
             {i < steps.length - 1 && i <= last && step.note ? (
               <p
                 className={cn(
-                  "mt-0.5 text-sm text-[#b8c2d0] transition-opacity duration-500",
+                  "mt-0.5 text-sm text-[color:var(--anim-muted,#b8c2d0)] transition-opacity duration-500",
                   isCurrent ? "opacity-100" : "opacity-0",
                 )}
               >

@@ -1,0 +1,13 @@
+# libreta-cuerpos-2eso — Matemáticas 2.º ESO · 09 Cuerpos geométricos (lecciones 6–10)
+
+Estilo: **garabato de apuntes de estudiante en libreta** (referencia `docs/animaciones-png/referencia-libreta-garabato.png`; contornos negros ligeramente irregulares y naturales, coloreado mediante rayados imperfectos con lápices/bolígrafos de color, formas simples sin realismo ni 3D, sin textos/cifras/marcos/cuadrículas, fondo 100 % transparente incluyendo espacios vacíos interiores procesado con `--mode=ink`, sin parecer pegatina ni libro comercial). Ver detalles en `docs/animaciones-png/README.md`.
+
+Las 5 lecciones (`n2e-50` a `n2e-54`) usan `<Sketch>` en objetos cotidianos para situar cada cuerpo geométrico antes de pasar a sus desarrollos, fórmulas y construcciones en SVG.
+
+| Archivo (`public/lesson/notebook/cuerpos-2eso/…`) | Estado | Proporción | Generar a | Entregar a | Se ve a | Contenido | Notas de estilo |
+|---|---|---|---|---|---|---|---|
+| `caja-zapatos.png` | pendiente | 4 : 3 | 1024 × 768 | 256 × 192 | 76–88 px de ancho | Una caja de zapatos rectangular vista ligeramente desde arriba con la tapa un poco entreabierta, sin etiquetas ni logotipos. | Garabato con contorno negro irregular de bolígrafo, rayado azul suave en los laterales y tapa hueca transparente. |
+| `tienda-piramidal.png` | pendiente | 1 : 1 | 1024 × 1024 | 256 × 256 | 72–84 px | Una tienda de campaña con forma de pirámide cuadrangular vista frontal-tres cuartos, entrada triangular abierta en el centro y sin paisaje de fondo. | Contorno negro sencillo, rayado naranja/ámbar imperfecto en las telas laterales y entrada hueca transparente. |
+| `lata-refresco.png` | pendiente | 3 : 4 | 768 × 1024 | 216 × 288 | 68–84 px de alto | Una lata cilíndrica vertical lisa vista de frente ligeramente picada, con la anilla arriba dibujada simple y sin marcas ni texto. | Contorno negro natural de bolígrafo y rayados azules/grises verticales imperfectos; interior casi despejado transparente. |
+| `cono-trafico.png` | pendiente | 3 : 4 | 768 × 1024 | 216 × 288 | 70–84 px de alto | Un cono de señalización sobre su pequeña base cuadrada vista en perspectiva simple, con dos franjas blancas horizontales dibujadas a mano. | Contorno negro irregular, rayado naranja intenso con lápiz en el cuerpo y franjas huecas transparentes. |
+| `globo-terraqueo.png` | pendiente | 3 : 4 | 768 × 1024 | 216 × 288 | 72–84 px de alto | Un globo terráqueo escolar sencillo sobre un soporte semicircular y pie pequeño, con siluetas simples de continentes y sin rótulos. | Contorno negro natural de bolígrafo, rayados azul claro para los océanos y verde suave para los continentes; pie rayado en negro. |

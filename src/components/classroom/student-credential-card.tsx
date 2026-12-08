@@ -25,7 +25,7 @@ export function StudentCredentialCard({
       data-testid="credential-card"
     >
       <header className="border-b border-border pb-3">
-        <p className="font-display text-xl font-semibold tracking-tight">Eaxy</p>
+        <p className="font-display text-xl font-semibold tracking-tight">illi school</p>
         <p className="text-xs text-ink-muted">Acceso de alumno</p>
       </header>
 

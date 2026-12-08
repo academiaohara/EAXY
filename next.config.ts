@@ -1,5 +1,16 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {/* config options here */};
+const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      // La vista «Por contenido» se sustituyó por el buscador (Ctrl+K): los enlaces antiguos llevan a la materia.
+      {
+        source: "/aprender/materia/:subject/contenido/:path*",
+        destination: "/aprender/materia/:subject",
+        permanent: true,
+      },
+    ];
+  },
+};
 
 export default nextConfig;

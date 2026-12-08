@@ -140,7 +140,10 @@ export function distanciaFiloAP(setup: ParalelaSetup, s: number) {
   return dot(sub(setup.p, a), setup.n);
 }
 
-export function filoPasaPorP(setup: ParalelaSetup, s: number, tol = 1.2) {
+/** Margen (mm) con el que la escuadra «atina» en P: unos 7 píxeles en pantalla, para no exigir el punto exacto. */
+export const TOL_P = 4;
+
+export function filoPasaPorP(setup: ParalelaSetup, s: number, tol = TOL_P) {
   return Math.abs(distanciaFiloAP(setup, s)) <= tol;
 }
 
@@ -208,7 +211,7 @@ export function perpSetup(dP: number): PerpSetup {
 /** Posición x (en el sistema de r) del vértice recto de la escuadra tras deslizar `s` mm. */
 export const perpEx = (s: number) => PERP_EX0 + s;
 
-export const perpPasaPorP = (setup: PerpSetup, s: number, tol = 1.2) => Math.abs(perpEx(s) - setup.p[0]) <= tol;
+export const perpPasaPorP = (setup: PerpSetup, s: number, tol = TOL_P) => Math.abs(perpEx(s) - setup.p[0]) <= tol;
 
 /** Gira `p` alrededor de `o` `deg` grados en sentido antihorario tal y como se ve en pantalla (eje Y hacia abajo). */
 export function rotarPunto(p: Pt, o: Pt, deg: number): Pt {

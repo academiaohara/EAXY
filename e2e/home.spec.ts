@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 test("la página principal carga correctamente", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/school");
 
-  await expect(page).toHaveTitle(/Eaxy/);
+  await expect(page).toHaveTitle(/illi/);
   await expect(
-    page.getByRole("heading", { level: 1, name: /Tu siguiente gran idea/ }),
+    page.getByRole("heading", { level: 1, name: /Las ciencias, por fin claras/ }),
   ).toBeVisible();
   await expect(
     page.locator('a[href="#materias"]', { hasText: "Elegir mi curso" }),
@@ -15,9 +15,9 @@ test("la página principal carga correctamente", async ({ page }) => {
 test("la cabecera de inicio enlaza a las secciones de la app", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/school");
 
-  await expect(page.getByTestId("app-nav-inicio")).toHaveAttribute("href", "/");
+  await expect(page.getByTestId("app-nav-inicio")).toHaveAttribute("href", "/school");
   await expect(page.getByTestId("app-nav-inicio")).toHaveAttribute(
     "aria-current",
     "page",
@@ -26,9 +26,9 @@ test("la cabecera de inicio enlaza a las secciones de la app", async ({
     "href",
     "/aprender",
   );
-  await expect(page.getByTestId("app-nav-practicar")).toHaveAttribute(
+  await expect(page.getByTestId("app-nav-repasar")).toHaveAttribute(
     "href",
-    "/practicar",
+    "/repasar",
   );
   await expect(page.getByTestId("app-nav-progreso")).toHaveAttribute(
     "href",
@@ -39,7 +39,7 @@ test("la cabecera de inicio enlaza a las secciones de la app", async ({
 test("inicio organiza materias por año sin repetir la asignatura", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/school");
 
   await expect(page.getByTestId("section-dot-nav")).toHaveCount(0);
   await expect(
@@ -74,7 +74,7 @@ test("inicio organiza materias por año sin repetir la asignatura", async ({
 test("inicio muestra un siguiente paso real cuando existe", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/school");
 
   const card = page.getByTestId("home-continue-card");
   await expect(card).toBeVisible();
@@ -87,7 +87,7 @@ test("inicio muestra un siguiente paso real cuando existe", async ({
 
 test("el logo de la app lleva a inicio", async ({ page }) => {
   await page.goto("/aprender");
-  await page.getByRole("link", { name: "Eaxy, ir al inicio" }).click();
+  await page.getByRole("link", { name: "illi school, ir al inicio" }).click();
 
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -103,4 +103,12 @@ test("enlaces de registro y login no devuelven 404", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Iniciar sesión" }),
   ).toBeVisible();
+});
+
+test("la portada de illi education reparte a school y university", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page).toHaveTitle(/illi education/);
+  await expect(page.getByRole("link", { name: "Entrar en illi school" })).toHaveAttribute("href", "/school");
+  await expect(page.getByRole("link", { name: "Entrar en illi university" })).toHaveAttribute("href", "/universidad");
 });

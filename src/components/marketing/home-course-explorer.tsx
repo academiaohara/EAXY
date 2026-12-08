@@ -31,24 +31,24 @@ export function HomeCourseExplorer({ courses }: HomeCourseExplorerProps) {
         return (
           <article
             key={subject.key}
-            className="group relative overflow-hidden rounded-[1.75rem] border border-border bg-paper-raised p-5 shadow-[0_18px_45px_-34px_rgb(25_58_50/0.45)] transition hover:-translate-y-0.5 hover:shadow-[0_22px_50px_-32px_rgb(25_58_50/0.5)]"
+            className="group relative overflow-hidden rounded-[1.75rem] border border-border bg-white p-7 shadow-[0_18px_45px_-38px_rgb(18_26_61/0.45)] transition duration-300 hover:-translate-y-1 hover:border-indigo-brand/20 hover:shadow-[0_34px_60px_-40px_rgb(88_86_214/0.55)]"
             data-testid={`home-subject-${subject.key}`}
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
                 <span
                   className={cn(
-                    "flex size-11 items-center justify-center rounded-2xl",
+                    "flex size-12 items-center justify-center rounded-2xl",
                     theme.badge,
                   )}
                 >
                   <Icon className="size-5" aria-hidden />
                 </span>
                 <div>
-                  <h3 className="font-display text-lg font-extrabold tracking-tight text-ink">
+                  <h3 className="font-brand text-2xl font-medium tracking-tight text-ink">
                     {subject.label}
                   </h3>
-                  <p className="mt-0.5 text-xs text-ink-muted">
+                  <p className="mt-0.5 text-sm text-ink-muted">
                     {subject.tagline}
                   </p>
                 </div>
@@ -57,7 +57,7 @@ export function HomeCourseExplorer({ courses }: HomeCourseExplorerProps) {
                 href={subject.href}
                 aria-label={`Ver ${subject.label}`}
                 className={cn(
-                  "flex size-9 shrink-0 items-center justify-center rounded-full outline-none transition focus-visible:ring-2 focus-visible:ring-offset-2",
+                  "flex size-10 shrink-0 items-center justify-center rounded-full outline-none transition group-hover:rotate-45 focus-visible:ring-2 focus-visible:ring-offset-2",
                   theme.badge,
                   theme.ring,
                 )}
@@ -66,7 +66,7 @@ export function HomeCourseExplorer({ courses }: HomeCourseExplorerProps) {
               </Link>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap gap-2 border-t border-border/70 pt-5">
               {levels.map((level) => {
                 const available = level.courses.some((course) =>
                   course.modules.some(
@@ -78,7 +78,7 @@ export function HomeCourseExplorer({ courses }: HomeCourseExplorerProps) {
                   <Link
                     key={level.key}
                     href={`${subject.href}#${level.key}`}
-                    className="rounded-full border border-border bg-paper px-3 py-1.5 text-xs font-bold text-ink-muted outline-none transition hover:border-ink/25 hover:bg-cobalt-tint hover:text-ink focus-visible:ring-2 focus-visible:ring-cobalt/30"
+                    className="rounded-full border border-border bg-paper px-3.5 py-1.5 text-xs font-semibold text-ink outline-none transition hover:border-indigo-brand/30 hover:bg-cobalt-tint hover:text-indigo-brand focus-visible:ring-2 focus-visible:ring-indigo-brand/30"
                   >
                     {level.label}
                   </Link>

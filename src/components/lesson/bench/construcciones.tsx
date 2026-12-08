@@ -1,13 +1,13 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { AnimDesliza, type DatosDesliza } from "./escuadra-perpendicular";
 import { angDe, dist, enCirculo, type Pt } from "./geometry";
 import { Compas, poseCompas } from "./instruments";
 import { AMBAR, INK, type BenchBlock } from "./scenes";
 import { ArcoCompas, CompasEn, Lamina, TransportadorMarca, VERDE_RELLENO, AnguloDato, Dato, usePasoAnim } from "./scenes-construcciones";
 import { MSHEET, MV, Practica, ReglaTrazando, animParaleloEscuadra, lerp, tramo, type Def, type Est } from "./scenes-compas";
-import { CONSTRUCCIONES, etiqueta, fasesPractica, instrumentoAngulo, type Construccion, type ConstruccionId, type Op } from "./construcciones-datos";
+import { CONSTRUCCIONES, etiqueta, fasesPractica, instrumentoAngulo, marcaAutomatica, medirRepetido, type Construccion, type ConstruccionId, type Op } from "./construcciones-datos";
 import { CompasSobreForma, FormaTrazo, type FormaFinal } from "./formas-finales";
 import { Seg } from "./scenes-proporcion";
 import { AUX, Circ, Dot, Poli } from "./scenes-teoria";
@@ -18,6 +18,8 @@ import { ArcoPlano, Punto } from "./scenes-trazados";
  * la animación con los instrumentos: el alumno toma las medidas, clava el compás, traza los arcos, pasa la regla, etc.
  */
 const vista = { ...MV, sheet: MSHEET };
+/** Rectas auxiliares: lápiz duro, finas y claras. */
+const AUX_FINO = "#9aa3ae";
 const C = (id: ConstruccionId) => CONSTRUCCIONES[id] as Construccion;
 const pt = (c: Construccion, n: string): Pt => c.pts[n];
 
@@ -35,8 +37,9 @@ function Rotulo({ c, n, color = INK }: { c: Construccion; n: string; color?: str
   const dy = fijo ? fijo[1] : p[1] > 345 ? -8 : p[1] >= g[1] ? 18 : -9;
   return (
     <g>
-      <Dot p={p} color={color} r={3.2} />
-      <Punto p={p} nombre={etiqueta(n)} dx={dx} dy={dy} color={color} />
+      {c.soloRotulo?.includes(n) ? null : <Dot p={p} color={color} r={3.2} />}
+      {/* un rótulo de recta o de plano (α, t′…) es solo texto: sin el punto que dibuja Punto */}
+      <Punto p={p} nombre={etiqueta(n)} dx={dx} dy={dy} color={c.soloRotulo?.includes(n) ? "none" : color} />
     </g>
   );
 }
@@ -145,17 +148,29 @@ const MiniArco = ({ m }: { m: { c: Pt; r: number; a: number } }) => {
 };
 
 /** Extremos de una recta de la regla, prolongada `ext` por cada lado. */
-function prolongar(a: Pt, b: Pt, ext: number): [Pt, Pt] {
+function prolongar(a: Pt, b: Pt, ext: number, hasta?: Pt): [Pt, Pt] {
   const d = dist(a, b) || 1;
   const u: Pt = [(b[0] - a[0]) / d, (b[1] - a[1]) / d];
-  return [[a[0] - u[0] * ext, a[1] - u[1] * ext], [b[0] + u[0] * ext, b[1] + u[1] * ext]];
+  let e0 = ext;
+  let e1 = ext;
+  if (hasta) {
+    // la recta sigue hasta pasar del punto `hasta`
+    const t = (hasta[0] - a[0]) * u[0] + (hasta[1] - a[1]) * u[1];
+    if (t > d) e1 = t - d + ext;
+    else if (t < 0) e0 = -t + ext;
+  }
+  return [[a[0] - u[0] * e0, a[1] - u[1] * e0], [b[0] + u[0] * e1, b[1] + u[1] * e1]];
 }
 
 function BaseHoja({ c, visibles }: { c: Construccion; visibles: Set<string> }) {
   return (
     <g>
-      {c.circulos?.map((x, i) => <Circ key={`c${i}`} c={pt(c, x.c)} r={x.r} color={AUX} w={1.4} />)}
-      {c.base?.map(([a, b], i) => <Seg key={`b${i}`} a={pt(c, a)} b={pt(c, b)} color={AUX} w={1.4} />)}
+      {c.circulos?.map((x, i) => <Circ key={`c${i}`} c={pt(c, x.c)} r={x.r} color={INK} w={1.6} />)}
+      {/* la figura dada va a lápiz medio; los auxiliares (y las rectas de construcción) más flojos, como lápiz duro (2H) */}
+      {c.base?.map(([a, b], i) => {
+        const suave = c.suave?.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+        return <Seg key={`b${i}`} a={pt(c, a)} b={pt(c, b)} color={suave ? AUX_FINO : INK} w={suave ? 0.9 : 2} />;
+      })}
       {c.curvaBase ? <polyline points={c.curvaBase.map((q) => q.join(",")).join(" ")} fill="none" stroke={INK} strokeWidth="1.5" strokeLinejoin="round" /> : null}
       {c.datos.map((d) => (
         <g key={d.nombre}>
@@ -247,7 +262,7 @@ export function ConstruccionAnim({ block, id }: { block: BenchBlock; id: Constru
         }
         nodos.push(
           <g key={key} opacity={fade * luz(j) * (1 - borrado)}>
-            {x.k === "circulo" && t >= 0.999 ? <circle cx={pt(c, x.c)[0]} cy={pt(c, x.c)[1]} r={r} fill="none" stroke={AUX} strokeWidth="1.4" /> : <ArcoCompas c={pt(c, x.c)} r={r} a1={a1} a2={a2} t={t} mostrarCompas={false} />}
+            {x.k === "circulo" && t >= 0.999 ? <circle cx={pt(c, x.c)[0]} cy={pt(c, x.c)[1]} r={r} fill="none" stroke={AUX_FINO} strokeWidth="0.9" /> : <ArcoCompas c={pt(c, x.c)} r={r} a1={a1} a2={a2} t={t} mostrarCompas={false} />}
           </g>,
         );
         if (j === o && t > 0 && t < 1) {
@@ -261,8 +276,8 @@ export function ConstruccionAnim({ block, id }: { block: BenchBlock; id: Constru
         break;
       }
       case "recta": {
-        const [a, b] = prolongar(pt(c, x.a), pt(c, x.b), ext);
-        nodos.push(<g key={key} opacity={luz(j)}><ReglaTrazando a={a} b={b} p={t} ext={0} color={AUX} w={1.1} /></g>);
+        const [a, b] = prolongar(pt(c, x.a), pt(c, x.b), ext, x.hasta ? pt(c, x.hasta) : undefined);
+        nodos.push(<g key={key} opacity={luz(j)}><ReglaTrazando a={a} b={b} p={t} ext={0} color={AUX_FINO} w={0.9} /></g>);
         break;
       }
       case "perp":
@@ -285,7 +300,7 @@ export function ConstruccionAnim({ block, id }: { block: BenchBlock; id: Constru
         x.marcas.forEach((m, k) => {
           const sub = j < o ? 1 : tramo(p, k / n, (k + 1) / n);
           if (sub <= 0) return;
-          const r = animParaleloEscuadra(pt(c, x.recta[0]), pt(c, x.recta[1]), pt(c, m), [pt(c, m), pt(c, x.cortes[k])], sub, "#6b7480", "cateto", puntosImportantes(c));
+          const r = animParaleloEscuadra(pt(c, x.recta[0]), pt(c, x.recta[1]), pt(c, m), [pt(c, m), pt(c, x.cortes[k])], sub, "#6b7480", "cateto", puntosImportantes(c), { marcas: x.marcas.map((q) => pt(c, q)), trazos: x.marcas.map((q, i) => [pt(c, q), pt(c, x.cortes[i])] as [Pt, Pt]), k });
           nodos.push(<g key={`${key}-${k}`}>{r.nodos}</g>);
         });
         break;
@@ -332,12 +347,13 @@ export function ConstruccionAnim({ block, id }: { block: BenchBlock; id: Constru
 
 type Meta = { op: Op; opIdx: number };
 
-function defDe(id: ConstruccionId): Def {
-  const c = C(id);
+/** `c`: la construcción (rehecha si ya se ha elegido algún punto libre); `alElegir` se llama al tocar un punto libre. */
+function defDe(id: ConstruccionId, c: Construccion = C(id), alElegir?: (n: string, p: Pt) => void): Def {
   const fases = fasesPractica(c);
   const meta: Meta[] = [];
   c.ops.forEach((o, i) => {
-    if (o.k === "marca" && o.sim) return;
+    if (marcaAutomatica(c, i)) return;
+    if (o.k === "medir" && medirRepetido(c, i)) return;
     if (o.k === "medir" || o.k === "marca" || o.k === "recta" || o.k === "perp" || o.k === "angulo") meta.push({ op: o, opIdx: i });
     else if (o.k === "arco" || o.k === "circulo") meta.push({ op: o, opIdx: i }, { op: o, opIdx: i });
     else if (o.k === "paralelas") o.marcas.forEach(() => meta.push({ op: o, opIdx: i }));
@@ -353,6 +369,10 @@ function defDe(id: ConstruccionId): Def {
     trazoFino: true,
     grosorAuto: 3,
     extTrazo: c.ext ?? 30,
+    hastaTrazo: (a, b) => {
+      const o = c.ops.find((x) => x.k === "recta" && x.hasta && ((dist(pt(c, x.a), a) < 1 && dist(pt(c, x.b), b) < 1) || (dist(pt(c, x.a), b) < 1 && dist(pt(c, x.b), a) < 1))) as Extract<Op, { k: "recta" }> | undefined;
+      return o?.hasta ? pt(c, o.hasta) : null;
+    },
     reiniciarEscuadra: true,
     autoFormas: () => c.ops.filter((o): o is Extract<Op, { k: "solucion" | "curva" | "curvaPuntos" | "elipse" | "elipseConjugada" }> => o.k === "solucion" || o.k === "curva" || o.k === "curvaPuntos" || o.k === "elipse" || o.k === "elipseConjugada").map((o) => formaDe(c, o)),
     autoLados: () => lados.flatMap((l) => (l.pts.length === 2 ? [[pt(c, l.pts[0]), pt(c, l.pts[1])] as [Pt, Pt]] : l.pts.map((n, k) => [pt(c, n), pt(c, l.pts[(k + 1) % l.pts.length])] as [Pt, Pt]))),
@@ -395,7 +415,7 @@ function defDe(id: ConstruccionId): Def {
                 </g>
               );
             }
-            if (o.k === "circulo" && hecha) return <circle key={j} cx={pt(c, o.c)[0]} cy={pt(c, o.c)[1]} r={radioEn(c, j)} fill="none" stroke={AUX} strokeWidth="1.4" />;
+            if (o.k === "circulo" && hecha) return <circle key={j} cx={pt(c, o.c)[0]} cy={pt(c, o.c)[1]} r={radioEn(c, j)} fill="none" stroke={AUX_FINO} strokeWidth="0.9" />;
             return null;
           })}
           {hecha ? lados.map((l, k) => <Poli key={`l${k}`} pts={l.pts.map((n) => pt(c, n))} color={INK} w={3} fill={k === lados.length - 1 ? VERDE_RELLENO : "none"} />) : null}
@@ -426,6 +446,14 @@ function defDe(id: ConstruccionId): Def {
       const [a1, a2] = angulosArco(c, o);
       const half = Math.abs(a2 - a1) / 2;
       return { centro, base: (a1 + a2) / 2, signo: 1, rhoMin: -Math.min(half + 20, 178), rhoMax: Math.min(half + 20, 178), req: [-(half - 4), half - 4] };
+    },
+    lugar: (est) => {
+      const o = faseActual(est);
+      return o?.k === "marca" && o.libre ? (c.libres?.[o.p]?.lugar ?? null) : null;
+    },
+    elegir: (est, p) => {
+      const o = faseActual(est);
+      if (o?.k === "marca" && o.libre) alElegir?.(o.p, p);
     },
     cortes: (est) => {
       const o = faseActual(est);
@@ -494,14 +522,10 @@ function defDe(id: ConstruccionId): Def {
   };
 }
 
-const cacheDefs = new Map<ConstruccionId, Def>();
-
 export function ConstruccionPractica({ block, id }: { block: BenchBlock; id: ConstruccionId }) {
-  let def = cacheDefs.get(id);
-  if (!def) {
-    def = defDe(id);
-    cacheDefs.set(id, def);
-  }
+  // Con puntos libres, la construcción se rehace a partir del punto que toca el alumno (el resto sigue igual).
+  const [c, setC] = useState<Construccion>(() => C(id));
+  const def = useMemo(() => defDe(id, c, (n, p) => setC((actual) => actual.libres?.[n]?.con(p) ?? actual)), [id, c]);
   return <Practica block={block} def={def} vista={vista} />;
 }
 

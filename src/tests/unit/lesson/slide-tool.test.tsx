@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { SlideTool } from "@/components/lesson/slide/SlideTool";
+import { MANIM } from "@/components/lesson/anim/palette";
 
 function slider(label: RegExp) {
   return screen.getByLabelText(label) as HTMLInputElement;
@@ -109,7 +110,9 @@ describe("herramienta balanza-explorador", () => {
 });
 
 describe("herramienta porcentaje-cuadricula", () => {
-  const filled = () => document.querySelectorAll('[data-testid="tool-grid"] rect[fill="#ffd866"]').length;
+  // El color va como variable CSS (`MANIM.yellow`) para que la libreta pueda cambiarlo.
+  const filled = () =>
+    Array.from(document.querySelectorAll('[data-testid="tool-grid"] rect')).filter((r) => r.getAttribute("fill") === MANIM.yellow).length;
 
   it("pinta tantas casillas como el porcentaje", () => {
     render(<SlideTool block={{ kind: "tool", tool: "porcentaje-cuadricula", params: { a: 35 } }} />);

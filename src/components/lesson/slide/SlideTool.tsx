@@ -4,7 +4,7 @@ import { useState } from "react";
 // industrial-imports
 import { KeplerFb1Explorador, CampoGravitatorioFb1Explorador, SateliteFb1Explorador, EnergiaOrbitalFb1Explorador } from "@/components/lesson/slide/tools/Fb1GravitacionTools";
 import { TrabajoFb1Explorador, TeoremaEnergiaCineticaFb1Explorador, RampaEnergiaFb1Explorador, MuelleEnergiaFb1Explorador, PotenciaRendimientoFb1Explorador } from "@/components/lesson/slide/tools/Fb1EnergiaTools";
-import { FuerzasResultanteFb1Explorador, PlanoInclinadoFb1Explorador, PoleasFb1Explorador, MuelleFb1Explorador, ChoqueFb1Explorador } from "@/components/lesson/slide/tools/Fb1DinamicaTools";
+import { FuerzasResultanteFb1Explorador, PoleasFb1Explorador, MuelleFb1Explorador, ChoqueFb1Explorador } from "@/components/lesson/slide/tools/Fb1DinamicaTools";
 import { VectoresCinFb1Explorador, GraficasMruaFb1Explorador, ParabolicoFb1Explorador, CircularFb1Explorador, BarcaRioFb1Explorador } from "@/components/lesson/slide/tools/Fb1CinematicaTools";
 import { RamificadosFb1Explorador, GruposFb1Explorador, IsomeriaFb1Explorador, ReaccionesOrganicasFb1Explorador } from "@/components/lesson/slide/tools/Fb1OrganicaTools";
 import { AjusteFb1Explorador, LimitanteFb1Explorador, PhFb1Explorador, ValoracionFb1Explorador, RedoxPilaFb1Explorador, IndustriaFb1Explorador } from "@/components/lesson/slide/tools/Fb1ReaccionesTools";
@@ -18,7 +18,8 @@ import { OndaFq4Explorador, EspectroFq4Explorador, SonidoFq4Explorador, OpticaFq
 import { EquilibrioTermicoFq4Explorador, CambiosEstadoFq4Explorador, TransmisionDilatacionFq4Explorador, MaquinasTermicasFq4Explorador } from "@/components/lesson/slide/tools/Fq4CalorTools";
 import { TrabajoPotenciaFq4Explorador, EnergiasFq4Explorador, TeoremaTrabajoEnergiaFq4Explorador, ConservacionEnergiaFq4Explorador, RendimientoFq4Explorador } from "@/components/lesson/slide/tools/Fq4EnergiaTools";
 import { GravitacionFq4Explorador, GravedadAstrosFq4Explorador, OrbitasFq4Explorador, FasesLunaresFq4Explorador } from "@/components/lesson/slide/tools/Fq4GravitacionTools";
-import { NewtonFq4Explorador, RozamientoFq4Explorador, PlanoInclinadoFq4Explorador, PoleasFq4Explorador, ElasticaCentripetaFq4Explorador } from "@/components/lesson/slide/tools/Fq4DinamicaTools";
+import { NewtonFq4Explorador, RozamientoFq4Explorador, PoleasFq4Explorador, ElasticaCentripetaFq4Explorador } from "@/components/lesson/slide/tools/Fq4DinamicaTools";
+import { PlanoInclinadoFisicoTool } from "@/components/lesson/slide/tools/PlanoInclinadoFisicoTool";
 import { VectoresMovimientoFq4Explorador, EncuentroFq4Explorador, TiroVerticalFq4Explorador, McuFq4Explorador, SeguridadVialFq4Explorador } from "@/components/lesson/slide/tools/Fq4CinematicaTools";
 import { CarbonoEnlacesFq4Explorador, HidrocarburosFq4Explorador, GruposFuncionalesFq4Explorador, PetroleoFq4Explorador, PolimerosFq4Explorador } from "@/components/lesson/slide/tools/Fq4CarbonoTools";
 import { MolGasesFq4Explorador, EstequiometriaFq4Explorador, ReactivoLimitanteFq4Explorador, TiposReaccionFq4Explorador, NeutralizacionFq4Explorador, RedoxFq4Explorador } from "@/components/lesson/slide/tools/Fq4ReaccionesTools";
@@ -45,15 +46,6 @@ import { ModelosAtomicosFq2Explorador, ConstruirAtomoFq2Explorador, IonesIsotopo
 import { ClasificacionMateriaFq2Explorador, ConcentracionDisolucionFq2Explorador, SolubilidadCurvaFq2Explorador, SeparacionMezclasFq2Explorador, ComposicionMezclasFq2Explorador } from "@/components/lesson/slide/tools/Fq2MezclasTools";
 import { DensidadFlotacionFq2Explorador, EstadosPropiedadesFq2Explorador, ModeloCineticoFq2Explorador, CambiosEstadoFq2Explorador, CurvaCalentamientoFq2Explorador } from "@/components/lesson/slide/tools/Fq2MateriaTools";
 import { ExperimentoVariablesFq2Explorador, UnidadesPrefijosFq2Explorador, MedidasErrorFq2Explorador, GraficaProporcionalFq2Explorador, InstrumentosLaboratorioFq2Explorador } from "@/components/lesson/slide/tools/Fq2MedidaTools";
-import { CroquisRestriccionesDt2Explorador, ModeloAVistasDt2Explorador } from "@/components/lesson/slide/tools/DtIICadTools";
-import { RoscaMetricaDt2Explorador, CortesPiezaDt2Explorador, PerfilesSeccionDt2Explorador, AjusteToleranciasDt2Explorador, ListaPiezasDt2Explorador, HuellaMaterialDt2Explorador } from "@/components/lesson/slide/tools/DtIINormalizacionTools";
-import { SolidoIsometricoDt2Explorador, CaballeraCirculosDt2Explorador, ConicaCasaDt2Explorador, ExplanacionDt2Explorador, ElegirSistemaDt2Explorador } from "@/components/lesson/slide/tools/DtIISolidosAxoTools";
-import { SolidoDiedricoDt2Explorador, SeccionPrismaDt2Explorador, SeccionRevolucionDt2Explorador, PoliedrosRegularesDt2Explorador, DesarrolloCuerposDt2Explorador } from "@/components/lesson/slide/tools/DtIICuerposTools";
-import { AbatimientoPuntoDt2Explorador, VerdaderaFormaDt2Explorador, GiroRectaDt2Explorador, CambioPlanoDt2Explorador, MagnitudAngulosDt2Explorador, DistanciaPuntoRectaDt2Explorador } from "@/components/lesson/slide/tools/DtIIDiedricoAvanzadoTools";
-import { CorteConoDt2Explorador, ElipseFocosDt2Explorador, HiperbolaDt2Explorador, ParabolaDt2Explorador, TangentesConicasDt2Explorador } from "@/components/lesson/slide/tools/DtIIConicasTools";
-import { PotenciaPuntoDt2Explorador, EjeRadicalDt2Explorador, CirculoDosPuntosTangenteDt2Explorador, TangenteRectaCirculoDt2Explorador } from "@/components/lesson/slide/tools/DtIIPotenciaTools";
-import { TransformacionesGeneralesDt2Explorador, AfinidadDt2Explorador, ElipseAfinidadDt2Explorador, HomologiaDt2Explorador, AbatimientoAfinidadDt2Explorador } from "@/components/lesson/slide/tools/DtIITransformacionesTools";
-import { CatenariaDt2Explorador, HiperboloideDt2Explorador, FachadaParametricaDt2Explorador } from "@/components/lesson/slide/tools/DtIIArquitecturaTools";
 import { CoordenadasCadDt1Explorador, BezierDt1Explorador, TransformacionesDt1Explorador, BooleanasDt1Explorador, PiezaCompuestaDt1Explorador } from "@/components/lesson/slide/tools/DtCadTools";
 import { TiposLineaDt1Explorador, FormatosDt1Explorador, EscalaDt1Explorador, VistasDt1Explorador, AcotacionSistemasDt1Explorador, SimbolosDt1Explorador } from "@/components/lesson/slide/tools/DtNormalizacionTools";
 import { PerspectivaConicaDt1Explorador } from "@/components/lesson/slide/tools/DtConicoTools";
@@ -221,6 +213,7 @@ import { CompuestaExplorador, IndiceVariacionExplorador, InteresExplorador, Mezc
 import { ConjuntosExplorador, RacionalizarExplorador, RadicalExponencialExplorador, RadicalSimplificador, RaizAproxExplorador, RaizIndiceExplorador } from "@/components/lesson/slide/tools/RealesTools";
 import { AproximacionExplorador, DecimalExplorador, GeneratrizExplorador, NotacionExplorador } from "@/components/lesson/slide/tools/DecimalesTools";
 import { EnterosExplorador, GastoRestoExplorador, PotenciaExplorador, RacionalExplorador } from "@/components/lesson/slide/tools/NumerosTools";
+import { FactorDenominadorTool } from "@/components/lesson/slide/tools/FactorDenominadorTool";
 import { decEs, sectorPath } from "@/components/lesson/anim/fraction";
 import { MANIM } from "@/components/lesson/anim/palette";
 
@@ -588,6 +581,8 @@ export function SlideTool({ block }: { block: ToolBlock }) {
       return <PotenciaExplorador block={block} />;
     case "racional-explorador":
       return <RacionalExplorador block={block} />;
+    case "factor-denominador":
+      return <FactorDenominadorTool block={block} />;
     case "gasto-resto-explorador":
       return <GastoRestoExplorador block={block} />;
     case "decimal-explorador":
@@ -1974,88 +1969,6 @@ export function SlideTool({ block }: { block: ToolBlock }) {
       return <BooleanasDt1Explorador block={block} />;
     case "dt1-pieza-compuesta-explorador":
       return <PiezaCompuestaDt1Explorador block={block} />;
-    case "dt2-catenaria-explorador":
-      return <CatenariaDt2Explorador block={block} />;
-    case "dt2-hiperboloide-explorador":
-      return <HiperboloideDt2Explorador block={block} />;
-    case "dt2-fachada-parametrica-explorador":
-      return <FachadaParametricaDt2Explorador block={block} />;
-    case "dt2-transformaciones-generales-explorador":
-      return <TransformacionesGeneralesDt2Explorador block={block} />;
-    case "dt2-afinidad-explorador":
-      return <AfinidadDt2Explorador block={block} />;
-    case "dt2-elipse-afinidad-explorador":
-      return <ElipseAfinidadDt2Explorador block={block} />;
-    case "dt2-homologia-explorador":
-      return <HomologiaDt2Explorador block={block} />;
-    case "dt2-abatimiento-afinidad-explorador":
-      return <AbatimientoAfinidadDt2Explorador block={block} />;
-    case "dt2-potencia-punto-explorador":
-      return <PotenciaPuntoDt2Explorador block={block} />;
-    case "dt2-eje-radical-explorador":
-      return <EjeRadicalDt2Explorador block={block} />;
-    case "dt2-circulo-dos-puntos-tangente-explorador":
-      return <CirculoDosPuntosTangenteDt2Explorador block={block} />;
-    case "dt2-tangente-recta-circulo-explorador":
-      return <TangenteRectaCirculoDt2Explorador block={block} />;
-    case "dt2-corte-cono-explorador":
-      return <CorteConoDt2Explorador block={block} />;
-    case "dt2-elipse-focos-explorador":
-      return <ElipseFocosDt2Explorador block={block} />;
-    case "dt2-hiperbola-explorador":
-      return <HiperbolaDt2Explorador block={block} />;
-    case "dt2-parabola-explorador":
-      return <ParabolaDt2Explorador block={block} />;
-    case "dt2-tangentes-conicas-explorador":
-      return <TangentesConicasDt2Explorador block={block} />;
-    case "dt2-abatimiento-punto-explorador":
-      return <AbatimientoPuntoDt2Explorador block={block} />;
-    case "dt2-verdadera-forma-explorador":
-      return <VerdaderaFormaDt2Explorador block={block} />;
-    case "dt2-giro-recta-explorador":
-      return <GiroRectaDt2Explorador block={block} />;
-    case "dt2-cambio-plano-explorador":
-      return <CambioPlanoDt2Explorador block={block} />;
-    case "dt2-magnitud-angulos-explorador":
-      return <MagnitudAngulosDt2Explorador block={block} />;
-    case "dt2-distancia-punto-recta-explorador":
-      return <DistanciaPuntoRectaDt2Explorador block={block} />;
-    case "dt2-solido-diedrico-explorador":
-      return <SolidoDiedricoDt2Explorador block={block} />;
-    case "dt2-seccion-prisma-explorador":
-      return <SeccionPrismaDt2Explorador block={block} />;
-    case "dt2-seccion-revolucion-explorador":
-      return <SeccionRevolucionDt2Explorador block={block} />;
-    case "dt2-poliedros-regulares-explorador":
-      return <PoliedrosRegularesDt2Explorador block={block} />;
-    case "dt2-desarrollo-cuerpos-explorador":
-      return <DesarrolloCuerposDt2Explorador block={block} />;
-    case "dt2-solido-isometrico-explorador":
-      return <SolidoIsometricoDt2Explorador block={block} />;
-    case "dt2-caballera-circulos-explorador":
-      return <CaballeraCirculosDt2Explorador block={block} />;
-    case "dt2-conica-casa-explorador":
-      return <ConicaCasaDt2Explorador block={block} />;
-    case "dt2-explanacion-explorador":
-      return <ExplanacionDt2Explorador block={block} />;
-    case "dt2-elegir-sistema-explorador":
-      return <ElegirSistemaDt2Explorador block={block} />;
-    case "dt2-rosca-metrica-explorador":
-      return <RoscaMetricaDt2Explorador block={block} />;
-    case "dt2-cortes-pieza-explorador":
-      return <CortesPiezaDt2Explorador block={block} />;
-    case "dt2-perfiles-seccion-explorador":
-      return <PerfilesSeccionDt2Explorador block={block} />;
-    case "dt2-ajuste-tolerancias-explorador":
-      return <AjusteToleranciasDt2Explorador block={block} />;
-    case "dt2-lista-piezas-explorador":
-      return <ListaPiezasDt2Explorador block={block} />;
-    case "dt2-huella-material-explorador":
-      return <HuellaMaterialDt2Explorador block={block} />;
-    case "dt2-croquis-restricciones-explorador":
-      return <CroquisRestriccionesDt2Explorador block={block} />;
-    case "dt2-modelo-a-vistas-explorador":
-      return <ModeloAVistasDt2Explorador block={block} />;
     case "fq2-experimento-variables-explorador":
       return <ExperimentoVariablesFq2Explorador block={block} />;
     case "fq2-unidades-prefijos-explorador":
@@ -2309,7 +2222,7 @@ export function SlideTool({ block }: { block: ToolBlock }) {
     case "fq4-rozamiento-explorador":
       return <RozamientoFq4Explorador block={block} />;
     case "fq4-plano-inclinado-explorador":
-      return <PlanoInclinadoFq4Explorador block={block} />;
+      return <PlanoInclinadoFisicoTool block={block} />;
     case "fq4-poleas-explorador":
       return <PoleasFq4Explorador block={block} />;
     case "fq4-elastica-centripeta-explorador":
@@ -2437,7 +2350,7 @@ export function SlideTool({ block }: { block: ToolBlock }) {
     case "fb1-fuerzas-resultante-explorador":
       return <FuerzasResultanteFb1Explorador block={block} />;
     case "fb1-plano-inclinado-explorador":
-      return <PlanoInclinadoFb1Explorador block={block} />;
+      return <PlanoInclinadoFisicoTool block={block} />;
     case "fb1-poleas-explorador":
       return <PoleasFb1Explorador block={block} />;
     case "fb1-muelle-explorador":

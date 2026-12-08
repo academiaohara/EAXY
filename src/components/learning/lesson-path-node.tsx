@@ -17,6 +17,7 @@ import {
 import { useLocalProgress } from "@/lib/local-progress/use-local-progress";
 import { cn } from "@/lib/utils";
 import type { LessonSummary } from "@/lib/curriculum/types";
+import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 
 const STATUS_TAG_LABELS: Record<LessonProgressStatus, string> = {
   completed: "Completada",
@@ -33,6 +34,9 @@ type LessonPathNodeProps = {
 };
 
 function lessonStepsMeta(lesson: LessonSummary): string {
+  if (lesson.interactiveSlug && notebookTopicForLesson(lesson.interactiveSlug)) {
+    return "Cuaderno interactivo";
+  }
   if (lesson.kind === "interactive") {
     return lesson.stepCount ? `${lesson.stepCount} pasos guiados` : "Lección guiada";
   }
@@ -45,7 +49,11 @@ export function LessonPathNode({ lesson, position, isLast, isNextTarget }: Lesso
   const catalogStatus = getLessonProgressStatus(lesson);
   const isInteractive = lesson.kind === "interactive";
   const interactiveSlug = lesson.interactiveSlug;
-  const stepCount = lesson.stepCount ?? 0;
+  // Las lecciones en formato libreta no usan los pasos de la versión antigua.
+  const stepCount =
+    interactiveSlug && notebookTopicForLesson(interactiveSlug)
+      ? 0
+      : (lesson.stepCount ?? 0);
 
   const interactiveProgress = useMemo(() => {
     if (!isInteractive || !interactiveSlug || stepCount <= 0) {
@@ -117,7 +125,7 @@ export function LessonPathNode({ lesson, position, isLast, isNextTarget }: Lesso
         <span
           className={cn(
             "pointer-events-none absolute left-[1.375rem] top-11 z-0 w-0.5 -translate-x-1/2 sm:left-6 sm:top-12",
-            connectorBrand ? "bottom-0 bg-cobalt" : "h-[calc(100%-0.5rem)] bg-slate-300",
+            connectorBrand ? "bottom-0 bg-gradient-to-b from-indigo-brand to-sky" : "h-[calc(100%-0.5rem)] bg-border",
           )}
           aria-hidden
         />
@@ -125,14 +133,12 @@ export function LessonPathNode({ lesson, position, isLast, isNextTarget }: Lesso
 
       <div
         className={cn(
-          "relative z-[1] flex size-11 items-center justify-center rounded-full border-2 text-[15px] font-bold tabular-nums sm:size-12",
-          isCompleted && "border-cobalt bg-cobalt text-white",
+          "relative z-[1] flex size-11 items-center justify-center rounded-full border-2 font-brand text-lg font-medium tabular-nums sm:size-12",
+          isCompleted && "border-transparent bg-indigo-brand text-white",
           !isCompleted &&
             isCurrent &&
-            "border-cobalt bg-cobalt text-white shadow-[0_0_0_6px_rgba(67,83,255,0.12)]",
-          !isCompleted &&
-            !isCurrent &&
-            "border-slate-200 bg-paper-raised text-muted-foreground",
+            "border-transparent bg-brand-gradient text-white shadow-[0_0_0_6px_rgba(88,86,214,0.14)]",
+          !isCompleted && !isCurrent && "border-border bg-white text-ink-muted",
         )}
         aria-hidden
       >
@@ -141,20 +147,20 @@ export function LessonPathNode({ lesson, position, isLast, isNextTarget }: Lesso
 
       <div
         className={cn(
-          "relative z-[1] flex min-w-0 items-center gap-3 rounded-2xl border bg-paper-raised p-4 shadow-sm",
-          isCompleted && "border-cobalt bg-cobalt text-white shadow-md",
+          "relative z-[1] flex min-w-0 items-center gap-4 rounded-2xl border bg-white px-5 py-4 transition",
+          isCompleted && "border-border",
           !isCompleted &&
             isCurrent &&
-            "border-cobalt shadow-[0_8px_24px_-12px_rgba(67,83,255,0.45)]",
-          !isCompleted && !isCurrent && "border-slate-200/90",
+            "border-indigo-brand/35 shadow-[0_18px_40px_-26px_rgba(88,86,214,0.6)] ring-1 ring-indigo-brand/10",
+          !isCompleted && !isCurrent && "border-border hover:border-indigo-brand/25",
         )}
         data-testid={`lesson-link-${lesson.id}`}
       >
         <div className="min-w-0 flex-1">
           <p
             className={cn(
-              "font-heading text-base font-semibold leading-snug",
-              isCompleted ? "text-white" : "text-ink",
+              "text-base font-semibold leading-snug",
+              isCompleted ? "text-ink/70" : "text-ink",
             )}
           >
             {title}
@@ -162,19 +168,15 @@ export function LessonPathNode({ lesson, position, isLast, isNextTarget }: Lesso
           <div
             className={cn(
               "mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px]",
-              isCompleted ? "text-white/80" : "text-muted-foreground",
+              "text-ink-muted",
             )}
           >
             <span
               className={cn(
                 "inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold",
-                isCompleted && "bg-white/20 text-white",
-                !isCompleted &&
-                  isCurrent &&
-                  "bg-cobalt-tint text-cobalt",
-                !isCompleted &&
-                  !isCurrent &&
-                  "bg-slate-100 text-slate-500",
+                isCompleted && "bg-emerald-50 text-emerald-700",
+                !isCompleted && isCurrent && "bg-cobalt-tint text-indigo-brand",
+                !isCompleted && !isCurrent && "bg-paper text-ink-muted",
               )}
             >
               {STATUS_TAG_LABELS[status]}
@@ -199,13 +201,7 @@ export function LessonPathNode({ lesson, position, isLast, isNextTarget }: Lesso
                     key={index}
                     className={cn(
                       "h-1 flex-1 rounded-full",
-                      filled
-                        ? isCompleted
-                          ? "bg-white/90"
-                          : "bg-cobalt"
-                        : isCompleted
-                          ? "bg-white/25"
-                          : "bg-slate-200",
+                      filled ? "bg-indigo-brand" : "bg-cobalt-tint",
                     )}
                   />
                 );
@@ -217,13 +213,9 @@ export function LessonPathNode({ lesson, position, isLast, isNextTarget }: Lesso
         <div className="flex shrink-0 items-center gap-2">
           <Button
             nativeButton={false}
-            variant={isCurrent && !isCompleted ? "default" : "outline"}
+            variant={isCurrent && !isCompleted ? "brand" : "outline"}
             size="sm"
-            className={cn(
-              "rounded-[10px] px-4 font-semibold",
-              isCompleted &&
-                "border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white",
-            )}
+            className="h-9 rounded-full px-4 font-semibold"
             render={<Link href={continueHref} data-testid={`lesson-link-continue-${lesson.id}`} />}
           >
             {primaryLabel}
@@ -235,8 +227,7 @@ export function LessonPathNode({ lesson, position, isLast, isNextTarget }: Lesso
               variant="ghost"
               size="icon-sm"
               className={cn(
-                "size-9 rounded-[10px] text-muted-foreground hover:bg-slate-100 hover:text-ink",
-                isCompleted && "text-white/75 hover:bg-white/15 hover:text-white",
+                "size-9 rounded-full text-ink-muted hover:bg-paper hover:text-ink",
               )}
               render={
                 <Link

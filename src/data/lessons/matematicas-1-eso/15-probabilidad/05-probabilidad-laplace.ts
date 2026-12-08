@@ -135,6 +135,45 @@ export const probabilidadLaplaceLesson: InteractiveLesson = {
       explanation: "$2$ casos favorables (bolas rojas) entre $5$ posibles (todas las bolas): $P = \\dfrac{2}{5} = 0{,}4 = 40\\,\\%$.",
     },
     {
+      id: "urna-laplace",
+      type: "predict",
+      help: [
+        {
+          label: "Cuenta primero todas las bolas",
+          message: "En el denominador van todos los casos posibles: $3$ azules $+$ $2$ naranjas $+$ $1$ verde $= 6$ bolas en total.",
+        },
+        {
+          label: "Aplica Laplace y simplifica",
+          message: "Divide los casos favorables (bolas azules) entre el total de bolas de la urna y simplifica si se puede.",
+        },
+      ],
+      title: "Sacar una bola de la urna",
+      question:
+        "Observa las bolas dentro de la urna y saca una al azar. ¿Cuál es la probabilidad de obtener una bola **azul**?",
+      mode: "choice",
+      choices: [
+        { id: "a", label: "$\\dfrac{3}{6} = \\dfrac{1}{2}$" },
+        {
+          id: "b",
+          label: "$\\dfrac{3}{3} = 1$",
+          incorrectFeedback: "En el denominador van **todas** las bolas de la urna ($6$), no solo las que no son azules ($3$).",
+        },
+        {
+          id: "c",
+          label: "$\\dfrac{2}{6} = \\dfrac{1}{3}$",
+          incorrectFeedback: "Esa es la probabilidad de sacar una bola **naranja** ($2$ de $6$), pero nos piden una azul ($3$ de $6$).",
+        },
+        {
+          id: "d",
+          label: "$\\dfrac{1}{6}$",
+          incorrectFeedback: "$\\frac{1}{6}$ sería la probabilidad de sacar la única bola verde; azules hay $3$ de $6$.",
+        },
+      ],
+      correctChoiceId: "a",
+      shuffleChoices: true,
+      explanation: "Hay $3$ bolas azules de un total de $3 + 2 + 1 = 6$ bolas: $P(\\text{azul}) = \\frac{3}{6} = \\frac{1}{2}$.",
+    },
+    {
       id: "par-o-tres",
       type: "predict",
       help: [

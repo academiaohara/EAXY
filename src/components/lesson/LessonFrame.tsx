@@ -6,6 +6,7 @@ import {
 } from "@/components/lesson/LessonPresenterChrome";
 import { lessonStageSurfaceClassName } from "@/lib/lesson/stage-surface";
 import { cn } from "@/lib/utils";
+import "./lesson-libreta.css";
 import type { FeedbackStatus } from "@/lib/lesson/types";
 
 type LessonFrameProps = LessonPresenterChromeProps & {
@@ -29,7 +30,7 @@ export function LessonFrame({
   footerCenter,
   ...presenterProps
 }: LessonFrameProps) {
-  const { header, overlays } = useLessonPresenterChrome({
+  const { header, overlays, footer } = useLessonPresenterChrome({
     ...presenterProps,
     feedback,
     footerCenter,
@@ -38,6 +39,51 @@ export function LessonFrame({
 
   const showCorrectGlow = feedback === "correct" || stageCelebration;
   const isIncorrect = feedback === "incorrect";
+  const libreta = presenterProps.look === "libreta";
+
+  if (libreta) {
+    return (
+      <div
+        className={cn(
+          "lesson-stage-theme-board lesson-look-libreta relative isolate flex h-full min-h-0 w-full flex-col overflow-hidden",
+          className,
+        )}
+        data-testid="lesson-frame"
+        data-look="libreta"
+        data-feedback={feedback ?? "none"}
+        data-stage-celebration={stageCelebration ? "correct" : "none"}
+      >
+        {header}
+        <div className="lesson-libreta-desk">
+          <div
+            className={cn(
+              "lesson-libreta-sheet",
+              showCorrectGlow && "is-correct",
+              isIncorrect && "is-incorrect",
+            )}
+            data-testid="lesson-step-panel"
+          >
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden" data-testid="lesson-step-content-inset">
+              {children}
+            </div>
+            {overlays}
+          </div>
+        </div>
+        {footer}
+        {overlay ? (
+          <div
+            className={cn(
+              // Illi en la esquina inferior izquierda de la hoja, sin tapar la paginación.
+              "pointer-events-none absolute bottom-[68px] left-11 z-[55] transition-[opacity] duration-300",
+              tutorPanelOpen && "opacity-0",
+            )}
+          >
+            {overlay}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <div

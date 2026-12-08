@@ -5,7 +5,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { InteractiveQuestion } from "@/components/lesson/InteractiveQuestion";
 import { MathRenderer, plainLessonText } from "@/components/lesson/MathRenderer";
 import { formatLessonStepTitle } from "@/lib/lesson/presenter-title";
+import { getLessonFrameLook } from "@/lib/lesson/frame-look";
 import { LessonFrame } from "@/components/lesson/LessonFrame";
+import type { LessonFrameLook } from "@/components/lesson/LessonPresenterChrome";
 import { LessonTutorDock } from "@/components/lesson/LessonTutorDock";
 import { LessonTutorProvider } from "@/components/lesson/LessonTutorContext";
 import { TutorPanel } from "@/components/lesson/TutorPanel";
@@ -70,6 +72,11 @@ type LessonContainerProps = {
   trackLocalProgress?: boolean;
   /** Entrar a repasar pasos aunque la lección ya conste como terminada en localStorage. */
   openForReview?: boolean;
+  /**
+   * Ejercicio suelto (modo «Ejercicios» del tema): un solo paso, sin barra de pasos ni saltar (el tutor sigue, con
+   * su botón en la cabecera). Al terminar se vuelve a la lista de ejercicios del tema.
+   */
+  standalone?: boolean;
 };
 
 /**
@@ -105,6 +112,7 @@ function LessonContainerBody({
   curriculumLessonId,
   trackLocalProgress = false,
   openForReview = false,
+  standalone = false,
 }: LessonContainerProps) {
   const stepCount = lesson.steps.length;
   const defaultLessonState = useMemo(
@@ -134,8 +142,13 @@ function LessonContainerBody({
   const backHref = !navigation
     ? "/aprender"
     : navigation.moduleSlug
-      ? topicHref(navigation.courseSlug, navigation.moduleSlug)
+      ? `${topicHref(navigation.courseSlug, navigation.moduleSlug)}${standalone ? "?modo=ejercicios" : ""}`
       : courseHref(navigation.courseSlug);
+  // Física y Dibujo Técnico usan el marco visual de libreta (el lienzo conserva su paleta).
+  const frameLook: LessonFrameLook = getLessonFrameLook({
+    courseSlug: navigation?.courseSlug,
+    lessonSlug: lesson.slug,
+  });
 
   useEffect(() => {
     if (!storageHydrated || !trackLocalProgress || !curriculumLessonId) {
@@ -618,6 +631,9 @@ function LessonContainerBody({
         <h1 className="sr-only">{lesson.title}</h1>
 
         <LessonFrame
+          look={frameLook}
+          lessonTitle={lesson.title}
+          backLabel={navigation?.moduleTitle ?? navigation?.courseTitle}
           closeHref={backHref}
           stepTitle={<MathRenderer text={formatLessonStepTitle(currentStep.title)} />}
           currentStepIndex={stepIndex}
@@ -631,7 +647,8 @@ function LessonContainerBody({
           tutorPanelOpen={panelOpen}
           canBack={stepIndex > 0 || Boolean(control?.onBack)}
           onBack={control?.onBack ?? goBack}
-          onSkip={feedback ? undefined : handleSkip}
+          onSkip={feedback || standalone ? undefined : handleSkip}
+          standalone={standalone}
           control={feedback ? null : control}
           footerCenter={feedback ? null : footerCenter}
           presenterNav={feedback ? null : presenterNav}

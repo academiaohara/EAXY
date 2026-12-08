@@ -27,6 +27,42 @@ const ROJO = "#e5484d";
 
 const arcoCorta = (base = 0, lim = 45, req = 8) => ({ base, signo: 1 as const, rhoMin: -lim, rhoMax: lim, req: [-req, req] as [number, number] });
 
+/* ───────────── Usar el compás: clavar, abrir hasta P y trazar el arco ───────────── */
+
+const CU_C: Pt = [190, 250];
+const CU_R = 120;
+const CU_ANG = 25;
+const CU_P: Pt = enCirculo(CU_C, CU_R, CU_ANG);
+/** Margen de la abertura (px de la hoja) para que la mina «llegue» a P. */
+const CU_TOL = 9;
+
+const defCompasUso: Def = {
+  scene: "compas-uso-practica",
+  fases: ["centro", "abertura", "arco"],
+  papel: () => (
+    <g>
+      <Punto p={CU_C} nombre="C" dx={-18} dy={22} />
+      <Punto p={CU_P} nombre="P" dx={8} dy={-8} color={AMBAR} />
+    </g>
+  ),
+  candidatos: () => [CU_C],
+  radioLim: () => [40, 215],
+  radioIni: () => 70,
+  rhoIni: () => -25,
+  arco: (_est, _n, _r, c) => ({ centro: c, ...arcoCorta(CU_ANG, 45, 10) }),
+  cortes: () => [],
+  validarAbertura: (_est, _a, r) => {
+    if (r < CU_R - CU_TOL) return "Todavía no llega: la mina debe quedar justo sobre P. Ábrela más y vuelve a soltarla.";
+    if (r > CU_R + CU_TOL) return "Te has pasado de P: cierra un poco el compás hasta que la mina quede sobre P y vuelve a soltarla.";
+    return null;
+  },
+  evaluar: () => ({ ok: true, mensaje: "Correcto: el arco pasa por P porque la abertura es la distancia de C a P y no ha cambiado al girar." }),
+};
+
+export function CompasUsoPractica({ block }: { block: BenchBlock }) {
+  return <Practica block={block} def={defCompasUso} vista={vista} />;
+}
+
 /* ───────────── Transportar un segmento ───────────── */
 
 const TS_A: Pt = [90, 90];
@@ -186,7 +222,7 @@ const defParalelo: Def = {
   radioLim: () => [100, 200],
   radioIni: () => 175,
   rhoIni: () => 0,
-  validarAbertura: (_est, _a, r) => (r <= PY - PP[1] + 4 ? "Con esa abertura el arco no llega a cortar a t: debe ser mayor que la distancia de P a la recta. Ábrela más y vuelve a fijarla." : null),
+  validarAbertura: (_est, _a, r) => (r <= PY - PP[1] + 4 ? "Con esa abertura el arco no llega a cortar a t: debe ser mayor que la distancia de P a la recta. Ábrela más y vuelve a soltarla." : null),
   arco: (est, n, radio, c) => {
     const g = geomPar(radio);
     if (n === 0) return { centro: c, base: -g.tN / 2, signo: 1, rhoMin: -70, rhoMax: 70, req: [-(g.tN / 2 + 4), g.tN / 2 + 4] };
@@ -245,8 +281,8 @@ function defPerpendicular(scene: Def["scene"], P: Pt, y: number, rLim: [number, 
     radioIni: (a) => (a === 0 ? rIni : r1Ini),
     rhoIni: (n) => (n === 0 ? (abajo ? -40 : -80) : 35),
     validarAbertura: (est, a, r) => {
-      if (a === 0 && abajo && r <= h + 4) return "Con esa abertura el arco no llega a cortar a la recta: debe ser mayor que la distancia de P a ella. Ábrela más y vuelve a fijarla.";
-      return a === 1 && r <= dx(est.radios[0] ?? rIni) + 4 ? "Para que los arcos se corten, la abertura debe ser mayor que la mitad de AB. Ábrela más y vuelve a fijarla." : null;
+      if (a === 0 && abajo && r <= h + 4) return "Con esa abertura el arco no llega a cortar a la recta: debe ser mayor que la distancia de P a ella. Ábrela más y vuelve a soltarla.";
+      return a === 1 && r <= dx(est.radios[0] ?? rIni) + 4 ? "Para que los arcos se corten, la abertura debe ser mayor que la mitad de AB. Ábrela más y vuelve a soltarla." : null;
     },
     arco: (est, n, radio, c) => {
       if (n === 0) {
@@ -329,7 +365,7 @@ const defPerpendicularExtremo: Def = {
   radioLim: (a) => (a === 0 ? [90, 150] : [80, 180]),
   radioIni: (a) => (a === 0 ? 120 : 110),
   rhoIni: (n) => (n === 0 ? -50 : n === 1 || n === 2 ? -20 : 35),
-  validarAbertura: (est, a, r) => (a === 1 && r <= (est.radios[0] ?? 120) / 2 + 4 ? "Para que los arcos se corten, la abertura debe ser mayor que la mitad de ML. Ábrela más y vuelve a fijarla." : null),
+  validarAbertura: (est, a, r) => (a === 1 && r <= (est.radios[0] ?? 120) / 2 + 4 ? "Para que los arcos se corten, la abertura debe ser mayor que la mitad de ML. Ábrela más y vuelve a soltarla." : null),
   arco: (est, n, radio, c) => {
     const R = est.radios[0] ?? 120;
     const g = eoGeom(R);

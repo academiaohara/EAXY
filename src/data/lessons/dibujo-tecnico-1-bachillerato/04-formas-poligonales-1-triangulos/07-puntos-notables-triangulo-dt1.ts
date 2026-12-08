@@ -18,7 +18,7 @@ export const puntosNotablesTrianguloDt1Lesson: InteractiveLesson = {
 
     benchTask("mediatrices-construye", "Mediatrices y circuncentro", "circuncentro-practica", [
       { title: "Clava la punta en A", text: "Para la mediatriz de $AB$, toca el vértice $A$ y clava la punta seca del compás." },
-      { title: "Abre más de la mitad de AB", text: "Arrastra la mina hasta una abertura **mayor que la mitad** de $AB$ y pulsa «Fijar abertura».", fact: "Radio > AB / 2" },
+      { title: "Abre más de la mitad de AB", text: "Arrastra la mina hasta una abertura **mayor que la mitad** de $AB$ y suéltala para fijarla.", fact: "Radio > AB / 2" },
       { title: "Arco desde A", text: "Traza un arco **por encima y por debajo** de $AB$." },
       { title: "Clava la punta en B", text: "Toca $B$ sin cambiar la abertura." },
       { title: "Arco desde B", text: "Traza el arco que corta al anterior en **dos puntos**." },

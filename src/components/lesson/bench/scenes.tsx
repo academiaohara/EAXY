@@ -8,19 +8,19 @@ import {
   CARTABON_LARGO,
   PARALELA_S_MAX,
   add,
-  applyPose,
   apoyarTriangulo,
   cartabonPose,
   clamp,
   dot,
   escuadraPose,
+  filoEscuadra,
   filoPasaPorP,
   mul,
   paralelaSetup,
   sub,
-  type Pose,
   type Pt,
 } from "./geometry";
+import { PosicionAngulos } from "./angulos-posiciones";
 import { useBenchCheck } from "./practice";
 import { BenchDefs, CARTABON_PTS, Cartabon, Compas, Desk, ESCUADRA_PTS, Escuadra, Lapiz, Regla, Transportador } from "./instruments";
 
@@ -39,6 +39,8 @@ export type BenchSceneName =
   | ConstruccionEscena
   | "instrumentos-catalogo"
   | "escuadra-cartabon-angulos"
+  | "compas-uso"
+  | "compas-uso-practica"
   | "lapices-dureza"
   | "paralelas-escuadra-cartabon"
   | "perpendicular-escuadra-cartabon"
@@ -80,6 +82,21 @@ export type BenchSceneName =
   | "rombo-practica"
   | "poligono-elementos"
   | "apotema-practica"
+  | "punto-diedros-practica"
+  | "punto-especiales-practica"
+  | "punto-octantes-practica"
+  | "recta-trazas-practica"
+  | "recta-trazas-2-practica"
+  | "recta-posicion-practica"
+  | "plano-trazas-practica"
+  | "plano-pertenencia-practica"
+  | "plano-lineas-practica"
+  | "perfil-tercera-practica"
+  | "perfil-trazas-practica"
+  | "plano-especiales-practica"
+  | "figura-plana-practica"
+  | "rectas-cortan-practica"
+  | "rectas-cruzan-practica"
   | "estrella-compas"
   | "pentagrama-practica"
   | "tangentes-compas"
@@ -124,7 +141,6 @@ export type BenchSceneName =
   | "escala-fotocopia"
   | "escalimetro"
   | "escala-explorador"
-  | "dt-como-estudiar"
   | "lugares-interseccion"
   | "mediatriz-aplicaciones"
   | "rectas-paralelas"
@@ -175,6 +191,8 @@ export const BENCH_STEPS: Record<BenchSceneName, number> = {
   ...PASOS_CONSTRUCCION,
   "instrumentos-catalogo": 6,
   "escuadra-cartabon-angulos": 9,
+  "compas-uso": 5,
+  "compas-uso-practica": 3,
   "lapices-dureza": 3,
   "paralelas-escuadra-cartabon": 3,
   "perpendicular-escuadra-cartabon": 3,
@@ -216,6 +234,21 @@ export const BENCH_STEPS: Record<BenchSceneName, number> = {
   "rombo-practica": 8,
   "poligono-elementos": 5,
   "apotema-practica": 6,
+  "punto-diedros-practica": 4,
+  "punto-especiales-practica": 5,
+  "punto-octantes-practica": 4,
+  "recta-trazas-practica": 2,
+  "recta-trazas-2-practica": 2,
+  "recta-posicion-practica": 1,
+  "plano-trazas-practica": 3,
+  "plano-pertenencia-practica": 2,
+  "plano-lineas-practica": 3,
+  "perfil-tercera-practica": 2,
+  "perfil-trazas-practica": 2,
+  "plano-especiales-practica": 3,
+  "figura-plana-practica": 1,
+  "rectas-cortan-practica": 1,
+  "rectas-cruzan-practica": 1,
   "estrella-compas": 4,
   "pentagrama-practica": 1,
   "tangentes-compas": 5,
@@ -260,7 +293,6 @@ export const BENCH_STEPS: Record<BenchSceneName, number> = {
   "escala-fotocopia": 2,
   "escalimetro": 2,
   "escala-explorador": 1,
-  "dt-como-estudiar": 4,
   "lugares-interseccion": 2,
   "mediatriz-aplicaciones": 3,
   "rectas-paralelas": 2,
@@ -431,7 +463,7 @@ export const SVG_CLASS = "block h-full max-h-full w-full max-w-full rounded-xl";
 const rad = (d: number) => (d * Math.PI) / 180;
 
 /** Arco de `a1` a `a2` (grados, eje Y hacia abajo) alrededor de `v`, con la cifra al lado. */
-export function Arco({ v, a1, a2, r, color, text, textSize = 13, dr = 13, fuera = false }: { v: Pt; a1: number; a2: number; r: number; color: string; text?: string; textSize?: number; dr?: number; fuera?: boolean }) {
+export function Arco({ v, a1, a2, r, color, text, textSize = 13, dr = 13, fuera = false, halo = false }: { v: Pt; a1: number; a2: number; r: number; color: string; text?: string; textSize?: number; dr?: number; fuera?: boolean; halo?: boolean }) {
   let d = a2 - a1;
   while (d > 180) d -= 360;
   while (d <= -180) d += 360;
@@ -443,7 +475,7 @@ export function Arco({ v, a1, a2, r, color, text, textSize = 13, dr = 13, fuera 
     <g>
       <path d={`M${s[0]} ${s[1]} A${r} ${r} 0 0 ${d > 0 ? 1 : 0} ${e[0]} ${e[1]}`} fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" />
       {text ? (
-        <text x={mid[0]} y={mid[1] + textSize * 0.35} fontSize={textSize} fontWeight="800" fill={color} textAnchor="middle" fontFamily={SANS}>
+        <text x={mid[0]} y={mid[1] + textSize * 0.35} fontSize={textSize} fontWeight="800" fill={color} textAnchor="middle" fontFamily={SANS} {...(halo ? { stroke: "#fff", strokeWidth: 3.5, strokeLinejoin: "round" as const, paintOrder: "stroke" } : {})}>
           {text}
         </text>
       ) : null}
@@ -488,6 +520,8 @@ export function InstrumentosCatalogo({ block }: { block: BenchBlock }) {
 export const AZUL = "#1f78b4";
 export const AMBAR = "#d97706";
 export const VERDE = "#1f9d55";
+/** La escuadra «atina» en P pero todavía no se ha soltado (distinto del verde de la construcción hecha). */
+export const ATINO = "#2f80ed";
 
 /** Dirección (grados, eje Y hacia abajo) del vértice `i` hacia el vértice `j` de un triángulo. */
 const dirTri = (pts: Pt[], i: number, j: number) => (Math.atan2(pts[j][1] - pts[i][1], pts[j][0] - pts[i][0]) * 180) / Math.PI;
@@ -503,99 +537,6 @@ function TrianguloConAngulos({ pts, k, o, color, vals, children }: { pts: [Pt, P
         const m = ((i + 2) % 3) as 0 | 1 | 2;
         return <Arco key={i} v={w[i]} a1={dirTri(w, i, j)} a2={dirTri(w, i, m)} r={i === 0 ? 30 : 38} color={color[i]} text={vals[i]} dr={30} textSize={16} fuera />;
       })}
-    </g>
-  );
-}
-
-/** Arco de ángulo con la base en la horizontal (0° = hacia la derecha, sentido antihorario en pantalla). */
-function ArcoBase({ o, de, a, r, color, text, dr }: { o: Pt; de: number; a: number; r: number; color: string; text: string; dr?: number }) {
-  return <Arco v={o} a1={-de} a2={-a} r={r} color={color} text={text} dr={dr ?? 16} textSize={14} />;
-}
-
-const BASE_Y = 300;
-
-type Colocacion = { instrumentos: { tipo: "escuadra" | "cartabon"; pose: Pose }[]; p1: Pt; p2: Pt };
-
-const ptsEscuadra = ESCUADRA_PTS;
-const ptsCartabon = CARTABON_PTS;
-
-/** Recta de la hipotenusa de un instrumento colocado con `pose`. */
-const hipotenusa = (pts: [Pt, Pt, Pt], pose: Pose): [Pt, Pt] => [applyPose(pose, pts[1]), applyPose(pose, pts[2])];
-
-/** Corte de la recta `p1`–`p2` con la horizontal y = BASE_Y. */
-function corteBase(p1: Pt, p2: Pt): Pt {
-  const t = (BASE_Y - p1[1]) / (p2[1] - p1[1]);
-  return [p1[0] + (p2[0] - p1[0]) * t, BASE_Y];
-}
-
-/**
- * Seis posiciones de escuadra y cartabón sobre una horizontal (figura 14 del libro): solas o, para 15° y 75°, con un cateto de
- * la escuadra apoyado en la hipotenusa del cartabón. El ángulo se mide con la recta que sigue la hipotenusa de la pieza de arriba.
- */
-function colocar(cfg: number): Colocacion {
-  if (cfg === 1 || cfg === 3 || cfg === 5) {
-    // piezas solas
-    const sola: [Pose, "escuadra" | "cartabon"][] = [
-      [apoyarTriangulo(ptsCartabon, 0, 1, [250, BASE_Y], true), "cartabon"], // 30° / 150°
-      [apoyarTriangulo(ptsEscuadra, 1, 0, [210, BASE_Y], true), "escuadra"], // 45° hacia la derecha
-      [apoyarTriangulo(ptsEscuadra, 0, 1, [250, BASE_Y], true), "escuadra"], // 135° / 45° hacia la izquierda
-    ];
-    // 30°/150° (cfg 1), 60°/120° (cfg 3, cateto corto sobre la base), 135°/45° (cfg 5)
-    const pose: Pose = cfg === 1 ? sola[0][0] : cfg === 3 ? apoyarTriangulo(ptsCartabon, 0, 2, [250, BASE_Y], true) : sola[2][0];
-    const tipo = cfg === 3 ? "cartabon" : cfg === 1 ? "cartabon" : "escuadra";
-    const pts = tipo === "cartabon" ? ptsCartabon : ptsEscuadra;
-    const [p1, p2] = hipotenusa(pts, pose);
-    return { instrumentos: [{ tipo, pose }], p1, p2 };
-  }
-  if (cfg === 2) {
-    const pose = apoyarTriangulo(ptsEscuadra, 1, 0, [210, BASE_Y], true);
-    const [p1, p2] = hipotenusa(ptsEscuadra, pose);
-    return { instrumentos: [{ tipo: "escuadra", pose }], p1, p2 };
-  }
-  // cfg 0 (15°/165°) y cfg 4 (75°/105°): cartabón sobre su cateto largo y escuadra con un cateto en su hipotenusa
-  const cart = apoyarTriangulo(ptsCartabon, 0, 1, [170, BASE_Y], true);
-  const [H1, H2] = hipotenusa(ptsCartabon, cart);
-  const largo = Math.hypot(H2[0] - H1[0], H2[1] - H1[1]);
-  const h: Pt = [(H2[0] - H1[0]) / largo, (H2[1] - H1[1]) / largo];
-  const angH = (Math.atan2(h[1], h[0]) * 180) / Math.PI;
-  let mejor: Colocacion | null = null;
-  let mejorD = Infinity;
-  const [desde, hasta] = cfg === 0 ? [0, largo - 170] : [170, largo];
-  for (let sp = desde; sp <= hasta; sp += 5) {
-    const q: Pt = [H1[0] + h[0] * sp, H1[1] + h[1] * sp];
-    const pose: Pose = cfg === 0 ? { x: q[0], y: q[1], rot: angH } : { x: q[0], y: q[1], rot: angH + 180, mirror: true };
-    const [p1, p2] = hipotenusa(ptsEscuadra, pose);
-    const v = corteBase(p1, p2);
-    const d = Math.abs(v[0] - 150);
-    if (d < mejorD) {
-      mejorD = d;
-      mejor = { instrumentos: [{ tipo: "cartabon", pose: cart }, { tipo: "escuadra", pose }], p1, p2 };
-    }
-  }
-  return mejor!;
-}
-
-function PosicionAngulos({ cfg }: { cfg: number }) {
-  const { instrumentos, p1, p2 } = colocar(cfg);
-  const corte = corteBase(p1, p2);
-  // si la recta corta la horizontal fuera de la hoja (15°), se traslada el ángulo a un vértice visible con una paralela
-  const trasladado = corte[0] < 60 || corte[0] > 580;
-  const v: Pt = trasladado ? [130, BASE_Y] : corte;
-  let phi = (Math.atan2(-(p2[1] - p1[1]), p2[0] - p1[0]) * 180) / Math.PI;
-  phi = ((phi % 180) + 180) % 180;
-  const arriba = p1[1] < p2[1] ? p1 : p2;
-  const dir: Pt = [arriba[0] - corte[0], arriba[1] - corte[1]];
-  const l = Math.hypot(dir[0], dir[1]);
-  const u: Pt = [dir[0] / l, dir[1] / l];
-  const fin: Pt = trasladado ? [v[0] + u[0] * 360, v[1] + u[1] * 360] : [arriba[0] + u[0] * 50, arriba[1] + u[1] * 50];
-  const r = Math.round(phi);
-  return (
-    <g data-testid="bench-posicion-angulos" data-angulo={r}>
-      <line x1="20" y1={BASE_Y} x2="600" y2={BASE_Y} stroke={INK} strokeWidth="1.3" />
-      {instrumentos.map((i, k) => (i.tipo === "cartabon" ? <Cartabon key={k} pose={i.pose} /> : <Escuadra key={k} pose={i.pose} />))}
-      <line x1={v[0]} y1={v[1]} x2={fin[0]} y2={fin[1]} stroke={INK} strokeWidth="1.4" strokeLinecap="round" strokeDasharray={trasladado ? "7 5" : undefined} />
-      <ArcoBase o={v} de={0} a={phi} r={52} color={AMBAR} text={`${r}°`} dr={14} />
-      <ArcoBase o={v} de={phi} a={180} r={82} color={AZUL} text={`${180 - r}°`} dr={16} />
     </g>
   );
 }
@@ -824,7 +765,7 @@ export function ParalelasEscuadraCartabon({ block }: { block: BenchBlock }) {
   const extra = resultado === null ? null : <Resultado ok>Correcto: la recta trazada es paralela a r porque la escuadra solo se ha desplazado, no ha girado.</Resultado>;
 
   return (
-    <BenchShell scene="paralelas-escuadra-cartabon" notes={block.notes} step={shown} setStep={goStep} extra={extra} accion={mueve ? "arrastra la escuadra hasta que su filo pase por P" : null} label="Hoja con la recta r, el punto P, la escuadra y el cartabón">
+    <BenchShell scene="paralelas-escuadra-cartabon" notes={block.notes} step={shown} setStep={goStep} extra={extra} accion={mueve ? (ok ? "¡ahí está! suéltala para trazar" : "arrastra la escuadra hasta que su filo pase por P") : null} label="Hoja con la recta r, el punto P, la escuadra y el cartabón">
       <svg ref={svgRef} viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} className={`${SVG_CLASS} touch-none select-none`} role="group" aria-label="Hoja con la recta r, el punto P, la escuadra y el cartabón" data-testid="bench-paralelas">
         <BenchDefs />
         <clipPath id="bench-sheet-clip">
@@ -858,7 +799,13 @@ export function ParalelasEscuadraCartabon({ block }: { block: BenchBlock }) {
         >
           <Escuadra pose={eq} />
         </g>
-        <circle cx={setup.p[0]} cy={setup.p[1]} r="2.4" fill={resultado === true ? "#1f9d55" : "#c0392b"} />
+        {mueve && ok ? (
+          <g data-testid="bench-atinado" pointerEvents="none">
+            <line x1={filoEscuadra(setup, s)[0][0]} y1={filoEscuadra(setup, s)[0][1]} x2={filoEscuadra(setup, s)[1][0]} y2={filoEscuadra(setup, s)[1][1]} stroke={ATINO} strokeWidth="2.6" strokeLinecap="round" />
+            <circle cx={setup.p[0]} cy={setup.p[1]} r="8" fill="none" stroke={ATINO} strokeWidth="1.6" opacity="0.6" />
+          </g>
+        ) : null}
+        <circle cx={setup.p[0]} cy={setup.p[1]} r="2.4" fill={resultado === true ? "#1f9d55" : mueve && ok ? ATINO : "#c0392b"} />
         <text x={setup.p[0] + 5} y={setup.p[1] + 12} fontSize="11" fontWeight="700" fill={INK} fontFamily={SANS}>
           P
         </text>

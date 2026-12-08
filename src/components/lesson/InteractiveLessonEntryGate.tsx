@@ -24,6 +24,8 @@ type InteractiveLessonEntryGateProps = {
   trackLocalProgress?: boolean;
   /** URL con `?reiniciar=1`: borra progreso y arranca desde el paso 1. */
   restartRequested?: boolean;
+  /** Ejercicio suelto del modo «Ejercicios»: sin tutor ni barra de pasos (ver `LessonContainer`). */
+  standalone?: boolean;
 };
 
 export function InteractiveLessonEntryGate({
@@ -32,6 +34,7 @@ export function InteractiveLessonEntryGate({
   curriculumLessonId,
   trackLocalProgress = false,
   restartRequested = false,
+  standalone = false,
 }: InteractiveLessonEntryGateProps) {
   const stepCount = lesson.steps.length;
   const [ready, setReady] = useState(false);
@@ -80,6 +83,7 @@ export function InteractiveLessonEntryGate({
       curriculumLessonId={curriculumLessonId}
       trackLocalProgress={trackLocalProgress}
       openForReview={openForReview}
+      standalone={standalone}
     />
   );
 }

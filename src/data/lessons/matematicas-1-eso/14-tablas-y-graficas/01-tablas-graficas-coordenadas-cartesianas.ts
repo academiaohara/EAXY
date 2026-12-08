@@ -152,6 +152,45 @@ export const tablasGraficasCoordenadasCartesianasLesson: InteractiveLesson = {
       explanation: "En el eje Y, $x = 0$: por ejemplo $(0, 3)$.",
     },
     {
+      id: "leer-punto-plano",
+      type: "predict",
+      help: [
+        {
+          label: "Primero horizontal, luego vertical",
+          message: "La primera coordenada ($x$) se lee en el eje horizontal y la segunda ($y$) en el eje vertical.",
+        },
+        {
+          label: "Revisa los signos",
+          message: "El punto está a la derecha del eje Y ($x$ positiva) y por debajo del eje X ($y$ negativa).",
+        },
+      ],
+      title: "Leer un punto en el plano",
+      question:
+        "Observa las líneas guía del punto marcado con «?» en el plano cartesiano. ¿Cuáles son sus coordenadas $(x, y)$?",
+      mode: "choice",
+      choices: [
+        { id: "a", label: "$(3, -2)$" },
+        {
+          id: "b",
+          label: "$(-2, 3)$",
+          incorrectFeedback: "Has invertido el orden: primero va la coordenada horizontal ($x = 3$) y después la vertical ($y = -2$).",
+        },
+        {
+          id: "c",
+          label: "$(3, 2)$",
+          incorrectFeedback: "El punto está **por debajo** del eje horizontal $X$, así que su ordenada es negativa ($-2$), no $+2$.",
+        },
+        {
+          id: "d",
+          label: "$(-3, -2)$",
+          incorrectFeedback: "El punto está a la **derecha** del eje vertical $Y$, por lo que su abscisa es positiva ($+3$).",
+        },
+      ],
+      correctChoiceId: "a",
+      shuffleChoices: true,
+      explanation: "Desde el origen avanzamos $3$ a la derecha ($x = 3$) y bajamos $2$ ($y = -2$): el punto es $(3, -2)$.",
+    },
+    {
       id: "cuadrante-dron",
       type: "predict",
       help: [

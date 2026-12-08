@@ -49,11 +49,12 @@ describe("tema 13: ampliación", () => {
     expect(Math.abs(k.cR2[0] - k.cB[0])).toBeCloseTo(Math.abs(k.cB[1] - k.cR2[1]), 6);
     expect(k.cR1[1]).toBe(k.cR2[1]);
   });
-  it("camino: N está en la rasante y en el tramo Q4–Q5 del terreno", () => {
+  it("camino (Fig. 13): B'B son 5 unidades de la escala, las alturas salen de la escala y N está en la rasante BA", () => {
     const k = c("acotados-perfil-camino").pts;
     const col = (a: P, b: P, p: P) => Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]));
-    expect(col(k.Q1, k.Cb, k.cN)).toBeLessThan(1e-6);
-    expect(col(k.Q4, k.Q5, k.cN)).toBeLessThan(1e-6);
+    expect(dist(k.acB0, k.acB)).toBeCloseTo(dist(k.ak2, k.ak7), 6);
+    for (const co of [6, 5, 4, 3]) expect(dist(k[`ac${co}`], k[`acH${co}`])).toBeCloseTo(dist(k.ak2, k[`ak${co}`]), 6);
+    expect(col(k.acB, k.acA, k.acN)).toBeLessThan(1e-6);
   });
 });
 

@@ -17,28 +17,28 @@ export function buildConjuntosNumericos(): AnimBuild {
     render: (beat) => (
       <Canvas>
         <Fade show={beat >= 4}>
-          <rect x={24} y={20} width={752} height={380} rx={28} fill={MANIM.purple} fillOpacity={0.08} stroke={MANIM.purple} strokeWidth={3} />
-          <Txt x={60} y={62} size={30} color={MANIM.purple} anchor="start">ℝ  reales</Txt>
+          <rect x={24} y={16} width={752} height={388} rx={28} fill={MANIM.purple} fillOpacity={0.08} stroke={MANIM.purple} strokeWidth={3} />
+          <Txt x={56} y={56} size={28} color={MANIM.purple} anchor="start">ℝ  reales</Txt>
         </Fade>
         <Fade show={beat >= 2}>
-          <ellipse cx={290} cy={215} rx={250} ry={165} fill={MANIM.green} fillOpacity={0.1} stroke={MANIM.green} strokeWidth={3} />
-          <Txt x={290} y={82} size={26} color={MANIM.green}>ℚ  racionales</Txt>
-          <Txt x={290} y={330} size={22} color={MANIM.green}>0,3  ·  1/3  ·  −1/2</Txt>
+          <ellipse cx={292} cy={224} rx={246} ry={162} fill={MANIM.green} fillOpacity={0.1} stroke={MANIM.green} strokeWidth={3} />
+          <Txt x={292} y={96} size={25} color={MANIM.green}>ℚ  racionales</Txt>
+          <Txt x={292} y={365} size={21} color={MANIM.green}>0,3 ;   1/3 ;   −1/2</Txt>
         </Fade>
         <Fade show={beat >= 1}>
-          <ellipse cx={290} cy={225} rx={170} ry={105} fill={MANIM.orange} fillOpacity={0.1} stroke={MANIM.orange} strokeWidth={3} />
-          <Txt x={290} y={152} size={24} color={MANIM.orange}>ℤ  enteros</Txt>
-          <Txt x={290} y={262} size={22} color={MANIM.orange}>−5  ·  −11  ·  −3</Txt>
+          <ellipse cx={292} cy={224} rx={174} ry={108} fill={MANIM.orange} fillOpacity={0.1} stroke={MANIM.orange} strokeWidth={3} />
+          <Txt x={292} y={146} size={24} color={MANIM.orange}>ℤ  enteros</Txt>
+          <Txt x={292} y={309} size={21} color={MANIM.orange}>−5,   −11,   −3</Txt>
         </Fade>
-        <ellipse cx={290} cy={205} rx={88} ry={46} fill={MANIM.blue} fillOpacity={0.16} stroke={MANIM.blue} strokeWidth={3} />
-        <Txt x={290} y={198} size={24} color={MANIM.blue}>ℕ  naturales</Txt>
-        <Txt x={290} y={226} size={20} color={MANIM.blue}>0 · 4 · 24 · 11</Txt>
+        <ellipse cx={292} cy={220} rx={102} ry={54} fill={MANIM.blue} fillOpacity={0.16} stroke={MANIM.blue} strokeWidth={3} />
+        <Txt x={292} y={206} size={23} color={MANIM.blue}>ℕ  naturales</Txt>
+        <Txt x={292} y={244} size={20} color={MANIM.blue}>0,  4,  24,  11</Txt>
         <Fade show={beat >= 3} dx={20}>
-          <rect x={560} y={110} width={190} height={210} rx={20} fill={MANIM.red} fillOpacity={0.12} stroke={MANIM.red} strokeWidth={3} />
-          <Txt x={655} y={152} size={24} color={MANIM.red}>irracionales</Txt>
-          <Txt x={655} y={206} size={28} color={MANIM.ink}>√2</Txt>
-          <Txt x={655} y={246} size={28} color={MANIM.ink}>π</Txt>
-          <Txt x={655} y={286} size={28} color={MANIM.ink}>Φ</Txt>
+          <rect x={564} y={108} width={186} height={224} rx={20} fill={MANIM.red} fillOpacity={0.12} stroke={MANIM.red} strokeWidth={3} />
+          <Txt x={657} y={150} size={24} color={MANIM.red}>irracionales</Txt>
+          <Txt x={657} y={204} size={28} color={MANIM.ink}>√2</Txt>
+          <Txt x={657} y={248} size={28} color={MANIM.ink}>π</Txt>
+          <Txt x={657} y={292} size={28} color={MANIM.ink}>Φ</Txt>
         </Fade>
       </Canvas>
     ),

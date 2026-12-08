@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { AnimPlayer } from "@/components/lesson/anim/AnimPlayer";
 import { LessonStepControlProvider } from "@/components/lesson/LessonStepControlContext";
@@ -41,6 +41,10 @@ function renderSlide(step: SlideStep) {
 }
 
 describe("SlideStepView", () => {
+  // Estas pruebas cubren la maquetación clásica; la hoja de libreta (por defecto) se desactiva como con `?pizarra=0`.
+  beforeEach(() => window.sessionStorage.setItem("eaxy-pizarra", "0"));
+  afterEach(() => window.sessionStorage.removeItem("eaxy-pizarra"));
+
   it("pinta cada tipo de bloque con su forma propia", () => {
     const { container } = renderSlide(slide());
     for (const kind of ["text", "definition", "rule", "example", "warning", "compare", "steps", "facts", "formula", "relations"]) {

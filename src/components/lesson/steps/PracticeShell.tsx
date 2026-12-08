@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { MathRenderer } from "@/components/lesson/MathRenderer";
+import { isProseWithInlineMath, MathRenderer } from "@/components/lesson/MathRenderer";
 import { useLessonStepControl } from "@/components/lesson/LessonStepControlContext";
 import { PredictCheckButton } from "@/components/lesson/steps/predict-step-ui";
 import { ConceptCard } from "@/components/lesson/steps/ConceptCard";
@@ -13,8 +13,13 @@ type PracticeShellProps = {
   children: ReactNode;
 };
 
-/** En las actividades las fracciones se leen a tamaño completo, no encogidas en línea. */
+/**
+ * Promueve `\frac` a `\dfrac` solo cuando la expresión matemática va aislada
+ * (p. ej. una tarjeta de opción `7/8` o un marcador). Cuando va incrustada en
+ * prosa la deja compacta para que armonice con la altura de línea del texto.
+ */
 export function tallFractions(text: string): string {
+  if (isProseWithInlineMath(text)) return text;
   return text.replace(/\\frac(?=\{)/g, "\\dfrac");
 }
 

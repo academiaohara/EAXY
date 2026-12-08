@@ -1,18 +1,18 @@
 import { notFound, permanentRedirect } from "next/navigation";
-import { CourseTopicView } from "@/components/learning/course-topic-view";
+import { CourseWorkspace } from "@/components/learning/course-workspace";
 import { getAuthenticatedUserIdOrNull } from "@/lib/classrooms/authorization";
 import { getCourseOutline } from "@/lib/curriculum/queries";
 import { resolveModuleRef } from "@/lib/curriculum/resolve-ref";
 import { topicHref } from "@/lib/navigation/learning-trail";
 
 type CourseTopicPageProps = {
+  searchParams: Promise<{ modo?: string | string[] }>;
   params: Promise<{ courseId: string; moduleId: string }>;
 };
 
-export default async function CourseTopicPage({
-  params,
-}: CourseTopicPageProps) {
+export default async function CourseTopicPage({ params, searchParams }: CourseTopicPageProps) {
   const { courseId: courseParam, moduleId: moduleParam } = await params;
+  const { modo } = await searchParams;
   const resolved = resolveModuleRef(courseParam, moduleParam);
   if (!resolved) {
     notFound();
@@ -29,24 +29,17 @@ export default async function CourseTopicPage({
     permanentRedirect(topicHref(resolved.courseSlug, resolved.slug));
   }
 
-  const sortedModules = [...outline.modules].sort(
-    (a, b) => a.orderIndex - b.orderIndex,
-  );
-  const moduleIndex = sortedModules.findIndex(
-    (courseModule) => courseModule.id === resolved.id,
-  );
-  if (moduleIndex < 0) {
+  if (!outline.modules.some((courseModule) => courseModule.id === resolved.id)) {
     notFound();
   }
 
-  const courseModule = sortedModules[moduleIndex];
-
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 py-10 lg:px-10 lg:py-14">
-      <CourseTopicView
+    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 py-8 lg:px-10">
+      <CourseWorkspace
+        initialMode={modo === "ejercicios" ? "ejercicios" : "lecciones"}
         outline={outline}
-        courseModule={courseModule}
-        moduleNumber={courseModule.orderIndex}
+        activeModuleId={resolved.id}
+        mergeLocalProgress={!studentId}
       />
     </div>
   );

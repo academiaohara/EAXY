@@ -17,7 +17,7 @@ function ModuleLessonList({ courseModule }: { courseModule: ModuleSummary }) {
   const nextLessonId = findNextLesson([courseModule])?.lesson.id;
 
   return (
-    <ol className="relative min-w-0 space-y-3">
+    <ol className="relative min-w-0 space-y-1">
       {courseModule.lessons.map((lesson, index) => (
         <LessonPathNode
           key={lesson.id}
@@ -40,9 +40,9 @@ function ModuleProgressPill({ courseModule }: { courseModule: ModuleSummary }) {
 
   return (
     <div className="flex items-center gap-3">
-      <div className="h-1.5 w-24 overflow-hidden rounded-full bg-slate-200">
+      <div className="h-1.5 w-24 overflow-hidden rounded-full bg-cobalt-tint">
         <div
-          className="h-full rounded-full bg-cobalt transition-all duration-500"
+          className="h-full rounded-full bg-brand-gradient transition-all duration-500"
           style={{ width: `${percent}%` }}
         />
       </div>
@@ -67,11 +67,7 @@ export function LearningPath({
           data-testid={`module-${courseModule.id}`}
           id={`module-${courseModule.id}`}
         >
-          {hideModuleHeaders ? (
-            <div className="flex justify-end">
-              <ModuleProgressPill courseModule={courseModule} />
-            </div>
-          ) : (
+          {hideModuleHeaders ? null : (
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-3">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-cobalt">

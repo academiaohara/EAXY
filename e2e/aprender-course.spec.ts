@@ -14,6 +14,13 @@ async function openAprender(page: Page) {
     "aria-current",
     "page",
   );
+  // Primera visita: el alumno elige su curso y ve sus asignaturas.
+  await page.getByTestId("level-pick-4-eso").click();
+  await expect(page.getByTestId("my-subjects")).toBeVisible();
+  await expect(page.getByTestId("my-subject-matematicas")).toBeVisible();
+
+  await page.getByTestId("app-nav-explorar").click();
+  await expect(page).toHaveURL(/\/aprender\/explorar$/);
   await expect(page.getByTestId("subject-cards")).toBeVisible();
 }
 
@@ -51,7 +58,6 @@ async function openCourseTopic(page: Page) {
   );
   await expect(page.getByTestId("course-topic-view")).toBeVisible();
   await expect(page.getByTestId("course-topic-carousel")).toBeVisible();
-  await expect(page.getByTestId("course-topic-quick-access")).toBeVisible();
 }
 
 async function openFirstLesson(page: Page) {
@@ -67,14 +73,10 @@ test("se puede navegar el catálogo y abrir una lección interactiva sin cuenta"
 }) => {
   await openAprender(page);
 
-  await expect(page.getByTestId("aprender-continue-studying")).toBeVisible();
-  await expect(page.getByTestId("aprender-continue-primary-cta")).toBeVisible();
-
   await openCourseTopic(page);
   await expect(page.getByTestId("topic-carousel-active-number")).toHaveText(
     "07",
   );
-  await expect(page.getByTestId("quick-access-next-cta")).toBeVisible();
   await expect(page.getByTestId("breadcrumbs")).toContainText("4 ESO");
   await expect(page.getByTestId("breadcrumbs")).not.toContainText("4º ESO");
 

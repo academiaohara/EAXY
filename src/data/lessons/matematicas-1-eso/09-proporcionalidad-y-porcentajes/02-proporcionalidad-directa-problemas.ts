@@ -125,31 +125,6 @@ export const proporcionalidadDirectaProblemasLesson: InteractiveLesson = {
       },
     },
     {
-      id: "queso-regla",
-      type: "fill_in_blank",
-      help: [
-        {
-          label: "¿Directa o inversa?",
-          message: "Más queso cuesta más dinero: es directa. En la inversa, más cantidad costaría menos.",
-        },
-        {
-          label: "Reducción a la unidad",
-          message: "Calcula cuánto cuesta una cantidad pequeña, por ejemplo $100$ g, y multiplica.",
-        },
-        {
-          label: "Quiero saber si es razonable",
-          message: "$320$ g es menos que $400$ g, así que cuesta menos de $4{,}60$ €, pero más de la mitad.",
-        },
-      ],
-      title: "Regla de tres — queso",
-      question:
-        "Un trozo de $400$ g cuesta $4{,}60\\,€$. ¿Cuánto cuesta otro de $320$ g del mismo queso? (en euros, solo el número con coma decimal)",
-      correctAnswers: ["3,68", "3.68", "3,68 €", "3.68 €", "3,68€", "3.68€"],
-      hint: "Menos gramos, menos dinero: es directa. Plantea $\\frac{400}{320} = \\frac{4{,}60}{x}$.",
-      explanation:
-        "$\\frac{400}{320} = \\frac{4{,}60}{x}$ → $x = \\frac{320 \\cdot 4{,}60}{400} = 3{,}68\\,€$.",
-    },
-    {
       id: "reduccion-inversa",
       type: "slide",
       help: [

@@ -268,7 +268,7 @@ export function CurvasNivelDt1Explorador({ block }: { block: ToolBlock }) {
         <Stat color={MANIM.orange} label="Separación entre curvas en x · pendiente">{f1(c.sepX)} m · {f1(c.pendX * 100)} %</Stat>
         <Stat color={MANIM.blue} label="Separación entre curvas en y · pendiente">{f1(c.sepY)} m · {f1(c.pendY * 100)} %</Stat>
       </Readout>
-      <Note>Las <b>curvas de nivel</b> unen puntos de la misma cota; la diferencia entre dos consecutivas es la <b>equidistancia</b>. Donde están <b>más juntas</b> el terreno es <b>más inclinado</b>: la separación entre curvas es la equidistancia dividida por la pendiente. Las curvas no se cortan ni se cruzan, y cada cierto número se dibujan <b>más gruesas</b> (curvas directoras) con su cota escrita. Con ellas se pueden obtener <b>perfiles</b> y <b>secciones</b> del terreno (en Dibujo Técnico II).</Note>
+      <Note>Las <b>curvas de nivel</b> unen puntos de la misma cota; la diferencia entre dos consecutivas es la <b>equidistancia</b>. Donde están <b>más juntas</b> el terreno es <b>más inclinado</b>: la separación entre curvas es la equidistancia dividida por la pendiente. Las curvas no se cortan ni se cruzan, y cada cierto número se dibujan <b>más gruesas</b> (curvas directoras) con su cota escrita. Con ellas se pueden obtener <b>perfiles</b> y <b>secciones</b> del terreno (en Dibujo Técnico de 2º de Bachillerato).</Note>
     </Frame>
   );
 }

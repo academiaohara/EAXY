@@ -9,6 +9,10 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-ink text-primary-foreground shadow-sm shadow-ink/15 hover:bg-ink/90 hover:shadow-md hover:shadow-ink/20",
+        brand:
+          "bg-brand-gradient text-white shadow-[0_10px_30px_-12px_rgb(88_86_214/0.75)] hover:shadow-[0_14px_36px_-12px_rgb(88_86_214/0.9)] hover:brightness-110",
+        glass:
+          "border-white/15 bg-white/[0.06] text-white backdrop-blur hover:border-white/30 hover:bg-white/[0.12]",
         sun:
           "bg-[var(--sun)] text-ink shadow-sm shadow-amber-900/10 hover:bg-[#f1bf42] hover:shadow-md",
         outline:

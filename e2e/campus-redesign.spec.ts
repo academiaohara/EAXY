@@ -6,7 +6,7 @@ test("inicio conduce a 4 ESO, revela sus variantes y conserva la URL del curso",
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/");
+  await page.goto("/school");
 
   const aprender = page.getByTestId("app-nav-aprender");
   await aprender.focus();
@@ -31,12 +31,12 @@ test("inicio conduce a 4 ESO, revela sus variantes y conserva la URL del curso",
     page.getByRole("heading", { level: 1, name: "4 ESO" }),
   ).toBeVisible();
   await expect(page.getByTestId("course-hero-primary-cta")).toHaveCSS(
-    "background-color",
-    "rgb(244, 201, 93)",
+    "background-image",
+    /linear-gradient/,
   );
   await expect(page.getByTestId("course-progress-fill")).toHaveCSS(
-    "background-color",
-    "rgb(244, 201, 93)",
+    "background-image",
+    /linear-gradient/,
   );
 });
 

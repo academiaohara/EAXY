@@ -1,5 +1,6 @@
 "use client";
 
+import { recordStudyDay } from "@/lib/local-progress/study-days";
 import type { LocalLessonStatus, PersistedInteractiveLessonState } from "@/lib/local-progress/types";
 import { readLocalProgress, writeLocalProgress } from "@/lib/local-progress/storage";
 
@@ -89,6 +90,7 @@ export function writePersistedInteractiveLesson(
     updatedAt: Date.now(),
   };
   writeLocalProgress(store);
+  recordStudyDay();
 }
 
 export type InteractiveLessonProgressSummary = {

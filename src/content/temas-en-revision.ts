@@ -7,16 +7,9 @@ import type { Curriculum } from "@/content/types";
  * siguen existiendo en `src/data/lessons` y `fullCurriculum` conserva el catálogo completo (lo usan los tests).
  * Para volver a mostrar un tema, quita su slug de la lista; para mostrarlo todo, deja las dos listas vacías.
  */
-export const CURSOS_OCULTOS: string[] = ["dibujo-tecnico-2-bachillerato"];
+export const CURSOS_OCULTOS: string[] = [];
 
 export const MODULOS_OCULTOS: Record<string, string[]> = {
-  "dibujo-tecnico-1-bachillerato": [
-    "normalizacion-principios-generales",
-    "normalizacion-acotacion",
-    "historia-fundamentos-geometricos",
-    "sistema-conico",
-    "sistemas-cad",
-  ],
 };
 
 export function ocultarTemasEnRevision(source: Curriculum): Curriculum {
