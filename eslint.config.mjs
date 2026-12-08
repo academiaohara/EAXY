@@ -9,6 +9,7 @@ const eslintConfig = defineConfig([
   eslintConfigPrettier,
   globalIgnores([
     ".next/**",
+    "_archivo/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

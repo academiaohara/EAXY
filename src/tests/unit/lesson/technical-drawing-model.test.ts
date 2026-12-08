@@ -52,7 +52,12 @@ describe("modelo de lámina técnica", () => {
       [40, 0],
       [40, 50],
     ]);
-    expect(views.left.hidden).toEqual([]);
+    expect(views.left.hidden).toEqual([
+      [
+        [0, 20],
+        [50, 20],
+      ],
+    ]);
   });
 
   it.each([
@@ -72,7 +77,7 @@ describe("modelo de lámina técnica", () => {
     expect(drawingLength(20, 1, 0)).toBeNull();
   });
 
-  it("calcula auxiliares, línea interrumpida, flechas interiores y cifra real", () => {
+  it("calcula auxiliares, línea continua, flechas interiores y cifra real encima (Método 1)", () => {
     const cota = linearDimensionGeometry({
       from: [20, 80],
       to: [140, 80],
@@ -93,10 +98,6 @@ describe("modelo de lámina técnica", () => {
     expect(cota.dimensionLines).toEqual([
       [
         [20, 112],
-        [73, 112],
-      ],
-      [
-        [87, 112],
         [140, 112],
       ],
     ]);
@@ -112,6 +113,6 @@ describe("modelo de lámina técnica", () => {
         [133, 115],
       ],
     ]);
-    expect(cota.label).toEqual({ at: [80, 115], text: "120" });
+    expect(cota.label).toEqual({ at: [80, 106], text: "120", rotate: 0 });
   });
 });

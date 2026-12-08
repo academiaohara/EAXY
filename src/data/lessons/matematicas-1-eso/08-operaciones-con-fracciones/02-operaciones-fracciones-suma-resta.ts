@@ -109,35 +109,6 @@ export const operacionesFraccionesSumaRestaLesson: InteractiveLesson = {
       visual: { kind: "anim", scene: "fraccion-barras-suma", params: { a: 4, b: 3, c: 3, d: 4, op: "-" } },
     },
     {
-      id: "gasto-manuel",
-      type: "fraction_work",
-      help: [
-        {
-          label: "¿Qué operación hago?",
-          message: "Las dos fracciones son partes del mismo dinero, y te piden lo que se ha gastado en total: se juntan, es decir, se suma.",
-        },
-        {
-          label: "¿Puedo sumar medios y tercios tal cual?",
-          message: "No: son trozos de distinto tamaño. Escríbelos con un denominador que sea múltiplo de $2$ y de $3$.",
-        },
-        {
-          label: "Quiero saber si es razonable",
-          message: "Un medio y un tercio es más que la mitad pero menos que $1$: el resultado tiene que quedar entre esos dos valores.",
-        },
-      ],
-      title: "Cine y hamburguesa",
-      question:
-        "Manuel gasta la mitad de su dinero en el cine y la tercera parte en una hamburguesa. ¿Qué fracción ha gastado? Calcula $\\frac{1}{2} + \\frac{1}{3}$ línea a línea.",
-      a: 1,
-      b: 2,
-      c: 1,
-      d: 3,
-      op: "+",
-      hint: "Empieza por un denominador común: un múltiplo de $2$ y de $3$.",
-      explanation:
-        "$\\frac{1}{2} + \\frac{1}{3} = \\frac{3}{6} + \\frac{2}{6} = \\frac{5}{6}$ de su dinero. Le queda $1 - \\frac{5}{6} = \\frac{1}{6}$.",
-    },
-    {
       id: "directa-o-igualar",
       type: "classify",
       help: [
@@ -255,29 +226,6 @@ export const operacionesFraccionesSumaRestaLesson: InteractiveLesson = {
       denominator: 4,
       hint: "La barra está partida en cuartos, así que la unidad son $\\frac{4}{4}$. ¿Cuántos cuartos quedan si quitas uno?",
       explanation: "$1 = \\dfrac{4}{4}$; $\\dfrac{4}{4} - \\dfrac{1}{4} = \\dfrac{3}{4}$: quedan $3$ de los $4$ cuartos.",
-    },
-    {
-      id: "resta-en-la-hoja",
-      type: "fraction_work",
-      help: [
-        {
-          label: "¿Qué denominador común uso?",
-          message: "Mira si uno de los denominadores ya es múltiplo del otro: entonces sirve ese mismo y solo cambia una fracción.",
-        },
-        {
-          label: "¿Cómo sé si se puede simplificar?",
-          message: "Busca un número que divida al numerador y al denominador del resultado. Si lo hay, divide los dos entre él.",
-        },
-      ],
-      title: "Una resta, hasta el final",
-      question: "Calcula $\\frac{5}{6} - \\frac{1}{2}$ línea a línea y termina con la fracción irreducible.",
-      a: 5,
-      b: 6,
-      c: 1,
-      d: 2,
-      op: "-",
-      hint: "El $6$ ya es múltiplo de $2$.",
-      explanation: "$\\frac{5}{6} - \\frac{1}{2} = \\frac{5}{6} - \\frac{3}{6} = \\frac{2}{6} = \\frac{1}{3}$.",
     },
     {
       id: "check-suma",

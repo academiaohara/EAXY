@@ -1,0 +1,12 @@
+# libreta-metricos-lugares-3eso — Matemáticas 3.º ESO · 09 Problemas métricos en el plano
+
+Estilo: **garabato de apuntes de estudiante en libreta** (referencia `docs/animaciones-png/referencia-libreta-garabato.png`; contornos negros ligeramente irregulares y naturales, coloreado mediante rayados imperfectos con lápices/bolígrafos de color, formas simples sin realismo ni 3D, sin textos/cifras/marcos/cuadrículas, fondo 100 % transparente incluyendo espacios vacíos interiores procesado con `--mode=ink`, sin parecer pegatina ni libro comercial). Ver detalles en `docs/animaciones-png/README.md`.
+
+Las lecciones `n3e-49`, `n3e-50` y `n3e-51` usan `<Sketch>` en cuatro objetos cotidianos (tejado, compás, farola y antena parabólica) mientras los triángulos rectángulos, lugares geométricos, cónicas, cotas y puntos arrastrables se dibujan en SVG.
+
+| Archivo (`public/lesson/notebook/metricos-lugares-3eso/…`) | Estado | Proporción | Generar a | Entregar a | Se ve a | Contenido | Notas de estilo |
+|---|---|---|---|---|---|---|---|
+| `tejado.png` | pendiente | 4 : 3 | 1024 × 768 | 320 × 240 | 90–110 px de ancho | Una caseta sencilla vista de frente con tejado triangular a dos aguas y una puerta centrada, sin paisaje ni suelo. | Garabato de bolígrafo negro ligeramente irregular con rayado cálido ocre/rojo suave en el tejado, paredes transparentes con `--mode=ink`. |
+| `compas.png` | pendiente | 1 : 1 | 1024 × 1024 | 256 × 256 | 44–56 px | Un compás escolar sencillo abierto en ángulo agudo con cabeza circular arriba y dos patas rectas con punta fina. | Contorno negro natural de bolígrafo con un ligero rayado azulado en la bisagra superior; huecos interiores 100 % transparentes. |
+| `farola.png` | pendiente | 3 : 4 | 768 × 1024 | 210 × 280 | 34–46 px de alto | Una farola clásica sencilla vista de frente: poste vertical delgado con base corta y farol superior trapecial con luz cálida, sin suelo ni acera. | Contorno negro firme y limpio, rayado amarillo suave dentro del farol y poste oscuro sencillo con transparencia interior `--mode=ink`. |
+| `antena-parabolica.png` | pendiente | 1 : 1 | 1024 × 1024 | 256 × 256 | 60–72 px | Una antena parabólica vista de perfil inclinado con plato cóncavo, brazo del receptor apuntando al foco y pie de apoyo sencillo, sin ondas ni texto. | Trazos negros irregulares de apuntes con rayado gris/azulado muy ligero en la cara interior del plato; fondo y huecos transparentes. |

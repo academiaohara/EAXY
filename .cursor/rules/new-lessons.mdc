@@ -10,3 +10,5 @@ globs:
 
 - Teoría = `type: "slide"` (ver `docs/lessons-slides.md`).
 - **Herramienta interactiva (opcional):** valora si algún concepto gana con un manipulable donde el alumno cambie valores y vea el resultado al instante. Solo si aporta; no se fuerza. Criterios en `docs/lessons-slides.md` → «Herramienta interactiva en la diapositiva».
+- **Matemáticas como Dibujo:** un objeto visual por tema; teoría animada sobre él (tipo PowerPoint) y práctica manipulándolo (paso `mesa`). Sin preguntas de «escribe el resultado» ni de test; si no hay práctica manipulativa, no se pone pregunta. Ver `docs/lessons-slides.md` → «Matemáticas como Dibujo».
+- **Matemáticas en formato libreta:** las lecciones de Matemáticas nuevas o rehechas son temas de `src/components/lesson/notebook/` (hojas de libreta, práctica construyendo, sin teclear la respuesta). Guía y plan de migración: `docs/cuaderno-libreta.md`.

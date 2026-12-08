@@ -1,0 +1,68 @@
+/* Pizarra del tutor (doubt-board.tsx): el estilo de los ejercicios resueltos (ejercicios.css) fuera de la libreta. */
+.tz-board {
+  height: 100%;
+  margin-top: 0;
+  padding: 1.1em 0.8em 0.6em 1.4em;
+  font-size: 1.05rem;
+  color: var(--pz-ink);
+}
+.tz-board .pz-statement {
+  font-size: 1em;
+}
+
+/* Fuera del lector de la libreta los botones no traen el reinicio de `.nb-reader`. */
+.tz-board .pz-note-mark {
+  display: inline-flex;
+  min-height: 0;
+  padding: 0.05em;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  box-shadow: none;
+  color: var(--pz-say);
+  font: inherit;
+  font-size: 1.12em;
+  cursor: help;
+}
+.tz-board .pz-note-mark:hover {
+  background: color-mix(in srgb, var(--pz-say) 12%, transparent);
+}
+
+.tz-question {
+  font-family: var(--font-caveat), cursive;
+}
+.tz-question-body {
+  min-width: 0;
+}
+
+/* La pizarra se puede recorrer con la rueda: barra fina en vez de oculta. */
+.tz-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #d9dcec transparent;
+}
+.tz-scroll::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+.tz-scroll::-webkit-scrollbar-thumb {
+  background: #d9dcec;
+  border-radius: 999px;
+}
+
+.tz-pick {
+  margin: 1.4em 0 0.6em;
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.3em;
+  color: color-mix(in srgb, var(--pz-ink) 70%, transparent);
+}
+
+/* Mesa de la pizarra: la hoja cuadriculada de la libreta alrededor; la pizarra, en blanco, encima. */
+.tz-desk {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--paper, #f5f7fc);
+  background-image:
+    linear-gradient(#e4e8f3 1px, transparent 1px),
+    linear-gradient(90deg, #e4e8f3 1px, transparent 1px);
+  background-size: 26px 26px;
+}

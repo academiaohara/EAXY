@@ -1,0 +1,80 @@
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import L01, { add, checkSum, dot, modulus } from "@/components/lesson/notebook/fq4/L01Vectores";
+import L02, { absoluteError, checkCalibration, mean, reading, relativeError } from "@/components/lesson/notebook/fq4/L02Error";
+import L03, { DATA, checkFit, leastSquares, sides, slope } from "@/components/lesson/notebook/fq4/L03AjusteLineal";
+import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
+import { notebookKey } from "@/components/lesson/notebook/state";
+
+beforeEach(() => localStorage.clear());
+afterEach(cleanup);
+const openAt = (id: string, page: number) =>
+  localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
+
+const LESSONS = [
+  ["fq4-01", L01],
+  ["fq4-02", L02],
+  ["fq4-03", L03],
+] as const;
+
+describe("Física y Química 4.º ESO · 01 La actividad científica: magnitudes", () => {
+  it("las tres lecciones del tema abren su libreta", () => {
+    const slugs = ["magnitudes-escalares-vectoriales", "error-incertidumbre-medida", "analisis-datos-ajuste-lineal"];
+    slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq4`)).toBe(`fq4-0${1 + i}`));
+  });
+
+  it("cálculos del tema", () => {
+    expect(modulus(3, 4)).toBe(5);
+    expect(add({ x: 4, y: 1 }, { x: -3, y: 4 })).toEqual({ x: 1, y: 5 });
+    expect(dot({ x: 2, y: 3 }, { x: 4, y: -1 })).toBe(5);
+    expect(reading(-4)).toBe(50);
+    expect(absoluteError(49)).toBe(1);
+    expect(relativeError(49)).toBe(2);
+    expect(mean([9.6, 9.8, 10])).toBeCloseTo(9.8, 9);
+    expect(slope(10, 22)).toBe(2);
+    const ls = leastSquares(DATA);
+    expect(ls.a).toBeCloseTo(2, 2);
+    expect(ls.b).toBeCloseTo(10.04, 2);
+    expect(sides(10, 22)).toEqual({ above: 3, below: 2 });
+  });
+
+  it("los retos del tema", () => {
+    expect(checkSum(-3, 4).ok).toBe(true);
+    expect(checkSum(1, 1).message).toMatch(/Rₓ = 4 \+ \(1\) = 5.*R_y = 1 \+ \(1\) = 2/);
+    expect(checkSum(-3, 1).message).toMatch(/R_y = 1 \+ \(1\) = 2/);
+    expect(checkCalibration(-4).ok).toBe(true);
+    expect(checkCalibration(2).message).toMatch(/\+1 g.*53 g.*error absoluto 3 g y relativo 6 %/);
+    expect(checkCalibration(-3).message).toMatch(/−1,5 g.*50,5 g.*relativo 1 %/);
+    expect(checkFit(10, 22).ok).toBe(true);
+    expect(checkFit(12, 19).message).toMatch(/L ≈ 12 \+ 1,17 · F/);
+    expect(checkFit(8, 20).message).toMatch(/por encima/);
+  });
+
+  it("cada hoja se dibuja en todos sus pasos y su título coincide con la pestaña", () => {
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        render(<Lesson />);
+        const heading = screen.getByRole("heading", { level: 2 }).textContent ?? "";
+        expect(screen.getByRole("button", { name: new RegExp(`^Hoja ${page + 1}: `) })).toHaveAccessibleName(`Hoja ${page + 1}: ${heading}`);
+        for (let k = 0; k < 6; k += 1) {
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
+    }
+  });
+
+  it("ningún reto se aprueba sin mover el dibujo", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+      expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
+      cleanup();
+      localStorage.clear();
+    }
+  });
+});

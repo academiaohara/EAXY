@@ -63,7 +63,7 @@ export function buildProyeccionVector(params: { nums?: number[] }): AnimBuild {
           <Txt x={400} y={40} size={28} color={MANIM.yellow}>{`u · v = ${fmtEs(d, 0)}`}</Txt>
         </Fade>
         <Fade show={beat >= 3}>
-          <Txt x={400} y={400} size={24} color={MANIM.muted}>{ang === null ? "" : `θ = ${fmtEs(ang, 1)}°   ·   ${Math.abs(d) < 1e-9 ? "perpendiculares" : d > 0 ? "ángulo agudo" : "ángulo obtuso"}`}</Txt>
+          <Txt x={400} y={400} size={24} color={MANIM.muted}>{ang === null ? "" : `θ = ${fmtEs(ang, 1)}°  (${Math.abs(d) < 1e-9 ? "perpendiculares" : d > 0 ? "ángulo agudo" : "ángulo obtuso"})`}</Txt>
         </Fade>
       </Canvas>
     ),

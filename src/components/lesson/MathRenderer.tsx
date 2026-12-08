@@ -19,6 +19,27 @@ type MathRendererProps = {
   emphasis?: LessonTextEmphasis;
 };
 
+/**
+ * Distingue prosa con fórmulas incrustadas ("Colorea $\frac{1}{2}$ de la figura")
+ * de expresiones matemáticas aisladas ("$\dfrac{7}{8}$", "$2x + 3 = 7$").
+ * En prosa, las fracciones se ajustan a la altura del texto (como en Brilliant);
+ * cuando la expresión va sola, mantiene tamaño completo.
+ */
+export function isProseWithInlineMath(text: string): boolean {
+  const sinFormulas = text
+    .replace(/\$[^$]+\$/g, " ")
+    .replace(/<\/?[^>]+>/g, " ")
+    .replace(/\*\*/g, "")
+    .replace(/[\s.,;:!?()[\]{}«»…—–\-=+·×/\\|→⇒]+/g, "");
+  return sinFormulas.length > 0;
+}
+
+/** En prosa inline evita que `\dfrac` dispare la altura de línea por encima del texto. */
+function normalizeInlineLatex(latex: string, inProse: boolean): string {
+  if (!inProse) return latex;
+  return latex.replace(/\\dfrac(?=\s*\{)/g, "\\frac");
+}
+
 function renderLatex(latex: string, display: boolean): string {
   try {
     return katex.renderToString(latex, {
@@ -90,6 +111,8 @@ export function MathRenderer({
   conceptLookup,
   emphasis = "strong",
 }: MathRendererProps) {
+  const inProse = useMemo(() => !display && isProseWithInlineMath(text), [display, text]);
+
   const html = useMemo(() => {
     if (display) {
       return renderLatex(text, true);
@@ -104,7 +127,8 @@ export function MathRenderer({
         .map((part) => {
           const formula = part.match(/^(\$[^$]+\$)([.,;:!?)»…]*)$/);
           if (formula && formula[1]!.length > 2) {
-            const matematica = renderLatex(formula[1]!.slice(1, -1), false);
+            const rawLatex = formula[1]!.slice(1, -1);
+            const matematica = renderLatex(normalizeInlineLatex(rawLatex, inProse), false);
             return formula[2] ? `<span style="white-space:nowrap">${matematica}${escapeHtml(formula[2])}</span>` : matematica;
           }
           const { masked, slots } = maskAllowedInlineHtml(part);
@@ -123,12 +147,12 @@ export function MathRenderer({
         return wrapEmphasisTag(renderPlain(term), emphasis, boldCounter, conceptId);
       })
       .join("");
-  }, [text, display, conceptLookup, emphasis]);
+  }, [text, display, inProse, conceptLookup, emphasis]);
 
   if (display) {
     return (
       <div
-        className={cn("scrollbar-subtle overflow-x-auto py-1 text-center", className)}
+        className={cn("math-display scrollbar-subtle overflow-x-auto py-1 text-center", className)}
         dangerouslySetInnerHTML={{ __html: html }}
       />
     );
@@ -136,7 +160,7 @@ export function MathRenderer({
 
   return (
     <span
-      className={cn("leading-relaxed", className)}
+      className={cn("leading-relaxed", inProse ? "math-prose" : "math-standalone", className)}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

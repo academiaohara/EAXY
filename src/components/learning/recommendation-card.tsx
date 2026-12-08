@@ -36,11 +36,12 @@ export function RecommendationCard({
   const detailRows = formatRecommendationDetails(recommendation.explanation.details);
 
   return (
-    <Card className="border-cobalt/20 bg-cobalt-tint/20 p-5" data-testid="recommendation-card">
+    <Card className="relative overflow-hidden rounded-[1.75rem] border-indigo-brand/15 bg-white p-7 shadow-[0_20px_50px_-40px_rgb(88_86_214/0.6)]" data-testid="recommendation-card">
+      <span className="absolute inset-y-0 left-0 w-1 bg-brand-gradient" aria-hidden />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <h2 className="font-heading text-lg font-medium">Recomendado para ti</h2>
+            <h2 className="font-brand text-2xl font-medium tracking-tight text-ink">Recomendado para ti</h2>
             <Badge variant="secondary">{actionLabel(recommendation.action)}</Badge>
           </div>
           <p className="text-sm text-ink" data-testid="recommendation-summary">
@@ -48,7 +49,7 @@ export function RecommendationCard({
           </p>
           <button
             type="button"
-            className="text-sm text-cobalt underline-offset-4 hover:underline"
+            className="text-sm font-medium text-indigo-brand underline-offset-4 hover:underline"
             onClick={() => setShowDetails((current) => !current)}
             data-testid="recommendation-why-toggle"
           >
@@ -71,6 +72,8 @@ export function RecommendationCard({
 
         {href ? (
           <Button
+            variant="brand"
+            className="rounded-full px-5"
             nativeButton={false}
             render={<Link href={href} data-testid="recommendation-cta" />}
           >

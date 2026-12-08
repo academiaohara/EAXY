@@ -1,4 +1,4 @@
-import { Breadcrumbs } from "@/components/layout/breadcrumbs";
+import { PageHero } from "@/components/layout/page-hero";
 import { TopicExercisesSection } from "@/components/learning/topic-exercises-section";
 import type { TopicExerciseSummary } from "@/lib/curriculum/types";
 import { formatCourseContext } from "@/lib/navigation/course-levels";
@@ -23,34 +23,23 @@ export function PracticeTopicView({
 
   return (
     <div
-      className="mx-auto w-full max-w-7xl space-y-8 px-6 py-10 lg:px-10 lg:py-14"
+      className="mx-auto w-full max-w-7xl space-y-12 px-6 py-10 lg:px-10 lg:py-12"
       data-testid="practice-topic-view"
     >
-      <header className="space-y-5">
-        <Breadcrumbs
-          items={[
-            { label: "Aprender", href: "/aprender" },
-            { label: "Practicar", href: "/practicar" },
-            { label: moduleTitle },
-          ]}
-        />
-        <div className="relative space-y-2 overflow-hidden rounded-[2rem] bg-ink p-8 text-white shadow-[0_24px_64px_-44px_rgb(25_58_50/0.75)]">
-          <span
-            className="absolute -right-12 -top-20 size-56 rounded-full bg-coral"
-            aria-hidden
-          />
-          <p className="relative text-sm font-semibold text-sun">
-            {courseContext}
-          </p>
-          <h1 className="relative font-display text-4xl font-extrabold tracking-tight text-white">
-            Práctica: {moduleTitle}
-          </h1>
-          <p className="relative max-w-2xl text-white/70">
-            Ejercicios de refuerzo del tema. Ábrelos, intenta resolverlos y
-            consulta la solución cuando lo necesites.
-          </p>
-        </div>
-      </header>
+      <PageHero
+        breadcrumbs={[
+          { label: "Mi curso", href: "/aprender" },
+          { label: "Practicar", href: "/practicar" },
+          { label: moduleTitle },
+        ]}
+        eyebrow={courseContext}
+        title={
+          <>
+            <span className="text-white/55">Práctica:</span> {moduleTitle}
+          </>
+        }
+        description="Ejercicios de refuerzo del tema. Ábrelos, intenta resolverlos y consulta la solución cuando lo necesites."
+      />
 
       <TopicExercisesSection
         moduleTitle={moduleTitle}

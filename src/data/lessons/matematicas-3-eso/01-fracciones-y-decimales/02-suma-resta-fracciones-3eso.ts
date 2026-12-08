@@ -95,34 +95,6 @@ export const sumaRestaFracciones3esoLesson: InteractiveLesson = {
       visual: { kind: "anim", scene: "fraccion-barras-suma", params: { a: 4, b: 3, c: 3, d: 4, op: "-" } },
     },
     {
-      id: "check-resta",
-      type: "fraction_work",
-      help: [
-        {
-          label: "¿Qué denominador común uso?",
-          message: "Busca un múltiplo de $8$ y de $12$. Los múltiplos de $12$ son $12$, $24$, $36$…: ¿cuál es el primero que también es múltiplo de $8$?",
-        },
-        {
-          label: "¿Por cuánto amplifico?",
-          message: "Divide el denominador común entre cada denominador: ese es el factor por el que multiplicas arriba y abajo.",
-        },
-        {
-          label: "Quiero saber si es razonable",
-          message: "$\\frac{5}{8}$ es algo más que la mitad y $\\frac{7}{12}$ también: la suma queda un poco por encima de $1$.",
-        },
-      ],
-      title: "Suma con distinto denominador",
-      question: "Calcula $\\frac{5}{8} + \\frac{7}{12}$ línea a línea.",
-      a: 5,
-      b: 8,
-      c: 7,
-      d: 12,
-      op: "+",
-      hint: "Empieza por un denominador común: un múltiplo de $8$ y de $12$.",
-      explanation:
-        "$\\text{m.c.m.}(8, 12) = 24$, así que $\\frac{5}{8} + \\frac{7}{12} = \\frac{15}{24} + \\frac{14}{24} = \\frac{29}{24}$, que ya es irreducible.",
-    },
-    {
       id: "signo-del-resultado",
       type: "classify",
       help: [
@@ -183,34 +155,6 @@ export const sumaRestaFracciones3esoLesson: InteractiveLesson = {
         },
       ],
       arrange: "stack",
-    },
-    {
-      id: "check-simplificar",
-      type: "fraction_work",
-      help: [
-        {
-          label: "¿Qué denominador común uso?",
-          message: "$12$ y $15$ comparten el factor $3$: el m.c.m. es menor que $12 \\cdot 15$. Descompón los dos si dudas.",
-        },
-        {
-          label: "¿Cómo sé si se puede simplificar?",
-          message: "Mira si el numerador y el denominador del resultado son divisibles entre un mismo número: aquí, fíjate en el $5$ y en el $3$.",
-        },
-        {
-          label: "Quiero saber si es razonable",
-          message: "$\\frac{11}{12}$ es casi $1$ y $\\frac{7}{15}$ es algo menos que la mitad: el resultado queda un poco por debajo de la mitad.",
-        },
-      ],
-      title: "Resta y simplifica",
-      question: "Calcula $\\frac{11}{12} - \\frac{7}{15}$ línea a línea y termina con la fracción irreducible.",
-      a: 11,
-      b: 12,
-      c: 7,
-      d: 15,
-      op: "-",
-      hint: "Busca el m.c.m. de $12$ y $15$.",
-      explanation:
-        "$\\text{m.c.m.}(12, 15) = 60$, así que $\\frac{11}{12} - \\frac{7}{15} = \\frac{55}{60} - \\frac{28}{60} = \\frac{27}{60} = \\frac{9}{20}$.",
     },
     {
       id: "check-tres",

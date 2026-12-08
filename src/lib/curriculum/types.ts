@@ -30,6 +30,15 @@ export type ModuleSummary = {
   orderIndex: number;
   lessons: LessonSummary[];
   topicExercises: TopicExerciseSummary[];
+  /** Ejercicios sacados de las lecciones del tema (Dibujo), agrupados por lección; cada uno se abre por su cuenta. */
+  topicPractices?: TopicPracticeGroupSummary[];
+};
+
+export type TopicPracticeGroupSummary = {
+  title: string;
+  /** Lección donde se explica la teoría del grupo. */
+  lessonSlug?: string;
+  items: { id: string; title: string }[];
 };
 
 export type LessonSummary = {

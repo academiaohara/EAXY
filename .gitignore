@@ -47,3 +47,6 @@ next-env.d.ts
 
 # local implementation ledgers
 /.superpowers/
+
+# Apuntes personales del usuario (material fuente, no se sube)
+/Apuntes/

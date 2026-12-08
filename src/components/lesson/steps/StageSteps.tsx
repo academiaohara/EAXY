@@ -41,8 +41,6 @@ import {
   predictFeedbackStatusClassName,
   predictGridChoiceClassName,
 } from "@/components/lesson/steps/predict-step-ui";
-import { PredictHoja } from "@/components/lesson/steps/PredictHoja";
-import { usePizarra } from "@/components/lesson/slide/SlidePizarra";
 import { cn } from "@/lib/utils";
 
 function usesPlainLessonTypography(text: string): boolean {
@@ -358,7 +356,6 @@ export function PredictStepView({
   disabled?: boolean;
   saved?: PredictSnapshot | null;
 }) {
-  const pizarra = usePizarra();
   const restored = saved ?? null;
   const [numericValue, setNumericValue] = useState(restored?.numericValue ?? "");
   const [choiceId, setChoiceId] = useState(restored?.choiceId ?? "");
@@ -701,53 +698,6 @@ export function PredictStepView({
             )
           : null
       : null;
-
-  // Prototipo «hoja de libreta» (?pizarra=1): pregunta y opciones a la derecha; la hoja explica el porqué por partes.
-  if (pizarra && !stageReveal && !step.definitionBox) {
-    return (
-      <StageViewport
-        theme={theme}
-        className="min-h-0 flex-1"
-        stage={
-          <div className="min-h-0 flex-1 pb-2">
-            <PredictHoja
-              step={step}
-              choices={choiceOptions}
-              choiceId={choiceId}
-              numericValue={numericValue}
-              onNumericChange={setNumericValue}
-              checked={checked}
-              isCorrect={isCorrect}
-              disabled={disabled}
-            >
-              {step.mode === "choice" ? (
-                <div className="grid gap-3" role="group" aria-label="Opciones">
-                  {choiceOptions.map((choice, index) => (
-                    <PredictChoiceCard
-                      key={choice.id}
-                      letter={String.fromCharCode(65 + index)}
-                      testId={`predict-choice-${choice.id}`}
-                      disabled={disabled || checked}
-                      onClick={() => setChoiceId(choice.id)}
-                      state={predictChoiceCardState({
-                        selected: choiceId === choice.id,
-                        checked,
-                        isCorrectOption: choice.id === step.correctChoiceId,
-                        answerCorrect: isCorrect,
-                      })}
-                    >
-                      <LessonRichText text={choice.label} />
-                    </PredictChoiceCard>
-                  ))}
-                </div>
-              ) : null}
-              {!checked && control ? <PredictCheckButton disabled={Boolean(control.disabled)} onClick={control.onClick} /> : null}
-            </PredictHoja>
-          </div>
-        }
-      />
-    );
-  }
 
   return (
     <StageViewport theme={theme} header={step.definitionBox ? <DefinitionBox text={step.definitionBox} /> : null}>

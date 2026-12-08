@@ -4,7 +4,10 @@ import { InteractiveLessonEntryGate } from "@/components/lesson/InteractiveLesso
 import { getAuthenticatedUserIdOrNull } from "@/lib/classrooms/authorization";
 import { interactiveLessons } from "@/data/lessons";
 import { resolveInteractiveLessonSlug } from "@/data/lessons/interactive-lesson-slug-redirects";
-import { interactiveLessonHref } from "@/lib/navigation/learning-trail";
+import { interactiveLessonHref, topicHref } from "@/lib/navigation/learning-trail";
+import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
+import { NotebookCourseProvider } from "@/components/lesson/notebook/course";
+import { NotebookTopicView } from "@/components/lesson/notebook/NotebookTopicView";
 
 type InteractiveLessonPageBodyProps = {
   lessonSlug: string;
@@ -41,6 +44,23 @@ export async function InteractiveLessonPageBody({
 
   if (courseSlug && moduleSlug && !context) {
     notFound();
+  }
+
+  // Lecciones de Matemáticas ya migradas al formato libreta.
+  const notebookTopic = notebookTopicForLesson(resolvedSlug);
+  if (notebookTopic && context) {
+    return (
+      <NotebookCourseProvider
+        value={{
+          backHref: topicHref(context.course.slug, context.module.slug),
+          backLabel: context.module.title,
+          kicker: context.course.title,
+          curriculumLessonId: context.lesson.id,
+        }}
+      >
+        <NotebookTopicView topic={notebookTopic} />
+      </NotebookCourseProvider>
+    );
   }
 
   const studentId = await getAuthenticatedUserIdOrNull();

@@ -1,16 +1,18 @@
 import { notFound, permanentRedirect } from "next/navigation";
-import { CourseOutlineView } from "@/components/learning/course-outline";
+import { CourseWorkspace } from "@/components/learning/course-workspace";
 import { getAuthenticatedUserIdOrNull } from "@/lib/classrooms/authorization";
 import { getCourseOutline } from "@/lib/curriculum/queries";
 import { resolveCourseRef } from "@/lib/curriculum/resolve-ref";
 import { courseHref } from "@/lib/navigation/learning-trail";
 
 type CoursePageProps = {
+  searchParams: Promise<{ modo?: string | string[] }>;
   params: Promise<{ courseId: string }>;
 };
 
-export default async function CoursePage({ params }: CoursePageProps) {
+export default async function CoursePage({ params, searchParams }: CoursePageProps) {
   const { courseId: courseParam } = await params;
+  const { modo } = await searchParams;
   const resolved = resolveCourseRef(courseParam);
   if (!resolved) {
     notFound();
@@ -28,8 +30,9 @@ export default async function CoursePage({ params }: CoursePageProps) {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 py-10 lg:px-10 lg:py-14">
-      <CourseOutlineView outline={outline} mergeLocalProgress={!studentId} />
+    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 py-8 lg:px-10">
+      <CourseWorkspace
+        initialMode={modo === "ejercicios" ? "ejercicios" : "lecciones"} outline={outline} mergeLocalProgress={!studentId} />
     </div>
   );
 }

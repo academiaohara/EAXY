@@ -102,6 +102,10 @@ export const SUBJECT_THEME: Record<
     ring: string;
     glow: string;
     hoverBorder: string;
+    /** Fondo sólido para el icono de la materia sobre fondos oscuros o claros. */
+    solid: string;
+    /** Barra de acento (degradado) para tarjetas. */
+    bar: string;
   }
 > = {
   matematicas: {
@@ -111,6 +115,8 @@ export const SUBJECT_THEME: Record<
     ring: "ring-violet-500/20",
     glow: "bg-[radial-gradient(40rem_18rem_at_0%_0%,rgb(139_92_246/0.11),transparent_70%)]",
     hoverBorder: "hover:border-violet-500/40",
+    solid: "bg-violet-500 text-white",
+    bar: "from-violet-400 to-indigo-500",
   },
   fisica: {
     gradient: "from-teal-400 via-teal-500 to-emerald-600",
@@ -119,6 +125,8 @@ export const SUBJECT_THEME: Record<
     ring: "ring-teal-500/20",
     glow: "bg-[radial-gradient(40rem_18rem_at_0%_0%,rgb(20_184_166/0.11),transparent_70%)]",
     hoverBorder: "hover:border-teal-500/40",
+    solid: "bg-teal-500 text-white",
+    bar: "from-teal-300 to-emerald-500",
   },
   tecnologia: {
     gradient: "from-orange-400 via-orange-500 to-rose-500",
@@ -127,6 +135,8 @@ export const SUBJECT_THEME: Record<
     ring: "ring-orange-500/20",
     glow: "bg-[radial-gradient(40rem_18rem_at_0%_0%,rgb(233_120_92/0.13),transparent_70%)]",
     hoverBorder: "hover:border-orange-500/40",
+    solid: "bg-orange-500 text-white",
+    bar: "from-amber-300 to-rose-500",
   },
   dibujo: {
     gradient: "from-sky-400 via-blue-500 to-blue-700",
@@ -135,5 +145,7 @@ export const SUBJECT_THEME: Record<
     ring: "ring-sky-500/20",
     glow: "bg-[radial-gradient(40rem_18rem_at_0%_0%,rgb(14_165_233/0.10),transparent_70%)]",
     hoverBorder: "hover:border-sky-500/40",
+    solid: "bg-sky-500 text-white",
+    bar: "from-sky-300 to-blue-600",
   },
 };

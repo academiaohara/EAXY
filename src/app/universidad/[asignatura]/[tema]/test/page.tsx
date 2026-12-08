@@ -1,0 +1,65 @@
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { NotebookCourseProvider } from "@/components/lesson/notebook/course";
+import { TopicQuiz, type QuizItem } from "@/components/university/test-quiz";
+import { UNIVERSITY_SUBJECTS, universityHref, universitySubject } from "@/content/university/catalog";
+import { universityTopicTest } from "@/content/university/tests";
+
+type Props = {
+  params: Promise<{ asignatura: string; tema: string }>;
+  searchParams: Promise<{ pregunta?: string | string[] }>;
+};
+
+const find = (asignatura: string, tema: string) => {
+  const subject = universitySubject(asignatura);
+  const topic = subject?.topics.find((t) => t.slug === tema);
+  const questions = universityTopicTest(asignatura, tema);
+  return subject && topic && questions.length ? { subject, topic, questions } : null;
+};
+
+export function generateStaticParams() {
+  return UNIVERSITY_SUBJECTS.flatMap((s) =>
+    s.topics.filter((t) => universityTopicTest(s.slug, t.slug).length).map((t) => ({ asignatura: s.slug, tema: t.slug })),
+  );
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { asignatura, tema } = await params;
+  const found = find(asignatura, tema);
+  return {
+    title: { absolute: found ? `Test del tema ${found.topic.number}. ${found.topic.title} — ${found.subject.title} — illi university` : "illi university" },
+  };
+}
+
+export default async function UniversityTopicTestPage({ params, searchParams }: Props) {
+  const { asignatura, tema } = await params;
+  const found = find(asignatura, tema);
+  if (!found) notFound();
+  const { subject, topic, questions } = found;
+  const pregunta = (await searchParams).pregunta;
+  const start = Math.max(0, Number(Array.isArray(pregunta) ? pregunta[0] : pregunta) - 1 || 0);
+
+  const items: QuizItem[] = questions.map((question) => {
+    return {
+      id: question.id,
+      q: question.q,
+      options: [...question.options],
+      answer: question.answer,
+      steps: question.steps,
+      doubts: question.doubts,
+      optionWhy: question.optionWhy,
+    };
+  });
+
+  return (
+    <NotebookCourseProvider
+      value={{
+        backHref: `${universityHref(subject.slug)}?tema=${topic.slug}&modo=practica`,
+        backLabel: subject.title,
+        kicker: `${subject.title} · Tema ${topic.number}. ${topic.title}`,
+      }}
+    >
+      <TopicQuiz id={`uni-test:${subject.slug}:${topic.slug}`} title={`Test · ${topic.title}`} items={items} start={start} />
+    </NotebookCourseProvider>
+  );
+}

@@ -1,0 +1,12 @@
+# libreta-funciones-2eso — Matemáticas 2.º ESO · 11 Funciones
+
+Estilo: **garabato de apuntes de estudiante en libreta** (referencia `docs/animaciones-png/referencia-libreta-garabato.png`; contornos negros ligeramente irregulares y naturales, coloreado mediante rayados imperfectos con lápices/bolígrafos de color, formas simples sin realismo ni 3D, sin textos/cifras/marcos/cuadrículas, fondo 100 % transparente incluyendo espacios vacíos interiores procesado con `--mode=ink`, sin parecer pegatina ni libro comercial). Ver detalles en `docs/animaciones-png/README.md`.
+
+Las lecciones del tema (`n2e-60` a `n2e-65`) usan `<Sketch>` en objetos cotidianos (termómetro, ciclista, depósito y taxi) mientras las gráficas, ejes, tablas y puntos arrastrables se dibujan en SVG.
+
+| Archivo (`public/lesson/notebook/funciones-2eso/…`) | Estado | Proporción | Generar a | Entregar a | Se ve a | Contenido | Notas de estilo |
+|---|---|---|---|---|---|---|---|
+| `termometro.png` | pendiente | 1 : 2 | 512 × 1024 | 160 × 320 | 32–44 px de ancho | Un termómetro clásico vertical de mercurio o alcohol, dibujado de frente con bulbo inferior y tubo fino, sin números ni escala graduada escrita. | Contorno negro ligeramente irregular, rayado rojo suave en el bulbo y la columna inferior, resto del tubo hueco transparente. |
+| `ciclista.png` | pendiente | 4 : 3 | 1024 × 768 | 320 × 240 | 56–68 px de ancho | Una bicicleta sencilla con ciclista con casco visto de perfil mirando a la derecha, subiendo ligeramente una cuesta imaginaria (sin dibujar el suelo). | Garabato juvenil de trazos negros simples, rayado azul en el maillot, amarillo o coral en el casco y ruedas rayadas en negro. |
+| `deposito.png` | pendiente | 1 : 1 | 1024 × 1024 | 256 × 256 | 50–60 px | Un depósito cilíndrico o rectangular sencillo visto de frente con boca superior y grifo lateral pequeño, con una franja horizontal de agua rayada por dentro a media altura. Sin cifras ni etiquetas. | Contorno negro natural, rayado azul claro imperfecto en el agua interior y parte superior hueca transparente. |
+| `taxi.png` | pendiente | 16 : 9 | 1280 × 720 | 360 × 202 | 64–76 px de ancho | Un taxi sencillo visto de perfil mirando a la derecha, con ventanillas, dos ruedas y un pequeño letrero luminoso liso en el techo (sin letras ni matrícula). | Contorno negro irregular, rayado amarillo suave en la carrocería, azul claro en ventanillas y ruedas rayadas en negro. |

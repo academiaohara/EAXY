@@ -15,6 +15,7 @@ import {
   getE2EMockLessonDetail,
 } from "@/lib/curriculum/e2e-mock";
 import { getCurriculumLessonMeta } from "@/lib/curriculum/lesson-meta";
+import { topicPracticeSummary } from "@/data/lessons/topic-practices";
 import type {
   CourseCatalogEntry,
   CourseOutline,
@@ -348,12 +349,15 @@ export async function getCourseOutline(
     modules: modules.map((module) => {
       const moduleId = module.id as string;
       const curriculumModule = getModuleById(moduleId)?.module;
+      const courseSlug = curriculumCourse?.slug ?? (course.slug as string | null) ?? course.id;
+      const moduleSlug = curriculumModule?.slug ?? (module.slug as string | null) ?? moduleId;
       return {
         id: moduleId,
         slug: curriculumModule?.slug ?? (module.slug as string | null) ?? moduleId,
         title: module.title as string,
         orderIndex: module.order_index as number,
         lessons: lessonsByModule.get(moduleId) ?? [],
+        topicPractices: topicPracticeSummary(courseSlug as string, moduleSlug as string),
         topicExercises: getTopicExercisesForModule(moduleId).map((exercise) => ({
           id: exercise.id,
           title: exercise.title,

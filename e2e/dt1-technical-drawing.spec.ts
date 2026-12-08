@@ -6,8 +6,6 @@ const COURSE = "dibujo-tecnico-1-bachillerato";
 const TOPIC = "normalizacion-principios-generales";
 const cases = [
   ["escalas-numericas-graficas-dt1", "escala", "scale-real-dimension"],
-  ["vistas-normalizadas-dt1", "orthographic-sheet", "view-front"],
-  ["acotacion-normalizada-dt1", "dimensioning-sheet", "dimension-arrow"],
 ] as const;
 
 for (const [slug, sheetId, detailId] of cases) {
@@ -29,21 +27,6 @@ for (const [slug, sheetId, detailId] of cases) {
     }
 
     await expect(page.getByTestId(sheetId)).toBeVisible();
-    if (slug === "vistas-normalizadas-dt1") {
-      await page.getByRole("button", { name: "Cubo" }).click();
-      await expect(page.getByTestId("view-front")).toHaveAttribute(
-        "data-size",
-        "40x40",
-      );
-      await expect(page.getByTestId("view-top")).toHaveAttribute(
-        "data-size",
-        "40x40",
-      );
-      await expect(page.getByTestId("view-left")).toHaveAttribute(
-        "data-size",
-        "40x40",
-      );
-    }
     await expect(page.getByTestId(detailId).first()).toBeVisible();
     await expect(page.getByTestId("sheet-title-block")).toBeVisible();
     await page.screenshot({

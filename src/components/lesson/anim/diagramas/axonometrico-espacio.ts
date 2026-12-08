@@ -101,7 +101,7 @@ const triedro = (): Diagrama => {
       { texto: "Los ejes, tomados de dos en dos, definen los tres **planos coordenados**. El plano $XOY$ es el horizontal: el suelo de esa esquina.", items: [poli([I(O3), I([a, 0, 0]), I([a, a, 0]), I([0, a, 0])], C_1, 0.12), rA([a - 22, a - 22, 0], "XOY", C_1, 0, 4)] },
       { texto: "Los planos $XOZ$ y $YOZ$ son los dos verticales: las dos paredes.", items: [poli([I(O3), I([a, 0, 0]), I([a, 0, a]), I([0, 0, a])], C_2, 0.1), poli([I(O3), I([0, a, 0]), I([0, a, a]), I([0, 0, a])], C_3, 0.1), rA([a - 14, 0, a + 4], "XOZ", C_2, 0, -6), rA([0, a - 14, a + 4], "YOZ", C_3, 0, -6)] },
       { texto: "Un punto $P$ del espacio se proyecta **ortogonalmente** sobre cada plano. Sobre $XOY$ da $P'$: la proyectante es paralela al eje $Z$.", items: [sA(P, pr1(P), AUX, true, 1.6), pA(P, "P", C_D, 12, -8), pA(pr1(P), "P′", C_1, 12, 18)] },
-      { texto: "Sobre $XOZ$ da $P''$, con la proyectante paralela al eje $Y$, y sobre $YOZ$ da $P'''$, con la proyectante paralela al eje $X$.", items: [sA(P, pr2(P), AUX, true, 1.6), sA(P, pr3(P), AUX, true, 1.6), pA(pr2(P), "P″", C_2, 14, -6), pA(pr3(P), "P‴", C_3, -16, -6)] },
+      { texto: "Sobre $XOZ$ da $P''$, con la proyectante paralela al eje $Y$, y sobre $YOZ$ da $P'''$, con la proyectante paralela al eje $X$.", items: [sA(P, pr2(P), AUX, true, 1.6), sA(P, pr3(P), AUX, true, 1.6), pA(pr2(P), "P″", C_2, 14, -6), pA(pr3(P), "P‴", C_3, 16, -8)] },
     ],
   };
 };
@@ -152,9 +152,9 @@ const triangulo = (): Diagrama => {
   return {
     label: "El triángulo fundamental: los ejes son sus alturas",
     pasos: [
-      { texto: "El cuadro corta a los ejes en $A$, $B$ y $C$, y a las caras del triedro, según los lados del triángulo $ABC$. Es el **triángulo fundamental**, o triángulo de trazas del cuadro.", items: [poli([A, B, C], AUX, 0.08), p2(A, "A", C_D, 2, 22), p2(B, "B", C_D, -2, 22), p2(C, "C", C_D, 14, -6), rot([(A[0] + B[0]) / 2, A[1]], "π₁", AUX, 50, 20), rot([(A[0] + C[0]) / 2, (A[1] + C[1]) / 2], "π₂", AUX, 20, -10), rot([(B[0] + C[0]) / 2, (B[1] + C[1]) / 2], "π₃", AUX, -22, -10)] },
+      { texto: "El cuadro corta a los ejes en $A$, $B$ y $C$, y a las caras del triedro, según los lados del triángulo $ABC$. Es el **triángulo fundamental**, o triángulo de trazas del cuadro.", items: [poli([A, B, C], AUX, 0.08), p2(A, "A", C_D, 2, 22), p2(B, "B", C_D, -2, 22), p2(C, "C", C_D, 14, -6), rot([(A[0] + B[0]) / 2, A[1]], "π₁", AUX, 50, 20), rot([(A[0] + C[0]) / 2, (A[1] + C[1]) / 2], "π₂", AUX, 40, -16), rot([(B[0] + C[0]) / 2, (B[1] + C[1]) / 2], "π₃", AUX, -44, -16)] },
       { texto: "Los ejes proyectados pasan por los vértices y son **perpendiculares al lado opuesto**: son las **alturas** del triángulo, y $O$ es el punto donde se cortan.", items: [seg(alarga(O, A, 1.22), J, C_D, false, 3), seg(alarga(O, B, 1.22), Ip, C_D, false, 3), seg(alarga(O, C, 1.16), H, C_D, false, 3), recto(H, A, C), recto(Ip, C, B), recto(J, B, A), p2(O, "O", RES, 14, -6), rot(alarga(O, A, 1.22), "X", "blanco", 14, 8), rot(alarga(O, B, 1.22), "Y", "blanco", -14, 8), rot(alarga(O, C, 1.16), "Z", "blanco", 14, 4)] },
-      { texto: "Por eso basta el triángulo fundamental para definir el sistema. Los pies de las alturas, $H$, $I$ y $J$, forman otro triángulo del que los ejes son las **bisectrices**. Si $ABC$ es equilátero, los ejes forman 120°.", items: [poli([H, Ip, J], C_1, 0.1, true), p2(H, "H", C_1, 12, 18), p2(Ip, "I", C_1, 14, -4), p2(J, "J", C_1, -14, -4)] },
+      { texto: "Por eso basta el triángulo fundamental para definir el sistema. Los pies de las alturas, $H$, $I$ y $J$, forman otro triángulo del que los ejes son las **bisectrices**. Si $ABC$ es equilátero, los ejes forman 120°.", items: [poli([H, Ip, J], C_1, 0.1, true), p2(H, "H", C_1, 12, 18), p2(Ip, "I", C_1, 14, -4), p2(J, "J", C_1, -16, 16)] },
     ],
   };
 };
@@ -404,21 +404,21 @@ const rectasParticulares = (): Diagrama => ({
 });
 
 const rectasRelativas = (): Diagrama => {
-  const P: P3 = [150, 30, 60];
+  const P: P3 = [100, 70, 70];
   const mas = (p: P3, d: P3, k: number): P3 => [p[0] + d[0] * k, p[1] + d[1] * k, p[2] + d[2] * k];
   const dr: P3 = [1, -0.6, 0.5], dt: P3 = [0.3, 1, 0.35];
   const par = (o: P3, d: P3, k0: number, k1: number, n: string, dxn = 10): Item[] => {
     const a = mas(o, d, k0), b = mas(o, d, k1);
     return [sA(a, b, C_D, false, 3.2), sA(pr1(a), pr1(b), C_1, false, 2.8), rA(b, n, C_D, dxn, -6), rA(pr1(b), `${n}′`, C_1, dxn, 14)];
   };
-  const o2 = mas(P, [-30, -30, 40], 1);
+  const o2 = mas(P, [-55, -15, 55], 1);
   const o3 = mas(P, [-40, 30, -30], 1);
   return {
     label: "Posiciones relativas de dos rectas: se cortan, son paralelas o se cruzan",
     pasos: [
-      { texto: "**Se cortan**: las proyecciones directas $r$ y $t$ se cortan en $P$, las horizontales $r'$ y $t'$ se cortan en $P'$, y los dos puntos están en la misma paralela al eje $Z$. Es un punto real, común a las dos rectas.", dura: 1, base: [...ejes(175), ...par(P, dr, -70, 70, "r")], items: [...par(P, dt, -60, 60, "t", -10), sA(P, pr1(P), AUX, true, 1.6), pA(P, "P", RES, 0, -12), pA(pr1(P), "P′", RES, 0, 24)] },
+      { texto: "**Se cortan**: las proyecciones directas $r$ y $t$ se cortan en $P$, las horizontales $r'$ y $t'$ se cortan en $P'$, y los dos puntos están en la misma paralela al eje $Z$. Es un punto real, común a las dos rectas.", dura: 1, base: [...ejes(175), ...par(P, dr, -70, 70, "r")], items: [...par(P, dt, 60, -60, "t", 10), sA(P, pr1(P), AUX, true, 1.6), pA(P, "P", RES, 14, -10), pA(pr1(P), "P′", RES, 16, 18)] },
       { texto: "**Paralelas**: las proyecciones del mismo nombre son paralelas entre sí: $r$ con $s$ y $r'$ con $s'$.", dura: 1, items: par(o2, dr, -70, 70, "s") },
-      { texto: "**Se cruzan**: no cumplen ninguna de las dos condiciones. Las proyecciones directas $r$ y $u$ parecen cortarse, pero el cruce de las horizontales no está en la misma paralela al eje $Z$: no hay ningún punto común.", items: par(o3, dt, -60, 60, "u", -10) },
+      { texto: "**Se cruzan**: no cumplen ninguna de las dos condiciones. Las proyecciones directas $r$ y $u$ parecen cortarse, pero el cruce de las horizontales no está en la misma paralela al eje $Z$: no hay ningún punto común.", items: par(o3, dt, 60, -60, "u", 10) },
     ],
   };
 };
@@ -468,9 +468,9 @@ const tresPuntos = (): Diagrama => {
   return {
     label: "Trazas de un plano dado por tres puntos",
     pasos: [
-      { texto: "Tres puntos no alineados, $P$, $Q$ y $T$, definen un plano. Para dibujar sus trazas se usan las rectas que pasan por ellos.", dura: 3, base: [...ejes(210), pA(P, "P", C_D, -12, -6), pA(Q, "Q", C_D, 4, -12), pA(T, "T", C_D, 14, -2)], items: [sA(P, pr1(P), AUX, true, 1.4), sA(Q, pr1(Q), AUX, true, 1.4), sA(T, pr1(T), AUX, true, 1.4), pA(pr1(P), "P′", C_1, -14, 14), pA(pr1(Q), "Q′", C_1, 14, -2), pA(pr1(T), "T′", C_1, 14, 12)] },
-      { texto: "La recta $r$ une $P$ y $Q$. Su proyección $r'$ corta a los ejes $Y$ y $X$; subiendo desde ahí hasta $r$ salen sus trazas $R_3$, en $YOZ$, y $R_2$, en $XOZ$.", dura: 1, base: [sA(R3, R2, C_D, false, 2.6), pA(R3, "R₃", RES, -16, -2), pA(R2, "R₂", RES, 16, -2)], items: [sA(pr1(R3), pr1(R2), C_1, false, 2.4), sA(pr1(R3), R3, AUX, false, 1.6), sA(pr1(R2), R2, AUX, false, 1.6), rA(mix(R3, R2, 0.5), "r", C_D, 0, -10), rA(pr1(mix(R3, R2, 0.18)), "r′", C_1, -6, 20)] },
-      { texto: "La recta $s$ une $T$ y $Q$. Corta a su proyección $s'$ en $S_1$, su traza con $XOY$, y desde el eje $Y$ se obtiene $S_3$, su traza con $YOZ$.", dura: 1, base: [sA(S1, S3, C_D, false, 2.6), pA(S1, "S₁", RES, 12, 18), pA(S3, "S₃", RES, -16, -2)], items: [sA(S1, pr1(S3), C_1, false, 2.4), sA(pr1(S3), S3, AUX, false, 1.6), rA(mix(S1, S3, 0.3), "s", C_D, 12, -4), rA(mix(S1, pr1(S3), 0.6), "s′", C_1, -8, 18)] },
+      { texto: "Tres puntos no alineados, $P$, $Q$ y $T$, definen un plano. Para dibujar sus trazas se usan las rectas que pasan por ellos.", dura: 3, base: [...ejes(210), pA(P, "P", C_D, -12, -6), pA(Q, "Q", C_D, 4, -12), pA(T, "T", C_D, 14, -2)], items: [sA(P, pr1(P), AUX, true, 1.4), sA(Q, pr1(Q), AUX, true, 1.4), sA(T, pr1(T), AUX, true, 1.4), pA(pr1(P), "P′", C_1, -14, 14), pA(pr1(Q), "Q′", C_1, -18, -4), pA(pr1(T), "T′", C_1, 14, 12)] },
+      { texto: "La recta $r$ une $P$ y $Q$. Su proyección $r'$ corta a los ejes $Y$ y $X$; subiendo desde ahí hasta $r$ salen sus trazas $R_3$, en $YOZ$, y $R_2$, en $XOZ$.", dura: 1, base: [sA(R3, R2, C_D, false, 2.6), pA(R3, "R₃", RES, -16, -2), pA(R2, "R₂", RES, 16, -2)], items: [sA(pr1(R3), pr1(R2), C_1, false, 2.4), sA(pr1(R3), R3, AUX, false, 1.6), sA(pr1(R2), R2, AUX, false, 1.6), rA(mix(R3, R2, 0.5), "r", C_D, 0, -10), rA(pr1(mix(R3, R2, 0.85)), "r′", C_1, 8, 20)] },
+      { texto: "La recta $s$ une $T$ y $Q$. Corta a su proyección $s'$ en $S_1$, su traza con $XOY$, y desde el eje $Y$ se obtiene $S_3$, su traza con $YOZ$.", dura: 1, base: [sA(S1, S3, C_D, false, 2.6), pA(S1, "S₁", RES, 12, 18), pA(S3, "S₃", RES, 18, -4)], items: [sA(S1, pr1(S3), C_1, false, 2.4), sA(pr1(S3), S3, AUX, false, 1.6), rA(mix(S1, S3, 0.3), "s", C_D, 12, -4), rA(mix(S1, pr1(S3), 0.6), "s′", C_1, -8, 18)] },
       { texto: "Las trazas del plano unen las trazas del mismo nombre de las rectas. La traza $\\alpha_3$ pasa por $R_3$ y $S_3$, y corta a los ejes en $M$ y en $N$.", items: [sA(M, N, C_3, false, 3.4), pA(M, "M", "blanco", 4, -14), pA(N, "N", "blanco", 14, -2), rA(mix(M, N, 0.45), "α₃", C_3, -24, -2)] },
       { texto: "La traza $\\alpha_2$ pasa por $N$ y $R_2$, y corta al eje $X$ en $L$. La traza $\\alpha_1$ une $L$ con $M$ y, como comprobación, pasa por $S_1$.", items: [sA(N, L, C_2, false, 3.4), sA(L, M, C_1, false, 3.4), pA(L, "L", "blanco", -4, -14), rA(mix(N, L, 0.75), "α₂", C_2, 18, -4), rA(mix(L, M, 0.75), "α₁", C_1, 0, 22)] },
     ],
@@ -505,20 +505,20 @@ const rectaPlano = (): Diagrama => {
   const A: P3 = [ca, 0, 0], B: P3 = [0, cb, 0], C: P3 = [0, 0, cc];
   /* r′ sale del eje Y; r sube sobre ella. */
   const rp = (s: number): P3 => [130 * s, 50 + 50 * s, 0];
-  const r = (s: number): P3 => [130 * s, 50 + 50 * s, 10 + 60 * s];
+  const r = (s: number): P3 => [130 * s, 50 + 50 * s, 25 + 81 * s];
   const s1 = (1 - 50 / cb) / (130 / ca + 50 / cb);
   const U = rp(s1);
   const E: P3 = [0, 50, 0];
   const D2: P3 = [0, 50, cc * (1 - 50 / cb)];
-  const sI = (D2[2] - 10) / (60 + D2[2] / s1);
+  const sI = (D2[2] - 25) / (81 + D2[2] / s1);
   const Ip = r(sI);
   return {
     label: "Intersección de una recta con un plano",
     pasos: [
-      { texto: "Un plano $\\alpha$, por sus trazas, y una recta $r$, con su proyección $r'$ sobre $XOY$. Hay que hallar el punto donde la recta atraviesa al plano.", items: [...ejes(185), poli([I(A), I(B), I(C)], C_2, 0.08), rA(mix(A, B, 0.8), "α₁", C_2, 14, 22, 16), rA(mix(A, C, 0.5), "α₂", C_2, 18, -4, 16), rA(mix(B, C, 0.6), "α₃", C_2, -18, -4, 16), sA(r(-0.1), r(0.8), C_D, false, 3.2), sA(rp(-0.1), rp(0.8), C_1, false, 2.8), rA(r(0.8), "r", C_D, 12, -4), rA(rp(0.8), "r′", C_1, 14, 8)] },
-      { texto: "Por $r$ se hace pasar un plano auxiliar vertical, $\\beta$: su traza $\\beta_1$ coincide con $r'$. Corta a $\\alpha_1$ en el punto $1$ y, subiendo desde el eje $Y$, a $\\alpha_3$ en el punto $2$.", items: [sA(E, D2, AUX, false, 1.8), pA(U, "1", RES, 4, -12), pA(D2, "2", RES, -14, -6), pA(E, undefined, C_1)] },
-      { texto: "La recta $i$ que une $1$ y $2$ es la intersección de los dos planos, $\\alpha$ y $\\beta$.", items: [sA(U, D2, RES, false, 2.8), rA(mix(U, D2, 0.3), "i", RES, 4, 20)] },
-      { texto: "$i$ y $r$ están en el mismo plano $\\beta$, así que se cortan: en $I$, el punto buscado. Su proyección $I'$ está sobre $r'$, en la paralela al eje $Z$.", items: [sA(Ip, pr1(Ip), AUX, true, 1.6), pA(Ip, "I", C_D, 4, -12), pA(pr1(Ip), "I′", C_1, -4, 22)] },
+      { texto: "Un plano $\\alpha$, por sus trazas, y una recta $r$, con su proyección $r'$ sobre $XOY$. Hay que hallar el punto donde la recta atraviesa al plano.", items: [...ejes(185), poli([I(A), I(B), I(C)], C_2, 0.08), rA(mix(A, B, 0.8), "α₁", C_2, 14, 22, 16), rA(mix(A, C, 0.5), "α₂", C_2, 18, -4, 16), rA(mix(B, C, 0.25), "α₃", C_2, -18, -4, 16), sA(r(-0.1), r(0.8), C_D, false, 3.2), sA(rp(-0.1), rp(0.8), C_1, false, 2.8), rA(r(0.8), "r", C_D, 12, -4), rA(rp(0.8), "r′", C_1, 14, 8)] },
+      { texto: "Por $r$ se hace pasar un plano auxiliar vertical, $\\beta$: su traza $\\beta_1$ coincide con $r'$. Corta a $\\alpha_1$ en el punto $1$ y, subiendo desde el eje $Y$, a $\\alpha_3$ en el punto $2$.", items: [sA(E, D2, AUX, false, 1.8), pA(U, "1", RES, 14, 16), pA(D2, "2", RES, -16, -6), pA(E, undefined, C_1)] },
+      { texto: "La recta $i$ que une $1$ y $2$ es la intersección de los dos planos, $\\alpha$ y $\\beta$.", items: [sA(U, D2, RES, false, 2.8), rA(mix(U, D2, 0.55), "i", RES, -14, 4)] },
+      { texto: "$i$ y $r$ están en el mismo plano $\\beta$, así que se cortan: en $I$, el punto buscado. Su proyección $I'$ está sobre $r'$, en la paralela al eje $Z$.", items: [sA(Ip, pr1(Ip), AUX, true, 1.6), pA(Ip, "I", C_D, -16, -8), pA(pr1(Ip), "I′", C_1, -18, 14)] },
     ],
   };
 };

@@ -13,6 +13,28 @@ import { CONSTRUCCIONES_DIEDRICO, ETIQUETAS_DIEDRICO } from "./construcciones-di
 import { CONSTRUCCIONES_ACOTADOS, ETIQUETAS_ACOTADOS } from "./construcciones-acotados";
 import { CONSTRUCCIONES_AXONOMETRICO, ETIQUETAS_AXONOMETRICO } from "./construcciones-axonometrico";
 import { CONSTRUCCIONES_CABALLERA, ETIQUETAS_CABALLERA } from "./construcciones-caballera";
+import { CONSTRUCCIONES_NORMALIZACION, ETIQUETAS_NORMALIZACION } from "./construcciones-normalizacion";
+import { CONSTRUCCIONES_CONICO, ETIQUETAS_CONICO } from "./construcciones-conico";
+import { CONSTRUCCIONES_HISTORIA, ETIQUETAS_HISTORIA } from "./construcciones-historia";
+import { CONSTRUCCIONES_CAD, ETIQUETAS_CAD } from "./construcciones-cad";
+import { CONSTRUCCIONES_DT2_ARQUITECTURA, ETIQUETAS_DT2_ARQUITECTURA } from "./construcciones-dt2-arquitectura";
+import { CONSTRUCCIONES_DT2_HOMOLOGIA, ETIQUETAS_DT2_HOMOLOGIA } from "./construcciones-dt2-homologia";
+import { CONSTRUCCIONES_DT2_POTENCIA, ETIQUETAS_DT2_POTENCIA } from "./construcciones-dt2-potencia";
+import { CONSTRUCCIONES_DT2_CONICAS, ETIQUETAS_DT2_CONICAS } from "./construcciones-dt2-conicas";
+import { CONSTRUCCIONES_DT2_DIEDRICO, ETIQUETAS_DT2_DIEDRICO } from "./construcciones-dt2-diedrico";
+import { CONSTRUCCIONES_DT2_CUERPOS, ETIQUETAS_DT2_CUERPOS } from "./construcciones-dt2-cuerpos";
+import { CONSTRUCCIONES_DT2_SISTEMAS, ETIQUETAS_DT2_SISTEMAS } from "./construcciones-dt2-sistemas";
+import { CONSTRUCCIONES_DT2_TRAZADOS, ETIQUETAS_DT2_TRAZADOS } from "./construcciones-dt2-trazados";
+import { CONSTRUCCIONES_DT2_AUREA, ETIQUETAS_DT2_AUREA } from "./construcciones-dt2-aurea";
+import { CONSTRUCCIONES_DT2_POLIGONOS, ETIQUETAS_DT2_POLIGONOS } from "./construcciones-dt2-poligonos";
+import { CONSTRUCCIONES_DT2_INVERSION, ETIQUETAS_DT2_INVERSION } from "./construcciones-dt2-inversion";
+import { CONSTRUCCIONES_DT2_TANGENCIAS, ETIQUETAS_DT2_TANGENCIAS } from "./construcciones-dt2-tangencias";
+import { CONSTRUCCIONES_DT2_CICLICAS, ETIQUETAS_DT2_CICLICAS } from "./construcciones-dt2-ciclicas";
+import { CONSTRUCCIONES_DT2_CONICAS_LIBRO, ETIQUETAS_DT2_CONICAS_LIBRO } from "./construcciones-dt2-conicas-libro";
+import { CONSTRUCCIONES_DT2_INTERSECCIONES, ETIQUETAS_DT2_INTERSECCIONES } from "./construcciones-dt2-intersecciones";
+import { CONSTRUCCIONES_DT2_DISTANCIAS, ETIQUETAS_DT2_DISTANCIAS } from "./construcciones-dt2-distancias";
+import { CONSTRUCCIONES_DT2_ANGULOS, ETIQUETAS_DT2_ANGULOS } from "./construcciones-dt2-angulos";
+import { CONSTRUCCIONES_DT2_TETRAEDRO, ETIQUETAS_DT2_TETRAEDRO } from "./construcciones-dt2-tetraedro";
 import { CONSTRUCCIONES_CURVAS, ETIQUETAS_CURVAS } from "./construcciones-curvas";
 import { CONSTRUCCIONES_TANGENCIAS, ETIQUETAS_TANGENCIAS } from "./construcciones-tangencias";
 
@@ -66,6 +88,18 @@ export type Op =
 
 export type Nota = { title: string; text: string; fact?: string };
 
+/**
+ * Dónde puede elegir el alumno un punto libre (los que no salen de ningún corte): un tramo de recta, un arco de
+ * circunferencia (ángulos en grados, antihorarios, como `en`) o una zona (polígonos). Se resalta en la hoja.
+ */
+export type Lugar =
+  | { k: "segmento"; a: P; b: P }
+  | { k: "arco"; c: P; r: number; desde: number; hasta: number }
+  | { k: "zona"; poligonos: P[][] };
+
+/** Punto libre de una construcción: dónde se puede tomar y la construcción rehecha a partir del punto elegido. */
+export type PuntoLibre = { lugar: Lugar; con: (p: P) => Construccion };
+
 export type Dato = { a: string; b: string; nombre: string; mitad?: string; color?: "azul" | "ambar" };
 
 export type Construccion = {
@@ -75,6 +109,8 @@ export type Construccion = {
   pts: Record<string, P>;
   /** Posición del rótulo de algunos puntos respecto al punto (dx, dy), cuando la colocación automática no sirve, por ejemplo en una fila de puntos numerados. */
   rotulos?: Record<string, [number, number]>;
+  /** Puntos que son solo un rótulo (el nombre de un plano o de una recta, como α o i'): se escribe el nombre sin dibujar el punto. */
+  soloRotulo?: string[];
   /** Puntos visibles desde el principio. */
   dados: string[];
   datos: Dato[];
@@ -98,7 +134,13 @@ export type Construccion = {
   escala?: number;
   /** Textos propios de un paso (por índice de operación) en vez de los generados. */
   notas?: Record<number, Nota>;
+  /**
+   * Puntos libres (marcas con `libre`): en la práctica el alumno toca cualquier punto de su lugar y la construcción se
+   * rehace desde él. Sin entrada, el punto libre se toca donde está (como un corte).
+   */
+  libres?: Record<string, PuntoLibre>;
 };
+
 
 /** Segmento dato: sus extremos (y su punto medio, si hace falta) son puntos nombrados. */
 function dato(id: string, largo: number, y: number, opciones: { mitad?: boolean; color?: "azul" | "ambar"; x?: number } = {}) {
@@ -1567,6 +1609,28 @@ export const CONSTRUCCIONES = {
   ...CONSTRUCCIONES_ACOTADOS,
   ...CONSTRUCCIONES_AXONOMETRICO,
   ...CONSTRUCCIONES_CABALLERA,
+  ...CONSTRUCCIONES_NORMALIZACION,
+  ...CONSTRUCCIONES_CONICO,
+  ...CONSTRUCCIONES_HISTORIA,
+  ...CONSTRUCCIONES_CAD,
+  ...CONSTRUCCIONES_DT2_ARQUITECTURA,
+  ...CONSTRUCCIONES_DT2_HOMOLOGIA,
+  ...CONSTRUCCIONES_DT2_POTENCIA,
+  ...CONSTRUCCIONES_DT2_CONICAS,
+  ...CONSTRUCCIONES_DT2_DIEDRICO,
+  ...CONSTRUCCIONES_DT2_CUERPOS,
+  ...CONSTRUCCIONES_DT2_SISTEMAS,
+  ...CONSTRUCCIONES_DT2_TRAZADOS,
+  ...CONSTRUCCIONES_DT2_AUREA,
+  ...CONSTRUCCIONES_DT2_POLIGONOS,
+  ...CONSTRUCCIONES_DT2_INVERSION,
+  ...CONSTRUCCIONES_DT2_TANGENCIAS,
+  ...CONSTRUCCIONES_DT2_CICLICAS,
+  ...CONSTRUCCIONES_DT2_CONICAS_LIBRO,
+  ...CONSTRUCCIONES_DT2_INTERSECCIONES,
+  ...CONSTRUCCIONES_DT2_DISTANCIAS,
+  ...CONSTRUCCIONES_DT2_ANGULOS,
+  ...CONSTRUCCIONES_DT2_TETRAEDRO,
 } satisfies Record<string, Construccion>;
 
 /**
@@ -1598,8 +1662,31 @@ const ETIQUETAS: Record<string, string> = {
   ...ETIQUETAS_ACOTADOS,
   ...ETIQUETAS_AXONOMETRICO,
   ...ETIQUETAS_CABALLERA,
+  ...ETIQUETAS_NORMALIZACION,
+  ...ETIQUETAS_CONICO,
+  ...ETIQUETAS_HISTORIA,
+  ...ETIQUETAS_CAD,
+  ...ETIQUETAS_DT2_ARQUITECTURA,
+  ...ETIQUETAS_DT2_HOMOLOGIA,
+  ...ETIQUETAS_DT2_POTENCIA,
+  ...ETIQUETAS_DT2_CONICAS,
+  ...ETIQUETAS_DT2_DIEDRICO,
+  ...ETIQUETAS_DT2_CUERPOS,
+  ...ETIQUETAS_DT2_SISTEMAS,
+  ...ETIQUETAS_DT2_TRAZADOS,
+  ...ETIQUETAS_DT2_AUREA,
+  ...ETIQUETAS_DT2_POLIGONOS,
+  ...ETIQUETAS_DT2_INVERSION,
+  ...ETIQUETAS_DT2_TANGENCIAS,
+  ...ETIQUETAS_DT2_CICLICAS,
+  ...ETIQUETAS_DT2_CONICAS_LIBRO,
+  ...ETIQUETAS_DT2_INTERSECCIONES,
+  ...ETIQUETAS_DT2_DISTANCIAS,
+  ...ETIQUETAS_DT2_ANGULOS,
+  ...ETIQUETAS_DT2_TETRAEDRO,
 };
-export const etiqueta = (clave: string) => (/^h[xy]\d$/.test(clave) ? "" : ETIQUETAS[clave] ?? clave);
+/** Rótulo de un punto: los auxiliares («_…») nunca llevan nombre, ni en la hoja ni en los textos. */
+export const etiqueta = (clave: string) => (clave.startsWith("_") || /^h[xy]\d$/.test(clave) ? "" : ETIQUETAS[clave] ?? clave);
 export const ID_ANIM = (id: ConstruccionId) => `c-${id}` as const;
 export const ID_PRACTICA = (id: ConstruccionId) => `c-${id}-practica` as const;
 /** Identificadores de escena de las construcciones: `c-<id>` (animación) y `c-<id>-practica`. */
@@ -1624,12 +1711,24 @@ export function medirRepetido(c: Construccion, i: number): boolean {
   return false;
 }
 
+/**
+ * Marca que en la práctica no se pide: el simétrico de otro punto (sale solo) o un corte que ya ha dejado marcado una
+ * paralela anterior (la escuadra se detiene en él y aparece rotulado; pedir que se toque otra vez sobra).
+ */
+export function marcaAutomatica(c: Construccion, i: number): boolean {
+  const o = c.ops[i];
+  if (o?.k !== "marca") return false;
+  if (o.sim) return true;
+  if (o.libre) return false;
+  return c.ops.slice(0, i).some((x) => x.k === "paralelas" && x.cortes.includes(o.p));
+}
+
 export function fasesPractica(c: Construccion): FaseP[] {
   const f: FaseP[] = [];
   for (const [i, o] of c.ops.entries()) {
     if (o.k === "medir") { if (!medirRepetido(c, i)) f.push("medida"); }
     else if (o.k === "arco" || o.k === "circulo") f.push("centro", "arco");
-    else if (o.k === "marca") { if (!o.sim) f.push("punto"); }
+    else if (o.k === "marca") { if (!marcaAutomatica(c, i)) f.push("punto"); }
     else if (o.k === "recta") f.push("trazo");
     else if (o.k === "perp") f.push("perpendicular");
     else if (o.k === "angulo") f.push(instrumentoAngulo(o.obj) ? "perpendicular" : "angulo");

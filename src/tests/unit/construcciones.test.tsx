@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { LessonStepControlProvider } from "@/components/lesson/LessonStepControlContext";
 import { BenchPracticeContext } from "@/components/lesson/bench/practice";
 import { BENCH_STEPS } from "@/components/lesson/bench/scenes";
 import { SlideBench } from "@/components/lesson/bench/SlideBench";
-import { CONSTRUCCIONES, fasesPractica, instrumentoAngulo, medirRepetido, pasosAnimacion, type Construccion, type ConstruccionId, type Op, type P } from "@/components/lesson/bench/construcciones-datos";
+import { CONSTRUCCIONES, fasesPractica, instrumentoAngulo, marcaAutomatica, medirRepetido, pasosAnimacion, type Construccion, type ConstruccionId, type Op, type P } from "@/components/lesson/bench/construcciones-datos";
 import { notasAnimacion, notasPractica } from "@/components/lesson/bench/construcciones-notas";
 
 afterEach(cleanup);
@@ -28,8 +28,8 @@ describe("la circunferencia solución se traza con el compás", () => {
         </LessonStepControlProvider>,
       );
       for (let i = 0; i < n - 1; i += 1) fireEvent.click(screen.getByTestId("bench-siguiente"));
-      await new Promise((r) => setTimeout(r, 1500));
-      expect(screen.queryByTestId("bench-compas")).not.toBeNull();
+      /* El compás aparece mientras corre la animación; se espera con margen porque el reloj real depende de la carga de la máquina. */
+      await waitFor(() => expect(screen.queryByTestId("bench-compas")).not.toBeNull(), { timeout: 8000 });
     } finally {
       window.matchMedia = original;
     }
@@ -100,7 +100,8 @@ describe("construcciones del tema 5: animación y práctica", () => {
           break;
         }
         case "marca":
-          if (o.sim) break;
+          // Simétricos y cortes que ya marcó una paralela salen solos: no se piden.
+          if (marcaAutomatica(c, i)) break;
           expect(tipo(), donde).toBe("punto");
           tocar(pt(o.p));
           break;

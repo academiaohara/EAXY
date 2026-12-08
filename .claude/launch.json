@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "ohara-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--webpack"], "port": 3000 },
+    { "name": "ohara-dev-3001", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--webpack", "-p", "3001"], "port": 3001 }
+  ]
+}

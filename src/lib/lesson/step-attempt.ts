@@ -14,13 +14,6 @@ export type FractionPickSnapshot = {
   isCorrect: boolean;
 };
 
-export type FractionWorkSnapshot = {
-  kind: "fraction_work";
-  /** Denominador común que eligió el alumno. */
-  m: number;
-  isCorrect: boolean;
-};
-
 export type ClassifySnapshot = {
   kind: "classify";
   assignments: ClassifyAssignments;
@@ -65,7 +58,6 @@ export type PracticeStepSnapshot =
   | BenchTaskSnapshot
   | FillInBlankSnapshot
   | FractionPickSnapshot
-  | FractionWorkSnapshot
   | ClassifySnapshot
   | NumberLinePickSnapshot
   | DivisibilityGridSnapshot

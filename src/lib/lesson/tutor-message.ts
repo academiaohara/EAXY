@@ -8,7 +8,6 @@ export type TutorReaction = "idle" | "thinking" | "correct" | "incorrect";
 const QUIZ_FALLBACK_MESSAGE: Partial<Record<LessonStep["type"], string>> = {
   fill_in_blank: "Escribe tu respuesta en la casilla.",
   fraction_pick: "Toca las partes para colorearlas. Si te equivocas, vuelve a tocar.",
-  fraction_work: "Hazlo línea a línea en la hoja: cada paso se comprueba antes del siguiente.",
   classify: "Toca una tarjeta y luego el grupo donde va.",
   number_line_pick: "Toca la recta en el punto que corresponde.",
   divisibility_grid: "Toca las casillas donde el número de la fila es divisible entre el de la columna.",

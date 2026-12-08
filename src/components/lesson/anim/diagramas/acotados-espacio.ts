@@ -46,13 +46,14 @@ const conProy = (p: P3, n: string, c: Color = C_E): Item[] => [sE(p, pie(p), AUX
 const acot = (p: P3, n: string, cota: string, dx = 0, dy = -14): Item => pt(D(p), `${n}′(${cota})`, C_P, dx, dy);
 
 const punto = (): Diagrama => {
-  const A: P3 = [70, 80, 5 * U], B: P3 = [140, 55, 0], C: P3 = [205, 85, -3 * U];
+  /* Como en la Fig. 2 del libro: A'(5), B'(0) y C'(−4). C queda dentro del plano para que su proyectante no pise el rótulo π. */
+  const A: P3 = [70, 80, 5 * U], B: P3 = [150, 40, 0], C: P3 = [200, 130, -4 * U];
   return {
     label: "Representación del punto en el sistema de planos acotados",
     pasos: [
       { texto: "El sistema de planos acotados usa **un solo plano de proyección**, horizontal: el **plano del cuadro** $\\pi$ (o plano de comparación). Un punto $A$ del espacio se proyecta ortogonalmente sobre él en $A'$.", items: [...escena(), ...conProy(A, "A")] },
       { texto: "Con una sola proyección no se sabría a qué altura está el punto. Por eso, junto a la proyección se anota entre paréntesis su **cota**, la distancia al plano: $A'(5)$.", items: [rot(S(mix(A, pie(A), 0.5)), "5", C_E, -14, 6), acot(A, "A", "5")] },
-      { texto: "Un punto puede estar **en el plano** (cota cero), como $B$, o **por debajo** de él, como $C$, que tiene cota negativa.", items: [pt(S(B), "B ≡ B′", C_P, 0, -14), acot(B, "B", "0"), ...conProy(C, "C", "rojo"), rot(S(mix(C, pie(C), 0.5)), "3", "rojo", -14, 6), acot(C, "C", "−3")] },
+      { texto: "Un punto puede estar **en el plano** (cota cero), como $B$, o **por debajo** de él, como $C$, que tiene cota negativa: $C'(-4)$.", items: [pt(S(B), "B ≡ B′", C_P, 0, -14), acot(B, "B", "0"), ...conProy(C, "C", "rojo"), rot(S(mix(C, pie(C), 0.75)), "4", "rojo", -14, 6), acot(C, "C", "−4")] },
       { texto: "El sistema es **reversible**: conocido $A'(5)$, basta levantar por $A'$ la perpendicular al plano y llevar sobre ella 5 unidades para recuperar el punto del espacio.", dura: 1, items: [seg(S(pie(A)), S(A), RES, false, 5.5)] },
     ],
   };

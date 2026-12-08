@@ -112,6 +112,48 @@ export const algebraEcuacionesLesson: InteractiveLesson = {
       },
     },
     {
+      id: "peso-bascula",
+      type: "predict",
+      help: [
+        {
+          label: "¿Qué representa $c$?",
+          message: "Cada círculo azul pesa $c$. En la báscula hay $4$ círculos idénticos, así que el peso total es $c + c + c + c$.",
+        },
+        {
+          label: "Suma repetida = producto",
+          message: "Sumar cuatro veces la misma cantidad ($c + c + c + c$) se escribe como $4 \\cdot c$ (o $4c$).",
+        },
+      ],
+      title: "De la báscula al álgebra",
+      question:
+        "La letra $c$ representa el peso de un círculo azul. ¿Qué expresión representa el peso total sobre la báscula?",
+      mode: "choice",
+      choices: [
+        { id: "a", label: "$4 \\cdot c$" },
+        {
+          id: "b",
+          label: "$c + 4$",
+          incorrectFeedback:
+            "$c + 4$ sería un solo círculo más una pesa de $4$, pero aquí hay **cuatro** círculos iguales.",
+        },
+        {
+          id: "c",
+          label: "$\\frac{c}{4}$",
+          incorrectFeedback:
+            "$\\frac{c}{4}$ dividiría un círculo en cuatro partes en vez de juntar cuatro círculos.",
+        },
+        {
+          id: "d",
+          label: "$c + c + c$",
+          incorrectFeedback:
+            "Cuenta bien los círculos sobre el plato: hay **cuatro**, no tres.",
+        },
+      ],
+      correctChoiceId: "a",
+      shuffleChoices: true,
+      explanation: "Cuatro círculos iguales pesan $c + c + c + c = 4 \\cdot c = 4c$.",
+    },
+    {
       id: "tarifas",
       type: "predict",
       help: [

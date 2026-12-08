@@ -240,11 +240,27 @@ export function RacionalExplorador({ block }: { block: ToolBlock }) {
       : whole === 0
         ? `${sign}\\dfrac{${rem}}{${d}}`
         : `${tz(whole)} ${n < 0 ? "-" : "+"} \\dfrac{${rem}}{${d}}`;
+  const esEntero = rem === 0;
+  const mostrarSimplificada = g > 1 && sd > 1;
+  const mostrarMixto = !esEntero && whole !== 0;
   const floor = Math.floor(value);
+  const tipoEtiqueta = esEntero
+    ? { texto: "Entero", color: MANIM.blue }
+    : dec.exact
+      ? { texto: "Decimal exacto", color: MANIM.green }
+      : { texto: "Decimal periódico", color: MANIM.orange };
+  const ejemplos: [number, number][] = [
+    [7, 8],
+    [3, 4],
+    [2, 3],
+    [5, 6],
+    [-3, 8],
+    [24, 8],
+  ];
 
   return (
     <Frame
-      hint={block.hint ?? "Cambia el numerador y el denominador y mira dónde cae la fracción en la recta, también con signo negativo."}
+      hint={block.hint ?? "Prueba distintas fracciones o usa los casos rápidos para comparar exactas, periódicas y enteras."}
       onReset={() => {
         setN(initN);
         setD(initD);
@@ -253,14 +269,43 @@ export function RacionalExplorador({ block }: { block: ToolBlock }) {
         <>
           <Slider label="Numerador" value={n} min={-R_N} max={R_N} color={MANIM.blue} onChange={setN} format={z} />
           <Slider label="Denominador" value={d} min={1} max={R_DEN} color={MANIM.green} onChange={setD} />
+          <div className="flex flex-wrap gap-1.5 pt-1" role="group" aria-label="Casos rápidos">
+            {ejemplos.map(([en, ed]) => {
+              const activo = n === en && d === ed;
+              return (
+                <button
+                  key={`${en}/${ed}`}
+                  type="button"
+                  aria-pressed={activo}
+                  onClick={() => {
+                    setN(en);
+                    setD(ed);
+                  }}
+                  className="rounded-lg border border-[color:var(--stage-border,#3d4f66)] px-2.5 py-1 text-xs font-bold tabular-nums text-[color:var(--stage-ink,#fff)] transition-colors hover:bg-white/10"
+                >
+                  {`${z(en)}/${ed}`}
+                </button>
+              );
+            })}
+          </div>
         </>
       }
     >
-      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[color:var(--stage-ink,#fff)]" data-testid="tool-readout">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[color:var(--stage-ink,#fff)]" data-testid="tool-readout">
         <MathRenderer text={`$\\dfrac{${tz(n)}}{${d}}$`} className="text-3xl" />
-        <MathRenderer text={`$= ${mixed}$`} className="text-xl" />
-        <MathRenderer text={`$${dec.exact ? "=" : "\\approx"} ${dec.text}$`} className="text-xl" />
-        {g > 1 ? <MathRenderer text={`$= \\dfrac{${tz(sn)}}{${sd}}$`} className="text-xl" /> : null}
+        {mostrarSimplificada ? <MathRenderer text={`$= \\dfrac{${tz(sn)}}{${sd}}$`} className="text-2xl" /> : null}
+        {mostrarMixto ? <MathRenderer text={`$= ${mixed}$`} className="text-xl" /> : null}
+        <MathRenderer text={`$${dec.exact ? "=" : "\\approx"} ${dec.text}$`} className="text-2xl font-bold" />
+        <span
+          className="rounded-full border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider"
+          style={{
+            color: tipoEtiqueta.color,
+            borderColor: `color-mix(in srgb, ${tipoEtiqueta.color} 45%, transparent)`,
+            background: `color-mix(in srgb, ${tipoEtiqueta.color} 12%, transparent)`,
+          }}
+        >
+          {tipoEtiqueta.texto}
+        </span>
       </div>
       <Svg w={420} h={120} testId="tool-racional">
         <line x1={10} y1={Y} x2={410} y2={Y} stroke={MANIM.grid} strokeWidth={3} strokeLinecap="round" />

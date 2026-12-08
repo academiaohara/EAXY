@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcwIcon } from "lucide-react";
+import { MinusIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { SlideBlock } from "@/lib/lesson/types";
 
@@ -37,15 +37,42 @@ export function Slider({
   /** Cómo se escribe el valor (coma decimal, por ejemplo). */
   format?: (v: number) => string;
 }) {
+  const cambiar = (next: number) => {
+    const clamped = clamp(Math.round(next / step) * step, min, max);
+    onChange(Number(clamped.toFixed(6)));
+  };
+
   return (
-    <label className="flex flex-col gap-1.5 text-sm text-[color:var(--stage-muted,#b8c2d0)]">
-      <span className="flex items-baseline justify-between">
-        <span>{label}</span>
-        <span className="text-xl font-bold tabular-nums" style={{ color }}>
-          {format ? format(value) : value}
-          {unit}
-        </span>
-      </span>
+    <div className="flex flex-col gap-1.5 text-sm text-[color:var(--stage-muted,#b8c2d0)]">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-medium">{label}</span>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            disabled={disabled || value <= min}
+            onClick={() => cambiar(value - step)}
+            aria-label="Disminuir"
+            title={`Disminuir ${label}`}
+            className="flex size-6 items-center justify-center rounded-md border border-[color:var(--stage-border,#3d4f66)] text-[color:var(--stage-ink,#fff)] transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            <MinusIcon className="size-3.5" aria-hidden />
+          </button>
+          <span className="min-w-[2.4rem] text-center text-lg font-bold tabular-nums" style={{ color }}>
+            {format ? format(value) : value}
+            {unit}
+          </span>
+          <button
+            type="button"
+            disabled={disabled || value >= max}
+            onClick={() => cambiar(value + step)}
+            aria-label="Aumentar"
+            title={`Aumentar ${label}`}
+            className="flex size-6 items-center justify-center rounded-md border border-[color:var(--stage-border,#3d4f66)] text-[color:var(--stage-ink,#fff)] transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-30"
+          >
+            <PlusIcon className="size-3.5" aria-hidden />
+          </button>
+        </div>
+      </div>
       <input
         type="range"
         min={min}
@@ -56,9 +83,9 @@ export function Slider({
         aria-label={label}
         onChange={(e) => onChange(Number(e.target.value))}
         style={{ accentColor: color }}
-        className="w-full disabled:opacity-40"
+        className="tool-slider w-full cursor-pointer disabled:cursor-not-allowed disabled:opacity-40"
       />
-    </label>
+    </div>
   );
 }
 

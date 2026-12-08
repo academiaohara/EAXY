@@ -8,6 +8,7 @@ import {
 } from "@/content";
 import { resolveCourseRef } from "@/lib/curriculum/resolve-ref";
 import { getCurriculumLessonMeta } from "@/lib/curriculum/lesson-meta";
+import { topicPracticeSummary } from "@/data/lessons/topic-practices";
 import type {
   CourseCatalogEntry,
   CourseOutline,
@@ -96,6 +97,7 @@ export function getPreviewCourseOutline(courseRef: string): CourseOutline | null
         lessons: [...courseModule.lessons]
           .sort((a, b) => a.orderIndex - b.orderIndex)
           .map((lesson) => buildLessonSummary(lesson)),
+        topicPractices: topicPracticeSummary(course.slug, courseModule.slug),
         topicExercises: (courseModule.topicExercises ?? []).map((exercise) => ({
           id: exercise.id,
           title: exercise.title,

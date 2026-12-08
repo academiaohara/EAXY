@@ -41,7 +41,7 @@ export function buildPorcentajeMental(params: { a?: number }): AnimBuild {
       <Canvas>
         <Fade show dy={-10}>
           <rect x={X0} y={Y} width={W} height={H} rx={8} fill={MANIM.blue} fillOpacity={0.3} stroke={MANIM.blue} strokeWidth={2.5} />
-          <Txt x={X0 + W / 2} y={Y - 14} size={24} color={MANIM.blue}>{`${numEs(total)}  ·  100 %`}</Txt>
+          <Txt x={X0 + W / 2} y={Y - 14} size={24} color={MANIM.blue}>{`${numEs(total)}  (100 %)`}</Txt>
         </Fade>
 
         {Array.from({ length: 9 }, (_, i) => (

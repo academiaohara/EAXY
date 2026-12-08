@@ -391,32 +391,5 @@ export const operacionesFraccionesMultiplicacionDivisionLesson: InteractiveLesso
       explanation:
         "$\\frac{1}{2} - \\frac{1}{3} = \\frac{3}{6} - \\frac{2}{6} = \\frac{1}{6}$ y $\\frac{3}{4} \\cdot \\frac{1}{6} = \\frac{3}{24} = \\frac{1}{8}$.",
     },
-    {
-      id: "check-mult",
-      type: "fill_in_blank",
-      help: [
-        {
-          label: "Simplifica antes de multiplicar",
-          message: "Busca un factor común entre un numerador y un denominador (en cruz). Simplificar antes ahorra cuentas con números grandes.",
-          math: ["\\frac{2}{3} \\cdot \\frac{9}{8}:\\ \\ 9\\ \\text{y}\\ 3\\ \\text{comparten un factor}"],
-        },
-        {
-          label: "¿Cómo sé que está simplificado?",
-          message: "Comprueba que numerador y denominador no tengan ningún divisor común distinto de $1$.",
-        },
-        {
-          label: "Quiero saber si es razonable",
-          message: "Multiplicar por $\\frac{2}{3}$, que es menor que $1$, reduce: el resultado tiene que ser menor que $\\frac{9}{8}$.",
-        },
-      ],
-      title: "Multiplicación rápida",
-      question:
-        "Calcula $\\dfrac{2}{3} \\cdot \\dfrac{9}{8}$ y escribe el resultado **simplificado**.",
-      answerFormat: "fraction",
-      correctAnswers: ["3/4"],
-      hint: "Numerador por numerador y denominador por denominador; después divide ambos por su m.c.d.",
-      explanation:
-        "$\\dfrac{2 \\cdot 9}{3 \\cdot 8} = \\dfrac{18}{24} = \\dfrac{3}{4}$ (divide numerador y denominador por $6$).",
-    },
   ],
 };

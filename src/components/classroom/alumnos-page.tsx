@@ -40,7 +40,7 @@ export function AlumnosPage({
           href="/"
           className="inline-block font-display text-lg font-semibold tracking-tight text-ink"
         >
-          Eaxy
+          illi school
         </Link>
         <p className="text-sm text-ink-muted">Gestión de alumnos</p>
         <h1 className="font-display text-3xl font-semibold tracking-tight text-ink">

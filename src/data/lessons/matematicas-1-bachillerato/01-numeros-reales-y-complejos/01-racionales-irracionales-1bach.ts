@@ -36,7 +36,7 @@ export const racionalesIrracionales1bachLesson: InteractiveLesson = {
         ] },
         { kind: "text", text: "Toda fracción da un decimal exacto o periódico, y todo decimal exacto o periódico se puede escribir como fracción." },
       ],
-      visual: { kind: "tool", tool: "racional-explorador", params: { n: 7, d: 30 }, hint: "Con denominador 8 o 20, ¿qué decimal sale? ¿Y con 3, 7 u 11?" },
+      visual: { kind: "tool", tool: "factor-denominador", params: { n: 7, d: 30 } },
     },
     {
       id: "check-exacta",

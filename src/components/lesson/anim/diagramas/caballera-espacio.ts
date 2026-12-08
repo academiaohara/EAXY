@@ -113,7 +113,7 @@ const punto = (): Diagrama => {
 
 const notaciones = (): Diagrama => {
   const P: P3 = [125, 105, 115];
-  const r1: P3 = [140, 40, 150], r2: P3 = [30, 130, 60];
+  const r1: P3 = [150, 40, 150], r2: P3 = [70, 140, 100];
   const pa: P3 = [150, 0, 0], pb: P3 = [0, 110, 0], pc: P3 = [0, 0, 120];
   return {
     label: "Notación de puntos, rectas y planos en caballera",
@@ -131,7 +131,7 @@ const datos = (): Diagrama => {
   const a = 120;
   const cubo = (f: Vista): Item[] => [poli([f([0, 0, 0]), f([a, 0, 0]), f([a, 0, a]), f([0, 0, a])], C_2, 0.1), ...caja(f, a, a, a, AUX, 1.6), sA([0, 0, 0], [0, 0, a], C_2, false, 3, f), sA([0, 0, 0], [a, 0, 0], C_2, false, 3, f), sA([0, 0, a], [a, 0, a], C_2, false, 3, f), sA([a, 0, 0], [a, 0, a], C_2, false, 3, f), sA(O3, [0, a, 0], C_D, false, 3.4, f)];
   const f45 = vista([-50, 0], MU, 45), f30 = vista([-50, 0], MU, 30), f60 = vista([-50, 0], MU, 60);
-  const pie = (f: Vista, t: string, c: Color): Item[] => [rot(f([a / 2, 0, -50]), t, c, 0, 0, 19)];
+  const pie = (f: Vista, t: string, c: Color): Item[] => [rot(f([a / 2, a, 0]), t, c, 0, 34, 19)];
   return {
     label: "Datos del sistema: el ángulo φ entre los ejes X e Y, y el ángulo σ",
     pasos: [
@@ -151,9 +151,9 @@ const coeficiente = (): Diagrama => {
   return {
     label: "Coeficiente de reducción: μ = cotg σ",
     pasos: [
-      { texto: "Las rectas **paralelas al cuadro**, y por tanto a $X$ o a $Z$, se proyectan **en verdadera magnitud**. Las paralelas a $Y$ se proyectan cambiadas de tamaño. Aquí se mide el segmento real $O(1)$.", dura: 2, base, items: [seg([0, 0], Y1, C_D, false, 4.2), rot(alarga([0, 0], Y1, 0.5), "O(1) real", C_D, 0, 20, 16)] },
+      { texto: "Las rectas **paralelas al cuadro**, y por tanto a $X$ o a $Z$, se proyectan **en verdadera magnitud**. Las paralelas a $Y$ se proyectan cambiadas de tamaño. Aquí se mide el segmento real $O(1)$.", dura: 2, base, items: [seg([0, 0], Y1, C_D, false, 4.2), rot(alarga([0, 0], Y1, 0.5), "O(1) real", C_D, 0, -10, 16)] },
       { texto: "La dirección $d$ proyecta $(1)$ en $1$ sobre el cuadro. $O1$ es lo que mide ese segmento en el dibujo, y se forma el triángulo rectángulo $(1)$-$O$-$1$.", items: [fl(Y1, h(0.5), C_1, 2.6), p2(h(0.5), "1", C_1, 14, 16), seg([0, 0], h(0.5), RES, false, 4.2), arc(h(0.5), 40, 90, 90 + (Math.atan(2) * 180) / Math.PI, C_D), rot(h(0.5), "σ", C_D, -26, -14, 17), rot(alarga([0, 0], h(0.5), 0.5), "O1", RES, 22, 4, 16)] },
-      { texto: "El **coeficiente de reducción** es la razón entre lo que mide el segmento en el dibujo y lo que mide en realidad: $\\mu = O1 / O(1) = \\cot\\sigma$. Con $\\sigma = 63{,}4°$ resulta $\\mu = 0{,}5$: el eje $Y$ se dibuja a la mitad.", dura: 1, items: [txt([95, 40], "μ = O1 / O(1) = cotg σ", RES, 18)] },
+      { texto: "El **coeficiente de reducción** es la razón entre lo que mide el segmento en el dibujo y lo que mide en realidad: $\\mu = O1 / O(1) = \\cot\\sigma$. Con $\\sigma = 63{,}4°$ resulta $\\mu = 0{,}5$: el eje $Y$ se dibuja a la mitad.", dura: 1, items: [txt([30, -60], "μ = O1 / O(1) = cotg σ", RES, 18, "start")] },
       { texto: "Si $\\sigma = 45°$, $\\mu = 1$ y no hay reducción. Si $\\sigma < 45°$, $\\mu > 1$: **ampliaría** el eje, y la perspectiva saldría irreal. Si $\\sigma > 45°$, $\\mu < 1$: se reduce. Lo normal es $\\sigma = 60°$ o más; la norma UNE 1031 fija $\\mu = 0{,}5$.", base: [], items: [fl(Y1, h(1), C_3, 2.2), fl(Y1, h(1.5), RES, 2.2), rot(h(1), "σ = 45°, μ = 1", C_3, 108, 0, 15), rot(h(1.5), "σ < 45°, μ > 1", RES, 108, 8, 15), rot(h(0.5), "σ > 45°, μ < 1", C_1, 108, -6, 15)] },
     ],
   };
@@ -166,8 +166,8 @@ const muCubos = (): Diagrama => {
   return {
     label: "Un cubo con μ = 1 y con μ = 0,5",
     pasos: [
-      { texto: "Con $\\mu = 1$ el eje $Y$ no se reduce: el cubo sale **demasiado profundo** y parece deformado, un paralelepípedo alargado hacia atrás.", items: [...cubo(f1, RES), txt([f1([a / 2, 0, -52])[0], f1([a / 2, 0, -52])[1]], "μ = 1", RES, 19)] },
-      { texto: "Con $\\mu = 0{,}5$ la profundidad se reduce a la mitad y el cubo se ve **natural**. Por eso la norma fija este valor.", items: [...cubo(f5, C_D), txt([f5([a / 2, 0, -52])[0], f5([a / 2, 0, -52])[1]], "μ = 0,5", C_D, 19)] },
+      { texto: "Con $\\mu = 1$ el eje $Y$ no se reduce: el cubo sale **demasiado profundo** y parece deformado, un paralelepípedo alargado hacia atrás.", items: [...cubo(f1, RES), rot(f1([a / 2, a, 0]), "μ = 1", RES, 0, 34, 19)] },
+      { texto: "Con $\\mu = 0{,}5$ la profundidad se reduce a la mitad y el cubo se ve **natural**. Por eso la norma fija este valor.", items: [...cubo(f5, C_D), rot(f5([a / 2, a, 0]), "μ = 0,5", C_D, 0, 34, 19)] },
     ],
   };
 };
@@ -216,7 +216,7 @@ const distancia1 = (): Diagrama => {
     pasos: [
       { texto: "Un segmento **paralelo al eje $Z$**, como $AB$, y otro **paralelo al eje $X$**, como $CD$, están en el cuadro o paralelos a él: se proyectan en **verdadera magnitud**. Su distancia se mide directamente.", dura: 1, base: ejes(210), items: [sA(A, B, C_2, false, 4), sA(C, D, C_2, false, 4), pA(A, "A", "blanco", 14, 6), pA(B, "B", "blanco", 14, -4), pA(C, "C", "blanco", -6, -12), pA(D, "D", "blanco", 6, -12), rA(mix(A, B, 0.5), "AB real", C_2, 38, 0, 16), rA(mix(C, D, 0.5), "CD real", C_2, 0, -14, 16)] },
       { texto: "Un segmento **paralelo al eje $Y$**, como $EF$, se proyecta **reducido**: en el dibujo mide $\\mu$ veces lo que mide en realidad.", items: [sA(E, F, C_1, false, 4), pA(E, "E", "blanco", 12, -8), pA(F, "F", "blanco", -12, 14), rA(mix(E, F, 0.5), "EF", C_1, 14, 20, 16)] },
-      { texto: "Para hallar su **verdadera magnitud** se divide entre $\\mu$: con $\\mu = 0{,}5$, el doble. Llevada sobre el eje $Y$, desde $O$, queda el segmento $H = EF / \\mu$.", items: [sA(O3, [0, 2 * (F[1] - E[1]), 0], RES, false, 4.4), pA([0, 2 * (F[1] - E[1]), 0], "H", RES, -4, 20), rA(mix(O3, [0, 2 * (F[1] - E[1]), 0], 0.5), "H = EF / μ", RES, -42, -4, 16)] },
+      { texto: "Para hallar su **verdadera magnitud** se divide entre $\\mu$: con $\\mu = 0{,}5$, el doble. No se lleva sobre el eje $Y$ dibujado, que volvería a reducirla, sino aparte, en verdadera forma: es el segmento $H = EF / \\mu$.", items: [seg([150, 150], [150 + (F[1] - E[1]), 150], RES, false, 4.4), p2([150, 150], undefined, RES), p2([150 + (F[1] - E[1]), 150], undefined, RES), txt([150 + (F[1] - E[1]) / 2, 136], "H = EF / μ", RES, 16), txt([150 + (F[1] - E[1]) / 2, 176], "verdadera magnitud", AUX, 14)] },
     ],
   };
 };
@@ -329,12 +329,11 @@ const ovalo = (): Diagrama => {
   const Aa = q(0, -1), Bb = q(0, 1), Cc = q(-1, 0), Dd = q(1, 0);
   const C1 = cen(Cc, norU, Aa, norV), C2 = cen(Aa, norV, Dd, norU), C3 = cen(Dd, norU, Bb, norV), C4 = cen(Bb, norV, Cc, norU);
   void ang; void nrm;
-  const ext = (p: Pt, n: Pt, k: number): Item => seg(alarga(p, [p[0] + n[0] * 1, p[1] + n[1] * 1], -k), alarga(p, [p[0] + n[0], p[1] + n[1]], k), AUX, false, 1.4);
   return {
     label: "Óvalo en lugar de elipse cuando no hay reducción (μ = 1)",
     pasos: [
       { texto: "Con $\\mu = 1$ el eje $Y$ no se reduce y la elipse puede **sustituirse por un óvalo**. Se parte del romboide que se forma con los diámetros conjugados, de longitud $2R$ los dos, y de sus puntos de tangencia $A$, $B$, $C$ y $D$.", items: [poli([q(1, 1), q(1, -1), q(-1, -1), q(-1, 1)], AUX, 0.06), seg(Aa, Bb, AUX, true, 1.4), seg(Cc, Dd, AUX, true, 1.4), p2(Aa, "A", C_2, 10, -8), p2(Bb, "B", C_2, -12, 18), p2(Cc, "C", C_2, -14, 6), p2(Dd, "D", C_2, 14, 6), p2(o, undefined, "blanco")] },
-      { texto: "Por cada punto de tangencia se traza la **normal** al lado del romboide: la perpendicular. En los puntos $A$ y $B$ son verticales; en $C$ y $D$, perpendiculares a los lados inclinados.", items: [ext(Aa, norV, 80), ext(Bb, norV, 80), ext(Cc, norU, 80), ext(Dd, norU, 80)] },
+      { texto: "Por cada punto de tangencia se traza la **normal** al lado del romboide: la perpendicular. En los puntos $A$ y $B$ son verticales; en $C$ y $D$, perpendiculares a los lados inclinados.", items: [seg(alarga(C1, C2, -0.08), alarga(C1, C2, 1.08), AUX, false, 1.4), seg(alarga(C3, C4, -0.08), alarga(C3, C4, 1.08), AUX, false, 1.4), seg(alarga(C4, C1, -0.08), alarga(C4, C1, 1.08), AUX, false, 1.4), seg(alarga(C2, C3, -0.08), alarga(C2, C3, 1.08), AUX, false, 1.4)] },
       { texto: "Las normales de dos puntos de tangencia consecutivos se cortan en los **centros** $C_1$, $C_2$, $C_3$ y $C_4$ de los cuatro arcos.", items: [p2(C1, "C₁", RES, -16, -8), p2(C2, "C₂", RES, 16, -8), p2(C3, "C₃", RES, 16, 18), p2(C4, "C₄", RES, -16, 18)] },
       { texto: "Con el compás, centro en $C_1$ se traza el arco $CA$; en $C_2$, el arco $AD$; en $C_3$, el arco $DB$, y en $C_4$, el arco $BC$. Los cuatro arcos son tangentes entre sí y forman el óvalo.", items: [lin(arcoPts(C1, Cc, Aa), C_1, false, 3.8), lin(arcoPts(C2, Aa, Dd), C_1, false, 3.8), lin(arcoPts(C3, Dd, Bb), C_D, false, 3.8), lin(arcoPts(C4, Bb, Cc), C_D, false, 3.8)] },
     ],

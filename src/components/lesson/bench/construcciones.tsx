@@ -1,13 +1,13 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { AnimDesliza, type DatosDesliza } from "./escuadra-perpendicular";
 import { angDe, dist, enCirculo, type Pt } from "./geometry";
 import { Compas, poseCompas } from "./instruments";
 import { AMBAR, INK, type BenchBlock } from "./scenes";
 import { ArcoCompas, CompasEn, Lamina, TransportadorMarca, VERDE_RELLENO, AnguloDato, Dato, usePasoAnim } from "./scenes-construcciones";
 import { MSHEET, MV, Practica, ReglaTrazando, animParaleloEscuadra, lerp, tramo, type Def, type Est } from "./scenes-compas";
-import { CONSTRUCCIONES, etiqueta, fasesPractica, instrumentoAngulo, medirRepetido, type Construccion, type ConstruccionId, type Op } from "./construcciones-datos";
+import { CONSTRUCCIONES, etiqueta, fasesPractica, instrumentoAngulo, marcaAutomatica, medirRepetido, type Construccion, type ConstruccionId, type Op } from "./construcciones-datos";
 import { CompasSobreForma, FormaTrazo, type FormaFinal } from "./formas-finales";
 import { Seg } from "./scenes-proporcion";
 import { AUX, Circ, Dot, Poli } from "./scenes-teoria";
@@ -37,8 +37,9 @@ function Rotulo({ c, n, color = INK }: { c: Construccion; n: string; color?: str
   const dy = fijo ? fijo[1] : p[1] > 345 ? -8 : p[1] >= g[1] ? 18 : -9;
   return (
     <g>
-      <Dot p={p} color={color} r={3.2} />
-      <Punto p={p} nombre={etiqueta(n)} dx={dx} dy={dy} color={color} />
+      {c.soloRotulo?.includes(n) ? null : <Dot p={p} color={color} r={3.2} />}
+      {/* un rótulo de recta o de plano (α, t′…) es solo texto: sin el punto que dibuja Punto */}
+      <Punto p={p} nombre={etiqueta(n)} dx={dx} dy={dy} color={c.soloRotulo?.includes(n) ? "none" : color} />
     </g>
   );
 }
@@ -346,12 +347,12 @@ export function ConstruccionAnim({ block, id }: { block: BenchBlock; id: Constru
 
 type Meta = { op: Op; opIdx: number };
 
-function defDe(id: ConstruccionId): Def {
-  const c = C(id);
+/** `c`: la construcción (rehecha si ya se ha elegido algún punto libre); `alElegir` se llama al tocar un punto libre. */
+function defDe(id: ConstruccionId, c: Construccion = C(id), alElegir?: (n: string, p: Pt) => void): Def {
   const fases = fasesPractica(c);
   const meta: Meta[] = [];
   c.ops.forEach((o, i) => {
-    if (o.k === "marca" && o.sim) return;
+    if (marcaAutomatica(c, i)) return;
     if (o.k === "medir" && medirRepetido(c, i)) return;
     if (o.k === "medir" || o.k === "marca" || o.k === "recta" || o.k === "perp" || o.k === "angulo") meta.push({ op: o, opIdx: i });
     else if (o.k === "arco" || o.k === "circulo") meta.push({ op: o, opIdx: i }, { op: o, opIdx: i });
@@ -446,6 +447,14 @@ function defDe(id: ConstruccionId): Def {
       const half = Math.abs(a2 - a1) / 2;
       return { centro, base: (a1 + a2) / 2, signo: 1, rhoMin: -Math.min(half + 20, 178), rhoMax: Math.min(half + 20, 178), req: [-(half - 4), half - 4] };
     },
+    lugar: (est) => {
+      const o = faseActual(est);
+      return o?.k === "marca" && o.libre ? (c.libres?.[o.p]?.lugar ?? null) : null;
+    },
+    elegir: (est, p) => {
+      const o = faseActual(est);
+      if (o?.k === "marca" && o.libre) alElegir?.(o.p, p);
+    },
     cortes: (est) => {
       const o = faseActual(est);
       if (o?.k === "marca") return [pt(c, o.p)];
@@ -513,14 +522,10 @@ function defDe(id: ConstruccionId): Def {
   };
 }
 
-const cacheDefs = new Map<ConstruccionId, Def>();
-
 export function ConstruccionPractica({ block, id }: { block: BenchBlock; id: ConstruccionId }) {
-  let def = cacheDefs.get(id);
-  if (!def) {
-    def = defDe(id);
-    cacheDefs.set(id, def);
-  }
+  // Con puntos libres, la construcción se rehace a partir del punto que toca el alumno (el resto sigue igual).
+  const [c, setC] = useState<Construccion>(() => C(id));
+  const def = useMemo(() => defDe(id, c, (n, p) => setC((actual) => actual.libres?.[n]?.con(p) ?? actual)), [id, c]);
   return <Practica block={block} def={def} vista={vista} />;
 }
 

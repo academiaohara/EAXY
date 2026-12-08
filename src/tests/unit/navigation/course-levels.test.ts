@@ -26,7 +26,7 @@ describe("course levels", () => {
   it.each([
     ["Matemáticas 1º ESO", "1 ESO"],
     ["Física y Química 4º ESO", "4 ESO"],
-    ["Dibujo Técnico I 1º Bachillerato", "1 Bachillerato"],
+    ["Dibujo Técnico 1º Bachillerato", "1 Bachillerato"],
     ["Física 2º Bachillerato", "2 Bachillerato"],
   ])("normaliza el año de %s", (title, label) => {
     expect(formatCourseLevel(title)).toBe(label);

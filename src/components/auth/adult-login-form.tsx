@@ -119,7 +119,7 @@ export function AdultLoginForm() {
           href="/aprender"
           className="font-semibold text-ink underline-offset-4 hover:underline"
         >
-          usar Eaxy sin cuenta
+          usar illi sin cuenta
         </Link>
         .
       </p>

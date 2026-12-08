@@ -1,2 +1,2 @@
-/** Mote del tutor peludo en lecciones y panel de ayuda. */
-export const TUTOR_NICKNAME = "Bolín";
+/** Nombre del tutor en lecciones y panel de ayuda. */
+export const TUTOR_NICKNAME = "Illi";
