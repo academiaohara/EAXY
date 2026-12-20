@@ -153,7 +153,7 @@ export const DUDAS_E2E_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e2e-estadistica-tabla",
     setId: "e2e-estadistica",
-    index: 2,
+    index: 4,
     course: "2.º de ESO",
     sections: [
       {
@@ -222,7 +222,7 @@ export const DUDAS_E2E_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e2e-estadistica-dispersion",
     setId: "e2e-estadistica",
-    index: 3,
+    index: 5,
     course: "2.º de ESO",
     sections: [
       {
@@ -296,7 +296,7 @@ export const DUDAS_E2E_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e2e-estadistica-sectores",
     setId: "e2e-estadistica",
-    index: 4,
+    index: 7,
     course: "2.º de ESO",
     sections: [
       {
@@ -370,7 +370,7 @@ export const DUDAS_E2E_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e2e-estadistica-cuartiles",
     setId: "e2e-estadistica",
-    index: 5,
+    index: 8,
     course: "2.º de ESO",
     sections: [
       {
@@ -436,6 +436,242 @@ export const DUDAS_E2E_ESTADISTICA: ExerciseDoubts[] = [
             question: "¿Qué parte de los datos hay en la caja?",
             steps: [{ say: "Contamos: de Q1 a Q3 hay la mitad de los datos." }],
             result: { say: "La caja tiene el 50 % central." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-estadistica-gafas",
+    setId: "e2e-estadistica",
+    index: 2,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "est2-gaf-tabla",
+            question: "¿Para qué sirve la tabla?",
+            steps: [
+              { say: "Cruzamos dos datos de cada alumno: si es chico o chica y si lleva gafas o no." },
+              { say: "Comprobamos que en cada fila y cada columna las casillas suman el total." },
+            ],
+            result: { say: "Con unas casillas sabidas, sacamos las demás restando." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "est2-gaf-columna",
+            question: "¿Por qué 14 − 6?",
+            steps: [
+              { say: "Miramos la columna de gafas: suma 14 entre chicas y chicos." },
+              { say: "Quitamos las 6 chicas y nos quedan los chicos." },
+            ],
+            result: { say: "8 chicos llevan gafas." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "est2-gaf-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos las chicas sin gafas: 17 − 6 = 11." },
+              { say: "Sumamos la columna sin gafas: 11 + 5 = 16, y 16 + 14 = 30." },
+            ],
+            result: { say: "La tabla cuadra con los 30 alumnos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-estadistica-sectores-libro",
+    setId: "e2e-estadistica",
+    index: 3,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "est2-sec-total",
+            question: "¿Por qué necesito el total?",
+            steps: [
+              { say: "Repartimos el círculo entre todos los alumnos: necesitamos saber cuántos son." },
+            ],
+            result: { say: "Hay 36 alumnos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "est2-sec-360",
+            question: "¿Por qué 360?",
+            steps: [
+              { say: "Recordamos que una vuelta completa al círculo son 360 grados." },
+            ],
+            result: { say: "Cada alumno ocupa 10° del círculo." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "est2-sec-suma",
+            question: "¿Cómo compruebo los ángulos?",
+            steps: [
+              { say: "Sumamos: 70 + 80 + 90 + 120 = 360." },
+            ],
+            result: { say: "Los sectores llenan el círculo justo." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "est2-sec-cuarto",
+            question: "¿Por qué el 25 % es un ángulo recto?",
+            steps: [
+              { say: "Calculamos un cuarto de 360°: 90°." },
+            ],
+            result: { say: "Un cuarto del círculo es un ángulo recto." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-estadistica-desviacion-libro",
+    setId: "e2e-estadistica",
+    index: 6,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "est2-dml-media",
+            question: "¿Hay que ordenar para la media?",
+            steps: [
+              { say: "Sumamos los datos en cualquier orden: la suma no cambia." },
+            ],
+            result: { say: "Para la media no hace falta ordenar." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "est2-dml-mediana",
+            question: "¿Por qué la mediana es menor que la media?",
+            steps: [
+              { say: "Vemos que el 19 es muy grande: tira de la media hacia arriba." },
+              { say: "Para la mediana solo miramos el dato del centro, y no le afecta." },
+            ],
+            result: { say: "Un dato extremo mueve la media, pero no la mediana." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "est2-dml-signo",
+            question: "¿Por qué sin signo?",
+            steps: [
+              { say: "Sumamos las diferencias con signo: 8 − 12 = −4, 19 − 12 = +7… y nos da 0." },
+              { say: "Se compensan siempre; por eso tomamos las distancias, sin signo." },
+            ],
+            result: { say: "Queremos cuánto se alejan, no hacia qué lado." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "est2-dml-significa",
+            question: "¿Qué significa 2,86?",
+            steps: [
+              { say: "Interpretamos: en promedio, cada dato está a unas 2,86 unidades de la media." },
+            ],
+            result: { say: "Cuanto más pequeña, más agrupados están los datos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-estadistica-asimetria",
+    setId: "e2e-estadistica",
+    index: 9,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "est2-asi-suma",
+            question: "¿Cómo sale 75?",
+            steps: [
+              { say: "Sumamos por grupos: 1 + 2 + 3 + 4 + 6 = 16; cuatro ochos, 32; tres nueves, 27." },
+              { say: "Juntamos: 16 + 32 + 27 = 75." },
+            ],
+            result: { say: "La suma es 75." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "est2-asi-par",
+            question: "¿Por qué la media de dos?",
+            steps: [
+              { say: "Contamos: con 12 datos no hay uno solo en el centro, sino dos, el sexto y el séptimo." },
+              { say: "Tomamos el punto medio de los dos." },
+            ],
+            result: { say: "Aquí los dos son 8: la mediana es 8." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "est2-asi-simetrica",
+            question: "¿Y si fuera simétrica?",
+            steps: [
+              { say: "Imaginamos datos repartidos igual a los dos lados del centro." },
+              { say: "Entonces la media y la mediana nos saldrían iguales." },
+            ],
+            result: { say: "Si media y mediana coinciden, la distribución es más o menos simétrica." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "est2-asi-cola",
+            question: "¿Qué es la cola?",
+            steps: [
+              { say: "Dibujamos el diagrama de barras: los datos se amontonan a la derecha." },
+              { say: "Vemos a la izquierda unos pocos datos sueltos que se alargan: esa es la cola." },
+            ],
+            result: { say: "La media se va hacia el lado de la cola." },
           },
         ],
       },

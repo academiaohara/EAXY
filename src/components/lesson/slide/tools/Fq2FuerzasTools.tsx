@@ -236,7 +236,7 @@ export function RozamientoFq2Explorador({ block }: { block: ToolBlock }) {
         <Stat color={MANIM.muted} label="Fuerza normal N = m · g">{`${f1(r.N)} N`}</Stat>
         <Stat color={MANIM.red} label="Rozamiento máximo μ·N">{`${f1(r.max)} N`}</Stat>
         <Stat color={MANIM.red} label="Rozamiento actual">{`${f1(r.froz)} N`}</Stat>
-        <Stat color={MANIM.green} label="Fuerza neta · aceleración">{`${f1(r.neta)} N · ${f2(r.a)} m/s²`}</Stat>
+        <Stat color={MANIM.green} label="Fuerza neta; aceleración">{`${f1(r.neta)} N; ${f2(r.a)} m/s²`}</Stat>
       </Readout>
       <Note>El <b>rozamiento</b> es una fuerza de contacto que <b>se opone al movimiento</b> (o a que empiece) entre dos superficies. Depende de cómo son las superficies (el coeficiente <b>μ</b>) y de la fuerza con que se aprietan (la <b>normal N</b>; en un suelo horizontal N = m · g): <b>F_roz = μ · N</b>. Mientras la fuerza aplicada <b>no supera</b> el máximo, el rozamiento <b>la iguala</b> y el cuerpo no se mueve. Si la supera, se mueve y la <b>fuerza neta</b> es la diferencia. Es <b>útil</b> (frenar, andar, agarrar) y <b>perjudicial</b> (desgaste, pérdida de energía); se reduce con <b>lubricantes</b>. Los coeficientes son aproximados.</Note>
     </Frame>

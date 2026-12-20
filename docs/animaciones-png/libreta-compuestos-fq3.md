@@ -1,0 +1,11 @@
+# libreta-compuestos-fq3 — Física y Química 3.º ESO · 03 Elementos y compuestos químicos
+
+Estilo: **garabato de apuntes de estudiante en libreta** (referencia `docs/animaciones-png/referencia-libreta-garabato.png`; contornos negros ligeramente irregulares y naturales, coloreado mediante rayados imperfectos con lápices/bolígrafos de color, formas simples sin realismo ni 3D, sin textos/cifras/marcos/cuadrículas, fondo 100 % transparente incluyendo espacios vacíos interiores procesado con `--mode=ink`, sin parecer pegatina ni libro comercial). Ver detalles en `docs/animaciones-png/README.md`.
+
+Las 6 lecciones (`fq3-10` a `fq3-15`) usan `<Sketch>` mediante `src/components/lesson/notebook/fq3/tema3-sketches.tsx`. Además de los 3 encargos nuevos propios de esta carpeta (en estado `pendiente`, con reserva vectorial activa), el tema reutiliza tres dibujos ya disponibles en el repositorio: `atomo-fq3/sal-cristal.png`, `atomo-fq3/globo-helio.png` y `algebra-2eso/balanza-pesas.png`.
+
+| Archivo (`public/lesson/notebook/compuestos-fq3/…`) | Estado | Proporción | Generar a | Entregar a | Se ve a | Contenido | Notas de estilo |
+|---|---|---|---|---|---|---|---|
+| `gota-agua.png` | pendiente | 3 : 4 | 768 × 1024 | 192 × 256 | 28–38 px de alto | Una gota de agua sencilla cayendo, con contorno negro irregular y rayado suave en azul claro dejando zonas blancas transparentes. Sin texto. | Garabato de libreta minimalista, trazo negro natural, rayado diagonal azul claro sin degradados ni brillos 3D. |
+| `cable-cobre.png` | pendiente | 4 : 3 | 1024 × 768 | 280 × 210 | 42–54 px de ancho | Trozo corto de cable eléctrico curvado con funda exterior naranja/azul y dos o tres hilos de cobre pelados asomando por un extremo. Sin texto. | Contorno negro irregular, funda rayada en azul o naranja y filamentos de cobre rayados en ocre/ámbar; fondo transparente. |
+| `matraz-etiqueta.png` | pendiente | 3 : 4 | 768 × 1024 | 192 × 256 | 34–46 px de alto | Matraz Erlenmeyer escolar sencillo con algo de líquido azul claro en el fondo y una etiqueta rectangular lisa pegada al frente (completamente en blanco, sin letras ni fórmulas). | Contorno negro irregular, vidrio hueco transparente y líquido con rayado azul claro; etiqueta blanca vacía. |

@@ -2,63 +2,97 @@ import Link from "next/link";
 import { LogOutIcon } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { Button } from "@/components/ui/button";
-import { UniversityNav, type UniversityNavItem } from "@/components/university/university-nav";
-import { UNIVERSITY_SUBJECTS, universityHref } from "@/content/university/catalog";
+import { UNIVERSITY_NAV_ITEMS, UniversityNav } from "@/components/university/university-nav";
 import { signOut } from "@/lib/auth/adult-actions";
 import { getSessionUser } from "@/lib/auth/session";
-
-const NAV_ITEMS: UniversityNavItem[] = [
-  { key: "inicio", label: "Asignaturas", href: "/universidad" },
-  ...UNIVERSITY_SUBJECTS.map((subject) => ({
-    key: subject.slug,
-    label: subject.title,
-    href: universityHref(subject.slug),
-  })),
-];
+import { cn } from "@/lib/utils";
 
 /**
- * Marco de illi university: la misma cabecera blanca con menú en pastilla que School.
+ * Cabecera de illi university: en el Inicio va sobre el cielo rojo nocturno (`tone="dark"`);
+ * dentro de Mis asignaturas, Catálogo, Perfil y las asignaturas, oscura y maciza (`solid`) sobre el papel claro.
+ */
+export async function UniversityHeader({
+  tone = "light",
+  solid = false,
+}: {
+  tone?: "light" | "dark";
+  /** En las páginas interiores la barra oscura va maciza (con su propio cielo), no translúcida sobre la portada. */
+  solid?: boolean;
+}) {
+  const user = await getSessionUser();
+  const dark = tone === "dark";
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-30",
+        dark
+          ? solid
+            ? "bg-night-bar-university isolate border-b border-white/[0.06]"
+            : "border-b border-white/[0.07] bg-[#14040a]/70 backdrop-blur-xl"
+          : "border-b border-ink/[0.08] bg-[#f8f7f5]/85 backdrop-blur-xl",
+      )}
+    >
+      {solid ? <div className="ohara-stars pointer-events-none absolute inset-0 -z-10 opacity-40" aria-hidden /> : null}
+      <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-6 lg:px-8">
+        <BrandLogo className="justify-self-start" tone={tone} section="university" />
+        <UniversityNav items={UNIVERSITY_NAV_ITEMS} tone={tone} />
+        <div className="flex items-center justify-self-end gap-2">
+          {user ? (
+            <form action={signOut}>
+              <Button
+                type="submit"
+                variant="ghost"
+                size="sm"
+                className={dark ? "text-white/75 hover:bg-white/10 hover:text-white" : "text-ink-muted"}
+                aria-label="Cerrar sesión"
+              >
+                <LogOutIcon aria-hidden />
+                <span className="hidden sm:inline">Salir</span>
+              </Button>
+            </form>
+          ) : (
+            <>
+              <Button
+                variant="ghost"
+                size="sm"
+                className={dark ? "text-white/75 hover:bg-white/10 hover:text-white" : undefined}
+                nativeButton={false}
+                render={<Link href="/login" />}
+              >
+                Entrar
+              </Button>
+              <Button
+                size="sm"
+                nativeButton={false}
+                className={cn(
+                  "hidden rounded-full px-4 lg:inline-flex",
+                  dark ? "bg-white text-[#7a0020] hover:bg-[#ffe9e6]" : "bg-university text-white hover:bg-university/90",
+                )}
+                render={<Link href="/registro" />}
+              >
+                Crear cuenta
+              </Button>
+            </>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/**
+ * Marco interior de illi university: barra oscura como en el Inicio y fondo de papel claro.
  * Dentro de una libreta (lección o ejercicios) la cabecera se oculta, como en School.
  */
 export async function UniversityShell({ children }: { children: React.ReactNode }) {
-  const user = await getSessionUser();
-
   return (
     <div
-      className="campus-motion flex min-h-dvh flex-col bg-app-glow [&:has([data-testid=interactive-lesson-layout])_[data-app-chrome]]:hidden"
+      className="campus-motion bg-paper-wash-university flex min-h-dvh flex-col [&:has([data-testid=interactive-lesson-layout])_[data-app-chrome]]:hidden"
       data-testid="university-shell"
     >
       <div className="sticky top-0 z-30" data-app-chrome>
-        <header className="border-b border-border/80 bg-white/80 backdrop-blur-xl">
-          <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-6 lg:px-8">
-            <BrandLogo className="justify-self-start" section="university" />
-            <UniversityNav items={NAV_ITEMS} />
-            <div className="flex items-center justify-self-end gap-2">
-              {user ? (
-                <form action={signOut}>
-                  <Button type="submit" variant="ghost" size="sm" className="text-ink-muted" aria-label="Cerrar sesión">
-                    <LogOutIcon aria-hidden />
-                    <span className="hidden sm:inline">Salir</span>
-                  </Button>
-                </form>
-              ) : (
-                <>
-                  <Button variant="ghost" size="sm" nativeButton={false} render={<Link href="/login" />}>
-                    Entrar
-                  </Button>
-                  <Button
-                    size="sm"
-                    nativeButton={false}
-                    className="hidden rounded-full bg-university px-4 text-white hover:bg-university/90 lg:inline-flex"
-                    render={<Link href="/registro" />}
-                  >
-                    Crear cuenta
-                  </Button>
-                </>
-              )}
-            </div>
-          </div>
-        </header>
+        <UniversityHeader tone="dark" solid />
       </div>
       <main className="flex min-h-0 flex-1 flex-col">{children}</main>
     </div>

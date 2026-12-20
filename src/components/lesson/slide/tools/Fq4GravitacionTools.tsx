@@ -124,7 +124,7 @@ export function GravitacionFq4Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.yellow} label="Fuerza de atracción F">{`${cientifica(F, 2)} N`}</Stat>
         <Stat color={MANIM.purple} label="Frente a la pareja Tierra-Luna">{`× ${fin(F / base, (v) => (v >= 100 || v < 0.01 ? cientifica(v, 2) : f2(v)))}`}</Stat>
-        <Stat color={MANIM.blue} label="Masas">{`${cientifica(m1, 2)} kg · ${cientifica(m2, 2)} kg`}</Stat>
+        <Stat color={MANIM.blue} label="Masas">{`${cientifica(m1, 2)} kg; ${cientifica(m2, 2)} kg`}</Stat>
       </Readout>
       <Note>La <b>ley de gravitación universal</b> de Newton: dos cuerpos se atraen con una fuerza <b>F = G·m₁·m₂/d²</b>, con <b>G = 6,674·10⁻¹¹ N·m²/kg²</b>. Es <b>proporcional al producto de las masas</b> y <b>inversamente proporcional al cuadrado de la distancia</b>: al <b>duplicar d</b>, F se divide entre <b>4</b>. Las fuerzas son un <b>par acción-reacción</b>: iguales y opuestas, aunque las aceleraciones difieran por las masas. Solo es apreciable si alguna masa es muy grande (astros). Referencia: Tierra–Luna ≈ 2·10²⁰ N.</Note>
     </Frame>

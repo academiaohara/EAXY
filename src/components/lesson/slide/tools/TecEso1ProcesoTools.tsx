@@ -143,7 +143,7 @@ export function PresupuestoExplorador({ block }: { block: ToolBlock }) {
       controls={
         <>
           {MATERIALES.map((m, i) => (
-            <Slider key={m.n} label={`${m.n} · ${f2(m.p)} €/ud.`} value={s.cant[i] ?? 0} min={0} max={6} step={1} color={MANIM.blue} onChange={(v) => setS((x) => ({ ...x, cant: x.cant.map((c, j) => (j === i ? v : c)) }))} />
+            <Slider key={m.n} label={`${m.n}; ${f2(m.p)} €/ud.`} value={s.cant[i] ?? 0} min={0} max={6} step={1} color={MANIM.blue} onChange={(v) => setS((x) => ({ ...x, cant: x.cant.map((c, j) => (j === i ? v : c)) }))} />
           ))}
           <Slider label="Presupuesto disponible" value={s.tope} min={10} max={80} step={1} unit=" €" format={f0} color={MANIM.yellow} onChange={(tope) => setS((x) => ({ ...x, tope }))} />
           <Choice label="Imprevistos (+10 %)" items={[{ value: 0, label: "Sin imprevistos" }, { value: 1, label: "Con imprevistos" }]} value={s.imp ? 1 : 0} onChange={(v) => setS((x) => ({ ...x, imp: v === 1 }))} />

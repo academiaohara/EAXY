@@ -19,6 +19,7 @@ import {
 } from "./algebra";
 import { decimalNumber, plainRelation, texRelation } from "./format";
 
+import { hsub } from "./svg-sub";
 const BLUE = "#326baa";
 const GREEN = "#29816c";
 const PURPLE = "#8852a1";
@@ -109,7 +110,7 @@ function TriangleDrawing({
               fill={BLUE}
               fontSize="17"
             >
-              a²
+              {hsub("a²")}
             </text>
           )}
           {b * scale > 30 && (
@@ -121,7 +122,7 @@ function TriangleDrawing({
               fill={GREEN}
               fontSize="17"
             >
-              b²
+              {hsub("b²")}
             </text>
           )}
           <text
@@ -132,16 +133,16 @@ function TriangleDrawing({
             fill={PURPLE}
             fontSize="17"
           >
-            c²
+            {hsub("c²")}
           </text>
           <text x="75" y="366" textAnchor="middle" fill={BLUE} fontSize="20">
-            a² {plainRelation(shape.areaA)}
+            {hsub("a² ")}{plainRelation(shape.areaA)}
           </text>
           <text x="235" y="366" textAnchor="middle" fill={GREEN} fontSize="20">
-            b² {plainRelation(shape.areaB)}
+            {hsub("b² ")}{plainRelation(shape.areaB)}
           </text>
           <text x="395" y="366" textAnchor="middle" fill={PURPLE} fontSize="20">
-            c² {plainRelation(shape.areaC)}
+            {hsub("c² ")}{plainRelation(shape.areaC)}
           </text>
         </>
       )}
@@ -334,7 +335,7 @@ function AreaProof({ a, b }: { a: number; b: number }) {
           ))}
           {index === 0 ? (
             <text x="90" y="98" fill={PURPLE} textAnchor="middle" fontSize="21">
-              c²
+              {hsub("c²")}
             </text>
           ) : (
             <>
@@ -346,7 +347,7 @@ function AreaProof({ a, b }: { a: number; b: number }) {
                   textAnchor="middle"
                   fontSize="20"
                 >
-                  a²
+                  {hsub("a²")}
                 </text>
               )}
               {b * scale > 26 && (
@@ -357,7 +358,7 @@ function AreaProof({ a, b }: { a: number; b: number }) {
                   textAnchor="middle"
                   fontSize="20"
                 >
-                  b²
+                  {hsub("b²")}
                 </text>
               )}
             </>
@@ -366,7 +367,7 @@ function AreaProof({ a, b }: { a: number; b: number }) {
             lado a + b
           </text>
           <text x="90" y="207" textAnchor="middle" fill={INK} fontSize="18">
-            {index === 0 ? "Hueco: c²" : "Huecos: a² + b²"}
+            {hsub(index === 0 ? "Hueco: c²" : "Huecos: a² + b²")}
           </text>
         </g>
       ))}
@@ -417,7 +418,7 @@ export function PythagorasLesson() {
     <Notebook
       lessonId="pythagoras"
       title="El teorema de Pitágoras"
-      level="Geometría · ESO"
+      level="Geometría; ESO"
       pages={[
         "Tres lados, tres áreas",
         "Por qué se conserva el área",
@@ -430,7 +431,7 @@ export function PythagorasLesson() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="01 · Explora">
+              <PageHeading eyebrow="01; Explora">
                 Tres cuadrados, una igualdad
               </PageHeading>
               <div className="nb-columns">
@@ -469,7 +470,7 @@ export function PythagorasLesson() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="02 · Demuestra">
+              <PageHeading eyebrow="02; Demuestra">
                 Quita lo mismo de dos áreas iguales
               </PageHeading>
               <div className="nb-columns">
@@ -500,7 +501,7 @@ export function PythagorasLesson() {
                 <div>
                   <AreaProof a={state.a} b={state.b} />
                   <p className="nb-caption">
-                    Mismos cuatro triángulos · misma área exterior · misma área
+                    Mismos cuatro triángulos; misma área exterior; misma área
                     restante.
                   </p>
                   <Formula
@@ -513,7 +514,7 @@ export function PythagorasLesson() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="03 · Ejemplo desarrollado">
+              <PageHeading eyebrow="03; Ejemplo desarrollado">
                 La diagonal de un rectángulo
               </PageHeading>
               <div className="nb-columns">
@@ -564,7 +565,7 @@ export function PythagorasLesson() {
           );
         return (
           <>
-            <PageHeading eyebrow="04 · Construye y comprueba">
+            <PageHeading eyebrow="04; Construye y comprueba">
               Dos condiciones a la vez
             </PageHeading>
             <div className="nb-columns">

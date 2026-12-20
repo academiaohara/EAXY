@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -97,7 +97,7 @@ export default function S35SumaInfinita() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · mitades">¿Puede una suma infinita ser finita?</PageHeading>
+              <PageHeading eyebrow="Explicar; mitades">¿Puede una suma infinita ser finita?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">1/2 + 1/4 + 1/8 + 1/16 + …</p>
@@ -143,7 +143,7 @@ export default function S35SumaInfinita() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fórmula">La fórmula de la suma</PageHeading>
+              <PageHeading eyebrow="Explicar; fórmula">La fórmula de la suma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -168,7 +168,7 @@ export default function S35SumaInfinita() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sin suma">Cuándo no hay suma</PageHeading>
+              <PageHeading eyebrow="Explicar; sin suma">Cuándo no hay suma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -193,16 +193,14 @@ export default function S35SumaInfinita() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">6 + 2 + 2/3 + …</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">6 + 2 + 2/3 + …</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Cada arco suma un término más. Arrastra el <strong>marcador</strong> (de 0,5 en 0,5) hasta el número al que se acercan las sumas.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

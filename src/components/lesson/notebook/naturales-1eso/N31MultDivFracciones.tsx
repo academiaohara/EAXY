@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -122,7 +122,7 @@ export default function N31MultDivFracciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el cuadrado unidad">Una parte de una parte</PageHeading>
+              <PageHeading eyebrow="Explicar; el cuadrado unidad">Una parte de una parte</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">3/4 de 2/5</p>
@@ -155,7 +155,7 @@ export default function N31MultDivFracciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tachar factores">Simplificar antes de multiplicar</PageHeading>
+              <PageHeading eyebrow="Explicar; tachar factores">Simplificar antes de multiplicar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">4/8 · 3/4</p>
@@ -182,7 +182,7 @@ export default function N31MultDivFracciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la inversa">Dividir: cuántas veces cabe</PageHeading>
+              <PageHeading eyebrow="Explicar; la inversa">Dividir: cuántas veces cabe</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">¿Cuántos trozos de 3/20 caben en 3/4?</p>
@@ -219,7 +219,7 @@ export default function N31MultDivFracciones() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Un producto que valga 1/2</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Un producto que valga 1/2</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -227,9 +227,7 @@ export default function N31MultDivFracciones() {
                   cuyo producto valga 1/2.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

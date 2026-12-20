@@ -41,7 +41,7 @@ export default async function UniversityExamPage({ params }: Props) {
       value={{
         backHref: universityHref(subject.slug),
         backLabel: subject.title,
-        kicker: `${subject.title} · Simulacro de test`,
+        kicker: `${subject.title}; Simulacro de test`,
       }}
     >
       <ExamQuiz id={`uni-exam:${subject.slug}`} title="Simulacro de test" items={items} />

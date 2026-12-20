@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -166,7 +166,7 @@ export default function T02SumaRestaFracciones() {
           const sx = (k: number) => 60 + ((k + 5) / 14) * 360;
           return (
             <>
-              <PageHeading eyebrow="Explicar · trozos iguales y signos">Mismo denominador y signo</PageHeading>
+              <PageHeading eyebrow="Explicar; trozos iguales y signos">Mismo denominador y signo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -233,7 +233,7 @@ export default function T02SumaRestaFracciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · común denominador">Distinto denominador: el m.c.m.</PageHeading>
+              <PageHeading eyebrow="Explicar; común denominador">Distinto denominador: el m.c.m.</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Octavos y doceavos son trozos de distinto tamaño: no se pueden contar juntos.</p>
@@ -278,7 +278,7 @@ export default function T02SumaRestaFracciones() {
           const total = 137 / 60;
           return (
             <>
-              <PageHeading eyebrow="Explicar · el entero también se amplifica">Varios términos y un entero</PageHeading>
+              <PageHeading eyebrow="Explicar; el entero también se amplifica">Varios términos y un entero</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>La operación se recorre de izquierda a derecha, como saltos en la recta:</p>
@@ -311,7 +311,7 @@ export default function T02SumaRestaFracciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Saltos en la recta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Saltos en la recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -320,9 +320,7 @@ export default function T02SumaRestaFracciones() {
                 </p>
                 <Note tone="blue">Cada salto empieza donde acabó el anterior. Cada marca fina de la recta es 1/12.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

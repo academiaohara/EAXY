@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { Feedback } from "../derivadas-1bach/shared";
 import { RULE_VALUES, checkRegla } from "./complejos";
 import { es } from "./reales";
 
+import { hsub } from "../svg-sub";
 export { checkRegla };
 
 type State = { v: number; checked: boolean };
@@ -94,7 +95,7 @@ export default function R15PropiedadesLog() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · producto y cociente">Producto y cociente</PageHeading>
+              <PageHeading eyebrow="Explicar; producto y cociente">Producto y cociente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -110,11 +111,11 @@ export default function R15PropiedadesLog() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Potencias de 2 que se multiplican sumando exponentes">
                     <text x={240} y={120} textAnchor="middle" fontSize={26} fill={C.curve} fontFamily="Georgia, serif">
-                      2³ · 2⁴ = 2⁷
+                      {hsub("2³ · 2⁴ = 2⁷")}
                     </text>
                     {beat >= 0 && (
                       <text x={240} y={180} textAnchor="middle" fontSize={22} fill={C.point} fontFamily="Georgia, serif">
-                        log₂ 8 + log₂ 16 = log₂ 128
+                        {hsub("log₂ 8 + log₂ 16 = log₂ 128")}
                       </text>
                     )}
                     {beat >= 0 && (
@@ -131,7 +132,7 @@ export default function R15PropiedadesLog() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · exponentes">Potencia y raíz</PageHeading>
+              <PageHeading eyebrow="Explicar; exponentes">Potencia y raíz</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -147,7 +148,7 @@ export default function R15PropiedadesLog() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="El exponente baja multiplicando">
                     <text x={240} y={140} textAnchor="middle" fontSize={30} fill={C.curve} fontFamily="Georgia, serif">
-                      log x³
+                      {hsub("log x³")}
                     </text>
                     {beat >= 0 && (
                       <>
@@ -166,7 +167,7 @@ export default function R15PropiedadesLog() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · otra base">Cambio de base</PageHeading>
+              <PageHeading eyebrow="Explicar; otra base">Cambio de base</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -207,16 +208,14 @@ export default function R15PropiedadesLog() {
         const read = state.v * 2.5;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La regla de cálculo</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La regla de cálculo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Las dos reglas miden logaritmos. Desliza la de <strong>arriba</strong> para multiplicar <strong>4 · 2,5</strong>: su 2,5 tiene que señalar el resultado en la de abajo.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

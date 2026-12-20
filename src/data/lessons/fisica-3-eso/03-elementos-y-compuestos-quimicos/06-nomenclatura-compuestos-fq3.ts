@@ -22,7 +22,7 @@ export const nomenclaturaCompuestosFq3Lesson: InteractiveLesson = {
     slide("cov", "Compuestos covalentes", [
       { kind: "steps", items: [
         "Con dos **no metales** se usan **prefijos**: mono-, di-, tri-, tetra-… (el «mono» del primer elemento suele omitirse).",
-        "**CO**: monóxido de carbono · **CO₂**: dióxido de carbono · **SO₃**: trióxido de azufre.",
+        "**CO**: monóxido de carbono; **CO₂**: dióxido de carbono; **SO₃**: trióxido de azufre.",
         "Varios tienen **nombre común**: **H₂O** agua, **NH₃** amoniaco, **CH₄** metano.",
         "El **HCl** disuelto en agua es el **ácido clorhídrico**.",
       ] },

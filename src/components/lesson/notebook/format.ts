@@ -74,7 +74,7 @@ export function texRelation(value: number, digits = 2): string {
 /** «= 4» o «≈ 1,33» en texto plano (rótulos SVG). */
 export function plainRelation(value: number, digits = 2): string {
   const n = decimalNumber(value, digits);
-  return `${n.exact ? "=" : "≈"} ${n.plain}`;
+  return `${n.exact ? "=" : "≈"}\u00A0${n.plain}`;
 }
 
 /**
@@ -93,8 +93,8 @@ export function texRelationFine(value: number): string {
 export function plainRelationFine(value: number): string {
   if (value !== 0 && Number.isFinite(value) && Math.abs(value) < 1e-3) {
     const exact = Number(value.toPrecision(7)) === value;
-    return `${exact ? "=" : "≈"} ${formatCalculusNumber(value).plain}`;
+    return `${exact ? "=" : "≈"}\u00A0${formatCalculusNumber(value).plain}`;
   }
   const n = notebookNumber(value, 4);
-  return `${n.exact ? "=" : "≈"} ${n.plain}`;
+  return `${n.exact ? "=" : "≈"}\u00A0${n.plain}`;
 }

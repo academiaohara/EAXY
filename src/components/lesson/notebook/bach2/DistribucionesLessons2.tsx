@@ -27,7 +27,7 @@ export function Ds130Normal() {
       check={(s) => checkNoventaCinco(40 + 5 * s.lo, 100 + 5 * s.hi)}
       theory={[
         {
-          eyebrow: "Explicar · campana",
+          eyebrow: "Explicar; campana",
           title: "La campana de Gauss",
           say: "La normal N(μ, σ) tiene forma de campana simétrica alrededor de μ. σ dice lo ancha que es: más σ, más aplastada.",
           doubt: ["¿Dónde está el máximo?", "En x = μ, que es a la vez media, mediana y moda."],
@@ -39,7 +39,7 @@ export function Ds130Normal() {
           ),
         },
         {
-          eyebrow: "Explicar · regla",
+          eyebrow: "Explicar; regla",
           title: "Regla 68-95-99,7",
           say: "En cualquier normal, entre μ ± σ queda el 68,27 %; entre μ ± 2σ, el 95,45 %; entre μ ± 3σ, el 99,73 %.",
           doubt: ["¿N(100, 15) entre 85 y 115?", "Es μ ± σ: un 68,3 %."],
@@ -51,7 +51,7 @@ export function Ds130Normal() {
           ),
         },
         {
-          eyebrow: "Explicar · simetría",
+          eyebrow: "Explicar; simetría",
           title: "Usar la simetría",
           say: "Por simetría, P(X < μ − a) = P(X > μ + a), y cada mitad de la campana vale 0,5.",
           doubt: ["¿P(X > 130)?", "(1 − 0,9545)/2 ≈ 0,0228."],
@@ -101,7 +101,7 @@ export function Ds131Tipificacion() {
       check={(s) => checkTipificar(s.i)}
       theory={[
         {
-          eyebrow: "Explicar · tipificar",
+          eyebrow: "Explicar; tipificar",
           title: "Reducir toda normal a una",
           say: "Si X ~ N(μ, σ), la variable Z = (X − μ)/σ sigue N(0, 1). Así basta una sola tabla.",
           doubt: ["¿Qué mide z?", "Cuántas desviaciones típicas está x por encima o por debajo de μ."],
@@ -113,7 +113,7 @@ export function Ds131Tipificacion() {
           ),
         },
         {
-          eyebrow: "Explicar · tabla",
+          eyebrow: "Explicar; tabla",
           title: "Leer la tabla",
           say: "La tabla da P(Z ≤ z) para z ≥ 0: el área a la izquierda. Los demás casos salen por complementario y simetría.",
           doubt: ["¿P(Z > 1,25)?", "1 − 0,8944 = 0,1056."],
@@ -125,7 +125,7 @@ export function Ds131Tipificacion() {
           ),
         },
         {
-          eyebrow: "Explicar · negativos",
+          eyebrow: "Explicar; negativos",
           title: "Valores negativos",
           say: "P(Z ≤ −a) = P(Z ≥ a) = 1 − P(Z ≤ a). Por simetría no hacen falta valores negativos en la tabla.",
           doubt: ["¿P(Z ≤ −1)?", "1 − 0,8413 = 0,1587."],
@@ -172,7 +172,7 @@ export function Ds132Problemas() {
       check={(s) => checkUmbral(160 + 2 * s.i)}
       theory={[
         {
-          eyebrow: "Explicar · método",
+          eyebrow: "Explicar; método",
           title: "Método",
           say: "1) Identificar μ y σ. 2) Dibujar la campana y sombrear lo que se pide. 3) Tipificar. 4) Leer la tabla y ajustar con complementario o simetría.",
           doubt: ["¿Por qué dibujar?", "Para no equivocarse de cola."],
@@ -184,7 +184,7 @@ export function Ds132Problemas() {
           ),
         },
         {
-          eyebrow: "Explicar · intervalo",
+          eyebrow: "Explicar; intervalo",
           title: "Un intervalo",
           say: "P(162 < X < 178) con N(170, 8): z = ±1, así que 2 · 0,8413 − 1 = 0,6826.",
           doubt: ["¿Por qué 2 · Φ(1) − 1?", "Es Φ(1) − Φ(−1) = Φ(1) − (1 − Φ(1))."],
@@ -196,7 +196,7 @@ export function Ds132Problemas() {
           ),
         },
         {
-          eyebrow: "Explicar · al revés",
+          eyebrow: "Explicar; al revés",
           title: "Buscar z en la tabla",
           say: "A veces se da la probabilidad y se busca el valor: se lee la tabla al revés. P(Z ≤ z) = 0,975 da z = 1,96.",
           doubt: ["¿Y x?", "x = μ + zσ."],
@@ -259,7 +259,7 @@ export function Ds133Aproximacion() {
       check={(s) => checkCorreccion(s.i)}
       theory={[
         {
-          eyebrow: "Explicar · n grande",
+          eyebrow: "Explicar; n grande",
           title: "Cuando n es grande",
           say: "Si np ≥ 5 y n(1 − p) ≥ 5, B(n, p) se parece mucho a N(np, √(np(1 − p))).",
           doubt: ["¿B(100; 0,5)?", "μ = 50 y σ = √25 = 5."],
@@ -271,7 +271,7 @@ export function Ds133Aproximacion() {
           ),
         },
         {
-          eyebrow: "Explicar · corrección",
+          eyebrow: "Explicar; corrección",
           title: "Corrección de continuidad",
           say: "Cada barra k ocupa en la normal el intervalo [k − 0,5; k + 0,5]. Por eso P(X ≥ 60) se aproxima por P(Y ≥ 59,5).",
           doubt: ["¿Y P(X ≤ 60)?", "P(Y ≤ 60,5)."],
@@ -283,7 +283,7 @@ export function Ds133Aproximacion() {
           ),
         },
         {
-          eyebrow: "Explicar · calcular",
+          eyebrow: "Explicar; calcular",
           title: "Tipificar con corrección",
           say: "z = (59,5 − 50)/5 = 1,9, y P(Z ≥ 1,9) = 1 − 0,9713 = 0,0287.",
           doubt: ["¿Sin corrección?", "z = 2: saldría 0,0228, menos preciso."],
@@ -350,7 +350,7 @@ export function Ds134Proporcion() {
       check={(s) => checkTamano(100 + 50 * s.i)}
       theory={[
         {
-          eyebrow: "Explicar · intervalo",
+          eyebrow: "Explicar; intervalo",
           title: "De una muestra a la población",
           say: "Con una muestra de tamaño n y proporción p̂, la proporción de la población está, con una confianza dada, en p̂ ± E.",
           doubt: ["¿Qué es z?", "El valor crítico del nivel de confianza: 1,96 para el 95 %."],
@@ -362,7 +362,7 @@ export function Ds134Proporcion() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un ejemplo",
           say: "p̂ = 0,35 y n = 2000 al 95 %: E = 1,96 · √(0,35 · 0,65/2000) ≈ 0,021. Intervalo ≈ (0,329; 0,371).",
           doubt: ["¿Y al 99 %?", "z = 2,575: el intervalo se ensancha."],
@@ -374,7 +374,7 @@ export function Ds134Proporcion() {
           ),
         },
         {
-          eyebrow: "Explicar · tamaño",
+          eyebrow: "Explicar; tamaño",
           title: "El tamaño de la muestra",
           say: "Si se quiere un error menor que E, se despeja n. Sin información previa se toma p̂ = 0,5, el caso más desfavorable.",
           doubt: ["¿Por qué 0,5?", "p̂(1 − p̂) es máximo en 0,5: da el n más grande, el seguro."],
@@ -444,7 +444,7 @@ export function Ds135Media() {
       check={(s) => checkIntervaloMedia(s.l, 25 * (s.n + 1))}
       theory={[
         {
-          eyebrow: "Explicar · intervalo",
+          eyebrow: "Explicar; intervalo",
           title: "Estimar una media",
           say: "Con una muestra de tamaño n y media x̄, de una población con desviación σ, la media μ está con la confianza dada en x̄ ± E.",
           doubt: ["¿Por qué √n?", "La media muestral varía menos que cada dato: su desviación es σ/√n."],
@@ -456,7 +456,7 @@ export function Ds135Media() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un ejemplo",
           say: "x̄ = 100, σ = 15, n = 100 al 95 %: E = 1,96 · 15/10 = 2,94. Intervalo (97,06; 102,94).",
           doubt: ["¿Al 99 %?", "E = 2,575 · 1,5 ≈ 3,86."],
@@ -468,7 +468,7 @@ export function Ds135Media() {
           ),
         },
         {
-          eyebrow: "Explicar · equilibrio",
+          eyebrow: "Explicar; equilibrio",
           title: "Confianza, precisión y tamaño",
           say: "Más confianza ensancha el intervalo; más muestra lo estrecha. Para reducir el error a la mitad hace falta cuatro veces n.",
           doubt: ["¿Se puede tener 100 % de confianza?", "Solo con un intervalo infinito: no sirve de nada."],

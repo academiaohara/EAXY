@@ -1,12 +1,11 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, SetStateAction } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "../fq2/movimiento";
-import { Card, Link } from "./piezas";
+import { Badge, CadBackdrop, TPAL, TecDefs, TechRail, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { Board, Palette, Strip, repeat, run, validProgram, type Cmd, type World } from "./robot";
 
 /** Tecnología 1.º ESO · 07 Pensamiento computacional · 6. Repeticiones y bucles. */
@@ -41,11 +40,194 @@ export function checkLoop(body: readonly Cmd[], n: number) {
   return { ok: true, message: `Conseguido: un cuerpo de ${body.length} bloques repetido ${n} veces sube la escalera; escrito sin bucle serían ${body.length * n} bloques.` };
 }
 
-export default function L50Bucles() {
-  const [state, setState] = useNotebookState("tec1-50", INITIAL, validate);
+function L50Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const t = useLiveClock(true, 1.3);
+
+  if (page === 0) {
+    const iter = Math.floor(t * 1.4) % 6;
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; un patrón, n veces">Repetir en vez de copiar</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Para avanzar seis casillas se puede escribir «avanzar» seis veces.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Con un bucle basta «repetir 6 veces: avanzar». El robot hace lo mismo, pero el programa es más corto y, si hay que cambiar el número, se cambia en un solo sitio.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Seis bloques avanzar copiados frente a un bucle de seis repeticiones">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="COPIAR BLOQUES VS USAR UN BUCLE" />
+
+              {/* Copiando 6 veces */}
+              <rect x={24} y={44} width={432} height={96} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <Badge x={78} y={66} text="copiando" tone="neutral" w={82} />
+              <Strip program={["A", "A", "A", "A", "A", "A"]} x0={42} y0={92} highlight={iter} />
+              <Badge x={368} y={105} text="6 bloques iguales" tone="neutral" w={126} />
+
+              {/* Con un bucle */}
+              {beat >= 1 && (
+                <g>
+                  <rect x={24} y={156} width={432} height={138} rx={8} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.3} />
+                  <Badge x={92} y={178} text="con un bucle" tone="accent" w={106} />
+                  <path
+                    d="M42,198 L256,198 L256,222 L72,222 L72,262 L256,262 L256,278 L42,278 Z"
+                    fill={TPAL.accentSoft}
+                    stroke={TPAL.accent}
+                    strokeWidth={1.6}
+                    strokeLinejoin="round"
+                  />
+                  <text x={54} y={214} fontSize={12} fontWeight={700} fill={TPAL.accent}>
+                    repetir 6 veces:
+                  </text>
+                  <Strip program={["A"]} x0={82} y0={229} />
+                  <Badge x={364} y={228} text={`vuelta ${iter + 1} de 6`} tone="ok" w={128} />
+                  <text x={364} y={258} textAnchor="middle" fontSize={11} fill={TPAL.muted}>
+                    un solo bloque dentro
+                  </text>
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const stepWalk = Math.floor(t * 1.4) % 5;
+    const robotX = 58 + Math.min(3, stepWalk) * 52;
+    const spinDeg = q(t * 160);
+
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; mientras se cumpla">Repetir mientras</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>«Mientras no haya muro delante: avanzar» sirve para un pasillo de cualquier longitud: el robot comprueba la condición antes de cada vuelta.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Si dentro del bucle nada cambia la condición, el bucle no termina nunca: es un bucle infinito.</p>
+              <Note tone="blue">«Mientras no esté en la meta: girar» gira sin moverse de casilla para siempre.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Bucle mientras que termina y bucle infinito">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="BUCLE MIENTRAS QUE TERMINA VS INFINITO" />
+
+              {/* Bucle que termina en el muro */}
+              <rect x={24} y={44} width={432} height={116} rx={8} fill="#ffffff" stroke={TPAL.ok} strokeWidth={1.3} />
+              <Badge x={156} y={64} text="mientras no haya muro delante: avanzar" tone="ok" w={244} />
+              {[0, 1, 2, 3].map((k) => (
+                <rect key={k} x={42 + k * 52} y={82} width={46} height={36} fill="#f8fafc" stroke="#dbe5f2" />
+              ))}
+              <rect x={250} y={82} width={36} height={36} fill={TPAL.steelStroke} stroke={TPAL.ink} />
+              <circle cx={q(robotX)} cy={100} r={10} fill={TPAL.ok} stroke={TPAL.ink} strokeWidth={1.2} />
+              <polygon points={`${q(robotX + 12)},100 ${q(robotX + 3)},95 ${q(robotX + 3)},105`} fill="#ffffff" />
+              <Badge x={374} y={100} text={stepWalk >= 3 ? "termina en el muro" : "avanzando..."} tone="ok" w={128} />
+
+              {/* Bucle infinito */}
+              {beat >= 1 && (
+                <g>
+                  <rect x={24} y={176} width={432} height={122} rx={8} fill="#ffffff" stroke={TPAL.warn} strokeWidth={1.3} />
+                  <Badge x={156} y={196} text="mientras no esté en la meta: girar" tone="warn" w={236} />
+                  <rect x={68} y={218} width={42} height={42} fill="#f8fafc" stroke="#dbe5f2" />
+                  <g transform={`translate(89, 239) rotate(${spinDeg})`}>
+                    <rect x={-10} y={-10} width={20} height={20} rx={4} fill={TPAL.warn} stroke={TPAL.ink} strokeWidth={1.2} />
+                    <polygon points="12,0 3,-5 3,5" fill="#ffffff" />
+                  </g>
+                  <rect x={228} y={218} width={42} height={42} rx={5} fill={TPAL.okSoft} stroke={TPAL.ok} />
+                  <text x={249} y={243} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ok}>
+                    meta
+                  </text>
+                  <Badge x={368} y={240} text="no termina nunca" tone="warn" w={132} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkLoop(state.body, state.n) : null;
   const solved = result?.ok === true;
   const r = run(WORLD, repeat(state.body, state.n));
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Sube la escalera</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Escribe un cuerpo de hasta {MAX_BODY} bloques y elige cuántas veces se repite para que el robot suba la escalera hasta la meta.</p>
+          <p className="nb-caption">Añade bloques al cuerpo con los botones y mueve la escala de repeticiones.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: bucle para subir una escalera">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="PATRÓN DE ESCALERA · BUCLE DE HASTA 4 BLOQUES" />
+
+            <Board world={WORLD} gx={18} gy={40} s={34} result={r} color={solved ? TPAL.ok : TPAL.blueprint} pulse={t} />
+            <Palette
+              x={304}
+              y={38}
+              full={state.body.length >= MAX_BODY}
+              empty={state.body.length === 0}
+              onAdd={(c) => setState((s) => (s.body.length >= MAX_BODY ? s : { ...s, body: [...s.body, c], checked: false }))}
+              onUndo={() => setState((s) => ({ ...s, body: s.body.slice(0, -1), checked: false }))}
+            />
+
+            {/* Bloque C de repetición con cuerpo */}
+            <rect x={244} y={176} width={218} height={68} rx={8} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.6} />
+            <rect x={244} y={176} width={218} height={24} rx={7} fill={TPAL.accentSoft} />
+            <text x={256} y={192} fontSize={12} fontWeight={700} fill={TPAL.accent}>
+              {`repetir ${state.n} veces:`}
+            </text>
+            <Strip program={state.body} x0={256} y0={208} />
+
+            <TechRail
+              x0={148}
+              y={286}
+              width={218}
+              min={1}
+              max={MAX_N}
+              step={1}
+              value={state.n}
+              label="repeticiones"
+              unit=""
+              color={TPAL.accent}
+              onChange={(n) => setState((s) => (s.n === n ? s : { ...s, n, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L50Bucles() {
+  const [state, setState] = useNotebookState("tec1-50", INITIAL, validate);
+  const solved = state.checked && checkLoop(state.body, state.n).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -75,112 +257,8 @@ export default function L50Bucles() {
   ];
 
   return (
-    <Notebook lessonId="tec1-50" title="Repeticiones y bucles" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · un patrón, n veces">Repetir en vez de copiar</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Para avanzar seis casillas se puede escribir «avanzar» seis veces.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Con un bucle basta «repetir 6 veces: avanzar». El robot hace lo mismo, pero el programa es más corto y, si hay que cambiar el número, se cambia en un solo sitio.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Seis bloques avanzar copiados frente a un bucle de seis repeticiones">
-                    <text x={30} y={60} fontSize={12} fill={C.muted}>
-                      copiando
-                    </text>
-                    <Strip program={["A", "A", "A", "A", "A", "A"]} x0={30} y0={72} />
-                    {beat >= 1 && (
-                      <text x={30} y={170} fontSize={12} fill={C.muted}>
-                        con un bucle
-                      </text>
-                    )}
-                    {beat >= 1 && <rect x={30} y={182} width={240} height={50} rx={8} fill={`${C.point}14`} stroke={C.point} strokeWidth={1.6} />}
-                    {beat >= 1 && (
-                      <text x={44} y={212} fontSize={13} fill={C.point}>
-                        repetir 6 veces:
-                      </text>
-                    )}
-                    {beat >= 1 && <Strip program={["A"]} x0={180} y0={194} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · mientras se cumpla">Repetir mientras</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>«Mientras no haya muro delante: avanzar» sirve para un pasillo de cualquier longitud: el robot comprueba la condición antes de cada vuelta.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Si dentro del bucle nada cambia la condición, el bucle no termina nunca: es un bucle infinito.</p>
-                    <Note tone="blue">«Mientras no esté en la meta: girar» gira sin moverse de casilla para siempre.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Bucle mientras que termina y bucle infinito">
-                    <Card x={240} y={60} w={300} h={44} label="mientras no haya muro delante" sub="avanzar" color={C.tangent} />
-                    <Link x1={240} y1={82} x2={240} y2={112} color={C.tangent} />
-                    <Card x={240} y={130} w={160} h={32} label="termina en el muro" color={C.tangent} />
-                    {beat >= 1 && <Card x={240} y={210} w={300} h={44} label="mientras no esté en la meta" sub="girar" color={C.derivative} />}
-                    {beat >= 1 && <path d="M390,200 C430,200 430,236 390,236" fill="none" stroke={C.derivative} strokeWidth={1.6} />}
-                    {beat >= 1 && (
-                      <text x={240} y={268} textAnchor="middle" fontSize={12} fill={C.derivative}>
-                        no termina nunca
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Sube la escalera</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Escribe un cuerpo de hasta {MAX_BODY} bloques y elige cuántas veces se repite para que el robot suba la escalera hasta la meta.</p>
-                <p className="nb-caption">Añade bloques al cuerpo con los botones y mueve la escala de repeticiones.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: bucle para subir una escalera">
-                  <Board world={WORLD} gx={20} gy={14} s={36} result={r} color={solved ? C.tangent : C.curve} />
-                  <Palette
-                    x={300}
-                    y={24}
-                    full={state.body.length >= MAX_BODY}
-                    empty={state.body.length === 0}
-                    onAdd={(c) => setState((s) => (s.body.length >= MAX_BODY ? s : { ...s, body: [...s.body, c], checked: false }))}
-                    onUndo={() => setState((s) => ({ ...s, body: s.body.slice(0, -1), checked: false }))}
-                  />
-                  <rect x={260} y={164} width={210} height={50} rx={8} fill={`${C.point}14`} stroke={C.point} strokeWidth={1.6} />
-                  <text x={270} y={182} fontSize={12} fill={C.point}>
-                    {`repetir ${state.n} veces:`}
-                  </text>
-                  <Strip program={state.body} x0={270} y0={186} />
-                  <Scale x0={130} y={272} width={260} min={1} max={MAX_N} step={1} value={state.n} label="repeticiones" unit="" color={C.point} onChange={(n) => setState((s) => (s.n === n ? s : { ...s, n, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-50" title="Repeticiones y bucles" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L50Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

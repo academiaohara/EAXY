@@ -32,8 +32,10 @@ export async function InteractiveLessonPageBody({
   }
 
   const lesson = interactiveLessons[resolvedSlug as keyof typeof interactiveLessons];
+  // Lecciones en formato libreta (migradas o escritas ya en libreta, sin versión antigua).
+  const notebookTopic = notebookTopicForLesson(resolvedSlug);
 
-  if (!lesson) {
+  if (!lesson && !notebookTopic) {
     notFound();
   }
 
@@ -46,8 +48,6 @@ export async function InteractiveLessonPageBody({
     notFound();
   }
 
-  // Lecciones de Matemáticas ya migradas al formato libreta.
-  const notebookTopic = notebookTopicForLesson(resolvedSlug);
   if (notebookTopic && context) {
     return (
       <NotebookCourseProvider
@@ -61,6 +61,10 @@ export async function InteractiveLessonPageBody({
         <NotebookTopicView topic={notebookTopic} />
       </NotebookCourseProvider>
     );
+  }
+
+  if (!lesson) {
+    notFound();
   }
 
   const studentId = await getAuthenticatedUserIdOrNull();

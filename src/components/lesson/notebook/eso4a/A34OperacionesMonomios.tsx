@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 export type Op4Chip = { b: "(2x²)²" | "−6" | "−1" | "2" | "3" | "x" | "y"; gone: boolean };
 export type Op4State = {
   sign: 1 | -1;
@@ -293,7 +294,7 @@ export default function A34OperacionesMonomios() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · solo semejantes">Suma y resta: solo semejantes</PageHeading>
+              <PageHeading eyebrow="Explicar; solo semejantes">Suma y resta: solo semejantes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -313,21 +314,21 @@ export default function A34OperacionesMonomios() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Suma de monomios semejantes frente a suma indicada">
                     <rect x={54} y={38} width={104} height={46} rx={8} fill={`${C.curve}1c`} stroke={C.curve} strokeWidth={1.7} />
                     <text x={106} y={67} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.curve}>
-                      7x²
+                      {hsub("7x²")}
                     </text>
                     <text x={176} y={67} textAnchor="middle" fontSize={18} fill={C.ink}>
                       +
                     </text>
                     <rect x={194} y={38} width={104} height={46} rx={8} fill={`${C.curve}1c`} stroke={C.curve} strokeWidth={1.7} />
                     <text x={246} y={67} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.curve}>
-                      11x²
+                      {hsub("11x²")}
                     </text>
                     <text x={316} y={67} textAnchor="middle" fontSize={18} fill={C.ink}>
                       =
                     </text>
                     <rect x={334} y={38} width={96} height={46} rx={8} fill={`${C.tangent}20`} stroke={C.tangent} strokeWidth={1.9} />
                     <text x={382} y={67} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.tangent}>
-                      18x²
+                      {hsub("18x²")}
                     </text>
 
                     {beat >= 1 && (
@@ -343,7 +344,7 @@ export default function A34OperacionesMonomios() {
                       <g>
                         <rect x={54} y={210} width={376} height={64} rx={10} fill={`${INK.red}14`} stroke={INK.red} strokeWidth={1.8} />
                         <text x={242} y={238} textAnchor="middle" fontSize={16} fontWeight={700} fill={INK.red}>
-                          7x − 2x²  ≠  5x³
+                          {hsub("7x − 2x²  ≠  5x³")}
                         </text>
                         <text x={242} y={260} textAnchor="middle" fontSize={13} fill={C.muted}>
                           Distinta parte literal: queda indicada
@@ -360,7 +361,7 @@ export default function A34OperacionesMonomios() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar y elevar">Producto y potencia de un monomio</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar y elevar">Producto y potencia de un monomio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -378,7 +379,7 @@ export default function A34OperacionesMonomios() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Producto y potencia de monomios con suma y producto de exponentes">
                     <text x={52} y={40} fontSize={14} fill={C.curve}>
-                      Producto: (3x²) · (5xy)
+                      {hsub("Producto: (3x²) · (5xy)")}
                     </text>
                     <rect x={52} y={52} width={132} height={44} rx={8} fill={`${C.secant}1c`} stroke={C.secant} strokeWidth={1.6} />
                     <text x={118} y={79} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.secant}>
@@ -386,27 +387,27 @@ export default function A34OperacionesMonomios() {
                     </text>
                     <rect x={196} y={52} width={144} height={44} rx={8} fill={`${C.curve}1c`} stroke={C.curve} strokeWidth={1.6} />
                     <text x={268} y={79} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.curve}>
-                      x² · x · y = x³y
+                      {hsub("x² · x · y = x³y")}
                     </text>
                     <text x={394} y={79} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.tangent}>
-                      15x³y
+                      {hsub("15x³y")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <text x={52} y={134} fontSize={14} fill={C.point}>
-                          Potencia: (2x²)³
+                          {hsub("Potencia: (2x²)³")}
                         </text>
                         <rect x={52} y={146} width={128} height={44} rx={8} fill={`${C.secant}1c`} stroke={C.secant} strokeWidth={1.6} />
                         <text x={116} y={173} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.secant}>
-                          2³ = 8
+                          {hsub("2³ = 8")}
                         </text>
                         <rect x={192} y={146} width={148} height={44} rx={8} fill={`${C.point}1c`} stroke={C.point} strokeWidth={1.6} />
                         <text x={266} y={173} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.point}>
-                          (x²)³ = x²·³ = x⁶
+                          {hsub("(x²)³ = x²·³ = x⁶")}
                         </text>
                         <text x={394} y={173} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.tangent}>
-                          8x⁶
+                          {hsub("8x⁶")}
                         </text>
                       </g>
                     )}
@@ -415,10 +416,10 @@ export default function A34OperacionesMonomios() {
                       <g>
                         <rect x={52} y={220} width={376} height={58} rx={9} fill={`${C.tangent}16`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={240} y={246} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.tangent}>
-                          (√3 · x)² · (2x) = 3x² · 2x = 6x³
+                          {hsub("(√3 · x)² · (2x) = 3x² · 2x = 6x³")}
                         </text>
                         <text x={240} y={266} textAnchor="middle" fontSize={13} fill={C.muted}>
-                          La raíz cuadrada al cuadrado se simplifica: (√3)² = 3
+                          {hsub("La raíz cuadrada al cuadrado se simplifica: (√3)² = 3")}
                         </text>
                       </g>
                     )}
@@ -432,7 +433,7 @@ export default function A34OperacionesMonomios() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · restar exponentes">Cociente: puede no ser un monomio</PageHeading>
+              <PageHeading eyebrow="Explicar; restar exponentes">Cociente: puede no ser un monomio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -453,17 +454,17 @@ export default function A34OperacionesMonomios() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cocientes que dan monomio y cociente que deja letra en el denominador">
                     <rect x={54} y={38} width={372} height={54} rx={9} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.7} />
                     <text x={240} y={71} textAnchor="middle" fontSize={17} fontWeight={600} fill={C.tangent}>
-                      (6x³) : (3x) = 2x²  (sí es monomio)
+                      {hsub("(6x³) : (3x) = 2x²  (sí es monomio)")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <rect x={54} y={118} width={372} height={66} rx={9} fill={`${C.curve}16`} stroke={C.curve} strokeWidth={1.7} />
                         <text x={240} y={146} textAnchor="middle" fontSize={15} fill={C.curve}>
-                          Con A = 5x², B = 4x, C = −2x²:
+                          {hsub("Con A = 5x², B = 4x, C = −2x²:")}
                         </text>
                         <text x={240} y={170} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.ink}>
-                          (A · B) : C = (20x³) : (−2x²) = −10x
+                          {hsub("(A · B) : C = (20x³) : (−2x²) = −10x")}
                         </text>
                       </g>
                     )}
@@ -472,7 +473,7 @@ export default function A34OperacionesMonomios() {
                       <g>
                         <rect x={54} y={214} width={372} height={66} rx={10} fill={`${INK.red}14`} stroke={INK.red} strokeWidth={1.8} />
                         <text x={240} y={244} textAnchor="middle" fontSize={17} fontWeight={700} fill={INK.red}>
-                          2x : x² = 2 / x  (NO es un monomio)
+                          {hsub("2x : x² = 2 / x  (NO es un monomio)")}
                         </text>
                         <text x={240} y={266} textAnchor="middle" fontSize={13} fill={C.muted}>
                           Queda x en el denominador (exponente negativo)
@@ -493,24 +494,22 @@ export default function A34OperacionesMonomios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Simplifica ((2x²)² · 3y) : (−6x³)</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Simplifica ((2x²)² · 3y) : (−6x³)</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
                   Pulsa <strong>(2x²)²</strong> para desarrollar la potencia, parte <strong>−6</strong> en <strong>−1 · 2 · 3</strong>, lleva el <strong>−1</strong> delante y empareja cada factor de abajo con uno igual de arriba.
                 </p>
                 <Note tone="blue">
-                  Signo: <strong>{state.sign === -1 ? "−" : "+"}</strong> · Arriba: {remNum.map((c) => c.b).join(" · ") || "1"} · Abajo: {remDen.map((c) => c.b).join(" · ") || "1"}
+                  Signo: <strong>{state.sign === -1 ? "−" : "+"}</strong>; Arriba: {remNum.map((c) => c.b).join(" · ") || "1"} · Abajo: {remDen.map((c) => c.b).join(" · ") || "1"}
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: desarrollar y simplificar ((2x²)² · 3y) entre (−6x³)">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: desarrollar y simplificar ((2x²)²; 3y) entre (−6x³)">
                   <text x={256} y={44} textAnchor="middle" fontSize={13} fill={C.muted} pointerEvents="none">
                     Pulsa potencias o compuestos para abrirlos; empareja factores iguales para tachar
                   </text>

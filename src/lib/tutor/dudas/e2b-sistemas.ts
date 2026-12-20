@@ -481,7 +481,7 @@ export const DUDAS_E2B_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e2b-sistemas-parametro",
     setId: "e2b-sistemas",
-    index: 4,
+    index: 6,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -598,7 +598,7 @@ export const DUDAS_E2B_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e2b-sistemas-homogeneo",
     setId: "e2b-sistemas",
-    index: 5,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -708,6 +708,173 @@ export const DUDAS_E2B_SISTEMAS: ExerciseDoubts[] = [
               { say: "Vemos que se cumplen para cualquier λ." },
             ],
             result: { say: "Las tres dan 0 = 0: hay infinitas soluciones, una recta que pasa por el origen." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-sistemas-cajero",
+    setId: "e2b-sistemas",
+    index: 4,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sib2-cajero-1a",
+            question: "¿Cuántas ecuaciones?",
+            steps: [
+              { say: "Contamos las condiciones: número de billetes, dinero y la relación entre los de 10 y 50." },
+            ],
+            result: { say: "Tres ecuaciones." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sib2-cajero-2a",
+            question: "¿Cómo sale 2y + 7z?",
+            steps: [
+              { say: "Sustituimos x: 20z + 20y + 50z = 260, y dividimos entre 10." },
+            ],
+            result: { say: "2y + 7z = 26." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sib2-cajero-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos 40 + 120 + 100 = 260 € y 4 + 6 + 2 = 12 billetes." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-sistemas-test",
+    setId: "e2b-sistemas",
+    index: 5,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sib2-test-1a",
+            question: "¿Por qué 3a − f?",
+            steps: [
+              { say: "Sumamos 3 por cada acierto y restamos 1 por cada fallo." },
+            ],
+            result: { say: "136 puntos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sib2-test-2a",
+            question: "¿Por qué f = 2b?",
+            steps: [
+              { say: "Leemos: los blancos son la mitad de los fallos, así que los fallos son el doble." },
+            ],
+            result: { say: "f = 2b." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sib2-test-3a",
+            question: "¿Cómo sale 180 − 11b?",
+            steps: [
+              { say: "Multiplicamos 3(60 − 3b) = 180 − 9b y restamos 2b." },
+            ],
+            result: { say: "b = 4." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sib2-test-4a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos 3 · 48 − 8 = 136 y 48 + 8 + 4 = 60." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-sistemas-discutir",
+    setId: "e2b-sistemas",
+    index: 8,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sib2-discutir-1a",
+            question: "¿Por qué el determinante?",
+            steps: [
+              { say: "Buscamos los valores que hacen que la matriz pierda rango: son los que anulan el determinante." },
+            ],
+            result: { say: "(a − 1)²." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sib2-discutir-2a",
+            question: "¿Por qué determinado?",
+            steps: [
+              { say: "Aplicamos Rouché: rangos iguales al número de incógnitas." },
+            ],
+            result: { say: "Una única solución." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sib2-discutir-3a",
+            question: "¿Por qué la misma?",
+            steps: [
+              { say: "Sustituimos a = 1 en cada ecuación: queda x + y + z = 1." },
+            ],
+            result: { say: "Rango 1." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sib2-discutir-4a",
+            question: "¿Qué son dos parámetros?",
+            steps: [
+              { say: "Restamos rango e incógnitas: 3 − 1 = 2 incógnitas libres, por ejemplo y y z." },
+            ],
+            result: { say: "Un plano de soluciones." },
           },
         ],
       },

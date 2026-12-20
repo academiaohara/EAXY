@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -86,7 +86,7 @@ export default function A84SemejanzaTales() {
           const [[A, A2], [B, B2], [Cc, C2]] = RS;
           return (
             <>
-              <PageHeading eyebrow="Explicar · teorema de Tales">Paralelas que cortan a dos rectas</PageHeading>
+              <PageHeading eyebrow="Explicar; teorema de Tales">Paralelas que cortan a dos rectas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -155,7 +155,7 @@ export default function A84SemejanzaTales() {
           const E = lerp(TA, TC, 8 / 12);
           return (
             <>
-              <PageHeading eyebrow="Explicar · semejanza">Triángulos en posición de Tales</PageHeading>
+              <PageHeading eyebrow="Explicar; semejanza">Triángulos en posición de Tales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -207,7 +207,7 @@ export default function A84SemejanzaTales() {
           const ray = (t: number): P => [r2(2 + t * 2.4), r2(2 + t * 2.4)];
           return (
             <>
-              <PageHeading eyebrow="Explicar · una construcción">Partir un segmento en partes iguales</PageHeading>
+              <PageHeading eyebrow="Explicar; una construcción">Partir un segmento en partes iguales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Para partir AB en tres partes iguales sin medirlo:</p>
@@ -259,16 +259,14 @@ export default function A84SemejanzaTales() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Un lado de 12</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Un lado de 12</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   En el triángulo de lados AB = 12, AC = 15 y BC = 18, arrastra D por AB. DE es siempre paralela a BC. Déjala en <strong>DE = 12</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

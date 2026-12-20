@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -83,7 +83,7 @@ export default function R01RacionalesIrracionales() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · conjuntos numéricos">Los conjuntos que ya conoces</PageHeading>
+              <PageHeading eyebrow="Explicar; conjuntos numéricos">Los conjuntos que ya conoces</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Cada conjunto contiene al anterior.</p>
@@ -142,7 +142,7 @@ export default function R01RacionalesIrracionales() {
           const per = longDivision(12);
           return (
             <>
-              <PageHeading eyebrow="Explicar · el denominador decide">¿Decimal exacto o periódico?</PageHeading>
+              <PageHeading eyebrow="Explicar; el denominador decide">¿Decimal exacto o periódico?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Dos fracciones irreducibles:</p>
@@ -181,7 +181,7 @@ export default function R01RacionalesIrracionales() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fracción generatriz">De decimal a fracción, e irracionales</PageHeading>
+              <PageHeading eyebrow="Explicar; fracción generatriz">De decimal a fracción, e irracionales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x = 0,272727…</p>
@@ -226,16 +226,14 @@ export default function R01RacionalesIrracionales() {
           div.periodStart === null ? div.digits.join("") : `${div.digits.slice(0, div.periodStart).join("")}(${div.digits.slice(div.periodStart).join("")})`;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Un decimal exacto</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Un decimal exacto</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Toca las fichas de abajo para <strong>añadir</strong> primos al denominador y las de arriba para <strong>quitarlos</strong>. Consigue un b entre <strong>30 y 50</strong> con 1/b exacto.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

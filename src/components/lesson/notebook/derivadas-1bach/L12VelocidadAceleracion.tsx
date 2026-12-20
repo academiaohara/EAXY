@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { useTween } from "../tween";
@@ -128,7 +128,7 @@ export default function L12VelocidadAceleracion() {
             vt = v(t);
           return (
             <>
-              <PageHeading eyebrow="Explicar · la derivada en movimiento">
+              <PageHeading eyebrow="Explicar; la derivada en movimiento">
                 La velocidad es una pendiente
               </PageHeading>
               <div className="nb-columns">
@@ -177,7 +177,7 @@ export default function L12VelocidadAceleracion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Reglas · derivar dos veces">Posición, velocidad y aceleración</PageHeading>
+              <PageHeading eyebrow="Reglas; derivar dos veces">Posición, velocidad y aceleración</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -213,7 +213,7 @@ export default function L12VelocidadAceleracion() {
           hs = h(s);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               ¿Cuándo baja a 20 m/s?
             </PageHeading>
             <div className="nb-columns">
@@ -224,9 +224,7 @@ export default function L12VelocidadAceleracion() {
                 </p>
                 <p className="nb-caption">P se mueve de 0,25 en 0,25 s.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((x) => ({ ...x, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((x) => ({ ...x, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -261,7 +259,7 @@ function BallSheet({ beat }: { beat: number }) {
   const Y = (m: number) => 270 - m * 3; // 3 px por metro
   return (
     <>
-      <PageHeading eyebrow="Interpretar · subir, pararse y bajar">El signo de la velocidad</PageHeading>
+      <PageHeading eyebrow="Interpretar; subir, pararse y bajar">El signo de la velocidad</PageHeading>
       <div className="nb-columns">
         <div>
           <table className="nb-table">

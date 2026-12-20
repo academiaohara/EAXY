@@ -1,11 +1,11 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "./movimiento";
+import { Agarre } from "../interactivos/Agarre";
 import { Arrow, Block } from "./fuerzas";
 
 /** Física y Química 2.º ESO · 07 Las fuerzas · 4. El rozamiento. */
@@ -13,7 +13,7 @@ import { Arrow, Block } from "./fuerzas";
 /** Rozamiento máximo del bloque sobre la mesa de madera. */
 export const MAX_FRICTION = 30;
 export const TARGET_NET = 15;
-const PXN = 3;
+const PXN = 2.3;
 
 type State = { push: number; checked: boolean };
 const INITIAL: State = { push: 10, checked: false };
@@ -36,18 +36,90 @@ export function checkPush(push: number) {
   return { ok: false, message: `Con ${push} N la resultante es ${push} − 30 = ${f.net} N; tiene que ser 15 N.` };
 }
 
-function Scene({ push, max = MAX_FRICTION, color }: { push: number; max?: number; color?: string }) {
+function Scene({ push, max = MAX_FRICTION, color, onPush }: { push: number; max?: number; color?: string; onPush?: (value: number) => void }) {
   const f = forces(push, max);
-  const bx = 250;
+  const bx = 256;
+  const moves = f.net > 0;
+  const pushX1 = bx - 42 - push * PXN;
+  const fricX2 = bx - f.friction * PXN;
+  const handle = 40 + push * 2;
+  const coil = Array.from({ length: 15 }, (_, i) =>
+    `L${handle + 12 + (i + 1) * (bx - 60 - handle) / 16} ${171 + (i % 2 ? 10 : -10)}`
+  ).join(" ");
   return (
     <g>
-      <rect x={40} y={200} width={400} height={14} fill={`${C.secant}33`} stroke={C.ink} />
-      <Block x={bx} y={200} />
-      {push > 0 && <Arrow x1={bx - 40 - push * PXN} y1={172} x2={bx - 40} y2={172} color={C.curve} label={`${push} N`} />}
-      {f.friction > 0 && <Arrow x1={bx} y1={206} x2={bx - f.friction * PXN} y2={206} color={C.derivative} label={`${f.friction} N`} />}
-      {f.net > 0 && <Arrow x1={bx} y1={110} x2={bx + f.net * PXN} y2={110} color={color ?? C.tangent} label={`resultante ${f.net} N`} />}
-      <text x={240} y={250} textAnchor="middle" fontSize={14} fill={f.net > 0 ? C.tangent : C.muted}>
-        {f.net > 0 ? "el bloque se mueve" : "el bloque sigue quieto"}
+      {/* Mesa de madera */}
+      <rect x={36} y={200} width={408} height={15} rx={3} fill="#ead7b7" stroke={C.ink} strokeWidth={1.5} />
+      <Block x={bx} y={200} w={84} h={58} label="bloque" />
+      {onPush && (
+        <g>
+          <path d={`M${handle + 9} 171 ${coil} L${bx - 44} 171`} fill="none" stroke="#516981" strokeWidth={2.2} strokeLinejoin="round" />
+          <rect x={bx - 48} y={153} width={6} height={36} rx={2} fill={C.ink} />
+          <Agarre x={handle} y={171} label={`Presión sobre el muelle, empuje de ${push} N`}
+            onMove={(x) => onPush((x - 40) / 2)} onStep={(d) => onPush(push + d * 5)}>
+            <rect x={-11} y={-23} width={22} height={46} rx={6} fill={C.curve} stroke={C.ink} strokeWidth={1.5} />
+            <path d="M-4 -9 L4 0 L-4 9" fill="none" stroke="white" strokeWidth={3} strokeLinecap="round" />
+          </Agarre>
+        </g>
+      )}
+
+      {/* Fuerza resultante arriba del bloque */}
+      {moves && (
+        <g>
+          <Arrow x1={bx} y1={86} x2={bx + f.net * PXN} y2={86} color={color ?? C.tangent} width={3.2} />
+          <text
+            x={bx + (f.net * PXN) / 2}
+            y={68}
+            textAnchor="middle"
+            fontSize={13}
+            fontWeight={700}
+            fill={color ?? C.tangent}
+            paintOrder="stroke"
+            stroke="#fffef7"
+            strokeWidth={4}
+          >
+            {`resultante: ${f.net} N`}
+          </text>
+        </g>
+      )}
+
+      {/* Fuerza de empuje: etiqueta siempre a la izquierda del bloque (x <= 204) */}
+      {push > 0 && (
+        <g>
+          {onPush && <path d={`M${bx - 42} 121 V171`} stroke={C.curve} strokeDasharray="3 3" />}
+          <Arrow x1={pushX1} y1={onPush ? 121 : 170} x2={bx - 42} y2={onPush ? 121 : 170} color={C.curve} width={3.2} />
+          <text
+            x={bx - 48}
+            y={onPush ? 104 : 144}
+            textAnchor="end"
+            fontSize={13}
+            fontWeight={700}
+            fill={C.curve}
+            paintOrder="stroke"
+            stroke="#fffef7"
+            strokeWidth={4}
+          >
+            {`empuje: ${push} N`}
+          </text>
+        </g>
+      )}
+
+      {/* Fuerza de rozamiento en el contacto y pastilla bajo la mesa */}
+      {f.friction > 0 && (
+        <g>
+          <Arrow x1={bx} y1={202} x2={fricX2} y2={202} color={C.derivative} width={3} />
+          <line x1={(bx + fricX2) / 2} y1={204} x2={(bx + fricX2) / 2} y2={224} stroke={`${C.derivative}88`} strokeDasharray="3 2" />
+          <rect x={Math.max(54, (bx + fricX2) / 2 - 66)} y={224} width={132} height={24} rx={6} fill="#fffef7" stroke={`${C.derivative}66`} />
+          <text x={Math.max(120, (bx + fricX2) / 2)} y={240} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.derivative}>
+            {`rozamiento: ${f.friction} N`}
+          </text>
+        </g>
+      )}
+
+      {/* Pastilla de estado superior */}
+      <rect x={118} y={14} width={244} height={28} rx={14} fill={moves ? "#e7f5ec" : "#fffef7"} stroke={moves ? C.tangent : C.muted} />
+      <text x={240} y={32} textAnchor="middle" fontSize={13} fontWeight={600} fill={moves ? C.tangent : C.muted}>
+        {moves ? `Se mueve → (resultante ${f.net} N)` : "Quieto (no vence el rozamiento)"}
       </text>
     </g>
   );
@@ -85,12 +157,12 @@ export default function L33Rozamiento() {
   ];
 
   return (
-    <Notebook lessonId="fq2-33" title="El rozamiento" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-33" title="El rozamiento" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · superficies que se enganchan">Qué es el rozamiento</PageHeading>
+              <PageHeading eyebrow="Explicar; superficies que se enganchan">Qué es el rozamiento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -102,14 +174,44 @@ export default function L33Rozamiento() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Rugosidades de dos superficies en contacto">
-                    <path d={`M60,150 ${Array.from({ length: 18 }, (_, i) => `L${70 + i * 20},${i % 2 ? 140 : 158}`).join(" ")} L420,150 V80 H60 z`} fill={`${C.secant}22`} stroke={C.ink} />
-                    <path d={`M60,170 ${Array.from({ length: 18 }, (_, i) => `L${70 + i * 20},${i % 2 ? 160 : 176}`).join(" ")} L420,170 V240 H60 z`} fill={`${C.muted}22`} stroke={C.ink} />
-                    {beat >= 1 && (
-                      <>
-                        <Arrow x1={240} y1={60} x2={330} y2={60} color={C.curve} label="movimiento" />
-                        <Arrow x1={240} y1={270} x2={150} y2={270} color={C.derivative} label="rozamiento" />
-                      </>
-                    )}
+                    {/* Mini esquema macro superior */}
+                    <rect x={144} y={84} width={192} height={10} rx={2} fill="#ead7b7" stroke={C.ink} strokeWidth={1.3} />
+                    <Block x={240} y={84} w={64} h={38} label="bloque" />
+                    {beat >= 1 && <Arrow x1={278} y1={65} x2={348} y2={65} color={C.curve} label="movimiento" labelSide="above" />}
+                    <circle cx={240} cy={84} r={12} fill="none" stroke={C.derivative} strokeWidth={1.4} strokeDasharray="3 2" />
+                    <path d="M228,88 L56,124 M252,88 L424,124" stroke={C.muted} strokeDasharray="4 4" strokeWidth={1.2} />
+
+                    {/* Recuadro de rugosidades */}
+                    <rect x={54} y={124} width={372} height={124} rx={12} fill="#fffef7" stroke={C.ink} strokeWidth={1.6} />
+                    <path
+                      d={`M72,182 ${Array.from({ length: 16 }, (_, i) => `L${82 + i * 21},${i % 2 ? 172 : 190}`).join(" ")} L408,182 V142 H72 z`}
+                      fill="#f4e3c6"
+                      stroke={C.ink}
+                      strokeWidth={1.4}
+                    />
+                    <path
+                      d={`M72,196 ${Array.from({ length: 16 }, (_, i) => `L${82 + i * 21},${i % 2 ? 186 : 204}`).join(" ")} L408,196 V236 H72 z`}
+                      fill="#dde5ef"
+                      stroke={C.ink}
+                      strokeWidth={1.4}
+                    />
+                    {/* Puntos de enganche entre rugosidades */}
+                    {[124, 208, 292, 355].map((px) => (
+                      <circle key={px} cx={px} cy={187} r={3} fill={C.derivative} />
+                    ))}
+
+                    <rect x={128} y={112} width={224} height={22} rx={11} fill="#fffef7" stroke={`${C.muted}88`} />
+                    <text x={240} y={127} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.muted}>
+                      vista ampliada de las rugosidades
+                    </text>
+                    <text x={92} y={158} fontSize={12} fontWeight={600} fill={C.ink}>
+                      superficie del bloque
+                    </text>
+                    <text x={92} y={226} fontSize={12} fontWeight={600} fill={C.ink}>
+                      superficie de la mesa (se enganchan)
+                    </text>
+
+                    {beat >= 1 && <Arrow x1={300} y1={274} x2={180} y2={274} color={C.derivative} label="rozamiento (se opone)" labelSide="below" width={3.2} />}
                   </svg>
                 </div>
               </div>
@@ -118,7 +220,7 @@ export default function L33Rozamiento() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un máximo">Empujar sin que se mueva</PageHeading>
+              <PageHeading eyebrow="Explicar; un máximo">Empujar sin que se mueva</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -140,22 +242,25 @@ export default function L33Rozamiento() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Empuja el bloque</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Empuja el bloque</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El rozamiento máximo entre el bloque y la mesa es de 30 N. Empuja para que la fuerza resultante sea de 15 N.</p>
-                <p className="nb-caption">Arrastra el punto de la escala de empuje.</p>
+                <p className="nb-caption">Empuja la pieza azul hacia el bloque para comprimir el muelle. Observa cuándo el rozamiento deja de compensar el empuje.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: empujar un bloque con rozamiento">
-                  <Scene push={state.push} color={solved ? C.tangent : C.secant} />
-                  <Scale x0={110} y={295} width={240} min={0} max={60} step={5} value={state.push} label="empuje" unit="N" color={C.curve} onChange={(push) => setState((s) => (s.push === push ? s : { push, checked: false }))} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: comprimir el muelle contra el bloque">
+                  <Scene push={state.push} color={solved ? C.tangent : C.secant} onPush={(value) => {
+                    const push = Math.max(0, Math.min(60, Math.round(value / 5) * 5));
+                    setState((s) => s.push === push ? s : { push, checked: false });
+                  }} />
+                  <text x={240} y={286} textAnchor="middle" fill={C.ink} fontSize={16}>
+                    {state.push} N − {forces(state.push).friction} N = {forces(state.push).net} N
+                  </text>
                 </svg>
               </div>
             </div>

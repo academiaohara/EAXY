@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -84,7 +84,7 @@ export default function A88SemejanzaHomotecia() {
           const Q2x = homo(O1, 2, Q);
           return (
             <>
-              <PageHeading eyebrow="Explicar · homotecia">Ampliar desde un punto</PageHeading>
+              <PageHeading eyebrow="Explicar; homotecia">Ampliar desde un punto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Para ampliar F al doble desde un punto O:</p>
@@ -131,7 +131,7 @@ export default function A88SemejanzaHomotecia() {
           const k05 = homo(O1, 0.5, Q);
           return (
             <>
-              <PageHeading eyebrow="Explicar · la razón k">Ampliar y reducir</PageHeading>
+              <PageHeading eyebrow="Explicar; la razón k">Ampliar y reducir</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">La razón k decide el tamaño de F′.</p>
@@ -179,7 +179,7 @@ export default function A88SemejanzaHomotecia() {
           const neg = homo(O2, -1, Q2);
           return (
             <>
-              <PageHeading eyebrow="Explicar · k negativa">Razón negativa</PageHeading>
+              <PageHeading eyebrow="Explicar; k negativa">Razón negativa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Con k negativa, cada vértice pasa al otro lado de O.</p>
@@ -222,16 +222,14 @@ export default function A88SemejanzaHomotecia() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El centro de la homotecia</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El centro de la homotecia</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   El triángulo morado F′ es el azul F ampliado con una homotecia. Arrastra O hasta el <strong>centro</strong> de esa homotecia.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

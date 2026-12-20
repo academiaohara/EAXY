@@ -83,7 +83,7 @@ function pantalla(scene: BenchSceneId, params?: { a?: number; b?: number }) {
   return { ...m, svg, tocar, arrastrar, fase, fijar, aviso, superada, sinSuperar };
 }
 
-describe("mesa de dibujo · pasos dentro de la diapositiva", { timeout: 30000 }, () => {
+describe("mesa de dibujo; pasos dentro de la diapositiva", { timeout: 30000 }, () => {
   it.each(escenas)("%s: recorre todos los pasos y enseña el texto de cada uno", (scene) => {
     const { siguiente } = montar(scene);
     for (let i = 0; i < BENCH_STEPS[scene]; i += 1) {
@@ -336,7 +336,7 @@ describe("explicaciones animadas y datos de las escenas", () => {
 
 /* ───────────── Tema 1: instrumentos (la construcción se da por hecha al llegar a la posición correcta) ───────────── */
 
-describe("práctica guiada · paralelas, perpendicular y transportador", () => {
+describe("práctica guiada; paralelas, perpendicular y transportador", () => {
   it("paralelas: soltando la escuadra con el borde sobre P se supera el ejercicio y se dibuja el trazo", () => {
     for (const a of [-10, 0, 12, 30]) {
       const t = montar("paralelas-escuadra-cartabon", { a, b: 70 });
@@ -464,7 +464,7 @@ describe("práctica guiada · paralelas, perpendicular y transportador", () => {
   });
 });
 
-describe("práctica guiada · mediatriz", () => {
+describe("práctica guiada; mediatriz", () => {
   const A: Pt = [210, 190];
   const B: Pt = [410, 190];
 
@@ -598,7 +598,7 @@ describe("práctica guiada · mediatriz", () => {
   });
 });
 
-describe("práctica guiada · bisectriz", () => {
+describe("práctica guiada; bisectriz", () => {
   const V: Pt = [170, 315];
   const alfa = 70;
   const signo = (c: Pt, otro: Pt, r: number) => {
@@ -678,7 +678,7 @@ describe("práctica guiada · bisectriz", () => {
   });
 });
 
-describe("práctica guiada · trasladar un ángulo con compás", () => {
+describe("práctica guiada; trasladar un ángulo con compás", () => {
   const V1: Pt = [110, 270];
   const V2: Pt = [380, 270];
   const alfa = 55;
@@ -755,7 +755,7 @@ describe("práctica guiada · trasladar un ángulo con compás", () => {
 
 /* ───────────── Tema 5: cada transformación es un único recorrido guiado ───────────── */
 
-describe("transformaciones · recorrido seguido, vértice a vértice y unión de los puntos", () => {
+describe("transformaciones; recorrido seguido, vértice a vértice y unión de los puntos", () => {
   /** La regla une sola A′B′, B′C′ y C′A′; no hay que tocar nada y el ejercicio acaba al terminar. */
   const unir = async (t: ReturnType<typeof pantalla>) => {
     expect(t.fase()).toBe("auto");
@@ -1025,7 +1025,7 @@ describe("transformaciones · recorrido seguido, vértice a vértice y unión de
 
 /* ───────────── Tema 3: proporcionalidad, equivalencia y semejanza ───────────── */
 
-describe("práctica guiada · proporcionalidad y equivalencia", () => {
+describe("práctica guiada; proporcionalidad y equivalencia", () => {
   describe("Thales: dividir un segmento", () => {
     const A: Pt = [110, 300];
     const B: Pt = [470, 300];
@@ -1248,7 +1248,7 @@ describe("práctica guiada · proporcionalidad y equivalencia", () => {
   });
 });
 
-describe("mesa de dibujo · triángulos y polígonos", () => {
+describe("mesa de dibujo; triángulos y polígonos", () => {
   const { LA, LB, LC, SEG_A, SEG_B, HO, HV, CC_O } = POLIGONOS_GEOM;
 
   describe("triángulo dados los tres lados", () => {
@@ -1357,7 +1357,7 @@ describe("mesa de dibujo · triángulos y polígonos", () => {
   });
 });
 
-describe("mesa de dibujo · cuadriláteros, elementos y estrellas", () => {
+describe("mesa de dibujo; cuadriláteros, elementos y estrellas", () => {
   const { RA, RC, RB, RD, SEG_LADO, AP, AQ, EO, PV } = POLIGONOS_GEOM_2;
   const th = (Math.acos(120 / 150) * 180) / Math.PI + 8;
 
@@ -1495,7 +1495,7 @@ describe("mesa de dibujo · cuadriláteros, elementos y estrellas", () => {
   });
 });
 
-describe("mesa de dibujo · tangencias y curvas técnicas", () => {
+describe("mesa de dibujo; tangencias y curvas técnicas", () => {
   const G = TANGENCIAS_GEOM;
 
   it("tangentes desde un punto: mediatriz de OP, circunferencia de diámetro OP y unión automática", async () => {
@@ -1671,7 +1671,7 @@ describe("mesa de dibujo · tangencias y curvas técnicas", () => {
   });
 });
 
-describe("mesa de dibujo · guía, «Tu turno» y construcciones auxiliares", () => {
+describe("mesa de dibujo; guía, «Tu turno» y construcciones auxiliares", () => {
   const G = TANGENCIAS_GEOM;
 
   it("en los ejercicios se indica qué hace el alumno en cada paso («Tu turno») y desaparece al terminar", () => {
@@ -1738,7 +1738,7 @@ describe("mesa de dibujo · guía, «Tu turno» y construcciones auxiliares", ()
   });
 });
 
-describe("mesa de dibujo · construcciones auxiliares con instrumentos", () => {
+describe("mesa de dibujo; construcciones auxiliares con instrumentos", () => {
   it("las paralelas se trazan con escuadra y cartabón (equivalencia, Thales y óvalo) y los puntos medios con la mediatriz (medianas)", () => {
     const a = montar("equivalencia-triangulos");
     expect(screen.queryByTestId("bench-paralelo-escuadra")).toBeNull();
@@ -1762,7 +1762,7 @@ describe("mesa de dibujo · construcciones auxiliares con instrumentos", () => {
   });
 });
 
-describe("mesa de dibujo · ángulos con escuadra y cartabón (figura 14 del libro)", () => {
+describe("mesa de dibujo; ángulos con escuadra y cartabón (figura 14 del libro)", () => {
   it("las seis posiciones marcan 15°/165°, 30°/150°, 45°/135°, 60°/120°, 75°/105° y 135°/45°", () => {
     const { siguiente } = montar("escuadra-cartabon-angulos");
     siguiente(3);
@@ -1790,7 +1790,7 @@ describe("mesa de dibujo · ángulos con escuadra y cartabón (figura 14 del lib
   });
 });
 
-describe("mesa de dibujo · trazados fundamentales (libro, tema 2, págs. 20-26)", () => {
+describe("mesa de dibujo; trazados fundamentales (libro, tema 2, págs. 20-26)", () => {
   const G = TRAZADOS_GEOM;
   const arco = (c: Pt, r: number, base: number, desde: number, hasta: number) => [enCirc(c, r, base + desde), enCirc(c, r, base + hasta)] as const;
 
@@ -2016,7 +2016,7 @@ describe("mesa de dibujo · trazados fundamentales (libro, tema 2, págs. 20-26)
   });
 });
 
-describe("mesa de dibujo · integración", () => {
+describe("mesa de dibujo; integración", () => {
   it("se monta desde una diapositiva (SlideBlockView)", () => {
     render(
       <LessonStepControlProvider>

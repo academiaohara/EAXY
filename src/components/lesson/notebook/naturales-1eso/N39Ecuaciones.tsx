@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -98,7 +98,7 @@ export default function N39Ecuaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ¿para qué valores?">Ecuación o identidad</PageHeading>
+              <PageHeading eyebrow="Explicar; ¿para qué valores?">Ecuación o identidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -145,7 +145,7 @@ export default function N39Ecuaciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · nombres">Las piezas de una ecuación</PageHeading>
+              <PageHeading eyebrow="Explicar; nombres">Las piezas de una ecuación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -212,7 +212,7 @@ export default function N39Ecuaciones() {
           const x = beat === 0 ? 3 : 4;
           return (
             <>
-              <PageHeading eyebrow="Explicar · equilibrar">La solución</PageHeading>
+              <PageHeading eyebrow="Explicar; equilibrar">La solución</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">3x + 2 = 14</p>
@@ -241,14 +241,12 @@ export default function N39Ecuaciones() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El peso de la caja</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El peso de la caja</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La balanza es 2x + 5 = 17. Arrastra P para cambiar lo que pesa cada caja hasta equilibrarla.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

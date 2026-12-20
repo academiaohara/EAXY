@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -142,7 +142,7 @@ export default function E21Combinadas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el orden">Prioridad</PageHeading>
+              <PageHeading eyebrow="Explicar; el orden">Prioridad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\dfrac{1}{2} + \dfrac{3}{4} \cdot \dfrac{2}{3}" />
@@ -168,7 +168,7 @@ export default function E21Combinadas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · antes lo de dentro">Con paréntesis</PageHeading>
+              <PageHeading eyebrow="Explicar; antes lo de dentro">Con paréntesis</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\left(\dfrac{1}{2} + \dfrac{1}{3}\right) \cdot \dfrac{6}{5}" />
@@ -195,7 +195,7 @@ export default function E21Combinadas() {
             w = 360;
           return (
             <>
-              <PageHeading eyebrow="Explicar · paréntesis y división">Con una división</PageHeading>
+              <PageHeading eyebrow="Explicar; paréntesis y división">Con una división</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\left(\dfrac{2}{3} - \dfrac{1}{6}\right) : \dfrac{1}{4}" />
@@ -254,7 +254,7 @@ export default function E21Combinadas() {
           });
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: dónde va el paréntesis</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: dónde va el paréntesis</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Coloca un paréntesis para que la expresión valga 4/5.</p>
@@ -263,9 +263,7 @@ export default function E21Combinadas() {
                   <button type="button" onClick={() => setState({ a: null, b: null, checked: false })}>
                     Quitar el paréntesis
                   </button>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

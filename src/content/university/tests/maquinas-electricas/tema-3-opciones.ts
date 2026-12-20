@@ -47,7 +47,7 @@ export const OPCIONES_TEMA_3: Record<string, OptionWhy> = {
   "t3-r2s": [
     "La rama magnetizante representa el flujo del entrehierro y las pérdidas en el hierro.",
     "Esa reactancia es del flujo de dispersión del estátor, no del rotor ni de la carga.",
-    "R1 es la resistencia de las bobinas del estátor.",
+    "R_1 es la resistencia de las bobinas del estátor.",
     null,
   ],
   "t3-arranque": [

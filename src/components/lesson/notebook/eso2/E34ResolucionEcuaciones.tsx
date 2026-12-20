@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -256,7 +256,7 @@ export default function E34ResolucionEcuaciones() {
           const [, , left, right] = steps[Math.min(beat, steps.length - 1)]!;
           return (
             <>
-              <PageHeading eyebrow={page === 0 ? "Explicar · ecuaciones equivalentes" : "Explicar · propiedad distributiva"}>
+              <PageHeading eyebrow={page === 0 ? "Explicar; ecuaciones equivalentes" : "Explicar; propiedad distributiva"}>
                 {page === 0 ? "Reducir y transponer" : "Con paréntesis"}
               </PageHeading>
               <div className="nb-columns">
@@ -296,7 +296,7 @@ export default function E34ResolucionEcuaciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuando desaparece la x">Infinitas soluciones y sin solución</PageHeading>
+              <PageHeading eyebrow="Explicar; cuando desaparece la x">Infinitas soluciones y sin solución</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -336,7 +336,7 @@ export default function E34ResolucionEcuaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Resuelve 3(x + 1) = x + 9</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Resuelve 3(x + 1) = x + 9</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -356,9 +356,7 @@ export default function E34ResolucionEcuaciones() {
                     Dividir ambos lados entre las x
                   </button>
                   <div style={{ display: "flex", gap: "0.5em", flexWrap: "wrap" }}>
-                    <button type="button" onClick={() => setState((s) => ({ ...s, checked: true, actionError: null }))}>
-                      Comprobar construcción
-                    </button>
+                    <CheckButton onClick={() => setState((s) => ({ ...s, checked: true, actionError: null }))} />
                     {state.history.length > 0 && (
                       <button
                         type="button"

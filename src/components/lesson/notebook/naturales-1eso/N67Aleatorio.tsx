@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -116,7 +116,7 @@ export default function N67Aleatorio() {
           const shown = beat === 0 ? [0, 4] : beat === 1 ? [0, 2, 4] : [0, 1, 2, 3, 4];
           return (
             <>
-              <PageHeading eyebrow="Explicar · de imposible a seguro">¿Qué es la probabilidad?</PageHeading>
+              <PageHeading eyebrow="Explicar; de imposible a seguro">¿Qué es la probabilidad?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -165,7 +165,7 @@ export default function N67Aleatorio() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · se puede predecir o no">Determinista o aleatorio</PageHeading>
+              <PageHeading eyebrow="Explicar; se puede predecir o no">Determinista o aleatorio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -207,7 +207,7 @@ export default function N67Aleatorio() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La escala</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La escala</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra cada suceso a su casilla de la escala.</p>
@@ -219,9 +219,7 @@ export default function N67Aleatorio() {
                   ))}
                 </ul>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

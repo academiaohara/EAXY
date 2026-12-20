@@ -28,7 +28,7 @@ export function AuthShell({ title, description, children }: AuthShellProps) {
         </div>
 
         <p className="font-brand text-sm italic tracking-wide text-white/45">
-          Matemáticas · Física · Tecnología · Dibujo técnico
+          Matemáticas; Física; Tecnología; Dibujo técnico
         </p>
       </section>
 

@@ -1,13 +1,15 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Scale } from "../fq2/movimiento";
 import { Arrow } from "../fq2/fuerzas";
 import { plainRelation } from "../format";
+import { CajaTallerSketch, HornoCalSketch } from "./tema5-sketches";
 
 /** Física y Química 1.º Bachillerato · 05 Cantidad de sustancia · 4. Estequiometría de partida. */
 
@@ -39,15 +41,22 @@ export function checkLimestone(g: number) {
   return { ok: false, message: `${g} g de caliza llevan 0,8 · ${g} ${plainRelation(pureMass(g))} g de CaCO₃ y dan ${plainRelation(cao)} g de CaO. ${cao < TARGET_CAO ? "Falta caliza." : "Sobra caliza."}` };
 }
 
-/** Horno con la masa de caliza como montón. */
+/** Horno con la masa de caliza (80 % pura y 20 % impurezas). */
 function Kiln({ x, y, level, color }: { x: number; y: number; level: number; color: string }) {
-  const h = Math.min(1, level) * 70;
+  const totalH = Math.min(1, level) * 84;
+  const pureH = totalH * PURITY;
+  const inertH = totalH - pureH;
   return (
     <g>
-      <path d={`M${x - 60},${y} L${x - 60},${y + 90} L${x + 60},${y + 90} L${x + 60},${y}`} fill="none" stroke={C.ink} strokeWidth={2} />
-      {level > 0 && <rect x={x - 56} y={y + 86 - h} width={112} height={h} fill={`${color}55`} stroke={color} />}
-      <text x={x} y={y + 112} textAnchor="middle" fontSize={12} fill={C.muted}>
-        horno
+      <path d={`M${x - 56},${y} L${x - 56},${y + 104} L${x + 56},${y + 104} L${x + 56},${y}`} fill="#fffef7" stroke={C.ink} strokeWidth={2.2} strokeLinejoin="round" />
+      {level > 0 && (
+        <g>
+          <rect x={x - 52} y={y + 100 - pureH} width={104} height={pureH} fill={`${color}55`} stroke={color} />
+          <rect x={x - 52} y={y + 100 - totalH} width={104} height={inertH} fill={`${C.muted}44`} stroke={C.muted} />
+        </g>
+      )}
+      <text x={x} y={y + 122} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.muted}>
+        80 % pura · 20 % ganga
       </text>
     </g>
   );
@@ -66,6 +75,8 @@ export default function L20Estequiometria() {
   const solved = result?.ok === true;
   const g = state.g;
   const cao = limeFrom(g);
+  const exactCao = Math.abs(cao - TARGET_CAO) < 1e-9;
+  const ratio = Math.min(1, cao / TARGET_CAO);
 
   const pages: NotebookPage[] = [
     {
@@ -95,12 +106,12 @@ export default function L20Estequiometria() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-20" title="Estequiometría de partida" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-20" title="Estequiometría de partida" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · proporción en moles">La ecuación ajustada</PageHeading>
+              <PageHeading eyebrow="Explicar; proporción en moles">La ecuación ajustada</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -113,33 +124,46 @@ export default function L20Estequiometria() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Descomposición del carbonato de calcio en óxido de calcio y dióxido de carbono">
-                    <text x={80} y={140} textAnchor="middle" fontSize={24} fill={C.ink}>
-                      CaCO₃
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <rect x={32} y={24} width={220} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={142} y={39} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      Conservación de la masa
                     </text>
-                    <Arrow x1={140} y1={132} x2={200} y2={132} color={C.derivative} />
-                    <text x={170} y={118} textAnchor="middle" fontSize={11} fill={C.muted}>
+                    <HornoCalSketch x={418} y={50} w={48} />
+
+                    <rect x={38} y={96} width={104} height={54} rx={10} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={90} y={130} textAnchor="middle" fontSize={22} fontWeight={700} fill={C.ink}>
+                      {hsub("CaCO₃")}
+                    </text>
+                    <Arrow x1={152} y1={124} x2={208} y2={124} color={C.derivative} />
+                    <text x={180} y={110} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.muted}>
                       calor
                     </text>
-                    <text x={270} y={140} textAnchor="middle" fontSize={24} fill={C.ink}>
+
+                    <rect x={216} y={96} width={86} height={54} rx={10} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={259} y={130} textAnchor="middle" fontSize={22} fontWeight={700} fill={C.ink}>
                       CaO
                     </text>
-                    <text x={320} y={140} textAnchor="middle" fontSize={24} fill={C.ink}>
+                    <text x={322} y={130} textAnchor="middle" fontSize={22} fontWeight={700} fill={C.ink}>
                       +
                     </text>
-                    <text x={385} y={140} textAnchor="middle" fontSize={24} fill={C.ink}>
-                      CO₂
+                    <rect x={342} y={96} width={96} height={54} rx={10} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={390} y={130} textAnchor="middle" fontSize={22} fontWeight={700} fill={C.ink}>
+                      {hsub("CO₂")}
                     </text>
+
                     {beat >= 1 &&
                       [
-                        { x: 80, a: "1 mol", b: "100 g" },
-                        { x: 270, a: "1 mol", b: "56 g" },
-                        { x: 385, a: "1 mol", b: "44 g" },
+                        { x: 90, a: "1 mol", b: "100 g" },
+                        { x: 259, a: "1 mol", b: "56 g" },
+                        { x: 390, a: "1 mol", b: "44 g" },
                       ].map((t) => (
                         <g key={t.x}>
-                          <text x={t.x} y={180} textAnchor="middle" fontSize={14} fill={C.derivative}>
+                          <rect x={t.x - 38} y={168} width={76} height={52} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                          <text x={t.x} y={189} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.derivative}>
                             {t.a}
                           </text>
-                          <text x={t.x} y={205} textAnchor="middle" fontSize={14} fill={C.curve}>
+                          <text x={t.x} y={209} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.curve}>
                             {t.b}
                           </text>
                         </g>
@@ -152,7 +176,7 @@ export default function L20Estequiometria() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el método">Reactivos impuros</PageHeading>
+              <PageHeading eyebrow="Explicar; el método">Reactivos impuros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -170,13 +194,17 @@ export default function L20Estequiometria() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cuatro pasos del cálculo estequiométrico con pureza">
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <CajaTallerSketch x={420} y={50} w={44} />
+
                     {METHOD.slice(0, beat + 1).map((st, i) => (
                       <g key={st.a}>
-                        <rect x={90} y={50 + i * 62} width={300} height={44} rx={10} fill={`${C.curve}18`} stroke={C.curve} />
-                        <text x={110} y={77 + i * 62} fontSize={14} fill={C.ink}>
+                        {i > 0 && <line x1={210} x2={210} y1={42 + (i - 1) * 60 + 42} y2={42 + i * 60} stroke={C.curve} strokeDasharray="3 3" />}
+                        <rect x={44} y={42 + i * 60} width={332} height={42} rx={10} fill="#fffef7" stroke={C.curve} strokeWidth={1.4} />
+                        <text x={64} y={68 + i * 60} fontSize={14} fontWeight={600} fill={C.ink}>
                           {st.a}
                         </text>
-                        <text x={370} y={77 + i * 62} textAnchor="end" fontSize={14} fill={C.derivative}>
+                        <text x={356} y={68 + i * 60} textAnchor="end" fontSize={14} fontWeight={700} fill={C.derivative}>
                           {st.b}
                         </text>
                       </g>
@@ -188,34 +216,55 @@ export default function L20Estequiometria() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Carga el horno de cal</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Carga el horno de cal</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Quieres obtener 56 g de cal viva, CaO, calentando una caliza que tiene un 80 % de CaCO₃. ¿Qué masa de caliza cargas? (Ca = 40, C = 12, O = 16)</p>
                 <p className="nb-caption">Arrastra el punto de la escala: debajo se ven la masa pura, los moles y la cal que sale.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: masa de caliza para obtener 56 gramos de cal viva">
-                  <Kiln x={130} y={40} level={g / G_MAX} color={solved ? C.tangent : C.point} />
-                  <text x={330} y={70} textAnchor="middle" fontSize={13} fill={C.ink}>
-                    {`CaCO₃ puro: 0,8 · ${g} ${plainRelation(pureMass(g))} g`}
+                  <rect x={14} y={10} width={204} height={240} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.3} />
+                  <HornoCalSketch x={46} y={38} w={38} />
+                  <text x={136} y={36} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
+                    {`${g} g de caliza`}
                   </text>
-                  <text x={330} y={100} textAnchor="middle" fontSize={13} fill={C.ink}>
-                    {`n ${plainRelation(molesCaCO3(g), 2)} mol`}
+                  <Kiln x={116} y={76} level={g / G_MAX} color={solved ? C.tangent : C.point} />
+
+                  <rect x={226} y={10} width={240} height={240} rx={12} fill="#faf6ec" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.5} />
+                  <text x={240} y={32} fontSize={11.5} fontWeight={600} fill={C.muted}>
+                    Estación estequiométrica
                   </text>
-                  <text x={330} y={140} textAnchor="middle" fontSize={16} fill={solved ? C.tangent : C.derivative}>
-                    {`CaO ${plainRelation(cao)} g`}
+
+                  {[
+                    { y: 42, label: "CaCO₃ puro (80 %)", val: `0,8 · ${g} ${plainRelation(pureMass(g))} g`, col: C.ink },
+                    { y: 92, label: "Moles que reaccionan", val: `n ${plainRelation(molesCaCO3(g), 2)} mol`, col: C.secant },
+                    { y: 142, label: "Cal viva obtenida (CaO)", val: `CaO ${plainRelation(cao)} g`, col: solved ? C.tangent : C.derivative },
+                  ].map((row) => (
+                    <g key={row.label}>
+                      <rect x={238} y={row.y} width={216} height={42} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                      <text x={250} y={row.y + 16} fontSize={10.5} fill={C.muted}>
+                        {row.label}
+                      </text>
+                      <text x={250} y={row.y + 34} fontSize={13} fontWeight={700} fill={row.col}>
+                        {hsub(row.val)}
+                      </text>
+                    </g>
+                  ))}
+
+                  <rect x={238} y={194} width={216} height={14} rx={7} fill="#fffef7" stroke="#d9d0be" />
+                  {ratio > 0 && (
+                    <rect x={238} y={194} width={ratio * 216} height={14} rx={7} fill={exactCao ? C.tangent : cao > TARGET_CAO ? C.curve : C.derivative} />
+                  )}
+                  <text x={346} y={230} textAnchor="middle" fontSize={11} fontWeight={600} fill={exactCao ? C.tangent : C.muted}>
+                    {exactCao ? "56 g de CaO exactos ✓" : "objetivo: 56 g de CaO"}
                   </text>
-                  <text x={330} y={165} textAnchor="middle" fontSize={11} fill={C.muted}>
-                    objetivo: 56 g
-                  </text>
-                  <Scale x0={150} y={250} width={220} min={0} max={G_MAX} step={G_STEP} value={g} label="caliza" unit="g" color={C.point} onChange={(v) => setState((s) => (s.g === v ? s : { g: v, checked: false }))} />
+
+                  <Scale x0={150} y={288} width={220} min={0} max={G_MAX} step={G_STEP} value={g} label="caliza" unit="g" color={C.point} onChange={(v) => setState((s) => (s.g === v ? s : { g: v, checked: false }))} />
                 </svg>
               </div>
             </div>

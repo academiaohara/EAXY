@@ -242,7 +242,7 @@ export function FormulaEmpiricaFb1Explorador({ block }: { block: ToolBlock }) {
         {emp && emp.pasos.map((p) => (
           <Stat key={p.el} color={MANIM.blue} label={`${p.el}: ${fmtEs(p.pct, 1)} % → ÷ ${p.masaAt} g/mol`}>{`${fmtEs(p.mol, 3)} mol → ÷ menor = ${fmtEs(p.razon, 2)} → ${p.entero}`}</Stat>
         ))}
-        <Stat color={MANIM.yellow} label="Fórmula empírica">{emp ? `${emp.formula}${emp.mult > 1 ? ` (se multiplicó por ${emp.mult})` : ""} · M = ${fmtEs(emp.masaEmpirica, 1)} g/mol` : "no se pudo obtener"}</Stat>
+        <Stat color={MANIM.yellow} label="Fórmula empírica">{emp ? `${emp.formula}${emp.mult > 1 ? ` (se multiplicó por ${emp.mult})` : ""}; M = ${fmtEs(emp.masaEmpirica, 1)} g/mol` : "no se pudo obtener"}</Stat>
         <Stat color={MANIM.green} label={`Con M = ${pr.M} g/mol: n = M/M_emp`}>{mol ? `${fmtEs(mol.n, 2)} → ${mol.formula ?? "no entero"}` : "—"}</Stat>
       </Readout>
       <Note>La <b>fórmula empírica</b> da la <b>proporción más sencilla</b> de átomos; la <b>molecular</b>, el número real de átomos de la molécula (múltiplo de la empírica). <b>Método</b>: <b>1)</b> toma 100 g de compuesto, de modo que cada % son gramos; <b>2)</b> pasa a <b>moles</b> (g / masa atómica); <b>3)</b> divide todos entre el <b>menor</b>; <b>4)</b> si salen decimales como 1,5 o 1,33, <b>multiplica</b> por 2 o por 3 para obtener enteros; <b>5)</b> con la <b>masa molar M</b>, calcula <b>n = M/M_empírica</b> y multiplica los subíndices. Ejemplo: C 40 %, H 6,7 %, O 53,3 % → 3,33 : 6,7 : 3,33 → 1 : 2 : 1 → empírica <b>CH₂O</b> (30 g/mol); con M = 180 → n = 6 → <b>C₆H₁₂O₆</b>. Hay compuestos distintos con la misma empírica (CH₂O: ácido acético y glucosa).</Note>
@@ -276,7 +276,7 @@ export function EstequiometriaPurezaFb1Explorador({ block }: { block: ToolBlock 
       <Readout>
         <Stat color={MANIM.orange} label={`Masa pura de ${bonita(rx.esp[o]!.f)}`}>{c ? `${fmtEs(c.masaPura, 2)} g (de ${s.g} g)` : "—"}</Stat>
         {c && c.tabla.map((e, k) => (
-          <Stat key={e.f} color={k === o ? MANIM.yellow : e.lado === "r" ? MANIM.blue : MANIM.green} label={`${e.lado === "r" ? "Reactivo" : "Producto"} ${bonita(e.f)} (coef. ${e.c})`}>{`${fmtEs(e.mol, 3)} mol · ${fmtEs(e.masa, 2)} g`}</Stat>
+          <Stat key={e.f} color={k === o ? MANIM.yellow : e.lado === "r" ? MANIM.blue : MANIM.green} label={`${e.lado === "r" ? "Reactivo" : "Producto"} ${bonita(e.f)} (coef. ${e.c})`}>{`${fmtEs(e.mol, 3)} mol; ${fmtEs(e.masa, 2)} g`}</Stat>
         ))}
       </Readout>
       <Note>Una <b>ecuación ajustada</b> indica la <b>proporción en moles</b> entre reactivos y productos (los coeficientes) y cumple la <b>ley de Lavoisier</b> (la masa total se conserva). <b>Método</b> para cualquier cálculo: <b>1)</b> ajusta la ecuación; <b>2)</b> si la muestra no es pura, calcula la <b>masa pura</b> = masa · pureza/100; <b>3)</b> pasa a <b>moles</b> (n = m/M); <b>4)</b> usa la <b>relación molar</b> (n_B = n_A · c_B/c_A); <b>5)</b> vuelve a <b>gramos</b> (m = n·M). En una muestra al 80 %, solo reacciona el 80 % de la masa. Las impurezas se suponen inertes.</Note>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -104,7 +104,7 @@ export default function G30SistemasInecuaciones() {
         if (page <= 1)
           return (
             <>
-              <PageHeading eyebrow={page === 0 ? "Explicar · semiplano" : "Explicar · el punto de prueba"}>{page === 0 ? "Una inecuación es un semiplano" : "Cómo se dibuja"}</PageHeading>
+              <PageHeading eyebrow={page === 0 ? "Explicar; semiplano" : "Explicar; el punto de prueba"}>{page === 0 ? "Una inecuación es un semiplano" : "Cómo se dibuja"}</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x + y ≤ 4</p>
@@ -152,7 +152,7 @@ export default function G30SistemasInecuaciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · zona común">Un sistema es una intersección</PageHeading>
+              <PageHeading eyebrow="Explicar; zona común">Un sistema es una intersección</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -197,7 +197,7 @@ export default function G30SistemasInecuaciones() {
         ];
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La región solución</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La región solución</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -205,9 +205,7 @@ export default function G30SistemasInecuaciones() {
                 </p>
                 <Formula tex="x + y \leq 4,\quad x - y \geq 1,\quad y \geq 0" />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

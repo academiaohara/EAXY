@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { Feedback, num } from "../derivadas-1bach/shared";
 import { Tap } from "../eso4a/probabilidad-dibujo";
 import { RATIOS, checkGeometrica, es, geo } from "./sucesiones";
 
+import { hsub } from "../svg-sub";
 export { checkGeometrica };
 
 type State = { a1: number; ri: number; checked: boolean };
@@ -41,7 +42,7 @@ function GeoBars({ terms, color, targets }: { terms: number[]; color: string; ta
             {es(v)}
           </text>
           <text x={bx(i + 1) + BW / 2} y={BASE + 16} textAnchor="middle" fontSize={11} fill={C.muted}>
-            {`a${"₁₂₃₄₅₆"[i]}`}
+            {hsub(`a${"₁₂₃₄₅₆"[i]}`)}
           </text>
         </g>
       ))}
@@ -97,7 +98,7 @@ export default function S33Geometricas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · razón">Multiplicar siempre por lo mismo</PageHeading>
+              <PageHeading eyebrow="Explicar; razón">Multiplicar siempre por lo mismo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una hucha: 1 € la primera semana y cada semana el doble.</p>
@@ -123,7 +124,7 @@ export default function S33Geometricas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fórmula">Término general</PageHeading>
+              <PageHeading eyebrow="Explicar; fórmula">Término general</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -148,7 +149,7 @@ export default function S33Geometricas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · comparar">Aritmética frente a geométrica</PageHeading>
+              <PageHeading eyebrow="Explicar; comparar">Aritmética frente a geométrica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -177,16 +178,14 @@ export default function S33Geometricas() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">a₂ = 6 y a₅ = 48</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">a₂ = 6 y a₅ = 48</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra la altura de <strong>a₁</strong> y toca la ficha de la <strong>razón</strong> hasta que a₂ y a₅ llenen sus moldes.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

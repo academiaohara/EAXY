@@ -165,7 +165,7 @@ export const DUDAS_E4E_SEMEJANZA: ExerciseDoubts[] = [
   {
     id: "e4e-semejanza-tales",
     setId: "e4e-semejanza",
-    index: 2,
+    index: 3,
     course: "4.º de ESO",
     sections: [
       {
@@ -240,7 +240,7 @@ export const DUDAS_E4E_SEMEJANZA: ExerciseDoubts[] = [
   {
     id: "e4e-semejanza-areas-volumenes",
     setId: "e4e-semejanza",
-    index: 3,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -329,7 +329,7 @@ export const DUDAS_E4E_SEMEJANZA: ExerciseDoubts[] = [
   {
     id: "e4e-semejanza-altura",
     setId: "e4e-semejanza",
-    index: 4,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -419,7 +419,7 @@ export const DUDAS_E4E_SEMEJANZA: ExerciseDoubts[] = [
   {
     id: "e4e-semejanza-mapa",
     setId: "e4e-semejanza",
-    index: 5,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -508,6 +508,230 @@ export const DUDAS_E4E_SEMEJANZA: ExerciseDoubts[] = [
               { say: "Dividimos.", tex: String.raw`500\,000 : 7\,000 \approx 71` },
             ],
             result: { say: "Unos 70 campos de fútbol." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-semejanza-foto",
+    setId: "e4e-semejanza",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sem4-foto-1a",
+            question: "¿Por qué 180 y no 1,80?",
+            steps: [
+              { say: "Pasamos todo a centímetros para comparar con la foto." },
+            ],
+            result: { say: "La escala es 1 : 20." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sem4-foto-2a",
+            question: "¿Por qué vale la misma escala?",
+            steps: [
+              { say: "Comprobamos que los dos están en la misma foto: se han reducido igual." },
+            ],
+            result: { say: "Iván mide 170 cm." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-semejanza-pozo",
+    setId: "e4e-semejanza",
+    index: 5,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sem4-pozo-1a",
+            question: "¿Por qué son semejantes?",
+            steps: [
+              { say: "Comprobamos que los dos tienen un ángulo recto y comparten el ángulo de la visual en el borde." },
+            ],
+            result: { say: "Dos ángulos iguales bastan." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sem4-pozo-2a",
+            question: "¿Qué lado va con cuál?",
+            steps: [
+              { say: "Emparejamos los lados verticales entre sí y los horizontales entre sí." },
+            ],
+            result: { say: "p con 1,6 y 1,5 con 0,6." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sem4-pozo-3a",
+            question: "¿Tiene sentido?",
+            steps: [
+              { say: "Comparamos: el triángulo del pozo es 2,5 veces el de fuera, porque 1,5 : 0,6 = 2,5." },
+            ],
+            result: { say: "1,6 · 2,5 = 4 m." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-semejanza-charco",
+    setId: "e4e-semejanza",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sem4-charco-1a",
+            question: "¿Por qué son iguales los ángulos?",
+            steps: [
+              { say: "Recordamos que en un espejo el rayo sale con el mismo ángulo con el que llega." },
+            ],
+            result: { say: "Triángulos semejantes." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sem4-charco-2a",
+            question: "¿Por qué 12 va con h?",
+            steps: [
+              { say: "Emparejamos los elementos del mismo triángulo: el árbol y su distancia al charco." },
+            ],
+            result: { say: "h/12 = 1,60/2,5." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sem4-charco-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos la razón: 12 : 2,5 = 4,8." },
+              { say: "Multiplicamos 1,60 · 4,8 = 7,68." },
+            ],
+            result: { say: "Coincide." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-semejanza-lampara",
+    setId: "e4e-semejanza",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sem4-lampara-1a",
+            question: "¿Por qué el cociente de distancias?",
+            steps: [
+              { say: "Vemos que los rayos salen de un punto: es una homotecia de centro la lámpara." },
+              { say: "Pasamos 1,8 m a 180 cm." },
+            ],
+            result: { say: "Razón 6." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sem4-lampara-2a",
+            question: "¿Y el área de la sombra?",
+            steps: [
+              { say: "Elevamos la razón al cuadrado para las áreas: 36 veces mayor." },
+            ],
+            result: { say: "8 100 cm²." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-semejanza-tronco",
+    setId: "e4e-semejanza",
+    index: 10,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sem4-tronco-1a",
+            question: "¿Por qué completar la pirámide?",
+            steps: [
+              { say: "Sabemos calcular el volumen de una pirámide, no el del tronco directamente: lo vemos como resta de dos." },
+            ],
+            result: { say: "Pirámide grande − pirámide pequeña." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sem4-tronco-2a",
+            question: "¿Cómo sale 180?",
+            steps: [
+              { say: "Quitamos el denominador: H = 2H − 180, y despejamos." },
+            ],
+            result: { say: "La pequeña mide 90 cm de alto." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sem4-tronco-3a",
+            question: "¿Por qué entre 3?",
+            steps: [
+              { say: "Aplicamos la fórmula de la pirámide: un tercio de base por altura." },
+            ],
+            result: { say: "864 000 y 108 000." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sem4-tronco-4a",
+            question: "¿Cómo paso a m³?",
+            steps: [
+              { say: "Dividimos entre un millón, porque un metro cúbico tiene un millón de centímetros cúbicos." },
+            ],
+            result: { say: "0,756 m³." },
           },
         ],
       },

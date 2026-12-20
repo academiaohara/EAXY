@@ -1,12 +1,23 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
+import { num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
+import {
+  Badge,
+  CadBackdrop,
+  IsoBlock,
+  q,
+  TecDefs,
+  TechRail,
+  TPAL,
+  useLiveClock,
+  useTecId,
+} from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 04 Estructuras · 6. Estructuras de edificios, puentes y torres. */
 
@@ -36,19 +47,26 @@ export function checkStay(deg: number) {
   return { ok: false, message: `A ${deg}° aguanta, pero la torre mide unos ${num(towerHeight(deg), 0)} m. Busca el ángulo más bajo que no pase de 200 kN.` };
 }
 
-/** Dibujo del reto: 3 px por metro, torre en x = 240. */
-const TX = 240;
-const DECK = 222;
-const PX = 3;
+/** Dibujo del reto: 2,8 px por metro, torre en x = 232. */
+const TX = 232;
+const DECK = 204;
+const PX = 2.8;
 const DIST = [20, 40, 60];
 
+const BRIDGES = [
+  { id: "beam", name: "De vigas", info: "Tablero recto apoyado sobre pilares: trabaja a flexión y compresión." },
+  { id: "arch", name: "De arco", info: "El arco comprime la piedra u hormigón llevando la carga a los estribos." },
+  { id: "susp", name: "Colgante", info: "Dos cables principales curvos sostienen péndolas verticales a tracción." },
+  { id: "stay", name: "Atirantado", info: "Tirantes rectos llevan el peso del tablero directamente a la torre." },
+] as const;
+
 export default function L29Puentes() {
+  const svgId = useTecId();
   const [state, setState] = useNotebookState("tec1-29", INITIAL, validate);
+  const [bridgeIdx, setBridgeIdx] = useState(0);
+
   const result = state.checked ? checkStay(state.deg) : null;
   const solved = result?.ok === true;
-  const t = tension(state.deg);
-  const tan = Math.tan(rad(state.deg));
-  const over = t > MAX_T;
 
   const pages: NotebookPage[] = [
     {
@@ -77,141 +95,310 @@ export default function L29Puentes() {
     },
   ];
 
+  const resetAll = () => {
+    setBridgeIdx(0);
+    setState(INITIAL);
+  };
+
   return (
-    <Notebook lessonId="tec1-29" title="Estructuras de edificios, puentes y torres" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · del tejado al terreno">Un edificio por dentro</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Cimentación, pilares y vigas forman el esqueleto. Los forjados son los suelos de cada planta.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>La cubierta protege de la lluvia y la nieve. Los muros cierran: algunos solo separan y otros también cargan.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Esqueleto de un edificio con cimentación, pilares, forjados y cubierta">
-                    <rect x={100} y={250} width={280} height={24} fill={`${C.muted}55`} stroke={C.ink} />
-                    {[120, 240, 360].map((x) => (
-                      <rect key={x} x={x - 6} y={90} width={12} height={160} fill={`${C.curve}44`} stroke={C.ink} />
-                    ))}
-                    {[90, 170].map((y) => (
-                      <rect key={y} x={100} y={y - 8} width={280} height={10} fill={`${C.secant}55`} stroke={C.ink} />
-                    ))}
-                    <text x={390} y={268} fontSize={12} fill={C.muted}>
-                      cimentación
+    <Notebook lessonId="tec1-29" title="Estructuras de edificios, puentes y torres" level="Tecnología; 1.º ESO" pages={pages} onReset={resetAll}>
+      {(page, beat) => (
+        <L29Body
+          svgId={svgId}
+          page={page}
+          beat={beat}
+          state={state}
+          setState={setState}
+          result={result}
+          solved={solved}
+          bridgeIdx={bridgeIdx}
+          setBridgeIdx={setBridgeIdx}
+        />
+      )}
+    </Notebook>
+  );
+}
+
+function L29Body({
+  svgId,
+  page,
+  beat,
+  state,
+  setState,
+  result,
+  solved,
+  bridgeIdx,
+  setBridgeIdx,
+}: {
+  svgId: string;
+  page: number;
+  beat: number;
+  state: State;
+  setState: (updater: State | ((prev: State) => State)) => void;
+  result: { ok: boolean; message: string } | null;
+  solved: boolean;
+  bridgeIdx: number;
+  setBridgeIdx: (v: number) => void;
+}) {
+  const clock = useLiveClock(page === 2, 1);
+
+  if (page === 0) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; del tejado al terreno">Un edificio por dentro</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Cimentación, pilares y vigas forman el esqueleto resistente. Los forjados son los suelos de cada planta.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>La cubierta protege de la lluvia y la nieve. Algunos muros solo separan; los muros de carga también sostienen.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Esqueleto 2.5D de un edificio con cimentación, pilares, forjados y cubierta">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Estructura de edificio" />
+
+              {/* Cimentación */}
+              <IsoBlock x={92} y={248} w={252} h={22} dx={8} dy={-5} frontFill={`url(#${svgId}-stone)`} topFill={TPAL.stoneLight} sideFill={TPAL.stoneDark} stroke={TPAL.stoneStroke} />
+              <Badge x={360} y={258} text="Cimentación" tone="neutral" anchor="start" />
+
+              {/* Pilares */}
+              {[106, 212, 318].map((x) => (
+                <rect key={x} x={x} y={102} width={14} height={146} fill={`url(#${svgId}-steel)`} stroke={TPAL.steelStroke} strokeWidth={1.2} />
+              ))}
+
+              {/* Forjados */}
+              {[102, 174].map((y) => (
+                <IsoBlock key={y} x={92} y={y} w={252} h={11} dx={8} dy={-5} frontFill={TPAL.blueprintSoft} topFill="#dbeafe" sideFill="#93c5fd" stroke={TPAL.blueprint} />
+              ))}
+              <Badge x={360} y={178} text="Forjado + vigas" tone="blue" anchor="start" />
+              <Badge x={360} y={136} text="Pilares" tone="neutral" anchor="start" />
+
+              {/* Cubierta */}
+              {beat >= 1 && (
+                <g pointerEvents="none">
+                  <polygon points="82,96 226,40 356,96" fill={TPAL.warnSoft} stroke={TPAL.warn} strokeWidth={1.8} strokeLinejoin="round" />
+                  <Badge x={360} y={76} text="Cubierta" tone="warn" anchor="start" />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const clamped = Math.min(bridgeIdx, beat >= 1 ? 3 : 1);
+    const active = BRIDGES[clamped]!;
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; viga, arco, colgante, atirantado">Cuatro maneras de cruzar un río</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>De vigas: el tablero trabaja a flexión sobre pilares. De arco: el arco empuja a compresión hacia los apoyos.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Colgante: dos cables parabólicos sujetan péndolas. Atirantado: tirantes rectos llevan la carga a la torre.</p>
+              <Note tone="blue">Cables a tracción; torres y pilas a compresión.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cuatro tipos de puentes: vigas, arco, colgante y atirantado">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Tipologías de puentes · pulsa uno" />
+
+              {BRIDGES.map((b, i) => {
+                const enabled = i < 2 || beat >= 1;
+                const isSel = clamped === i;
+                const x = 24 + (i % 2) * 222;
+                const y = 44 + Math.floor(i / 2) * 98;
+                return (
+                  <g
+                    key={b.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${b.name}: ${b.info}`}
+                    data-notebook-interactive="true"
+                    style={{ cursor: "pointer" }}
+                    opacity={enabled ? 1 : 0.35}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setBridgeIdx(i);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setBridgeIdx(i);
+                      }
+                    }}
+                  >
+                    <rect x={x} y={y} width={210} height={88} rx={8} fill="#ffffff" stroke={isSel ? TPAL.blueprint : TPAL.panelBorder} strokeWidth={isSel ? 1.9 : 1} />
+                    <text x={x + 12} y={y + 20} fontSize={11.5} fontWeight={700} fill={TPAL.blueprint}>
+                      {b.name}
                     </text>
-                    <text x={390} y={172} fontSize={12} fill={C.secant}>
-                      forjado
-                    </text>
-                    {beat >= 1 && <polygon points="90,82 240,30 390,82" fill={`${C.derivative}33`} stroke={C.ink} />}
-                    {beat >= 1 && (
-                      <text x={400} y={60} fontSize={12} fill={C.derivative}>
-                        cubierta
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · viga, arco, colgante, atirantado">Cuatro maneras de cruzar un río</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>De vigas: el tablero se apoya en pilares y trabaja a flexión. De arco: el arco empuja hacia los apoyos, a compresión.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Colgante: el tablero cuelga de dos grandes cables entre torres. Atirantado: cables rectos van de la torre al tablero.</p>
-                    <Note tone="blue">Cables a tracción, torres a compresión.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Puente de vigas, de arco, colgante y atirantado">
-                    <rect x={30} y={70} width={180} height={8} fill={C.secant} />
-                    {[50, 120, 190].map((x) => (
-                      <rect key={x} x={x - 4} y={78} width={8} height={50} fill={C.muted} />
-                    ))}
-                    <text x={120} y={148} textAnchor="middle" fontSize={12} fill={C.secant}>
-                      de vigas
-                    </text>
-                    <rect x={270} y={70} width={180} height={8} fill={C.curve} />
-                    <path d="M270,128 Q360,20 450,128" fill="none" stroke={C.curve} strokeWidth={5} />
-                    <text x={360} y={148} textAnchor="middle" fontSize={12} fill={C.curve}>
-                      de arco
-                    </text>
-                    {beat >= 1 && (
-                      <g>
-                        <rect x={30} y={240} width={180} height={8} fill={C.tangent} />
-                        <rect x={66} y={180} width={8} height={80} fill={C.muted} />
-                        <rect x={166} y={180} width={8} height={80} fill={C.muted} />
-                        <path d="M30,200 L70,182 Q120,240 170,182 L210,200" fill="none" stroke={C.tangent} strokeWidth={2} />
-                        {[95, 120, 145].map((x) => (
-                          <line key={x} x1={x} x2={x} y1={x === 120 ? 212 : 204} y2={240} stroke={C.tangent} />
+
+                    {b.id === "beam" && (
+                      <g pointerEvents="none">
+                        <rect x={x + 22} y={y + 40} width={166} height={7} fill={TPAL.warn} />
+                        {[42, 105, 168].map((px) => (
+                          <rect key={px} x={x + px - 4} y={y + 47} width={8} height={32} fill={TPAL.stoneMid} stroke={TPAL.stoneStroke} />
                         ))}
-                        <text x={120} y={280} textAnchor="middle" fontSize={12} fill={C.tangent}>
-                          colgante
-                        </text>
-                        <rect x={270} y={240} width={180} height={8} fill={C.point} />
-                        <rect x={356} y={170} width={8} height={90} fill={C.muted} />
-                        {[290, 320, 400, 430].map((x) => (
-                          <line key={x} x1={360} x2={x} y1={176} y2={240} stroke={C.point} />
-                        ))}
-                        <text x={360} y={280} textAnchor="middle" fontSize={12} fill={C.point}>
-                          atirantado
-                        </text>
                       </g>
                     )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Inclina los tirantes</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">En este puente atirantado cada tirante sostiene 100 kN de tablero y aguanta como mucho 200 kN. Elige la inclinación con la que la torre sale lo más baja posible sin que ningún tirante pase de su máximo.</p>
-                <p className="nb-caption">Arrastra el punto de la escala. El ángulo se mide desde el tablero.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: inclinación de los tirantes de un puente">
-                  <defs>
-                    <clipPath id="tec1-29-clip">
-                      <rect x={0} y={34} width={480} height={240} />
-                    </clipPath>
-                  </defs>
-                  <rect x={40} y={DECK} width={400} height={8} fill={`${C.muted}88`} stroke={C.ink} />
-                  <g clipPath="url(#tec1-29-clip)">
-                    <rect x={TX - 5} y={DECK - towerHeight(state.deg) * PX - 6} width={10} height={towerHeight(state.deg) * PX + 46} fill={`${C.muted}66`} stroke={C.ink} />
-                    {DIST.flatMap((d) => [-1, 1].map((side) => (
-                      <line key={`${d}-${side}`} x1={TX + side * d * PX} y1={DECK} x2={TX} y2={DECK - d * tan * PX} stroke={solved ? C.tangent : over ? C.derivative : C.curve} strokeWidth={2} />
-                    )))}
+                    {b.id === "arch" && (
+                      <g pointerEvents="none">
+                        <rect x={x + 22} y={y + 38} width={166} height={7} fill={TPAL.blueprint} />
+                        <path d={`M${x + 28},${y + 78} Q${x + 105},${y + 18} ${x + 182},${y + 78}`} fill="none" stroke={TPAL.blueprint} strokeWidth={5} />
+                      </g>
+                    )}
+                    {b.id === "susp" && (
+                      <g pointerEvents="none">
+                        <rect x={x + 22} y={y + 62} width={166} height={6} fill={TPAL.ok} />
+                        <rect x={x + 58} y={y + 26} width={7} height={52} fill={TPAL.stoneMid} />
+                        <rect x={x + 145} y={y + 26} width={7} height={52} fill={TPAL.stoneMid} />
+                        <path d={`M${x + 22},${y + 46} L${x + 61},${y + 26} Q${x + 105},${y + 64} ${x + 149},${y + 26} L${x + 188},${y + 46}`} fill="none" stroke={TPAL.ok} strokeWidth={1.8} />
+                      </g>
+                    )}
+                    {b.id === "stay" && (
+                      <g pointerEvents="none">
+                        <rect x={x + 22} y={y + 62} width={166} height={6} fill={TPAL.accent} />
+                        <rect x={x + 102} y={y + 24} width={7} height={54} fill={TPAL.stoneMid} />
+                        {[42, 70, 140, 168].map((sx) => (
+                          <line key={sx} x1={x + 105} x2={x + sx} y1={y + 28} y2={y + 62} stroke={TPAL.accent} strokeWidth={1.6} />
+                        ))}
+                      </g>
+                    )}
                   </g>
-                  <text x={460} y={24} textAnchor="end" fontSize={13} fill={over ? C.derivative : solved ? C.tangent : C.ink}>
-                    {`tensión ${plainRelation(t, 0)} kN · torre ${plainRelation(towerHeight(state.deg), 0)} m`}
-                  </text>
-                  <Scale x0={170} y={296} width={200} min={10} max={80} step={5} value={state.deg} label="inclinación" unit="°" color={C.point} onChange={(v) => setState((s) => (s.deg === v ? s : { deg: v, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
-    </Notebook>
+                );
+              })}
+
+              <rect x={24} y={248} width={432} height={46} rx={7} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.2} />
+              <text x={36} y={268} fontSize={11} fontWeight={700} fill={TPAL.blueprintDark}>
+                {`Puente ${active.name}`}
+              </text>
+              <text x={36} y={284} fontSize={10} fill={TPAL.ink}>
+                {active.info}
+              </text>
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  const t = tension(state.deg);
+  const tan = Math.tan(rad(state.deg));
+  const over = t > MAX_T;
+  const waveShift = q((clock * 20) % 44);
+  const th = towerHeight(state.deg);
+  const gaugePct = Math.min(1, t / 320);
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Inclina los tirantes</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">En este puente atirantado cada tirante sostiene 100 kN de tablero y aguanta como mucho 200 kN. Elige la inclinación con la que la torre sale lo más baja posible sin que ningún tirante pase de su máximo.</p>
+          <p className="nb-caption">Ajusta la inclinación de los tirantes en el riel. El ángulo se mide desde el tablero.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Puente atirantado con inclinación regulable y galga de tensión">
+            <TecDefs id={svgId} />
+            <CadBackdrop id={svgId} title="Puente atirantado · límite 200 kN por tirante" />
+
+            <defs>
+              <clipPath id={`${svgId}-clip`}>
+                <rect x={24} y={36} width={380} height={198} />
+              </clipPath>
+            </defs>
+
+            {/* Río bajo el tablero */}
+            <rect x={24} y={222} width={380} height={24} rx={4} fill={`url(#${svgId}-water)`} />
+            <path
+              d={`M${q(28 - waveShift)},233 Q${q(50 - waveShift)},228 ${q(72 - waveShift)},233 T${q(116 - waveShift)},233 T${q(160 - waveShift)},233 T${q(204 - waveShift)},233 T${q(248 - waveShift)},233 T${q(292 - waveShift)},233 T${q(336 - waveShift)},233 T${q(380 - waveShift)},233`}
+              fill="none"
+              stroke="#ffffff"
+              strokeOpacity={0.55}
+              strokeWidth={1.2}
+            />
+
+            {/* Tablero */}
+            <rect x={36} y={DECK} width={356} height={9} rx={2} fill={`url(#${svgId}-steel-dark)`} stroke={TPAL.ink} strokeWidth={1} />
+
+            {/* Torre y tirantes recortados al lienzo */}
+            <g clipPath={`url(#${svgId}-clip)`} pointerEvents="none">
+              <rect
+                x={TX - 5.5}
+                y={q(DECK - th * PX - 6)}
+                width={11}
+                height={q(th * PX + 46)}
+                fill={`url(#${svgId}-stone)`}
+                stroke={TPAL.stoneStroke}
+                strokeWidth={1.2}
+              />
+              {DIST.flatMap((d) =>
+                [-1, 1].map((side) => (
+                  <line
+                    key={`${d}-${side}`}
+                    x1={q(TX + side * d * PX)}
+                    y1={DECK}
+                    x2={TX}
+                    y2={q(DECK - d * tan * PX)}
+                    stroke={solved ? TPAL.ok : over ? TPAL.warn : TPAL.blueprint}
+                    strokeWidth={over ? 2.4 : 2}
+                  />
+                )),
+              )}
+            </g>
+
+            {/* Galga de tensión en kN */}
+            <rect x={414} y={56} width={44} height={168} rx={6} fill="#ffffff" stroke={TPAL.panelBorder} />
+            <rect
+              x={424}
+              y={q(214 - gaugePct * 144)}
+              width={24}
+              height={q(gaugePct * 144)}
+              rx={3}
+              fill={over ? TPAL.warn : TPAL.ok}
+            />
+            <line x1={416} x2={456} y1={q(214 - (MAX_T / 320) * 144)} y2={q(214 - (MAX_T / 320) * 144)} stroke={TPAL.warn} strokeWidth={1.6} strokeDasharray="3 2" />
+            <text x={436} y={236} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={over ? TPAL.warn : TPAL.ok}>
+              {`${plainRelation(t, 0)} kN`}
+            </text>
+
+            <Badge
+              x={456}
+              y={44}
+              text={`Tensión ${plainRelation(t, 0)} kN · Torre ${plainRelation(th, 0)} m`}
+              tone={over ? "warn" : solved ? "ok" : "blue"}
+              anchor="end"
+            />
+
+            <TechRail
+              x0={138}
+              y={284}
+              width={236}
+              min={10}
+              max={80}
+              step={5}
+              value={state.deg}
+              label="inclinación"
+              unit="°"
+              color={TPAL.accent}
+              onChange={(v) => setState((s) => (s.deg === v ? s : { deg: v, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
   );
 }

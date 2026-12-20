@@ -526,6 +526,41 @@
   background-repeat: no-repeat;
 }
 
+/* Barra superior oscura de las páginas interiores: el mismo cielo de la portada, en tira maciza. */
+@utility bg-night-bar {
+  background-color: var(--night);
+  background-image:
+    radial-gradient(36rem 8rem at 85% -60%, rgb(88 86 214 / 0.55), transparent 70%),
+    radial-gradient(28rem 8rem at 10% 160%, rgb(90 200 250 / 0.18), transparent 70%);
+}
+
+@utility bg-night-bar-university {
+  background-color: #14040a;
+  background-image:
+    radial-gradient(36rem 8rem at 85% -60%, rgb(224 41 26 / 0.45), transparent 70%),
+    radial-gradient(28rem 8rem at 10% 160%, rgb(122 0 32 / 0.5), transparent 70%);
+}
+
+/*
+ * Papel de las páginas interiores: tono cálido liso y, justo bajo la barra oscura, un velo de color muy suave
+ * que se desvanece hacia abajo (azul en School, coral en University).
+ */
+@utility bg-paper-wash {
+  background-color: #f7f7f4;
+  background-image:
+    radial-gradient(56rem 22rem at 18% -6rem, rgb(88 86 214 / 0.09), transparent 70%),
+    radial-gradient(44rem 20rem at 92% -4rem, rgb(90 200 250 / 0.11), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+@utility bg-paper-wash-university {
+  background-color: #f8f7f4;
+  background-image:
+    radial-gradient(56rem 22rem at 18% -6rem, rgb(255 122 92 / 0.1), transparent 70%),
+    radial-gradient(44rem 20rem at 92% -4rem, rgb(224 41 26 / 0.07), transparent 70%);
+  background-repeat: no-repeat;
+}
+
 @keyframes lesson-shake {
   0%,
   100% {
@@ -1603,6 +1638,8 @@
 .math-prose .katex {
   font-size: 1.04em;
   line-height: 1.15;
+  white-space: nowrap;
+  hyphens: none;
 }
 .math-prose .katex .mfrac {
   vertical-align: 0.04em;
@@ -1695,6 +1732,13 @@
 
 @utility bg-university-gradient {
   background-image: linear-gradient(120deg, #ff7a5c 0%, var(--university) 55%, #a3001f 100%);
+}
+
+@utility text-university-gradient {
+  background-image: linear-gradient(100deg, #ffd6cc 0%, #ff8a6a 45%, #ff5247 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @utility text-university-gradient-strong {

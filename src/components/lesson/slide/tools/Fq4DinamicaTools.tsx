@@ -157,7 +157,7 @@ export function RozamientoFq4Explorador({ block }: { block: ToolBlock }) {
         <Stat color={MANIM.blue} label="Normal N = m·g">{`${f1(r.N)} N`}</Stat>
         <Stat color={MANIM.orange} label="Rozamiento estático máximo μₑ·N">{`${f1(r.frMax)} N`}</Stat>
         <Stat color={r.desliza ? MANIM.red : MANIM.green} label="Estado">{r.desliza ? "El bloque se desliza" : "El bloque no se mueve"}</Stat>
-        <Stat color={MANIM.purple} label="Rozamiento actual · aceleración">{`${f1(r.fr)} N · ${f2(r.a)} m/s²`}</Stat>
+        <Stat color={MANIM.purple} label="Rozamiento actual; aceleración">{`${f1(r.fr)} N; ${f2(r.a)} m/s²`}</Stat>
       </Readout>
       <Note>La fuerza de <b>rozamiento</b> se opone al deslizamiento y es <b>proporcional a la normal</b>: <b>Fr = μ·N</b>. Si el cuerpo está <b>quieto</b>, el rozamiento <b>estático</b> iguala a la fuerza aplicada (Fr = F) hasta su máximo μₑ·N. Cuando se supera, el cuerpo se mueve y el rozamiento <b>cinético</b> (μ<sub>c</sub>·N, algo menor) es constante. No depende del área de contacto. En horizontal, N = m·g; la aceleración es a = (F − μ<sub>c</sub>·N)/m. Los valores de μ dependen de las superficies.</Note>
     </Frame>
@@ -204,9 +204,9 @@ export function PlanoInclinadoFq4Explorador({ block }: { block: ToolBlock }) {
         <text x={c[0] + n[0] * r.N * k - 14} y={c[1] + n[1] * r.N * k - 4} fill={MANIM.green} fontSize={12}>N</text>
       </Svg>
       <Readout>
-        <Stat color={MANIM.red} label="Peso · componentes Pₓ y P_y">{`${f1(r.P)} N · ${f1(r.px)} N y ${f1(r.py)} N`}</Stat>
+        <Stat color={MANIM.red} label="Peso; componentes Pₓ y P_y">{`${f1(r.P)} N; ${f1(r.px)} N y ${f1(r.py)} N`}</Stat>
         <Stat color={MANIM.green} label="Normal N = P_y">{`${f1(r.N)} N`}</Stat>
-        <Stat color={MANIM.orange} label="Rozamiento · estado">{`${f1(r.fr)} N · ${r.desliza ? "desliza" : "en reposo"}`}</Stat>
+        <Stat color={MANIM.orange} label="Rozamiento; estado">{`${f1(r.fr)} N; ${r.desliza ? "desliza" : "en reposo"}`}</Stat>
         <Stat color={MANIM.purple} label="Aceleración">{`${f2(r.a)} m/s²`}</Stat>
         <Stat color={MANIM.blue} label="Ángulo límite (tan α = μ)">{`${f1(r.anguloLimite)}°`}</Stat>
       </Readout>
@@ -266,7 +266,7 @@ export function PoleasFq4Explorador({ block }: { block: ToolBlock }) {
         )}
       </Svg>
       <Readout>
-        <Stat color={MANIM.orange} label="Aceleración del sistema">{`${fin(Math.abs(a), f2)} m/s²${esMesa ? (mesa.desliza ? "" : " (no se mueve)") : a === 0 ? " (equilibrio)" : a > 0 ? " · baja m₂" : " · baja m₁"}`}</Stat>
+        <Stat color={MANIM.orange} label="Aceleración del sistema">{`${fin(Math.abs(a), f2)} m/s²${esMesa ? (mesa.desliza ? "" : " (no se mueve)") : a === 0 ? " (equilibrio)" : a > 0 ? "; baja m₂" : "; baja m₁"}`}</Stat>
         <Stat color={MANIM.blue} label="Tensión de la cuerda">{`${fin(T, f1)} N`}</Stat>
         <Stat color={MANIM.purple} label="Pesos">{`m₁·g = ${f1(s.m1 * G)} N · m₂·g = ${f1(s.m2 * G)} N`}</Stat>
       </Readout>

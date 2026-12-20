@@ -1,12 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, SetStateAction } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
-import { Card, Link } from "./piezas";
+import { num } from "../fq2/movimiento";
+import { Badge, CadBackdrop, ForceArrow, IsoBlock, TPAL, TecDefs, TechRail, q, useLiveClock, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 08 Tecnología sostenible · 5. Reutilización y economía circular. */
 
@@ -38,26 +38,211 @@ export function checkCircle(reuse: number, recycle: number) {
   return { ok: true, message: `Conseguido: al vertedero llegan ${num(f.landfill)} kg y solo hacen falta ${num(f.fresh)} kg de materia prima nueva. Lo que antes era residuo vuelve a ser recurso.` };
 }
 
-/** Barra horizontal con su etiqueta. */
+/** Barra horizontal técnica con su etiqueta y cota. */
 function Bar({ y, label, value, color }: { y: number; label: string; value: number; color: string }) {
   return (
     <g>
-      <text x={20} y={y + 15} fontSize={12} fill={C.ink}>
+      <text x={24} y={y + 15} fontSize={11.5} fontWeight={600} fill={TPAL.ink}>
         {label}
       </text>
-      <rect x={170} y={y} width={value * 2.6} height={22} fill={`${color}44`} stroke={color} />
-      <text x={176 + value * 2.6} y={y + 15} fontSize={11} fill={color}>
+      <rect x={166} y={y + 1} width={260} height={20} rx={4} fill="#f1f5f9" stroke={TPAL.panelBorder} />
+      <rect x={166} y={y + 1} width={q(value * 2.6)} height={20} rx={4} fill={color} fillOpacity={0.28} stroke={color} strokeWidth={1.5} />
+      <text x={q(172 + value * 2.6)} y={y + 15} fontSize={11} fontWeight={700} fill={color}>
         {`${num(value)} kg`}
       </text>
     </g>
   );
 }
 
-export default function L56Circular() {
-  const [state, setState] = useNotebookState("tec1-56", INITIAL, validate);
+function L56Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const t = useLiveClock(page === 0 || page === 1, 1.3);
+
+  if (page === 0) {
+    const stepX = 68 + ((t * 70) % 344);
+    const linearSteps = ["extraer", "fabricar", "usar", "tirar"] as const;
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; extraer, fabricar, usar, tirar">Una economía en línea recta</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>La economía lineal sigue un camino de ida: se extraen materias primas, se fabrica, se usa y se tira.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Al principio se gastan recursos que se agotan; al final se acumulan residuos.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Economía lineal: extraer, fabricar, usar, tirar">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="MODELO LINEAL · CAMINO DE IDA" />
+
+              <rect x={22} y={44} width={436} height={248} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <line x1={68} x2={412} y1={146} y2={146} stroke={TPAL.panelBorder} strokeWidth={6} strokeLinecap="round" />
+              <circle cx={q(stepX)} cy={146} r={5} fill={TPAL.warn} />
+
+              {linearSteps.map((s, k) => {
+                const x = 68 + k * 114;
+                const isEnd = k === 3;
+                return (
+                  <g key={s}>
+                    {k > 0 && <ForceArrow x1={x - 66} y1={146} x2={x - 46} y2={146} color={TPAL.steelStroke} width={2} />}
+                    <IsoBlock
+                      x={x - 42}
+                      y={124}
+                      w={84}
+                      h={44}
+                      dx={5}
+                      dy={-4}
+                      frontFill={isEnd ? TPAL.warnSoft : TPAL.blueprintSoft}
+                      topFill={isEnd ? "#ffedd5" : "#eff6ff"}
+                      sideFill={isEnd ? "#fed7aa" : "#bfdbfe"}
+                      stroke={isEnd ? TPAL.warn : TPAL.blueprint}
+                    />
+                    <text x={x} y={150} textAnchor="middle" fontSize={12} fontWeight={700} fill={isEnd ? TPAL.warn : TPAL.blueprintDark}>
+                      {s}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {beat >= 1 && (
+                <g>
+                  <Badge x={102} y={84} text="recursos que se agotan" tone="warn" w={156} />
+                  <Badge x={378} y={214} text="residuos acumulados" tone="warn" w={144} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const orbitAngle = t * 1.1;
+    const nodes = [
+      { label: "fabricar", x: 240, y: 66, tone: "blue" as const, show: true },
+      { label: "usar", x: 356, y: 162, tone: "blue" as const, show: true },
+      { label: "reutilizar", x: 240, y: 258, tone: "ok" as const, show: true },
+      { label: "reciclar", x: 124, y: 162, tone: "accent" as const, show: beat >= 1 },
+    ];
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; el residuo vuelve a ser recurso">De línea a círculo</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>La economía circular diseña los productos para durar, repararse y desmontarse, y los reutiliza: ropa de segunda mano, envases retornables.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Lo que ya no se puede usar se recicla, y su material vuelve a la fábrica en lugar de sacar más de la naturaleza.</p>
+              <Note tone="blue">Cuanto más se reutiliza y se recicla, menos materia prima nueva y menos residuos.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Economía circular: fabricar, usar, reutilizar y reciclar">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="CICLO CERRADO · RESIDUO → RECURSO" />
+
+              <rect x={22} y={40} width={436} height={260} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <circle cx={240} cy={162} r={96} fill="none" stroke={TPAL.ok} strokeWidth={2.4} strokeDasharray="6 4" strokeDashoffset={q(-t * 28)} />
+
+              {/* Partícula orbitando el ciclo circular */}
+              <circle cx={q(240 + 96 * Math.cos(orbitAngle))} cy={q(162 + 96 * Math.sin(orbitAngle))} r={5.5} fill={TPAL.ok} />
+
+              {nodes.map((n) =>
+                n.show ? <Badge key={n.label} x={n.x} y={n.y} text={n.label} tone={n.tone} w={106} /> : null,
+              )}
+
+              <text x={240} y={166} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={TPAL.ok}>
+                flujo circular
+              </text>
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkCircle(state.reuse, state.recycle) : null;
   const solved = result?.ok === true;
   const f = flows(state.reuse, state.recycle);
+  const okLimit = f.landfill <= LIMIT + 1e-9;
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Cierra el círculo</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Un barrio usa 100 kg de productos al año. Elige qué parte se reutiliza y qué parte de lo que se tira se recicla, para que al vertedero lleguen 20 kg o menos.</p>
+          <p className="nb-caption">Mueve las dos escalas. Las barras cambian al momento.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: reutilizar y reciclar para reducir el vertedero">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="BALANCE DE FLUJO CIRCULAR · 100 kg/AÑO" />
+
+            <rect x={16} y={38} width={448} height={154} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+            <Bar y={46} label="materia prima nueva" value={f.fresh} color={TPAL.copperMid} />
+            <Bar y={78} label="reutilizado" value={f.reused} color={TPAL.ok} />
+            <Bar y={110} label="reciclado" value={f.recycled} color={TPAL.blueprint} />
+            <Bar y={142} label="vertedero" value={f.landfill} color={solved || okLimit ? TPAL.ok : TPAL.warn} />
+
+            <line x1={q(166 + LIMIT * 2.6)} x2={q(166 + LIMIT * 2.6)} y1={138} y2={170} stroke={TPAL.ok} strokeWidth={2} strokeDasharray="4 3" />
+            <Badge x={q(166 + LIMIT * 2.6)} y={182} text="máx. 20 kg" tone="ok" w={82} />
+
+            <TechRail
+              x0={148}
+              y={236}
+              width={236}
+              min={0}
+              max={MAX_REUSE}
+              step={10}
+              value={state.reuse}
+              label="reutilizar"
+              unit="%"
+              color={TPAL.ok}
+              onChange={(reuse) => setState((s) => (s.reuse === reuse ? s : { ...s, reuse, checked: false }))}
+            />
+            <TechRail
+              x0={148}
+              y={288}
+              width={236}
+              min={0}
+              max={MAX_RECYCLE}
+              step={10}
+              value={state.recycle}
+              label="reciclar lo tirado"
+              unit="%"
+              color={TPAL.blueprint}
+              onChange={(recycle) => setState((s) => (s.recycle === recycle ? s : { ...s, recycle, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L56Circular() {
+  const [state, setState] = useNotebookState("tec1-56", INITIAL, validate);
+  const solved = state.checked && checkCircle(state.reuse, state.recycle).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -87,110 +272,8 @@ export default function L56Circular() {
   ];
 
   return (
-    <Notebook lessonId="tec1-56" title="Reutilización y economía circular" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · extraer, fabricar, usar, tirar">Una economía en línea recta</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>La economía lineal sigue un camino de ida: se extraen materias primas, se fabrica, se usa y se tira.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Al principio se gastan recursos que se agotan; al final se acumulan residuos.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Economía lineal: extraer, fabricar, usar, tirar">
-                    {["extraer", "fabricar", "usar", "tirar"].map((s, k) => (
-                      <g key={s}>
-                        <Card x={70 + k * 113} y={150} w={96} h={44} label={s} color={k === 3 ? C.derivative : C.curve} />
-                        {k > 0 && <Link x1={70 + (k - 1) * 113 + 48} y1={150} x2={70 + k * 113 - 48} y2={150} />}
-                      </g>
-                    ))}
-                    {beat >= 1 && (
-                      <text x={70} y={110} textAnchor="middle" fontSize={11} fill={C.secant}>
-                        recursos que se agotan
-                      </text>
-                    )}
-                    {beat >= 1 && (
-                      <text x={409} y={200} textAnchor="middle" fontSize={11} fill={C.derivative}>
-                        residuos
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · el residuo vuelve a ser recurso">De línea a círculo</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>La economía circular diseña los productos para durar, repararse y desmontarse, y los reutiliza: ropa de segunda mano, envases retornables.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Lo que ya no se puede usar se recicla, y su material vuelve a la fábrica en lugar de sacar más de la naturaleza.</p>
-                    <Note tone="blue">Cuanto más se reutiliza y se recicla, menos materia prima nueva y menos residuos.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Economía circular: fabricar, usar, reutilizar y reciclar">
-                    <circle cx={240} cy={160} r={100} fill="none" stroke={C.tangent} strokeWidth={2} strokeDasharray="6 4" />
-                    {[
-                      [240, 60],
-                      [340, 160],
-                      [240, 260],
-                      [140, 160],
-                    ].map(([x, y]) => (
-                      <rect key={`${x},${y}`} x={x - 55} y={y - 20} width={110} height={40} rx={8} fill="#fffef7" />
-                    ))}
-                    <Card x={240} y={60} w={110} h={40} label="fabricar" color={C.curve} />
-                    <Card x={340} y={160} w={110} h={40} label="usar" color={C.curve} />
-                    <Card x={240} y={260} w={110} h={40} label="reutilizar" color={C.tangent} />
-                    {beat >= 1 && <Card x={140} y={160} w={110} h={40} label="reciclar" color={C.secant} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Cierra el círculo</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Un barrio usa 100 kg de productos al año. Elige qué parte se reutiliza y qué parte de lo que se tira se recicla, para que al vertedero lleguen 20 kg o menos.</p>
-                <p className="nb-caption">Mueve las dos escalas. Las barras cambian al momento.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: reutilizar y reciclar para reducir el vertedero">
-                  <Bar y={30} label="materia prima nueva" value={f.fresh} color={C.secant} />
-                  <Bar y={64} label="reutilizado" value={f.reused} color={C.tangent} />
-                  <Bar y={98} label="reciclado" value={f.recycled} color={C.curve} />
-                  <Bar y={132} label="vertedero" value={f.landfill} color={solved ? C.tangent : C.derivative} />
-                  <line x1={170 + LIMIT * 2.6} x2={170 + LIMIT * 2.6} y1={126} y2={162} stroke={C.tangent} strokeDasharray="4 3" />
-                  <text x={170 + LIMIT * 2.6} y={174} textAnchor="middle" fontSize={10} fill={C.tangent}>
-                    20 kg
-                  </text>
-                  <Scale x0={130} y={222} width={260} min={0} max={MAX_REUSE} step={10} value={state.reuse} label="reutilizar" unit="%" color={C.tangent} onChange={(reuse) => setState((s) => (s.reuse === reuse ? s : { ...s, reuse, checked: false }))} />
-                  <Scale x0={130} y={286} width={260} min={0} max={MAX_RECYCLE} step={10} value={state.recycle} label="reciclar lo tirado" unit="%" color={C.curve} onChange={(recycle) => setState((s) => (s.recycle === recycle ? s : { ...s, recycle, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-56" title="Reutilización y economía circular" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L56Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

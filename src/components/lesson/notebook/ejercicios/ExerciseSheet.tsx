@@ -5,6 +5,8 @@ import { ArrowDown, ArrowUp, ChevronDown, ChevronUp } from "lucide-react";
 import { HandMath, HandText } from "./hand-math";
 import { StepNote } from "./step-note";
 import { FigureWindow } from "./figure-window";
+import { TableWalkView, type TableWalk } from "./table-walk";
+import { ExerciseLayoutBar, useExerciseLayout, type ExerciseLayout } from "./exercise-layout";
 import { MathRenderer } from "../../MathRenderer";
 import { Notebook, type NotebookPage } from "../notebook";
 import { PageHeading } from "../primitives";
@@ -17,12 +19,6 @@ import "./ejercicios.css";
 export { StepNote };
 
 export type ExerciseLevel = "basico" | "medio" | "reto";
-
-const LEVEL_LABEL: Record<ExerciseLevel, string> = {
-  basico: "Básico",
-  medio: "Medio",
-  reto: "Reto",
-};
 
 /**
  * Aclaración de un paso: un símbolo al final de la frase que, al pasar por
@@ -45,6 +41,13 @@ export type ExerciseStep = {
   note?: ExerciseNote;
   /** Dibuja aquí la figura del ejercicio, animándola desde el estado del paso `from`. */
   fig?: { from: number };
+  /** Apartado del enunciado que empieza en este paso («a) Tensión de alimentación»): se rotula encima. */
+  part?: string;
+  /**
+   * Tablas que se rellenan casilla a casilla dentro del paso, con el cálculo de cada casilla al lado y un controlador
+   * propio (`table-walk.tsx`). Para los problemas de tablas: MRP, MPS, capacidad…
+   */
+  walk?: TableWalk;
 };
 
 export type ExerciseSpec = {
@@ -63,6 +66,10 @@ export type ExerciseSpec = {
   statement: ReactNode;
   /** Dibuja junto al enunciado la figura con los datos (paso 0: nada de la solución). */
   datos?: boolean;
+  /** De dónde sale el problema (por ejemplo «Problemas de clase; A.1»), si es de unos apuntes. */
+  source?: string;
+  /** Tipo de problema (los que se resuelven con el mismo esquema); agrupa la lista de ejercicios en secciones. */
+  kind?: string;
   steps: ExerciseStep[];
   /** Resultado final, recuadrado en rojo con el último paso. */
   answer: string;
@@ -102,6 +109,7 @@ export function ExerciseSheet({
 }) {
   const final = beat === spec.steps.length;
   const instant = useNotebookInstant();
+  const layout = useExerciseLayout();
   // Solo se anima el paso que acaba de entrar al avanzar. Los anteriores quedan asentados: si aún se estaban
   // escribiendo (el alumno pasa rápido), saltan a su estado final en vez de seguir a la vez que el nuevo. Al
   // retroceder no se repite la animación del paso que vuelve a ser el último.
@@ -119,16 +127,20 @@ export function ExerciseSheet({
   );
   return (
     <>
-      <PageHeading eyebrow={`Ejercicio ${number} · ${LEVEL_LABEL[spec.level]}`}>{spec.title}</PageHeading>
+      <div className="pz-head">
+        <PageHeading eyebrow={spec.source ? `Ejercicio ${number}; ${spec.source}` : `Ejercicio ${number}`}>{spec.title}</PageHeading>
+        <ExerciseLayoutBar />
+      </div>
       <Board
         follow={beat}
         final={final}
+        layout={layout}
         statement={
           <StatementBar
             statement={spec.statement}
             hasDatosFigure={Boolean(spec.datos && Figure)}
             Figure={Figure}
-            canCollapse={beat > 0}
+            canCollapse={beat > 0 && layout === "arriba"}
             aside={mark("enunciado", "¿qué nos piden?")}
           />
         }
@@ -162,12 +174,17 @@ export function ExerciseSheet({
                   {/* La figura flota a la derecha: lo que viene después (más pasos, la solución) sube a su lado. */}
                   {step.fig && Figure && (
                     <div className="pz-fig">
-                      <FigureWindow title={`Dibujo · paso ${index + 1}`}>
+                      <FigureWindow title={`Dibujo; paso ${index + 1}`}>
                         <Drawn Figure={Figure} from={step.fig.from} to={index + 1} />
                       </FigureWindow>
                     </div>
                   )}
                   <div className="pz-text pz-line">
+                    {step.part && (
+                      <p className="pz-part" data-testid="exercise-part">
+                        <HandText text={step.part} />
+                      </p>
+                    )}
                     <p className="pz-lead">
                       <span className="pz-lead-n">Paso {index + 1}.</span> <span className="pz-lead-say"><HandText text={step.say} /></span>
                       {step.note && <StepNote note={step.note} />}
@@ -175,6 +192,7 @@ export function ExerciseSheet({
                     </p>
                     {step.tex && <HandMath tex={step.tex} />}
                   </div>
+                  {step.walk && <TableWalkView walk={step.walk} />}
                 </NotebookInstant>
               </li>
             ))}
@@ -193,7 +211,7 @@ export function ExerciseSheet({
   );
 }
 
-/** Enunciado fijo arriba de la pizarra; si es largo o lleva figura, se puede contraer al resolver. */
+/** Enunciado fijo arriba de la pizarra; si es largo o lleva figura, se contrae al empezar a resolver y se puede volver a abrir. */
 function StatementBar({
   statement,
   hasDatosFigure,
@@ -209,7 +227,12 @@ function StatementBar({
   aside?: ReactNode;
 }) {
   const bodyRef = useRef<HTMLDivElement>(null);
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(true);
+  const [wasCollapsible, setWasCollapsible] = useState(canCollapse);
+  if (canCollapse !== wasCollapsible) {
+    setWasCollapsible(canCollapse);
+    if (canCollapse) setCollapsed(true);
+  }
   const [bodyScrollHeight, setBodyScrollHeight] = useState(0);
 
   useEffect(() => {
@@ -248,21 +271,13 @@ function StatementBar({
           type="button"
           className="pz-statement-toggle"
           aria-expanded={!effectiveCollapsed}
+          aria-label={effectiveCollapsed ? "Ver el enunciado entero" : "Contraer el enunciado"}
+          title={effectiveCollapsed ? "Ver enunciado" : "Contraer"}
           onClick={() => setCollapsed((value) => !value)}
           data-notebook-interactive="true"
           data-testid="exercise-statement-toggle"
         >
-          {effectiveCollapsed ? (
-            <>
-              <span>Ver enunciado</span>
-              <ChevronDown size={13} aria-hidden />
-            </>
-          ) : (
-            <>
-              <span>Contraer</span>
-              <ChevronUp size={13} aria-hidden />
-            </>
-          )}
+          {effectiveCollapsed ? <ChevronDown size={15} aria-hidden /> : <ChevronUp size={15} aria-hidden />}
         </button>
       )}
     </div>
@@ -340,11 +355,13 @@ function Drawn({ Figure, from, to }: { Figure: ExerciseFigure; from: number; to:
 function Board({
   follow,
   final,
+  layout,
   statement,
   children,
 }: {
   follow: number;
   final: boolean;
+  layout: ExerciseLayout;
   statement: ReactNode;
   children: ReactNode;
 }) {
@@ -409,7 +426,7 @@ function Board({
   };
 
   return (
-    <div className="pz-board" data-final={final || undefined} data-at-top={m.top < 4 || undefined}>
+    <div className="pz-board" data-layout={layout} data-final={final || undefined} data-at-top={m.top < 4 || undefined}>
       {statement}
       <div className="pz-body">
         <div
@@ -505,7 +522,7 @@ export function ExerciseNotebook({
     <Notebook
       lessonId={only === null ? id : `${id}:${only + 1}`}
       // Suelto: el nombre del tema ya está en el enlace de vuelta; arriba, en qué ejercicio estás.
-      title={only === null ? `Ejercicios · ${title}` : `Ejercicio ${only + 1} de ${exercises.length}`}
+      title={only === null ? `Ejercicios; ${title}` : `Ejercicio ${only + 1} de ${exercises.length}`}
       level={level}
       pages={pages}
       onReset={() => {}}

@@ -45,7 +45,7 @@ export function G61Angulos() {
       check={(s) => checkAnguloRectaPlano(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · dos rectas",
+          eyebrow: "Explicar; dos rectas",
           title: "El ángulo de los directores",
           say: "El ángulo entre dos rectas es el agudo que forman sus vectores directores. El valor absoluto asegura que sale agudo.",
           doubt: ["¿Y si las rectas se cruzan?", "Se usa igual: el ángulo depende solo de las direcciones."],
@@ -59,7 +59,7 @@ export function G61Angulos() {
           ),
         },
         {
-          eyebrow: "Explicar · recta y plano",
+          eyebrow: "Explicar; recta y plano",
           title: "Con la normal, el seno",
           say: "El ángulo entre una recta y un plano es el que forma la recta con su proyección sobre el plano: el complementario del que forma con la normal. Por eso se usa el seno.",
           doubt: ["¿Por qué seno?", "cos(90° − α) = sen α."],
@@ -75,7 +75,7 @@ export function G61Angulos() {
           ),
         },
         {
-          eyebrow: "Explicar · casos límite",
+          eyebrow: "Explicar; casos límite",
           title: "0° y 90°",
           say: "Si n · v = 0, la recta es paralela al plano o está en él: 0°. Si v es proporcional a n, la recta es perpendicular: 90°.",
           doubt: ["¿(0, 0, 1) y z = 0?", "v es la propia normal: 90°."],
@@ -129,7 +129,7 @@ export function G62Planos() {
       check={(s) => checkPlanosPerp(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · dos planos",
+          eyebrow: "Explicar; dos planos",
           title: "El ángulo de las normales",
           say: "El ángulo entre dos planos es el agudo que forman sus vectores normales.",
           doubt: ["¿Por qué las normales?", "Giran lo mismo que los planos: forman el mismo ángulo."],
@@ -142,7 +142,7 @@ export function G62Planos() {
           ),
         },
         {
-          eyebrow: "Explicar · posiciones",
+          eyebrow: "Explicar; posiciones",
           title: "Paralelos y perpendiculares",
           say: "Dos planos son paralelos si sus normales son proporcionales, y perpendiculares si el producto escalar de las normales es 0.",
           doubt: ["¿Y recta y plano perpendiculares?", "El director de la recta es proporcional a la normal."],
@@ -155,7 +155,7 @@ export function G62Planos() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Recta perpendicular a un plano",
           say: "La recta de director (2, 4, m) es perpendicular a x + 2y + 3z = 0 si (2, 4, m) es proporcional a (1, 2, 3).",
           doubt: ["¿Por qué no producto escalar 0?", "Eso daría paralela al plano. Perpendicular: proporcional a la normal."],
@@ -208,7 +208,7 @@ export function G63Proyeccion() {
       check={(st) => checkProyeccion(st.s, st.t)}
       theory={[
         {
-          eyebrow: "Explicar · sobre un plano",
+          eyebrow: "Explicar; sobre un plano",
           title: "La recta perpendicular",
           say: "Para proyectar P sobre un plano se traza la recta por P con dirección la normal y se corta con el plano. El corte F es la proyección.",
           doubt: ["¿Por qué la normal?", "Es la dirección perpendicular al plano."],
@@ -223,7 +223,7 @@ export function G63Proyeccion() {
           ),
         },
         {
-          eyebrow: "Explicar · sobre una recta",
+          eyebrow: "Explicar; sobre una recta",
           title: "El plano perpendicular",
           say: "Para proyectar P sobre una recta, se impone que PF sea perpendicular al director: PF · v = 0.",
           doubt: ["¿Otra forma?", "Cortar la recta con el plano perpendicular a ella que pasa por P."],
@@ -238,7 +238,7 @@ export function G63Proyeccion() {
           ),
         },
         {
-          eyebrow: "Explicar · la clave",
+          eyebrow: "Explicar; la clave",
           title: "Qué se impone",
           say: "En los dos casos, el segmento PF tiene que ser perpendicular a lo que se proyecta: paralelo a la normal del plano, o perpendicular al director de la recta.",
           doubt: ["¿F siempre existe?", "Sí: la proyección ortogonal es única."],
@@ -299,7 +299,7 @@ export function G64ProyRecta() {
       check={(s) => checkProyRecta(s.a, s.b)}
       theory={[
         {
-          eyebrow: "Explicar · plano auxiliar",
+          eyebrow: "Explicar; plano auxiliar",
           title: "Un plano perpendicular",
           say: "La proyección de r sobre π es el corte de π con el plano que contiene a r y es perpendicular a π. Su normal es v × n.",
           doubt: ["¿Por qué v × n?", "Es perpendicular a v (contiene a r) y a n (es perpendicular a π)."],
@@ -313,7 +313,7 @@ export function G64ProyRecta() {
           ),
         },
         {
-          eyebrow: "Explicar · la sombra",
+          eyebrow: "Explicar; la sombra",
           title: "La recta proyectada",
           say: "La proyección es la recta x − y = 1, z = 0: la sombra de r sobre el suelo si la luz cae perpendicular.",
           doubt: ["¿Su director?", "(1, 1, 0): el de r sin la componente z."],
@@ -330,7 +330,7 @@ export function G64ProyRecta() {
           ),
         },
         {
-          eyebrow: "Explicar · ángulo",
+          eyebrow: "Explicar; ángulo",
           title: "El ángulo con su proyección",
           say: "El ángulo entre r y π es el que forman r y su proyección r′.",
           doubt: ["¿Cuánto vale aquí?", "sen α = 1/√3: unos 35°."],
@@ -390,7 +390,7 @@ export function G65SimPlano() {
       check={(s) => checkSimetricoPlano(s.t)}
       theory={[
         {
-          eyebrow: "Explicar · respecto de un punto",
+          eyebrow: "Explicar; respecto de un punto",
           title: "El punto medio",
           say: "El simétrico P′ de P respecto de M es el punto tal que M es el punto medio de PP′. Despejando: P′ = 2M − P.",
           doubt: ["¿P(1, −1, 1) respecto de M(0, −1, 2)?", "2M − P = (−1, −1, 3)."],
@@ -405,7 +405,7 @@ export function G65SimPlano() {
           ),
         },
         {
-          eyebrow: "Explicar · respecto de un plano",
+          eyebrow: "Explicar; respecto de un plano",
           title: "Proyectar y duplicar",
           say: "Respecto de un plano: se proyecta P (punto F) y P′ es el simétrico de P respecto de F.",
           doubt: ["¿P(3, 1, 2) y x + y + z − 3 = 0?", "F(2, 0, 1), P′ = 2F − P = (1, −1, 0)."],
@@ -421,7 +421,7 @@ export function G65SimPlano() {
           ),
         },
         {
-          eyebrow: "Explicar · plano de coordenadas",
+          eyebrow: "Explicar; plano de coordenadas",
           title: "Un caso rápido",
           say: "Respecto de un plano z = c solo cambia la z: queda a la misma distancia al otro lado.",
           doubt: ["¿P(2, 1, 4) respecto de z = 1?", "Está 3 por encima: P′ queda 3 por debajo, en z = −2."],
@@ -480,7 +480,7 @@ export function G66SimRecta() {
       check={(s) => checkSimetricoEje(s.a, s.b)}
       theory={[
         {
-          eyebrow: "Explicar · método",
+          eyebrow: "Explicar; método",
           title: "Pie de la perpendicular y punto medio",
           say: "Es el mismo procedimiento que con el plano: se halla el pie F de la perpendicular desde P a la recta y P′ = 2F − P.",
           doubt: ["¿Qué cambia?", "Solo cómo se calcula F: con PF · v = 0."],
@@ -496,7 +496,7 @@ export function G66SimRecta() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Con una recta cualquiera",
           say: "P(2, 3, 4) y r: (1, 1, 1) + λ(1, 1, 0). El pie es F(5/2, 5/2, 1).",
           doubt: ["¿P′?", "2F − P = (5 − 2, 5 − 3, 2 − 4) = (3, 2, −2)."],
@@ -509,7 +509,7 @@ export function G66SimRecta() {
           ),
         },
         {
-          eyebrow: "Explicar · ejes",
+          eyebrow: "Explicar; ejes",
           title: "Respecto de un eje",
           say: "Respecto del eje X, la x se queda igual y las otras dos cambian de signo.",
           doubt: ["¿Y si P está en la recta?", "Es su propio simétrico: distancia 0."],

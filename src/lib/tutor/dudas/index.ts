@@ -3,6 +3,7 @@ import { DUDAS_E1B_ALGEBRA_BICUADRADA } from "./e1b-algebra-bicuadrada";
 import { DUDAS_E1B_ALGEBRA_DISCUTIR } from "./e1b-algebra-discutir";
 import { DUDAS_E1B_ALGEBRA_GAUSS } from "./e1b-algebra-gauss";
 import { DUDAS_E1B_ALGEBRA_INECUACION } from "./e1b-algebra-inecuacion";
+import { DUDAS_E1B_ALGEBRA_LIBRO } from "./e1b-algebra-libro";
 import { DUDAS_E1B_ALGEBRA_REGION } from "./e1b-algebra-region";
 import { DUDAS_E1B_ALGEBRA_RUFFINI } from "./e1b-algebra-ruffini";
 import { DUDAS_E1B_NUMEROS } from "./e1b-numeros";
@@ -58,6 +59,23 @@ import { DUDAS_E3E_PROGRESIONES } from "./e3e-progresiones";
 import { DUDAS_E3E_SISTEMAS } from "./e3e-sistemas";
 import { DUDAS_E1C_COMBINATORIA } from "./e1c-combinatoria";
 import { DUDAS_E1C_DERIVADAS } from "./e1c-derivadas";
+import { DUDAS_UNI_ME1 } from "./uni-me1";
+import { DUDAS_UNI_ME2 } from "./uni-me2";
+import { DUDAS_UNI_ME3 } from "./uni-me3";
+import { DUDAS_UNI_ME4 } from "./uni-me4";
+import { DUDAS_UNI_ME5 } from "./uni-me5";
+import { DUDAS_UNI_PCP1 } from "./uni-pcp1";
+import { DUDAS_UNI_PCP2 } from "./uni-pcp2";
+import { DUDAS_UNI_PCP3 } from "./uni-pcp3";
+import { DUDAS_UNI_PCP4 } from "./uni-pcp4";
+import { DUDAS_UNI_PCP5 } from "./uni-pcp5";
+import { DUDAS_UNI_PCP6 } from "./uni-pcp6";
+import { DUDAS_UNI_PCP7 } from "./uni-pcp7";
+import { DUDAS_UNI_PCP8 } from "./uni-pcp8";
+import { DUDAS_UNI_CAL1 } from "./uni-cal1";
+import { DUDAS_UNI_CAL2 } from "./uni-cal2";
+import { DUDAS_UNI_CAL3 } from "./uni-cal3";
+import { DUDAS_UNI_CAL4 } from "./uni-cal4";
 import { DUDAS_E1C_FINANCIERA } from "./e1c-financiera";
 import { DUDAS_E1C_NUMEROS } from "./e1c-numeros";
 import { DUDAS_E2C_ESTIMACION } from "./e2c-estimacion";
@@ -100,6 +118,7 @@ export const EXERCISE_DOUBTS: ExerciseDoubts[] = [
   DUDAS_E1B_ALGEBRA_GAUSS,
   DUDAS_E1B_ALGEBRA_DISCUTIR,
   DUDAS_E1B_ALGEBRA_REGION,
+  ...DUDAS_E1B_ALGEBRA_LIBRO,
   ...DUDAS_E1B_NUMEROS,
   ...DUDAS_E1B_TRIGONOMETRIA,
   ...DUDAS_E1B_GEOMETRIA,
@@ -183,6 +202,23 @@ export const EXERCISE_DOUBTS: ExerciseDoubts[] = [
   ...DUDAS_E1E_PROBABILIDAD,
   ...DUDAS_E1E_PROPORCIONALIDAD,
   ...DUDAS_E1E_RECTAS,
+  ...DUDAS_UNI_ME1,
+  ...DUDAS_UNI_ME2,
+  ...DUDAS_UNI_ME3,
+  ...DUDAS_UNI_ME4,
+  ...DUDAS_UNI_ME5,
+  ...DUDAS_UNI_PCP1,
+  ...DUDAS_UNI_PCP2,
+  ...DUDAS_UNI_PCP3,
+  ...DUDAS_UNI_PCP4,
+  ...DUDAS_UNI_PCP5,
+  ...DUDAS_UNI_PCP6,
+  ...DUDAS_UNI_PCP7,
+  ...DUDAS_UNI_PCP8,
+  ...DUDAS_UNI_CAL1,
+  ...DUDAS_UNI_CAL2,
+  ...DUDAS_UNI_CAL3,
+  ...DUDAS_UNI_CAL4,
 ];
 
 /** Dudas del ejercicio `index` (desde 0) del cuaderno `setId`, si las tiene. */

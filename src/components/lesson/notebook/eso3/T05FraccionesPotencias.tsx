@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { fr, show } from "../eso2/frac";
 
+import { hsub } from "../svg-sub";
 /**
  * Reto: situar en [−1, 1] dividido en dieciseisavos (enteros en [-16, 16]):
  * A = (−3/4)² = +9/16 (a = 9)
@@ -148,7 +149,7 @@ export default function T05FraccionesPotencias() {
           const nx = (v: number) => 60 + ((v + 1) / 2) * 360;
           return (
             <>
-              <PageHeading eyebrow="Explicar · numerador, denominador y signo">Potencia de una fracción</PageHeading>
+              <PageHeading eyebrow="Explicar; numerador, denominador y signo">Potencia de una fracción</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Para elevar una fracción a una potencia, se elevan el numerador y el denominador.</p>
@@ -173,7 +174,7 @@ export default function T05FraccionesPotencias() {
                     ))}
                     <rect x={x0} y={y0} width={s} height={s} fill="none" stroke={C.ink} strokeWidth={2} />
                     <text x={x0 + s + 14} y={y0 + s / 2} fontSize={14} fontWeight={600} fill={C.curve}>
-                      (2/3)² = 4/9
+                      {hsub("(2/3)² = 4/9")}
                     </text>
 
                     {beat >= 1 && (
@@ -189,13 +190,13 @@ export default function T05FraccionesPotencias() {
                         ))}
                         <circle cx={nx(9 / 16)} cy={262} r={5.5} fill={C.tangent} />
                         <text x={nx(9 / 16)} y={244} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.tangent}>
-                          (−3/4)² = +9/16
+                          {hsub("(−3/4)² = +9/16")}
                         </text>
                         {beat >= 2 && (
                           <g>
                             <circle cx={nx(-1 / 8)} cy={262} r={5.5} fill={INK.red} />
                             <text x={nx(-1 / 8) - 8} y={244} textAnchor="end" fontSize={13} fontWeight={600} fill={INK.red}>
-                              (−1/2)³ = −1/8
+                              {hsub("(−1/2)³ = −1/8")}
                             </text>
                           </g>
                         )}
@@ -214,7 +215,7 @@ export default function T05FraccionesPotencias() {
           const y0 = 36;
           return (
             <>
-              <PageHeading eyebrow="Explicar · solo con productos y cocientes">Potencia de producto y cociente</PageHeading>
+              <PageHeading eyebrow="Explicar; solo con productos y cocientes">Potencia de producto y cociente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>La potencia se reparte entre factores de un producto o términos de un cociente:</p>
@@ -231,12 +232,12 @@ export default function T05FraccionesPotencias() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cuadrado de 3 más 4 mostrando que falta 2 por 3 por 4 respecto a 3 al cuadrado más 4 al cuadrado">
                     <rect x={x0} y={y0} width={3 * u} height={3 * u} fill={`${C.curve}44`} stroke={C.curve} strokeWidth={1.8} />
                     <text x={x0 + 1.5 * u} y={y0 + 1.5 * u + 5} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.curve}>
-                      3² = 9
+                      {hsub("3² = 9")}
                     </text>
 
                     <rect x={x0 + 3 * u} y={y0 + 3 * u} width={4 * u} height={4 * u} fill={`${C.tangent}44`} stroke={C.tangent} strokeWidth={1.8} />
                     <text x={x0 + 5 * u} y={y0 + 5 * u + 5} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.tangent}>
-                      4² = 16
+                      {hsub("4² = 16")}
                     </text>
 
                     <rect
@@ -268,7 +269,7 @@ export default function T05FraccionesPotencias() {
                           3 · 4 = 12
                         </text>
                         <text x={240} y={282} textAnchor="middle" fontSize={15} fontWeight={600} fill={INK.red}>
-                          (3 + 4)² = 9 + 16 + 24 = 49 ≠ 25
+                          {hsub("(3 + 4)² = 9 + 16 + 24 = 49 ≠ 25")}
                         </text>
                       </>
                     )}
@@ -282,7 +283,7 @@ export default function T05FraccionesPotencias() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · suma, resta y producto de exponentes">Potencias de la misma base</PageHeading>
+              <PageHeading eyebrow="Explicar; suma, resta y producto de exponentes">Potencias de la misma base</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Al multiplicar potencias de la misma base se <strong>suman</strong> exponentes:</p>
@@ -322,7 +323,7 @@ export default function T05FraccionesPotencias() {
                     {beat >= 1 && (
                       <g>
                         <text x={44} y={132} fontSize={14} fontWeight={600} fill={C.tangent}>
-                          Cociente a⁹ : a⁶ → se tachan 6, quedan 3
+                          {hsub("Cociente a⁹ : a⁶ → se tachan 6, quedan 3")}
                         </text>
                         {Array.from({ length: 9 }, (_, i) => {
                           const gone = i < 6;
@@ -374,7 +375,7 @@ export default function T05FraccionesPotencias() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Potencias en la recta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Potencias en la recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -383,9 +384,7 @@ export default function T05FraccionesPotencias() {
                 </p>
                 <Note tone="blue">Cada marca fina equivale a 1/16. Simplifica B restando exponentes antes de calcular.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

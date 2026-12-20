@@ -43,7 +43,7 @@ const press = (name: string, key: string, times: number) => {
 const comprobar = () => fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
 const correct = () => screen.getByRole("status").getAttribute("data-correct");
 
-describe("1.º Bachillerato · 01 Números reales", () => {
+describe("1.º Bachillerato; 01 Números reales", () => {
   it("cada lección abre su libreta y las gemelas de CCSS I abren la misma", () => {
     LESSONS.forEach(([slug], i) => expect(notebookTopicForLesson(`${slug}-1bach`)).toBe(`n1b-0${i + 1}`));
     for (const [slug, key] of [
@@ -90,7 +90,7 @@ describe("1.º Bachillerato · 01 Números reales", () => {
       for (const page of [0, 1, 2, 3]) {
         openAt(id, page);
         render(<Lesson />);
-        if (page < 3) fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+        if (page < 3) fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
         else {
           expect(screen.queryByRole("textbox")).toBeNull();
           expect(screen.queryByRole("spinbutton")).toBeNull();

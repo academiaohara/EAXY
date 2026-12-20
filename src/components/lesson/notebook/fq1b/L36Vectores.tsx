@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,8 @@ import { Feedback } from "../derivadas-1bach/shared";
 import { Scale } from "../fq2/movimiento";
 import { Arrow } from "../fq2/fuerzas";
 import { plainRelation } from "../format";
+import { hsub } from "../svg-sub";
+import { CocheCurvaSketch, ReglaEjesSketch } from "./tema9-sketches";
 
 /** Física y Química 1.º Bachillerato · 09 Cinemática · 1. Sistemas de referencia y magnitudes vectoriales. */
 
@@ -34,20 +36,30 @@ export function checkCurve(v: number) {
 }
 
 /** Curva vista desde arriba: centro O y radio en píxeles. */
-const O = { x: 90, y: 250 };
-const RP = 170;
+const O = { x: 90, y: 236 };
+const RP = 154;
 const P = { x: O.x + RP * Math.SQRT1_2, y: O.y - RP * Math.SQRT1_2 };
 const T = { x: Math.SQRT1_2, y: Math.SQRT1_2 };
 const N = { x: -Math.SQRT1_2, y: Math.SQRT1_2 };
 
-function Road({ color }: { color: string }) {
+function Road({ color, showRadius = false }: { color: string; showRadius?: boolean }) {
+  const outer = RP + 18;
+  const inner = RP - 18;
+  const dRoad = `M${O.x},${O.y - outer} A${outer},${outer} 0 0 1 ${O.x + outer},${O.y} L${O.x + inner},${O.y} A${inner},${inner} 0 0 0 ${O.x},${O.y - inner} Z`;
   return (
     <g>
-      <path d={`M${O.x},${O.y - RP - 14} A${RP + 14},${RP + 14} 0 0 1 ${O.x + RP + 14},${O.y}`} fill="none" stroke={C.muted} strokeWidth={1.4} />
-      <path d={`M${O.x},${O.y - RP + 14} A${RP - 14},${RP - 14} 0 0 1 ${O.x + RP - 14},${O.y}`} fill="none" stroke={C.muted} strokeWidth={1.4} />
-      <path d={`M${O.x},${O.y - RP} A${RP},${RP} 0 0 1 ${O.x + RP},${O.y}`} fill="none" stroke={color} strokeDasharray="6 6" />
-      <circle cx={O.x} cy={O.y} r={3} fill={C.muted} />
-      <text x={O.x - 8} y={O.y + 16} fontSize={12} fill={C.muted}>
+      <path d={dRoad} fill="#efe6d2" stroke="#c8b896" strokeWidth={1.4} />
+      <path d={`M${O.x},${O.y - RP} A${RP},${RP} 0 0 1 ${O.x + RP},${O.y}`} fill="none" stroke={color} strokeWidth={1.8} strokeDasharray="6 6" />
+      {showRadius && (
+        <g>
+          <line x1={O.x} y1={O.y} x2={P.x} y2={P.y} stroke={C.muted} strokeDasharray="4 3" strokeWidth={1.4} />
+          <text x={(O.x + P.x) / 2 - 12} y={(O.y + P.y) / 2 - 6} fontSize={11.5} fontWeight={600} fill={C.muted}>
+            R = 50 m
+          </text>
+        </g>
+      )}
+      <circle cx={O.x} cy={O.y} r={3.5} fill={C.ink} />
+      <text x={O.x - 10} y={O.y + 15} fontSize={11.5} fontWeight={600} fill={C.muted}>
         centro
       </text>
     </g>
@@ -60,9 +72,10 @@ export default function L36Vectores() {
   const solved = result?.ok === true;
   const an = normalAcc(state.v);
   const skid = an > GRIP;
-  const vLen = state.v * 4;
-  const aLen = Math.min(an, 9) * 12;
-  const barH = Math.min(an, 9) * 20;
+  const exactLimit = Math.abs(an - GRIP) < 1e-9;
+  const vLen = state.v * 3.8;
+  const aLen = Math.min(an, 9) * 11;
+  const barH = Math.min(an, 9) * 18;
 
   const pages: NotebookPage[] = [
     {
@@ -92,12 +105,12 @@ export default function L36Vectores() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-36" title="Sistemas de referencia y magnitudes vectoriales" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-36" title="Sistemas de referencia y magnitudes vectoriales" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · origen, ejes y vectores">Posición y desplazamiento</PageHeading>
+              <PageHeading eyebrow="Explicar; origen, ejes y vectores">Posición y desplazamiento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -113,30 +126,55 @@ export default function L36Vectores() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Vectores de posición, desplazamiento y trayectoria">
-                    <line x1={60} x2={450} y1={270} y2={270} stroke={C.muted} />
-                    <line x1={60} x2={60} y1={270} y2={30} stroke={C.muted} />
-                    <text x={448} y={288} textAnchor="end" fontSize={12} fill={C.muted}>
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={224} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={140} y={40} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      Sistema de referencia OXY
+                    </text>
+                    <ReglaEjesSketch x={432} y={42} w={42} />
+                    <rect x={30} y={56} width={420} height={236} rx={12} fill="#fffef7" stroke="#ddd0b8" />
+                    {[120, 180, 240, 300, 360].map((gx) => (
+                      <line key={gx} x1={gx} x2={gx} y1={68} y2={262} stroke="#efe8d8" />
+                    ))}
+                    {[100, 150, 200].map((gy) => (
+                      <line key={gy} x1={68} x2={428} y1={gy} y2={gy} stroke="#efe8d8" />
+                    ))}
+                    <line x1={68} x2={428} y1={262} y2={262} stroke={C.ink} strokeWidth={1.6} />
+                    <line x1={68} x2={68} y1={262} y2={68} stroke={C.ink} strokeWidth={1.6} />
+                    <circle cx={68} cy={262} r={4} fill={C.ink} />
+                    <text x={56} y={276} fontSize={11.5} fontWeight={700} fill={C.ink}>
+                      O
+                    </text>
+                    <text x={428} y={278} textAnchor="end" fontSize={12} fill={C.muted}>
                       x
                     </text>
-                    <text x={46} y={40} fontSize={12} fill={C.muted}>
+                    <text x={54} y={76} fontSize={12} fill={C.muted}>
                       y
                     </text>
-                    <path d="M140,200 Q220,40 380,110" fill="none" stroke={beat >= 2 ? C.tangent : C.muted} strokeWidth={beat >= 2 ? 3 : 1.5} strokeDasharray={beat >= 2 ? undefined : "5 5"} />
-                    <Arrow x1={60} y1={270} x2={140} y2={200} color={C.curve} width={2} />
-                    <text x={84} y={224} fontSize={13} fill={C.curve}>
-                      r₁
+                    <path d="M148,198 Q226,64 384,118" fill="none" stroke={beat >= 2 ? C.tangent : C.muted} strokeWidth={beat >= 2 ? 3 : 1.6} strokeDasharray={beat >= 2 ? undefined : "5 5"} strokeLinecap="round" />
+                    <Arrow x1={68} y1={262} x2={148} y2={198} color={C.curve} width={2.2} />
+                    <text x={94} y={216} fontSize={13} fontWeight={700} fill={C.curve}>
+                      {hsub("r₁")}
                     </text>
-                    <Arrow x1={60} y1={270} x2={380} y2={110} color={C.curve} label="r₂" width={2} />
-                    {beat >= 1 && <Arrow x1={140} y1={200} x2={380} y2={110} color={C.derivative} width={2.5} />}
+                    <Arrow x1={68} y1={262} x2={384} y2={118} color={C.curve} width={2.2} />
+                    <text x={246} y={208} fontSize={13} fontWeight={700} fill={C.curve}>
+                      {hsub("r₂")}
+                    </text>
+                    <circle cx={148} cy={198} r={5} fill={C.curve} />
+                    <circle cx={384} cy={118} r={5} fill={C.curve} />
+                    {beat >= 1 && <Arrow x1={148} y1={198} x2={384} y2={118} color={C.derivative} width={2.6} />}
                     {beat >= 1 && (
-                      <text x={270} y={178} fontSize={14} fill={C.derivative}>
-                        Δr
+                      <text x={270} y={148} fontSize={13.5} fontWeight={700} fill={C.derivative}>
+                        {hsub("Δr = r₂ − r₁")}
                       </text>
                     )}
                     {beat >= 2 && (
-                      <text x={200} y={78} fontSize={13} fill={C.tangent}>
-                        distancia recorrida s
-                      </text>
+                      <g>
+                        <rect x={286} y={66} width={152} height={24} rx={7} fill={`${C.tangent}1e`} stroke={`${C.tangent}66`} />
+                        <text x={362} y={82} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.tangent}>
+                          |Δr| ≤ distancia s
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -146,7 +184,7 @@ export default function L36Vectores() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cambiar el módulo o la dirección">Aceleración tangencial y normal</PageHeading>
+              <PageHeading eyebrow="Explicar; cambiar el módulo o la dirección">Aceleración tangencial y normal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -163,11 +201,32 @@ export default function L36Vectores() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Velocidad tangente y aceleraciones tangencial y normal en una curva">
-                    <Road color={C.muted} />
-                    <circle cx={P.x} cy={P.y} r={7} fill={C.ink} />
-                    <Arrow x1={P.x} y1={P.y} x2={P.x + T.x * 90} y2={P.y + T.y * 90} color={C.curve} label="v" />
-                    {beat >= 1 && <Arrow x1={P.x + T.x * 10 - N.x * 22} y1={P.y + T.y * 10 - N.y * 22} x2={P.x + T.x * 60 - N.x * 22} y2={P.y + T.y * 60 - N.y * 22} color={C.tangent} label="aₜ" width={2} />}
-                    {beat >= 2 && <Arrow x1={P.x} y1={P.y} x2={P.x + N.x * 80} y2={P.y + N.y * 80} color={C.derivative} label="aₙ" />}
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={246} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={151} y={40} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      Componentes intrínsecas en curva
+                    </text>
+                    <CocheCurvaSketch x={428} y={42} w={48} />
+                    <rect x={28} y={56} width={424} height={206} rx={12} fill="#fffef7" stroke="#ddd0b8" />
+                    <Road color={C.muted} showRadius />
+                    <circle cx={P.x} cy={P.y} r={7.5} fill={C.ink} />
+                    <Arrow x1={P.x} y1={P.y} x2={P.x + T.x * 86} y2={P.y + T.y * 86} color={C.curve} label="v" />
+                    {beat >= 1 && (
+                      <Arrow
+                        x1={P.x + T.x * 10 - N.x * 22}
+                        y1={P.y + T.y * 10 - N.y * 22}
+                        x2={P.x + T.x * 62 - N.x * 22}
+                        y2={P.y + T.y * 62 - N.y * 22}
+                        color={C.tangent}
+                        label="aₜ"
+                        width={2.2}
+                      />
+                    )}
+                    {beat >= 2 && <Arrow x1={P.x} y1={P.y} x2={P.x + N.x * 78} y2={P.y + N.y * 78} color={C.derivative} label="aₙ" />}
+                    <rect x={28} y={268} width={424} height={28} rx={8} fill="#fffef7" stroke="#ddd0b8" />
+                    <text x={240} y={286} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      {hsub("v tangente · aₜ cambia el módulo |v| · aₙ cambia la dirección")}
+                    </text>
                   </svg>
                 </div>
               </div>
@@ -175,34 +234,59 @@ export default function L36Vectores() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Toma la curva sin derrapar</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Toma la curva sin derrapar</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La curva tiene 50 m de radio y los neumáticos aguantan una aceleración normal de 4,5 m/s² como mucho. Busca la mayor rapidez con la que se toma sin derrapar.</p>
                 <p className="nb-caption">Arrastra el punto de la escala de rapidez. La barra de la derecha compara aₙ con el agarre de los neumáticos.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: rapidez máxima en una curva de 50 metros de radio">
-                  <Road color={solved ? C.tangent : C.muted} />
-                  {skid && <line x1={P.x} y1={P.y} x2={P.x + T.x * 150} y2={P.y + T.y * 150} stroke={C.curve} strokeDasharray="4 4" />}
-                  <circle cx={P.x} cy={P.y} r={7} fill={solved ? C.tangent : C.ink} />
-                  <Arrow x1={P.x} y1={P.y} x2={P.x + T.x * vLen} y2={P.y + T.y * vLen} color={C.curve} label="v" />
-                  <Arrow x1={P.x} y1={P.y} x2={P.x + N.x * aLen} y2={P.y + N.y * aLen} color={C.derivative} label="aₙ" />
-                  <rect x={410} y={70} width={22} height={180} fill="#fffef7" stroke={C.ink} />
-                  <rect x={414} y={250 - barH} width={14} height={barH} fill={skid ? C.curve : solved ? C.tangent : C.derivative} />
-                  <line x1={400} x2={442} y1={250 - GRIP * 20} y2={250 - GRIP * 20} stroke={C.ink} strokeDasharray="3 3" />
-                  <text x={396} y={250 - GRIP * 20 + 4} textAnchor="end" fontSize={11} fill={C.ink}>
+                  <rect x={14} y={8} width={452} height={254} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                  <rect x={24} y={16} width={150} height={22} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                  <text x={99} y={31} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.ink}>
+                    Curva R = 50 m · v = {state.v} m/s
+                  </text>
+                  <rect
+                    x={184}
+                    y={16}
+                    width={136}
+                    height={22}
+                    rx={8}
+                    fill={skid ? `${C.curve}22` : exactLimit ? `${C.tangent}22` : "#fffef7"}
+                    stroke={skid ? C.curve : exactLimit ? C.tangent : "#d8ccb4"}
+                  />
+                  <text x={252} y={31} textAnchor="middle" fontSize={11} fontWeight={700} fill={skid ? C.curve : exactLimit ? C.tangent : C.muted}>
+                    {skid ? "¡DERRAPA!" : exactLimit ? "AGARRE LÍMITE" : "En margen"}
+                  </text>
+                  <Road color={solved ? C.tangent : C.muted} showRadius />
+                  {skid && <line x1={P.x} y1={P.y} x2={P.x + T.x * 136} y2={P.y + T.y * 136} stroke={C.curve} strokeWidth={2} strokeDasharray="4 4" />}
+                  <g transform={`translate(${P.x}, ${P.y}) rotate(45)`}>
+                    <rect x={-11} y={-6} width={22} height={12} rx={4} fill={skid ? C.curve : solved ? C.tangent : C.ink} />
+                    <circle cx={6} cy={-3.5} r={1.6} fill="#fffef7" />
+                    <circle cx={6} cy={3.5} r={1.6} fill="#fffef7" />
+                  </g>
+                  {vLen > 0 && <Arrow x1={P.x} y1={P.y} x2={P.x + T.x * vLen} y2={P.y + T.y * vLen} color={C.curve} label="v" />}
+                  {aLen > 0 && <Arrow x1={P.x} y1={P.y} x2={P.x + N.x * aLen} y2={P.y + N.y * aLen} color={C.derivative} label="aₙ" />}
+
+                  <rect x={332} y={16} width={124} height={236} rx={11} fill="#fffef7" stroke="#ddd0b8" />
+                  <text x={394} y={38} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
+                    {hsub(`aₙ ${plainRelation(an)}`)}
+                  </text>
+                  <text x={394} y={54} textAnchor="middle" fontSize={10.5} fill={C.muted}>
+                    m/s²
+                  </text>
+                  <rect x={406} y={70} width={24} height={162} rx={6} fill="#faf6ec" stroke={C.ink} strokeWidth={1.4} />
+                  {barH > 0 && <rect x={410} y={232 - barH} width={16} height={barH} rx={4} fill={skid ? C.curve : solved ? C.tangent : C.derivative} />}
+                  <line x1={394} x2={440} y1={232 - GRIP * 18} y2={232 - GRIP * 18} stroke={C.ink} strokeDasharray="3 3" strokeWidth={1.6} />
+                  <text x={390} y={232 - GRIP * 18 + 4} textAnchor="end" fontSize={10.5} fontWeight={600} fill={C.ink}>
                     agarre 4,5
                   </text>
-                  <text x={421} y={60} textAnchor="middle" fontSize={12} fill={C.ink}>
-                    {`aₙ ${plainRelation(an)}`}
-                  </text>
+
                   <Scale x0={150} y={292} width={210} min={0} max={V_MAX} step={1} value={state.v} label="rapidez" unit="m/s" color={C.point} onChange={(v) => setState((s) => (s.v === v ? s : { v, checked: false }))} />
                 </svg>
               </div>

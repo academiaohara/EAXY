@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const BUTACA_SRC = "/lesson/notebook/progresiones-3eso/butaca-teatro.png";
 
 function ButacaFallback({ x, y }: { x: number; y: number }) {
@@ -147,7 +148,7 @@ export default function T16ProgresionesAritmeticas() {
           const dec = [9, 7, 5, 3, 1, -1];
           return (
             <>
-              <PageHeading eyebrow="Explicar · diferencia constante d">Sumar siempre lo mismo</PageHeading>
+              <PageHeading eyebrow="Explicar; diferencia constante d">Sumar siempre lo mismo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -258,7 +259,7 @@ export default function T16ProgresionesAritmeticas() {
           const ns = [1, 2, 3, 4];
           return (
             <>
-              <PageHeading eyebrow="Explicar · n − 1 saltos desde a₁">Término general</PageHeading>
+              <PageHeading eyebrow="Explicar; n − 1 saltos desde a₁">Término general</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -315,7 +316,7 @@ export default function T16ProgresionesAritmeticas() {
                     })}
                     {beat >= 2 && (
                       <text x={240} y={32} textAnchor="middle" fontSize={14} fill={C.tangent}>
-                        a₁₀₀ = 1 + 99 pasos de 5 = 496
+                        {hsub("a₁₀₀ = 1 + 99 pasos de 5 = 496")}
                       </text>
                     )}
                   </svg>
@@ -335,7 +336,7 @@ export default function T16ProgresionesAritmeticas() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · pasos entre dos datos">Conociendo dos términos</PageHeading>
+              <PageHeading eyebrow="Explicar; pasos entre dos datos">Conociendo dos términos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -399,7 +400,7 @@ export default function T16ProgresionesAritmeticas() {
                       <g>
                         <path d="M 158 258 Q 117 292 76 258" fill="none" stroke={C.tangent} strokeWidth={2} />
                         <text x={117} y={294} textAnchor="middle" fontSize={13} fill={C.tangent}>
-                          −3 → a₁ = 7
+                          {hsub("−3 → a₁ = 7")}
                         </text>
                       </g>
                     )}
@@ -420,7 +421,7 @@ export default function T16ProgresionesAritmeticas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Las filas del teatro</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Las filas del teatro</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -429,9 +430,7 @@ export default function T16ProgresionesAritmeticas() {
                 </p>
                 <Note tone="blue">Cada salto ajusta 0,5 m. Calcula primero la diferencia d entre filas consecutivas.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

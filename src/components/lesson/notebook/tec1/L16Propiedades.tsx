@@ -1,12 +1,25 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { PointerEvent } from "react";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "../fq2/movimiento";
-import { Card } from "./piezas";
+import { useTween } from "../tween";
+import {
+  Badge,
+  CadBackdrop,
+  DimLine,
+  ForceArrow,
+  IsoBlock,
+  q,
+  TecDefs,
+  TechRail,
+  ToggleChip,
+  TPAL,
+  useTecId,
+} from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 03 Materiales de uso técnico · 2. Propiedades de los materiales. */
 
@@ -36,17 +49,25 @@ export function checkLimit(f: number) {
   return { ok: false, message: `Con ${f} N la goma queda ${residual(f)} mm más larga al soltarla: ha pasado de elástica a plástica.` };
 }
 
-/** Dibujo del reto: 1,7 px por mm, colgada de y = 40. */
+/** Dibujo del reto: 1,7 px por mm, colgada de y = 58. */
 const K = 1.7;
-const TOP = 40;
+const TOP = 58;
+
+const PROP_GROUPS = [
+  { id: "fis", title: "Físicas", sub: "densidad, conductividad, magnetismo", detail: "Describen cómo responde el material a la electricidad, el calor, la luz o la gravedad.", c: TPAL.blueprint, x: 24, y: 50 },
+  { id: "mec", title: "Mecánicas", sub: "dureza, elasticidad, tenacidad", detail: "Miden cómo aguanta fuerzas, rayado, estiramiento o golpes sin romperse.", c: TPAL.warn, x: 248, y: 50 },
+  { id: "tec", title: "Tecnológicas", sub: "cortar, soldar, moldear", detail: "Indican lo fácil que resulta darle forma y unirlo en el taller o la industria.", c: TPAL.accent, x: 24, y: 152 },
+  { id: "eco", title: "Ecológicas", sub: "reciclable, renovable, toxicidad", detail: "Evalúan su huella ambiental al fabricarse, usarse y desecharse.", c: TPAL.ok, x: 248, y: 152 },
+] as const;
 
 export default function L16Propiedades() {
+  const svgId = useTecId();
   const [state, setState] = useNotebookState("tec1-16", INITIAL, validate);
+  const [propIdx, setPropIdx] = useState(0);
+  const [forceApplied, setForceApplied] = useState(true);
+
   const result = state.checked ? checkLimit(state.f) : null;
   const solved = result?.ok === true;
-  const len = loaded(state.f) * K;
-  const back = (L0 + residual(state.f)) * K;
-  const deformed = residual(state.f) > 0;
 
   const pages: NotebookPage[] = [
     {
@@ -69,118 +90,411 @@ export default function L16Propiedades() {
       title: "Encuentra el límite elástico",
       done: solved,
       tutor: {
-        say: ["Cuelga pesos de la goma y fíjate en la línea discontinua: es la longitud que tendría al soltarla."],
+        say: ["Cuelga pesos de la goma arrastrando la pesa o el riel y mira cuándo deja de volver a 40 mm."],
         doubts: [{ id: "pista", label: "Dame una pista", message: "Sube la carga de una en una. En cuanto la línea discontinua baja de la marca de 40 mm, te has pasado." }],
       },
     },
   ];
 
+  const resetAll = () => {
+    setPropIdx(0);
+    setForceApplied(true);
+    setState(INITIAL);
+  };
+
   return (
-    <Notebook lessonId="tec1-16" title="Propiedades de los materiales" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · cuatro grupos de propiedades">Cómo se comporta un material</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Físicas: densidad, conductividad eléctrica y térmica, magnetismo. Mecánicas: cómo aguanta fuerzas y golpes.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Tecnológicas: si se corta, se suelda o se moldea con facilidad. Ecológicas: si se recicla o se renueva.</p>
-                    <Note tone="blue">Ningún material es el mejor en todo.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Propiedades físicas, mecánicas, tecnológicas y ecológicas">
-                    <Card x={130} y={100} w={190} h={56} label="físicas" sub="conduce, pesa, atrae al imán" color={C.curve} />
-                    <Card x={350} y={100} w={190} h={56} label="mecánicas" sub="dureza, elasticidad" color={C.secant} />
-                    <Card x={130} y={210} w={190} h={56} label="tecnológicas" sub="cortar, soldar, moldear" color={C.point} active={beat >= 1} />
-                    <Card x={350} y={210} w={190} h={56} label="ecológicas" sub="reciclable, renovable" color={C.tangent} active={beat >= 1} />
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · frente a una fuerza">Elástico, plástico y frágil</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Elástico: recupera su forma al quitar la fuerza, como un muelle.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Plástico: queda deformado, como la plastilina.</p>
-                  </Reveal>
-                  <Reveal at={2} beat={beat}>
-                    <p>Frágil: se rompe sin apenas deformarse, como el vidrio.</p>
-                    <Note tone="blue">Muchos materiales son elásticos con poca fuerza y plásticos con mucha.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Un muelle que recupera su forma, plastilina aplastada y vidrio roto">
-                    <path d="M80,90 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10 l20,10 l-20,10" fill="none" stroke={C.curve} strokeWidth={2.5} />
-                    <text x={90} y={230} textAnchor="middle" fontSize={12} fill={C.curve}>
-                      elástico
-                    </text>
-                    {beat >= 1 && <ellipse cx={240} cy={170} rx={48} ry={16} fill={`${C.secant}55`} stroke={C.secant} strokeWidth={2} />}
-                    {beat >= 1 && (
-                      <text x={240} y={230} textAnchor="middle" fontSize={12} fill={C.secant}>
-                        plástico
-                      </text>
-                    )}
-                    {beat >= 2 && <path d="M360,180 l20,-30 l15,20 l18,-40 l20,50 z" fill={`${C.muted}33`} stroke={C.ink} strokeWidth={1.5} />}
-                    {beat >= 2 && <path d="M372,186 l12,6 M410,184 l10,8 M396,190 l-2,10" stroke={C.ink} strokeWidth={1.5} />}
-                    {beat >= 2 && (
-                      <text x={395} y={230} textAnchor="middle" fontSize={12} fill={C.ink}>
-                        frágil
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Encuentra el límite elástico</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Una tira de goma mide 40 mm. Cuelga de ella la mayor carga con la que, al soltarla, vuelve a medir 40 mm.</p>
-                <p className="nb-caption">Arrastra el punto de la escala. La línea discontinua marca la longitud de la goma al soltarla.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: carga colgada de una tira de goma">
-                  <line x1={150} x2={330} y1={TOP} y2={TOP} stroke={C.ink} strokeWidth={3} />
-                  <rect x={204} y={TOP} width={12} height={len} fill={`${solved ? C.tangent : C.secant}88`} stroke={C.ink} />
-                  {state.f > 0 && <rect x={196} y={TOP + len} width={28} height={10 + state.f * 2} rx={3} fill={C.muted} />}
-                  <text x={190} y={TOP + len + 10} textAnchor="end" fontSize={12} fill={C.ink}>
-                    {`${state.f} N`}
-                  </text>
-                  <rect x={264} y={TOP} width={12} height={back} fill="none" stroke={deformed ? C.derivative : C.tangent} strokeDasharray="4 3" strokeWidth={1.5} />
-                  <text x={284} y={TOP + back - 2} fontSize={11} fill={deformed ? C.derivative : C.tangent}>
-                    al soltar
-                  </text>
-                  <line x1={250} x2={350} y1={TOP + L0 * K} y2={TOP + L0 * K} stroke={C.muted} strokeDasharray="2 3" />
-                  <text x={354} y={TOP + L0 * K + 4} fontSize={11} fill={C.muted}>
-                    40 mm
-                  </text>
-                  <Scale x0={150} y={300} width={200} min={0} max={10} step={1} value={state.f} label="carga" unit="N" color={C.point} onChange={(v) => setState((s) => (s.f === v ? s : { f: v, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-16" title="Propiedades de los materiales" level="Tecnología; 1.º ESO" pages={pages} onReset={resetAll}>
+      {(page, beat) => (
+        <L16Body
+          svgId={svgId}
+          page={page}
+          beat={beat}
+          state={state}
+          setState={setState}
+          result={result}
+          solved={solved}
+          propIdx={propIdx}
+          setPropIdx={setPropIdx}
+          forceApplied={forceApplied}
+          setForceApplied={setForceApplied}
+        />
+      )}
     </Notebook>
   );
+}
+
+function L16Body({
+  svgId,
+  page,
+  beat,
+  state,
+  setState,
+  result,
+  solved,
+  propIdx,
+  setPropIdx,
+  forceApplied,
+  setForceApplied,
+}: {
+  svgId: string;
+  page: number;
+  beat: number;
+  state: State;
+  setState: (updater: State | ((prev: State) => State)) => void;
+  result: { ok: boolean; message: string } | null;
+  solved: boolean;
+  propIdx: number;
+  setPropIdx: (v: number) => void;
+  forceApplied: boolean;
+  setForceApplied: (v: boolean | ((p: boolean) => boolean)) => void;
+}) {
+  const loadAnim = useTween(forceApplied ? 1 : 0, `${page}-${beat}-${forceApplied}`);
+
+  if (page === 0) {
+    const activeProp = PROP_GROUPS[propIdx]!;
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; cuatro grupos de propiedades">Cómo se comporta un material</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Físicas: densidad, conductividad eléctrica o térmica, magnetismo. Mecánicas: dureza, elasticidad, resistencia.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Tecnológicas: facilidad para cortar, soldar o moldear. Ecológicas: si es renovable, reciclable o biodegradable.</p>
+              <Note tone="blue">Ningún material es el mejor en todas las propiedades a la vez.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cuatro familias de propiedades de los materiales">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Propiedades técnicas · pulsa una categoría" />
+
+              {PROP_GROUPS.map((g, i) => {
+                const enabled = i < 2 || beat >= 1;
+                const isSel = propIdx === i;
+                return (
+                  <g
+                    key={g.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${g.title}: ${g.sub}`}
+                    data-notebook-interactive="true"
+                    style={{ cursor: "pointer" }}
+                    opacity={enabled ? 1 : 0.35}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setPropIdx(i);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setPropIdx(i);
+                      }
+                    }}
+                  >
+                    <rect x={g.x} y={g.y} width={208} height={82} rx={9} fill="#ffffff" stroke={isSel ? g.c : TPAL.panelBorder} strokeWidth={isSel ? 2 : 1.1} />
+                    <rect x={g.x + 12} y={g.y + 12} width={8} height={58} rx={3} fill={g.c} />
+                    <text x={g.x + 30} y={g.y + 32} fontSize={13} fontWeight={700} fill={g.c}>
+                      {g.title}
+                    </text>
+                    <text x={g.x + 30} y={oY(g.y)} fontSize={10} fill={TPAL.ink}>
+                      {g.sub}
+                    </text>
+                  </g>
+                );
+              })}
+
+              <rect x={24} y={258} width={432} height={40} rx={7} fill="#ffffff" stroke={activeProp.c} strokeWidth={1.2} />
+              <text x={36} y={275} fontSize={10.5} fontWeight={700} fill={activeProp.c}>
+                {activeProp.title}
+              </text>
+              <text x={36} y={290} fontSize={10} fill={TPAL.ink}>
+                {activeProp.detail}
+              </text>
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const springH = q(58 + loadAnim * 52);
+    const clayH = forceApplied ? q(54 - loadAnim * 22) : 32;
+    const clayW = forceApplied ? q(54 + loadAnim * 24) : 78;
+    const glassBroken = forceApplied && beat >= 2;
+
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; frente a una fuerza">Elástico, plástico y frágil</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Elástico: se estira o deforma bajo carga, pero recupera su forma exacta al soltarla (muelle, goma).</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Plástico: conserva la nueva forma cuando cesa la fuerza (plastilina, arcilla húmeda).</p>
+            </Reveal>
+            <Reveal at={2} beat={beat}>
+              <p>Frágil: se rompe de golpe sin apenas deformarse antes (vidrio, cerámica).</p>
+              <Note tone="blue">Muchos materiales son elásticos con poca carga y plásticos si se supera su límite.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Ensayo interactivo de comportamiento elástico, plástico y frágil">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Banco comparativo · aplica y suelta la fuerza" />
+
+              {/* 1. Muelle elástico */}
+              <rect x={28} y={50} width={132} height={206} rx={8} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+              <text x={94} y={70} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={TPAL.blueprint}>
+                Elástico
+              </text>
+              <line x1={64} x2={124} y1={84} y2={84} stroke={TPAL.steelStroke} strokeWidth={3} />
+              <path
+                d={`M94,84 ${Array.from({ length: 7 }, (_, k) => `L${k % 2 === 0 ? 106 : 82},${q(84 + ((k + 1) * springH) / 7)}`).join(" ")} L94,${q(84 + springH)}`}
+                fill="none"
+                stroke={TPAL.blueprint}
+                strokeWidth={2.4}
+                strokeLinejoin="round"
+              />
+              {forceApplied && <ForceArrow x1={94} y1={q(90 + springH)} x2={94} y2={q(118 + springH)} color={TPAL.warn} width={2} />}
+              <Badge x={94} y={240} text={forceApplied ? "Se estira" : "Vuelve a 100 %"} tone="blue" w={112} />
+
+              {/* 2. Plastilina plástica */}
+              {beat >= 1 && (
+                <g pointerEvents="none">
+                  <rect x={174} y={50} width={132} height={206} rx={8} fill="#ffffff" stroke={TPAL.warn} strokeWidth={1.3} />
+                  <text x={240} y={70} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={TPAL.warn}>
+                    Plástico
+                  </text>
+                  <rect x={q(240 - clayW / 2)} y={q(194 - clayH)} width={clayW} height={clayH} rx={8} fill={TPAL.warnSoft} stroke={TPAL.warn} strokeWidth={1.8} />
+                  {forceApplied && <ForceArrow x1={240} y1={110} x2={240} y2={q(190 - clayH)} color={TPAL.warn} width={2} />}
+                  <Badge x={240} y={240} text="Queda deformado" tone="warn" w={112} />
+                </g>
+              )}
+
+              {/* 3. Vidrio frágil */}
+              {beat >= 2 && (
+                <g pointerEvents="none">
+                  <rect x={320} y={50} width={132} height={206} rx={8} fill="#ffffff" stroke={TPAL.steelStroke} strokeWidth={1.3} />
+                  <text x={386} y={70} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={TPAL.ink}>
+                    Frágil
+                  </text>
+                  {!glassBroken ? (
+                    <rect x={346} y={136} width={80} height={46} rx={2} fill={TPAL.waterSoft} stroke={TPAL.steelStroke} strokeWidth={1.6} />
+                  ) : (
+                    <g>
+                      <polygon points="346,136 382,136 376,162 346,182" fill={TPAL.waterSoft} stroke={TPAL.ink} strokeWidth={1.3} />
+                      <polygon points="390,136 426,136 426,182 384,160" fill={TPAL.waterSoft} stroke={TPAL.ink} strokeWidth={1.3} />
+                      <polygon points="354,186 380,168 416,186" fill={TPAL.waterSoft} stroke={TPAL.ink} strokeWidth={1.3} />
+                    </g>
+                  )}
+                  <Badge x={386} y={240} text={glassBroken ? "Se fractura" : "Sin deformar"} tone={glassBroken ? "warn" : "neutral"} w={112} />
+                </g>
+              )}
+
+              <ToggleChip
+                x={24}
+                y={274}
+                w={196}
+                label={forceApplied ? "Soltar carga de ensayo" : "Aplicar carga de ensayo"}
+                active={forceApplied}
+                color={TPAL.blueprint}
+                ariaLabel="Aplicar o soltar la fuerza de ensayo en los tres materiales"
+                onClick={() => setForceApplied((v) => !v)}
+              />
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  const len = q(loaded(state.f) * K);
+  const back = q((L0 + residual(state.f)) * K);
+  const deformed = residual(state.f) > 0;
+
+  // Gráfica Fuerza–Alargamiento (x: F 0..10, y: ΔL 0..42 mm)
+  const gx = 324;
+  const gy = 212;
+  const gw = 122;
+  const gh = 112;
+  const pxF = (f: number) => q(gx + (f / 10) * gw);
+  const pyL = (dl: number) => q(gy - (dl / 42) * gh);
+  const curvePts = Array.from({ length: 11 }, (_, f) => `${pxF(f)},${pyL(loaded(f) - L0)}`).join(" ");
+
+  const dragWeight = (e: PointerEvent<SVGGElement>) => {
+    const svg = e.currentTarget.ownerSVGElement;
+    const matrix = svg?.getScreenCTM?.();
+    if (!svg || !matrix) return;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const local = pt.matrixTransform(matrix.inverse());
+    // Buscar la fuerza f ∈ [0..10] cuyo extremo inferior está más cerca de local.y
+    let bestF = 0;
+    let bestDist = Infinity;
+    for (let f = 0; f <= 10; f += 1) {
+      const yEnd = TOP + loaded(f) * K + 12;
+      const dist = Math.abs(local.y - yEnd);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestF = f;
+      }
+    }
+    setState((s) => (s.f === bestF ? s : { f: bestF, checked: false }));
+  };
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Encuentra el límite elástico</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Una tira de goma mide 40 mm. Cuelga de ella la mayor carga con la que, al soltarla, vuelve a medir 40 mm.</p>
+          <p className="nb-caption">Arrastra la pesa hacia abajo o usa el riel de carga. Mira la longitud «al soltar» y el codo de la curva.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Máquina de ensayo de tracción con goma, pesa arrastrable y curva fuerza-alargamiento">
+            <TecDefs id={svgId} />
+            <CadBackdrop id={svgId} title="Máquina de tracción · arrastra la pesa" />
+
+            {/* Soporte superior de acero */}
+            <IsoBlock
+              x={84}
+              y={42}
+              w={188}
+              h={16}
+              dx={5}
+              dy={-4}
+              frontFill={`url(#${svgId}-steel)`}
+              topFill={TPAL.steelLight}
+              sideFill={TPAL.steelDark}
+              stroke={TPAL.steelStroke}
+            />
+
+            {/* Regla vertical de referencia 40 mm */}
+            <line x1={88} x2={252} y1={q(TOP + L0 * K)} y2={q(TOP + L0 * K)} stroke={TPAL.muted} strokeDasharray="3 3" />
+            <text x={82} y={q(TOP + L0 * K + 4)} textAnchor="end" fontSize={10} fontWeight={600} fill={TPAL.muted}>
+              40 mm
+            </text>
+
+            {/* Tira de goma estirada bajo carga */}
+            <rect
+              x={136}
+              y={TOP}
+              width={16}
+              height={len}
+              rx={3}
+              fill={solved ? TPAL.okSoft : deformed ? TPAL.warnSoft : TPAL.blueprintSoft}
+              stroke={solved ? TPAL.ok : deformed ? TPAL.warn : TPAL.ink}
+              strokeWidth={1.6}
+            />
+            <DimLine x1={122} y1={TOP} x2={122} y2={q(TOP + len)} label={`${loaded(state.f)} mm`} offset={18} color={TPAL.blueprintDark} />
+
+            {/* Testigo lateral "al soltar" */}
+            <rect
+              x={208}
+              y={TOP}
+              width={14}
+              height={back}
+              rx={2}
+              fill={deformed ? TPAL.warnSoft : "none"}
+              stroke={deformed ? TPAL.warn : TPAL.ok}
+              strokeDasharray="4 3"
+              strokeWidth={1.6}
+            />
+            <text x={228} y={q(TOP + back + 3)} fontSize={10} fontWeight={700} fill={deformed ? TPAL.warn : TPAL.ok}>
+              {`al soltar: ${L0 + residual(state.f)} mm`}
+            </text>
+
+            {/* Pesa arrastrable directamente */}
+            <g
+              role="button"
+              tabIndex={0}
+              aria-label="Arrastrar pesa de ensayo"
+              data-notebook-interactive="true"
+              style={{ cursor: "ns-resize" }}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                e.currentTarget.focus();
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+                dragWeight(e);
+              }}
+              onPointerMove={(e) => {
+                if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                  e.preventDefault();
+                  dragWeight(e);
+                }
+              }}
+              onPointerUp={(e) => {
+                if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture?.(e.pointerId);
+              }}
+            >
+              <rect x={118} y={q(TOP + len - 4)} width={52} height={42} fill="transparent" />
+              <IsoBlock
+                x={126}
+                y={q(TOP + len)}
+                w={36}
+                h={q(16 + state.f * 1.1)}
+                dx={5}
+                dy={-3}
+                frontFill={state.f === 0 ? "#ffffff" : `url(#${svgId}-steel-dark)`}
+                topFill={TPAL.steelLight}
+                sideFill={TPAL.steelDark}
+                stroke={TPAL.ink}
+              />
+              <text x={144} y={q(TOP + len + 12 + state.f * 0.5)} textAnchor="middle" fontSize={10} fontWeight={700} fill={state.f === 0 ? TPAL.muted : "#ffffff"} pointerEvents="none">
+                {`${state.f} N`}
+              </text>
+            </g>
+
+            {/* Gráfica en vivo Fuerza vs Alargamiento */}
+            <rect x={300} y={50} width={158} height={186} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+            <text x={312} y={68} fontSize={9} fontWeight={700} fill={TPAL.muted}>
+              CURVA FUERZA – ΔL
+            </text>
+            <line x1={gx} x2={gx + gw} y1={gy} y2={gy} stroke={TPAL.steelStroke} strokeWidth={1.1} />
+            <line x1={gx} x2={gx} y1={gy} y2={gy - gh} stroke={TPAL.steelStroke} strokeWidth={1.1} />
+            <polyline points={curvePts} fill="none" stroke={TPAL.panelBorder} strokeWidth={1.4} />
+            <polyline
+              points={Array.from({ length: state.f + 1 }, (_, f) => `${pxF(f)},${pyL(loaded(f) - L0)}`).join(" ")}
+              fill="none"
+              stroke={deformed ? TPAL.warn : TPAL.ok}
+              strokeWidth={2.4}
+            />
+            <circle cx={pxF(state.f)} cy={pyL(loaded(state.f) - L0)} r={4.5} fill={deformed ? TPAL.warn : TPAL.ok} stroke="#ffffff" strokeWidth={1.3} />
+            <text x={gx + gw} y={gy + 14} textAnchor="end" fontSize={9} fill={TPAL.muted}>
+              F (N)
+            </text>
+
+            <TechRail
+              x0={138}
+              y={284}
+              width={236}
+              min={0}
+              max={10}
+              step={1}
+              value={state.f}
+              label="carga"
+              unit="N"
+              color={TPAL.accent}
+              onChange={(v) => setState((s) => (s.f === v ? s : { f: v, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function oY(y: number) {
+  return y + 54;
 }

@@ -15,7 +15,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("2.º ESO · Sistema decimal y sexagesimal", () => {
+describe("2.º ESO; Sistema decimal y sexagesimal", () => {
   it("las siete lecciones del tema abren su libreta", () => {
     const slugs = ["numeros-decimales", "aproximacion-decimales", "suma-resta-decimales", "multiplicacion-division-decimales", "raiz-decimales", "sistema-sexagesimal", "operaciones-sexagesimales"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-2eso`)).toBe(`n2e-${10 + i}`));

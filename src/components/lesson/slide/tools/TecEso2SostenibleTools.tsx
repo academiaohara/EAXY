@@ -162,7 +162,7 @@ export function EtiquetaEnergeticaExplorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.orange} label="A: energía al año">{f1(kA)} kWh</Stat>
         <Stat color={MANIM.green} label="B: energía al año">{f1(kB)} kWh</Stat>
-        <Stat color={MANIM.yellow} label="Diferencia (A − B)">{f1(ahorro)} kWh · {f2(euro)} €</Stat>
+        <Stat color={MANIM.yellow} label="Diferencia (A − B)">{f1(ahorro)} kWh; {f2(euro)} €</Stat>
         <Stat color={MANIM.blue} label={`CO₂ de la diferencia (${fmtEs(CO2_KWH, 1)} kg/kWh, orient.)`}>{f1(ahorro * CO2_KWH)} kg</Stat>
       </Readout>
       <Note>Energía anual = potencia (kW) × horas al día × 365. La etiqueta energética clasifica los aparatos de la A (más eficiente) a la G (menos) y muestra su consumo anual. Un aparato eficiente suele costar más al comprarlo, pero se paga con el ahorro en la factura.</Note>

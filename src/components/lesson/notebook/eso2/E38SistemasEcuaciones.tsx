@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, PageHeading, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -222,7 +222,7 @@ export default function E38SistemasEcuaciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · un sistema">Dos condiciones a la vez</PageHeading>
+              <PageHeading eyebrow="Explicar; un sistema">Dos condiciones a la vez</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -250,7 +250,7 @@ export default function E38SistemasEcuaciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · una recta por ecuación">Solución gráfica: el punto de corte</PageHeading>
+              <PageHeading eyebrow="Explicar; una recta por ecuación">Solución gráfica: el punto de corte</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\begin{cases} x + 2y = 4 \\ x + y = 3 \end{cases}" />
@@ -297,7 +297,7 @@ export default function E38SistemasEcuaciones() {
           const second = SECOND[Math.min(beat, 2)]!;
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres posiciones">Secantes, paralelas o coincidentes</PageHeading>
+              <PageHeading eyebrow="Explicar; tres posiciones">Secantes, paralelas o coincidentes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -371,7 +371,7 @@ export default function E38SistemasEcuaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: dibuja la 2.ª recta y halla el corte</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: dibuja la 2.ª recta y halla el corte</PageHeading>
             <div className="nb-columns">
               <div>
                 <Formula tex="\begin{cases} x + y = 5 \\ x - y = 1 \end{cases}" />
@@ -383,9 +383,7 @@ export default function E38SistemasEcuaciones() {
                   Después lleva <strong>P</strong> al punto que cumple las dos ecuaciones.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

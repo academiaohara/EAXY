@@ -188,7 +188,7 @@ export function FlexionTi2Explorador({ block }: { block: ToolBlock }) {
     >
       <Readout>
         <Stat color={MANIM.red} label="Momento flector máximo">{f1(M)} kN·m</Stat>
-        <Stat color={MANIM.purple} label="Inercia I">{f1(I / 1e6)} · 10⁶ mm⁴</Stat>
+        <Stat color={MANIM.purple} label="Inercia I">{f1(I / 1e6)}; 10⁶ mm⁴</Stat>
         <Stat color={MANIM.orange} label="Tensión máxima σ = M·c/I">{f1(sig)} MPa</Stat>
         <Stat color={fl > (s.L * 1000) / 300 ? MANIM.red : MANIM.green} label="Flecha máxima">{f1(fl)} mm</Stat>
         <Stat color={MANIM.muted} label="Flecha admisible (L/300)">{f1((s.L * 1000) / 300)} mm</Stat>
@@ -221,7 +221,7 @@ export function TorsionExplorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.red} label="Tensión cortante máxima τ">{f1(tau)} MPa</Stat>
         <Stat color={MANIM.orange} label="Ángulo de torsión">{f2(th)} °</Stat>
-        <Stat color={MANIM.purple} label="Inercia polar J">{f1(inerciaPolarCirculo(s.d) / 1000)} · 10³ mm⁴</Stat>
+        <Stat color={MANIM.purple} label="Inercia polar J">{f1(inerciaPolarCirculo(s.d) / 1000)}; 10³ mm⁴</Stat>
       </Readout>
       <Note>τ<sub>máx</sub> = T·r/J con J = π·d⁴/32, es decir, τ<sub>máx</sub> = 16·T/(π·d³). Duplicar el diámetro reduce la tensión 8 veces; el ángulo θ = T·L/(G·J) disminuye 16 veces. La tensión es máxima en la superficie y nula en el eje; por eso los ejes huecos aprovechan mejor el material.</Note>
     </Frame>

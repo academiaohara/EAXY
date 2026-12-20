@@ -87,11 +87,11 @@ export function buildReglaTresCruz(params: Params): AnimBuild {
         <Fade show={beat >= 3} dy={-8}>
           <Txt x={565} y={235} size={42}>
             <tspan fill={COL_L}>{numEs(a)}</tspan>
-            <tspan fill={MANIM.ink}>{" · "}</tspan>
+            <tspan fill={MANIM.ink}>{"; "}</tspan>
             <tspan fill={COL_R}>x</tspan>
             <tspan fill={MANIM.ink}>{"  =  "}</tspan>
             <tspan fill={COL_R}>{numEs(b)}</tspan>
-            <tspan fill={MANIM.ink}>{" · "}</tspan>
+            <tspan fill={MANIM.ink}>{"; "}</tspan>
             <tspan fill={COL_L}>{numEs(c)}</tspan>
           </Txt>
         </Fade>

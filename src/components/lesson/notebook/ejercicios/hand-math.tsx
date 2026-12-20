@@ -2,6 +2,7 @@
 
 import katex from "katex";
 import { Fragment, useMemo, useState, type ReactNode } from "react";
+import { hasEquationRelation, peekImmediateClause } from "../formula-split";
 
 /**
  * Cuentas de la pizarra con todos los signos «a mano». La letra manuscrita
@@ -151,20 +152,29 @@ function replaceHandBars(tex: string): string {
   return out;
 }
 
-/** □ como hueco recuadrado, ° de Caveat, ·/×/÷ y barras | con el trazo de la letra manuscrita. */
+/** □ como hueco recuadrado, ° de Caveat, punto de multiplicar dibujado, ×/÷ y barras | con el trazo de la letra manuscrita. */
 export function handTex(tex: string): string {
   return replaceHandBars(tex)
     .replace(/\^(?:\{\\circ\}|\\circ(?![a-zA-Z]))/g, String.raw`\text{°}`)
     .replace(/\\square(?![a-zA-Z])/g, String.raw`\boxed{\phantom{0}}`)
-    .replace(/\\cdot(?![a-zA-Z])/g, String.raw`\mathbin{\text{·}}`)
+    .replace(/\\cdot(?![a-zA-Z])/g, String.raw`\mathbin{⋅}`)
     .replace(/\\times(?![a-zA-Z])/g, String.raw`\mathbin{\text{×}}`)
     .replace(/\\div(?![a-zA-Z])/g, String.raw`\mathbin{\text{÷}}`);
 }
 
-/** Parte la cuenta por los signos sueltos (fuera de llaves) que hay que dibujar a mano. */
+/**
+ * Sumatorio (o producto, integral, unión…) con índices debajo: `\sum_j x_{ij} \le a_i`. Su caja es alta por abajo y,
+ * si el ≤ y lo de la derecha se dibujaran aparte, quedarían centrados con ella y no en la línea de la letra. En ese
+ * caso la expresión entera va en un solo KaTeX y los signos se cambian por sus glifos a mano dentro de él.
+ */
+const BIG_OPERATOR_WITH_LIMITS = /\\(?:sum|prod|coprod|int|oint|bigcup|bigcap)(?![a-zA-Z])\s*(?:\\limits\s*)?[_^]/;
+
+/** Parte la cuenta por los signos sueltos (fuera de llaves y de entornos) que hay que dibujar a mano. */
 export function splitHandMath(tex: string): HandPiece[] {
   const pieces: HandPiece[] = [];
+  const keepRelations = BIG_OPERATOR_WITH_LIMITS.test(tex);
   let depth = 0;
+  let env = 0;
   let current = "";
   for (let i = 0; i < tex.length; i++) {
     const ch = tex[i]!;
@@ -192,8 +202,10 @@ export function splitHandMath(tex: string): HandPiece[] {
         continue;
       }
       if (name) {
+        if (name === "begin") env += 1;
+        if (name === "end") env = Math.max(0, env - 1);
         const symbol = COMMANDS[name];
-        if (symbol && depth === 0) {
+        if (symbol && depth === 0 && env === 0 && !keepRelations) {
           if (current.trim()) pieces.push({ tex: current });
           pieces.push({ symbol });
           current = "";
@@ -259,6 +271,8 @@ const INLINE_GLYPHS: Record<string, InlineGlyph> = {
     va: -0.06,
     d: "M14,10.2 C10.8,5.2 4.2,5.0 3.6,10.0 C3.2,14.8 9.8,15.2 14,10.2 C17.8,5.4 24.4,5.0 24.6,9.8 C24.8,14.8 18.2,15.0 14,10.2",
   },
+  // Ángulo de un fasor (1,9 ∠ 28°): trazo inclinado y base, como se escribe a mano.
+  "∠": { name: "angle", w: 18, h: 0.84, va: -0.06, d: "M15.4,3.0 Q9.2,9.6 2.8,16.4 Q9.4,16.0 16.2,16.5" },
   "⊥": { name: "perp", w: 18, h: 0.84, va: -0.06, d: "M9.4,3.2 Q9,9.6 8.8,16.4 M2.5,16.6 Q9,16.1 15.6,16.5" },
   "∘": {
     name: "circ",
@@ -285,7 +299,34 @@ const INLINE_GLYPHS: Record<string, InlineGlyph> = {
     va: -0.45,
     d: "M11.6,3.0 C9.6,1.8 7.8,3.6 7.4,7.6 L6.2,13.6 C5.8,17.2 4.2,18.4 2.4,17.2",
   },
-  "⋅": { name: "cdot", w: 8, h: 0.72, va: -0.06, d: "M3.8,10.0 L4.2,10.0" },
+  // «Para todo» de las restricciones con índices (∀ i): una V con su raya.
+  "∀": { name: "forall", w: 18, h: 0.94, va: -0.06, d: "M2.8,3.0 Q6.2,10.0 9.2,16.8 Q12.2,10.0 15.4,3.0 M5.2,8.6 Q9.2,8.2 13.0,8.4" },
+  // «Existe» (∃ c): una E al revés, como se escribe a mano.
+  // Gamma mayúscula (función Γ de Euler): palo vertical con la barra de arriba hacia la derecha.
+  "Γ": { name: "Gamma", w: 15, h: 0.94, va: -0.06, d: "M5.0,16.8 Q4.6,10.0 5.2,3.4 Q9.6,2.8 13.6,3.4" },
+  // Nabla del gradiente (∇f): triángulo con la punta abajo, trazado de una vez.
+  "∇": { name: "nabla", w: 19, h: 0.94, va: -0.06, d: "M2.6,3.4 Q9.4,3.0 16.2,3.2 Q12.6,10.0 9.4,16.8 Q6.0,10.2 2.6,3.4" },
+  // Derivada parcial (∂f/∂x): un seis al revés, con el bucle abajo.
+  "∂": {
+    name: "partial",
+    w: 17,
+    h: 0.94,
+    va: -0.06,
+    d: "M5.2,5.0 C7.6,2.0 13.4,2.4 13.6,8.4 C13.8,14.0 10.4,17.0 7.2,16.6 C3.8,16.2 3.6,11.2 6.8,9.8 C9.4,8.8 12.4,9.6 13.4,11.4",
+  },
+  "∃": { name: "exists", w: 16, h: 0.94, va: -0.06, d: "M3.2,3.4 Q8.4,3.0 13.2,3.2 L13.0,16.6 Q8.2,16.2 3.0,16.6 M5.0,9.8 Q9.0,9.4 12.8,9.6" },
+  // Puntos suspensivos centrados de los desarrollos (+ ⋯): tres puntos gordos con aire.
+  "⋯": {
+    name: "cdots",
+    w: 24,
+    h: 0.72,
+    va: -0.06,
+    d: "M4.0,10.0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z M10.8,10.0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z M17.6,10.0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z",
+  },
+  // Diferencia de conjuntos (ℝ ∖ {1}): barra inclinada hacia la derecha.
+  "∖": { name: "setminus", w: 14, h: 0.94, va: -0.06, d: "M3.0,3.0 Q7.0,10.0 11.2,17.0" },
+  // Punto de multiplicar: gordo y con aire a los lados; el de Caveat es diminuto y queda pegado a las letras.
+  "⋅": { name: "cdot", w: 11, h: 0.72, va: -0.06, d: "M4.3,10.0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 Z" },
   "α": {
     name: "alpha",
     w: 17,
@@ -407,6 +448,31 @@ const INLINE_GLYPHS: Record<string, InlineGlyph> = {
   },
 };
 
+/** Z, z y q de fórmula, con la rayita como se escriben a mano para no confundirlas con un 2 o un 9. */
+const CROSSED_GLYPHS: Record<string, InlineGlyph> = {
+  Z: {
+    name: "Z-crossed",
+    w: 18,
+    h: 0.94,
+    va: -0.06,
+    d: "M3.0,3.6 Q9.4,2.8 15.6,3.2 Q9.0,10.0 2.8,16.6 Q9.6,15.8 16.2,16.4 M5.0,10.4 Q9.2,9.8 13.4,9.8",
+  },
+  z: {
+    name: "z-crossed",
+    w: 16,
+    h: 0.76,
+    va: -0.08,
+    d: "M3.2,5.6 Q8.4,4.8 13.4,5.2 Q8.2,10.6 2.8,15.8 Q8.4,15.2 13.8,15.8 M4.8,10.8 Q8.2,10.2 11.6,10.2",
+  },
+  q: {
+    name: "q-crossed",
+    w: 15,
+    h: 0.96,
+    va: -0.34,
+    d: "M11.8,3.6 C8.2,2.2 3.4,5.2 3.0,9.2 C2.6,12.2 6.8,12.8 10.6,9.2 Q11.4,6.4 11.8,3.6 Q9.8,10.4 7.8,18.8 M4.6,15.4 Q8.4,15.0 12.4,15.0",
+  },
+};
+
 const MATHBB_GLYPHS: Record<string, InlineGlyph> = {
   R: {
     name: "mathbb-R",
@@ -515,6 +581,15 @@ function inlineGlyphSvg(glyph: InlineGlyph): string {
   return `<svg class="pz-glyph" data-hand-glyph="${glyph.name}" aria-hidden="true" viewBox="0 0 ${glyph.w} 20" style="height:${glyph.h}em;width:${width}em;vertical-align:${glyph.va}em"><path d="${glyph.d}" fill="none" stroke="currentColor" stroke-width="${HAND_STROKE}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
 }
 
+/** ∫ de tamaño display: 1 em de ancho y la altura del de KaTeX (1,36 em por encima de la base y 0,86 por debajo). */
+const LARGE_INT_SVG = `<svg class="pz-glyph" data-hand-glyph="int" aria-hidden="true" viewBox="0 0 20 44.4" style="height:2.22em;width:1em;vertical-align:-0.862em"><path d="M18.4,5.6 C18.2,2.2 14.6,1.2 13.2,5.4 C11.8,10.4 9.6,29.6 8.2,37.6 C7.4,42.0 3.4,43.0 1.6,39.6" fill="none" stroke="currentColor" stroke-width="${HAND_STROKE}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+
+/**
+ * ∑ de tamaño display: la caja del de KaTeX (1,05 em por encima de la base y 0,55 por debajo), para que los índices
+ * de debajo (`\sum_j`) queden pegados al signo y no flotando lejos de él.
+ */
+const LARGE_SUM_SVG = `<svg class="pz-glyph" data-hand-glyph="sum" aria-hidden="true" viewBox="0 0 24 32" style="height:1.6em;width:1.2em;vertical-align:-0.55em"><path d="M20.6,4.6 Q12.2,3.0 3.6,3.8 L13.4,16.0 L3.2,28.4 Q12.0,27.6 21.0,28.6" fill="none" stroke="currentColor" stroke-width="${HAND_STROKE}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+
 /** Sustituye en `<span class="katex-html">` los glifos que Caveat no trae, delimitadores grandes, flechas y rayas por trazos SVG manuscritos. */
 function replaceHandGlyphsInHtml(html: string): string {
   const htmlStart = html.indexOf('<span class="katex-html"');
@@ -527,6 +602,26 @@ function replaceHandGlyphsInHtml(html: string): string {
       const glyph = MATHBB_GLYPHS[letter];
       return glyph ? `<span class="${cls}"${attrs}>${inlineGlyphSvg(glyph)}</span>` : full;
     },
+  );
+  // Z, z y q de fórmula (letra matemática, no la de \text{…}): con la rayita para no confundirlas con 2 o 9.
+  body = body.replace(
+    /<span class="(mord mathnormal[^"]*)"[^>]*>([Zzq])<\/span>/g,
+    (_full, cls: string, letter: string) => `<span class="${cls}">${inlineGlyphSvg(CROSSED_GLYPHS[letter]!)}</span>`,
+  );
+  // ∫ grande (con límites): trazo alto e inclinado que ocupa la altura del de KaTeX. Arriba el gancho a la derecha,
+  // junto al límite superior; abajo, a la izquierda, con el inferior metido debajo como en una integral escrita a mano.
+  body = body.replace(
+    /<span class="mop op-symbol large-op" style="margin-right:([0-9.]+)em;([^"]*)">∫<\/span>(<span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist"[^>]*><span style="top:[-0-9.]+em;)margin-left:-[0-9.]+em;/g,
+    (_full, _italic: string, rest: string, limits: string) =>
+      `<span class="mop op-symbol large-op" style="margin-right:0.06em;${rest}">${LARGE_INT_SVG}</span>${limits}margin-left:-0.5em;`,
+  );
+  body = body.replace(
+    /<span class="mop op-symbol large-op" style="margin-right:([0-9.]+)em;([^"]*)">∫<\/span>/g,
+    (_full, _italic: string, rest: string) => `<span class="mop op-symbol large-op" style="margin-right:0.06em;${rest}">${LARGE_INT_SVG}</span>`,
+  );
+  body = body.replace(
+    /<span class="mop op-symbol large-op"( style="[^"]*")?>∑<\/span>/g,
+    (_full, style: string | undefined) => `<span class="mop op-symbol large-op"${style ?? ""}>${LARGE_SUM_SVG}</span>`,
   );
   body = body.replace(/>([^<]+)</g, (full, text: string) => {
     let out = "";
@@ -613,15 +708,33 @@ function replaceHandGlyphsInHtml(html: string): string {
   return head + body;
 }
 
+/**
+ * Letras con tilde o diéresis del castellano. KaTeX las monta como letra sin punto más una tilde suelta (`ı` + `ˊ`),
+ * y con la letra a mano la tilde queda separada («´ındice»). Antes de KaTeX se cambian por letras cirílicas, que KaTeX
+ * deja tal cual, y en el HTML se vuelven a poner las originales: así sale la letra entera de Caveat.
+ */
+const ACCENTED = "áéíóúÁÉÍÓÚñÑüÜ";
+const ACCENT_STANDINS = "жзийкЖЗИЙКлЛмМ";
+
+function protectAccents(tex: string): string {
+  return tex.replace(/[áéíóúÁÉÍÓÚñÑüÜ]/g, (ch) => ACCENT_STANDINS[ACCENTED.indexOf(ch)]!);
+}
+
+function restoreAccents(html: string): string {
+  return html.replace(/[жзийкЖЗИЙКлЛмМ]/g, (ch) => ACCENTED[ACCENT_STANDINS.indexOf(ch)]!);
+}
+
 /** Renderiza TeX con KaTeX sustituyendo todos los símbolos ausentes en Caveat por trazos a mano. */
-export function renderHandKatex(tex: string): string {
+export function renderHandKatex(tex: string, displayMode = true): string {
   try {
-    const raw = katex.renderToString(tex, {
-      displayMode: true,
+    const raw = katex.renderToString(protectAccents(tex), {
+      displayMode,
+      // En línea, dentro de la prosa, solo el dibujo: el texto para lectores de pantalla lo pone quien la llama.
+      ...(displayMode ? {} : { output: "html" as const }),
       throwOnError: false,
       strict: "ignore",
     });
-    return replaceHandGlyphsInHtml(raw);
+    return restoreAccents(replaceHandGlyphsInHtml(raw));
   } catch {
     return tex;
   }
@@ -668,7 +781,7 @@ export function StepArrow({ note }: { note: string }) {
     <button
       type="button"
       className="pz-step"
-      aria-label={`Paso: ${note}`}
+      aria-label={`Paso: ${note.replace(/_(?=[\p{L}\p{N}])/gu, "")}`}
       aria-expanded={open}
       onClick={() => setOpen((value) => !value)}
       onBlur={() => setOpen(false)}
@@ -677,7 +790,7 @@ export function StepArrow({ note }: { note: string }) {
     >
       <HandSign symbol="to" />
       <span className="pz-step-note" role="tooltip">
-        {note}
+        <HandText text={note} />
       </span>
     </button>
   );
@@ -714,18 +827,59 @@ function handGlyphNode(glyph: InlineGlyph, key: number, label: string): ReactNod
  * símbolo que Caveat no trae (π, √, ℝ, α, Δ, ≤, ≥, ≈, ∘, ∩…) por su glifo
  * SVG a mano y convierte superíndices/subíndices Unicode (², ⁻¹, ₀, ₁…) a
  * `<sup>`/`<sub>` con caracteres de Caveat, conservando el `textContent`.
+ * Un subíndice de varias letras o con griegas se escribe con `_`: «R_Fe», «X_μ», «Φ_máx», «R′_2» (sin el `_`
+ * en pantalla).
  */
 export function HandText({ text }: { text: string }) {
-  const chars = Array.from(text);
-  let hasSpecial = false;
-  for (const ch of chars) {
-    if (INLINE_GLYPHS[ch] || UNICODE_MATHBB[ch] || SUPERSCRIPT_MAP[ch] || SUBSCRIPT_MAP[ch]) {
-      hasSpecial = true;
-      break;
+  // Trozos que no se pueden partir al final de la línea: una palabra con glifos o subíndices (Φr, Φmáx, U₁) y una
+  // expresión con operadores (Φr + 2 · Φmáx, t = 0). Si no caben, bajan enteros a la línea siguiente.
+  const parts = text.split(/(\s+)/);
+  const segments: string[] = [];
+  let current = parts[0] ?? "";
+  let lastToken = current;
+  for (let k = 1; k < parts.length; k += 2) {
+    const space = parts[k]!;
+    const next = parts[k + 1] ?? "";
+    const joins = HAND_OPERATOR.test(lastToken) || HAND_OPERATOR.test(next) || HAND_FUNCTION.test(lastToken);
+    if (space === " " && lastToken && next && joins) {
+      current += space + next;
+    } else {
+      segments.push(current, space);
+      current = next;
     }
+    lastToken = next;
   }
-  if (!hasSpecial) return text;
+  segments.push(current);
 
+  let wrapped = false;
+  const nodes = segments.map((segment, index) => {
+    if (!segment.trim()) return segment;
+    const special = Array.from(segment).some(isHandSpecialChar);
+    if (!special && !segment.includes(" ")) return segment;
+    wrapped = true;
+    return (
+      <span key={index} className="pz-hand-nowrap" style={{ whiteSpace: "nowrap" }}>
+        {special ? handChars(segment) : segment}
+      </span>
+    );
+  });
+  return wrapped ? <>{nodes}</> : text;
+}
+
+/** Signos que unen lo que tienen a los lados: con ellos alrededor, la expresión no se parte. */
+const HAND_OPERATOR = /^[+\-−=·×÷/≈≤≥<>±→⇒]+$/;
+/** Funciones que van pegadas a su argumento: «cos 0», «sen 30°». */
+const HAND_FUNCTION = /^(?:sen|cos|tg|tan|ln|log)$/;
+
+const isHandSpecialChar = (ch: string) =>
+  Boolean(ch === "_" || INLINE_GLYPHS[ch] || UNICODE_MATHBB[ch] || SUPERSCRIPT_MAP[ch] || SUBSCRIPT_MAP[ch]);
+
+/** Letras que puede llevar un subíndice escrito con `_` (R_Fe, X_μ, Φ_máx, ε_Rcc, U_1n). */
+const HAND_SUB_CHAR = /[\p{L}\p{N}]/u;
+
+/** Letras de un trozo de prosa: glifos a mano para lo que Caveat no trae y `<sup>`/`<sub>` para los índices. */
+function handChars(text: string): ReactNode[] {
+  const chars = Array.from(text);
   const nodes: ReactNode[] = [];
   let buffer = "";
   let key = 0;
@@ -739,6 +893,20 @@ export function HandText({ text }: { text: string }) {
 
   for (let i = 0; i < chars.length; i++) {
     const ch = chars[i]!;
+    if (ch === "_" && HAND_SUB_CHAR.test(chars[i + 1] ?? "")) {
+      flush();
+      let run = "";
+      while (i + 1 < chars.length && HAND_SUB_CHAR.test(chars[i + 1]!)) {
+        run += chars[i + 1]!;
+        i += 1;
+      }
+      nodes.push(
+        <sub key={key++} className="pz-hand-sub" data-digits={/^\d+$/.test(run) || undefined}>
+          {handChars(run)}
+        </sub>,
+      );
+      continue;
+    }
     if (SUPERSCRIPT_MAP[ch]) {
       flush();
       let mapped = "";
@@ -763,9 +931,26 @@ export function HandText({ text }: { text: string }) {
       }
       i -= 1;
       nodes.push(
-        <sub key={key++} className="pz-hand-sub">
+        <sub key={key++} className="pz-hand-sub" data-digits={/^\d+$/.test(mapped) || undefined}>
           {mapped}
         </sub>,
+      );
+      continue;
+    }
+    if (ch === "√" && HAND_SUB_CHAR.test(chars[i + 1] ?? "")) {
+      // Raíz con su número dentro, igual que en las cuentas: KaTeX con el gancho y la raya a mano (√3, √2,5, √x).
+      flush();
+      // Lo que va dentro: un número (con coma decimal: √2,5) o una sola letra (√x).
+      const radicand = /^(?:\p{N}+(?:,\p{N}+)?|\p{L})/u.exec(chars.slice(i + 1).join(""))![0];
+      i += Array.from(radicand).length;
+      nodes.push(
+        <span key={key++} className="pz-math pz-math-inline">
+          <span className="sr-only">{`√${radicand}`}</span>
+          <span
+            aria-hidden="true"
+            dangerouslySetInnerHTML={{ __html: renderHandKatex(String.raw`\sqrt{${radicand.replace(",", "{,}")}}`, false) }}
+          />
+        </span>,
       );
       continue;
     }
@@ -779,7 +964,7 @@ export function HandText({ text }: { text: string }) {
     buffer += ch;
   }
   flush();
-  return <>{nodes}</>;
+  return nodes;
 }
 
 /** Glifo manuscrito dentro de una figura SVG (`<g>`), en coordenadas del dibujo. */
@@ -818,19 +1003,169 @@ export function HandSvgGlyph({
   );
 }
 
-/** Cuenta de la pizarra: trozos en KaTeX (con letra manuscrita), signos dibujados y flechas de paso. */
+const CLAUSE_BREAK_BEFORE = new Set(["Rightarrow", "Longrightarrow", "implies", "paso"]);
+const CLAUSE_GAP = new Set(["quad", "qquad"]);
+const TIGHT_SPACING_RE = /^(?:\s*(?:\\ |\\;))+\s*/;
+
+/**
+ * Parte una cuenta en expresiones completas: la línea solo puede bajar entre ellas, nunca en medio de una
+ * (`I_{2cc} ≈ 4 831 A` no se separa del `≈`). Se corta tras `;`, `,\ ` o `,\quad` fuera de llaves, paréntesis,
+ * corchetes y conjuntos, convirtiendo en `;` la coma que separa ecuaciones o relaciones, y antes de una flecha de
+ * paso (⇒). Dentro de un entorno (`\begin{aligned}`) no se corta.
+ */
+export function splitHandClauses(tex: string): string[] {
+  const clauses: string[] = [];
+  let braceDepth = 0;
+  let groupDepth = 0;
+  let env = 0;
+  let current = "";
+  const push = () => {
+    if (current.trim()) clauses.push(current.trim());
+    current = "";
+  };
+  // Tras un separador, el espacio TeX que lo sigue sobra: el hueco entre expresiones lo pone la pizarra.
+  const skipSpace = (from: number) => {
+    let j = from;
+    for (;;) {
+      if (tex[j] === " ") j += 1;
+      else if (tex.startsWith(String.raw`\ `, j) || tex.startsWith(String.raw`\;`, j)) j += 2;
+      else if (/^\\q?quad(?![a-zA-Z])/.test(tex.slice(j))) j += tex.startsWith(String.raw`\qquad`, j) ? 6 : 5;
+      else return j;
+    }
+  };
+  for (let i = 0; i < tex.length; i++) {
+    const ch = tex[i]!;
+    if (ch === "\\") {
+      const nextCh = tex[i + 1];
+      if (nextCh === "{") {
+        groupDepth += 1;
+        current += String.raw`\{`;
+        i += 1;
+        continue;
+      }
+      if (nextCh === "}") {
+        groupDepth = Math.max(0, groupDepth - 1);
+        current += String.raw`\}`;
+        i += 1;
+        continue;
+      }
+      const name = /^[a-zA-Z]+/.exec(tex.slice(i + 1))?.[0];
+      if (name === "begin") env += 1;
+      if (name === "end") env = Math.max(0, env - 1);
+      if (name && braceDepth === 0 && groupDepth === 0 && env === 0) {
+        if (CLAUSE_GAP.has(name)) {
+          push();
+          i = skipSpace(i) - 1;
+          continue;
+        }
+        if (CLAUSE_BREAK_BEFORE.has(name)) push();
+      }
+      if (name) {
+        current += `\\${name}`;
+        i += name.length;
+      } else {
+        current += ch + (tex[i + 1] ?? "");
+        i += 1;
+      }
+      continue;
+    }
+    if (ch === "{") {
+      braceDepth += 1;
+      current += ch;
+      continue;
+    }
+    if (ch === "}") {
+      braceDepth = Math.max(0, braceDepth - 1);
+      current += ch;
+      continue;
+    }
+    if (ch === "(" || ch === "[") {
+      groupDepth += 1;
+      current += ch;
+      continue;
+    }
+    if (ch === ")" || ch === "]") {
+      groupDepth = Math.max(0, groupDepth - 1);
+      current += ch;
+      continue;
+    }
+    if (braceDepth === 0 && groupDepth === 0 && env === 0) {
+      if (ch === ";") {
+        current += ";";
+        push();
+        i = skipSpace(i + 1) - 1;
+        continue;
+      }
+      if (ch === ",") {
+        const rest = tex.slice(i + 1);
+        if (/^\s*\\q?quad(?![a-zA-Z])/.test(rest) && current.trim()) {
+          current += ";";
+          push();
+          i = skipSpace(i + 1) - 1;
+          continue;
+        }
+        const tight = TIGHT_SPACING_RE.exec(rest);
+        if (tight) {
+          const next = peekImmediateClause(tex, i + 1 + tight[0].length);
+          const isEq = hasEquationRelation(current) && hasEquationRelation(next);
+          current += isEq ? ";" : ",";
+          push();
+          i = skipSpace(i + 1) - 1;
+          continue;
+        }
+      }
+    }
+    current += ch;
+  }
+  push();
+  return clauses.length ? clauses : [tex];
+}
+
+/** Una expresión completa: sus trozos en KaTeX, signos dibujados y flechas de paso, sin cortes por dentro. */
+function HandClause({ tex }: { tex: string }) {
+  const pieces = splitHandMath(tex);
+  const render = (piece: (typeof pieces)[number], index: number) =>
+    "tex" in piece ? (
+      <HandKatex key={index} tex={piece.tex} />
+    ) : "step" in piece ? (
+      <StepArrow key={index} note={piece.step} />
+    ) : (
+      <HandSign key={index} symbol={piece.symbol} />
+    );
+  // Una flecha de paso o un signo suelto va con la expresión que le sigue: si no cabe, bajan juntos a la línea
+  // siguiente y la flecha nunca se queda colgando al final.
+  const groups: number[][] = [];
+  let pending: number[] = [];
+  pieces.forEach((piece, index) => {
+    pending.push(index);
+    if ("tex" in piece) {
+      groups.push(pending);
+      pending = [];
+    }
+  });
+  if (pending.length) groups.push(pending);
+  return (
+    <span className="pz-math-clause">
+      {groups.map((group) =>
+        group.length === 1 ? (
+          render(pieces[group[0]!]!, group[0]!)
+        ) : (
+          <span key={group[0]} className="pz-math-group">
+            {group.map((index) => render(pieces[index]!, index))}
+          </span>
+        ),
+      )}
+    </span>
+  );
+}
+
+/** Cuenta de la pizarra: expresiones completas que bajan de línea enteras si no caben. */
 export function HandMath({ tex }: { tex: string }) {
   return (
     <div className="pz-math" data-testid="hand-math">
-      {splitHandMath(tex).map((piece, index) =>
-        "tex" in piece ? (
-          <HandKatex key={index} tex={piece.tex} />
-        ) : "step" in piece ? (
-          <StepArrow key={index} note={piece.step} />
-        ) : (
-          <HandSign key={index} symbol={piece.symbol} />
-        ),
-      )}
+      {splitHandClauses(tex).map((clause, index) => (
+        <HandClause key={index} tex={clause} />
+      ))}
     </div>
   );
 }

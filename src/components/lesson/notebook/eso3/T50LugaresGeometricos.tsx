@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { plainRelation, texRelation } from "../format";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const COMPAS_SRC = "/lesson/notebook/metricos-lugares-3eso/compas.png";
 const FAROLA_SRC = "/lesson/notebook/metricos-lugares-3eso/farola.png";
 
@@ -179,7 +180,7 @@ export default function T50LugaresGeometricos() {
           const onCircle = Math.abs(op - 4) <= 0.12;
           return (
             <>
-              <PageHeading eyebrow="Explicar · propiedad que define una figura">
+              <PageHeading eyebrow="Explicar; propiedad que define una figura">
                 Lugar geométrico y circunferencia
               </PageHeading>
               <div className="nb-columns">
@@ -290,7 +291,7 @@ export default function T50LugaresGeometricos() {
           const equal = Math.abs(pA - pB) <= 0.05;
           return (
             <>
-              <PageHeading eyebrow="Explicar · puntos equidistantes de dos extremos">
+              <PageHeading eyebrow="Explicar; puntos equidistantes de dos extremos">
                 Mediatriz de un segmento
               </PageHeading>
               <div className="nb-columns">
@@ -386,7 +387,7 @@ export default function T50LugaresGeometricos() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · distancias iguales y ángulo constante">
+              <PageHeading eyebrow="Explicar; distancias iguales y ángulo constante">
                 Bisectriz de un ángulo y arco capaz
               </PageHeading>
               <div className="nb-columns">
@@ -441,7 +442,7 @@ export default function T50LugaresGeometricos() {
                             P
                           </text>
                           <text x={128} y={178} fontSize={12} fill={C.tangent}>
-                            d₁ = d₂
+                            {hsub("d₁ = d₂")}
                           </text>
                         </>
                       )}
@@ -496,7 +497,7 @@ export default function T50LugaresGeometricos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Farola equidistante a 5 m de A y B
             </PageHeading>
             <div className="nb-columns">
@@ -509,9 +510,7 @@ export default function T50LugaresGeometricos() {
                 />
                 <Note tone="blue">Cada paso mueve 0,5 m sobre la cuadrícula.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,27 +1,28 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Air, Valley, countSelected, restoreMask } from "./sociedad";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { plainRelation } from "../format";
-import { Scale } from "../fq2/movimiento";
 import { Arrow } from "../fq2/fuerzas";
-import { EnergyBar } from "../fq2/energia";
+import { hsub } from "../svg-sub";
 
 /** Física y Química 3.º ESO · 10 Química y sociedad · 4. Efecto invernadero y cambio climático. */
 
-/** CO₂ antes de la Revolución Industrial (ppm). Reto: marcar la concentración actual sabiendo que ha subido un 50 %. */
+/** CO₂ antes de la Revolución Industrial (ppm). Reto: marcar la concentración final sabiendo que ha subido un 50 %. */
 export const PRE = 280;
 export const TARGET_PCT = 50;
 
-type State = { ppm: number; checked: boolean };
-const INITIAL: State = { ppm: 340, checked: false };
+type State = { mask: number; ppm: number; checked: boolean };
+const INITIAL: State = { mask: 7, ppm: 340, checked: false };
 const validate = (raw: unknown): State => {
   const s = (raw ?? {}) as Partial<State>;
   const ok = typeof s.ppm === "number" && Number.isInteger(s.ppm / 20) && s.ppm >= 280 && s.ppm <= 560;
-  return { ppm: ok ? (s.ppm as number) : 340, checked: s.checked === true };
+  const ppm = ok ? (s.ppm as number) : INITIAL.ppm;
+  return { mask: restoreMask(s.mask, (ppm - PRE) / 20, 14), ppm, checked: s.checked === true };
 };
 
 /** Aumento porcentual respecto de 280 ppm. */
@@ -29,7 +30,7 @@ export const increase = (ppm: number) => ((ppm - PRE) / PRE) * 100;
 
 export function checkCO2(ppm: number) {
   const p = increase(ppm);
-  if (p === TARGET_PCT) return { ok: true, message: "Conseguido: (420 − 280) / 280 · 100 = 140 / 280 · 100 = 50 %. Es la concentración de CO₂ que hay hoy." };
+  if (p === TARGET_PCT) return { ok: true, message: "Conseguido: (420 − 280) / 280 · 100 = 140 / 280 · 100 = 50 %." };
   return { ok: false, message: `Con ${ppm} ppm el aumento es (${ppm} − 280) / 280 · 100 ${plainRelation(p, 1)} %; tiene que ser un 50 %.` };
 }
 
@@ -56,22 +57,22 @@ export default function L49Invernadero() {
       },
     },
     {
-      title: "Marca el CO₂ de hoy",
+      title: "Modela el aumento de CO₂",
       done: solved,
       tutor: {
-        say: ["Antes de la Revolución Industrial había 280 ppm de CO₂ en el aire. Hoy hay un 50 % más. Marca la concentración actual."],
+        say: ["Antes de la Revolución Industrial había 280 ppm de CO₂ en el aire. Simula un aumento del 50 %."],
         doubts: [{ id: "pista", label: "Dame una pista", message: "Un 50 % más es la mitad más: 280 + 280 / 2." }],
       },
     },
   ];
 
   return (
-    <Notebook lessonId="fq3-49" title="Efecto invernadero y cambio climático" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-49" title="Efecto invernadero y cambio climático" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · energía que se queda">El efecto invernadero</PageHeading>
+              <PageHeading eyebrow="Explicar; energía que se queda">El efecto invernadero</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -83,17 +84,30 @@ export default function L49Invernadero() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Luz del Sol, infrarrojo y gases de efecto invernadero">
-                    <path d="M20,270 Q240,230 460,270 V320 H20 z" fill={`${C.tangent}44`} />
-                    <circle cx={60} cy={50} r={26} fill={`${C.secant}88`} />
-                    <Arrow x1={85} y1={70} x2={210} y2={240} color={C.secant} label="luz" />
-                    <Arrow x1={260} y1={240} x2={330} y2={110} color={C.derivative} label="infrarrojo" />
+                    {/* Sol y Tierra */}
+                    <circle cx={58} cy={46} r={24} fill={`${C.secant}77`} stroke={C.secant} strokeWidth={1.4} />
+                    <g pointerEvents="none">
+                      <circle cx={432} cy={43} r={23} fill="#72b9dd" stroke={C.ink} strokeWidth={1.5}/>
+                      <path d="M412 34L424 23 433 25 428 33 419 37 425 42 435 46 425 61 421 48Z M453 42L446 30 437 35 436 42 442 46 444 55Z" fill="#ace099" />
+                    </g>
+
+                    {/* Superficie terrestre */}
+                    <path d="M20,256 Q240,218 460,256 V320 H20 Z" fill={`${C.tangent}36`} stroke={C.tangent} strokeWidth={1.3} />
+
+                    <Arrow x1={84} y1={66} x2={200} y2={228} color={C.secant} label="luz solar" labelSide="left" />
+                    <Arrow x1={250} y1={228} x2={326} y2={112} color={C.derivative} label="infrarrojo" labelSide="left" />
+
                     {beat >= 1 && (
                       <>
-                        <rect x={20} y={80} width={440} height={40} fill={`${C.muted}33`} />
-                        <text x={440} y={104} textAnchor="end" fontSize={12} fill={C.ink}>
-                          CO₂, H₂O, CH₄
+                        <path d="M20,96 Q240,68 460,96 V126 Q240,98 20,126 Z" fill={`${C.muted}2c`} stroke={C.muted} strokeWidth={1} />
+                        <text x={240} y={103} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.ink}>
+                          {hsub("atmósfera con CO₂, H₂O, CH₄")}
                         </text>
-                        <Arrow x1={340} y1={120} x2={390} y2={235} color={C.derivative} />
+                        <Arrow x1={338} y1={118} x2={388} y2={224} color={C.derivative} label="vuelve abajo" labelSide="right" />
+                        <rect x={54} y={272} width={372} height={28} rx={9} fill="#fffef7" stroke={C.tangent} strokeWidth={1.2} />
+                        <text x={240} y={290} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                          Sin gases: −18 °C → con efecto invernadero: +15 °C
+                        </text>
                       </>
                     )}
                   </svg>
@@ -104,7 +118,7 @@ export default function L49Invernadero() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un efecto intensificado">Cambio climático</PageHeading>
+              <PageHeading eyebrow="Explicar; un efecto intensificado">Cambio climático</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -118,17 +132,12 @@ export default function L49Invernadero() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Glaciar que retrocede">
-                    <path d="M60,250 L160,120 L260,250 z" fill={`${C.curve}22`} stroke={C.ink} />
-                    <path d="M120,172 L160,120 L200,172 z" fill="#fffef7" stroke={C.curve} />
-                    {beat >= 1 && (
-                      <>
-                        <path d="M260,250 L360,120 L460,250 z" fill={`${C.curve}22`} stroke={C.ink} />
-                        <path d="M345,140 L360,120 L375,140 z" fill="#fffef7" stroke={C.curve} />
-                        <text x={360} y={280} textAnchor="middle" fontSize={12} fill={C.derivative}>
-                          menos hielo
-                        </text>
-                      </>
-                    )}
+                    <Valley />
+                    <g opacity={beat >= 1 ? 1 : 0.15}>
+                      <Valley late />
+                      <path d="M66 282H121" stroke={C.derivative} strokeWidth={3} strokeDasharray="5 4" />
+                      <text x={132} y={287} fontSize={15} fill={C.ink}>Posición inicial del frente del glaciar</text>
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -136,23 +145,22 @@ export default function L49Invernadero() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Marca el CO₂ de hoy</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Modela el aumento de CO₂</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">Antes de la Revolución Industrial había 280 partes por millón (ppm) de CO₂ en el aire. Hoy hay un 50 % más. ¿Cuánto hay?</p>
-                <p className="nb-caption">Arrastra el punto de la escala de concentración.</p>
+                <p className="nb-lead">Antes de la Revolución Industrial había 280 partes por millón (ppm) de CO₂ en el aire. Si la concentración aumenta un 50 %, ¿qué valor alcanza?</p>
+                <p className="nb-caption">Añade grupos con los signos +. Pulsa un grupo añadido para quitarlo. Compara las dos filas del aumento con las de referencia.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: concentración actual de CO₂">
-                  <EnergyBar x={160} y={230} value={PRE} max={560} unit="ppm" label="hacia 1750" color={C.muted} />
-                  <EnergyBar x={260} y={230} value={state.ppm} max={560} unit="ppm" label="hoy" color={solved ? C.tangent : C.derivative} />
-                  <Scale x0={110} y={285} width={240} min={280} max={560} step={20} value={state.ppm} label="CO₂" unit="ppm" color={C.derivative} onChange={(ppm) => setState((s) => (s.ppm === ppm ? s : { ppm, checked: false }))} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: concentración final de CO₂" data-notebook-interactive>
+                  <Air percent={plainRelation(increase(state.ppm), 1)} value={state.ppm} mask={state.mask} toggle={(i) => setState((s) => {
+                    const mask = s.mask ^ (1 << i);
+                    return { mask, ppm: PRE + 20 * countSelected(mask), checked: false };
+                  })} />
                 </svg>
               </div>
             </div>

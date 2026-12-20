@@ -56,7 +56,7 @@ export function SucesionExplorador({ block }: { block: ToolBlock }) {
         <p className="text-2xl font-bold" style={{ color: s.kind === "convergente" ? MANIM.green : s.kind === "divergente" ? MANIM.orange : MANIM.red }} data-testid="tool-su-tipo">
           {s.kind === "convergente" ? `Convergente: límite ${fmtEs(s.limit!, 3)}` : s.kind === "divergente" ? "Divergente: tiende a infinito" : "Oscilante: no tiene límite"}
         </p>
-        <p className="text-lg" data-testid="tool-su-mono">{`${s.mono[0]!.toUpperCase()}${s.mono.slice(1)} · ${s.bounded ? "acotada" : "no acotada"}`}</p>
+        <p className="text-lg" data-testid="tool-su-mono">{`${s.mono[0]!.toUpperCase()}${s.mono.slice(1)}; ${s.bounded ? "acotada" : "no acotada"}`}</p>
       </div>
       <Svg w={W} h={H} testId="tool-su-grafica">
         <line x1={20} y1={py(0)} x2={W - 8} y2={py(0)} stroke={MANIM.ink} strokeWidth={1.5} />

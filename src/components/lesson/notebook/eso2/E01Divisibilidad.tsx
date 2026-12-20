@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -128,7 +128,7 @@ export default function E01Divisibilidad() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · división exacta">La relación de divisibilidad</PageHeading>
+              <PageHeading eyebrow="Explicar; división exacta">La relación de divisibilidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -167,7 +167,7 @@ export default function E01Divisibilidad() {
             k = 10;
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar por 0, 1, 2…">Los múltiplos</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar por 0, 1, 2…">Los múltiplos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -210,7 +210,7 @@ export default function E01Divisibilidad() {
             ));
           return (
             <>
-              <PageHeading eyebrow="Explicar · una propiedad">Sumar múltiplos</PageHeading>
+              <PageHeading eyebrow="Explicar; una propiedad">Sumar múltiplos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -259,7 +259,7 @@ export default function E01Divisibilidad() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · rectángulos de 12">Los divisores</PageHeading>
+              <PageHeading eyebrow="Explicar; rectángulos de 12">Los divisores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -313,7 +313,7 @@ export default function E01Divisibilidad() {
           });
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: los divisores de 36</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: los divisores de 36</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Coloca las 36 fichas en filas iguales. Arrastra el asa para cambiar cuántas van en cada fila.</p>
@@ -330,9 +330,7 @@ export default function E01Divisibilidad() {
                   Anotados: <strong>{found.length ? found.join(", ") : "ninguno"}</strong>
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

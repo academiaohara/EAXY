@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 export type RelChoice = "none" | "D" | "I";
 
 export type PropCompuestaState = {
@@ -159,7 +160,7 @@ export default function A26ProporcionalidadCompuesta() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · más de dos magnitudes">Comparar de una en una</PageHeading>
+              <PageHeading eyebrow="Explicar; más de dos magnitudes">Comparar de una en una</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -234,7 +235,7 @@ export default function A26ProporcionalidadCompuesta() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · invertir la razón">Cuando una magnitud es inversa</PageHeading>
+              <PageHeading eyebrow="Explicar; invertir la razón">Cuando una magnitud es inversa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -257,7 +258,7 @@ export default function A26ProporcionalidadCompuesta() {
                     <rect x={44} y={38} width={120} height={36} fill={`${C.curve}18`} stroke={C.curve} strokeWidth={1.5} />
                     <rect x={164} y={38} width={132} height={36} fill={`${C.secant}1c`} stroke={C.secant} strokeWidth={1.5} />
                     <rect x={296} y={38} width={140} height={36} fill={`${C.point}1c`} stroke={C.point} strokeWidth={1.5} />
-                    <text x={104} y={61} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>Pared (m²)</text>
+                    <text x={104} y={61} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>{hsub("Pared (m²)")}</text>
                     <text x={230} y={61} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.secant}>Horas / día</text>
                     <text x={366} y={61} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.point}>Días</text>
 
@@ -310,7 +311,7 @@ export default function A26ProporcionalidadCompuesta() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · las dos inversas">Dos magnitudes inversas</PageHeading>
+              <PageHeading eyebrow="Explicar; las dos inversas">Dos magnitudes inversas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -371,7 +372,7 @@ export default function A26ProporcionalidadCompuesta() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">La excavadora</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">La excavadora</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -380,13 +381,11 @@ export default function A26ProporcionalidadCompuesta() {
                 <p>1. Pulsa en el gráfico si cada magnitud respecto a los días es <strong>Directa</strong> o <strong>Inversa</strong>.</p>
                 <p>2. Arrastra la marca hasta los días que tarda.</p>
                 <Note tone="blue">
-                  Metros → Días: <strong>{state.relMeters === "none" ? "sin elegir" : state.relMeters === "D" ? "Directa" : "Inversa"}</strong> · Horas/día → Días:{" "}
-                  <strong>{state.relHours === "none" ? "sin elegir" : state.relHours === "D" ? "Directa" : "Inversa"}</strong> · Días: <strong>{es(state.days)}</strong>.
+                  Metros → Días: <strong>{state.relMeters === "none" ? "sin elegir" : state.relMeters === "D" ? "Directa" : "Inversa"}</strong>; Horas/día → Días:{" "}
+                  <strong>{state.relHours === "none" ? "sin elegir" : state.relHours === "D" ? "Directa" : "Inversa"}</strong>; Días: <strong>{es(state.days)}</strong>.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

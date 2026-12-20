@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -68,7 +68,7 @@ export default function B14TrigRazones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · nombres de los lados">Los lados según el ángulo</PageHeading>
+              <PageHeading eyebrow="Explicar; nombres de los lados">Los lados según el ángulo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Triángulo rectángulo de lados 3, 4 y 5 cm.</p>
@@ -100,7 +100,7 @@ export default function B14TrigRazones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · razones">Seno, coseno y tangente</PageHeading>
+              <PageHeading eyebrow="Explicar; razones">Seno, coseno y tangente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Con el mismo triángulo 3, 4, 5:</p>
@@ -134,7 +134,7 @@ export default function B14TrigRazones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el otro ángulo">El otro ángulo agudo</PageHeading>
+              <PageHeading eyebrow="Explicar; el otro ángulo">El otro ángulo agudo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Desde el ángulo β, arriba, se ve el triángulo al revés.</p>
@@ -165,16 +165,14 @@ export default function B14TrigRazones() {
         const By = Y0 - state.a * U;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">tg α = 3/4</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">tg α = 3/4</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra el vértice <strong>B</strong> para construir un triángulo rectángulo en el que <strong>tg α = 3/4</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -174,7 +174,7 @@ export default function A70LinealProblemas() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · de la situación a la fórmula">Dar con m y n en un problema</PageHeading>
+              <PageHeading eyebrow="Explicar; de la situación a la fórmula">Dar con m y n en un problema</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -238,7 +238,7 @@ export default function A70LinealProblemas() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · calcular x conocida y">Despejar y hallar la pendiente</PageHeading>
+              <PageHeading eyebrow="Explicar; calcular x conocida y">Despejar y hallar la pendiente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -301,7 +301,7 @@ export default function A70LinealProblemas() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · punto de corte">Comparar dos tarifas lineales</PageHeading>
+              <PageHeading eyebrow="Explicar; punto de corte">Comparar dos tarifas lineales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -374,7 +374,7 @@ export default function A70LinealProblemas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Temperatura en la montaña
             </PageHeading>
             <div className="nb-columns">
@@ -391,9 +391,7 @@ export default function A70LinealProblemas() {
                   3. Lleva <strong>C</strong> (sobre T = 0 °C) a la altura desde la que hiela.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

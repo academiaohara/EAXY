@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const MIN_AB = 1;
 const MAX_AB = 7;
 const TRACK_X0 = 110;
@@ -132,7 +133,7 @@ export default function T24IdentidadesNotables() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · las cuatro piezas del cuadrado">Cuadrado de una suma</PageHeading>
+              <PageHeading eyebrow="Explicar; las cuatro piezas del cuadrado">Cuadrado de una suma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -154,12 +155,12 @@ export default function T24IdentidadesNotables() {
                     {/* Lado a = 132, b = 78 -> total 210 */}
                     <rect x={126} y={48} width={132} height={132} fill={`${C.curve}26`} stroke={C.curve} strokeWidth={2} />
                     <text x={192} y={120} textAnchor="middle" fontSize={22} fontWeight={700} fill={C.curve}>
-                      {beat >= 2 ? "5² = 25" : "a²"}
+                      {hsub(beat >= 2 ? "5² = 25" : "a²")}
                     </text>
 
                     <rect x={258} y={180} width={78} height={78} fill={`${C.point}28`} stroke={C.point} strokeWidth={2} />
                     <text x={297} y={225} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.point}>
-                      {beat >= 2 ? "3² = 9" : "b²"}
+                      {hsub(beat >= 2 ? "3² = 9" : "b²")}
                     </text>
 
                     {beat >= 1 && (
@@ -189,7 +190,7 @@ export default function T24IdentidadesNotables() {
                     </text>
 
                     <text x={231} y={292} textAnchor="middle" fontSize={16} fontWeight={700} fill={beat >= 1 ? C.tangent : INK.red}>
-                      {beat >= 2 ? "25 + 15 + 15 + 9 = 64" : beat >= 1 ? "a² + 2ab + b²" : "Sin los rectángulos ab falta área"}
+                      {hsub(beat >= 2 ? "25 + 15 + 15 + 9 = 64" : beat >= 1 ? "a² + 2ab + b²" : "Sin los rectángulos ab falta área")}
                     </text>
                   </svg>
                 </div>
@@ -201,7 +202,7 @@ export default function T24IdentidadesNotables() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · por qué suma b² al final">Cuadrado de una diferencia</PageHeading>
+              <PageHeading eyebrow="Explicar; por qué suma b² al final">Cuadrado de una diferencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -224,7 +225,7 @@ export default function T24IdentidadesNotables() {
                     <rect x={136} y={46} width={200} height={200} fill="none" stroke={C.ink} strokeWidth={1.8} />
                     <rect x={136} y={46} width={134} height={134} fill={`${C.curve}24`} stroke={C.curve} strokeWidth={2.2} />
                     <text x={203} y={118} textAnchor="middle" fontSize={19} fontWeight={700} fill={C.curve}>
-                      (a − b)²
+                      {hsub("(a − b)²")}
                     </text>
 
                     {beat >= 1 && (
@@ -244,7 +245,7 @@ export default function T24IdentidadesNotables() {
                       <g>
                         <rect x={270} y={180} width={66} height={66} fill={`${C.tangent}30`} stroke={C.tangent} strokeWidth={2.2} />
                         <text x={303} y={218} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.tangent}>
-                          +b²
+                          {hsub("+b²")}
                         </text>
                       </g>
                     )}
@@ -260,7 +261,7 @@ export default function T24IdentidadesNotables() {
                     </text>
 
                     <text x={236} y={288} textAnchor="middle" fontSize={15} fontWeight={600} fill={beat >= 2 ? C.tangent : C.muted}>
-                      {beat >= 2 ? "Al quitar dos franjas ab, el rincón b² se suma: −2ab + b²" : "Cuadrado total a² recortado por b en ambos lados"}
+                      {hsub(beat >= 2 ? "Al quitar dos franjas ab, el rincón b² se suma: −2ab + b²" : "Cuadrado total a² recortado por b en ambos lados")}
                     </text>
                   </svg>
                 </div>
@@ -272,7 +273,7 @@ export default function T24IdentidadesNotables() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · desarrollar y factorizar">Suma por diferencia</PageHeading>
+              <PageHeading eyebrow="Explicar; desarrollar y factorizar">Suma por diferencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -310,7 +311,7 @@ export default function T24IdentidadesNotables() {
                         </text>
                         <rect x={190} y={168} width={44} height={54} fill={`${INK.red}1a`} stroke={INK.red} strokeDasharray="4 3" strokeWidth={1.6} />
                         <text x={212} y={200} textAnchor="middle" fontSize={14} fill={INK.red}>
-                          −b²
+                          {hsub("−b²")}
                         </text>
                       </g>
                     ) : (
@@ -324,7 +325,7 @@ export default function T24IdentidadesNotables() {
                         </text>
                         <path d="M84,182 V192 H340 V182" fill="none" stroke={C.tangent} strokeWidth={2} />
                         <text x={212} y={214} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.tangent}>
-                          (a + b)(a − b) = a² − b²
+                          {hsub("(a + b)(a − b) = a² − b²")}
                         </text>
                       </g>
                     )}
@@ -336,7 +337,7 @@ export default function T24IdentidadesNotables() {
                           Al revés (factorizar):
                         </text>
                         <text x={240} y={280} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
-                          4x² − 25 = (2x + 5)(2x − 5) · 9x² − 6x + 1 = (3x − 1)²
+                          {hsub("4x² − 25 = (2x + 5)(2x − 5) · 9x² − 6x + 1 = (3x − 1)²")}
                         </text>
                       </g>
                     )}
@@ -361,7 +362,7 @@ export default function T24IdentidadesNotables() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Disección de (a + b)²</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Disección de (a + b)²</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -371,9 +372,7 @@ export default function T24IdentidadesNotables() {
                   a = {es(state.a)}, b = {es(state.b)} → ({es(side)})² = {es(a2)} + {es(2 * ab)} + {es(b2)} = {es(totalArea)}
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

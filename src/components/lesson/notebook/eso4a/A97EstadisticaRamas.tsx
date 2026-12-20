@@ -1,9 +1,9 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { arrowHeadPath, C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { CLASES, checkMuestra } from "./estadistica";
 
@@ -86,7 +86,7 @@ export default function A97EstadisticaRamas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el lenguaje de la estadística">Población y muestra</PageHeading>
+              <PageHeading eyebrow="Explicar; el lenguaje de la estadística">Población y muestra</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Queremos saber cuántas horas duermen los 24 alumnos de un curso.</p>
@@ -123,7 +123,7 @@ export default function A97EstadisticaRamas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · variables">Tipos de variables</PageHeading>
+              <PageHeading eyebrow="Explicar; variables">Tipos de variables</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">De cada alumno podemos anotar muchas cosas.</p>
@@ -191,7 +191,7 @@ export default function A97EstadisticaRamas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · descriptiva e inferencial">Dos ramas</PageHeading>
+              <PageHeading eyebrow="Explicar; descriptiva e inferencial">Dos ramas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">La estadística trabaja en dos direcciones.</p>
@@ -226,8 +226,8 @@ export default function A97EstadisticaRamas() {
                     )}
                     {beat >= 1 && (
                       <g>
-                        <path d="M162,150 C200,120 220,120 250,140" fill="none" stroke={C.tangent} strokeWidth={2.4} />
-                        <path d="M250,140 l-12,-2 l6,10 z" fill={C.tangent} />
+                        <path d="M162,150 C200,120 220,120 246,137.3" fill="none" stroke={C.tangent} strokeWidth={2.4} />
+                        <path d={arrowHeadPath(220, 120, 250, 140, 10)} fill={C.tangent} />
                         <text x={206} y={112} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.tangent}>
                           inferencia
                         </text>
@@ -241,16 +241,14 @@ export default function A97EstadisticaRamas() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Una muestra representativa</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Una muestra representativa</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Pulsa alumnos para elegir una <strong>muestra de 6</strong> que se reparta entre las tres clases <strong>en la misma proporción</strong> que la población.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

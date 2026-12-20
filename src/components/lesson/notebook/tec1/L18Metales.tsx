@@ -1,13 +1,24 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
+import { num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
-import { Card } from "./piezas";
+import { useTween } from "../tween";
+import {
+  Badge,
+  CadBackdrop,
+  q,
+  TecDefs,
+  TechRail,
+  ToggleChip,
+  TPAL,
+  useLiveClock,
+  useTecId,
+} from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 03 Materiales de uso técnico · 4. Metales y aleaciones. */
 
@@ -35,18 +46,27 @@ export function checkBronze(cu: number, sn: number) {
   return { ok: false, message: `Son 500 g, pero el estaño es el ${num(pct, 1)} % de la mezcla. Tiene que ser el 10 %.` };
 }
 
-/** Crisol del reto: 0,3 px por gramo. */
-const G = 0.3;
-const CX = 200;
+/** Crisol del reto: 0,27 px por gramo. */
+const G = 0.27;
+const CX = 180;
 const CW = 120;
-const BOTTOM = 230;
+const BOTTOM = 216;
+
+const ALLOYS = [
+  { id: "steel", name: "Acero", base: "Hierro (>98 %)", add: "+ Carbono (<2 %)", gain: "Mucho más duro y tenaz que el hierro puro.", c: TPAL.blueprint },
+  { id: "brass", name: "Latón", base: "Cobre", add: "+ Cinc", gain: "Dorado, fácil de mecanizar y resistente a la corrosión.", c: TPAL.warn },
+  { id: "bronze", name: "Bronce", base: "Cobre", add: "+ Estaño", gain: "Gran dureza y bajo rozamiento en engranajes y campanas.", c: TPAL.copperDark },
+  { id: "dural", name: "Duraluminio", base: "Aluminio", add: "+ Cobre + Magnesio", gain: "Muy ligero pero con resistencia cercana al acero.", c: TPAL.accent },
+] as const;
 
 export default function L18Metales() {
+  const svgId = useTecId();
   const [state, setState] = useNotebookState("tec1-18", INITIAL, validate);
+  const [magnetOn, setMagnetOn] = useState(true);
+  const [alloyIdx, setAlloyIdx] = useState(0);
+
   const result = state.checked ? checkBronze(state.cu, state.sn) : null;
   const solved = result?.ok === true;
-  const total = state.cu + state.sn;
-  const pct = tinShare(state.cu, state.sn);
 
   const pages: NotebookPage[] = [
     {
@@ -75,108 +95,302 @@ export default function L18Metales() {
     },
   ];
 
+  const resetAll = () => {
+    setMagnetOn(true);
+    setAlloyIdx(0);
+    setState(INITIAL);
+  };
+
   return (
-    <Notebook lessonId="tec1-18" title="Metales y aleaciones" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · con hierro o sin hierro">Férricos y no férricos</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Férricos: contienen hierro, como el acero o la fundición. El imán los atrae y se oxidan con facilidad.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>No férricos: cobre, aluminio, estaño, cinc. El imán no los atrae y resisten mejor la corrosión.</p>
-                    <Note tone="blue">Un imán basta para separarlos.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Un imán atrae un tornillo de acero y no uno de latón">
-                    <path d="M200,40 v60 a40,40 0 0 0 80,0 v-60 h-24 v60 a16,16 0 0 1 -32,0 v-60 z" fill={`${C.derivative}55`} stroke={C.ink} strokeWidth={1.5} />
-                    <rect x={176} y={150} width={40} height={14} fill={C.muted} stroke={C.ink} />
-                    <text x={196} y={190} textAnchor="middle" fontSize={12} fill={C.curve}>
-                      acero
-                    </text>
-                    <line x1={196} x2={210} y1={146} y2={132} stroke={C.curve} strokeDasharray="3 3" />
-                    {beat >= 1 && <rect x={300} y={250} width={40} height={14} fill={`${C.secant}aa`} stroke={C.ink} />}
-                    {beat >= 1 && (
-                      <text x={320} y={290} textAnchor="middle" fontSize={12} fill={C.secant}>
-                        latón: no se mueve
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · cuatro aleaciones">Aleaciones: mezclar para mejorar</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>El acero es hierro con menos de un 2 % de carbono: mucho más duro y resistente que el hierro.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Latón, bronce y duraluminio parten del cobre o del aluminio y ganan dureza o ligereza.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Acero, latón, bronce y duraluminio con sus componentes">
-                    <Card x={130} y={100} w={190} h={56} label="acero" sub="hierro + carbono" color={C.curve} />
-                    <Card x={350} y={100} w={190} h={56} label="latón" sub="cobre + cinc" color={C.secant} active={beat >= 1} />
-                    <Card x={130} y={210} w={190} h={56} label="bronce" sub="cobre + estaño" color={C.derivative} active={beat >= 1} />
-                    <Card x={350} y={210} w={190} h={56} label="duraluminio" sub="aluminio + cobre + magnesio" color={C.point} active={beat >= 1} />
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Funde el bronce</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Una pieza de bronce pesa 500 g y lleva un 10 % de estaño; el resto es cobre. Echa en el crisol el metal justo.</p>
-                <p className="nb-caption">Arrastra los puntos de las escalas de cobre y estaño, de 25 en 25 g.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: cobre y estaño en un crisol">
-                  <rect x={CX} y={BOTTOM - state.cu * G} width={CW} height={state.cu * G} fill={`${C.secant}88`} />
-                  <rect x={CX} y={BOTTOM - total * G} width={CW} height={state.sn * G} fill={`${C.muted}aa`} />
-                  <path d={`M${CX - 6},${BOTTOM - 200} V${BOTTOM + 6} H${CX + CW + 6} V${BOTTOM - 200}`} fill="none" stroke={solved ? C.tangent : C.ink} strokeWidth={3} />
-                  <line x1={CX - 14} x2={CX + CW + 14} y1={BOTTOM - TOTAL * G} y2={BOTTOM - TOTAL * G} stroke={C.muted} strokeDasharray="4 3" />
-                  <text x={CX + CW + 18} y={BOTTOM - TOTAL * G + 4} fontSize={11} fill={C.muted}>
-                    500 g
-                  </text>
-                  <text x={CX - 14} y={BOTTOM - 4} textAnchor="end" fontSize={12} fill={C.secant}>
-                    cobre
-                  </text>
-                  {state.sn > 0 && (
-                    <text x={CX - 14} y={BOTTOM - total * G + 12} textAnchor="end" fontSize={12} fill={C.muted}>
-                      estaño
-                    </text>
-                  )}
-                  <text x={460} y={24} textAnchor="end" fontSize={13} fill={solved ? C.tangent : C.ink}>
-                    {`total: ${total} g · estaño ${plainRelation(pct, 1)} %`}
-                  </text>
-                  <Scale x0={150} y={268} width={200} min={0} max={600} step={25} value={state.cu} label="cobre" unit="g" color={C.secant} onChange={(v) => setState((s) => (s.cu === v ? s : { ...s, cu: v, checked: false }))} />
-                  <Scale x0={150} y={302} width={200} min={0} max={150} step={25} value={state.sn} label="estaño" unit="g" color={C.point} onChange={(v) => setState((s) => (s.sn === v ? s : { ...s, sn: v, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-18" title="Metales y aleaciones" level="Tecnología; 1.º ESO" pages={pages} onReset={resetAll}>
+      {(page, beat) => (
+        <L18Body
+          svgId={svgId}
+          page={page}
+          beat={beat}
+          state={state}
+          setState={setState}
+          result={result}
+          solved={solved}
+          magnetOn={magnetOn}
+          setMagnetOn={setMagnetOn}
+          alloyIdx={alloyIdx}
+          setAlloyIdx={setAlloyIdx}
+        />
+      )}
     </Notebook>
+  );
+}
+
+function L18Body({
+  svgId,
+  page,
+  beat,
+  state,
+  setState,
+  result,
+  solved,
+  magnetOn,
+  setMagnetOn,
+  alloyIdx,
+  setAlloyIdx,
+}: {
+  svgId: string;
+  page: number;
+  beat: number;
+  state: State;
+  setState: (updater: State | ((prev: State) => State)) => void;
+  result: { ok: boolean; message: string } | null;
+  solved: boolean;
+  magnetOn: boolean;
+  setMagnetOn: (v: boolean | ((p: boolean) => boolean)) => void;
+  alloyIdx: number;
+  setAlloyIdx: (v: number) => void;
+}) {
+  const clock = useLiveClock(page === 0 || page === 2, 1);
+  const lift = useTween(magnetOn ? 58 : 0, `${page}-${magnetOn}`);
+
+  if (page === 0) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; con hierro o sin hierro">Férricos y no férricos</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Férricos: contienen hierro (acero, fundición). Un imán los atrae con fuerza y tienden a oxidarse.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>No férricos: cobre, aluminio, estaño, cinc, latón. No los atrae el imán y resisten mejor la corrosión.</p>
+              <Note tone="blue">En el reciclaje basta un electroimán para separar los férricos.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Separación magnética interactiva entre tornillo de acero y de latón">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Separador magnético · prueba el imán" />
+
+              {/* Electroimán de herradura */}
+              <path
+                d="M196,48 v46 a44,44 0 0 0 88,0 v-46 h-22 v46 a22,22 0 0 1 -44,0 v-46 z"
+                fill={magnetOn ? TPAL.warnSoft : `url(#${svgId}-steel)`}
+                stroke={magnetOn ? TPAL.warn : TPAL.steelStroke}
+                strokeWidth={1.8}
+              />
+              {magnetOn && (
+                <g pointerEvents="none" opacity={q(0.45 + 0.35 * Math.sin(clock * 4))}>
+                  <path d="M188,130 Q174,154 176,178" fill="none" stroke={TPAL.blueprint} strokeWidth={1.3} strokeDasharray="3 3" />
+                  <path d="M214,136 Q208,158 206,178" fill="none" stroke={TPAL.blueprint} strokeWidth={1.3} strokeDasharray="3 3" />
+                </g>
+              )}
+
+              {/* Mesa de trabajo */}
+              <rect x={44} y={228} width={392} height={14} rx={3} fill={`url(#${svgId}-wood)`} stroke={TPAL.woodStroke} strokeWidth={1.2} />
+
+              {/* Tornillo de acero (atraído por el imán) */}
+              <g transform={`translate(0 ${q(-lift)})`} pointerEvents="none">
+                <rect x={144} y={208} width={44} height={14} rx={2} fill={`url(#${svgId}-steel)`} stroke={TPAL.ink} strokeWidth={1.4} />
+                <rect x={136} y={204} width={10} height={22} rx={2} fill={`url(#${svgId}-steel-dark)`} stroke={TPAL.ink} strokeWidth={1.4} />
+              </g>
+              <Badge x={162} y={256} text="Acero (férrico)" tone="blue" />
+
+              {/* Tornillo de latón (no magnético) */}
+              {beat >= 1 && (
+                <g pointerEvents="none">
+                  <rect x={294} y={208} width={44} height={14} rx={2} fill={`url(#${svgId}-copper)`} stroke={TPAL.copperDark} strokeWidth={1.4} />
+                  <rect x={286} y={204} width={10} height={22} rx={2} fill={TPAL.copperMid} stroke={TPAL.copperDark} strokeWidth={1.4} />
+                  <Badge x={312} y={256} text="Latón (no férrico)" tone="warn" />
+                </g>
+              )}
+
+              <ToggleChip
+                x={24}
+                y={278}
+                w={180}
+                label={magnetOn ? "Apagar electroimán" : "Activar electroimán"}
+                active={magnetOn}
+                color={TPAL.blueprint}
+                ariaLabel="Activar o apagar el electroimán separador"
+                onClick={() => setMagnetOn((v) => !v)}
+              />
+              <Badge x={456} y={290} text={magnetOn ? "Atrae solo al acero" : "Piezas en reposo"} tone={magnetOn ? "ok" : "neutral"} anchor="end" />
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const active = ALLOYS[alloyIdx]!;
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; cuatro aleaciones">Aleaciones: mezclar para mejorar</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>El acero es hierro mezclado con menos de un 2 % de carbono: gana mucha dureza y tenacidad.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Latón, bronce y duraluminio parten de cobre o aluminio para ganar dureza, ligereza o resistencia a la corrosión.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cuatro aleaciones industriales y su composición">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Aleaciones metálicas · pulsa una ficha" />
+
+              {ALLOYS.map((a, i) => {
+                const enabled = i === 0 || beat >= 1;
+                const isSel = alloyIdx === i;
+                const x = i % 2 === 0 ? 24 : 248;
+                const y = i < 2 ? 48 : 146;
+                return (
+                  <g
+                    key={a.id}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${a.name}: ${a.base} ${a.add}`}
+                    data-notebook-interactive="true"
+                    style={{ cursor: "pointer" }}
+                    opacity={enabled ? 1 : 0.35}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setAlloyIdx(i);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setAlloyIdx(i);
+                      }
+                    }}
+                  >
+                    <rect x={x} y={y} width={208} height={84} rx={8} fill="#ffffff" stroke={isSel ? a.c : TPAL.panelBorder} strokeWidth={isSel ? 2 : 1.1} />
+                    <text x={x + 14} y={y + 24} fontSize={13} fontWeight={700} fill={a.c}>
+                      {a.name}
+                    </text>
+                    {/* Barra de composición */}
+                    <rect x={x + 14} y={y + 36} width={144} height={12} rx={3} fill={`url(#${svgId}-steel)`} stroke={TPAL.steelStroke} strokeWidth={0.8} />
+                    <rect x={x + 160} y={y + 36} width={34} height={12} rx={3} fill={a.c} />
+                    <text x={x + 14} y={y + 68} fontSize={10} fontWeight={600} fill={TPAL.ink}>
+                      {`${a.base} ${a.add}`}
+                    </text>
+                  </g>
+                );
+              })}
+
+              <rect x={24} y={248} width={432} height={46} rx={7} fill="#ffffff" stroke={active.c} strokeWidth={1.3} />
+              <text x={36} y={268} fontSize={11} fontWeight={700} fill={active.c}>
+                {`${active.name} = ${active.base} ${active.add}`}
+              </text>
+              <text x={36} y={284} fontSize={10.5} fill={TPAL.ink}>
+                {active.gain}
+              </text>
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  const total = state.cu + state.sn;
+  const pct = tinShare(state.cu, state.sn);
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Funde el bronce</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Una pieza de bronce pesa 500 g y lleva un 10 % de estaño; el resto es cobre. Echa en el crisol el metal justo.</p>
+          <p className="nb-caption">Ajusta las masas de cobre y estaño en los rieles del crisol.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Crisol refractario de fundición con cobre y estaño">
+            <TecDefs id={svgId} />
+            <CadBackdrop id={svgId} title="Crisol de fundición · objetivo 500 g (10 % Sn)" />
+
+            {/* Cuerpo exterior del crisol refractario */}
+            <path
+              d={`M${CX - 18},54 L${CX - 10},${BOTTOM + 12} H${CX + CW + 10} L${CX + CW + 18},54`}
+              fill={TPAL.stoneLight}
+              stroke={solved ? TPAL.ok : TPAL.stoneStroke}
+              strokeWidth={3}
+              strokeLinejoin="round"
+            />
+            <rect x={CX} y={54} width={CW} height={BOTTOM - 54} fill="#ffffff" stroke={TPAL.panelBorder} />
+
+            {/* Cobre fundido */}
+            {state.cu > 0 && (
+              <rect x={CX + 1} y={q(BOTTOM - state.cu * G)} width={CW - 2} height={q(state.cu * G)} fill={`url(#${svgId}-copper)`} />
+            )}
+            {/* Estaño fundido */}
+            {state.sn > 0 && (
+              <rect x={CX + 1} y={q(BOTTOM - total * G)} width={CW - 2} height={q(state.sn * G)} fill={`url(#${svgId}-steel)`} />
+            )}
+
+            {/* Burbujas térmicas animadas si hay metal */}
+            {total > 0 &&
+              [0, 1, 2].map((b) => {
+                const age = (clock * 0.7 + b * 0.33) % 1;
+                const by = q(BOTTOM - age * Math.min(140, total * G));
+                return <circle key={b} cx={CX + 26 + b * 34} cy={by} r={2.8} fill="#ffffff" fillOpacity={q(0.65 * (1 - age))} />;
+              })}
+
+            {/* Marca objetivo 500 g */}
+            <line x1={CX - 22} x2={CX + CW + 22} y1={q(BOTTOM - TOTAL * G)} y2={q(BOTTOM - TOTAL * G)} stroke={TPAL.blueprint} strokeWidth={1.6} strokeDasharray="5 3" />
+            <Badge x={CX + CW + 32} y={q(BOTTOM - TOTAL * G)} text="500 g" tone="blue" anchor="start" w={56} />
+
+            <text x={CX - 22} y={BOTTOM - 8} textAnchor="end" fontSize={11} fontWeight={700} fill={TPAL.copperDark}>
+              cobre
+            </text>
+            {state.sn > 0 && (
+              <text x={CX - 22} y={q(BOTTOM - total * G + 10)} textAnchor="end" fontSize={11} fontWeight={700} fill={TPAL.steelStroke}>
+                estaño
+              </text>
+            )}
+
+            {/* Telemetría superior */}
+            <Badge
+              x={456}
+              y={48}
+              text={`Total: ${total} g · estaño ${plainRelation(pct, 1)} %`}
+              tone={solved ? "ok" : total === TOTAL ? "warn" : "neutral"}
+              anchor="end"
+            />
+
+            <TechRail
+              x0={138}
+              y={254}
+              width={236}
+              min={0}
+              max={600}
+              step={25}
+              value={state.cu}
+              label="cobre"
+              unit="g"
+              color={TPAL.copperMid}
+              onChange={(v) => setState((s) => (s.cu === v ? s : { ...s, cu: v, checked: false }))}
+            />
+            <TechRail
+              x0={138}
+              y={288}
+              width={236}
+              min={0}
+              max={150}
+              step={25}
+              value={state.sn}
+              label="estaño"
+              unit="g"
+              color={TPAL.accent}
+              onChange={(v) => setState((s) => (s.sn === v ? s : { ...s, sn: v, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
   );
 }

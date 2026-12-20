@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -60,7 +60,7 @@ export default function G25InecuacionLineal() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · resolver">Resolver y escribir la solución</PageHeading>
+              <PageHeading eyebrow="Explicar; resolver">Resolver y escribir la solución</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">5x − 3 ≥ 2x + 9</p>
@@ -87,7 +87,7 @@ export default function G25InecuacionLineal() {
           const f = page === 1 ? (x: number) => 2 * x - 6 : (x: number) => -2 * x + 4;
           return (
             <>
-              <PageHeading eyebrow={page === 1 ? "Explicar · gráfica" : "Explicar · pendiente negativa"}>{page === 1 ? "Interpretación gráfica" : "Coeficiente negativo"}</PageHeading>
+              <PageHeading eyebrow={page === 1 ? "Explicar; gráfica" : "Explicar; pendiente negativa"}>{page === 1 ? "Interpretación gráfica" : "Coeficiente negativo"}</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">{page === 1 ? "2x − 6 > 0" : "−2x + 4 ≥ 0"}</p>
@@ -123,16 +123,14 @@ export default function G25InecuacionLineal() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">−3x + 6 &lt; 0</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">−3x + 6 &lt; 0</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Construye en la recta de abajo la solución de <strong>−3x + 6 &lt; 0</strong>. Arrastra un extremo más allá del borde para llevarlo a ±∞ y toca su paréntesis para abrirlo o cerrarlo.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

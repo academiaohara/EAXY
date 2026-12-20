@@ -35,7 +35,7 @@ export function Cc160Sistemas() {
       check={(s) => checkRecta2x2(s.a, s.b)}
       theory={[
         {
-          eyebrow: "Explicar · rectas",
+          eyebrow: "Explicar; rectas",
           title: "Resolver y mirar",
           say: "Una ecuación ax + by = c es una recta. Resolver un sistema de dos ecuaciones es buscar los puntos que están en las dos rectas a la vez.",
           doubt: ["¿x + y = 5 y x − y = 1?", "Sumando, 2x = 6: x = 3 e y = 2. Las rectas se cortan en (3, 2)."],
@@ -53,7 +53,7 @@ export function Cc160Sistemas() {
           ),
         },
         {
-          eyebrow: "Explicar · casos",
+          eyebrow: "Explicar; casos",
           title: "Tres posibilidades",
           say: "Si las rectas se cortan, hay una solución (compatible determinado). Si coinciden, infinitas (indeterminado). Si son paralelas, ninguna (incompatible).",
           doubt: ["¿x + y = 3 y 2x + 2y = 6?", "Es la misma recta: infinitas soluciones."],
@@ -72,7 +72,7 @@ export function Cc160Sistemas() {
           ),
         },
         {
-          eyebrow: "Explicar · métodos",
+          eyebrow: "Explicar; métodos",
           title: "Sustitución, igualación y reducción",
           say: "Los tres métodos llegan a la misma solución. Reducción (sumar o restar las ecuaciones) es la idea que se generaliza en el método de Gauss.",
           doubt: ["¿2x + y = 7 y x − y = 2?", "Sumando: 3x = 9, x = 3 e y = 1."],
@@ -139,7 +139,7 @@ export function Cc161Equivalentes() {
       check={(s) => checkEquivalente(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · equivalentes",
+          eyebrow: "Explicar; equivalentes",
           title: "Mismas soluciones, otra forma",
           say: "Dos sistemas son equivalentes si tienen exactamente las mismas soluciones. Se obtiene uno equivalente multiplicando una ecuación por un número distinto de 0 o sumándole otra multiplicada por un número.",
           doubt: ["¿Y multiplicar por 0?", "La ecuación se vuelve 0 = 0 y se pierde información: no vale."],
@@ -157,7 +157,7 @@ export function Cc161Equivalentes() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un sistema y su equivalente",
           say: "En 2x + y = 7, x − y = 2, cambiar E₂ por E₁ + E₂ da 3x = 9: un sistema equivalente en el que se despeja x de inmediato.",
           doubt: ["¿Por qué tiene la misma solución?", "Todo punto que cumple E₁ y E₂ cumple también su suma."],
@@ -175,7 +175,7 @@ export function Cc161Equivalentes() {
           ),
         },
         {
-          eyebrow: "Explicar · Gauss",
+          eyebrow: "Explicar; Gauss",
           title: "El principio de Gauss",
           say: "El método de Gauss transforma el sistema en otros equivalentes cada vez más sencillos, hasta poder resolverlo de abajo hacia arriba.",
           doubt: ["¿Qué se ve en el dibujo?", "Todas las rectas nuevas pasan por la misma solución: giran alrededor de ella."],
@@ -244,7 +244,7 @@ export function Cc162ExpTrig() {
       check={(s) => checkExpTrig(s.a, s.b)}
       theory={[
         {
-          eyebrow: "Explicar · tabla",
+          eyebrow: "Explicar; tabla",
           title: "Tabla de integrales inmediatas",
           say: "Todas salen de invertir una derivada conocida: es la tabla de derivadas leída al revés.",
           doubt: ["¿∫ aˣ dx?", "aˣ / ln a + C."],
@@ -252,7 +252,7 @@ export function Cc162ExpTrig() {
           draw: () => <Graph label="eˣ" x0={-3} x1={2} y0={-1} y1={7} fns={[{ f: Math.exp }]} />,
         },
         {
-          eyebrow: "Explicar · tangente",
+          eyebrow: "Explicar; tangente",
           title: "La tangente",
           say: "1/cos² x = 1 + tg² x es la derivada de tg x, así que su integral es tg x + C.",
           doubt: ["¿∫ (1 + tg² x) dx?", "tg x + C: es la misma función."],
@@ -260,7 +260,7 @@ export function Cc162ExpTrig() {
           draw: () => <Graph label="tg x" x0={-1.5} x1={1.5} y0={-5} y1={5} fns={[{ f: safe(Math.tan) }]} />,
         },
         {
-          eyebrow: "Explicar · combinar",
+          eyebrow: "Explicar; combinar",
           title: "Combinaciones",
           say: "Con la linealidad se integra término a término: ∫ (3eˣ − 2 sen x) dx = 3eˣ + 2 cos x + C.",
           doubt: ["¿∫ 3 cos x dx?", "3 sen x + C."],

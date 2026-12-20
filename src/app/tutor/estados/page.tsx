@@ -4,7 +4,7 @@ import { TutorShowcase } from "@/components/tutor/tutor-showcase";
 import { TUTOR_NICKNAME } from "@/lib/tutor/identity";
 
 export const metadata: Metadata = {
-  title: `${TUTOR_NICKNAME} · estados`,
+  title: `${TUTOR_NICKNAME}; estados`,
   description: `Estados y animaciones de ${TUTOR_NICKNAME}, el tutor de illi school.`,
 };
 

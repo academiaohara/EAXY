@@ -33,6 +33,29 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "El resultado es 12",
   },
   {
+    title: "El congelador",
+    level: "basico",
+    lesson: 2,
+    statement: "Encendemos un congelador que está a 18 °C. Su temperatura baja 3 °C cada 2 minutos. ¿Cuánto tarda en llegar a −15 °C?",
+    steps: [
+      { tex: String.raw`18 - (-15) = 33`, say: "Calculamos cuántos grados tiene que bajar: de 18 a −15." },
+      { tex: String.raw`33 : 3 = 11`, say: "Contamos cuántas bajadas de 3 grados caben en 33." },
+      { tex: String.raw`11 \cdot 2 = 22 \text{ min}`, say: "Cada bajada dura 2 minutos: multiplicamos." },
+    ],
+    answer: "Tarda 22 minutos",
+  },
+  {
+    title: "Los años de Arquímedes",
+    level: "basico",
+    lesson: 2,
+    statement: "Arquímedes nació en el año 287 a. C. y murió en el 212 a. C. ¿Cuántos años vivió?",
+    steps: [
+      { tex: String.raw`\text{nace: } -287 \qquad \text{muere: } -212`, say: "Escribimos los años antes de Cristo como números negativos." },
+      { tex: String.raw`-212 - (-287) = -212 + 287 = 75`, say: "Restamos el año de nacimiento al de la muerte." },
+    ],
+    answer: "Vivió 75 años",
+  },
+  {
     title: "Racionales en la recta",
     level: "medio",
     lesson: 4,
@@ -56,6 +79,32 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "84/126 = 2/3",
     answerTex: String.raw`\frac{84}{126} = \frac{2}{3}`,
+  },
+  {
+    title: "La pelota que bota",
+    level: "medio",
+    lesson: 8,
+    statement: String.raw`Una pelota cae desde 2,7 m y en cada bote pierde $\frac{1}{3}$ de la altura del bote anterior. ¿Qué fracción de la altura inicial alcanza en el tercer bote? ¿Cuántos metros es eso?`,
+    steps: [
+      { tex: String.raw`1 - \frac{1}{3} = \frac{2}{3}`, say: "Si pierde un tercio, en cada bote conserva dos tercios." },
+      { tex: String.raw`\left(\frac{2}{3}\right)^3 = \frac{8}{27}`, say: "Tres botes: multiplicamos tres veces por dos tercios." },
+      { tex: String.raw`\frac{8}{27} \cdot 2{,}7 = 0{,}8 \text{ m}`, say: "Aplicamos esa fracción a la altura inicial." },
+    ],
+    answer: "Llega a 8/27 de la altura inicial: 0,8 m",
+    answerTex: String.raw`\frac{8}{27} \text{ de la altura} = 0{,}8 \text{ m}`,
+  },
+  {
+    title: "El poste de tres colores",
+    level: "medio",
+    lesson: 8,
+    statement: "Un cuarto de un poste está pintado de blanco; dos tercios del resto, de azul, y lo que queda, 1,5 m, de rojo. ¿Cuánto mide el poste? ¿Cuánto mide la parte azul?",
+    steps: [
+      { tex: String.raw`1 - \frac{1}{4} = \frac{3}{4}`, say: "Tras el blanco queda tres cuartos del poste." },
+      { tex: String.raw`\frac{1}{3} \cdot \frac{3}{4} = \frac{1}{4}`, say: "El rojo es el tercio del resto que no es azul." },
+      { tex: String.raw`\frac{1}{4} \to 1{,}5 \text{ m} \;\Rightarrow\; \text{poste} = 6 \text{ m}`, say: "Un cuarto del poste mide 1,5 m: el poste entero, cuatro veces más." },
+      { tex: String.raw`\frac{2}{3} \cdot \frac{3}{4} = \frac{1}{2} \;\Rightarrow\; 3 \text{ m}`, say: "La parte azul es la mitad del poste." },
+    ],
+    answer: "El poste mide 6 m y la parte azul, 3 m",
   },
   {
     title: "Potencias de exponente entero",
@@ -82,6 +131,19 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`\frac{2}{5} \to 480 \qquad \frac{1}{5} \to 240 \qquad 1 \to 1\,200`, say: "Reducimos a la unidad." },
     ],
     answer: "El sueldo es de 1 200 €",
+  },
+  {
+    title: "El equipo de música a plazos",
+    level: "reto",
+    lesson: 8,
+    statement: String.raw`Marta compra un equipo de música a plazos. Al comprarlo paga $\frac{2}{7}$ del precio; al mes siguiente, $\frac{3}{5}$ de lo que le quedaba, y al otro mes, el resto, 240 €. ¿Cuánto costaba? ¿Cuánto pagó cada vez?`,
+    steps: [
+      { tex: String.raw`1 - \frac{2}{7} = \frac{5}{7}`, say: "Tras el primer pago le queda cinco séptimos." },
+      { tex: String.raw`\frac{2}{5} \cdot \frac{5}{7} = \frac{2}{7}`, say: "En el último pago abona dos quintos de esos cinco séptimos." },
+      { tex: String.raw`\frac{2}{7} \to 240 \;\Rightarrow\; \frac{1}{7} \to 120 \;\Rightarrow\; 840 \text{ €}`, say: "Dos séptimos son 240 €: un séptimo, 120 €, y el total, 7 séptimos." },
+      { tex: String.raw`240 \qquad \frac{3}{5} \cdot 600 = 360 \qquad 240`, say: "Calculamos cada pago: el primero son dos séptimos de 840 y el segundo, tres quintos de lo que quedaba." },
+    ],
+    answer: "Costaba 840 €: pagó 240 €, 360 € y 240 €",
   },
 ];
 
@@ -158,7 +220,19 @@ function Sueldo({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Orden, null, Racionales, null, null, Sueldo];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Orden,
+  null,
+  null,
+  null,
+  Racionales,
+  null,
+  null,
+  null,
+  null,
+  Sueldo,
+  null,
+];
 
 export default function EnterosEjercicios() {
   return (

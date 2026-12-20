@@ -7,9 +7,14 @@ test("la página principal carga correctamente", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 1, name: /Las ciencias, por fin claras/ }),
   ).toBeVisible();
-  await expect(
-    page.locator('a[href="#materias"]', { hasText: "Elegir mi curso" }),
-  ).toBeVisible();
+  await expect(page.getByTestId("school-home-mis-asignaturas")).toHaveAttribute(
+    "href",
+    "/aprender",
+  );
+  await expect(page.getByTestId("school-home-catalogo")).toHaveAttribute(
+    "href",
+    "/aprender/explorar",
+  );
 });
 
 test("la cabecera de inicio enlaza a las secciones de la app", async ({
@@ -26,6 +31,10 @@ test("la cabecera de inicio enlaza a las secciones de la app", async ({
     "href",
     "/aprender",
   );
+  await expect(page.getByTestId("app-nav-explorar")).toHaveAttribute(
+    "href",
+    "/aprender/explorar",
+  );
   await expect(page.getByTestId("app-nav-repasar")).toHaveAttribute(
     "href",
     "/repasar",
@@ -34,55 +43,6 @@ test("la cabecera de inicio enlaza a las secciones de la app", async ({
     "href",
     "/perfil",
   );
-});
-
-test("inicio organiza materias por año sin repetir la asignatura", async ({
-  page,
-}) => {
-  await page.goto("/school");
-
-  await expect(page.getByTestId("section-dot-nav")).toHaveCount(0);
-  await expect(
-    page.getByRole("region", { name: "¿Qué quieres aprender?" }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("region", { name: "Menos dudas. Más avanzar." }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("region", { name: "Preguntas frecuentes" }),
-  ).toBeVisible();
-
-  const matematicas = page.getByTestId("home-subject-matematicas");
-  await expect(matematicas.getByText("1 ESO", { exact: true })).toBeVisible();
-  await expect(matematicas.getByText("4 ESO", { exact: true })).toBeVisible();
-  await expect(
-    matematicas.getByText("1 Bachillerato", { exact: true }),
-  ).toBeVisible();
-  await expect(
-    matematicas.getByText("2 Bachillerato", { exact: true }),
-  ).toBeVisible();
-  await expect(matematicas.getByText(/1º/)).toHaveCount(0);
-  await expect(matematicas.getByText(/Matemáticas 1/)).toHaveCount(0);
-
-  const fisica = page.getByTestId("home-subject-fisica");
-  await expect(fisica.getByLabel("2 Bachillerato, próximamente")).toBeVisible();
-  await expect(
-    fisica.getByRole("link", { name: "2 Bachillerato" }),
-  ).toHaveCount(0);
-});
-
-test("inicio muestra un siguiente paso real cuando existe", async ({
-  page,
-}) => {
-  await page.goto("/school");
-
-  const card = page.getByTestId("home-continue-card");
-  await expect(card).toBeVisible();
-  await expect(
-    card.locator('a[href*="/aprender/"]', {
-      hasText: /Empezar|Continuar|Repasar/,
-    }),
-  ).toBeVisible();
 });
 
 test("el logo de la app lleva a inicio", async ({ page }) => {

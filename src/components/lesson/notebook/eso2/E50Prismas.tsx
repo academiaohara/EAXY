@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { Solid } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const CAJA_SRC = "/lesson/notebook/cuerpos-2eso/caja-zapatos.png";
 
 function CajaFallback({ x, y }: { x: number; y: number }) {
@@ -155,7 +156,7 @@ export default function E50Prismas() {
           const triH = 48;
           return (
             <>
-              <PageHeading eyebrow="Explicar · desarrollo de un prisma recto">Área lateral y área total</PageHeading>
+              <PageHeading eyebrow="Explicar; desarrollo de un prisma recto">Área lateral y área total</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -253,7 +254,7 @@ export default function E50Prismas() {
           const y0 = 108;
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres pares de caras">Ortoedro y cubo</PageHeading>
+              <PageHeading eyebrow="Explicar; tres pares de caras">Ortoedro y cubo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -316,7 +317,7 @@ export default function E50Prismas() {
                           6·2
                         </text>
                         <text x={292} y={y0 + b + c + 24} textAnchor="middle" fontSize={14} fill={C.ink}>
-                          2(18 + 12 + 6) = 72 cm²
+                          {hsub("2(18 + 12 + 6) = 72 cm²")}
                         </text>
                       </g>
                     )}
@@ -325,7 +326,7 @@ export default function E50Prismas() {
                       <g>
                         <Solid kind="prisma" n={4} cx={78} cy={268} r={34} h={46} color={C.tangent} />
                         <text x={78} y={298} textAnchor="middle" fontSize={13} fill={C.tangent}>
-                          a = 5 dm: 6 · 5² = 150 dm²
+                          {hsub("a = 5 dm: 6 · 5² = 150 dm²")}
                         </text>
                       </g>
                     )}
@@ -343,7 +344,7 @@ export default function E50Prismas() {
           const dy = 72;
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo desarrollado">Un prisma de base rombo</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo desarrollado">Un prisma de base rombo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -417,7 +418,7 @@ export default function E50Prismas() {
                           10 cm
                         </text>
                         <text x={358} y={298} textAnchor="middle" fontSize={14} fontWeight={600} fill={beat >= 2 ? C.secant : C.curve}>
-                          {beat >= 2 ? "2 bases de 24 cm²" : "4 caras de 5 × 10 cm"}
+                          {hsub(beat >= 2 ? "2 bases de 24 cm²" : "4 caras de 5 × 10 cm")}
                         </text>
                       </g>
                     )}
@@ -445,7 +446,7 @@ export default function E50Prismas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Diseña el ortoedro</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Diseña el ortoedro</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -454,9 +455,7 @@ export default function E50Prismas() {
                 </p>
                 <Note tone="blue">Cada división de la cuadrícula vale 1 cm. El desarrollo de la derecha sigue tus medidas.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

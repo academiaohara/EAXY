@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -136,7 +136,7 @@ export default function N08Criterios() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · mirar sin dividir">Entre 2, 5 y 10: la última cifra</PageHeading>
+              <PageHeading eyebrow="Explicar; mirar sin dividir">Entre 2, 5 y 10: la última cifra</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">1 236 = 1 230 + 6. La parte 1 230 es múltiplo de 10, así que de 2 y de 5.</p>
@@ -182,7 +182,7 @@ export default function N08Criterios() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sumar cifras">Entre 3 y 9: la suma de las cifras</PageHeading>
+              <PageHeading eyebrow="Explicar; sumar cifras">Entre 3 y 9: la suma de las cifras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">¿Es 4 152 divisible entre 3? ¿Y entre 9?</p>
@@ -226,7 +226,7 @@ export default function N08Criterios() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · más criterios">Entre 4, 6, 11 y 12</PageHeading>
+              <PageHeading eyebrow="Explicar; más criterios">Entre 4, 6, 11 y 12</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -295,7 +295,7 @@ export default function N08Criterios() {
         );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Completa el número</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Completa el número</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -303,9 +303,7 @@ export default function N08Criterios() {
                   4 y entre 9.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -318,7 +316,7 @@ export default function N08Criterios() {
                     7 3<tspan fill={solved ? C.tangent : C.point}>{a}{b}</tspan>
                   </text>
                   <text x={328} y={305} textAnchor="middle" fontSize={13} fill={C.muted}>
-                    decenas · unidades
+                    decenas; unidades
                   </text>
                 </svg>
               </div>

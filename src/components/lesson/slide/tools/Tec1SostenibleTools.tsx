@@ -69,8 +69,8 @@ export function IndicadoresDecisionExplorador({ block }: { block: ToolBlock }) {
               {d.n}
               <span className="text-[color:var(--stage-muted,#b8c2d0)]">
                 (amb. {d.a > 0 ? "+" : ""}
-                {d.a} · soc. {d.s > 0 ? "+" : ""}
-                {d.s} · eco. {d.e > 0 ? "+" : ""}
+                {d.a}; soc. {d.s > 0 ? "+" : ""}
+                {d.s}; eco. {d.e > 0 ? "+" : ""}
                 {d.e})
               </span>
             </label>
@@ -359,7 +359,7 @@ export function ParqueRenovableExplorador({ block }: { block: ToolBlock }) {
           </text>
         ))}
         <text x={56} y={30} fill={MANIM.muted} fontSize={11}>
-          MW · rojo: demanda · verde: generación renovable
+          MW; rojo: demanda; verde: generación renovable
         </text>
       </Svg>
       <Readout>

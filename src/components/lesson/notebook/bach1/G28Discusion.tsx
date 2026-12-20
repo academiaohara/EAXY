@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -88,7 +88,7 @@ export default function G28Discusion() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · clasificar">La última ecuación lo decide</PageHeading>
+              <PageHeading eyebrow="Explicar; clasificar">La última ecuación lo decide</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -129,7 +129,7 @@ export default function G28Discusion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · parámetro">Compatible indeterminado: un parámetro</PageHeading>
+              <PageHeading eyebrow="Explicar; parámetro">Compatible indeterminado: un parámetro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -156,7 +156,7 @@ export default function G28Discusion() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · elegir k">Una solución particular</PageHeading>
+              <PageHeading eyebrow="Explicar; elegir k">Una solución particular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -196,16 +196,14 @@ export default function G28Discusion() {
         const b = state.n - 1;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Infinitas soluciones</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Infinitas soluciones</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Al escalonar el sistema, la última fila queda <strong>(m − 2)z = n − 1</strong>. Mueve m y n para que tenga <strong>infinitas soluciones</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

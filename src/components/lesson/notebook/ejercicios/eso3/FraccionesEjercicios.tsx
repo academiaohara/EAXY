@@ -34,6 +34,31 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`0{,}\overline{36} = \frac{4}{11}`,
   },
   {
+    title: "Los frascos de perfume",
+    level: "basico",
+    lesson: 4,
+    statement: String.raw`Con una botella de $\frac{3}{4}$ de litro de perfume llenamos 25 frasquitos iguales. ¿Qué fracción de litro cabe en cada uno?`,
+    steps: [
+      { tex: String.raw`\frac{3}{4} : 25`, say: "Repartimos la botella entre los 25 frasquitos: dividimos." },
+      { tex: String.raw`\frac{3}{4} : \frac{25}{1} = \frac{3 \cdot 1}{4 \cdot 25} = \frac{3}{100}`, say: "Dividimos en cruz: arriba 3 por 1 y abajo 4 por 25." },
+      { tex: String.raw`\frac{3}{100} = 0{,}03 \text{ L} = 30 \text{ mL}`, say: "Lo pasamos a decimal y a mililitros para hacernos una idea." },
+    ],
+    answer: "3/100 de litro (30 mL) en cada frasco",
+    answerTex: String.raw`\frac{3}{100} \text{ L}`,
+  },
+  {
+    title: "¿Qué IVA me han cobrado?",
+    level: "basico",
+    lesson: 8,
+    statement: "He pagado 907,50 € por un artículo que costaba 750 € sin IVA. ¿Qué porcentaje de IVA me han aplicado?",
+    steps: [
+      { tex: String.raw`907{,}50 - 750 = 157{,}50`, say: "Calculamos cuántos euros son de IVA." },
+      { tex: String.raw`\frac{157{,}50}{750} = 0{,}21`, say: "Dividimos el IVA entre el precio sin IVA, que es la base." },
+      { tex: String.raw`0{,}21 = 21\,\%`, say: "Pasamos el decimal a porcentaje multiplicando por 100." },
+    ],
+    answer: "Un 21 % de IVA",
+  },
+  {
     title: "La fracción como operador",
     level: "medio",
     lesson: 6,
@@ -57,6 +82,30 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "El resultado es 5/2",
     answerTex: String.raw`\frac{3}{4} : \left(\frac{1}{2} - \frac{1}{3}\right) - 2 = \frac{5}{2}`,
+  },
+  {
+    title: "El premio repartido",
+    level: "medio",
+    lesson: 6,
+    statement: String.raw`Seis amigos se reparten $\frac{3}{7}$ de un premio y el resto lo dan a una ONG. Cada amigo recibe 25 €. ¿De cuánto era el premio? ¿Cuánto donan?`,
+    steps: [
+      { tex: String.raw`6 \cdot 25 = 150`, say: "Calculamos lo que se reparten entre los seis: son los 3/7 del premio." },
+      { tex: String.raw`150 : 3 = 50 \qquad 50 \cdot 7 = 350`, say: "Un séptimo son 50 €; el premio entero, 7 séptimos." },
+      { tex: String.raw`350 - 150 = 200`, say: "Restamos lo que se quedan para saber lo que donan." },
+    ],
+    answer: "El premio era de 350 €; donan 200 €",
+  },
+  {
+    title: "El depósito casi lleno",
+    level: "medio",
+    lesson: 6,
+    statement: String.raw`Un depósito está lleno hasta los $\frac{5}{7}$ de su capacidad. Faltan 400 litros para llenarlo. ¿Cuál es su capacidad?`,
+    steps: [
+      { tex: String.raw`1 - \frac{5}{7} = \frac{2}{7}`, say: "Calculamos la fracción que falta por llenar." },
+      { tex: String.raw`400 : 2 = 200`, say: "Los 400 litros son 2 séptimos: un séptimo son 200 litros." },
+      { tex: String.raw`200 \cdot 7 = 1\,400`, say: "El depósito entero son 7 séptimos." },
+    ],
+    answer: "La capacidad es de 1 400 L",
   },
   {
     title: "Sube y baja el mismo porcentaje",
@@ -83,6 +132,31 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "1,2333… = 37/30",
     answerTex: String.raw`1{,}2\overline{3} = \frac{37}{30}`,
+  },
+  {
+    title: "La cuenta del banco",
+    level: "reto",
+    lesson: 6,
+    statement: String.raw`De una cuenta retiramos $\frac{3}{8}$ del dinero y después $\frac{7}{10}$ de lo que quedaba. Ahora quedan 1 800 €. ¿Cuánto había al principio?`,
+    steps: [
+      { tex: String.raw`1 - \frac{3}{8} = \frac{5}{8}`, say: "Tras la primera retirada queda 5/8 del dinero." },
+      { tex: String.raw`\frac{3}{10} \text{ de } \frac{5}{8} = \frac{3 \cdot 5}{10 \cdot 8} = \frac{15}{80} = \frac{3}{16}`, say: "De eso retiramos 7/10, así que queda 3/10 de esos 5/8: multiplicamos." },
+      { tex: String.raw`1\,800 : 3 = 600 \qquad 600 \cdot 16 = 9\,600`, say: "Los 1 800 € son 3 dieciseisavos: uno vale 600 € y el total, 16." },
+    ],
+    answer: "Había 9 600 €",
+  },
+  {
+    title: "Asistentes al congreso",
+    level: "reto",
+    lesson: 8,
+    statement: "El 70 % de los asistentes a un congreso son europeos y los demás, 90 personas. De estos, la quinta parte son asiáticos, un tercio africanos y el resto americanos. ¿Cuántas personas asisten? ¿Cuántas hay de cada continente?",
+    steps: [
+      { tex: String.raw`100\,\% - 70\,\% = 30\,\%`, say: "Los no europeos son el 30 % del total." },
+      { tex: String.raw`\frac{90}{0{,}30} = 300`, say: "Calculamos el total a partir de la parte: dividimos entre el porcentaje en decimal." },
+      { tex: String.raw`300 - 90 = 210 \qquad \frac{90}{5} = 18 \qquad \frac{90}{3} = 30`, say: "Calculamos los europeos, los asiáticos y los africanos." },
+      { tex: String.raw`90 - 18 - 30 = 42`, say: "El resto de no europeos son americanos." },
+    ],
+    answer: "300 asistentes: 210 europeos, 18 asiáticos, 30 africanos y 42 americanos",
   },
 ];
 
@@ -165,7 +239,20 @@ function SubeBaja({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Octavos, null, Operador, null, SubeBaja, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Octavos,
+  null,
+  null,
+  null,
+  Operador,
+  null,
+  null,
+  null,
+  SubeBaja,
+  null,
+  null,
+  null,
+];
 
 export default function FraccionesEjercicios() {
   return (

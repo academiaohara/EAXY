@@ -182,7 +182,7 @@ export function LewisFb1Explorador({ block }: { block: ToolBlock }) {
         <Stat color={MANIM.blue} label="Electrones de valencia totales">{`${E}${m.carga !== 0 ? ` (${Object.entries(m.atomos).reduce((s, [a, n]) => s + (VALENCIA[a] ?? 0) * n, 0)} ${m.carga > 0 ? "−" : "+"} ${Math.abs(m.carga)})` : ""}`}</Stat>
         <Stat color={MANIM.green} label="Pares enlazantes (compartidos)">{`${enlazantes}`}</Stat>
         <Stat color={MANIM.orange} label="Pares solitarios (no enlazantes)">{`${solitarios}`}</Stat>
-        <Stat color={MANIM.purple} label="Dominios del átomo central · geometría">{`${m.ab} · ${m.geometria}`}</Stat>
+        <Stat color={MANIM.purple} label="Dominios del átomo central; geometría">{`${m.ab}; ${m.geometria}`}</Stat>
       </Readout>
       <Note>Para dibujar una <b>estructura de Lewis</b>: <b>1)</b> suma los <b>electrones de valencia</b> de todos los átomos (resta la carga si es un catión, suma si es un anión); <b>2)</b> coloca el átomo <b>menos electronegativo</b> en el centro (el H siempre es terminal); <b>3)</b> une con <b>enlaces sencillos</b>; <b>4)</b> reparte el resto como <b>pares solitarios</b> hasta completar el <b>octeto</b> (2 para el H); <b>5)</b> si faltan electrones, forma <b>enlaces dobles o triples</b>. En el cuadro: <b>E = 2·(pares enlazantes + pares solitarios)</b>. Hay <b>excepciones</b>: <b>octeto incompleto</b> (BF₃, BeCl₂, con 6 y 4 electrones) y <b>octeto expandido</b> (PCl₅, SF₆, con 10 y 12, posible desde el 3.er periodo).</Note>
     </Frame>
@@ -234,10 +234,10 @@ export function GeometriaFb1Explorador({ block }: { block: ToolBlock }) {
         <text x={40} y={150} fill={MANIM.muted} fontSize={11}>esquema plano simplificado; las líneas discontinuas naranjas son pares solitarios</text>
       </Svg>
       <Readout>
-        <Stat color={MANIM.yellow} label="Tipo AXₙEₘ · dominios">{`AX${s.n}${s.m > 0 ? `E${s.m > 1 ? s.m : ""}` : ""} · ${dominios}`}</Stat>
+        <Stat color={MANIM.yellow} label="Tipo AXₙEₘ; dominios">{`AX${s.n}${s.m > 0 ? `E${s.m > 1 ? s.m : ""}` : ""}; ${dominios}`}</Stat>
         <Stat color={MANIM.green} label="Geometría molecular">{g ? g.nombre : "no habitual"}</Stat>
-        <Stat color={MANIM.blue} label="Ángulo · hibridación del átomo central">{g ? `${g.ang} · ${g.hib}` : "—"}</Stat>
-        <Stat color={MANIM.purple} label="Distribución de los dominios · ejemplos">{g ? `${distribucionElectronica(dominios)} · ${g.ejemplo}` : "—"}</Stat>
+        <Stat color={MANIM.blue} label="Ángulo; hibridación del átomo central">{g ? `${g.ang}; ${g.hib}` : "—"}</Stat>
+        <Stat color={MANIM.purple} label="Distribución de los dominios; ejemplos">{g ? `${distribucionElectronica(dominios)}; ${g.ejemplo}` : "—"}</Stat>
         <Stat color={pol === "polar" ? MANIM.red : MANIM.green} label="Polaridad de la molécula">{pol ?? "—"}</Stat>
       </Readout>
       <Note>La <b>teoría RPECV</b> (repulsión de pares de electrones de la capa de valencia) dice que los <b>dominios de electrones</b> (cada enlace, sencillo o múltiple, y cada par solitario cuentan como uno) se disponen para <b>minimizar la repulsión</b>: 2 → <b>lineal</b>, 3 → <b>trigonal plana</b>, 4 → <b>tetraédrica</b>, 5 → <b>bipirámide trigonal</b>, 6 → <b>octaédrica</b>. La <b>geometría molecular</b> describe solo la posición de los <b>átomos</b>; los <b>pares solitarios repelen más</b> y cierran los ángulos (NH₃ ≈ 107°, H₂O ≈ 104,5°). Cada geometría se asocia a una <b>hibridación</b> del átomo central (sp, sp², sp³…). Una molécula es <b>polar</b> si la suma vectorial de los momentos dipolares de enlace no es nula: tiene enlaces polares y una geometría <b>asimétrica</b> (H₂O, NH₃); si es simétrica con terminales iguales, es <b>apolar</b> aunque tenga enlaces polares (CO₂, BF₃, CH₄).</Note>
@@ -311,8 +311,8 @@ export function SustanciasFb1Explorador({ block }: { block: ToolBlock }) {
       </Svg>
       <Readout>
         <Stat color={color} label={`${s.nombre} (${s.formula})`}>{`sólido ${s.tipo}`}</Stat>
-        <Stat color={MANIM.orange} label="Conductividad (sólido · líquido)">{`${s.solido} · ${s.liquido}`}</Stat>
-        <Stat color={MANIM.blue} label="Solubilidad · dureza">{`${s.solubilidad} · ${s.dureza}`}</Stat>
+        <Stat color={MANIM.orange} label="Conductividad (sólido; líquido)">{`${s.solido}; ${s.liquido}`}</Stat>
+        <Stat color={MANIM.blue} label="Solubilidad; dureza">{`${s.solubilidad}; ${s.dureza}`}</Stat>
         <Stat color={MANIM.green} label="Por qué">{s.explicacion}</Stat>
       </Readout>
       <Note>Tipos de sustancias: <b>iónicas</b> (red de iones: T de fusión alta, duras y frágiles, solubles en agua, conducen <b>fundidas o disueltas</b> pero no sólidas); <b>metálicas</b> (cationes en un <b>mar de electrones</b> deslocalizados: <b>conductoras</b> en estado sólido, <b>dúctiles</b> y <b>maleables</b>, brillo; T de fusión variable); <b>covalentes reticulares</b> (red de átomos unidos por enlaces covalentes: T de fusión muy alta, muy duras, insolubles, aislantes salvo el grafito); y <b>covalentes moleculares</b> (moléculas unidas por fuerzas intermoleculares: T de fusión y ebullición bajas, blandas, no conductoras; solubles según su polaridad: «lo semejante disuelve a lo semejante»). Valores aproximados.</Note>

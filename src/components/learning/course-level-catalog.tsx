@@ -174,7 +174,7 @@ export function CourseLevelCatalog({ courses, subject }: CourseLevelCatalogProps
                         />
                       </span>
                       <span className="text-xs font-medium text-ink-muted">
-                        {variants.length} itinerarios: {variants.join(" · ")}
+                        {variants.length} itinerarios: {variants.join("; ")}
                       </span>
                     </summary>
                     <div className="grid gap-3 border-t border-border bg-paper/70 p-4 md:grid-cols-2 xl:grid-cols-3">

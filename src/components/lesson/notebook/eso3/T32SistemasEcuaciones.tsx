@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -133,7 +133,7 @@ export default function T32SistemasEcuaciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos condiciones a la vez">Qué es un sistema de ecuaciones</PageHeading>
+              <PageHeading eyebrow="Explicar; dos condiciones a la vez">Qué es un sistema de ecuaciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -202,7 +202,7 @@ export default function T32SistemasEcuaciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · verificar en ambas ecuaciones">Comprobar si un par es solución</PageHeading>
+              <PageHeading eyebrow="Explicar; verificar en ambas ecuaciones">Comprobar si un par es solución</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Comprobemos pares candidatos en el sistema:</p>
@@ -260,7 +260,7 @@ export default function T32SistemasEcuaciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · interpretación en el plano">Solución gráfica: punto de corte</PageHeading>
+              <PageHeading eyebrow="Explicar; interpretación en el plano">Solución gráfica: punto de corte</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Cada ecuación del sistema representa una recta en los mismos ejes:</p>
@@ -308,7 +308,7 @@ export default function T32SistemasEcuaciones() {
         const pCol = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">El punto de corte</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">El punto de corte</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -319,9 +319,7 @@ export default function T32SistemasEcuaciones() {
                   Posición actual: P({es(state.x)}, {es(state.y)})
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

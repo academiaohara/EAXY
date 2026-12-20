@@ -20,7 +20,7 @@ export function SubjectHero({ subject, courseCount, lessonCount }: SubjectHeroPr
       leading={
         <span
           className={cn(
-            "flex size-14 items-center justify-center rounded-2xl shadow-[0_14px_30px_-12px_rgb(0_0_0/0.6)] ring-1 ring-white/20",
+            "flex size-14 items-center justify-center rounded-2xl",
             theme.solid,
           )}
         >

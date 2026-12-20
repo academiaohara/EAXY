@@ -693,6 +693,7 @@ function LessonContainerBody({
                 disabled={feedback !== null}
                 savedAttempt={currentAttempt?.snapshot ?? null}
                 stageTheme={lesson.stage?.theme ?? "board"}
+                slideArrange={lesson.stage?.slideArrange}
                 presentationUnlocked={presentationUnlocked}
                 compact
               />

@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { Round, Solid } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const VASO_CONICO_SRC = "/lesson/notebook/volumen-2eso/vaso-conico.png";
 
 function VasoConicoFallback({ x, y }: { x: number; y: number }) {
@@ -136,7 +137,7 @@ export default function E57VolumenPiramidesConos() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · relación de 1 a 3">Un tercio del prisma y del cilindro</PageHeading>
+              <PageHeading eyebrow="Explicar; relación de 1 a 3">Un tercio del prisma y del cilindro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -186,7 +187,7 @@ export default function E57VolumenPiramidesConos() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo resuelto">Pirámide de base triangular</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo resuelto">Pirámide de base triangular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -236,13 +237,13 @@ export default function E57VolumenPiramidesConos() {
                       </text>
                       {beat >= 1 && (
                         <text x={388} y={268} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.secant}>
-                          24 cm²
+                          {hsub("24 cm²")}
                         </text>
                       )}
                     </g>
                     {beat >= 2 && (
                       <text x={130} y={290} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.tangent}>
-                        V = 160 cm³
+                        {hsub("V = 160 cm³")}
                       </text>
                     )}
                   </svg>
@@ -255,7 +256,7 @@ export default function E57VolumenPiramidesConos() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · misma unidad">El cono: todo en la misma unidad</PageHeading>
+              <PageHeading eyebrow="Explicar; misma unidad">El cono: todo en la misma unidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Un vaso cónico de 4 dm de altura y 20 cm de radio:</p>
@@ -299,7 +300,7 @@ export default function E57VolumenPiramidesConos() {
                       </text>
                       {beat >= 2 && (
                         <text x={300} y={308} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.tangent}>
-                          V ≈ 16,75 dm³ = 16,75 l
+                          {hsub("V ≈ 16,75 dm³ = 16,75 l")}
                         </text>
                       )}
                     </g>
@@ -316,7 +317,7 @@ export default function E57VolumenPiramidesConos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Pirámide y cono</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Pirámide y cono</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -327,9 +328,7 @@ export default function E57VolumenPiramidesConos() {
                   2. Dentro del cilindro de <strong>600 cm³</strong> está, a trazos, un cono de su misma base y altura. Sube el nivel del agua hasta el volumen que cabe en ese cono.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -370,7 +369,7 @@ export default function E57VolumenPiramidesConos() {
                   {/* Derecha: cilindro de 600 cm³ */}
                   <g pointerEvents="none">
                     <text x={355} y={32} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.secant}>
-                      Cilindro de 600 cm³
+                      {hsub("Cilindro de 600 cm³")}
                     </text>
                     <rect
                       x={310}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -75,7 +75,7 @@ export default function E11Aproximacion() {
           const pos = (v: number) => X0 + ((v - 0.47) / 0.01) * W;
           return (
             <>
-              <PageHeading eyebrow="Explicar · la marca más cercana">Redondeo</PageHeading>
+              <PageHeading eyebrow="Explicar; la marca más cercana">Redondeo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -119,7 +119,7 @@ export default function E11Aproximacion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · lo que se pierde">El error</PageHeading>
+              <PageHeading eyebrow="Explicar; lo que se pierde">El error</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -174,7 +174,7 @@ export default function E11Aproximacion() {
           const pos = (v: number) => X0 + ((v - lo) / span) * W;
           return (
             <>
-              <PageHeading eyebrow="Explicar · cortar la división">Aproximar un cociente</PageHeading>
+              <PageHeading eyebrow="Explicar; cortar la división">Aproximar un cociente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -216,14 +216,12 @@ export default function E11Aproximacion() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Redondear 2,6847</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Redondear 2,6847</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El punto azul es 2,6847. Arrastra cada R a su redondeo: arriba, a las décimas; abajo, a las centésimas.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -104,7 +104,7 @@ export default function N28FraccionesProblemas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos preguntas">¿Qué fracción es? ¿Cuánto es?</PageHeading>
+              <PageHeading eyebrow="Explicar; dos preguntas">¿Qué fracción es? ¿Cuánto es?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un sueldo de 1 800 € al mes. La hipoteca son 540 €.</p>
@@ -144,7 +144,7 @@ export default function N28FraccionesProblemas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · conocida la parte">Problema inverso</PageHeading>
+              <PageHeading eyebrow="Explicar; conocida la parte">Problema inverso</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Rosario saca 3/5 de su hucha y le quedan 14 €. ¿Cuánto tenía?</p>
@@ -196,7 +196,7 @@ export default function N28FraccionesProblemas() {
           };
           return (
             <>
-              <PageHeading eyebrow="Aplicar · el reloj">Fracciones de hora</PageHeading>
+              <PageHeading eyebrow="Aplicar; el reloj">Fracciones de hora</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -242,7 +242,7 @@ export default function N28FraccionesProblemas() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El bidón</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El bidón</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -250,9 +250,7 @@ export default function N28FraccionesProblemas() {
                   llegar a la tercera marca de cuatro.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

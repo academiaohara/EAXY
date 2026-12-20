@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -10,6 +10,7 @@ import { GraphStrip, gx } from "./ecuaciones-dibujo";
 import { checkBicuadrada } from "./ecuaciones";
 import { es } from "./algebra";
 
+import { hsub } from "../svg-sub";
 export { checkBicuadrada };
 
 const VALUES = Array.from({ length: 11 }, (_, i) => i - 5);
@@ -68,7 +69,7 @@ export default function G24Bicuadradas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cambio de variable">Cambio de variable: t = x²</PageHeading>
+              <PageHeading eyebrow="Explicar; cambio de variable">Cambio de variable: t = x²</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x⁴ − 5x² + 4 = 0</p>
@@ -96,7 +97,7 @@ export default function G24Bicuadradas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · descartar">Cuidado con t negativo</PageHeading>
+              <PageHeading eyebrow="Explicar; descartar">Cuidado con t negativo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x⁴ + x² − 6 = 0</p>
@@ -124,7 +125,7 @@ export default function G24Bicuadradas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar">Cuántas soluciones</PageHeading>
+              <PageHeading eyebrow="Explicar; contar">Cuántas soluciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -159,16 +160,14 @@ export default function G24Bicuadradas() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">x⁴ − 13x² + 36 = 0</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">x⁴ − 13x² + 36 = 0</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Toca en la recta <strong>todas</strong> las soluciones. Encima de cada número marcado verás su t = x².
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -177,7 +176,7 @@ export default function G24Bicuadradas() {
                   <g pointerEvents="none">
                     <line x1={gx(-5.6)} x2={gx(5.6)} y1={LY} y2={LY} stroke={C.ink} strokeWidth={1.6} />
                     <text x={240} y={60} textAnchor="middle" fontSize={20} fontWeight={700} fill={C.curve} fontFamily="Georgia, serif">
-                      x⁴ − 13x² + 36 = 0
+                      {hsub("x⁴ − 13x² + 36 = 0")}
                     </text>
                   </g>
                   {VALUES.map((v) => {

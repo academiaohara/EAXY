@@ -138,7 +138,7 @@ export function PiezaPesoMinimo({ block }: { block: ToolBlock }) {
       </div>
       <Readout>
         <Stat color={MANIM.yellow} label="Pieza más ligera">
-          {best.name} · {fmtEs(best.mass, 0)} g
+          {best.name}; {fmtEs(best.mass, 0)} g
         </Stat>
         <Stat color={MANIM.muted} label="Sección necesaria">
           {fmtEs(best.area, 0)} mm²

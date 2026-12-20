@@ -1,13 +1,23 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { PointerEvent } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "../fq2/movimiento";
-import { Arrow } from "../fq2/fuerzas";
-import { Card } from "./piezas";
+import {
+  Badge,
+  CadBackdrop,
+  DimLine,
+  ForceArrow,
+  IsoBlock,
+  q,
+  TecDefs,
+  TechRail,
+  TPAL,
+  useLiveClock,
+  useTecId,
+} from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 04 Estructuras · 2. Elementos estructurales: vigas, pilares, tirantes y arcos. */
 
@@ -27,7 +37,7 @@ const validate = (raw: unknown): State => {
 /** Tramos de viga entre pilares, en metros, de izquierda a derecha. */
 export const spans = (a: number, b: number) => {
   const p = [0, Math.min(a, b), Math.max(a, b), LENGTH];
-  return [p[1] - p[0], p[2] - p[1], p[3] - p[2]];
+  return [p[1]! - p[0]!, p[2]! - p[1]!, p[3]! - p[2]!];
 };
 
 export function checkPillars(a: number, b: number) {
@@ -38,20 +48,17 @@ export function checkPillars(a: number, b: number) {
   return { ok: false, message: `Hay un tramo de ${worst} m sin apoyo: la viga se dobla demasiado. Ningún tramo puede pasar de 4 m.` };
 }
 
-/** Dibujo del reto: 30 px por metro. */
-const X0 = 60;
-const PX = 30;
-const BEAM = 140;
-const GROUND = 250;
+/** Dibujo del reto: 29 px por metro. */
+const X0 = 66;
+const PX = 29;
+const BEAM = 124;
+const GROUND = 228;
 
 export default function L25Elementos() {
+  const svgId = useTecId();
   const [state, setState] = useNotebookState("tec1-25", INITIAL, validate);
   const result = state.checked ? checkPillars(state.a, state.b) : null;
   const solved = result?.ok === true;
-  const posts = [0, Math.min(state.a, state.b), Math.max(state.a, state.b), LENGTH];
-  const s = spans(state.a, state.b);
-  const sag = (l: number) => Math.min(40, (l * l * l) / 8);
-  const beamPath = `M${X0},${BEAM} ` + s.map((l, i) => `Q${X0 + (posts[i] + l / 2) * PX},${BEAM + 2 * sag(l)} ${X0 + posts[i + 1] * PX},${BEAM}`).join(" ");
 
   const pages: NotebookPage[] = [
     {
@@ -74,122 +81,306 @@ export default function L25Elementos() {
       title: "Coloca los pilares",
       done: solved,
       tutor: {
-        say: ["Mueve los dos pilares para que ningún tramo de viga quede sin apoyo más de 4 m."],
+        say: ["Arrastra los dos pilares bajo la viga o usa los rieles para que ningún tramo pase de 4 m."],
         doubts: [{ id: "pista", label: "Dame una pista", message: "12 m repartidos en tres tramos que no pasen de 4 m." }],
       },
     },
   ];
 
   return (
-    <Notebook lessonId="tec1-25" title="Elementos estructurales: vigas, pilares, tirantes y arcos" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · pilar, viga, tirante, arco">Piezas con una función</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Pilar: vertical, lleva las cargas hacia abajo. Viga: horizontal, apoyada en sus extremos, reparte la carga a los pilares.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Tirante: cable o barra que trabaja estirándose para sujetar o colgar algo.</p>
-                  </Reveal>
-                  <Reveal at={2} beat={beat}>
-                    <p>Arco: curvo, lleva la carga a los apoyos empujando.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pilares y viga, un tirante y un arco">
-                    <rect x={40} y={110} width={160} height={14} fill={`${C.secant}55`} stroke={C.ink} />
-                    <rect x={50} y={124} width={14} height={110} fill={`${C.muted}55`} stroke={C.ink} />
-                    <rect x={176} y={124} width={14} height={110} fill={`${C.muted}55`} stroke={C.ink} />
-                    <text x={120} y={100} textAnchor="middle" fontSize={12} fill={C.secant}>
-                      viga
-                    </text>
-                    <text x={57} y={254} textAnchor="middle" fontSize={12} fill={C.muted}>
-                      pilar
-                    </text>
-                    {beat >= 1 && <line x1={250} x2={250} y1={40} y2={160} stroke={C.ink} strokeWidth={4} />}
-                    {beat >= 1 && <line x1={250} x2={340} y1={60} y2={120} stroke={C.curve} strokeWidth={2} />}
-                    {beat >= 1 && <rect x={250} y={112} width={100} height={30} fill={`${C.secant}33`} stroke={C.ink} />}
-                    {beat >= 1 && (
-                      <text x={350} y={100} fontSize={12} fill={C.curve}>
-                        tirante
-                      </text>
-                    )}
-                    {beat >= 2 && <path d="M300,250 A80,70 0 0 1 460,250" fill="none" stroke={C.tangent} strokeWidth={8} />}
-                    {beat >= 2 && (
-                      <text x={380} y={270} textAnchor="middle" fontSize={12} fill={C.tangent}>
-                        arco
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · de arriba abajo">El camino de las cargas</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>La cubierta y el suelo de cada planta cargan sobre las vigas; las vigas, sobre los pilares.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Los pilares bajan la carga a los cimientos, que la reparten sobre el terreno.</p>
-                    <Note tone="blue">Si un eslabón falla, la carga no llega al suelo.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cadena de la carga: cubierta, viga, pilar, cimiento, terreno">
-                    {["cubierta", "viga", "pilar", "cimiento", "terreno"].map((t, i) => (
-                      <g key={t}>
-                        <Card x={240} y={36 + i * 60} w={150} h={36} label={t} color={i < 3 ? C.curve : C.tangent} active={i < 3 || beat >= 1} />
-                        {i < 4 && (i < 2 || beat >= 1) && <Arrow x1={240} y1={56 + i * 60} x2={240} y2={74 + i * 60} color={C.muted} width={2} />}
-                      </g>
-                    ))}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Coloca los pilares</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Una viga de 12 m se apoya en dos pilares en sus extremos. Coloca dos pilares más para que ningún tramo de viga sin apoyo pase de 4 m.</p>
-                <p className="nb-caption">Arrastra los puntos de las escalas. La curva de la viga exagera cuánto se dobla cada tramo.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: posición de dos pilares bajo una viga de 12 metros">
-                  <line x1={X0 - 20} x2={X0 + LENGTH * PX + 20} y1={GROUND} y2={GROUND} stroke={C.muted} strokeWidth={2} />
-                  {posts.map((p, i) => (
-                    <rect key={i} x={X0 + p * PX - 6} y={BEAM + 4} width={12} height={GROUND - BEAM - 4} fill={i === 0 || i === 3 ? `${C.muted}66` : `${C.point}66`} stroke={C.ink} />
-                  ))}
-                  <path d={beamPath} fill="none" stroke={solved ? C.tangent : C.secant} strokeWidth={8} strokeLinecap="round" />
-                  {s.map((l, i) => (
-                    <text key={i} x={X0 + (posts[i] + l / 2) * PX} y={BEAM - 14} textAnchor="middle" fontSize={12} fill={l > MAX_SPAN ? C.derivative : C.muted}>
-                      {l > 0 ? `${l} m` : ""}
-                    </text>
-                  ))}
-                  <Scale x0={150} y={276} width={220} min={1} max={11} step={1} value={state.a} label="pilar A" unit="m" color={C.point} onChange={(v) => setState((st) => (st.a === v ? st : { ...st, a: v, checked: false }))} />
-                  <Scale x0={150} y={306} width={220} min={1} max={11} step={1} value={state.b} label="pilar B" unit="m" color={C.point} onChange={(v) => setState((st) => (st.b === v ? st : { ...st, b: v, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-25" title="Elementos estructurales: vigas, pilares, tirantes y arcos" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => (
+        <L25Body
+          svgId={svgId}
+          page={page}
+          beat={beat}
+          state={state}
+          setState={setState}
+          result={result}
+          solved={solved}
+        />
+      )}
     </Notebook>
+  );
+}
+
+function L25Body({
+  svgId,
+  page,
+  beat,
+  state,
+  setState,
+  result,
+  solved,
+}: {
+  svgId: string;
+  page: number;
+  beat: number;
+  state: State;
+  setState: (updater: State | ((prev: State) => State)) => void;
+  result: { ok: boolean; message: string } | null;
+  solved: boolean;
+}) {
+  const clock = useLiveClock(page === 1, 1);
+
+  if (page === 0) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; pilar, viga, tirante, arco">Piezas con una función</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Pilar: vertical, lleva las cargas hacia abajo a compresión. Viga: horizontal, trabaja a flexión repartiendo la carga a los pilares.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Tirante: cable o barra que trabaja a tracción para colgar o atirantar un voladizo.</p>
+            </Reveal>
+            <Reveal at={2} beat={beat}>
+              <p>Arco: pieza curva que transmite la carga hacia los laterales empujando a compresión.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pilar, viga, tirante y arco dibujados técnicamente">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Elementos estructurales básicos" />
+
+              {/* Viga + Pilares */}
+              <rect x={34} y={54} width={196} height={192} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <IsoBlock
+                x={54}
+                y={104}
+                w={152}
+                h={16}
+                dx={6}
+                dy={-4}
+                frontFill={`url(#${svgId}-steel)`}
+                topFill={TPAL.steelLight}
+                sideFill={TPAL.steelDark}
+                stroke={TPAL.ink}
+              />
+              <rect x={64} y={120} width={16} height={96} fill={`url(#${svgId}-stone)`} stroke={TPAL.stoneStroke} strokeWidth={1.2} />
+              <rect x={180} y={120} width={16} height={96} fill={`url(#${svgId}-stone)`} stroke={TPAL.stoneStroke} strokeWidth={1.2} />
+              <Badge x={132} y={80} text="Viga (flexión)" tone="blue" w={106} />
+              <Badge x={132} y={230} text="Pilares (compresión)" tone="neutral" w={132} />
+
+              {/* Tirante */}
+              {beat >= 1 && (
+                <g pointerEvents="none">
+                  <rect x={246} y={54} width={206} height={92} rx={8} fill="#ffffff" stroke={TPAL.blueprint} />
+                  <rect x={264} y={64} width={12} height={72} fill={`url(#${svgId}-steel-dark)`} stroke={TPAL.ink} />
+                  <rect x={276} y={114} width={118} height={14} fill={`url(#${svgId}-wood)`} stroke={TPAL.woodStroke} />
+                  <line x1={276} y1={72} x2={380} y2={114} stroke={TPAL.warn} strokeWidth={2.6} />
+                  <Badge x={378} y={84} text="Tirante (tracción)" tone="warn" w={118} />
+                </g>
+              )}
+
+              {/* Arco */}
+              {beat >= 2 && (
+                <g pointerEvents="none">
+                  <rect x={246} y={156} width={206} height={90} rx={8} fill="#ffffff" stroke={TPAL.ok} />
+                  <path d="M276,224 A72,56 0 0 1 422,224" fill="none" stroke={TPAL.ok} strokeWidth={9} strokeLinecap="round" />
+                  <rect x={266} y={222} width={20} height={14} fill={TPAL.stoneMid} stroke={TPAL.stoneStroke} />
+                  <rect x={412} y={222} width={20} height={14} fill={TPAL.stoneMid} stroke={TPAL.stoneStroke} />
+                  <Badge x={349} y={208} text="Arco (compresión)" tone="ok" w={122} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const stepY = q(66 + ((clock * 64) % 192));
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; de arriba abajo">El camino de las cargas</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>La cubierta y los forjados cargan sobre las vigas; las vigas entregan la carga a los pilares.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Los pilares bajan las fuerzas hasta las zapatas de cimentación, que amplían la superficie sobre el terreno.</p>
+              <Note tone="blue">Si un eslabón falla, la carga no llega al suelo.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Flujo vertical de cargas desde la cubierta hasta el terreno">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Transmisión vertical de cargas" />
+
+              {["1. Cubierta", "2. Viga", "3. Pilar", "4. Cimiento (zapata)", "5. Terreno firme"].map((t, i) => {
+                const enabled = i < 3 || beat >= 1;
+                const y = 44 + i * 50;
+                const col = i < 3 ? TPAL.blueprint : TPAL.ok;
+                return (
+                  <g key={t} opacity={enabled ? 1 : 0.35} pointerEvents="none">
+                    <rect x={144} y={y} width={192} height={34} rx={7} fill="#ffffff" stroke={col} strokeWidth={1.4} />
+                    <text x={240} y={y + 21} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={col}>
+                      {t}
+                    </text>
+                    {i < 4 && (i < 2 || beat >= 1) && <ForceArrow x1={240} y1={y + 34} x2={240} y2={y + 50} color={TPAL.muted} width={1.8} />}
+                  </g>
+                );
+              })}
+              {beat >= 1 && <circle cx={354} cy={stepY} r={4.5} fill={TPAL.warn} />}
+              {beat >= 1 && <Badge x={410} y={160} text="Flujo de carga" tone="warn" w={86} />}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  const posts = [0, Math.min(state.a, state.b), Math.max(state.a, state.b), LENGTH];
+  const s = spans(state.a, state.b);
+  const sag = (l: number) => q(Math.min(34, (l * l * l) / 8.5));
+  const beamPath =
+    `M${X0},${BEAM} ` +
+    s
+      .map((l, i) => `Q${q(X0 + (posts[i]! + l / 2) * PX)},${q(BEAM + 2 * sag(l))} ${q(X0 + posts[i + 1]! * PX)},${BEAM}`)
+      .join(" ");
+
+  const dragPillar = (which: "a" | "b") => (e: PointerEvent<SVGGElement>) => {
+    const svg = e.currentTarget.ownerSVGElement;
+    const matrix = svg?.getScreenCTM?.();
+    if (!svg || !matrix) return;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const local = pt.matrixTransform(matrix.inverse());
+    const m = Math.max(1, Math.min(11, Math.round((local.x - X0) / PX)));
+    setState((st) => (st[which] === m ? st : { ...st, [which]: m, checked: false }));
+  };
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Coloca los pilares</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Una viga de 12 m se apoya en dos pilares en sus extremos. Coloca dos pilares más para que ningún tramo de viga sin apoyo pase de 4 m.</p>
+          <p className="nb-caption">Arrastra los pilares A y B bajo la viga o muévelos con los rieles.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Viga de 12 metros con pilares interiores arrastrables">
+            <TecDefs id={svgId} />
+            <CadBackdrop id={svgId} title="Reparto de vanos · máximo 4 m por tramo" />
+
+            {/* Terreno y escala métrica */}
+            <line x1={X0 - 18} x2={X0 + LENGTH * PX + 18} y1={GROUND} y2={GROUND} stroke={TPAL.stoneStroke} strokeWidth={2.5} />
+            {Array.from({ length: LENGTH + 1 }, (_, m) => (
+              <g key={m} pointerEvents="none">
+                <line x1={X0 + m * PX} x2={X0 + m * PX} y1={GROUND} y2={GROUND + 5} stroke={TPAL.muted} />
+                {m % 2 === 0 && (
+                  <text x={X0 + m * PX} y={GROUND + 16} textAnchor="middle" fontSize={9} fill={TPAL.muted}>
+                    {m}
+                  </text>
+                )}
+              </g>
+            ))}
+
+            {/* Pilares fijos en extremos */}
+            {[0, LENGTH].map((m) => (
+              <g key={m} pointerEvents="none">
+                <rect x={X0 + m * PX - 7} y={BEAM + 4} width={14} height={GROUND - BEAM - 4} fill={`url(#${svgId}-stone)`} stroke={TPAL.stoneStroke} strokeWidth={1.2} />
+                <rect x={X0 + m * PX - 12} y={GROUND - 6} width={24} height={6} fill={TPAL.stoneDark} stroke={TPAL.stoneStroke} />
+              </g>
+            ))}
+
+            {/* Pilares arrastrables A y B */}
+            {(["a", "b"] as const).map((which) => {
+              const m = state[which];
+              const px = q(X0 + m * PX);
+              const col = which === "a" ? TPAL.blueprint : TPAL.accent;
+              return (
+                <g
+                  key={which}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Arrastrar pilar ${which.toUpperCase()} bajo la viga`}
+                  data-notebook-interactive="true"
+                  style={{ cursor: "ew-resize" }}
+                  onPointerDown={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.currentTarget.focus();
+                    e.currentTarget.setPointerCapture?.(e.pointerId);
+                    dragPillar(which)(e);
+                  }}
+                  onPointerMove={(e) => {
+                    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                      e.preventDefault();
+                      dragPillar(which)(e);
+                    }
+                  }}
+                  onPointerUp={(e) => {
+                    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture?.(e.pointerId);
+                  }}
+                >
+                  <rect x={px - 14} y={BEAM + 4} width={28} height={GROUND - BEAM - 4} fill="transparent" />
+                  <rect x={px - 7} y={BEAM + 4} width={14} height={GROUND - BEAM - 4} fill={col} fillOpacity={0.25} stroke={col} strokeWidth={1.5} />
+                  <rect x={px - 13} y={GROUND - 7} width={26} height={7} rx={2} fill={col} />
+                  <text x={px} y={BEAM + 24} textAnchor="middle" fontSize={10} fontWeight={700} fill={col} pointerEvents="none">
+                    {which.toUpperCase()}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Viga de acero flectada por tramos */}
+            <path d={beamPath} fill="none" stroke={solved ? TPAL.ok : TPAL.warn} strokeWidth={8.5} strokeLinecap="round" pointerEvents="none" />
+
+            {/* Cotas de tramos */}
+            {s.map((l, i) =>
+              l > 0 ? (
+                <DimLine
+                  key={i}
+                  x1={X0 + posts[i]! * PX}
+                  y1={BEAM}
+                  x2={X0 + posts[i + 1]! * PX}
+                  y2={BEAM}
+                  label={`${l} m`}
+                  offset={-22}
+                  color={l > MAX_SPAN ? TPAL.warn : TPAL.ok}
+                />
+              ) : null,
+            )}
+
+            <TechRail
+              x0={138}
+              y={266}
+              width={236}
+              min={1}
+              max={11}
+              step={1}
+              value={state.a}
+              label="pilar A"
+              unit="m"
+              color={TPAL.blueprint}
+              onChange={(v) => setState((st) => (st.a === v ? st : { ...st, a: v, checked: false }))}
+            />
+            <TechRail
+              x0={138}
+              y={296}
+              width={236}
+              min={1}
+              max={11}
+              step={1}
+              value={state.b}
+              label="pilar B"
+              unit="m"
+              color={TPAL.accent}
+              onChange={(v) => setState((st) => (st.b === v ? st : { ...st, b: v, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
   );
 }

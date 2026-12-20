@@ -140,7 +140,7 @@ export const DUDAS_E4E_DECIMALES: ExerciseDoubts[] = [
   {
     id: "e4e-decimales-mixto",
     setId: "e4e-decimales",
-    index: 2,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -209,7 +209,7 @@ export const DUDAS_E4E_DECIMALES: ExerciseDoubts[] = [
   {
     id: "e4e-decimales-errores",
     setId: "e4e-decimales",
-    index: 3,
+    index: 5,
     course: "4.º de ESO",
     sections: [
       {
@@ -277,7 +277,7 @@ export const DUDAS_E4E_DECIMALES: ExerciseDoubts[] = [
   {
     id: "e4e-decimales-cientifica",
     setId: "e4e-decimales",
-    index: 4,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -331,7 +331,7 @@ export const DUDAS_E4E_DECIMALES: ExerciseDoubts[] = [
   {
     id: "e4e-decimales-ano-luz",
     setId: "e4e-decimales",
-    index: 5,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -387,6 +387,218 @@ export const DUDAS_E4E_DECIMALES: ExerciseDoubts[] = [
               { say: "Leemos 9,45 · 10¹² como 9,45 billones." },
             ],
             result: { say: "Unos nueve billones y medio de km." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-decimales-ballena",
+    setId: "e4e-decimales",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dec4-ballena-1a",
+            question: "¿Por qué 10 elevado a 6?",
+            steps: [
+              { say: "Contamos: una tonelada son 1 000 kg y un kilo, 1 000 g." },
+              { say: "Multiplicamos 1 000 · 1 000 = un millón." },
+            ],
+            result: { say: "150 t = 1,5 · 10⁸ g." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dec4-ballena-2a",
+            question: "¿Por qué se suman 8 y 18?",
+            steps: [
+              { say: "Restamos un exponente negativo, que es lo mismo que sumarlo." },
+            ],
+            result: { say: "Dividir entre algo diminuto da un número enorme." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-decimales-arena",
+    setId: "e4e-decimales",
+    index: 3,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dec4-arena-1a",
+            question: "¿Por qué 1 000?",
+            steps: [
+              { say: "Pasamos la tonelada a kilos, como el dato: una tonelada son 1 000 kg." },
+            ],
+            result: { say: "Es 25 veces 40 kg." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dec4-arena-2a",
+            question: "¿Por qué 50 · 10⁶ cambia?",
+            steps: [
+              { say: "Dejamos delante un número entre 1 y 10: dividimos 50 entre 10 y sumamos 1 al exponente." },
+            ],
+            result: { say: "5 · 10⁷." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-decimales-vacuna",
+    setId: "e4e-decimales",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dec4-vacuna-1a",
+            question: "¿Por qué 10 elevado a −2?",
+            steps: [
+              { say: "Movemos la coma dos lugares a la derecha para tener 4: el exponente es −2." },
+            ],
+            result: { say: "0,04 = 4 · 10⁻²." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dec4-vacuna-2a",
+            question: "¿Por qué −2 + 8?",
+            steps: [
+              { say: "Multiplicamos potencias de la misma base: sumamos los exponentes." },
+              { say: "Multiplicamos aparte 4 · 2,5 = 10." },
+            ],
+            result: { say: "10 · 10⁶." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dec4-vacuna-3a",
+            question: "¿Cuánto es 10⁷?",
+            steps: [
+              { say: "Escribimos un 1 seguido de siete ceros: 10 000 000." },
+            ],
+            result: { say: "Diez millones." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-decimales-cabello",
+    setId: "e4e-decimales",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dec4-cabello-1a",
+            question: "¿Por qué por 24?",
+            steps: [
+              { say: "Pasamos de días a horas, porque la velocidad está en km por hora." },
+            ],
+            result: { say: "8 760 horas." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dec4-cabello-2a",
+            question: "¿Cómo se ajusta la coma?",
+            steps: [
+              { say: "Movemos la coma 4 lugares a la izquierda para dejar 1,314." },
+              { say: "Sumamos 4 al exponente: −8 + 4 = −4." },
+            ],
+            result: { say: "1,314 · 10⁻⁴ km." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dec4-cabello-3a",
+            question: "¿Por qué el exponente pasa a 1?",
+            steps: [
+              { say: "Multiplicamos por cien mil, 10⁵: −4 + 5 = 1." },
+            ],
+            result: { say: "Son 13,14 cm." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-decimales-molecula",
+    setId: "e4e-decimales",
+    index: 10,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dec4-molecula-1a",
+            question: "¿Por qué dividimos?",
+            steps: [
+              { say: "Repartimos un total en partes iguales: dividimos entre el número de partes." },
+            ],
+            result: { say: "Masa de una = masa total : número de moléculas." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dec4-molecula-2a",
+            question: "¿Por qué sale aproximado?",
+            steps: [
+              { say: "Comprobamos que 18 : 6,02 no es exacto: lo redondeamos a dos decimales." },
+            ],
+            result: { say: "Unos 2,99." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dec4-molecula-3a",
+            question: "¿Por qué −23?",
+            steps: [
+              { say: "Dividimos entre 10²³: es lo mismo que multiplicar por 10⁻²³." },
+            ],
+            result: { say: "Un número diminuto, como debe ser." },
           },
         ],
       },

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -72,7 +72,7 @@ export default function R05Entornos() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tramos de la recta">Intervalos y semirrectas</PageHeading>
+              <PageHeading eyebrow="Explicar; tramos de la recta">Intervalos y semirrectas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -99,7 +99,7 @@ export default function R05Entornos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · traducir">De la desigualdad al intervalo</PageHeading>
+              <PageHeading eyebrow="Explicar; traducir">De la desigualdad al intervalo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">{"{x : −3 ≤ x < 5}"}</p>
@@ -125,7 +125,7 @@ export default function R05Entornos() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · entornos">Entornos: un intervalo con centro</PageHeading>
+              <PageHeading eyebrow="Explicar; entornos">Entornos: un intervalo con centro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Entorno de centro −2 y radio 2:</p>
@@ -156,16 +156,14 @@ export default function R05Entornos() {
         const { c, r } = state;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">|x − 1| &lt; 3</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">|x − 1| &lt; 3</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra el <strong>centro</strong> y el <strong>extremo del radio</strong> hasta construir {"{x : |x − 1| < 3}"}.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

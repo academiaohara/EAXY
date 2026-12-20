@@ -178,7 +178,7 @@ export const DUDAS_E4B_TRIGONOMETRIA: ExerciseDoubts[] = [
   {
     id: "e4b-trigonometria-30-60",
     setId: "e4b-trigonometria",
-    index: 2,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -259,7 +259,7 @@ export const DUDAS_E4B_TRIGONOMETRIA: ExerciseDoubts[] = [
   {
     id: "e4b-trigonometria-resolver",
     setId: "e4b-trigonometria",
-    index: 3,
+    index: 5,
     course: "4.º de ESO",
     sections: [
       {
@@ -331,7 +331,7 @@ export const DUDAS_E4B_TRIGONOMETRIA: ExerciseDoubts[] = [
   {
     id: "e4b-trigonometria-edificio",
     setId: "e4b-trigonometria",
-    index: 4,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -403,7 +403,7 @@ export const DUDAS_E4B_TRIGONOMETRIA: ExerciseDoubts[] = [
   {
     id: "e4b-trigonometria-rampa",
     setId: "e4b-trigonometria",
-    index: 5,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -459,6 +459,215 @@ export const DUDAS_E4B_TRIGONOMETRIA: ExerciseDoubts[] = [
               { say: "Dividimos el desnivel entre el avance.", tex: String.raw`\frac{0{,}9}{5{,}93} \approx 0{,}152 \to 15{,}2\,\%` },
             ],
             result: { say: "Una pendiente de alrededor del 15 %." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-trigonometria-coseno",
+    setId: "e4b-trigonometria",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "trb4-coseno-1a",
+            question: "¿De dónde sale la relación?",
+            steps: [
+              { say: "Aplicamos Pitágoras a un triángulo de hipotenusa 1: los catetos son el seno y el coseno." },
+            ],
+            result: { say: "sen² + cos² = 1." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "trb4-coseno-2a",
+            question: "¿Por qué positivo?",
+            steps: [
+              { say: "Recordamos que en un ángulo agudo todas las razones son positivas." },
+            ],
+            result: { say: "sen α = 0,8." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "trb4-coseno-3a",
+            question: "¿Se puede ver en un triángulo?",
+            steps: [
+              { say: "Dibujamos un triángulo 3, 4, 5: el coseno es 3/5 = 0,6 y el seno, 4/5." },
+            ],
+            result: { say: "Tangente 4/3." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-trigonometria-sombra",
+    setId: "e4b-trigonometria",
+    index: 3,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "trb4-sombra-1a",
+            question: "¿Por qué la tangente?",
+            steps: [
+              { say: "Vemos que conocemos un cateto, la sombra, y buscamos el otro, la altura." },
+            ],
+            result: { say: "Cateto opuesto entre contiguo." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "trb4-sombra-2a",
+            question: "¿Cómo uso la calculadora?",
+            steps: [
+              { say: "Comprobamos que está en grados (DEG) y tecleamos tan 35." },
+            ],
+            result: { say: "0,7002…" },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-trigonometria-compas",
+    setId: "e4b-trigonometria",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "trb4-compas-1a",
+            question: "¿Por qué 30°?",
+            steps: [
+              { say: "Partimos el ángulo de 60° por la mitad con la altura." },
+            ],
+            result: { say: "Dos triángulos rectángulos iguales." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "trb4-compas-2a",
+            question: "¿Por qué el seno?",
+            steps: [
+              { say: "Buscamos el cateto opuesto al ángulo de 30° conociendo la hipotenusa." },
+            ],
+            result: { say: "10 · sen 30° = 5." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "trb4-compas-3a",
+            question: "¿Tiene sentido que dé 10?",
+            steps: [
+              { say: "Vemos que con 60° el triángulo tiene tres ángulos de 60°: es equilátero." },
+            ],
+            result: { say: "El radio mide como los brazos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-trigonometria-escalera",
+    setId: "e4b-trigonometria",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "trb4-escalera-1a",
+            question: "¿Por qué el coseno?",
+            steps: [
+              { say: "Vemos que conocemos el cateto pegado al ángulo y la hipotenusa." },
+            ],
+            result: { say: "Contiguo entre hipotenusa." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "trb4-escalera-2a",
+            question: "¿Cómo saco el ángulo?",
+            steps: [
+              { say: "Usamos la tecla SHIFT y cos en la calculadora con 0,25." },
+            ],
+            result: { say: "75,52°." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-trigonometria-isosceles",
+    setId: "e4b-trigonometria",
+    index: 10,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "trb4-isosceles-1a",
+            question: "¿Por qué 8?",
+            steps: [
+              { say: "Vemos que en un isósceles la altura cae en el punto medio de la base." },
+            ],
+            result: { say: "16 : 2 = 8." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "trb4-isosceles-2a",
+            question: "¿Cómo lo saco?",
+            steps: [
+              { say: "Tecleamos SHIFT y tan con 0,75." },
+            ],
+            result: { say: "36,87°." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "trb4-isosceles-3a",
+            question: "¿Por qué dos veces?",
+            steps: [
+              { say: "Recordamos que los dos ángulos de la base de un isósceles son iguales." },
+            ],
+            result: { say: "El tercero, 106,26°." },
           },
         ],
       },

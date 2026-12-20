@@ -25,7 +25,7 @@ export function Dt19Triangular() {
       check={(s) => checkTriangula(s.ids)}
       theory={[
         {
-          eyebrow: "Explicar · triangular",
+          eyebrow: "Explicar; triangular",
           title: "Producto de la diagonal",
           say: "El determinante de una matriz triangular (o diagonal) es el producto de los elementos de su diagonal principal.",
           doubt: ["¿Por qué?", "Desarrollando por la primera columna solo sobrevive un término, una y otra vez."],
@@ -37,7 +37,7 @@ export function Dt19Triangular() {
           ),
         },
         {
-          eyebrow: "Explicar · orden 4",
+          eyebrow: "Explicar; orden 4",
           title: "Orden 4 y superior",
           say: "Sarrus solo vale en orden 3. En orden mayor se hace la matriz triangular con operaciones por filas, o se desarrolla por adjuntos.",
           doubt: ["¿Qué operaciones no cambian el valor?", "Sumar a una fila un múltiplo de otra. Intercambiar cambia el signo; multiplicar una fila por k lo multiplica por k."],
@@ -49,7 +49,7 @@ export function Dt19Triangular() {
           ),
         },
         {
-          eyebrow: "Explicar · cuidado",
+          eyebrow: "Explicar; cuidado",
           title: "Lo que cambia y lo que no",
           say: "Al triangular con operaciones hay que llevar la cuenta: los intercambios cambian el signo y los factores que se sacan multiplican.",
           doubt: ["¿Y si un pivote sale 0?", "Se intercambia con una fila de debajo; si toda la columna es 0, el determinante es 0."],
@@ -108,7 +108,7 @@ export function Dt20Parametros() {
       check={(s) => checkSingular(s.xs)}
       theory={[
         {
-          eyebrow: "Explicar · polinomio",
+          eyebrow: "Explicar; polinomio",
           title: "El determinante como polinomio",
           say: "Si la matriz depende de un parámetro, su determinante es un polinomio en él. Interesa sobre todo cuándo vale 0: ahí la matriz es singular.",
           doubt: ["¿Desarrollo siempre?", "Antes conviene hacer ceros con propiedades: el polinomio sale ya factorizado."],
@@ -116,7 +116,7 @@ export function Dt20Parametros() {
           draw: () => <Graph label="Determinante en función de a" x0={-4} x1={3} y0={-6} y1={10} fns={[{ f: D }]} />,
         },
         {
-          eyebrow: "Explicar · singular",
+          eyebrow: "Explicar; singular",
           title: "¿Cuándo no hay inversa?",
           say: "La matriz es singular exactamente cuando el determinante se anula: hay que resolver |A| = 0.",
           doubt: ["¿Y si la matriz es triangular?", "Su determinante es el producto de la diagonal: se anula si se anula algún elemento de la diagonal."],
@@ -128,7 +128,7 @@ export function Dt20Parametros() {
           ),
         },
         {
-          eyebrow: "Explicar · ecuaciones",
+          eyebrow: "Explicar; ecuaciones",
           title: "Ecuaciones con determinantes",
           say: "Una igualdad entre determinantes es una ecuación en la incógnita. Se desarrolla y se resuelve.",
           doubt: ["¿Qué grado tendrá?", "Como mucho el orden de la matriz, si la incógnita aparece una vez por fila."],
@@ -190,7 +190,7 @@ export function Dt21Adjunta() {
       check={(s) => checkAdjunta(s.place, s.signs)}
       theory={[
         {
-          eyebrow: "Explicar · adjunta",
+          eyebrow: "Explicar; adjunta",
           title: "La matriz de los adjuntos",
           say: "La adjunta Adj(A) se forma poniendo en cada posición el adjunto del elemento que ocupa esa posición en A.",
           doubt: ["¿En orden 2 cómo queda?", "Adj(a b; c d) = (d −c; −b a)."],
@@ -203,7 +203,7 @@ export function Dt21Adjunta() {
           ),
         },
         {
-          eyebrow: "Explicar · propiedad",
+          eyebrow: "Explicar; propiedad",
           title: "A · Adj(A)ᵗ = |A| · I",
           say: "Al multiplicar A por la traspuesta de su adjunta, en la diagonal sale |A| (desarrollo por adjuntos) y fuera de ella 0.",
           doubt: ["¿Por qué 0 fuera?", "Es una fila por los adjuntos de otra fila: el determinante de una matriz con dos filas iguales."],
@@ -215,7 +215,7 @@ export function Dt21Adjunta() {
           ),
         },
         {
-          eyebrow: "Explicar · 3 × 3",
+          eyebrow: "Explicar; 3 × 3",
           title: "Un adjunto de una 3 × 3",
           say: "En orden 3, cada adjunto es un determinante de orden 2 con su signo: hay nueve.",
           doubt: ["¿No es mucho trabajo?", "Sí: por eso en orden 3 conviene a menudo Gauss-Jordan."],
@@ -285,7 +285,7 @@ export function Dt22Inversa() {
       check={(s) => checkInversaDet(s.ids)}
       theory={[
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "La fórmula de la inversa",
           say: "De A · Adj(A)ᵗ = |A| · I sale la inversa: se divide la traspuesta de la adjunta entre el determinante.",
           doubt: ["¿Y si |A| = 0?", "Entonces no existe la inversa: no se puede dividir entre 0."],
@@ -297,7 +297,7 @@ export function Dt22Inversa() {
           ),
         },
         {
-          eyebrow: "Explicar · orden 2",
+          eyebrow: "Explicar; orden 2",
           title: "En orden 2, de memoria",
           say: "En orden 2 la receta es corta: se intercambian a y d, se cambia el signo de b y c, y se divide entre ad − bc.",
           doubt: ["¿Y en orden 3?", "Hay que calcular los nueve adjuntos; por ejemplo, |B| = −77 para la B de la lección 5."],
@@ -310,7 +310,7 @@ export function Dt22Inversa() {
           ),
         },
         {
-          eyebrow: "Explicar · comprobar",
+          eyebrow: "Explicar; comprobar",
           title: "Comprobar siempre",
           say: "Multiplicar A por la inversa obtenida tiene que dar la identidad. Es la mejor forma de detectar un signo equivocado.",
           doubt: ["¿Basta con una casilla?", "Mejor las cuatro: un error de signo puede no notarse en la diagonal."],
@@ -366,7 +366,7 @@ export function Dt23RangoMenores() {
       check={(s) => checkRangoMenor(s.rows)}
       theory={[
         {
-          eyebrow: "Explicar · menores",
+          eyebrow: "Explicar; menores",
           title: "Menores y rango",
           say: "Un menor de orden k es el determinante de k filas y k columnas. El rango es el orden del mayor menor distinto de cero.",
           doubt: ["¿Y si todos los de un orden son 0?", "Entonces también lo son los de orden mayor."],
@@ -378,7 +378,7 @@ export function Dt23RangoMenores() {
           ),
         },
         {
-          eyebrow: "Explicar · orlar",
+          eyebrow: "Explicar; orlar",
           title: "Menores orlados",
           say: "Se parte de un menor no nulo de orden k y se le añade una fila y una columna: si algún orlado es no nulo, el rango es al menos k + 1.",
           doubt: ["¿Cuántos hay que probar?", "Solo los que contienen al menor anterior: muchos menos que todos."],
@@ -390,7 +390,7 @@ export function Dt23RangoMenores() {
           ),
         },
         {
-          eyebrow: "Explicar · cota",
+          eyebrow: "Explicar; cota",
           title: "El rango nunca supera",
           say: "En una matriz m × n el rango no puede pasar del menor de m y n.",
           doubt: ["¿Por qué?", "No hay menores de orden mayor que el número de filas o de columnas."],
@@ -449,7 +449,7 @@ export function Dt24RangoParam() {
       check={(s) => checkRangoParam(s.a)}
       theory={[
         {
-          eyebrow: "Explicar · método",
+          eyebrow: "Explicar; método",
           title: "Un caso general y casos especiales",
           say: "Se calcula el determinante de mayor orden posible en función del parámetro. Donde no se anula, el rango es máximo; los valores que lo anulan se estudian aparte.",
           doubt: ["¿Por qué aparte?", "Con |A| = 0 el rango baja, pero no se sabe cuánto: hay que mirar menores más pequeños."],
@@ -457,7 +457,7 @@ export function Dt24RangoParam() {
           draw: () => <Graph label="Determinante en función de a" x0={-4} x1={3} y0={-6} y1={10} fns={[{ f: (a) => (a - 1) ** 2 * (a + 2) }]} />,
         },
         {
-          eyebrow: "Explicar · a = 1",
+          eyebrow: "Explicar; a = 1",
           title: "Primer valor especial",
           say: "Con a = 1 las tres filas son (1, 1, 1): todos los menores de orden 2 son 0 y el rango es 1.",
           doubt: ["¿Seguro que no es 2?", "Cualquier menor de orden 2 tiene dos filas iguales: vale 0."],
@@ -469,7 +469,7 @@ export function Dt24RangoParam() {
           ),
         },
         {
-          eyebrow: "Explicar · a = −2",
+          eyebrow: "Explicar; a = −2",
           title: "Segundo valor especial",
           say: "Con a = −2, |A| = 0, pero el menor |−2 1; 1 −2| = 3 no es 0: el rango es 2.",
           doubt: ["¿Por qué baja?", "Las tres filas suman (0, 0, 0): una es combinación de las otras."],
@@ -495,7 +495,7 @@ export function Dt24RangoParam() {
           return (
             <Svg label="Reto: rango según un parámetro" group>
               <Mat x={150} y={30} rows={3} cols={3} cw={60} ch={48} cell={(i, j) => es(m[i - 1]![j - 1]!)} lit={(i, j) => i === j} color={ink} />
-              <T x={240} y={210} size={15} bold color={ink}>{`|A| = ${es(det3(m))} · menor |a 1; 1 a| = ${es(s.a * s.a - 1)}`}</T>
+              <T x={240} y={210} size={15} bold color={ink}>{`|A| = ${es(det3(m))}; menor |a 1; 1 a| = ${es(s.a * s.a - 1)}`}</T>
               <Slider x0={150} w={240} y={260} min={-4} max={4} value={s.a} label="Parámetro a" color={ink} text={`a = ${es(s.a)}`} onChange={(a) => set((q) => ({ ...q, a }))} />
             </Svg>
           );

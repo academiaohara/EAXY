@@ -139,7 +139,7 @@ export default function N07Divisibilidad() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · resto 0">Divisible: la división exacta</PageHeading>
+              <PageHeading eyebrow="Explicar; resto 0">Divisible: la división exacta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una pizzería mete las porciones en cajas de 6.</p>
@@ -165,7 +165,7 @@ export default function N07Divisibilidad() {
                     <Grid x={262} y={60} count={6} cols={3} gap={28} r={9} />
                     <Grid x={368} y={60} count={6} cols={3} gap={28} r={9} />
                     <text x={240} y={140} textAnchor="middle" fontSize={15} fill={C.muted}>
-                      24 porciones · 4 cajas
+                      24 porciones; 4 cajas
                     </text>
                     {beat >= 1 && (
                       <>
@@ -184,7 +184,7 @@ export default function N07Divisibilidad() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · una misma igualdad">Múltiplo y divisor</PageHeading>
+              <PageHeading eyebrow="Explicar; una misma igualdad">Múltiplo y divisor</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="24 = 6 \cdot 4" />
@@ -232,7 +232,7 @@ export default function N07Divisibilidad() {
           const shown = beat === 0 ? 2 : 5;
           return (
             <>
-              <PageHeading eyebrow="Explicar · rectángulos de 36">Los divisores van por parejas</PageHeading>
+              <PageHeading eyebrow="Explicar; rectángulos de 36">Los divisores van por parejas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">¿De cuántas formas se colocan 36 fichas en un rectángulo?</p>
@@ -278,7 +278,7 @@ export default function N07Divisibilidad() {
         const already = currentPair !== null && pairs.includes(currentPair);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Todos los divisores de 30</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Todos los divisores de 30</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -300,7 +300,7 @@ export default function N07Divisibilidad() {
                 )}
                 <p>
                   Parejas anotadas:{" "}
-                  {pairs.length ? pairs.map((p) => `${p} × ${CHAIRS / p}`).join(" · ") : "ninguna"} ({pairs.length} de{" "}
+                  {pairs.length ? pairs.map((p) => `${p} × ${CHAIRS / p}`).join("; ") : "ninguna"} ({pairs.length} de{" "}
                   {PAIRS_30.length})
                 </p>
                 <Feedback result={message} />

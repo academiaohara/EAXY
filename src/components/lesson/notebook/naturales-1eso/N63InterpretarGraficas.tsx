@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -111,7 +111,7 @@ export default function N63InterpretarGraficas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · una variable depende de otra">Variable independiente y dependiente</PageHeading>
+              <PageHeading eyebrow="Explicar; una variable depende de otra">Variable independiente y dependiente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -164,7 +164,7 @@ export default function N63InterpretarGraficas() {
           const texts = ["Sube: te alejas de casa.", "Plano: la distancia no cambia, estás parado.", "Baja: vuelves hacia casa."];
           return (
             <>
-              <PageHeading eyebrow="Explicar · leer de izquierda a derecha">Los tramos cuentan una historia</PageHeading>
+              <PageHeading eyebrow="Explicar; leer de izquierda a derecha">Los tramos cuentan una historia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Distancia a casa a lo largo de un paseo.</p>
@@ -205,7 +205,7 @@ export default function N63InterpretarGraficas() {
         const pts = [0, ...ys].map((y, t) => `${bp.px(t)},${bp.py(y)}`).join(" ");
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Una ruta en bici</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Una ruta en bici</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Dibuja la distancia a casa de esta ruta:</p>
@@ -215,9 +215,7 @@ export default function N63InterpretarGraficas() {
                   <li>1 hora de vuelta a casa.</li>
                 </ul>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

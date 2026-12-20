@@ -33,7 +33,7 @@ const move = (name: string, by: number) => press(name, by < 0 ? "ArrowDown" : "A
 const comprobar = () => fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
 const correct = () => screen.getByRole("status").getAttribute("data-correct");
 
-describe("CCSS I · Combinatoria (7 a 9) y Distribuciones (1 a 4)", () => {
+describe("CCSS I; Combinatoria (7 a 9) y Distribuciones (1 a 4)", () => {
   it("cada lección abre su libreta", () => {
     LESSONS.forEach(([slug], i) => expect(notebookTopicForLesson(`${slug}-ccss1`)).toBe(key(i)));
   });
@@ -64,7 +64,7 @@ describe("CCSS I · Combinatoria (7 a 9) y Distribuciones (1 a 4)", () => {
       for (const page of [0, 1, 2, 3]) {
         openAt(key(i), page);
         render(<Lesson />);
-        if (page < 3) fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+        if (page < 3) fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
         else {
           expect(screen.queryByRole("textbox")).toBeNull();
           expect(screen.queryByRole("spinbutton")).toBeNull();

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -132,7 +132,7 @@ export default function N46Paralelas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ocho ángulos">Una secante corta a dos paralelas</PageHeading>
+              <PageHeading eyebrow="Explicar; ocho ángulos">Una secante corta a dos paralelas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -164,7 +164,7 @@ export default function N46Paralelas() {
           const lit = beat === 0 ? [0, 4] : beat === 1 ? [2, 4] : [1, 4];
           return (
             <>
-              <PageHeading eyebrow="Explicar · parejas">Correspondientes y alternos</PageHeading>
+              <PageHeading eyebrow="Explicar; parejas">Correspondientes y alternos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -198,15 +198,13 @@ export default function N46Paralelas() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Todos los de 65°</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Todos los de 65°</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El ángulo marcado mide 65°. Pulsa los otros ángulos que también miden 65°.</p>
                 <p className="nb-caption">Pulsar un ángulo lo marca o lo desmarca.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

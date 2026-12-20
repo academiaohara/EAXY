@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -69,7 +69,7 @@ export default function A91AnaliticaOperaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · k · v">Producto por un número</PageHeading>
+              <PageHeading eyebrow="Explicar; k; v">Producto por un número</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Con v = (2, 1):</p>
@@ -115,7 +115,7 @@ export default function A91AnaliticaOperaciones() {
           const O: V = [0, 0];
           return (
             <>
-              <PageHeading eyebrow="Explicar · u + v">Suma: uno a continuación del otro</PageHeading>
+              <PageHeading eyebrow="Explicar; u + v">Suma: uno a continuación del otro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Con u = (3, 1) y v = (1, 2):</p>
@@ -170,7 +170,7 @@ export default function A91AnaliticaOperaciones() {
           const b: V = [1, 3];
           return (
             <>
-              <PageHeading eyebrow="Explicar · u − v">Resta</PageHeading>
+              <PageHeading eyebrow="Explicar; u − v">Resta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Con u = (4, 1) y v = (1, 3), restar v es sumar −v:</p>
@@ -215,16 +215,14 @@ export default function A91AnaliticaOperaciones() {
         const P = V91.P;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">u + 2v</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">u + 2v</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Con u = (3, 1) y v = (1, 2), arrastra W para que el vector <strong>PW</strong> sea <strong>u + 2v</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

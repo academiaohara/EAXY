@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -127,7 +127,7 @@ export default function N66GraficosEstadisticos() {
             k = 22;
           return (
             <>
-              <PageHeading eyebrow="Explicar · la altura es la frecuencia">Barras e histograma</PageHeading>
+              <PageHeading eyebrow="Explicar; la altura es la frecuencia">Barras e histograma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -189,7 +189,7 @@ export default function N66GraficosEstadisticos() {
           const starts = EX.map((_, i) => EX.slice(0, i).reduce((a, e) => a + e.f * 18, 0));
           return (
             <>
-              <PageHeading eyebrow="Explicar · ángulos proporcionales">Diagrama de sectores</PageHeading>
+              <PageHeading eyebrow="Explicar; ángulos proporcionales">Diagrama de sectores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -250,7 +250,7 @@ export default function N66GraficosEstadisticos() {
         };
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Los deportes</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Los deportes</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Deporte favorito de 30 alumnos. Arrastra las separaciones para que cada sector tenga su ángulo.</p>
@@ -269,9 +269,7 @@ export default function N66GraficosEstadisticos() {
                 </table>
                 <p className="nb-caption">Las separaciones se mueven de 6° en 6°.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

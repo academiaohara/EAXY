@@ -133,7 +133,7 @@ export function RedIonicaFq4Explorador({ block }: { block: ToolBlock }) {
             </g>
           );
         })}
-        <text x={290} y={170} fill={MANIM.muted} fontSize={11}>altura: índice reticular · cifra: p. fusión (°C)</text>
+        <text x={290} y={170} fill={MANIM.muted} fontSize={11}>altura: índice reticular; cifra: p. fusión (°C)</text>
       </Svg>
       <Readout>
         <Stat color={MANIM.yellow} label="Compuesto">{`${c.formula} (${c.cation} y ${c.anion})`}</Stat>
@@ -210,7 +210,7 @@ export function LewisFq4Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.yellow} label="Molécula">{`${m.nombre} (${m.formula})`}</Stat>
         <Stat color={MANIM.blue} label="Electrones de valencia">{`${electronesTotales(m)} = ${paresEnlazantes(m) * 2} (enlazantes) + ${paresSolitarios(m) * 2} (solitarios)`}</Stat>
-        <Stat color={MANIM.orange} label="Diferencia de electronegatividad">{diffs.map((d) => `${d.par}: ${d.d === null ? "—" : f2(d.d)}`).join(" · ")}</Stat>
+        <Stat color={MANIM.orange} label="Diferencia de electronegatividad">{diffs.map((d) => `${d.par}: ${d.d === null ? "—" : f2(d.d)}`).join("; ")}</Stat>
         <Stat color={MANIM.purple} label="Tipo de enlace">{tipoPorEN(dMax)}</Stat>
         <Stat color={MANIM.green} label="Geometría">{m.geometria}</Stat>
         <Stat color={m.polar ? MANIM.red : MANIM.muted} label="Molécula">{m.polar ? "polar" : "apolar"}</Stat>

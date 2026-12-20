@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -217,7 +217,7 @@ export default function A77InversaAplicaciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · traslaciones">y = k/(x − h) + v</PageHeading>
+              <PageHeading eyebrow="Explicar; traslaciones">y = k/(x − h) + v</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -250,7 +250,7 @@ export default function A77InversaAplicaciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · asíntotas y puntos">Calcular asíntotas y valores</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; asíntotas y puntos">Calcular asíntotas y valores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -314,7 +314,7 @@ export default function A77InversaAplicaciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Aplicar · reparto de un coste fijo">El coste de fabricar sobres</PageHeading>
+              <PageHeading eyebrow="Aplicar; reparto de un coste fijo">El coste de fabricar sobres</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -397,7 +397,7 @@ export default function A77InversaAplicaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Reto: construye y = 4/(x − 2) + 1
             </PageHeading>
             <div className="nb-columns">
@@ -415,9 +415,7 @@ export default function A77InversaAplicaciones() {
                 </Note>
                 <Formula tex={texHyperbola(k, state.h, state.v)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

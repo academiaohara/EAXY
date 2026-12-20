@@ -122,7 +122,7 @@ export const DUDAS_E4B_REALES: ExerciseDoubts[] = [
   {
     id: "e4b-reales-interseccion",
     setId: "e4b-reales",
-    index: 2,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -184,7 +184,7 @@ export const DUDAS_E4B_REALES: ExerciseDoubts[] = [
   {
     id: "e4b-reales-indices",
     setId: "e4b-reales",
-    index: 3,
+    index: 5,
     course: "4.º de ESO",
     sections: [
       {
@@ -258,7 +258,7 @@ export const DUDAS_E4B_REALES: ExerciseDoubts[] = [
   {
     id: "e4b-reales-conjugado",
     setId: "e4b-reales",
-    index: 4,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -318,7 +318,7 @@ export const DUDAS_E4B_REALES: ExerciseDoubts[] = [
   {
     id: "e4b-reales-tierra-luna",
     setId: "e4b-reales",
-    index: 5,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -362,6 +362,181 @@ export const DUDAS_E4B_REALES: ExerciseDoubts[] = [
               { say: "No damos más precisión de la que tienen los datos." },
             ],
             result: { say: "El resultado no puede ser más preciso que los datos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-reales-error-pi",
+    setId: "e4b-reales",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rb4-error-pi-1a",
+            question: "¿Por qué el valor absoluto?",
+            steps: [
+              { say: "Medimos cuánto nos equivocamos, sin importar si nos pasamos o nos quedamos cortos." },
+            ],
+            result: { say: "Siempre positivo." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rb4-error-pi-2a",
+            question: "¿Para qué sirve el relativo?",
+            steps: [
+              { say: "Comparamos errores de cosas de distinto tamaño: un milímetro en una hormiga no es igual que en un edificio." },
+            ],
+            result: { say: "Error relativo = absoluto : valor real." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rb4-error-pi-3a",
+            question: "¿Es mucho un 0,05 %?",
+            steps: [
+              { say: "Lo comparamos: es equivocarnos medio euro en mil euros." },
+            ],
+            result: { say: "Para casi todo, 3,14 basta." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-reales-simplificar",
+    setId: "e4b-reales",
+    index: 3,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rb4-simplificar-1a",
+            question: "¿Por qué se simplifica el exponente?",
+            steps: [
+              { say: "Dividimos 4 y 6 entre 2, como en cualquier fracción: el número no cambia." },
+            ],
+            result: { say: "a^(2/3)." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rb4-simplificar-2a",
+            question: "¿Por qué 9 = 3²?",
+            steps: [
+              { say: "Buscamos una potencia cuyo exponente tenga divisores comunes con el índice 4." },
+            ],
+            result: { say: "3^(2/4) = 3^(1/2)." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-reales-cuadrado-binomio",
+    setId: "e4b-reales",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rb4-cuadrado-binomio-1a",
+            question: "¿Por qué no es 12 − 1?",
+            steps: [
+              { say: "Recordamos que el cuadrado de una resta tiene tres términos: falta el doble producto." },
+            ],
+            result: { say: "(a − b)² = a² − 2ab + b²." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rb4-cuadrado-binomio-2a",
+            question: "¿Por qué 4 · 3?",
+            steps: [
+              { say: "Elevamos el 2 al cuadrado, 4, y la raíz de 3 al cuadrado, 3." },
+            ],
+            result: { say: "12." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rb4-cuadrado-binomio-3a",
+            question: "¿Se puede juntar 13 con 4√3?",
+            steps: [
+              { say: "Comprobamos que no son semejantes: uno lleva raíz y el otro no." },
+            ],
+            result: { say: "Se queda así." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-reales-luz-sol",
+    setId: "e4b-reales",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rb4-luz-sol-1a",
+            question: "¿Por qué 500?",
+            steps: [
+              { say: "Multiplicamos 8 minutos por 60 y sumamos los 20 segundos." },
+            ],
+            result: { say: "500 s." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rb4-luz-sol-2a",
+            question: "¿Por qué 10⁷?",
+            steps: [
+              { say: "Sumamos los exponentes: 5 + 2." },
+            ],
+            result: { say: "15 · 10 elevado a 7." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rb4-luz-sol-3a",
+            question: "¿Por qué cambia a 10⁸?",
+            steps: [
+              { say: "Dejamos delante un número entre 1 y 10: dividimos 15 entre 10 y sumamos 1 al exponente." },
+            ],
+            result: { say: "1,5 · 10 elevado a 8 km." },
           },
         ],
       },

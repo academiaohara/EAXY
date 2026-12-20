@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -95,7 +95,7 @@ export default function N42ProblemasEcuaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el método">Cuatro pasos</PageHeading>
+              <PageHeading eyebrow="Explicar; el método">Cuatro pasos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -140,7 +140,7 @@ export default function N42ProblemasEcuaciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Ejemplo · un número">Un número y su triple</PageHeading>
+              <PageHeading eyebrow="Ejemplo; un número">Un número y su triple</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Si a un número le sumas 7, obtienes el triple que si le restas 5.</p>
@@ -187,7 +187,7 @@ export default function N42ProblemasEcuaciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Ejemplo · una figura">La parcela</PageHeading>
+              <PageHeading eyebrow="Ejemplo; una figura">La parcela</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una parcela rectangular es 15 m más larga que ancha. Su valla mide 150 m.</p>
@@ -224,14 +224,12 @@ export default function N42ProblemasEcuaciones() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Tres consecutivos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Tres consecutivos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Tres números consecutivos suman 84. Arrastra X, el primero, hasta que las tres barras lleguen justo a 84.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

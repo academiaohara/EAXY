@@ -185,7 +185,7 @@ export const DUDAS_E3E_GRAFICAS: ExerciseDoubts[] = [
   {
     id: "e3e-graficas-aparcamiento",
     setId: "e3e-graficas",
-    index: 2,
+    index: 4,
     course: "3.º de ESO",
     sections: [
       {
@@ -274,7 +274,7 @@ export const DUDAS_E3E_GRAFICAS: ExerciseDoubts[] = [
   {
     id: "e3e-graficas-noria",
     setId: "e3e-graficas",
-    index: 3,
+    index: 5,
     course: "3.º de ESO",
     sections: [
       {
@@ -354,7 +354,7 @@ export const DUDAS_E3E_GRAFICAS: ExerciseDoubts[] = [
   {
     id: "e3e-graficas-expresion",
     setId: "e3e-graficas",
-    index: 4,
+    index: 8,
     course: "3.º de ESO",
     sections: [
       {
@@ -432,7 +432,7 @@ export const DUDAS_E3E_GRAFICAS: ExerciseDoubts[] = [
   {
     id: "e3e-graficas-tendencia",
     setId: "e3e-graficas",
-    index: 5,
+    index: 9,
     course: "3.º de ESO",
     sections: [
       {
@@ -509,6 +509,279 @@ export const DUDAS_E3E_GRAFICAS: ExerciseDoubts[] = [
               { say: "Vemos en la fórmula que dividir 12 entre números pequeños da números enormes.", tex: String.raw`\frac{12}{0{,}1} = 120` },
             ],
             result: { say: "Matemáticamente, y se hace enorme; en el problema, x empieza en 1." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-graficas-viaje",
+    setId: "e3e-graficas",
+    index: 2,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "gra3-via-plano",
+            question: "¿Por qué hay un tramo plano?",
+            steps: [
+              { say: "Miramos la distancia a casa mientras está en la ciudad: no cambia, siempre 120 km." },
+            ],
+            result: { say: "Si la distancia no cambia, la gráfica es horizontal." },
+          },
+          {
+            id: "gra3-via-baja",
+            question: "¿Por qué baja al volver?",
+            steps: [
+              { say: "Medimos la distancia a casa, no lo recorrido: al volver se acerca, así que baja." },
+            ],
+            result: { say: "Acaba en 0: ha llegado a casa." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "gra3-via-pendiente",
+            question: "¿Se ve la velocidad en la gráfica?",
+            steps: [
+              { say: "Miramos la inclinación del tramo: cuanto más empinado, más rápido va." },
+            ],
+            result: { say: "La subida de la ida es más empinada que la bajada." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "gra3-via-horas",
+            question: "¿Por qué 2 horas y no 5,5?",
+            steps: [
+              { say: "Contamos solo lo que dura la vuelta: de las 3,5 h a las 5,5 h." },
+            ],
+            result: { say: "La vuelta dura 2 horas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-graficas-libras",
+    setId: "e3e-graficas",
+    index: 3,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "gra3-lib-multiplicar",
+            question: "¿Por qué multiplicamos?",
+            steps: [
+              { say: "Contamos: cada libra son 0,45 kg, así que 3 libras son 3 veces 0,45." },
+            ],
+            result: { say: "3 · 0,45 = 1,35 kg." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "gra3-lib-x-y",
+            question: "¿Cuál es x y cuál es y?",
+            steps: [
+              { say: "Ponemos en x lo que elegimos, las libras, y en y lo que calculamos, los kilos." },
+            ],
+            result: { say: "x libras, y kilos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "gra3-lib-origen",
+            question: "¿Por qué pasa por el origen?",
+            steps: [
+              { say: "Sustituimos x = 0: y = 0,45 · 0 = 0." },
+            ],
+            result: { say: "Es una proporcionalidad directa." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-graficas-plancha",
+    setId: "e3e-graficas",
+    index: 6,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "gra3-pla-curva",
+            question: "¿Por qué el segundo tramo es curvo?",
+            steps: [
+              { say: "Leemos que baja cada vez más despacio: la inclinación va disminuyendo." },
+            ],
+            result: { say: "Una bajada que se frena se dibuja curva." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "gra3-pla-ritmo",
+            question: "¿Qué significa grados por minuto?",
+            steps: [
+              { say: "Repartimos lo que baja entre los minutos que tarda: es su ritmo de enfriamiento." },
+            ],
+            result: { say: "Al principio baja 30 grados cada minuto." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "gra3-pla-ocho",
+            question: "¿Por qué 8 minutos?",
+            steps: [
+              { say: "Restamos: el tramo va del minuto 2 al 10, 10 − 2 = 8." },
+            ],
+            result: { say: "Y es una media: al principio del tramo baja más y al final, menos." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "gra3-pla-tendencia",
+            question: "¿Por qué no baja de 20 °C?",
+            steps: [
+              { say: "Pensamos en la habitación: la plancha se enfría hasta igualarse con el aire, que está a 20 °C." },
+            ],
+            result: { say: "La gráfica tiende a 20 °C." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-graficas-llenado",
+    setId: "e3e-graficas",
+    index: 7,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "gra3-lle-dividir",
+            question: "¿Por qué 40 entre 10?",
+            steps: [
+              { say: "Contamos cuántos minutos de 10 litros caben en 40 litros." },
+            ],
+            result: { say: "Tarda 4 minutos en llenarse." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "gra3-lle-periodo",
+            question: "¿Qué es el periodo?",
+            steps: [
+              { say: "Buscamos lo que tarda la gráfica en volver a repetirse igual." },
+              { say: "Sumamos llenar, estar lleno, vaciarse y estar vacío." },
+            ],
+            result: { say: "El periodo es 8 minutos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "gra3-lle-repetir",
+            question: "¿Por qué de 12 a 13?",
+            steps: [
+              { say: "Sumamos un periodo, 8 minutos, al primer tramo: 4 + 8 = 12 y 5 + 8 = 13." },
+              { say: "Comprobamos el siguiente, de 20 a 21: ya pasa del cuarto de hora." },
+            ],
+            result: { say: "Solo hay dos tramos lleno antes del minuto 15." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-graficas-craneo",
+    setId: "e3e-graficas",
+    index: 10,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "gra3-cra-escala",
+            question: "¿Por qué el eje vertical empieza en 30?",
+            steps: [
+              { say: "Ajustamos la escala a los datos: todos están entre 35 y 50 cm." },
+              { say: "Si empezamos en 0, los puntos quedan apretados arriba y no se ve cómo crece." },
+            ],
+            result: { say: "Se corta el eje para ver mejor la forma." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "gra3-cra-intervalos",
+            question: "¿Por qué no cuento el primer salto, de 0 a 3?",
+            steps: [
+              { say: "Comparamos saltos de la misma duración: de 0 a 3 son 3 meses y los demás, 6." },
+            ],
+            result: { say: "Aun así, crece 6 cm en solo 3 meses: el más rápido." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "gra3-cra-tendencia",
+            question: "¿Qué quiere decir que tiende a estabilizarse?",
+            steps: [
+              { say: "Observamos que los aumentos se hacen cada vez más pequeños." },
+              { say: "Vemos que la gráfica se va aplanando, como si buscara un valor fijo." },
+            ],
+            result: { say: "El cráneo crece mucho al principio y luego muy poco." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "gra3-cra-estimar",
+            question: "¿Es seguro el resultado?",
+            steps: [
+              { say: "Estimamos siguiendo la tendencia, no calculamos un valor exacto." },
+            ],
+            result: { say: "Es una aproximación razonable: unos 50 cm." },
           },
         ],
       },

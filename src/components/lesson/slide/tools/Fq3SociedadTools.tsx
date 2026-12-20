@@ -104,7 +104,7 @@ export function EscalaPhFq3Explorador({ block }: { block: ToolBlock }) {
         <text x={X(14)} y={104} textAnchor="end" fill={MANIM.blue} fontSize={11}>básico</text>
       </Svg>
       <Readout>
-        <Stat color={colorPH(sus.ph)} label={sus.nombre}>{`pH = ${f1(sus.ph)} · ${claseAcidez(sus.ph)}`}</Stat>
+        <Stat color={colorPH(sus.ph)} label={sus.nombre}>{`pH = ${f1(sus.ph)}; ${claseAcidez(sus.ph)}`}</Stat>
         <Stat color={MANIM.purple} label="Concentración de H⁺">{`10^(−${f1(sus.ph)}) mol/L`}</Stat>
         <Stat color={MANIM.green} label="Frente a agua pura (pH 7)">{sus.ph < 7 ? `${fmtEs(vecesMasAcida(sus.ph, 7), 0)} veces más ácida` : sus.ph > 7 ? `${fmtEs(vecesMasAcida(7, sus.ph), 0)} veces más básica` : "igual"}</Stat>
       </Readout>

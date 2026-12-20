@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Curve, Dot, Ejes } from "../ejercicios/ejes";
 import { decimalNumber } from "../format";
+import { hsub } from "../svg-sub";
+import { Spring, Ruler } from "./laboratorio";
 
 /** Física y Química 4.º ESO · 01 La actividad científica · 3. Análisis de datos y ajuste lineal. */
 
@@ -53,7 +55,7 @@ export function lineText(b: number, y6: number) {
 export function sides(b: number, y6: number) {
   const a = slope(b, y6);
   const above = DATA.filter(([x, y]) => y > a * x + b + 1e-9).length;
-  return { above, below: DATA.length - above };
+  return { above, below: DATA.filter(([x, y]) => y < a * x + b - 1e-9).length };
 }
 
 export function checkFit(b: number, y6: number) {
@@ -97,12 +99,12 @@ export default function L03AjusteLineal() {
   ];
 
   return (
-    <Notebook lessonId="fq4-03" title="Análisis de datos y ajuste lineal" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-03" title="Análisis de datos y ajuste lineal" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · pendiente y ordenada">De los datos a la ley</PageHeading>
+              <PageHeading eyebrow="Explicar; pendiente y ordenada">De los datos a la ley</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -116,17 +118,64 @@ export default function L03AjusteLineal() {
                   <Ejes x0={0} x1={6} y0={0} y1={25} sx={1} sy={5} label="Longitud del muelle frente a la fuerza">
                     {(ax) => (
                       <>
-                        {DATA.map(([x, y]) => (
-                          <Dot key={x} a={ax} x={x} y={y} color={C.derivative} />
-                        ))}
-                        {beat >= 1 && <Curve a={ax} f={(x) => 10 + 2 * x} from={0} to={6} color={C.curve} />}
-                        {beat >= 1 && <Dot a={ax} x={0} y={10} color={C.curve} label="b = 10 cm" hollow />}
-                        <text x={ax.X(4.6)} y={ax.Y(0) - 8} fontSize={12} fill={C.muted}>
+                        <text x={468} y={285} transform="rotate(-90 468 285)" fontSize={12} fontWeight={600} fill={C.muted}>
                           F (N)
                         </text>
-                        <text x={ax.X(0) + 8} y={ax.Y(24)} fontSize={12} fill={C.muted}>
+                        <text x={15} y={62} transform="rotate(-90 15 62)" fontSize={12} fontWeight={600} fill={C.muted}>
                           L (cm)
                         </text>
+
+                        <g pointerEvents="none">
+                          <rect x={ax.X(3.5)} y={ax.Y(9.2)} width={156} height={92} rx={9} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                          <Spring x={ax.X(4.1)} y={ax.Y(5.6)} w={34} h={58} />
+                          <Ruler x={ax.X(5.15)} y={ax.Y(5.8)} w={54} h={40} />
+                          <text x={ax.X(4.67)} y={ax.Y(1.8)} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={C.muted}>
+                            muelle y pesas
+                          </text>
+                        </g>
+
+                        {beat >= 1 && (
+                          <g pointerEvents="none">
+                            <polygon
+                              points={`${ax.X(2)},${ax.Y(14)} ${ax.X(4)},${ax.Y(14)} ${ax.X(4)},${ax.Y(18)}`}
+                              fill={`${C.curve}16`}
+                            />
+                            <line x1={ax.X(2)} x2={ax.X(4)} y1={ax.Y(14)} y2={ax.Y(14)} stroke={C.curve} strokeWidth={1.3} strokeDasharray="4 3" />
+                            <line x1={ax.X(4)} x2={ax.X(4)} y1={ax.Y(14)} y2={ax.Y(18)} stroke={C.curve} strokeWidth={1.3} strokeDasharray="4 3" />
+                            <text x={ax.X(3)} y={ax.Y(14) + 15} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.curve}>
+                              ΔF = 2 N
+                            </text>
+                            <text x={ax.X(4) + 8} y={ax.Y(16) + 4} fontSize={11} fontWeight={600} fill={C.curve}>
+                              ΔL = 4 cm
+                            </text>
+
+                            <rect x={ax.X(0.24)} y={ax.Y(24.3)} width={148} height={42} rx={8} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                            <text x={ax.X(0.4)} y={ax.Y(22.7)} fontSize={12.5} fontWeight={700} fill={C.curve}>
+                              L = 10 + 2 · F
+                            </text>
+                            <text x={ax.X(0.4)} y={ax.Y(21)} fontSize={11} fill={C.ink}>
+                              pendiente a = 2 cm/N
+                            </text>
+                          </g>
+                        )}
+
+                        {DATA.map(([x, y]) => (
+                          <g key={x}>
+                            <line x1={ax.X(x)} x2={ax.X(x)} y1={ax.Y(y - 0.45)} y2={ax.Y(y + 0.45)} stroke={C.derivative} strokeWidth={1.4} />
+                            <line x1={ax.X(x) - 3} x2={ax.X(x) + 3} y1={ax.Y(y - 0.45)} y2={ax.Y(y - 0.45)} stroke={C.derivative} strokeWidth={1.2} />
+                            <line x1={ax.X(x) - 3} x2={ax.X(x) + 3} y1={ax.Y(y + 0.45)} y2={ax.Y(y + 0.45)} stroke={C.derivative} strokeWidth={1.2} />
+                            <Dot a={ax} x={x} y={y} color={C.derivative} />
+                          </g>
+                        ))}
+                        {beat >= 1 && <Curve a={ax} f={(x) => 10 + 2 * x} from={0} to={6} color={C.curve} />}
+                        {beat >= 1 && (
+                          <>
+                            <Dot a={ax} x={0} y={10} color={C.curve} hollow />
+                            <text x={ax.X(0.2)} y={ax.Y(8.5)} fontSize={12.5} fontWeight={700} fill={C.curve}>
+                              {hsub("b = L₀ = 10 cm")}
+                            </text>
+                          </>
+                        )}
                       </>
                     )}
                   </Ejes>
@@ -137,7 +186,7 @@ export default function L03AjusteLineal() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · residuos">Mínimos cuadrados</PageHeading>
+              <PageHeading eyebrow="Explicar; residuos">Mínimos cuadrados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -152,6 +201,13 @@ export default function L03AjusteLineal() {
                   <Ejes x0={0} x1={6} y0={0} y1={25} sx={1} sy={5} label="Residuos de los puntos respecto de la recta">
                     {(ax) => (
                       <>
+                        <text x={468} y={285} transform="rotate(-90 468 285)" fontSize={12} fontWeight={600} fill={C.muted}>
+                          F (N)
+                        </text>
+                        <text x={15} y={62} transform="rotate(-90 15 62)" fontSize={12} fontWeight={600} fill={C.muted}>
+                          L (cm)
+                        </text>
+
                         <Curve a={ax} f={(x) => 10 + 2 * x} from={0} to={6} color={C.curve} />
                         {DATA.map(([x, y]) => (
                           <g key={x}>
@@ -159,6 +215,33 @@ export default function L03AjusteLineal() {
                             <Dot a={ax} x={x} y={y} color={C.derivative} />
                           </g>
                         ))}
+
+                        <g pointerEvents="none">
+                          <line x1={ax.X(3)} y1={ax.Y(16)} x2={286} y2={170} stroke={C.muted} strokeOpacity={0.55} strokeDasharray="3 3" />
+                          <rect x={248} y={170} width={192} height={112} rx={10} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                          <text x={260} y={189} fontSize={11} fontWeight={700} fill={C.ink}>
+                            Ampliación en F = 3 N
+                          </text>
+
+                          {beat >= 1 && (
+                            <>
+                              <rect x={312} y={204} width={28} height={28} fill={`${C.derivative}22`} stroke={C.derivative} strokeWidth={1.3} />
+                              <text x={326} y={222} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.derivative}>
+                                {hsub("eᵢ²")}
+                              </text>
+                              <text x={344} y={271} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.derivative}>
+                                {hsub("mínima suma Σ eᵢ²")}
+                              </text>
+                            </>
+                          )}
+
+                          <line x1={272} y1={244} x2={364} y2={216} stroke={C.curve} strokeWidth={2.4} strokeLinecap="round" />
+                          <line x1={312} y1={204} x2={312} y2={232} stroke={C.derivative} strokeWidth={2.6} />
+                          <circle cx={312} cy={204} r={4.5} fill={C.derivative} stroke="#fffef7" strokeWidth={1.5} />
+                          <text x={304} y={221} textAnchor="end" fontSize={11.5} fontWeight={700} fill={C.derivative}>
+                            {hsub("residuo eᵢ")}
+                          </text>
+                        </g>
                       </>
                     )}
                   </Ejes>
@@ -168,53 +251,101 @@ export default function L03AjusteLineal() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ajusta la recta del muelle</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ajusta la recta del muelle</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">Estas son las longitudes de un muelle con distintas fuerzas. Ajusta la recta L = L₀ + a · F que mejor los describe.</p>
-                <p className="nb-caption">Arrastra arriba o abajo los dos puntos de la recta: el de F = 0 fija L₀ y el de F = 6 N, la pendiente.</p>
+                <p className="nb-lead">Estas son las longitudes de un muelle con distintas fuerzas. Ajusta la recta L = L₀ + a · F que mejor las describe.</p>
+                <p className="nb-caption">Arrastra arriba o abajo los dos puntos de la recta: el de F = 0 fija L₀ y el de F = 6 N, la pendiente. Busca la menor suma de cuadrados de los residuos.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <Ejes x0={0} x1={6} y0={0} y1={25} sx={1} sy={5} label="Reto: recta de ajuste de la longitud del muelle">
-                  {(ax) => (
-                    <>
-                      <Curve a={ax} f={(x) => state.b + a * x} from={0} to={6} color={solved ? C.tangent : C.curve} />
-                      {DATA.map(([x, y]) => (
-                        <Dot key={x} a={ax} x={x} y={y} color={C.derivative} />
-                      ))}
-                      <text x={ax.X(0.3)} y={ax.Y(24)} fontSize={13} fill={solved ? C.tangent : C.ink}>
-                        {lineText(state.b, state.y6)}
-                      </text>
-                      <DraggablePoint
-                        x={ax.X(0)}
-                        y={ax.Y(state.b)}
-                        label={`Ordenada L₀ = ${state.b} cm`}
-                        color={C.curve}
-                        step={ax.Y(0) - ax.Y(1)}
-                        onMove={(_, py) => {
-                          const b = Math.max(6, Math.min(14, Math.round((ax.Y(0) - py) / (ax.Y(0) - ax.Y(1)))));
-                          setState((s) => (s.b === b ? s : { ...s, b, checked: false }));
-                        }}
-                      />
-                      <DraggablePoint
-                        x={ax.X(6)}
-                        y={ax.Y(state.y6)}
-                        label={`Recta en F = 6 N: ${state.y6} cm`}
-                        color={C.point}
-                        step={ax.Y(0) - ax.Y(1)}
-                        onMove={(_, py) => {
-                          const y6 = Math.max(14, Math.min(25, Math.round((ax.Y(0) - py) / (ax.Y(0) - ax.Y(1)))));
-                          setState((s) => (s.y6 === y6 ? s : { ...s, y6, checked: false }));
-                        }}
-                      />
-                    </>
-                  )}
+                <Ejes x0={0} x1={6} y0={0} y1={25} sx={1} sy={5} interactive label="Reto: recta de ajuste de la longitud del muelle">
+                  {(ax) => {
+                    const sa = decimalNumber(a, 2);
+                    const slopeFmt = `${sa.exact ? "=" : "≈"} ${sa.plain} cm/N`;
+                    const sideCount = sides(state.b, state.y6);
+                    const error = DATA.reduce((sum, [x, y]) => sum + (y - state.b - a * x) ** 2, 0);
+                    return (
+                      <>
+                        <text x={468} y={285} transform="rotate(-90 468 285)" fontSize={12} fontWeight={600} fill={C.muted}>
+                          F (N)
+                        </text>
+                        <text x={15} y={62} transform="rotate(-90 15 62)" fontSize={12} fontWeight={600} fill={C.muted}>
+                          L (cm)
+                        </text>
+
+                        <g pointerEvents="none">
+                          <line x1={ax.X(0)} x2={ax.X(0)} y1={ax.Y(6)} y2={ax.Y(14)} stroke={C.curve} strokeOpacity={0.35} strokeWidth={2} strokeDasharray="3 3" />
+                          <line x1={ax.X(6)} x2={ax.X(6)} y1={ax.Y(14)} y2={ax.Y(25)} stroke={C.point} strokeOpacity={0.35} strokeWidth={2} strokeDasharray="3 3" />
+                          {DATA.map(([x, y]) => (
+                            <line
+                              key={`res-${x}`}
+                              x1={ax.X(x)}
+                              x2={ax.X(x)}
+                              y1={ax.Y(y)}
+                              y2={ax.Y(state.b + a * x)}
+                              stroke={solved ? C.tangent : C.derivative}
+                              strokeOpacity={0.7}
+                              strokeWidth={2}
+                            />
+                          ))}
+                        </g>
+
+                        <Curve a={ax} f={(x) => state.b + a * x} from={0} to={6} color={solved ? C.tangent : C.curve} />
+                        {DATA.map(([x, y]) => (
+                          <Dot key={x} a={ax} x={x} y={y} color={C.derivative} />
+                        ))}
+
+                        <g pointerEvents="none">
+                          <rect x={ax.X(0.22)} y={ax.Y(24.5)} width={186} height={46} rx={8} fill="#fffef7" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={solved ? 1.5 : 1.2} />
+                          <text x={ax.X(0.36)} y={ax.Y(22.9)} fontSize={13} fontWeight={700} fill={solved ? C.tangent : C.ink}>
+                            {lineText(state.b, state.y6)}
+                          </text>
+                          <text x={ax.X(0.36)} y={ax.Y(21.1)} fontSize={11} fill={C.muted}>
+                            {hsub(`L₀ = ${state.b} cm · a ${slopeFmt}`)}
+                          </text>
+
+                          <rect x={ax.X(3.55)} y={ax.Y(9.1)} width={154} height={86} rx={9} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                          <Spring x={ax.X(3.92)} y={ax.Y(5.3)} w={28} h={50} />
+                          <text x={ax.X(4.32)} y={ax.Y(7)} fontSize={11} fontWeight={700} fill={C.ink}>
+                            {`encima: ${sideCount.above}`}
+                          </text>
+                          <text x={ax.X(4.32)} y={ax.Y(5.1)} fontSize={11} fontWeight={700} fill={C.ink}>
+                            {`debajo: ${sideCount.below}`}
+                          </text>
+                          <text x={ax.X(4.32)} y={ax.Y(3)} fontSize={10.5} fontWeight={600} fill={solved ? C.tangent : C.muted}>
+                            {hsub(`Σ eᵢ² ${decimalNumber(error, 2).exact ? "=" : "≈"} ${decimalNumber(error, 2).plain}`)}
+                          </text>
+                        </g>
+
+                        <DraggablePoint
+                          x={ax.X(0)}
+                          y={ax.Y(state.b)}
+                          label={`Ordenada L₀ = ${state.b} cm`}
+                          color={C.curve}
+                          step={ax.Y(0) - ax.Y(1)}
+                          onMove={(_, py) => {
+                            const b = Math.max(6, Math.min(14, Math.round((ax.Y(0) - py) / (ax.Y(0) - ax.Y(1)))));
+                            setState((s) => (s.b === b ? s : { ...s, b, checked: false }));
+                          }}
+                        />
+                        <DraggablePoint
+                          x={ax.X(6)}
+                          y={ax.Y(state.y6)}
+                          label={`Recta en F = 6 N: ${state.y6} cm`}
+                          color={C.point}
+                          step={ax.Y(0) - ax.Y(1)}
+                          onMove={(_, py) => {
+                            const y6 = Math.max(14, Math.min(25, Math.round((ax.Y(0) - py) / (ax.Y(0) - ax.Y(1)))));
+                            setState((s) => (s.y6 === y6 ? s : { ...s, y6, checked: false }));
+                          }}
+                        />
+                      </>
+                    );
+                  }}
                 </Ejes>
               </div>
             </div>

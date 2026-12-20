@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { Round } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const BALON_ESFERA_SRC = "/lesson/notebook/volumen-2eso/balon-esfera.png";
 
 function BalonEsferaFallback({ x, y }: { x: number; y: number }) {
@@ -169,7 +170,7 @@ export default function E58VolumenEsfera() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · relación con el cilindro">Dos tercios del cilindro</PageHeading>
+              <PageHeading eyebrow="Explicar; relación con el cilindro">Dos tercios del cilindro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -233,7 +234,7 @@ export default function E58VolumenEsfera() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · radio y fracción de esfera">Ejemplos con diámetro y cuña</PageHeading>
+              <PageHeading eyebrow="Explicar; radio y fracción de esfera">Ejemplos con diámetro y cuña</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Esfera de 12 cm de diámetro → R = 6 cm:</p>
@@ -260,7 +261,7 @@ export default function E58VolumenEsfera() {
                       </text>
                       {beat >= 1 && (
                         <text x={136} y={274} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.tangent}>
-                          V = 904,32 cm³
+                          {hsub("V = 904,32 cm³")}
                         </text>
                       )}
                     </g>
@@ -290,7 +291,7 @@ export default function E58VolumenEsfera() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · resta de esferas">Esfera hueca: balón de goma</PageHeading>
+              <PageHeading eyebrow="Explicar; resta de esferas">Esfera hueca: balón de goma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -364,7 +365,7 @@ export default function E58VolumenEsfera() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Esfera de 113,04 cm³</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Esfera de 113,04 cm³</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -374,9 +375,7 @@ export default function E58VolumenEsfera() {
                   2. La barra de la derecha es el cilindro que envuelve la esfera (radio R y altura 2R), partido en sextos. Sube su nivel hasta la parte que ocupa la esfera.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

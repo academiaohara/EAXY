@@ -1,9 +1,12 @@
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L17, { checkMethane, hAtoms, sci } from "@/components/lesson/notebook/fq1b/L17Mol";
 import L18, { FE_FRACTION, checkHematite, ironIn } from "@/components/lesson/notebook/fq1b/L18Composicion";
 import L19, { checkFormula, hydrocarbon, molarMass, percentC } from "@/components/lesson/notebook/fq1b/L19Empirica";
 import L20, { checkLimestone, limeFrom } from "@/components/lesson/notebook/fq1b/L20Estequiometria";
+import { TEMA5_FQ1B_READY_SRCS } from "@/components/lesson/notebook/fq1b/tema5-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -28,7 +31,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Física y Química 1.º Bachillerato · 05 Cantidad de sustancia", () => {
+describe("Física y Química 1.º Bachillerato; 05 Cantidad de sustancia", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("mol-masa-molar-avogadro-fb1")).toBe("fq1b-17");
     expect(notebookTopicForLesson("composicion-centesimal-fb1")).toBe("fq1b-18");
@@ -121,5 +124,42 @@ describe("Física y Química 1.º Bachillerato · 05 Cantidad de sustancia", () 
     press(control(/^caliza: /), "ArrowRight", 26);
     press(control(/^caliza: /), "ArrowLeft");
     expect(check()).toBe("true");
+  });
+
+  it("sin cuadros de texto en la página de reto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("los PNG reutilizados existen en public y pesan menos de 150 KB", () => {
+    for (const src of Object.values(TEMA5_FQ1B_READY_SRCS)) {
+      const abs = join(process.cwd(), "public", src.replace(/^\//, ""));
+      const stat = statSync(abs);
+      expect(stat.isFile()).toBe(true);
+      expect(stat.size).toBeGreaterThan(0);
+      expect(stat.size).toBeLessThan(150 * 1024);
+    }
+  });
+
+  it("geometría SVG libre de NaN e Infinity en todas las hojas", () => {
+    const attrs = ["d", "x1", "y1", "x2", "y2", "points"] as const;
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of Array.from(container.querySelectorAll("svg *"))) {
+          for (const attr of attrs) {
+            const v = el.getAttribute(attr);
+            if (v !== null) expect(v).not.toMatch(/NaN|Infinity/);
+          }
+        }
+        cleanup();
+      }
+    }
   });
 });

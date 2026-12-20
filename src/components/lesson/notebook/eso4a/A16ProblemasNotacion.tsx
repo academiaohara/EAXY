@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { nat } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 const BALLENA_SRC = "/lesson/notebook/decimales-2-4esoa/ballena-azul.png";
 
 function BallenaFallback({ x, y }: { x: number; y: number }) {
@@ -155,7 +156,7 @@ export default function A16ProblemasNotacion() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · método de trabajo">Unidades y orden de magnitud</PageHeading>
+              <PageHeading eyebrow="Explicar; método de trabajo">Unidades y orden de magnitud</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -179,20 +180,20 @@ export default function A16ProblemasNotacion() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Conversión de unidades en el crecimiento del cabello">
                     <rect x={40} y={42} width={400} height={60} rx={8} fill={`${C.curve}14`} stroke={C.curve} strokeWidth={1.5} />
                     <text x={58} y={68} fontSize={13} fontWeight={600} fill={C.curve}>
-                      Paso 1 · Misma unidad (km → cm)
+                      Paso 1; Misma unidad (km → cm)
                     </text>
                     <text x={58} y={90} fontSize={14} fill={C.ink}>
-                      1 km = 10⁵ cm ⇒ 1,6 · 10⁻⁸ km/h = 1,6 · 10⁻³ cm/h
+                      {hsub("1 km = 10⁵ cm ⇒ 1,6 · 10⁻⁸ km/h = 1,6 · 10⁻³ cm/h")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <rect x={40} y={122} width={400} height={60} rx={8} fill={`${C.point}14`} stroke={C.point} strokeWidth={1.5} />
                         <text x={58} y={148} fontSize={13} fontWeight={600} fill={C.point}>
-                          Paso 2 · Tiempo en horas (30 días)
+                          Paso 2; Tiempo en horas (30 días)
                         </text>
                         <text x={58} y={170} fontSize={14} fill={C.ink}>
-                          30 · 24 = 720 h = 7,2 · 10² h
+                          {hsub("30 · 24 = 720 h = 7,2 · 10² h")}
                         </text>
                       </g>
                     )}
@@ -201,10 +202,10 @@ export default function A16ProblemasNotacion() {
                       <g>
                         <rect x={40} y={202} width={400} height={74} rx={8} fill={`${C.tangent}16`} stroke={C.tangent} strokeWidth={1.6} />
                         <text x={58} y={230} fontSize={13} fontWeight={600} fill={C.tangent}>
-                          Paso 3 · Producto de mantisas y potencias
+                          Paso 3; Producto de mantisas y potencias
                         </text>
                         <text x={58} y={256} fontSize={15} fontWeight={700} fill={C.ink}>
-                          (7,2 · 1,6) · 10²⁻³ = 11,52 · 10⁻¹ = 1,152 cm
+                          {hsub("(7,2 · 1,6) · 10²⁻³ = 11,52 · 10⁻¹ = 1,152 cm")}
                         </text>
                       </g>
                     )}
@@ -218,7 +219,7 @@ export default function A16ProblemasNotacion() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · errores en cifras grandes">Presupuesto y cota relativa</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; errores en cifras grandes">Presupuesto y cota relativa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -239,28 +240,28 @@ export default function A16ProblemasNotacion() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cota del error absoluto y relativo en un presupuesto de 3 430 millones">
                     <text x={44} y={50} fontSize={13} fill={C.muted}>
-                      Escala alrededor de 3,4 · 10⁹ €:
+                      {hsub("Escala alrededor de 3,4 · 10⁹ €:")}
                     </text>
                     <rect x={80} y={84} width={320} height={44} rx={8} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.5} />
                     <line x1={56} y1={106} x2={424} y2={106} stroke={C.ink} strokeWidth={1.6} />
                     <circle cx={240} cy={106} r={5.5} fill={C.tangent} />
                     <circle cx={240 + (3 / 5) * 160} cy={106} r={6} fill={C.curve} />
                     <text x={80} y={150} textAnchor="middle" fontSize={12} fill={C.muted}>
-                      3,35 · 10⁹
+                      {hsub("3,35 · 10⁹")}
                     </text>
                     <text x={240} y={150} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.tangent}>
-                      3,4 · 10⁹ €
+                      {hsub("3,4 · 10⁹ €")}
                     </text>
                     <text x={400} y={150} textAnchor="middle" fontSize={12} fill={C.muted}>
-                      3,45 · 10⁹
+                      {hsub("3,45 · 10⁹")}
                     </text>
                     <text x={240 + (3 / 5) * 160} y={74} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.curve}>
-                      3,43 · 10⁹ €
+                      {hsub("3,43 · 10⁹ €")}
                     </text>
 
                     {beat >= 1 && (
                       <text x={240} y={192} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.point}>
-                        Cota absoluta: E_a &lt; 5 · 10⁷ € (50 millones)
+                        {hsub("Cota absoluta: E_a < 5 · 10⁷ € (50 millones)")}
                       </text>
                     )}
 
@@ -268,7 +269,7 @@ export default function A16ProblemasNotacion() {
                       <g>
                         <rect x={44} y={222} width={392} height={58} rx={8} fill={`${C.curve}14`} stroke={C.curve} strokeWidth={1.5} />
                         <text x={240} y={248} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>
-                          E_r &lt; (5 · 10⁷) / (3,4 · 10⁹) ≈ 0,015 (1,5 %)
+                          {hsub("E_r < (5 · 10⁷) / (3,4 · 10⁹) ≈ 0,015 (1,5 %)")}
                         </text>
                         <text x={240} y={268} textAnchor="middle" fontSize={12} fill={C.ink}>
                           Con 2 cifras significativas ya es una aproximación fina
@@ -285,7 +286,7 @@ export default function A16ProblemasNotacion() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · extremos de escala">De moléculas a ballenas</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; extremos de escala">De moléculas a ballenas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -317,26 +318,26 @@ export default function A16ProblemasNotacion() {
                       fallback={<BallenaFallback x={386} y={70} />}
                     />
                     <text x={44} y={62} fontSize={13} fontWeight={600} fill={C.curve}>
-                      Ballena azul: 138 t = 1,38 · 10⁸ g
+                      {hsub("Ballena azul: 138 t = 1,38 · 10⁸ g")}
                     </text>
                     <text x={44} y={84} fontSize={12} fill={C.muted}>
-                      (1 t = 1 000 kg = 10⁶ g)
+                      {hsub("(1 t = 1 000 kg = 10⁶ g)")}
                     </text>
 
                     <line x1={52} y1={164} x2={428} y2={164} stroke={C.ink} strokeWidth={1.6} />
                     <circle cx={96} cy={164} r={6} fill={C.point} />
                     <text x={96} y={194} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.point}>
-                      Molécula: ~10⁻²³ g
+                      {hsub("Molécula: ~10⁻²³ g")}
                     </text>
 
                     <circle cx={196} cy={164} r={6} fill={INK.red} />
                     <text x={196} y={142} textAnchor="middle" fontSize={12} fontWeight={600} fill={INK.red}>
-                      Virus: 10⁻¹⁸ g
+                      {hsub("Virus: 10⁻¹⁸ g")}
                     </text>
 
                     <circle cx={386} cy={164} r={6.5} fill={C.curve} />
                     <text x={386} y={194} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.curve}>
-                      Ballena: 1,38 · 10⁸ g
+                      {hsub("Ballena: 1,38 · 10⁸ g")}
                     </text>
 
                     {beat >= 2 && (
@@ -371,7 +372,7 @@ export default function A16ProblemasNotacion() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ballena azul frente a un virus</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ballena azul frente a un virus</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -382,9 +383,7 @@ export default function A16ProblemasNotacion() {
                 <p>2. Ajusta cuántos virus igualan el peso de la ballena:</p>
                 <Formula tex={`\\text{virus} = ${format138(state.comma).replace(",", "{,}")} \\cdot 10^{${state.expRatio}}`} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -399,7 +398,7 @@ export default function A16ProblemasNotacion() {
                     fallback={<BallenaFallback x={74} y={64} />}
                   />
                   <text x={X_DIG} y={24} fontSize={12} fontWeight={600} fill={C.ink} pointerEvents="none">
-                    1. Normaliza 138 t en gramos (a · 10ⁿ g)
+                    {hsub("1. Normaliza 138 t en gramos (a · 10ⁿ g)")}
                   </text>
                   {WHALE_DIGITS.map((d, i) => (
                     <g key={i} pointerEvents="none">
@@ -461,7 +460,7 @@ export default function A16ProblemasNotacion() {
                   <line x1={32} y1={184} x2={448} y2={184} stroke="#e3e5f3" strokeWidth={1.4} pointerEvents="none" />
 
                   <text x={EXP2_L} y={214} fontSize={12} fontWeight={600} fill={C.ink} pointerEvents="none">
-                    2. Cociente (masa ballena : 10⁻¹⁸ g) → exponente de 10ⁿ virus
+                    {hsub("2. Cociente (masa ballena : 10⁻¹⁸ g) → exponente de 10ⁿ virus")}
                   </text>
                   <line x1={EXP2_L} y1={258} x2={EXP2_R} y2={258} stroke={C.ink} strokeWidth={1.6} pointerEvents="none" />
                   {[-10, 0, 10, 20, 30].map((n) => (

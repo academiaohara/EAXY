@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -209,7 +209,7 @@ export default function E61CrecimientoExtremos() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · de izquierda a derecha">Creciente, decreciente y constante</PageHeading>
+              <PageHeading eyebrow="Explicar; de izquierda a derecha">Creciente, decreciente y constante</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -267,7 +267,7 @@ export default function E61CrecimientoExtremos() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · valores extremos">Máximos y mínimos</PageHeading>
+              <PageHeading eyebrow="Explicar; valores extremos">Máximos y mínimos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -326,7 +326,7 @@ export default function E61CrecimientoExtremos() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · estudio por tramos">Tramos de la temperatura</PageHeading>
+              <PageHeading eyebrow="Explicar; estudio por tramos">Tramos de la temperatura</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Estudiamos qué ocurre en cada intervalo de horas:</p>
@@ -388,7 +388,7 @@ export default function E61CrecimientoExtremos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Perfil de una etapa ciclista</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Perfil de una etapa ciclista</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -401,9 +401,7 @@ export default function E61CrecimientoExtremos() {
                   altura <strong>1</strong>.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

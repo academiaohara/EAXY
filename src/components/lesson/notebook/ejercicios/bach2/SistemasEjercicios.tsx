@@ -56,6 +56,31 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "Sistema incompatible",
   },
   {
+    title: "Los billetes del cajero",
+    level: "medio",
+    lesson: 11,
+    statement: "Un cajero entrega 260 € en 12 billetes de 10, 20 y 50 €. Hay el doble de billetes de 10 que de 50. ¿Cuántos billetes hay de cada clase?",
+    steps: [
+      { tex: String.raw`\begin{cases} x + y + z = 12 \\ 10x + 20y + 50z = 260 \end{cases} \qquad x = 2z`, say: "Llamamos x, y, z a los billetes de 10, 20 y 50." },
+      { tex: String.raw`y + 3z = 12 \qquad 2y + 7z = 26`, say: "Sustituimos x = 2z y dividimos la segunda entre 10." },
+      { tex: String.raw`z = 2,\ y = 6,\ x = 4`, say: "Restamos el doble de la primera a la segunda." },
+    ],
+    answer: "4 de 10 €, 6 de 20 € y 2 de 50 €",
+  },
+  {
+    title: "El test de 60 preguntas",
+    level: "medio",
+    lesson: 12,
+    statement: "Un test tiene 60 preguntas: cada acierto suma 3 puntos, cada fallo resta 1 y las preguntas en blanco no cuentan. Ana saca 136 puntos y dejó en blanco la mitad de preguntas de las que falló. ¿Cuántas acertó?",
+    steps: [
+      { tex: String.raw`\begin{cases} a + f + b = 60 \\ 3a - f = 136 \end{cases} \qquad f = 2b`, say: "Planteamos aciertos, fallos y blancos." },
+      { tex: String.raw`a + 3b = 60 \qquad 3a - 2b = 136`, say: "Sustituimos f = 2b." },
+      { tex: String.raw`a = 60 - 3b \;\Rightarrow\; 180 - 11b = 136 \;\Rightarrow\; b = 4`, say: "Resolvemos por sustitución." },
+      { tex: String.raw`a = 48,\ f = 8,\ b = 4`, say: "Calculamos el resto." },
+    ],
+    answer: "Acertó 48 preguntas",
+  },
+  {
     title: "Discusión con un parámetro",
     level: "reto",
     statement: String.raw`Discute según $a$: $$\begin{cases} x + y = 1 \\ x + ay = 2 \end{cases}$$`,
@@ -78,6 +103,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Infinitas soluciones (0, λ, λ)",
     answerTex: String.raw`(x,\ y,\ z) = (0,\ \lambda,\ \lambda)`,
+  },
+  {
+    title: "Un sistema que depende de a",
+    level: "reto",
+    lesson: 9,
+    statement: String.raw`Discute según los valores de $a$: $$x + y + z = 1 \qquad x + ay + z = 1 \qquad x + y + az = a$$`,
+    steps: [
+      { tex: String.raw`|A| = \begin{vmatrix} 1 & 1 & 1 \\ 1 & a & 1 \\ 1 & 1 & a \end{vmatrix} = (a - 1)^2`, say: "Calculamos el determinante de los coeficientes restando la primera fila a las otras." },
+      { tex: String.raw`a \neq 1: \ \operatorname{rg} A = \operatorname{rg} A^* = 3`, say: "Si el determinante no es cero, el sistema es compatible determinado." },
+      { tex: String.raw`a = 1: \ x + y + z = 1 \ \text{(tres veces)}`, say: "Con a = 1 las tres ecuaciones son la misma." },
+      { tex: String.raw`\operatorname{rg} A = \operatorname{rg} A^* = 1 < 3`, say: "Compatible indeterminado con dos parámetros." },
+    ],
+    answer: "Si a es distinto de 1, compatible determinado; si a = 1, compatible indeterminado con dos parámetros",
   },
 ];
 
@@ -117,7 +155,17 @@ function Parametro({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Corte, null, null, null, Parametro, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Corte,
+  null,
+  null,
+  null,
+  null,
+  null,
+  Parametro,
+  null,
+  null,
+];
 
 export default function SistemasEjercicios() {
   return (

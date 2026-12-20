@@ -151,7 +151,7 @@ export const DUDAS_E1E_AREAS: ExerciseDoubts[] = [
   {
     id: "e1e-areas-romboide",
     setId: "e1e-areas",
-    index: 2,
+    index: 4,
     course: "1.º de ESO",
     sections: [
       {
@@ -216,7 +216,7 @@ export const DUDAS_E1E_AREAS: ExerciseDoubts[] = [
   {
     id: "e1e-areas-trapecio",
     setId: "e1e-areas",
-    index: 3,
+    index: 5,
     course: "1.º de ESO",
     sections: [
       {
@@ -296,7 +296,7 @@ export const DUDAS_E1E_AREAS: ExerciseDoubts[] = [
   {
     id: "e1e-areas-circulo",
     setId: "e1e-areas",
-    index: 4,
+    index: 10,
     course: "1.º de ESO",
     sections: [
       {
@@ -380,7 +380,7 @@ export const DUDAS_E1E_AREAS: ExerciseDoubts[] = [
   {
     id: "e1e-areas-compuesta",
     setId: "e1e-areas",
-    index: 5,
+    index: 11,
     course: "1.º de ESO",
     sections: [
       {
@@ -448,6 +448,364 @@ export const DUDAS_E1E_AREAS: ExerciseDoubts[] = [
               { say: "Partimos la L en dos rectángulos: 10 por 5 y 6 por 3.", tex: String.raw`50 + 18 = 68` },
             ],
             result: { say: "Sí, y sale lo mismo: 68 m²." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 2 · Del área al lado. */
+  {
+    id: "e1e-areas-area-lado",
+    setId: "e1e-areas",
+    index: 2,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "are1b-area-lado-1",
+            question: "¿Por qué lado por lado?",
+            steps: [{ say: "Recordamos que un cuadrado tiene la base y la altura iguales." }],
+            result: { say: "l · l = 196." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "are1b-area-lado-2",
+            question: "¿Cómo encuentro 14?",
+            steps: [{ say: "Probamos números: 13 · 13 = 169 se queda corto y 14 · 14 = 196 acierta." }],
+            result: { say: "La raíz cuadrada de 196." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "are1b-area-lado-3",
+            question: "¿Por qué por 4?",
+            steps: [{ say: "Sumamos los cuatro lados, que en un cuadrado son iguales." }],
+            result: { say: "56 cm." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 3 · La altura de un solar. */
+  {
+    id: "e1e-areas-solar",
+    setId: "e1e-areas",
+    index: 3,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "are1b-solar-1",
+            question: "¿Qué fórmula uso?",
+            steps: [{ say: "Recordamos que el área del rectángulo es base por altura." }],
+            result: { say: "A = b · h." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "are1b-solar-2",
+            question: "¿Qué es h?",
+            steps: [{ say: "Llamamos h a lo que no sabemos, la altura." }],
+            result: { say: "54 = 4,5 · h." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "are1b-solar-3",
+            question: "¿Por qué dividir?",
+            steps: [{ say: "Deshacemos la multiplicación: si 4,5 por algo da 54, ese algo es 54 entre 4,5." }],
+            result: { say: "12 m." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 6 · El rombo. */
+  {
+    id: "e1e-areas-rombo",
+    setId: "e1e-areas",
+    index: 6,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "are1b-rombo-1",
+            question: "¿Por qué entre 2?",
+            steps: [{ say: "Dibujamos un rectángulo de lados las diagonales: el rombo ocupa justo la mitad." }],
+            result: { say: "96 cm²." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "are1b-rombo-2",
+            question: "¿Por qué no uso las diagonales?",
+            steps: [{ say: "Recordamos que el perímetro es el borde, y el borde son los lados." }],
+            result: { say: "4 · 10 = 40 cm." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 7 · Un trapecio isósceles. */
+  {
+    id: "e1e-areas-trapecio-7",
+    setId: "e1e-areas",
+    index: 7,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "are1b-trapecio-1",
+            question: "¿Por qué dos veces 10?",
+            steps: [{ say: "Recordamos que isósceles significa que los dos lados no paralelos son iguales." }],
+            result: { say: "60 cm." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "are1b-trapecio-2",
+            question: "¿Por qué sumamos las bases?",
+            steps: [{ say: "Juntamos dos trapecios iguales, uno al revés: forman un rectángulo de base 26 + 14, y nos quedamos con la mitad." }],
+            result: { say: "160 cm²." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 8 · Triángulo rectángulo. */
+  {
+    id: "e1e-areas-rectangulo-8",
+    setId: "e1e-areas",
+    index: 8,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "are1b-rectangulo-1",
+            question: "¿Por qué 9 y 12?",
+            steps: [{ say: "Vemos que los catetos son perpendiculares: uno hace de base y el otro de altura." }],
+            result: { say: "54 dm²." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "are1b-rectangulo-2",
+            question: "¿Por qué otra vez el área?",
+            steps: [{ say: "Usamos que el área no cambia aunque cambiemos de base: con la hipotenusa también da 54." }],
+            result: { say: "15 · a / 2 = 54." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "are1b-rectangulo-3",
+            question: "¿Por qué 108?",
+            steps: [{ say: "Multiplicamos 54 por 2 para quitar la división." }],
+            result: { say: "15 · a = 108." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "are1b-rectangulo-4",
+            question: "¿Es lógico 7,2?",
+            steps: [{ say: "Comparamos: la altura sobre la hipotenusa tiene que ser menor que los catetos, 9 y 12." }],
+            result: { say: "7,2 dm." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 9 · Un hexágono regular. */
+  {
+    id: "e1e-areas-hexagono",
+    setId: "e1e-areas",
+    index: 9,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "are1b-hexagono-1",
+            question: "¿Por qué 6 · 8?",
+            steps: [{ say: "Contamos seis lados iguales de 8 cm." }],
+            result: { say: "48 cm." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "are1b-hexagono-2",
+            question: "¿Qué es la apotema?",
+            steps: [{ say: "Medimos la distancia del centro al punto medio de un lado: es la altura de cada triángulo." }],
+            result: { say: "48 · 6,9 / 2 = 165,6 cm²." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 12 · Una corona circular. */
+  {
+    id: "e1e-areas-corona",
+    setId: "e1e-areas",
+    index: 12,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "are1b-corona-1",
+            question: "¿Por qué restamos?",
+            steps: [{ say: "Quitamos el agujero del centro al círculo grande." }],
+            result: { say: "49 pi − 16 pi = 33 pi." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "are1b-corona-2",
+            question: "¿Por qué al final?",
+            steps: [{ say: "Dejamos pi para el final: así multiplicamos una sola vez." }],
+            result: { say: "103,62 m²." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "are1b-corona-3",
+            question: "¿Por qué sumamos?",
+            steps: [{ say: "Contamos los dos bordes de la pista: el de fuera y el de dentro." }],
+            result: { say: "22 pi." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "are1b-corona-4",
+            question: "¿Cómo sale 69,08?",
+            steps: [{ say: "Multiplicamos 22 por 3,14." }],
+            result: { say: "69,08 m." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 13 · Una ventana con arco. */
+  {
+    id: "e1e-areas-ventana",
+    setId: "e1e-areas",
+    index: 13,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "are1b-ventana-1",
+            question: "¿Por qué separar?",
+            steps: [{ say: "Partimos la ventana en dos figuras que sabemos medir: un rectángulo y medio círculo." }],
+            result: { say: "24 dm²." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "are1b-ventana-2",
+            question: "¿Por qué radio 3?",
+            steps: [{ say: "Tomamos la mitad del diámetro, que es el ancho de 6 dm." }],
+            result: { say: "14,13 dm²." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "are1b-ventana-3",
+            question: "¿Por qué sumamos?",
+            steps: [{ say: "Juntamos las dos partes del cristal." }],
+            result: { say: "38,13 dm²." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "are1b-ventana-4",
+            question: "¿Por qué solo tres lados?",
+            steps: [{ say: "Vemos que el lado de arriba del rectángulo queda tapado por el arco." }],
+            result: { say: "14 dm." },
+          },
+        ],
+      },
+      {
+        at: 5,
+        doubts: [
+          {
+            id: "are1b-ventana-5",
+            question: "¿Por qué pi por el radio?",
+            steps: [{ say: "Calculamos la mitad de 2 · pi · r, que es pi · r." }],
+            result: { say: "9,42 dm." },
+          },
+        ],
+      },
+      {
+        at: 6,
+        doubts: [
+          {
+            id: "are1b-ventana-6",
+            question: "¿Qué medimos al final?",
+            steps: [{ say: "Sumamos todo el borde: lo recto y lo curvo." }],
+            result: { say: "23,42 dm." },
           },
         ],
       },

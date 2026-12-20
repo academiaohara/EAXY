@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -33,7 +33,9 @@ function Probeta({ x, w, level, ticks }: { x: number; w: number; level: number; 
   const top = PY(level);
   return (
     <g>
-      <path d={`M${x},${top - 3} Q${x + w / 2},${top + 9} ${x + w},${top - 3} V270 H${x} Z`} fill={`${C.curve}44`} />
+      {/* El punto medio de la curva coincide con la división leída. */}
+      <path d={`M${x},${top - 11} Q${x + w / 2},${top + 11} ${x + w},${top - 11} V270 H${x} Z`} fill={`${C.curve}44`} />
+      <path d={`M${x},${top - 11} Q${x + w / 2},${top + 11} ${x + w},${top - 11}`} fill="none" stroke={C.curve} strokeWidth={2} />
       <path d={`M${x},40 V272 H${x + w} V40`} fill="none" stroke={C.ink} strokeWidth={2.4} />
       <path d={`M${x - 16},272 h${w + 32}`} stroke={C.ink} strokeWidth={4} />
       {ticks &&
@@ -103,12 +105,12 @@ export default function L05Laboratorio() {
   ];
 
   return (
-    <Notebook lessonId="fq2-05" title="El laboratorio: instrumentos y seguridad" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-05" title="El laboratorio: instrumentos y seguridad" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el instrumento adecuado">Cada magnitud, su instrumento</PageHeading>
+              <PageHeading eyebrow="Explicar; el instrumento adecuado">Cada magnitud, su instrumento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -124,7 +126,11 @@ export default function L05Laboratorio() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Probeta, balanza y termómetro">
                     <g opacity={beat >= 0 ? 1 : 0.2}>
-                      <rect x={70} y={120} width={40} height={120} fill={`${C.curve}33`} />
+                      <path d="M70 115 Q90 125 110 115 V240 H70 Z" fill={`${C.curve}33`} />
+                      {Array.from({ length: 16 }, (_, i) => (
+                        <path key={i} d={`M110 ${72 + 10 * i} h${i % 5 ? -7 : -15}`} stroke={C.ink} strokeWidth={1.4} />
+                      ))}
+                      <path d="M64 54 L70 60 H110 L114 55" stroke={C.ink} strokeWidth={2} fill="none" />
                       <path d="M70,60 V240 H110 V60" fill="none" stroke={C.ink} strokeWidth={2.2} />
                       <path d="M58,240 h64" stroke={C.ink} strokeWidth={4} />
                       <text x={90} y={272} textAnchor="middle" fontSize={14} fill={C.curve}>
@@ -138,6 +144,9 @@ export default function L05Laboratorio() {
                         150 g
                       </text>
                       <rect x={196} y={190} width={88} height={10} rx={3} fill={C.muted} />
+                      <path d="M214 190 V157 Q214 150 232 147 V137 H248 V147 Q266 150 266 157 V190 Z" fill={`${C.tangent}33`} stroke={C.ink} strokeWidth={2} />
+                      <rect x={228} y={130} width={24} height={9} rx={3} fill={C.ink} />
+                      <circle cx={275} cy={220} r={7} fill={C.tangent} />
                       <text x={240} y={272} textAnchor="middle" fontSize={14} fill={C.tangent}>
                         balanza
                       </text>
@@ -145,6 +154,9 @@ export default function L05Laboratorio() {
                     <g opacity={beat >= 2 ? 1 : 0.2}>
                       <rect x={384} y={60} width={16} height={160} rx={8} fill="#fffef7" stroke={C.ink} strokeWidth={2} />
                       <rect x={388} y={130} width={8} height={90} fill={C.derivative} />
+                      {Array.from({ length: 13 }, (_, i) => (
+                        <path key={i} d={`M404 ${78 + i * 10} h${i % 3 ? 6 : 13}`} stroke={C.ink} strokeWidth={1.5} />
+                      ))}
                       <circle cx={392} cy={226} r={14} fill={C.derivative} stroke={C.ink} strokeWidth={2} />
                       <text x={392} y={272} textAnchor="middle" fontSize={14} fill={C.derivative}>
                         termómetro
@@ -158,7 +170,7 @@ export default function L05Laboratorio() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la división más pequeña">Resolución</PageHeading>
+              <PageHeading eyebrow="Explicar; la división más pequeña">Resolución</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -189,7 +201,7 @@ export default function L05Laboratorio() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · evitar errores de lectura">Leer y pesar bien</PageHeading>
+              <PageHeading eyebrow="Explicar; evitar errores de lectura">Leer y pesar bien</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -207,7 +219,8 @@ export default function L05Laboratorio() {
                       <ellipse cx={360} cy={160} rx={22} ry={13} fill="#fffef7" stroke={C.ink} strokeWidth={2} />
                       <circle cx={354} cy={160} r={6} fill={C.ink} />
                     </g>
-                    <line x1={150} x2={340} y1={PY(LEVEL) + 3} y2={PY(LEVEL) + 3} stroke={C.tangent} strokeWidth={1.6} strokeDasharray="5 4" />
+                    <line x1={195} x2={340} y1={PY(LEVEL)} y2={PY(LEVEL)} stroke={C.tangent} strokeWidth={1.6} strokeDasharray="5 4" />
+                    <circle cx={195} cy={PY(LEVEL)} r={3} fill={C.tangent} />
                   </svg>
                 </div>
               </div>
@@ -216,7 +229,7 @@ export default function L05Laboratorio() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · primero, la seguridad">Normas de seguridad</PageHeading>
+              <PageHeading eyebrow="Explicar; primero, la seguridad">Normas de seguridad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -227,7 +240,7 @@ export default function L05Laboratorio() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pictogramas de peligro: inflamable y corrosivo">
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pictogramas de peligro: inflamable e irritante">
                     {[
                       { x: 150, t: "inflamable", at: 1 },
                       { x: 330, t: "irritante", at: 1 },
@@ -255,16 +268,14 @@ export default function L05Laboratorio() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Lee el menisco</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Lee el menisco</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">¿Qué volumen de agua hay en la probeta? Lleva la línea de lectura a su sitio.</p>
                 <p className="nb-caption">Arrastra el punto morado: la línea salta de raya en raya, de mililitro en mililitro.</p>
                 <Formula tex={`V = ${state.read}\\ \\text{mL}`} />
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -94,7 +94,7 @@ export function TiposLineaDt1Explorador({ block }: { block: ToolBlock }) {
       onReset={() => setS(init)}
       controls={
         <>
-          <Choice label="Tipo de línea" items={TIPOS.map((x, i) => ({ value: i, label: `${x.id} · ${x.nombre}` }))} value={s.t} onChange={(t) => setS((v) => ({ ...v, t }))} />
+          <Choice label="Tipo de línea" items={TIPOS.map((x, i) => ({ value: i, label: `${x.id}; ${x.nombre}` }))} value={s.t} onChange={(t) => setS((v) => ({ ...v, t }))} />
           <Choice label="Espesor de la línea gruesa" items={GRUESAS.map((i) => ({ value: i, label: `${fmtEs(ESPESORES[i]!, 2)} mm` }))} value={s.e} onChange={(e) => setS((v) => ({ ...v, e }))} />
         </>
       }
@@ -113,7 +113,7 @@ export function TiposLineaDt1Explorador({ block }: { block: ToolBlock }) {
         ) : null}
       </Svg>
       <Readout>
-        <Stat color={MANIM.green} label="Tipo">{tipo.id} · {tipo.nombre}</Stat>
+        <Stat color={MANIM.green} label="Tipo">{tipo.id}; {tipo.nombre}</Stat>
         <Stat color={MANIM.orange} label="Espesor de esta línea">{fmtEs(tipo.gruesa ? g : espesorFino(g), 3)} mm</Stat>
         <Stat color={MANIM.muted} label="Gruesa : fina">2 : 1</Stat>
       </Readout>
@@ -194,9 +194,9 @@ export function EscalaDt1Explorador({ block }: { block: ToolBlock }) {
       }
     >
       <Svg w={520} h={250} testId="escala" maxH={300}>
-        <SheetFrame width={520} height={250} title="PIEZA A · ESCALA" scale={e ? `${e[0]}:${e[1]}` : "—"}>
+        <SheetFrame width={520} height={250} title="PIEZA A; ESCALA" scale={e ? `${e[0]}:${e[1]}` : "—"}>
           <g data-testid="scale-title-block">
-            <text x="34" y="35" fontSize="9" fill="#475569">LONGITUD REAL {s.real} mm · ESPACIO ÚTIL {s.disp} mm</text>
+            <text x="34" y="35" fontSize="9" fill="#475569">LONGITUD REAL {s.real} mm; ESPACIO ÚTIL {s.disp} mm</text>
           </g>
           {e && dibujoMm ? (
             <g data-testid="scaled-object" data-real-mm={s.real} data-drawing-mm={dibujoMm} data-space-used={`${fmtEs(spaceUsed, 1)}%`}>
@@ -252,7 +252,7 @@ export function VistasDt1Explorador({ block }: { block: ToolBlock }) {
       controls={<Choice label="Pieza" items={(Object.keys(PIEZAS) as PiezaId[]).map((k) => ({ value: k, label: PIEZAS[k].label }))} value={s.shape} onChange={(shape) => setS({ shape })} />}
     >
       <Svg w={520} h={330} testId="orthographic-sheet" maxH={370}>
-        <SheetFrame width={520} height={330} title="VISTAS ORTOGONALES · MÉTODO EUROPEO" scale="1:1">
+        <SheetFrame width={520} height={330} title="VISTAS ORTOGONALES; MÉTODO EUROPEO" scale="1:1">
           {/* líneas de proyección (continua fina) y recta a 45° entre planta y perfil */}
           {proy(fx(0), fz(0), fx(0), ty(0), "v0")}
           {proy(fx(a), fz(0), fx(a), ty(0), "va")}

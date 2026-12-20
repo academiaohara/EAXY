@@ -70,7 +70,7 @@ export function Sx31Cramer() {
       check={(s) => checkCramer(s.col)}
       theory={[
         {
-          eyebrow: "Explicar · Cramer",
+          eyebrow: "Explicar; Cramer",
           title: "Cada incógnita es un cociente de determinantes",
           say: "Si el sistema es cuadrado y |A| ≠ 0, cada incógnita es |Aᵢ| / |A|, donde Aᵢ es A con la columna i sustituida por B.",
           doubt: ["¿Y si |A| = 0?", "No se puede aplicar: hay que discutir el sistema con Rouché."],
@@ -83,7 +83,7 @@ export function Sx31Cramer() {
           ),
         },
         {
-          eyebrow: "Explicar · sustituir",
+          eyebrow: "Explicar; sustituir",
           title: "Sustituir una columna",
           say: "Para x se cambia la primera columna por B; para y, la segunda.",
           doubt: ["¿Por qué funciona?", "Es la misma cuenta que despejar con la inversa, escrita con determinantes."],
@@ -95,7 +95,7 @@ export function Sx31Cramer() {
           ),
         },
         {
-          eyebrow: "Explicar · 3 × 3",
+          eyebrow: "Explicar; 3 × 3",
           title: "Un sistema 3 × 3",
           say: "Se calculan cuatro determinantes: |A|, |Aₓ|, |A_y| y |A_z|. Si |A| = 0, Cramer no sirve.",
           doubt: ["¿Es más rápido que Gauss?", "En orden 3 suele ser parecido; en orden 2, Cramer es muy cómodo."],
@@ -153,7 +153,7 @@ export function Sx32Parametro1() {
       check={(s) => checkParam1(s.a)}
       theory={[
         {
-          eyebrow: "Explicar · método",
+          eyebrow: "Explicar; método",
           title: "Un método ordenado",
           say: "Se calcula |A| en función del parámetro y se buscan sus raíces. Fuera de ellas, el sistema es compatible determinado; cada raíz se estudia aparte con Rouché.",
           doubt: ["¿Por qué solo las raíces?", "Porque con |A| ≠ 0 los dos rangos son máximos e iguales."],
@@ -161,7 +161,7 @@ export function Sx32Parametro1() {
           draw: () => <Graph label="Determinante en función de a" x0={-2} x1={5} y0={-6} y1={4} fns={[{ f: (a) => -a * (a - 3) }]} />,
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "|A| = −a(a − 3)",
           say: "Para x + y + z = 1, 2x + 3y + az = 3, x + ay + 3z = 3 el determinante se anula en a = 0 y en a = 3.",
           doubt: ["¿Y con a = 2?", "|A| = 2 ≠ 0: compatible determinado."],
@@ -173,7 +173,7 @@ export function Sx32Parametro1() {
           ),
         },
         {
-          eyebrow: "Explicar · casos",
+          eyebrow: "Explicar; casos",
           title: "Los casos especiales",
           say: "Con a = 0, rg(A) = 2 y rg(A*) = 3: incompatible. Con a = 3, rg(A) = rg(A*) = 2: compatible indeterminado.",
           doubt: ["¿Cómo se calculan esos rangos?", "Sustituyendo a y buscando menores no nulos, o escalonando."],
@@ -218,7 +218,7 @@ export function Sx33Parametro2() {
       check={(s) => checkParam2(s.a)}
       theory={[
         {
-          eyebrow: "Explicar · diagonal",
+          eyebrow: "Explicar; diagonal",
           title: "Un parámetro en la diagonal",
           say: "Para ax + y + z = 1, x + ay + z = a, x + y + az = a², el determinante es (a − 1)²(a + 2).",
           doubt: ["¿Cómo se factoriza?", "Sumando todas las columnas a la primera aparece el factor a + 2."],
@@ -226,7 +226,7 @@ export function Sx33Parametro2() {
           draw: () => <Graph label="Determinante en función de a" x0={-3} x1={2.5} y0={-6} y1={8} fns={[{ f: (a) => (a - 1) ** 2 * (a + 2) }]} />,
         },
         {
-          eyebrow: "Explicar · casos",
+          eyebrow: "Explicar; casos",
           title: "Los dos valores especiales",
           say: "Con a = 1 las tres ecuaciones son la misma: rango 1, dos parámetros. Con a = −2, sumando las tres sale 0 = 3: incompatible.",
           doubt: ["¿Cómo se ve con a = −2?", "La suma de las tres filas de A es (0, 0, 0), pero la de B es 1 − 2 + 4 = 3."],
@@ -238,7 +238,7 @@ export function Sx33Parametro2() {
           ),
         },
         {
-          eyebrow: "Explicar · resolver",
+          eyebrow: "Explicar; resolver",
           title: "Resolver para un valor concreto",
           say: "Si se pide resolver para un a con |A| ≠ 0, se sustituye y se usa Cramer o Gauss.",
           doubt: ["¿Y si piden la solución general?", "Se resuelve con a como letra: las incógnitas quedan en función de a."],
@@ -284,7 +284,7 @@ export function Sx34Homogeneos() {
       check={(s) => checkHomogeneo(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · trivial",
+          eyebrow: "Explicar; trivial",
           title: "Siempre tienen solución",
           say: "En un sistema homogéneo todos los términos independientes son 0, así que (0, 0, …, 0) siempre es solución. La pregunta es si hay más.",
           doubt: ["¿Cuándo hay más?", "Con matriz cuadrada, si y solo si |A| = 0."],
@@ -296,7 +296,7 @@ export function Sx34Homogeneos() {
           ),
         },
         {
-          eyebrow: "Explicar · no trivial",
+          eyebrow: "Explicar; no trivial",
           title: "Buscar las soluciones no triviales",
           say: "Si |A| = 0, sobra al menos una ecuación. Se elige una incógnita como parámetro y se despejan las demás.",
           doubt: ["¿Qué forma tienen?", "Rectas o planos que pasan por el origen."],
@@ -306,7 +306,7 @@ export function Sx34Homogeneos() {
           ),
         },
         {
-          eyebrow: "Explicar · |A| ≠ 0",
+          eyebrow: "Explicar; |A| ≠ 0",
           title: "Si el determinante no es cero",
           say: "Con |A| ≠ 0 el rango es máximo: solo la solución trivial.",
           doubt: ["¿Un ejemplo?", "Un homogéneo 3 × 3 con |A| = −10: solo (0, 0, 0)."],
@@ -332,7 +332,7 @@ export function Sx34Homogeneos() {
               const x0 = plot.x(-3.2);
               return (
                 <>
-                  <text x={plot.right - 6} y={plot.top + 20} textAnchor="end" fontSize={14} fontWeight={700} fill={ink} pointerEvents="none">{`k = ${es(s.k)} · |A| = ${es(4 - 2 * s.k)}`}</text>
+                  <text x={plot.right - 6} y={plot.top + 20} textAnchor="end" fontSize={14} fontWeight={700} fill={ink} pointerEvents="none">{`k = ${es(s.k)}; |A| = ${es(4 - 2 * s.k)}`}</text>
                   <line x1={x0} x2={x0 + 8 * u} y1={plot.y(-2.6)} y2={plot.y(-2.6)} stroke={C.muted} strokeWidth={4} strokeLinecap="round" pointerEvents="none" />
                   <DraggablePoint x={x0 + (s.k + 4) * u} y={plot.y(-2.6)} label="Coeficiente k" color={ink} step={u} onMove={(mx) => set((q) => ({ ...q, k: clamp(Math.round((mx - x0) / u) - 4, q.k, -4, 4) }))} />
                 </>
@@ -358,7 +358,7 @@ export function Sx35Billetes() {
       check={(s) => checkBilletes(s.v[0]! * 25, s.v[1]! * 25, s.v[2]! * 25)}
       theory={[
         {
-          eyebrow: "Explicar · plantear",
+          eyebrow: "Explicar; plantear",
           title: "Del enunciado al sistema",
           say: "Se eligen las incógnitas, se traduce cada dato a una ecuación y se resuelve. Al final se comprueba que la solución tiene sentido.",
           doubt: ["¿Cuántas ecuaciones hacen falta?", "Tantas independientes como incógnitas, para que la solución sea única."],
@@ -375,7 +375,7 @@ export function Sx35Billetes() {
           ),
         },
         {
-          eyebrow: "Explicar · cifras",
+          eyebrow: "Explicar; cifras",
           title: "Las cifras de un número",
           say: "Con cifras c, d, u, el número vale 100c + 10d + u. Al invertirlo vale 100u + 10d + c.",
           doubt: ["¿Qué restricción tienen?", "Son enteros entre 0 y 9, y la primera no puede ser 0."],
@@ -392,7 +392,7 @@ export function Sx35Billetes() {
           ),
         },
         {
-          eyebrow: "Explicar · edades",
+          eyebrow: "Explicar; edades",
           title: "Problemas de edades",
           say: "Dentro de n años todos tienen n años más; hace n años, n menos. Las relaciones se plantean en cada momento.",
           doubt: ["¿Qué se suele olvidar?", "Que la diferencia de edad entre dos personas no cambia nunca."],
@@ -442,7 +442,7 @@ export function Sx36Mezclas() {
       check={(s) => checkCafe(s.v[0]! * 10, s.v[1]! * 10, s.v[2]! * 10)}
       theory={[
         {
-          eyebrow: "Explicar · mezclas",
+          eyebrow: "Explicar; mezclas",
           title: "Mezclas: el café",
           say: "En una mezcla se suman cantidades y se suman costes: peso total, coste total y la condición extra.",
           doubt: ["¿Cómo sale el coste total?", "Precio por kilo por kilos de cada uno, y se suma."],
@@ -459,7 +459,7 @@ export function Sx36Mezclas() {
           ),
         },
         {
-          eyebrow: "Explicar · inversiones",
+          eyebrow: "Explicar; inversiones",
           title: "Inversiones",
           say: "72 000 € en tres empresas con distintos beneficios: el total invertido, la relación entre inversiones y los beneficios dan tres ecuaciones.",
           doubt: ["¿Y los porcentajes?", "10 % de A es 0,10 · A: se escriben como decimales."],
@@ -476,7 +476,7 @@ export function Sx36Mezclas() {
           ),
         },
         {
-          eyebrow: "Explicar · traducir",
+          eyebrow: "Explicar; traducir",
           title: "Traducir una frase",
           say: "«Del primero, el doble del segundo más el tercero» es x = 2y + z. Conviene ordenarla: x − 2y − z = 0.",
           doubt: ["¿Por qué ordenar?", "Para escribir la matriz ampliada sin equivocarse de columna."],

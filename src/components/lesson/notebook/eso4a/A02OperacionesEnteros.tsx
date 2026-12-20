@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -201,7 +201,7 @@ export default function A02OperacionesEnteros() {
           const lx = (v: number) => 54 + ((v + 4) / 14) * 372;
           return (
             <>
-              <PageHeading eyebrow="Explicar · suma y resta de enteros">Sumar, fichas y restar el opuesto</PageHeading>
+              <PageHeading eyebrow="Explicar; suma y resta de enteros">Sumar, fichas y restar el opuesto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -297,7 +297,7 @@ export default function A02OperacionesEnteros() {
           const terms = [4, -13, 6, -11];
           return (
             <>
-              <PageHeading eyebrow="Explicar · paréntesis y regla de signos">Quitar paréntesis y regla de signos</PageHeading>
+              <PageHeading eyebrow="Explicar; paréntesis y regla de signos">Quitar paréntesis y regla de signos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -394,7 +394,7 @@ export default function A02OperacionesEnteros() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · jerarquía">Operaciones combinadas</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; jerarquía">Operaciones combinadas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -457,7 +457,7 @@ export default function A02OperacionesEnteros() {
         const rPx = xR(state.r);
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Paréntesis, signos y recta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Paréntesis, signos y recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -513,9 +513,7 @@ export default function A02OperacionesEnteros() {
                   </button>
                 </div>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

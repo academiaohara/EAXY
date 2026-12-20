@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -106,7 +106,7 @@ export default function B28CombSinOrden() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar dos veces">Contar de más y corregir</PageHeading>
+              <PageHeading eyebrow="Explicar; contar dos veces">Contar de más y corregir</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Cuatro amigos, A, B, C y D, juegan todos contra todos.</p>
@@ -132,7 +132,7 @@ export default function B28CombSinOrden() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · solo quiénes">Elegir un grupo</PageHeading>
+              <PageHeading eyebrow="Explicar; solo quiénes">Elegir un grupo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En una carrera de 8 corredores pasan a la final los tres primeros.</p>
@@ -170,7 +170,7 @@ export default function B28CombSinOrden() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · resumen">La estrategia</PageHeading>
+              <PageHeading eyebrow="Explicar; resumen">La estrategia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Cuenta con orden y divide.</p>
@@ -198,16 +198,14 @@ export default function B28CombSinOrden() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Los apretones</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Los apretones</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Toca a dos amigos para dibujar su apretón de manos (tócalos otra vez para borrarlo). Dibuja <strong>todos los apretones</strong> si se saludan todos con todos.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

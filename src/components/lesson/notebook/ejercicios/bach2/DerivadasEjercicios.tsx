@@ -31,6 +31,18 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "No es derivable en x = 0 (aunque sí es continua)",
   },
   {
+    title: "Tangente a una exponencial",
+    level: "basico",
+    lesson: 7,
+    statement: String.raw`Halla la recta tangente a $f(x) = e^{2x}$ en $x = 0$.`,
+    steps: [
+      { tex: String.raw`f(0) = 1 \qquad f'(x) = 2e^{2x} \;\Rightarrow\; f'(0) = 2`, say: "Calculamos el punto y la pendiente." },
+      { tex: String.raw`y - 1 = 2\,(x - 0) \;\Rightarrow\; y = 2x + 1`, say: "Ecuación punto-pendiente." },
+    ],
+    answer: "y = 2x + 1",
+    answerTex: String.raw`y = 2x + 1`,
+  },
+  {
     title: "Recta tangente y recta normal",
     level: "medio",
     statement: String.raw`Halla las rectas tangente y normal a $y = \ln x$ en $x = 1$.`,
@@ -52,6 +64,32 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "El límite es 1/2",
     answerTex: String.raw`\lim_{x \to 0} \frac{e^x - 1 - x}{x^2} = \frac{1}{2}`,
+  },
+  {
+    title: "Derivación logarítmica",
+    level: "medio",
+    lesson: 6,
+    statement: String.raw`Deriva $y = x^x$ para $x > 0$.`,
+    steps: [
+      { tex: String.raw`\ln y = x \ln x`, say: "Tomamos logaritmos para bajar el exponente." },
+      { tex: String.raw`\frac{y'}{y} = \ln x + 1`, say: "Derivamos los dos lados: a la izquierda, con la cadena; a la derecha, el producto." },
+      { tex: String.raw`y' = x^x\,(\ln x + 1)`, say: "Despejamos la derivada multiplicando por y." },
+    ],
+    answer: "y′ = xˣ(ln x + 1)",
+    answerTex: String.raw`y' = x^x\,(\ln x + 1)`,
+  },
+  {
+    title: "El teorema del valor medio",
+    level: "medio",
+    lesson: 8,
+    statement: String.raw`Comprueba que $f(x) = x^2$ cumple el teorema del valor medio en $[1,\ 3]$ y halla el punto $c$.`,
+    steps: [
+      { say: "Es un polinomio: continua en [1, 3] y derivable en (1, 3)." },
+      { tex: String.raw`\frac{f(3) - f(1)}{3 - 1} = \frac{9 - 1}{2} = 4`, say: "Calculamos la pendiente de la cuerda." },
+      { tex: String.raw`f'(c) = 2c = 4 \;\Rightarrow\; c = 2`, say: "Buscamos dónde la tangente tiene esa pendiente." },
+    ],
+    answer: "c = 2",
+    answerTex: String.raw`c = 2`,
   },
   {
     title: "Curvatura y punto de inflexión",
@@ -78,6 +116,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "r ≈ 5,42 cm (y altura igual al diámetro)",
     answerTex: String.raw`r = \sqrt[3]{\tfrac{500}{\pi}} \approx 5{,}42\ \text{cm}`,
+  },
+  {
+    title: "El punto más cercano",
+    level: "reto",
+    lesson: 12,
+    statement: String.raw`Halla el punto de la curva $y = \sqrt{x}$ más cercano a $A(2,\ 0)$.`,
+    steps: [
+      { tex: String.raw`d^2 = (x - 2)^2 + (\sqrt{x})^2 = x^2 - 3x + 4`, say: "Minimizamos el cuadrado de la distancia: es más cómodo y tiene el mismo mínimo." },
+      { tex: String.raw`(d^2)' = 2x - 3 = 0 \;\Rightarrow\; x = \frac{3}{2}`, say: "Derivamos e igualamos a cero." },
+      { tex: String.raw`\left(\frac{3}{2},\ \sqrt{\frac{3}{2}}\right) \qquad d = \sqrt{\frac{7}{4}} = \frac{\sqrt{7}}{2}`, say: "Calculamos el punto y la distancia." },
+    ],
+    answer: "(3/2, √(3/2)), a distancia √7/2",
+    answerTex: String.raw`\left(\frac{3}{2},\ \sqrt{\frac{3}{2}}\right)`,
   },
 ];
 
@@ -156,7 +207,18 @@ function Lata({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, Pico, TangenteNormal, null, Inflexion, Lata];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  Pico,
+  null,
+  TangenteNormal,
+  null,
+  null,
+  null,
+  Inflexion,
+  Lata,
+  null,
+];
 
 export default function DerivadasEjercicios() {
   return <ExerciseNotebook id="e2b-derivadas" title="Derivadas" level="2.º de Bachillerato" exercises={EXERCISES} figures={FIGURES} />;

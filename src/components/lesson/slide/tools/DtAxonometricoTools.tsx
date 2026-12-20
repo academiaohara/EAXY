@@ -128,7 +128,7 @@ export function AxonometriaOrtogonalDt1Explorador({ block }: { block: ToolBlock 
       <Readout>
         <Stat color={MANIM.blue} label="Coeficiente kz = √(2 − kx² − ky²)">{r.valido ? f3(r.kz) : "—"}</Stat>
         <Stat color={nombres(tipo)} label="Tipo">{tipo}</Stat>
-        <Stat color={MANIM.muted} label="Ángulos entre ejes X–Y · Y–Z · X–Z">{r.valido ? `${f1(r.xy)}° · ${f1(r.yz)}° · ${f1(r.xz)}°` : "—"}</Stat>
+        <Stat color={MANIM.muted} label="Ángulos entre ejes X–Y; Y–Z; X–Z">{r.valido ? `${f1(r.xy)}°; ${f1(r.yz)}°; ${f1(r.xz)}°` : "—"}</Stat>
       </Readout>
       <Note>Los <b>coeficientes de reducción</b> son la razón entre la longitud proyectada de cada eje y la real. En axonometría <b>ortogonal</b> cumplen <b>kx² + ky² + kz² = 2</b>. Si los tres son iguales (<b>√(2/3) ≈ 0,816</b>) los ejes forman 120° y la perspectiva es <b>isométrica</b>; si solo dos coinciden, <b>dimétrica</b>; si los tres son distintos, <b>trimétrica</b>. Además los tres ángulos entre ejes son <b>obtusos</b> y suman 360°.</Note>
     </Frame>

@@ -41,7 +41,7 @@ export function SchoolCard({ school, tag, level, description, href, cta }: Schoo
         </span>
       </div>
       <p className="mt-10 font-brand text-sm font-medium uppercase italic tracking-[0.24em] text-white/55">
-        {isSchool ? "School" : "University"} · {level}
+        {isSchool ? "School" : "University"}; {level}
       </p>
       <p className="mt-3 max-w-md text-lg leading-relaxed text-white/80">{description}</p>
       {href ? (

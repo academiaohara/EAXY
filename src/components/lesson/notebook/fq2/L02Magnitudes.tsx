@@ -1,12 +1,16 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { C, curvedArrow } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
 
 /** Física y Química 2.º ESO · 01 La actividad científica · 2. Magnitudes, unidades y notación científica. */
+
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const supExp = (n: number) => (n < 0 ? "⁻" : "") + [...String(Math.abs(n))].map((d) => SUP[Number(d)]).join("");
 
 /** Reto: mover la coma de 0,00042 hasta que quede en notación científica. */
 export const DIGITS = ["0", "0", "0", "0", "4", "2"];
@@ -84,13 +88,13 @@ export default function L02Magnitudes() {
   ];
 
   return (
-    <Notebook lessonId="fq2-02" title="Magnitudes, unidades y notación científica" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-02" title="Magnitudes, unidades y notación científica" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0) {
           const u = 110;
           return (
             <>
-              <PageHeading eyebrow="Explicar · medir es comparar">Magnitudes y unidades</PageHeading>
+              <PageHeading eyebrow="Explicar; medir es comparar">Magnitudes y unidades</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -104,12 +108,25 @@ export default function L02Magnitudes() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Una mesa de 3 metros medida con el metro">
                     <rect x={70} y={120} width={3 * u} height={22} rx={4} fill={`${C.secant}55`} stroke={C.secant} strokeWidth={2} />
-                    <line x1={90} x2={90} y1={142} y2={230} stroke={C.secant} strokeWidth={6} />
-                    <line x1={70 + 3 * u - 20} x2={70 + 3 * u - 20} y1={142} y2={230} stroke={C.secant} strokeWidth={6} />
+                    <g stroke={C.secant} strokeWidth={2} fill={`${C.secant}22`}>
+                      <rect x={85} y={142} width={3 * u - 30} height={12} />
+                      {[85, 70 + 3 * u - 29].map((x) => (
+                        <g key={x}>
+                          <rect x={x} y={142} width={14} height={88} rx={2} fill="#fffef7" />
+                          <path d={`M${x} 224 h14`} strokeWidth={4} />
+                        </g>
+                      ))}
+                    </g>
                     {beat >= 1 &&
                       [0, 1, 2].map((i) => (
                         <g key={i}>
                           <rect x={70 + i * u} y={70} width={u} height={20} fill={i % 2 ? "#fffef7" : `${C.curve}55`} stroke={C.curve} strokeWidth={1.6} />
+                          <g transform={`translate(${70 + i * u} 90)`} stroke={C.curve}>
+                            {Array.from({ length: 9 }, (_, j) => (
+                              <path key={j} d={`M${(j + 1) * u / 10} 0 v${j === 4 ? -12 : -6}`} />
+                            ))}
+                            <path d={`M0 0 V30${i === 2 ? ` M${u} 0 V30` : ""}`} strokeDasharray="3 3" />
+                          </g>
                           <text x={70 + i * u + u / 2} y={60} textAnchor="middle" fontSize={15} fill={C.curve}>
                             1 m
                           </text>
@@ -127,11 +144,11 @@ export default function L02Magnitudes() {
           );
         }
         if (page === 1) {
-          const sx = (i: number) => 40 + i * 62,
-            sy = (i: number) => 50 + i * 36;
+          const sx = (i: number) => 32 + i * 62,
+            sy = (i: number) => 54 + i * 36;
           return (
             <>
-              <PageHeading eyebrow="Explicar · escalones de 10">Múltiplos y submúltiplos</PageHeading>
+              <PageHeading eyebrow="Explicar; escalones de 10">Múltiplos y submúltiplos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -155,14 +172,30 @@ export default function L02Magnitudes() {
                           <text x={sx(i) + 31} y={sy(i) + 23} textAnchor="middle" fontSize={16} fill={on ? C.tangent : C.curve}>
                             {t}
                           </text>
-                          {beat >= 1 && i < UNITS.length - 1 && (
-                            <text x={sx(i) + 64} y={sy(i) + 44} fontSize={12} fill={C.derivative}>
-                              · 10
-                            </text>
-                          )}
                         </g>
                       );
                     })}
+                    {beat >= 1 &&
+                      UNITS.slice(0, -1).map((_, i) => {
+                        const { arc, head } = curvedArrow(
+                          sx(i) + 42,
+                          sy(i) - 3,
+                          sx(i) + 88,
+                          sy(i) - 18,
+                          sx(i) + 88,
+                          sy(i) + 33,
+                          { size: 7.5 },
+                        );
+                        return (
+                          <g key={`jump-${i}`} opacity={beat >= 2 && i >= 3 ? 0.4 : 1}>
+                            <path d={arc} fill="none" stroke={C.derivative} strokeWidth={1.6} strokeLinecap="round" />
+                            <path d={head} fill={C.derivative} />
+                            <text x={sx(i) + 78} y={sy(i) - 12} textAnchor="start" fontSize={13} fill={C.derivative}>
+                              × 10
+                            </text>
+                          </g>
+                        );
+                      })}
                   </svg>
                 </div>
               </div>
@@ -172,7 +205,7 @@ export default function L02Magnitudes() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · números muy grandes o muy pequeños">Notación científica</PageHeading>
+              <PageHeading eyebrow="Explicar; números muy grandes o muy pequeños">Notación científica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -187,12 +220,15 @@ export default function L02Magnitudes() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="La coma se mueve hasta dejar una cifra delante">
                     {[
-                      { y: 110, d: "300000000", from: 9, to: 1, color: C.curve, at: 0 },
-                      { y: 230, d: "000042", from: 1, to: 5, color: C.secant, at: 1 },
+                      { y: 68, d: "300000000", from: 9, to: 1, color: C.curve, at: 0, move: "8 lugares a la izquierda", result: "3 · 10⁸" },
+                      { y: 216, d: "000042", from: 1, to: 5, color: C.secant, at: 1, move: "4 lugares a la derecha", result: "4,2 · 10⁻⁴" },
                     ].map((row) => {
                       const g = 44;
                       const x0 = 240 - (row.d.length * g) / 2;
                       const c = beat >= row.at ? row.to : row.from;
+                      const steps = Math.abs(row.to - row.from);
+                      const dir = row.to > row.from ? 1 : -1;
+                      const yArc = row.y + 14;
                       return (
                         <g key={row.y} opacity={beat >= row.at ? 1 : 0.3}>
                           {[...row.d].map((ch, i) => (
@@ -203,11 +239,42 @@ export default function L02Magnitudes() {
                           <text x={x0 + c * g} y={row.y + 4} textAnchor="middle" fontSize={30} fill={row.color}>
                             ,
                           </text>
-                          {beat >= row.at &&
-                            Array.from({ length: Math.abs(row.to - row.from) }, (_, k) => {
-                              const a = Math.min(row.from, row.to) + k;
-                              return <path key={k} d={`M${x0 + a * g},${row.y + 16} q${g / 2},18 ${g},0`} fill="none" stroke={row.color} strokeWidth={1.6} />;
-                            })}
+                          {beat >= row.at && (
+                            <>
+                              <circle cx={x0 + row.from * g} cy={yArc} r={2.5} fill={row.color} />
+                              {Array.from({ length: steps }, (_, step) => {
+                                const xStart = x0 + (row.from + dir * step) * g;
+                                const xEnd = x0 + (row.from + dir * (step + 1)) * g;
+                                const xMid = (xStart + xEnd) / 2;
+                                if (step < steps - 1) {
+                                  return (
+                                    <g key={step}>
+                                      <path d={`M${xStart},${yArc} Q${xMid},${yArc + 16} ${xEnd},${yArc}`} fill="none" stroke={row.color} strokeWidth={1.6} />
+                                      <text x={xMid} y={row.y + 36} textAnchor="middle" fontSize={13} fill={row.color}>
+                                        {step + 1}
+                                      </text>
+                                    </g>
+                                  );
+                                }
+                                const { arc, head } = curvedArrow(xStart, yArc, xMid, yArc + 16, xEnd, yArc, { size: 6.5, tipBack: 1 });
+                                return (
+                                  <g key={step}>
+                                    <path d={arc} fill="none" stroke={row.color} strokeWidth={1.6} />
+                                    <path d={head} fill={row.color} />
+                                    <text x={xMid} y={row.y + 36} textAnchor="middle" fontSize={13} fill={row.color}>
+                                      {step + 1}
+                                    </text>
+                                  </g>
+                                );
+                              })}
+                              <text x={240} y={row.y + 64} textAnchor="middle" fontSize={15} fill={C.muted}>
+                                {`${row.move}  →  `}
+                                <tspan fill={row.color} fontSize={18} fontWeight={600}>
+                                  {hsub(row.result)}
+                                </tspan>
+                              </text>
+                            </>
+                          )}
                         </g>
                       );
                     })}
@@ -217,18 +284,19 @@ export default function L02Magnitudes() {
             </>
           );
         const solved = result?.ok === true;
+        const moved = Math.abs(state.comma - START);
+        const dir = state.comma >= START ? 1 : -1;
+        const arcColor = solved ? C.tangent : C.secant;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Mueve la coma</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Mueve la coma</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Escribe 0,00042 en notación científica moviendo la coma.</p>
                 <p className="nb-caption">Arrastra el punto de debajo de la coma a otro hueco entre cifras. El número de la derecha se escribe solo.</p>
                 <Formula tex={`${sci.mant.replace(",", "{,}")} \\cdot 10^{${sci.exp}}`} />
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -242,10 +310,36 @@ export default function L02Magnitudes() {
                   <text x={gapX(state.comma)} y={156} textAnchor="middle" fontSize={44} fill={solved ? C.tangent : C.secant}>
                     ,
                   </text>
-                  {Array.from({ length: Math.abs(state.comma - START) }, (_, k) => {
-                    const a = Math.min(START, state.comma) + k;
-                    return <path key={k} d={`M${gapX(a)},${172} q${GAP / 2},20 ${GAP},0`} fill="none" stroke={C.secant} strokeWidth={1.6} />;
-                  })}
+                  {moved > 0 && (
+                    <g pointerEvents="none">
+                      <circle cx={gapX(START)} cy={172} r={2.8} fill={arcColor} />
+                      {Array.from({ length: moved }, (_, step) => {
+                        const xStart = gapX(START + dir * step);
+                        const xEnd = gapX(START + dir * (step + 1));
+                        const xMid = (xStart + xEnd) / 2;
+                        if (step < moved - 1) {
+                          return (
+                            <g key={step}>
+                              <path d={`M${xStart},172 Q${xMid},192 ${xEnd},172`} fill="none" stroke={arcColor} strokeWidth={1.6} />
+                              <text x={xMid} y={198} textAnchor="middle" fontSize={13} fill={arcColor}>
+                                {step + 1}
+                              </text>
+                            </g>
+                          );
+                        }
+                        const { arc, head } = curvedArrow(xStart, 172, xMid, 192, xEnd, 172, { size: 7, tipBack: 1 });
+                        return (
+                          <g key={step}>
+                            <path d={arc} fill="none" stroke={arcColor} strokeWidth={1.6} />
+                            <path d={head} fill={arcColor} />
+                            <text x={xMid} y={198} textAnchor="middle" fontSize={13} fill={arcColor}>
+                              {step + 1}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </g>
+                  )}
                   <DraggablePoint
                     x={gapX(state.comma)}
                     y={222}
@@ -258,7 +352,16 @@ export default function L02Magnitudes() {
                     }}
                   />
                   <text x={240} y={280} textAnchor="middle" fontSize={14} fill={C.muted}>
-                    {`la coma se ha movido ${Math.abs(state.comma - START)} lugares`}
+                    {moved === 0 ? (
+                      "la coma se ha movido 0 lugares"
+                    ) : (
+                      <>
+                        {`la coma se ha movido ${moved} ${moved === 1 ? "lugar" : "lugares"}  →  `}
+                        <tspan fill={arcColor} fontSize={16} fontWeight={600}>
+                          {hsub(`${sci.mant} · 10${supExp(sci.exp)}`)}
+                        </tspan>
+                      </>
+                    )}
                   </text>
                 </svg>
               </div>

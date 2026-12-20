@@ -34,7 +34,7 @@ export function L78Idea() {
       check={(s) => checkHueco(s.m)}
       theory={[
         {
-          eyebrow: "Explicar · idea",
+          eyebrow: "Explicar; idea",
           title: "Acercarse sin llegar",
           say: "lím x→a f(x) = L significa que f(x) se acerca a L tanto como se quiera cuando x se acerca a a, sin importar qué pase justo en a.",
           doubt: ["¿Tiene que existir f(a)?", "No: el límite habla de lo que pasa cerca de a, no en a."],
@@ -46,7 +46,7 @@ export function L78Idea() {
           ),
         },
         {
-          eyebrow: "Explicar · tabla",
+          eyebrow: "Explicar; tabla",
           title: "Estimar un límite con una tabla",
           say: "Se dan valores de x cada vez más cerca de a, por los dos lados, y se mira a qué se acercan las imágenes.",
           doubt: ["¿Cuántos valores hacen falta?", "Los suficientes para ver la tendencia: 1,9; 1,99; 1,999…"],
@@ -54,7 +54,7 @@ export function L78Idea() {
           draw: () => <Graph label="Valores cerca de 2" y0={-4} y1={6} fns={[{ f: (x) => x * x - 3 }]} />,
         },
         {
-          eyebrow: "Explicar · hueco",
+          eyebrow: "Explicar; hueco",
           title: "Un límite donde f no existe",
           say: "Una función puede no estar definida en a y tener límite allí: la gráfica tiene un hueco.",
           doubt: ["¿Cómo se ve?", "Un círculo vacío en la gráfica."],
@@ -103,7 +103,7 @@ export function L79Laterales() {
       check={(s) => checkLateral(s.v - 3)}
       theory={[
         {
-          eyebrow: "Explicar · laterales",
+          eyebrow: "Explicar; laterales",
           title: "Por la izquierda y por la derecha",
           say: "El límite por la izquierda usa valores x < a; por la derecha, x > a. Se escriben x → a⁻ y x → a⁺.",
           doubt: ["¿Cuándo importan?", "Sobre todo en funciones a trozos y cerca de asíntotas."],
@@ -115,7 +115,7 @@ export function L79Laterales() {
           ),
         },
         {
-          eyebrow: "Explicar · existencia",
+          eyebrow: "Explicar; existencia",
           title: "Existencia del límite",
           say: "El límite en a existe si y solo si existen los dos laterales y son iguales.",
           doubt: ["¿Y si f(a) es otro valor?", "No importa: el límite no depende de f(a)."],
@@ -127,7 +127,7 @@ export function L79Laterales() {
           ),
         },
         {
-          eyebrow: "Explicar · ajustar",
+          eyebrow: "Explicar; ajustar",
           title: "Que los laterales coincidan",
           say: "Si un trozo tiene un parámetro, se elige para que los dos laterales sean iguales.",
           doubt: ["¿Es lo mismo que continua?", "Casi: para ser continua además f(a) tiene que valer ese límite."],
@@ -174,7 +174,7 @@ export function L80Infinitos() {
       check={(st) => checkInfinito(st.a, st.n, st.s)}
       theory={[
         {
-          eyebrow: "Explicar · cuatro tipos",
+          eyebrow: "Explicar; cuatro tipos",
           title: "Cuatro tipos de límite",
           say: "x puede tender a un número o a ±∞, y el límite puede ser un número o ±∞: cuatro combinaciones.",
           doubt: ["¿∞ es un número?", "No: «tiende a ∞» significa que crece sin límite."],
@@ -182,7 +182,7 @@ export function L80Infinitos() {
           draw: (beat) => <Graph label="Tipos de límite" fns={[{ f: safe([(x: number) => 1 / (x * x), (x: number) => 1 / x, (x: number) => (x * x * x) / 8][Math.min(beat, 2)]!) }]} />,
         },
         {
-          eyebrow: "Explicar · infinito",
+          eyebrow: "Explicar; infinito",
           title: "Límite infinito en un punto",
           say: "Si f crece sin límite al acercarse a a, lím x→a f = +∞: hay una asíntota vertical en x = a.",
           doubt: ["¿Cómo sé el signo?", "Por el signo de la fracción a cada lado: se prueba un valor."],
@@ -190,7 +190,7 @@ export function L80Infinitos() {
           draw: (beat) => <Graph label="Asíntota vertical en x = 1" fns={[{ f: safe(beat >= 1 ? (x: number) => 1 / (x - 1) ** 2 : (x: number) => 1 / (x - 1)) }]} />,
         },
         {
-          eyebrow: "Explicar · en el infinito",
+          eyebrow: "Explicar; en el infinito",
           title: "Límite en el infinito",
           say: "Si f se acerca a L cuando x crece, lím x→∞ f = L: asíntota horizontal y = L.",
           doubt: ["¿Puede cortar la asíntota?", "La horizontal, sí: lo que importa es lo que pasa muy lejos."],
@@ -248,7 +248,7 @@ export function L81Asintotas() {
       check={(s) => checkTresAsintotas(s.v, s.h)}
       theory={[
         {
-          eyebrow: "Explicar · idea",
+          eyebrow: "Explicar; idea",
           title: "Rectas a las que se pega la gráfica",
           say: "Una asíntota es una recta a la que la gráfica se acerca cada vez más, sin llegar a ella en el infinito.",
           doubt: ["¿Cuántas puede tener?", "Varias verticales, y como mucho una horizontal por cada lado."],
@@ -265,7 +265,7 @@ export function L81Asintotas() {
           ),
         },
         {
-          eyebrow: "Explicar · verticales",
+          eyebrow: "Explicar; verticales",
           title: "Asíntota vertical x = a",
           say: "Hay asíntota vertical en x = a si algún lateral de f en a es ±∞. En las racionales, donde se anula el denominador (y no el numerador).",
           doubt: ["¿Y si también se anula el numerador?", "Puede ser un hueco: hay que simplificar."],
@@ -273,7 +273,7 @@ export function L81Asintotas() {
           draw: () => <Graph label="(x + 1)/(x − 2)" fns={[{ f: safe((x) => (x + 1) / (x - 2)) }]} />,
         },
         {
-          eyebrow: "Explicar · horizontales",
+          eyebrow: "Explicar; horizontales",
           title: "Asíntota horizontal y = K",
           say: "Hay asíntota horizontal y = K si lím x→±∞ f = K. En las racionales, depende de los grados.",
           doubt: ["¿Y si el grado de arriba es mayor?", "No hay horizontal: puede haber oblicua."],
@@ -331,7 +331,7 @@ export function L82Oblicuas() {
       check={(s) => checkOblicua(s.n0, s.n2)}
       theory={[
         {
-          eyebrow: "Explicar · oblicua",
+          eyebrow: "Explicar; oblicua",
           title: "Asíntota oblicua y = mx + n",
           say: "Si el grado del numerador es uno más que el del denominador, la gráfica se acerca a una recta inclinada.",
           doubt: ["¿Y si es dos más?", "Entonces no hay asíntota: es una rama parabólica."],
@@ -339,7 +339,7 @@ export function L82Oblicuas() {
           draw: (beat) => <Graph label="Asíntota oblicua" y0={-8} y1={8} fns={[{ f: safe((x) => (x * x + 2 * x - 8) / (x - 1)) }, ...(beat >= 2 ? [{ f: (x: number) => x + 3, color: C.secant, dashed: true }] : [])]} />,
         },
         {
-          eyebrow: "Explicar · cálculo",
+          eyebrow: "Explicar; cálculo",
           title: "Pendiente y ordenada",
           say: "m = lím f(x)/x y n = lím (f(x) − mx), con x → ∞. También sale haciendo la división.",
           doubt: ["¿Qué método uso?", "Para racionales, la división es lo más rápido."],
@@ -347,7 +347,7 @@ export function L82Oblicuas() {
           draw: () => <Graph label="Oblicua y = x + 3" y0={-8} y1={8} fns={[{ f: safe((x) => (x * x + 2 * x - 8) / (x - 1)) }, { f: (x) => x + 3, color: C.secant, dashed: true }]} />,
         },
         {
-          eyebrow: "Explicar · ramas",
+          eyebrow: "Explicar; ramas",
           title: "Ramas parabólicas",
           say: "Si f crece más deprisa que cualquier recta, no hay asíntota: la rama es parabólica, como la de x².",
           doubt: ["¿Cómo se reconoce?", "m = lím f(x)/x da ±∞."],
@@ -394,7 +394,7 @@ export function L83Propiedades() {
       check={(s) => checkPropiedades(s.sum, s.prod)}
       theory={[
         {
-          eyebrow: "Explicar · propiedades",
+          eyebrow: "Explicar; propiedades",
           title: "Los límites respetan las operaciones",
           say: "Si existen lím f y lím g, el límite de la suma, el producto y el cociente (con denominador ≠ 0) es la operación de los límites.",
           doubt: ["¿Y las potencias?", "También: lím fⁿ = (lím f)ⁿ."],
@@ -402,7 +402,7 @@ export function L83Propiedades() {
           draw: () => <Graph label="3x² − x" y0={-2} y1={12} fns={[{ f: (x) => 3 * x * x - x }]} />,
         },
         {
-          eyebrow: "Explicar · ∞",
+          eyebrow: "Explicar; ∞",
           title: "Operar con ∞ y con 0",
           say: "Algunas operaciones con ∞ tienen un resultado fijo: ∞ + ∞ = ∞, k · ∞ = ∞ (k > 0), k/∞ = 0, k/0 = ∞.",
           doubt: ["¿Y k/0?", "Es ∞ con el signo que digan los laterales."],
@@ -410,7 +410,7 @@ export function L83Propiedades() {
           draw: () => <Graph label="Gráfica de 3/x" fns={[{ f: safe((x) => 3 / x) }]} />,
         },
         {
-          eyebrow: "Explicar · indeterminaciones",
+          eyebrow: "Explicar; indeterminaciones",
           title: "¿Determinado o indeterminado?",
           say: "Hay siete formas indeterminadas: ∞ − ∞, 0 · ∞, 0/0, ∞/∞, 1^∞, 0⁰ y ∞⁰. En ellas, el resultado depende de cada caso.",
           doubt: ["¿Qué se hace con una?", "Transformar la expresión: factorizar, dividir, multiplicar por el conjugado…"],
@@ -466,7 +466,7 @@ export function L84Sustitucion() {
       check={(s) => checkLaterales(s.leftUp, s.rightUp)}
       theory={[
         {
-          eyebrow: "Explicar · sustituir",
+          eyebrow: "Explicar; sustituir",
           title: "Primer paso: sustituir",
           say: "Si la función es continua en a (polinomios, racionales donde no se anula el denominador…), el límite es f(a).",
           doubt: ["¿Y si sale k/0?", "Es un límite infinito: hay que mirar los laterales."],
@@ -474,7 +474,7 @@ export function L84Sustitucion() {
           draw: () => <Graph label="(x² − 5x + 3)/(x − 3)" y0={-8} y1={8} fns={[{ f: safe((x) => (x * x - 5 * x + 3) / (x - 3)) }]} />,
         },
         {
-          eyebrow: "Explicar · k/0",
+          eyebrow: "Explicar; k/0",
           title: "Cuando sale k/0",
           say: "Si al sustituir sale k/0 con k ≠ 0, el límite es infinito. El signo de cada lateral se averigua con x = a ± h.",
           doubt: ["¿Qué es h?", "Un número pequeño y positivo: a − h está a la izquierda y a + h a la derecha."],
@@ -482,7 +482,7 @@ export function L84Sustitucion() {
           draw: () => <Graph label="2/(x − 1)" fns={[{ f: safe((x) => 2 / (x - 1)) }]} />,
         },
         {
-          eyebrow: "Explicar · signos",
+          eyebrow: "Explicar; signos",
           title: "Tabla de signos de los laterales",
           say: "Se estudia el signo del numerador y del denominador a cada lado: el cociente da el signo del infinito.",
           doubt: ["¿Y con un cuadrado abajo?", "No cambia de signo: los dos laterales coinciden."],

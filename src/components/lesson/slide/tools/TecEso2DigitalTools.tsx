@@ -198,7 +198,7 @@ export function HojaCalculoExplorador({ block }: { block: ToolBlock }) {
         <thead>
           <tr className="text-[color:var(--stage-muted,#b8c2d0)]">
             <th className="border border-white/10 px-2 py-1"> </th>
-            {["A · Concepto", "B · Cantidad", "C · Precio (€)", "D · Importe (€)"].map((h) => (
+            {["A; Concepto", "B; Cantidad", "C; Precio (€)", "D; Importe (€)"].map((h) => (
               <th key={h} className="border border-white/10 px-2 py-1 text-left font-normal">
                 {h}
               </th>

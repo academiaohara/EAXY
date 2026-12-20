@@ -6,7 +6,7 @@ export const TEMA_5: TestQuestion[] = [
     id: "t5-uf",
     lesson: "variador-uf",
     q: "Un variador $U/f$ baja la frecuencia a la mitad. ¿Qué hace con la tensión?",
-    options: ["La mantiene, para no perder par", "La sube para compensar", "La baja a la mitad, para mantener el flujo", "La anula"],
+    options: ["La mantiene en su valor nominal, para no perder par", "La sube para compensar", "La baja a la mitad, para mantener el flujo", "La anula"],
     answer: 2,
     steps: [
       {
@@ -20,9 +20,6 @@ export const TEMA_5: TestQuestion[] = [
         say: "Bajando la tensión también a la mitad, el cociente, y con él el flujo, se mantiene:",
         tex: String.raw`\frac{U/\cancel{2}}{f/\cancel{2}} \paso{Se van los dos medios} \frac{U}{f}`,
       },
-      {
-        say: "Con el flujo nominal, el motor puede dar su par nominal a cualquier velocidad.",
-      },
     ],
   },
   {
@@ -30,10 +27,10 @@ export const TEMA_5: TestQuestion[] = [
     lesson: "variador-uf",
     q: "Un motor de 60 Hz se conecta a una red de 50 Hz con su misma tensión. ¿Qué pasa?",
     options: [
-      "Gira más deprisa",
-      "El flujo baja",
-      "Nada importante",
-      "El flujo sube un 20 %: se acerca a la saturación y crece la corriente de vacío",
+      "Gira más deprisa, un 20 % por encima de lo nominal",
+      "El flujo baja un 20 % y el motor pierde par",
+      "Nada importante: la tensión es la misma",
+      "El flujo sube un 20 % y crece la corriente de vacío",
     ],
     answer: 3,
     steps: [
@@ -56,9 +53,9 @@ export const TEMA_5: TestQuestion[] = [
     q: "Frente al arranque directo, arrancar con un variador $U/f$…",
     options: [
       "da el par nominal, o más, con una corriente cercana a la nominal",
-      "da más corriente con menos par",
-      "no permite arrancar con carga",
-      "obliga a conectar en estrella",
+      "da más corriente con menos par, como un arranque estrella-triángulo",
+      "no permite arrancar con la carga ya acoplada",
+      "obliga a conectar el motor en estrella al arrancar",
     ],
     answer: 0,
     steps: [
@@ -82,7 +79,7 @@ export const TEMA_5: TestQuestion[] = [
     id: "t5-paralelas",
     lesson: "variador-uf",
     q: "Con $U/f$ constante y el mismo par, ¿cuántas r/min se retrasa el rotor respecto al campo al cambiar la frecuencia?",
-    options: ["Las mismas a cualquier frecuencia: las características son rectas paralelas", "Más cuanto mayor es la frecuencia", "Nada", "Es proporcional a la frecuencia"],
+    options: ["Las mismas a cualquier frecuencia: las curvas son paralelas", "Más cuanto mayor es la frecuencia de alimentación", "Nada: con $U/f$ constante va en sincronismo", "Es proporcional a la frecuencia, como la velocidad de sincronismo"],
     answer: 0,
     steps: [
       {
@@ -103,10 +100,10 @@ export const TEMA_5: TestQuestion[] = [
     lesson: "variador-uf",
     q: "Si el variador baja la frecuencia de golpe con el motor en marcha…",
     options: [
-      "el motor acelera",
-      "el campo queda por detrás del rotor: el deslizamiento es negativo y el motor frena devolviendo energía",
-      "el motor se desconecta",
-      "no cambia nada",
+      "el motor acelera porque el campo tira de él con más par",
+      "el deslizamiento se hace negativo y el motor frena devolviendo energía",
+      "el motor se desconecta por sobrecorriente del variador",
+      "no cambia nada hasta que el rotor llega por sí solo a la nueva velocidad",
     ],
     answer: 1,
     steps: [
@@ -126,7 +123,7 @@ export const TEMA_5: TestQuestion[] = [
     id: "t5-87hz",
     lesson: "variador-conexion-ventiladores",
     q: "Un motor de 230/400 V se conecta en triángulo a un variador de 400 V. ¿Hasta qué frecuencia mantiene el flujo nominal?",
-    options: ["50 Hz", "100 Hz", "Unos 87 Hz", "29 Hz"],
+    options: ["50 Hz", "100 Hz", "87 Hz", "29 Hz"],
     answer: 2,
     steps: [
       {
@@ -140,9 +137,21 @@ export const TEMA_5: TestQuestion[] = [
         say: "El variador llega a sus 400 V a la frecuencia:",
         tex: String.raw`f = \frac{U}{4{,}6} \paso{Con 400 V} f = \frac{400}{4{,}6} \approx 87 \text{ Hz}`,
       },
+    ],
+  },
+  {
+    id: "t5-87hz-par",
+    lesson: "variador-conexion-ventiladores",
+    q: "Un motor de 230/400 V, en triángulo y con un variador de 400 V, gira a 87 Hz con su flujo nominal. ¿Qué potencia puede dar?",
+    options: ["La nominal, con un par $\\sqrt{3}$ veces menor", "Unas $\\sqrt{3}$ veces la nominal, con su par nominal", "La mitad de la nominal, porque el flujo baja", "El doble de la nominal, con su par nominal"],
+    answer: 1,
+    steps: [
       {
-        say: "Hasta 87 Hz mantiene el flujo: da su par nominal a más velocidad, con raíz de tres veces más potencia, si mecánicamente lo aguanta.",
-        tex: String.raw`\frac{87}{50} = \frac{400}{230} \approx \sqrt{3}`,
+        say: "Con el flujo nominal y la corriente nominal, el par es el nominal a cualquier frecuencia.",
+      },
+      {
+        say: "La potencia es par por velocidad, y a 87 Hz la velocidad es 87/50 veces la de 50 Hz (si el motor lo aguanta mecánicamente):",
+        tex: String.raw`P = M \cdot \omega \paso{M nominal} \frac{P_{87}}{P_{50}} = \frac{87}{50} \approx 1{,}73 \approx \sqrt{3}`,
       },
     ],
   },
@@ -150,7 +159,7 @@ export const TEMA_5: TestQuestion[] = [
     id: "t5-ventilador",
     lesson: "variador-conexion-ventiladores",
     q: "Un ventilador baja su velocidad al 80 %. ¿A cuánto baja la potencia que pide?",
-    options: ["Al 80 %", "Al 64 %", "Al 40 %", "A un 51 %"],
+    options: ["Al 80 %", "Al 64 %", "Al 40 %", "Al 51 %"],
     answer: 3,
     steps: [
       {
@@ -172,10 +181,10 @@ export const TEMA_5: TestQuestion[] = [
     lesson: "motor-sincrono",
     q: "¿Por qué un motor síncrono no arranca solo al conectarlo a la red?",
     options: [
-      "Porque necesita excitación alterna",
-      "Porque se satura",
-      "Porque con el rotor parado el par medio es nulo: el campo pasa por delante de los polos y los empuja a un lado y a otro",
-      "Porque su par de arranque es negativo",
+      "Porque necesita excitación alterna mientras está parado y no la tiene",
+      "Porque se satura al conectarlo con el rotor parado",
+      "Porque, parado, su par medio es nulo: lo empuja a un lado y a otro",
+      "Porque su par de arranque es negativo y lo hace girar al revés",
     ],
     answer: 2,
     steps: [
@@ -197,10 +206,10 @@ export const TEMA_5: TestQuestion[] = [
     lesson: "motor-sincrono",
     q: "¿Cómo se arranca habitualmente un motor síncrono?",
     options: [
-      "Conectándolo directamente ya excitado",
-      "Como motor de inducción con su jaula amortiguadora, o con un variador, y excitándolo cerca del sincronismo",
-      "En estrella-triángulo y ya excitado",
-      "No se puede arrancar",
+      "Conectándolo directamente a la red, ya excitado y en carga",
+      "Como motor de inducción con su jaula, o con variador, y luego se excita",
+      "En estrella-triángulo, con la excitación ya conectada desde el primer instante",
+      "No se puede arrancar: solo funciona como generador",
     ],
     answer: 1,
     steps: [
@@ -220,7 +229,7 @@ export const TEMA_5: TestQuestion[] = [
     id: "t5-curva-v",
     lesson: "motor-sincrono",
     q: "Un motor síncrono mueve una carga fija. ¿Cuándo es mínima su corriente?",
-    options: ["Con factor de potencia unidad", "Muy sobreexcitado", "Subexcitado", "Sin excitación"],
+    options: ["Con factor de potencia unidad", "Muy sobreexcitado, cediendo reactiva", "Subexcitado, absorbiendo reactiva", "Sin excitación en el rotor"],
     answer: 0,
     steps: [
       {
@@ -241,7 +250,7 @@ export const TEMA_5: TestQuestion[] = [
     id: "t5-sobreexcitado",
     lesson: "motor-sincrono",
     q: "Un motor síncrono sobreexcitado…",
-    options: ["absorbe reactiva de la red", "no intercambia reactiva", "gira más deprisa", "cede reactiva a la red: trabaja con factor de potencia capacitivo"],
+    options: ["absorbe reactiva de la red, como un motor de inducción", "no intercambia reactiva con la red, solo activa", "gira más deprisa que la velocidad de sincronismo", "cede reactiva a la red, como un condensador"],
     answer: 3,
     steps: [
       {
@@ -262,10 +271,10 @@ export const TEMA_5: TestQuestion[] = [
     lesson: "corregir-factor-potencia",
     q: "¿Qué es un condensador síncrono?",
     options: [
-      "Un banco de condensadores",
-      "Un generador de inducción",
-      "Un motor síncrono en vacío y sobreexcitado que solo cede reactiva",
-      "Un transformador con tomas",
+      "Un banco de condensadores con regulación automática",
+      "Un generador de inducción que entrega reactiva",
+      "Un motor síncrono en vacío que solo cede reactiva",
+      "Un transformador con tomas que regula la tensión",
     ],
     answer: 2,
     steps: [
@@ -274,11 +283,29 @@ export const TEMA_5: TestQuestion[] = [
         tex: String.raw`P = \frac{3 \cdot E_0 \cdot U}{X_s} \cdot \operatorname{sen}\delta \approx 0 \paso{Despejo el ángulo} \delta \approx 0 \;\Rightarrow\; \cos\delta \approx 1`,
       },
       {
-        say: "Con cos δ = 1, la reactiva solo depende de E0. Sobreexcitado, E0 > U y cede reactiva:",
+        say: "Con cos δ = 1, la reactiva solo depende de E_0. Sobreexcitado, E_0 > U y cede reactiva:",
         tex: String.raw`Q = \frac{3 \cdot U \cdot (E_0 - U)}{X_s} > 0`,
       },
+    ],
+  },
+  {
+    id: "t5-condensador-banco",
+    lesson: "corregir-factor-potencia",
+    q: "Frente a un banco de condensadores, un condensador síncrono…",
+    options: [
+      "regula la reactiva de forma continua con la excitación",
+      "solo puede absorber reactiva, nunca cederla",
+      "no necesita excitación para dar reactiva",
+      "regula la reactiva por escalones, igual que el banco de condensadores",
+    ],
+    answer: 0,
+    steps: [
       {
-        say: "Variando la excitación, la reactiva se regula de forma continua, a diferencia de un banco de condensadores, que va por escalones.",
+        say: "La reactiva que cede depende de la tensión interna, y la tensión interna, de la corriente de excitación:",
+        tex: String.raw`Q = \frac{3 \cdot U \cdot (E_0 - U)}{X_s}; \quad E_0 = f(I_e)`,
+      },
+      {
+        say: "La excitación se varía poco a poco, sin saltos, y la reactiva con ella. Un banco de condensadores solo puede conectar o desconectar escalones enteros.",
       },
     ],
   },
@@ -286,7 +313,7 @@ export const TEMA_5: TestQuestion[] = [
     id: "t5-grupo-velocidad",
     lesson: "grupo-motor-generador",
     q: "Un motor de inducción con variador mueve un generador síncrono conectado a la red. ¿Qué fija la velocidad del grupo?",
-    options: ["El variador", "La red, a través del generador síncrono", "La carga", "El par del motor"],
+    options: ["El variador, a través de su frecuencia", "La red, a través del generador síncrono", "La carga, según el par que pide", "El par del motor de inducción"],
     answer: 1,
     steps: [
       {
@@ -306,10 +333,10 @@ export const TEMA_5: TestQuestion[] = [
     lesson: "grupo-motor-generador",
     q: "Un motor de inducción con variador mueve un generador síncrono conectado a la red. ¿Qué pasa al subir la frecuencia del variador?",
     options: [
-      "Sube la velocidad del grupo",
-      "Baja la potencia que llega a la red",
-      "Nada",
-      "Sube el par del motor y la potencia que llega a la red, a la misma velocidad",
+      "Sube la velocidad del grupo y la frecuencia del generador",
+      "Baja la potencia que llega a la red porque el motor desliza más",
+      "Nada: el síncrono impone la velocidad y la potencia",
+      "Sube el par y la potencia que llega a la red, a la misma velocidad",
     ],
     answer: 3,
     steps: [
@@ -340,9 +367,6 @@ export const TEMA_5: TestQuestion[] = [
         say: "La componente d crea o debilita el flujo; la q, perpendicular a él, es la que da par:",
         tex: String.raw`M = k \cdot \Phi_d \cdot I_q`,
       },
-      {
-        say: "Es como un motor de continua: la excitación por un lado y la corriente del inducido por otro, y se controlan por separado.",
-      },
     ],
   },
   {
@@ -350,10 +374,10 @@ export const TEMA_5: TestQuestion[] = [
     lesson: "control-vectorial",
     q: "En un motor de imanes, ¿para qué sirve una corriente $I_d$ negativa?",
     options: [
-      "Para dar más par por amperio",
-      "Para debilitar el flujo y poder girar por encima de la velocidad base",
-      "Para arrancar",
-      "Para reducir las pérdidas a baja velocidad",
+      "Para dar más par por amperio con los imanes ya saturados",
+      "Para debilitar el flujo y girar por encima de la velocidad base",
+      "Para arrancar con el par máximo desde parado sin sobrecorriente",
+      "Para reducir las pérdidas en el cobre a baja velocidad",
     ],
     answer: 1,
     steps: [
@@ -366,10 +390,7 @@ export const TEMA_5: TestQuestion[] = [
       },
       {
         say: "Una corriente en el eje d, en sentido contrario al de los imanes, resta flujo: es el debilitamiento de campo.",
-        tex: String.raw`\Phi = \Phi_{im} + L_d \cdot I_d \paso{Con Id negativa} \Phi < \Phi_{im}`,
-      },
-      {
-        say: "No da par y aumenta la corriente total: solo compensa a alta velocidad.",
+        tex: String.raw`\Phi = \Phi_{im} + L_d \cdot I_d \paso{Con I_d negativa} \Phi < \Phi_{im}`,
       },
     ],
   },
@@ -378,10 +399,10 @@ export const TEMA_5: TestQuestion[] = [
     lesson: "universal-dahlander",
     q: "¿Por qué el motor universal funciona en alterna y en continua?",
     options: [
-      "Porque tiene imanes permanentes",
-      "Porque lleva un rectificador",
-      "Porque inductor e inducido van en serie: al invertirse la corriente cambian los dos y el par conserva su sentido",
-      "Porque es un motor de inducción",
+      "Porque tiene imanes permanentes que mantienen el campo",
+      "Porque lleva un rectificador interno para la alterna",
+      "Porque inductor e inducido van en serie y la corriente invierte los dos",
+      "Porque es un motor de inducción y no le importa el tipo de corriente",
     ],
     answer: 2,
     steps: [
@@ -404,10 +425,10 @@ export const TEMA_5: TestQuestion[] = [
     lesson: "universal-dahlander",
     q: "¿Qué caracteriza al motor universal?",
     options: [
-      "Velocidad casi constante con la carga",
-      "Que no tiene escobillas",
-      "Que se usa en grandes potencias",
-      "Par de arranque muy alto, velocidad que cae mucho con la carga y chispas en el colector",
+      "Velocidad casi constante, sea cual sea la carga",
+      "Que no tiene escobillas ni colector que mantener",
+      "Que se usa sobre todo en grandes potencias industriales, como bombas",
+      "Par de arranque alto y velocidad que cae mucho con la carga",
     ],
     answer: 3,
     steps: [
@@ -429,10 +450,10 @@ export const TEMA_5: TestQuestion[] = [
     lesson: "universal-dahlander",
     q: "Un motor Dahlander…",
     options: [
-      "da dos velocidades en relación 1:2, cambiando la conexión de las dos mitades de cada fase",
-      "regula la velocidad de forma continua",
-      "necesita un variador",
-      "tiene dos rotores",
+      "da dos velocidades 1:2 cambiando la conexión del estátor",
+      "regula la velocidad de forma continua con resistencias",
+      "necesita un variador para cambiar de velocidad",
+      "tiene dos rotores, uno para cada velocidad",
     ],
     answer: 0,
     steps: [

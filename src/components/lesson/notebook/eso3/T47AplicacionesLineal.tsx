@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -160,7 +160,7 @@ export default function T47AplicacionesLineal() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · de la situación a y = mx + n">Modelar con funciones lineales</PageHeading>
+              <PageHeading eyebrow="Explicar; de la situación a y = mx + n">Modelar con funciones lineales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -218,7 +218,7 @@ export default function T47AplicacionesLineal() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · resolver sistemas gráficamente">Estudio conjunto: el punto de corte</PageHeading>
+              <PageHeading eyebrow="Explicar; resolver sistemas gráficamente">Estudio conjunto: el punto de corte</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -269,7 +269,7 @@ export default function T47AplicacionesLineal() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · caudales y vaciado">Dos depósitos en el tiempo</PageHeading>
+              <PageHeading eyebrow="Explicar; caudales y vaciado">Dos depósitos en el tiempo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -325,7 +325,7 @@ export default function T47AplicacionesLineal() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Encuentro de dos depósitos
             </PageHeading>
             <div className="nb-columns">
@@ -343,9 +343,7 @@ export default function T47AplicacionesLineal() {
                   2. Sitúa <strong>P</strong> en el punto donde tienen los mismos litros.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

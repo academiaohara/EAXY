@@ -1,13 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { C, curvedArrow } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { natTex } from "../naturales-1eso/shared";
 import { fr, show } from "../eso2/frac";
 
+import { hsub } from "../svg-sub";
 /**
  * Reto: situar en [−1, 1] dividido en dieciseisavos (enteros en [-16, 16]):
  * A = (−2)⁻³ = −1/8 = −2/16 (a = −2)
@@ -155,7 +156,7 @@ export default function A07PotenciasExpEntero() {
           const nx = (v: number) => 60 + ((v + 1) / 2) * 360;
           return (
             <>
-              <PageHeading eyebrow="Explicar · bajar el exponente">Exponente cero y negativo</PageHeading>
+              <PageHeading eyebrow="Explicar; bajar el exponente">Exponente cero y negativo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Al bajar el exponente una unidad dividimos entre la base (a ≠ 0):</p>
@@ -201,18 +202,18 @@ export default function A07PotenciasExpEntero() {
                         ))}
                         <circle cx={nx(-1 / 8)} cy={226} r={5.5} fill={INK.red} />
                         <text x={nx(-1 / 8) - 8} y={206} textAnchor="end" fontSize={13} fontWeight={600} fill={INK.red}>
-                          (−2)⁻³ = −1/8
+                          {hsub("(−2)⁻³ = −1/8")}
                         </text>
                         <circle cx={nx(1 / 8)} cy={226} r={5.5} fill={C.tangent} />
                         <text x={nx(1 / 8) + 8} y={206} textAnchor="start" fontSize={13} fontWeight={600} fill={C.tangent}>
-                          2⁻³ = +1/8
+                          {hsub("2⁻³ = +1/8")}
                         </text>
                       </g>
                     )}
 
                     {beat >= 2 && (
                       <text x={240} y={288} textAnchor="middle" fontSize={14} fontWeight={600} fill={INK.red}>
-                        Error frecuente: 2⁻³ ≠ −8 (es positivo e inferior a 1)
+                        {hsub("Error frecuente: 2⁻³ ≠ −8 (es positivo e inferior a 1)")}
                       </text>
                     )}
                   </svg>
@@ -225,7 +226,7 @@ export default function A07PotenciasExpEntero() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · invertir la base">Fracciones con exponente negativo</PageHeading>
+              <PageHeading eyebrow="Explicar; invertir la base">Fracciones con exponente negativo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Al elevar una fracción a un exponente negativo, se le da la vuelta y el exponente pasa a positivo:</p>
@@ -242,20 +243,27 @@ export default function A07PotenciasExpEntero() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Inversión de (2/3)⁻² a (3/2)² y ejemplo (−1/2)⁻³ = −8">
-                    <text x={144} y={84} textAnchor="middle" fontSize={28} fill={C.ink}>(2/3)⁻²</text>
+                    <text x={144} y={84} textAnchor="middle" fontSize={28} fill={C.ink}>{hsub("(2/3)⁻²")}</text>
                     <text x={240} y={84} textAnchor="middle" fontSize={26} fill={C.ink}>=</text>
-                    <text x={336} y={84} textAnchor="middle" fontSize={28} fontWeight={600} fill={C.curve}>(3/2)²</text>
-                    <path d="M196,52 Q240,26 284,52" fill="none" stroke={C.curve} strokeWidth={2} />
-                    <path d="M284,52 l-9,-2 l4,8 z" fill={C.curve} />
+                    <text x={336} y={84} textAnchor="middle" fontSize={28} fontWeight={600} fill={C.curve}>{hsub("(3/2)²")}</text>
+                    {(() => {
+                      const { arc, head } = curvedArrow(196, 52, 240, 26, 284, 52, { size: 9 });
+                      return (
+                        <>
+                          <path d={arc} fill="none" stroke={C.curve} strokeWidth={2} />
+                          <path d={head} fill={C.curve} />
+                        </>
+                      );
+                    })()}
                     <text x={240} y={132} textAnchor="middle" fontSize={18} fontWeight={600} fill={C.tangent}>
-                      = 3² / 2² = 9/4 (= 2,25)
+                      {hsub("= 3² / 2² = 9/4 (= 2,25)")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <rect x={44} y={162} width={392} height={66} rx={8} fill={`${INK.red}10`} stroke={INK.red} strokeWidth={1.5} />
                         <text x={240} y={190} textAnchor="middle" fontSize={16} fontWeight={600} fill={INK.red}>
-                          (−1/2)⁻³ = (−2/1)³ = (−2)³ = −8
+                          {hsub("(−1/2)⁻³ = (−2/1)³ = (−2)³ = −8")}
                         </text>
                         <text x={240} y={214} textAnchor="middle" fontSize={13} fill={C.ink}>
                           Se invierte la fracción y se mantiene el signo negativo de la base
@@ -265,7 +273,7 @@ export default function A07PotenciasExpEntero() {
 
                     {beat >= 2 && (
                       <text x={240} y={270} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.point}>
-                        (5/2) : 25 = 5/50 = 1/10 = 10⁻¹ L por vaso
+                        {hsub("(5/2) : 25 = 5/50 = 1/10 = 10⁻¹ L por vaso")}
                       </text>
                     )}
                   </svg>
@@ -278,7 +286,7 @@ export default function A07PotenciasExpEntero() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · misma base y base 10">Propiedades y potencias de 10</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; misma base y base 10">Propiedades y potencias de 10</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Las reglas de las potencias valen para cualquier exponente entero:</p>
@@ -309,14 +317,14 @@ export default function A07PotenciasExpEntero() {
                     })}
                     <path d="M181,108 Q278,48 376,108" fill="none" stroke={C.curve} strokeWidth={2.2} />
                     <text x={278} y={62} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>
-                      3⁻² : 3⁻⁵ → −2 − (−5) = +3 → 3³ = 27
+                      {hsub("3⁻² : 3⁻⁵ → −2 − (−5) = +3 → 3³ = 27")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <rect x={44} y={166} width={392} height={60} rx={8} fill={`${C.tangent}14`} stroke={C.tangent} strokeWidth={1.5} />
                         <text x={240} y={193} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.tangent}>
-                          4⁻² · 2³ = (2²)⁻² · 2³ = 2⁻⁴ · 2³ = 2⁻¹ = 1/2
+                          {hsub("4⁻² · 2³ = (2²)⁻² · 2³ = 2⁻⁴ · 2³ = 2⁻¹ = 1/2")}
                         </text>
                         <text x={240} y={214} textAnchor="middle" fontSize={13} fill={C.ink}>
                           Reduce 4 a base 2 antes de sumar exponentes
@@ -326,7 +334,7 @@ export default function A07PotenciasExpEntero() {
 
                     {beat >= 2 && (
                       <text x={240} y={268} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.point}>
-                        0,000042 = 4,2 · 10⁻⁵ · 1 millonésima = 10⁻⁶
+                        {hsub("0,000042 = 4,2 · 10⁻⁵ · 1 millonésima = 10⁻⁶")}
                       </text>
                     )}
                   </svg>
@@ -338,7 +346,7 @@ export default function A07PotenciasExpEntero() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Potencias en la recta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Potencias en la recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -347,14 +355,12 @@ export default function A07PotenciasExpEntero() {
                 </p>
                 <Note tone="blue">Cada marca fina equivale a 1/16. Recuerda qué hace el exponente negativo con el signo y con la base.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: situar (−2)⁻³, (4/3)⁻² y 4⁻² · 2³ en dieciseisavos">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: situar (−2)⁻³, (4/3)⁻² y 4⁻²; 2³ en dieciseisavos">
                   <g pointerEvents="none">
                     <line x1={LEFT - 14} y1={262} x2={RIGHT + 14} y2={262} stroke={C.ink} strokeWidth={1.8} />
                     <path d={`M${RIGHT + 14},262 l-8,-4 v8 z`} fill={C.ink} />

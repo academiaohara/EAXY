@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -148,7 +148,7 @@ export default function A06OperacionesFracciones() {
           const y0 = 154;
           return (
             <>
-              <PageHeading eyebrow="Explicar · común denominador y área">Sumas, restas y producto</PageHeading>
+              <PageHeading eyebrow="Explicar; común denominador y área">Sumas, restas y producto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -213,7 +213,7 @@ export default function A06OperacionesFracciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · invertir el divisor">División e inversa</PageHeading>
+              <PageHeading eyebrow="Explicar; invertir el divisor">División e inversa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -272,7 +272,7 @@ export default function A06OperacionesFracciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · jerarquía">Operaciones combinadas</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; jerarquía">Operaciones combinadas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Calculamos respetando la jerarquía y simplificando en cada paso:</p>
@@ -322,7 +322,7 @@ export default function A06OperacionesFracciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Jerarquía en la recta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Jerarquía en la recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -331,9 +331,7 @@ export default function A06OperacionesFracciones() {
                 </p>
                 <Note tone="blue">Cada marca fina vale 1/12. Cuida la regla de los signos y el doble signo menos al restar D.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

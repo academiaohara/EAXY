@@ -138,7 +138,7 @@ export const DUDAS_E4B_COMBINATORIA: ExerciseDoubts[] = [
   {
     id: "e4b-combinatoria-podio",
     setId: "e4b-combinatoria",
-    index: 2,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -207,7 +207,7 @@ export const DUDAS_E4B_COMBINATORIA: ExerciseDoubts[] = [
   {
     id: "e4b-combinatoria-estanteria",
     setId: "e4b-combinatoria",
-    index: 3,
+    index: 5,
     course: "4.º de ESO",
     sections: [
       {
@@ -279,7 +279,7 @@ export const DUDAS_E4B_COMBINATORIA: ExerciseDoubts[] = [
   {
     id: "e4b-combinatoria-sin-orden",
     setId: "e4b-combinatoria",
-    index: 4,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -348,7 +348,7 @@ export const DUDAS_E4B_COMBINATORIA: ExerciseDoubts[] = [
   {
     id: "e4b-combinatoria-importa-orden",
     setId: "e4b-combinatoria",
-    index: 5,
+    index: 10,
     course: "4.º de ESO",
     sections: [
       {
@@ -398,6 +398,223 @@ export const DUDAS_E4B_COMBINATORIA: ExerciseDoubts[] = [
             question: "¿Cómo sé en un problema si uso variaciones o combinaciones?",
             steps: [{ say: "Nos preguntamos: si intercambio dos elegidos, ¿cambia el resultado? Si cambia, variaciones; si no, combinaciones." }],
             result: { say: "La pregunta clave es si importa el orden." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-combinatoria-impares",
+    setId: "e4b-combinatoria",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cob4-impares-1a",
+            question: "¿Se pueden repetir?",
+            steps: [
+              { say: "Leemos el enunciado: no dice que sean distintas, así que 1 133 vale." },
+            ],
+            result: { say: "Con repetición." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cob4-impares-2a",
+            question: "¿Por qué se multiplica?",
+            steps: [
+              { say: "Dibujamos el árbol: cada rama de la primera cifra se abre en 5 para la segunda, y así." },
+            ],
+            result: { say: "5⁴ = 625." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-combinatoria-quinielas",
+    setId: "e4b-combinatoria",
+    index: 3,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cob4-quinielas-1a",
+            question: "¿Importa el orden?",
+            steps: [
+              { say: "Comprobamos que sí: 1 en el primer partido y X en el segundo no es lo mismo que al revés." },
+            ],
+            result: { say: "Variaciones." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cob4-quinielas-2a",
+            question: "¿Por qué 3 elevado a 15?",
+            steps: [
+              { say: "Multiplicamos 3 opciones por cada uno de los 15 partidos." },
+            ],
+            result: { say: "Más de 14 millones." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-combinatoria-banderas",
+    setId: "e4b-combinatoria",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cob4-banderas-1a",
+            question: "¿Por qué 4 y luego 3?",
+            steps: [
+              { say: "Gastamos un color en cada franja: nos queda uno menos para la siguiente." },
+            ],
+            result: { say: "5 · 4 · 3." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cob4-banderas-2a",
+            question: "¿Por qué importa el orden?",
+            steps: [
+              { say: "Comparamos rojo-azul-verde con verde-azul-rojo: son banderas distintas." },
+            ],
+            result: { say: "Variaciones." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-combinatoria-anagramas",
+    setId: "e4b-combinatoria",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cob4-anagramas-1a",
+            question: "¿Qué es 5!?",
+            steps: [
+              { say: "Multiplicamos 5 · 4 · 3 · 2 · 1: cada posición tiene una letra menos para elegir." },
+            ],
+            result: { say: "120." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cob4-anagramas-2a",
+            question: "¿Por qué 2 · 4!?",
+            steps: [
+              { say: "Elegimos primero la vocal del principio, 2 opciones, y después ordenamos las 4 letras que quedan." },
+            ],
+            result: { say: "48." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-combinatoria-liga",
+    setId: "e4b-combinatoria",
+    index: 8,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cob4-liga-1a",
+            question: "¿Por qué entre 2?",
+            steps: [
+              { say: "Contamos 6 · 5 parejas ordenadas, pero A-B y B-A son el mismo partido: cada uno sale dos veces." },
+            ],
+            result: { say: "15." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cob4-liga-2a",
+            question: "¿Por qué ahora se multiplica?",
+            steps: [
+              { say: "Vemos que en ida y vuelta A-B y B-A sí son partidos distintos." },
+            ],
+            result: { say: "Son variaciones: 6 · 5 = 30." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-combinatoria-comision",
+    setId: "e4b-combinatoria",
+    index: 11,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cob4-comision-1a",
+            question: "¿Por qué entre 3 · 2 · 1?",
+            steps: [
+              { say: "Quitamos las repeticiones: cada grupo de 3 aparece 3! = 6 veces en distinto orden." },
+            ],
+            result: { say: "84 comisiones." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cob4-comision-2a",
+            question: "¿Por qué contamos las de solo chicos?",
+            steps: [
+              { say: "Pensamos en el contrario de «al menos una chica»: ninguna chica." },
+            ],
+            result: { say: "Son 10." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cob4-comision-3a",
+            question: "¿Se puede contar directamente?",
+            steps: [
+              { say: "Sumamos los casos con 1, 2 y 3 chicas: 4 · 10 + 6 · 5 + 4 = 40 + 30 + 4 = 74." },
+            ],
+            result: { say: "Sale igual, pero cuesta más." },
           },
         ],
       },

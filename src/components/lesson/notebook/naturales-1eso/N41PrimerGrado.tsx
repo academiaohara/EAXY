@@ -85,7 +85,7 @@ export default function N41PrimerGrado() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · paso a paso">Reducir y transponer</PageHeading>
+              <PageHeading eyebrow="Explicar; paso a paso">Reducir y transponer</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">3x + 2x − 4 = 11</p>
@@ -129,7 +129,7 @@ export default function N41PrimerGrado() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sustituir">Comprobar la solución</PageHeading>
+              <PageHeading eyebrow="Explicar; sustituir">Comprobar la solución</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">¿Es x = 3 solución de 3x + 2x − 4 = 11?</p>
@@ -157,7 +157,7 @@ export default function N41PrimerGrado() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · cajas a los dos lados">La x en los dos miembros</PageHeading>
+              <PageHeading eyebrow="Explicar; cajas a los dos lados">La x en los dos miembros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">5x + 2 = 2x + 11</p>
@@ -185,7 +185,7 @@ export default function N41PrimerGrado() {
         }
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Cajas en los dos platos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Cajas en los dos platos</PageHeading>
             <BalanceReto start={START} state={state} setState={setState} ops={["box", "cube", "divide"]} answer={3} />
           </>
         );

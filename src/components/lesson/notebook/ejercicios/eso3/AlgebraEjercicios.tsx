@@ -33,6 +33,45 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`(x + 3)^2 = x^2 + 6x + 9`,
   },
   {
+    title: "Lo que queda en el depósito",
+    level: "basico",
+    lesson: 1,
+    statement: String.raw`Un depósito tiene $x$ litros. Sacamos $\frac{2}{5}$ de su contenido y otros 20 litros. Escribe lo que queda.`,
+    steps: [
+      { tex: String.raw`\frac{2}{5}\,x`, say: "Escribimos lo que sacamos la primera vez: dos quintos de x." },
+      { tex: String.raw`x - \frac{2}{5}\,x - 20`, say: "Restamos al contenido las dos cosas que sacamos." },
+      { tex: String.raw`\frac{3}{5}\,x - 20`, say: "Juntamos los términos con x: un entero menos dos quintos son tres quintos." },
+    ],
+    answer: "Quedan 3/5 x − 20 litros",
+    answerTex: String.raw`\frac{3}{5}\,x - 20`,
+  },
+  {
+    title: "Dos camisetas rebajadas",
+    level: "basico",
+    lesson: 1,
+    statement: "Dos camisetas tenían el mismo precio, $x$. Una está rebajada un 15 % y la otra, un 20 %. Escribe lo que pagamos por las dos.",
+    steps: [
+      { tex: String.raw`0{,}85\,x`, say: "Con un 15 % de rebaja pagamos el 85 % del precio." },
+      { tex: String.raw`0{,}80\,x`, say: "Con un 20 % de rebaja pagamos el 80 %." },
+      { tex: String.raw`0{,}85\,x + 0{,}80\,x = 1{,}65\,x`, say: "Sumamos las dos camisetas." },
+    ],
+    answer: "Pagamos 1,65x",
+    answerTex: String.raw`1{,}65\,x`,
+  },
+  {
+    title: "Factor común con tres términos",
+    level: "basico",
+    lesson: 5,
+    statement: "Extrae factor común: $$12x^3 - 8x^2 - 4x$$",
+    steps: [
+      { tex: String.raw`\text{m.c.d.}(12,\,8,\,4) = 4`, say: "Buscamos el mayor número que divide a los tres coeficientes." },
+      { tex: String.raw`x^3,\ x^2,\ x \;\Rightarrow\; x`, say: "Buscamos la x con el menor exponente: está en los tres términos." },
+      { tex: String.raw`12x^3 - 8x^2 - 4x = 4x\,(3x^2 - 2x - 1)`, say: "Dividimos cada término entre 4x y lo escribimos dentro del paréntesis." },
+    ],
+    answer: "4x(3x² − 2x − 1)",
+    answerTex: String.raw`4x\,(3x^2 - 2x - 1)`,
+  },
+  {
     title: "Cuadrado de una diferencia",
     level: "medio",
     lesson: 6,
@@ -57,6 +96,33 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "(3x + 2)(3x − 2) = 9x² − 4",
     answerTex: String.raw`(3x + 2)(3x - 2) = 9x^2 - 4`,
+  },
+  {
+    title: "Opera y reduce",
+    level: "medio",
+    lesson: 4,
+    statement: "Efectúa y reduce: $$x\,(3x - 2) - (x - 3)(2x - 1)$$",
+    steps: [
+      { tex: String.raw`x\,(3x - 2) = 3x^2 - 2x`, say: "Multiplicamos la x por cada término del paréntesis." },
+      { tex: String.raw`(x - 3)(2x - 1) = 2x^2 - x - 6x + 3 = 2x^2 - 7x + 3`, say: "Multiplicamos los dos binomios: todos con todos." },
+      { tex: String.raw`3x^2 - 2x - (2x^2 - 7x + 3) = 3x^2 - 2x - 2x^2 + 7x - 3`, say: "Restamos el producto entero: el menos cambia todos sus signos." },
+      { tex: String.raw`x^2 + 5x - 3`, say: "Juntamos los términos semejantes." },
+    ],
+    answer: "x² + 5x − 3",
+    answerTex: String.raw`x^2 + 5x - 3`,
+  },
+  {
+    title: "Un rectángulo de 24 m²",
+    level: "medio",
+    lesson: 1,
+    statement: "Un rectángulo tiene 24 m² de área y uno de sus lados mide 5 m más que el otro. Escríbelo en lenguaje algebraico con dos incógnitas y después con una.",
+    steps: [
+      { tex: String.raw`x \cdot y = 24 \qquad y = x + 5`, say: "Llamamos x al lado corto e y al largo, y escribimos las dos condiciones." },
+      { tex: String.raw`x\,(x + 5) = 24`, say: "Sustituimos y por x + 5 en el área." },
+      { tex: String.raw`x^2 + 5x = 24`, say: "Quitamos el paréntesis: nos queda una ecuación de segundo grado." },
+    ],
+    answer: "xy = 24 con y = x + 5; o x² + 5x = 24",
+    answerTex: String.raw`x^2 + 5x = 24`,
   },
   {
     title: "Factorizar con identidades",
@@ -84,6 +150,20 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "x³ − x² − 5x + 2",
     answerTex: String.raw`(x + 2)(x^2 - 3x + 1) = x^3 - x^2 - 5x + 2`,
+  },
+  {
+    title: "Identidad notable y resta",
+    level: "reto",
+    lesson: 6,
+    statement: "Efectúa y reduce: $$(x - 2)^2 - 2\,(x^2 - 4)$$",
+    steps: [
+      { tex: String.raw`(x - 2)^2 = x^2 - 4x + 4`, say: "Desarrollamos el cuadrado de una diferencia: cuadrado del primero, menos el doble del producto, más el cuadrado del segundo." },
+      { tex: String.raw`2\,(x^2 - 4) = 2x^2 - 8`, say: "Multiplicamos el 2 por cada término." },
+      { tex: String.raw`x^2 - 4x + 4 - 2x^2 + 8`, say: "Restamos: el −8 pasa a +8." },
+      { tex: String.raw`-x^2 - 4x + 12`, say: "Juntamos los términos semejantes." },
+    ],
+    answer: "−x² − 4x + 12",
+    answerTex: String.raw`-x^2 - 4x + 12`,
   },
 ];
 
@@ -168,7 +248,20 @@ function Tabla({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, Cuadrado, null, null, null, Tabla];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  Cuadrado,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  Tabla,
+  null,
+];
 
 export default function AlgebraEjercicios() {
   return (

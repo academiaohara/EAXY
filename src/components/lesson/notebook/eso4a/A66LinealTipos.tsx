@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -166,7 +166,7 @@ export default function A66LinealTipos() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · clasificación">Tres tipos de función lineal</PageHeading>
+              <PageHeading eyebrow="Explicar; clasificación">Tres tipos de función lineal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -227,7 +227,7 @@ export default function A66LinealTipos() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · leer m y n">Cortes con el eje Y y altura fija</PageHeading>
+              <PageHeading eyebrow="Comparar; leer m y n">Cortes con el eje Y y altura fija</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -287,7 +287,7 @@ export default function A66LinealTipos() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Relacionar · modelos cotidianos">Dos modelos reales</PageHeading>
+              <PageHeading eyebrow="Relacionar; modelos cotidianos">Dos modelos reales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -351,7 +351,7 @@ export default function A66LinealTipos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Reto: constante y general
             </PageHeading>
             <div className="nb-columns">
@@ -369,9 +369,7 @@ export default function A66LinealTipos() {
                 </Note>
                 <Formula tex={`\\text{Constante: } y = ${es(state.ky)} \\quad|\\quad \\text{General: } ${texGeneral(slope, state.ny)}`} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

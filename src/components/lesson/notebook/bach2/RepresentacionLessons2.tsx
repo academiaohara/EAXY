@@ -45,7 +45,7 @@ export function Rf91Polinomicas() {
       check={(s) => checkRamas(s.n, s.a)}
       theory={[
         {
-          eyebrow: "Explicar · estudio",
+          eyebrow: "Explicar; estudio",
           title: "Estudio de un polinomio",
           say: "Un polinomio tiene dominio ℝ y no tiene asíntotas. Los extremos salen de f′ = 0 y las inflexiones de f″ = 0.",
           doubt: ["¿x⁴ − 2x³?", "f′ = 2x²(2x − 3): mínimo en 3/2; en 0, f′ no cambia de signo."],
@@ -57,7 +57,7 @@ export function Rf91Polinomicas() {
           ),
         },
         {
-          eyebrow: "Explicar · cortes",
+          eyebrow: "Explicar; cortes",
           title: "Factorizar para los cortes",
           say: "Los cortes con el eje X son las raíces del polinomio: conviene factorizar.",
           doubt: ["¿x⁴ − 2x²?", "x²(x² − 2): x = 0 y x = ±√2 ≈ ±1,41."],
@@ -65,7 +65,7 @@ export function Rf91Polinomicas() {
           draw: () => <Graph label="x⁴ − 2x²" x0={-2.5} x1={2.5} y0={-2} y1={4} fns={[{ f: (x) => x ** 4 - 2 * x * x }]} />,
         },
         {
-          eyebrow: "Explicar · ramas",
+          eyebrow: "Explicar; ramas",
           title: "Comportamiento en ±∞",
           say: "En ±∞ manda el término de mayor grado: con grado par, las dos ramas van en el mismo sentido; con grado impar, en sentidos opuestos. El signo del coeficiente decide hacia dónde.",
           doubt: ["¿Grado par y coeficiente positivo?", "Las dos ramas suben a +∞."],
@@ -116,7 +116,7 @@ export function Rf92Racionales() {
       check={(s) => checkRacional(s.max, s.min)}
       theory={[
         {
-          eyebrow: "Explicar · estudio",
+          eyebrow: "Explicar; estudio",
           title: "Asíntotas y extremos",
           say: "En P/Q: dominio sin las raíces de Q; asíntotas verticales en las raíces de Q que no anulan P; horizontal u oblicua según los grados; extremos con f′ = 0.",
           doubt: ["¿x/(x² + 1)?", "Sin verticales; horizontal y = 0; máximo (1, 1/2) y mínimo (−1, −1/2)."],
@@ -133,7 +133,7 @@ export function Rf92Racionales() {
           ),
         },
         {
-          eyebrow: "Explicar · contar",
+          eyebrow: "Explicar; contar",
           title: "Contar asíntotas",
           say: "x²/(x² − 4): verticales en x = ±2 y horizontal y = 1. Además es par.",
           doubt: ["¿Por qué par?", "f(−x) = x²/(x² − 4) = f(x)."],
@@ -151,7 +151,7 @@ export function Rf92Racionales() {
           ),
         },
         {
-          eyebrow: "Explicar · oblicua",
+          eyebrow: "Explicar; oblicua",
           title: "Con asíntota oblicua",
           say: "x + 1/x tiene la vertical x = 0 y la oblicua y = x. Es impar.",
           doubt: ["¿Extremos?", "f′ = 1 − 1/x² = 0 en x = ±1."],
@@ -207,7 +207,7 @@ export function Rf93Absoluto() {
       check={(s) => checkAbsoluto(s.p)}
       theory={[
         {
-          eyebrow: "Explicar · valor absoluto",
+          eyebrow: "Explicar; valor absoluto",
           title: "Quitar el valor absoluto",
           say: "|g(x)| es g(x) donde g ≥ 0 y −g(x) donde g < 0: la parte de la gráfica que queda bajo el eje se refleja hacia arriba.",
           doubt: ["¿Y en los empalmes?", "Suele haber picos: continua pero no derivable."],
@@ -215,7 +215,7 @@ export function Rf93Absoluto() {
           draw: () => <Graph label="|x|" y0={-1} y1={5} fns={[{ f: Math.abs }]} />,
         },
         {
-          eyebrow: "Explicar · radicales",
+          eyebrow: "Explicar; radicales",
           title: "Radicales",
           say: "En una raíz par, el dominio sale de radicando ≥ 0. √(4 − x²) está definida en [−2, 2]: es media circunferencia.",
           doubt: ["¿Por qué circunferencia?", "y = √(4 − x²) ⇒ x² + y² = 4, con y ≥ 0."],
@@ -223,7 +223,7 @@ export function Rf93Absoluto() {
           draw: () => <Graph label="√(4 − x²)" x0={-3} x1={3} y0={-1} y1={3} fns={[{ f: safe((x) => Math.sqrt(4 - x * x)) }]} />,
         },
         {
-          eyebrow: "Explicar · a trozos",
+          eyebrow: "Explicar; a trozos",
           title: "Funciones a trozos",
           say: "Cada trozo se dibuja en su intervalo. En los empalmes se mira la continuidad (laterales) y la derivabilidad (derivadas laterales).",
           doubt: ["¿x² si x ≤ 1 y 2 − x si x > 1?", "Continua en 1 (los dos valen 1); derivadas laterales 2 y −1: no derivable."],
@@ -265,7 +265,7 @@ export function Rf94Exponencial() {
       check={(s) => checkExpMax(s.x)}
       theory={[
         {
-          eyebrow: "Explicar · exponenciales",
+          eyebrow: "Explicar; exponenciales",
           title: "Combinar potencias con eˣ",
           say: "eˣ > 0 siempre, y la exponencial gana a cualquier potencia: lím x→+∞ xᵏ·e^(−x) = 0.",
           doubt: ["¿x²·e^(−x)?", "Positiva, tiende a 0 en +∞: asíntota y = 0 por la derecha."],
@@ -277,7 +277,7 @@ export function Rf94Exponencial() {
           ),
         },
         {
-          eyebrow: "Explicar · derivada",
+          eyebrow: "Explicar; derivada",
           title: "La derivada con eˣ",
           say: "Derivando el producto: f′ = (2x − x²)e^(−x) = x(2 − x)e^(−x). Como e^(−x) > 0, el signo lo dan x y 2 − x.",
           doubt: ["¿Extremos?", "Mínimo en 0 y máximo en 2, con f(2) = 4/e² ≈ 0,54."],
@@ -285,7 +285,7 @@ export function Rf94Exponencial() {
           draw: () => <Graph label="f′ = x(2 − x)e^(−x)" x0={-1} x1={8} y0={-1} y1={0.6} fns={[{ f: d94, color: C.secant }]} />,
         },
         {
-          eyebrow: "Explicar · logaritmos",
+          eyebrow: "Explicar; logaritmos",
           title: "Con logaritmos",
           say: "Con ln x el dominio es x > 0, y ln x crece más despacio que cualquier potencia. ln x / x tiene un máximo en x = e.",
           doubt: ["¿Valor del máximo?", "f(e) = 1/e ≈ 0,37."],
@@ -341,7 +341,7 @@ export function Rf95Trigonometricas() {
       check={(s) => checkSeno(s.a, s.b)}
       theory={[
         {
-          eyebrow: "Explicar · periodo",
+          eyebrow: "Explicar; periodo",
           title: "Basta un periodo",
           say: "Una función trigonométrica se estudia en un periodo y se repite. Los extremos salen de f′ = 0 dentro de ese periodo.",
           doubt: ["¿sen x + cos x?", "Periodo 2π."],
@@ -349,7 +349,7 @@ export function Rf95Trigonometricas() {
           draw: () => <Graph label="sen x + cos x" x0={0} x1={7} y0={-2} y1={2} fns={[{ f: (x) => Math.sin(x) + Math.cos(x) }]} />,
         },
         {
-          eyebrow: "Explicar · extremos",
+          eyebrow: "Explicar; extremos",
           title: "Un máximo",
           say: "f′ = cos x − sen x = 0 en x = π/4: f(π/4) = √2/2 + √2/2 = √2 ≈ 1,41.",
           doubt: ["¿Y el mínimo?", "En 5π/4: −√2."],
@@ -361,7 +361,7 @@ export function Rf95Trigonometricas() {
           ),
         },
         {
-          eyebrow: "Explicar · amplitud",
+          eyebrow: "Explicar; amplitud",
           title: "Amplitud y periodo",
           say: "A·sen(bx) oscila entre −A y A (amplitud |A|) con periodo 2π/b.",
           doubt: ["¿3 sen x?", "Amplitud 3, periodo 2π."],
@@ -410,7 +410,7 @@ export function Rf96Interpretar() {
       check={(s) => checkDesdeDerivada(s.max, s.inf, s.min)}
       theory={[
         {
-          eyebrow: "Explicar · f′",
+          eyebrow: "Explicar; f′",
           title: "Qué dice f′",
           say: "Donde la gráfica de f′ está por encima del eje, f crece; por debajo, decrece. Donde f′ corta al eje cambiando de signo, f tiene un extremo.",
           doubt: ["¿Y si f′ toca el eje sin cruzarlo?", "f no tiene extremo ahí."],
@@ -418,7 +418,7 @@ export function Rf96Interpretar() {
           draw: () => <Graph label="f′ = x² − 2x − 3" x0={-3} x1={5} y0={-5} y1={8} fns={[{ f: d96, color: C.secant }]} />,
         },
         {
-          eyebrow: "Explicar · f″",
+          eyebrow: "Explicar; f″",
           title: "Qué dice la forma de f′",
           say: "Donde f′ crece, f″ > 0 y f es convexa; donde f′ decrece, f es cóncava. Los extremos de f′ son las inflexiones de f.",
           doubt: ["¿f′(a) = 0 y f″(a) = −4?", "Máximo relativo en a."],
@@ -430,7 +430,7 @@ export function Rf96Interpretar() {
           ),
         },
         {
-          eyebrow: "Explicar · criterio",
+          eyebrow: "Explicar; criterio",
           title: "Criterio de la segunda derivada",
           say: "Si f′(a) = 0: con f″(a) < 0 hay un máximo; con f″(a) > 0, un mínimo. Si f″(a) = 0 y f‴(a) ≠ 0, hay inflexión.",
           doubt: ["¿Y si f″(a) = 0?", "Hay que mirar más derivadas o el cambio de signo de f′."],

@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Scale } from "../fq2/movimiento";
 import { plainRelation } from "../format";
+import { BuretaValoracionSketch, TazaCafeSketch } from "./tema7-sketches";
 
 /** Física y Química 1.º Bachillerato · 07 Reacciones químicas · 3. Ácidos, bases y valoraciones. */
 
@@ -44,7 +46,7 @@ function titrationPath(x0: number, y0: number, w: number, h: number) {
   const pts = Array.from({ length: 61 }, (_, i) => {
     const u = i / 60;
     const ph = 7 + 6 * Math.tanh((u - 0.5) * 14);
-    return `${x0 + u * w},${y0 + h - (ph / 14) * h}`;
+    return `${(x0 + u * w).toFixed(1)},${(y0 + h - (ph / 14) * h).toFixed(1)}`;
   });
   return `M${pts.join(" L")}`;
 }
@@ -55,6 +57,7 @@ export default function L28Acidos() {
   const solved = result?.ok === true;
   const v = state.v;
   const ph = phOf(v);
+  const exactPh = Math.abs(ph - TARGET_PH) < 1e-9;
   const level = (v / V_MAX) * 150;
 
   const pages: NotebookPage[] = [
@@ -85,12 +88,12 @@ export default function L28Acidos() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-28" title="Ácidos, bases y valoraciones" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-28" title="Ácidos, bases y valoraciones" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · protones y pH">Fuertes y débiles</PageHeading>
+              <PageHeading eyebrow="Explicar; protones y pH">Fuertes y débiles</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -107,27 +110,40 @@ export default function L28Acidos() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Escala de pH con un ácido fuerte y uno débil">
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <rect x={32} y={24} width={220} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={142} y={39} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      Escala de pH (indicador universal)
+                    </text>
+                    <TazaCafeSketch x={418} y={50} w={44} />
+
                     {PH_COLORS.map((c, i) => (
-                      <rect key={c} x={30 + i * 30} y={150} width={30} height={30} fill={c} opacity={0.75} />
+                      <rect key={c} x={44 + i * 28} y={144} width={28} height={30} fill={c} opacity={0.82} />
                     ))}
-                    {[0, 7, 14].map((t) => (
-                      <text key={t} x={30 + t * 30} y={200} textAnchor="middle" fontSize={11} fill={C.muted}>
-                        {t}
+                    {[
+                      { p: 0, label: "0 ácido" },
+                      { p: 7, label: "7 neutro" },
+                      { p: 14, label: "14 básico" },
+                    ].map((t) => (
+                      <text key={t.p} x={44 + t.p * 28} y={194} textAnchor={t.p === 0 ? "start" : t.p === 14 ? "end" : "middle"} fontSize={11} fontWeight={600} fill={C.muted}>
+                        {t.label}
                       </text>
                     ))}
                     {beat >= 1 && (
                       <g>
-                        <line x1={60} x2={60} y1={110} y2={150} stroke={C.ink} strokeWidth={2} />
-                        <text x={60} y={102} textAnchor="middle" fontSize={12} fill={C.ink}>
-                          HCl · 1
+                        <line x1={72} x2={72} y1={110} y2={144} stroke={C.ink} strokeWidth={2} />
+                        <rect x={38} y={84} width={76} height={24} rx={8} fill="#fffef7" stroke={C.ink} />
+                        <text x={76} y={100} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
+                          HCl · pH 1
                         </text>
                       </g>
                     )}
                     {beat >= 2 && (
                       <g>
-                        <line x1={30 + 2.9 * 30} x2={30 + 2.9 * 30} y1={190} y2={236} stroke={C.ink} strokeWidth={2} />
-                        <text x={30 + 2.9 * 30} y={252} textAnchor="middle" fontSize={12} fill={C.ink}>
-                          CH₃COOH · ≈ 2,9
+                        <line x1={44 + 2.9 * 28} x2={44 + 2.9 * 28} y1={180} y2={230} stroke={C.ink} strokeWidth={2} />
+                        <rect x={54} y={230} width={154} height={26} rx={9} fill="#fffef7" stroke={C.ink} />
+                        <text x={131} y={247} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
+                          {hsub("CH₃COOH · ≈ 2,9")}
                         </text>
                       </g>
                     )}
@@ -139,7 +155,7 @@ export default function L28Acidos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el punto de equivalencia">Valoraciones</PageHeading>
+              <PageHeading eyebrow="Explicar; el punto de equivalencia">Valoraciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -152,19 +168,24 @@ export default function L28Acidos() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Curva de valoración de un ácido fuerte con una base fuerte">
-                    <line x1={60} y1={40} x2={60} y2={260} stroke={C.muted} />
-                    <line x1={60} y1={260} x2={440} y2={260} stroke={C.muted} />
-                    <text x={50} y={44} textAnchor="end" fontSize={11} fill={C.muted}>
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <BuretaValoracionSketch x={418} y={62} w={48} />
+                    <rect x={54} y={38} width={352} height={232} rx={10} fill="#fffef7" stroke="#d9d0be" />
+                    <line x1={74} y1={52} x2={74} y2={256} stroke={C.muted} />
+                    <line x1={74} y1={256} x2={394} y2={256} stroke={C.muted} />
+                    <text x={68} y={56} textAnchor="end" fontSize={10.5} fontWeight={600} fill={C.muted}>
                       pH 14
                     </text>
-                    <text x={440} y={282} textAnchor="end" fontSize={11} fill={C.muted}>
-                      volumen de base
+                    <text x={394} y={288} textAnchor="end" fontSize={11} fontWeight={600} fill={C.muted}>
+                      volumen de base añadido
                     </text>
-                    <path d={titrationPath(60, 40, 380, 220)} fill="none" stroke={C.curve} strokeWidth={2} />
+                    <path d={titrationPath(74, 52, 320, 204)} fill="none" stroke={C.curve} strokeWidth={2.4} />
                     {beat >= 1 && (
                       <g>
-                        <circle cx={250} cy={150} r={6} fill={C.derivative} />
-                        <text x={262} y={146} fontSize={12} fill={C.derivative}>
+                        <line x1={74} x2={394} y1={154} y2={154} stroke="#d9d0be" strokeDasharray="4 3" />
+                        <circle cx={234} cy={154} r={6} fill={C.derivative} stroke="#fffef7" strokeWidth={1.5} />
+                        <rect x={246} y={136} width={144} height={24} rx={8} fill="#fffef7" stroke={C.derivative} />
+                        <text x={318} y={152} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.derivative}>
                           equivalencia · pH 7
                         </text>
                       </g>
@@ -176,35 +197,59 @@ export default function L28Acidos() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Diluye hasta pH 2</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Diluye hasta pH 2</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">En el matraz hay 10 mL de HCl 0,1 M. ¿Hasta qué volumen hay que diluirlo con agua para que el pH sea 2?</p>
                 <p className="nb-caption">Arrastra el punto de la escala de volumen. El color del indicador universal y el pH cambian al diluir.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: volumen de dilución para que el pH sea 2">
-                  <path d="M90,40 L90,200 Q90,210 100,210 L190,210 Q200,210 200,200 L200,40" fill="none" stroke={C.ink} strokeWidth={2} />
-                  <rect x={92} y={208 - level} width={106} height={level} fill={phColor(ph)} opacity={0.55} />
-                  <text x={145} y={232} textAnchor="middle" fontSize={12} fill={C.muted}>
+                  <rect x={14} y={10} width={196} height={242} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.3} />
+                  <path d="M58,42 L58,198 Q58,208 68,208 L156,208 Q166,208 166,198 L166,42" fill="#fffef7" stroke={C.ink} strokeWidth={2} />
+                  <rect x={60} y={206 - level} width={104} height={level} fill={phColor(ph)} opacity={0.62} />
+                  {[50, 100, 150, 200].map((m) => (
+                    <line key={m} x1={154} x2={164} y1={206 - (m / V_MAX) * 150} y2={206 - (m / V_MAX) * 150} stroke={C.muted} />
+                  ))}
+                  <rect x={58} y={218} width={108} height={24} rx={8} fill="#fffef7" stroke="#d9d0be" />
+                  <text x={112} y={234} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.ink}>
                     {`${v} mL`}
                   </text>
-                  <text x={330} y={90} textAnchor="middle" fontSize={13} fill={C.ink}>
-                    n(H₃O⁺) = 0,001 mol
+
+                  <rect x={218} y={10} width={248} height={242} rx={12} fill="#faf6ec" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.5} />
+                  <text x={232} y={30} fontSize={11} fontWeight={600} fill={C.muted}>
+                    Indicador y pH-metro
                   </text>
-                  <text x={330} y={120} textAnchor="middle" fontSize={13} fill={C.ink}>
-                    {`[H₃O⁺] ${plainRelation(hydronium(v), 4)} mol/L`}
+                  {[0, 1, 2, 3, 4].map((step) => (
+                    <rect key={step} x={232 + step * 44} y={38} width={44} height={14} fill={PH_COLORS[step]} opacity={0.85} />
+                  ))}
+                  <line x1={232 + Math.min(5, ph) * 44} x2={232 + Math.min(5, ph) * 44} y1={34} y2={56} stroke={C.ink} strokeWidth={2.5} />
+
+                  {[
+                    { y: 68, label: "Moles conservados", val: "n(H₃O⁺) = 0,001 mol", col: C.ink },
+                    { y: 118, label: "Concentración actual", val: `[H₃O⁺] ${plainRelation(hydronium(v), 4)} mol/L`, col: C.secant },
+                    { y: 168, label: "pH = −log [H₃O⁺]", val: `pH ${plainRelation(ph, 2)}`, col: solved ? C.tangent : C.derivative },
+                  ].map((row) => (
+                    <g key={row.label}>
+                      <rect x={230} y={row.y} width={224} height={42} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                      <text x={242} y={row.y + 16} fontSize={10.5} fill={C.muted}>
+                        {row.label}
+                      </text>
+                      <text x={242} y={row.y + 34} fontSize={13} fontWeight={700} fill={row.col}>
+                        {hsub(row.val)}
+                      </text>
+                    </g>
+                  ))}
+
+                  <text x={342} y={234} textAnchor="middle" fontSize={11} fontWeight={600} fill={exactPh ? C.tangent : C.muted}>
+                    {exactPh ? "pH = 2,00 exacto ✓" : "objetivo: pH = 2"}
                   </text>
-                  <text x={330} y={160} textAnchor="middle" fontSize={18} fill={solved ? C.tangent : C.derivative}>
-                    {`pH ${plainRelation(ph, 2)}`}
-                  </text>
-                  <Scale x0={150} y={280} width={228} min={V_MIN} max={V_MAX} step={V_STEP} value={v} label="volumen" unit="mL" color={C.point} onChange={(x) => setState((s) => (s.v === x ? s : { v: x, checked: false }))} />
+
+                  <Scale x0={150} y={288} width={228} min={V_MIN} max={V_MAX} step={V_STEP} value={v} label="volumen" unit="mL" color={C.point} onChange={(x) => setState((s) => (s.v === x ? s : { v: x, checked: false }))} />
                 </svg>
               </div>
             </div>

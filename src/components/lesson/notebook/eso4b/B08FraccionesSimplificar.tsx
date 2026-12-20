@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -64,7 +64,7 @@ export default function B08FraccionesSimplificar() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fracciones algebraicas">Cociente de polinomios</PageHeading>
+              <PageHeading eyebrow="Explicar; fracciones algebraicas">Cociente de polinomios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Simplificar 15x² / [5x²(x − 3)].</p>
@@ -105,7 +105,7 @@ export default function B08FraccionesSimplificar() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · factorizar antes">Primero, factorizar</PageHeading>
+              <PageHeading eyebrow="Explicar; factorizar antes">Primero, factorizar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x² − 4) / (x² − 2x)</p>
@@ -144,7 +144,7 @@ export default function B08FraccionesSimplificar() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el dominio">Lo que se pierde al simplificar</PageHeading>
+              <PageHeading eyebrow="Explicar; el dominio">Lo que se pierde al simplificar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x² − 1) / (x − 1) = x + 1, pero no en todos los puntos.</p>
@@ -175,16 +175,14 @@ export default function B08FraccionesSimplificar() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Encuentra el agujero</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Encuentra el agujero</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   (x² − 4)/(x² − 2x) se simplifica a (x + 2)/x, la curva dibujada. Arrastra el <strong>punto vacío</strong> por la curva hasta el punto que le falta a la fracción original.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,14 +1,12 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Battery, Lamp, Wire } from "../fq3/circuito";
-import { Card, Link } from "./piezas";
-import { Dot, Switch } from "./circuitos";
+import { Badge, CadBackdrop, ForceArrow, TPAL, TecDefs, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { CurrentFlow, Dot, Switch, TechBattery, TechLamp } from "./circuitos";
 
 /** Tecnología 1.º ESO · 06 Iniciación a la electricidad · 6. Montaje de circuitos sencillos. */
 
@@ -63,17 +61,311 @@ export function checkBoard(wires: readonly boolean[]) {
 const onKey = (fn: () => void) => (e: KeyboardEvent) => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
+    e.stopPropagation();
     fn();
   }
 };
 
-export default function L43Montaje() {
-  const [state, setState] = useNotebookState("tec1-43", INITIAL, validate);
+function L43Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const t = useLiveClock(true, 1.4);
+
+  if (page === 0) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; diseñar, montar, comprobar">Del esquema al montaje</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Primero, el esquema: qué componentes hacen falta y cómo se unen.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Después, el montaje: se empieza por la pila y se deja el interruptor abierto hasta el final.</p>
+            </Reveal>
+            <Reveal at={2} beat={beat}>
+              <p>Por último, la prueba: se cierra el interruptor. Si no funciona, se revisa conexión por conexión.</p>
+              <Note tone="blue">Pelacables, destornillador, cinta aislante y una placa de montaje bastan para casi todo.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tres fases: esquema, montaje y prueba">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="MÉTODO DE TALLER · TRES FASES" />
+
+              {/* Fase 1: Esquema */}
+              <rect x={30} y={42} width={420} height={74} rx={8} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+              <rect x={48} y={54} width={78} height={50} rx={5} fill={TPAL.blueprintSoft} stroke={TPAL.blueprint} />
+              <rect x={62} y={64} width={50} height={30} fill="none" stroke={TPAL.blueprintDark} strokeWidth={1.8} />
+              <circle cx={112} cy={79} r={4} fill="#ffffff" stroke={TPAL.blueprintDark} strokeWidth={1.5} />
+              <Badge x={200} y={68} text="1. esquema" tone="blue" w={106} />
+              <text x={324} y={82} textAnchor="middle" fontSize={11} fill={TPAL.muted}>
+                qué piezas y cómo se unen
+              </text>
+
+              {/* Fase 2: Montaje */}
+              {beat >= 1 && (
+                <g>
+                  <ForceArrow x1={240} y1={116} x2={240} y2={134} color={TPAL.steelStroke} width={2} />
+                  <rect x={30} y={134} width={420} height={74} rx={8} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.3} />
+                  <rect x={48} y={146} width={78} height={50} rx={5} fill={TPAL.accentSoft} stroke={TPAL.accent} />
+                  <Switch x={87} y={171} closed={false} color={TPAL.accent} />
+                  <Badge x={200} y={160} text="2. montaje" tone="accent" w={106} />
+                  <text x={326} y={176} textAnchor="middle" fontSize={11} fill={TPAL.muted}>
+                    desde la pila, interruptor abierto
+                  </text>
+                </g>
+              )}
+
+              {/* Fase 3: Prueba */}
+              {beat >= 2 && (
+                <g>
+                  <ForceArrow x1={240} y1={208} x2={240} y2={226} color={TPAL.steelStroke} width={2} />
+                  <rect x={30} y={226} width={420} height={74} rx={8} fill="#ffffff" stroke={TPAL.ok} strokeWidth={1.3} />
+                  <rect x={48} y={238} width={78} height={50} rx={5} fill={TPAL.okSoft} stroke={TPAL.ok} />
+                  <TechLamp x={87} y={263} glow={0.9} />
+                  <Badge x={200} y={252} text="3. prueba" tone="ok" w={106} />
+                  <text x={326} y={268} textAnchor="middle" fontSize={11} fill={TPAL.muted}>
+                    cerrar y revisar si falla
+                  </text>
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const heatJitter = Math.sin(t * 5) * 2.5;
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; falta camino o sobra camino">Abierto o en cortocircuito</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Circuito abierto: el camino está cortado (un cable suelto, el interruptor abierto). No pasa corriente y nada funciona.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Cortocircuito: un cable une los dos polos sin pasar por ningún receptor. La corriente se dispara, el cable se calienta y la lámpara se apaga.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Circuito abierto por un cable suelto y circuito en cortocircuito">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="AVERÍAS TÍPICAS · ABIERTO VS CORTOCIRCUITO" />
+
+              {/* Circuito abierto */}
+              <rect x={22} y={44} width={210} height={248} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <CurrentFlow
+                points={[
+                  [58, 154],
+                  [58, 86],
+                  [146, 86],
+                ]}
+                active={false}
+              />
+              <CurrentFlow
+                points={[
+                  [172, 74],
+                  [206, 86],
+                  [206, 141],
+                ]}
+                active={false}
+              />
+              <CurrentFlow
+                points={[
+                  [206, 167],
+                  [206, 220],
+                  [58, 220],
+                  [58, 154],
+                ]}
+                active={false}
+              />
+              <Dot x={146} y={86} color={TPAL.warn} />
+              <Dot x={172} y={74} color={TPAL.warn} />
+              <TechBattery x={58} y={154} />
+              <TechLamp x={206} y={154} glow={0} />
+              <Badge x={127} y={258} text="abierto: cable suelto" tone="neutral" w={144} />
+
+              {/* Cortocircuito */}
+              {beat >= 1 && (
+                <g>
+                  <rect x={248} y={44} width={210} height={248} rx={8} fill="#ffffff" stroke={TPAL.warn} strokeWidth={1.3} />
+                  <CurrentFlow
+                    points={[
+                      [284, 154],
+                      [284, 86],
+                      [434, 86],
+                      [434, 141],
+                    ]}
+                    active={false}
+                    color={TPAL.muted}
+                  />
+                  <CurrentFlow
+                    points={[
+                      [434, 167],
+                      [434, 220],
+                      [284, 220],
+                      [284, 154],
+                    ]}
+                    active={false}
+                    color={TPAL.muted}
+                  />
+                  {/* Bucle de cortocircuito activo y caliente */}
+                  <CurrentFlow
+                    points={[
+                      [284, 154],
+                      [284, 114],
+                      [366, 114],
+                      [366, 194],
+                      [284, 194],
+                      [284, 154],
+                    ]}
+                    active
+                    short
+                    phase={t}
+                    width={3}
+                  />
+                  {[316, 336, 356].map((hx, idx) => (
+                    <path
+                      key={hx}
+                      d={`M${hx},108 Q${q(hx + heatJitter * (idx % 2 ? 1 : -1))},98 ${hx},88`}
+                      fill="none"
+                      stroke={TPAL.warn}
+                      strokeWidth={1.6}
+                      strokeLinecap="round"
+                    />
+                  ))}
+                  <TechBattery x={284} y={154} />
+                  <TechLamp x={434} y={154} glow={0} />
+                  <Badge x={353} y={258} text="cortocircuito: cable caliente" tone="warn" w={172} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkBoard(state.wires) : null;
   const solved = result?.ok === true;
   const now = simulate(state.wires, state.closed);
   const toggleWire = (k: number) => setState((s) => ({ ...s, wires: s.wires.map((w, i) => (i === k ? !w : w)), checked: false }));
   const toggleSwitch = () => setState((s) => ({ ...s, closed: !s.closed }));
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Conecta los bornes</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Tienes una pila, un interruptor y una lámpara. Elige qué cables poner para que la lámpara luzca solo con el interruptor cerrado y sin ningún cortocircuito.</p>
+          <p className="nb-caption">Pulsa un cable para ponerlo o quitarlo. Pulsa el interruptor para abrirlo o cerrarlo.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: cables entre los bornes de una pila, un interruptor y una lámpara">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="PLACA DE MONTAJE · BORNES Y CABLEADO" />
+
+            <rect x={20} y={38} width={440} height={264} rx={8} fill="#ffffff" stroke={now.short ? TPAL.warn : TPAL.panelBorder} />
+
+            {/* Cables posibles clicables */}
+            {WIRES.map((w, k) => {
+              const on = state.wires[k];
+              const color = on ? (now.short ? TPAL.warn : solved ? TPAL.ok : TPAL.blueprintDark) : TPAL.steelMid;
+              const pts = w.points.map(([x, y]) => `${x},${y}`).join(" ");
+              const showFlow = on && (now.lit || now.short);
+              return (
+                <g
+                  key={w.name}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`cable ${w.name}: ${on ? "puesto" : "quitado"}`}
+                  data-notebook-interactive="true"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleWire(k);
+                  }}
+                  onKeyDown={onKey(() => toggleWire(k))}
+                  style={{ cursor: "pointer" }}
+                >
+                  <polyline points={pts} fill="none" stroke="transparent" strokeWidth={16} />
+                  {on ? (
+                    <CurrentFlow points={w.points} active={showFlow} short={now.short} phase={t} color={color} width={2.6} />
+                  ) : (
+                    <polyline points={pts} fill="none" stroke={TPAL.steelMid} strokeWidth={1.6} strokeDasharray="5 4" />
+                  )}
+                </g>
+              );
+            })}
+
+            {/* Pila y bornes + / − */}
+            <line x1={80} x2={80} y1={128} y2={154} stroke={TPAL.ink} strokeWidth={2} />
+            <line x1={80} x2={80} y1={186} y2={212} stroke={TPAL.ink} strokeWidth={2} />
+            <TechBattery x={80} y={170} />
+            <Dot x={80} y={128} color={TPAL.warn} />
+            <Dot x={80} y={212} color={TPAL.blueprint} />
+            <text x={96} y={124} fontSize={12} fontWeight={700} fill={TPAL.warn}>
+              +
+            </text>
+            <text x={96} y={226} fontSize={12} fontWeight={700} fill={TPAL.blueprint}>
+              −
+            </text>
+
+            {/* Interruptor */}
+            <g
+              role="button"
+              tabIndex={0}
+              aria-label={`interruptor: ${state.closed ? "cerrado" : "abierto"}`}
+              data-notebook-interactive="true"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleSwitch();
+              }}
+              onKeyDown={onKey(toggleSwitch)}
+              style={{ cursor: "pointer" }}
+            >
+              <rect x={210} y={42} width={60} height={42} rx={6} fill={TPAL.panel} stroke={TPAL.blueprint} strokeDasharray="3 3" />
+              <line x1={216} x2={226} y1={70} y2={70} stroke={TPAL.ink} strokeWidth={2} />
+              <line x1={254} x2={264} y1={70} y2={70} stroke={TPAL.ink} strokeWidth={2} />
+              <Switch x={240} y={70} closed={state.closed} />
+              <Dot x={216} y={70} />
+              <Dot x={264} y={70} />
+            </g>
+
+            {/* Lámpara */}
+            <line x1={400} x2={400} y1={132} y2={157} stroke={TPAL.ink} strokeWidth={2} />
+            <line x1={400} x2={400} y1={183} y2={208} stroke={TPAL.ink} strokeWidth={2} />
+            <TechLamp x={400} y={170} glow={now.lit ? 0.92 : 0} />
+            <Dot x={400} y={132} />
+            <Dot x={400} y={208} />
+
+            {now.short && <Badge x={240} y={288} text="¡cortocircuito!" tone="warn" w={140} />}
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L43Montaje() {
+  const [state, setState] = useNotebookState("tec1-43", INITIAL, validate);
+  const solved = state.checked && checkBoard(state.wires).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -103,137 +395,8 @@ export default function L43Montaje() {
   ];
 
   return (
-    <Notebook lessonId="tec1-43" title="Montaje de circuitos sencillos" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · diseñar, montar, comprobar">Del esquema al montaje</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Primero, el esquema: qué componentes hacen falta y cómo se unen.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Después, el montaje: se empieza por la pila y se deja el interruptor abierto hasta el final.</p>
-                  </Reveal>
-                  <Reveal at={2} beat={beat}>
-                    <p>Por último, la prueba: se cierra el interruptor. Si no funciona, se revisa conexión por conexión.</p>
-                    <Note tone="blue">Pelacables, destornillador, cinta aislante y una placa de montaje bastan para casi todo.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tres fases: esquema, montaje y prueba">
-                    <Card x={240} y={60} w={240} h={50} label="esquema" sub="qué piezas y cómo se unen" color={C.curve} />
-                    {beat >= 1 && <Link x1={240} y1={88} x2={240} y2={128} />}
-                    {beat >= 1 && <Card x={240} y={158} w={240} h={50} label="montaje" sub="desde la pila, interruptor abierto" color={C.secant} />}
-                    {beat >= 2 && <Link x1={240} y1={186} x2={240} y2={226} />}
-                    {beat >= 2 && <Card x={240} y={256} w={240} h={50} label="prueba" sub="cerrar y revisar si falla" color={C.tangent} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · falta camino o sobra camino">Abierto o en cortocircuito</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Circuito abierto: el camino está cortado (un cable suelto, el interruptor abierto). No pasa corriente y nada funciona.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Cortocircuito: un cable une los dos polos sin pasar por ningún receptor. La corriente se dispara, el cable se calienta y la lámpara se apaga.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Circuito abierto por un cable suelto y circuito en cortocircuito">
-                    <Wire points={[[60, 150], [60, 80], [150, 80]]} />
-                    <Wire points={[[170, 74], [210, 80], [210, 137]]} />
-                    <Wire points={[[210, 163], [210, 220], [60, 220], [60, 150]]} />
-                    <Battery x={60} y={150} />
-                    <Lamp x={210} y={150} />
-                    <text x={135} y={262} textAnchor="middle" fontSize={12} fill={C.muted}>
-                      abierto: cable suelto
-                    </text>
-                    {beat >= 1 && <Wire points={[[290, 150], [290, 80], [440, 80], [440, 137]]} />}
-                    {beat >= 1 && <Wire points={[[440, 163], [440, 220], [290, 220], [290, 150]]} />}
-                    {beat >= 1 && <Wire points={[[290, 110], [370, 110], [370, 190], [290, 190]]} color={C.derivative} />}
-                    {beat >= 1 && <Battery x={290} y={150} />}
-                    {beat >= 1 && <Lamp x={440} y={150} />}
-                    {beat >= 1 && (
-                      <text x={365} y={262} textAnchor="middle" fontSize={12} fill={C.derivative}>
-                        cortocircuito: cable caliente
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Conecta los bornes</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Tienes una pila, un interruptor y una lámpara. Elige qué cables poner para que la lámpara luzca solo con el interruptor cerrado y sin ningún cortocircuito.</p>
-                <p className="nb-caption">Pulsa un cable para ponerlo o quitarlo. Pulsa el interruptor para abrirlo o cerrarlo.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: cables entre los bornes de una pila, un interruptor y una lámpara">
-                  {WIRES.map((w, k) => {
-                    const on = state.wires[k];
-                    const color = on ? (now.short ? C.derivative : solved ? C.tangent : C.ink) : `${C.muted}88`;
-                    const pts = w.points.map(([x, y]) => `${x},${y}`).join(" ");
-                    return (
-                      <g key={w.name} role="button" tabIndex={0} aria-label={`cable ${w.name}: ${on ? "puesto" : "quitado"}`} onClick={() => toggleWire(k)} onKeyDown={onKey(() => toggleWire(k))} style={{ cursor: "pointer" }}>
-                        <polyline points={pts} fill="none" stroke="transparent" strokeWidth={14} />
-                        <polyline points={pts} fill="none" stroke={color} strokeWidth={on ? 2.4 : 1.6} strokeDasharray={on ? undefined : "5 4"} />
-                      </g>
-                    );
-                  })}
-                  <line x1={80} x2={80} y1={128} y2={154} stroke={C.ink} strokeWidth={2} />
-                  <line x1={80} x2={80} y1={186} y2={212} stroke={C.ink} strokeWidth={2} />
-                  <Battery x={80} y={170} />
-                  <Dot x={80} y={128} />
-                  <Dot x={80} y={212} />
-                  <text x={96} y={124} fontSize={12} fill={C.ink}>
-                    +
-                  </text>
-                  <text x={96} y={226} fontSize={12} fill={C.ink}>
-                    −
-                  </text>
-                  <g role="button" tabIndex={0} aria-label={`interruptor: ${state.closed ? "cerrado" : "abierto"}`} onClick={toggleSwitch} onKeyDown={onKey(toggleSwitch)} style={{ cursor: "pointer" }}>
-                    <rect x={212} y={44} width={56} height={36} fill="transparent" />
-                    <line x1={216} x2={226} y1={70} y2={70} stroke={C.ink} strokeWidth={2} />
-                    <line x1={254} x2={264} y1={70} y2={70} stroke={C.ink} strokeWidth={2} />
-                    <Switch x={240} y={70} closed={state.closed} />
-                    <Dot x={216} y={70} />
-                    <Dot x={264} y={70} />
-                  </g>
-                  <line x1={400} x2={400} y1={132} y2={157} stroke={C.ink} strokeWidth={2} />
-                  <line x1={400} x2={400} y1={183} y2={208} stroke={C.ink} strokeWidth={2} />
-                  <Lamp x={400} y={170} glow={now.lit ? 0.9 : 0} />
-                  <Dot x={400} y={132} />
-                  <Dot x={400} y={208} />
-                  {now.short && (
-                    <text x={240} y={300} textAnchor="middle" fontSize={12} fill={C.derivative}>
-                      ¡cortocircuito!
-                    </text>
-                  )}
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-43" title="Montaje de circuitos sencillos" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L43Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

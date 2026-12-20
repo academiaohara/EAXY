@@ -7,7 +7,7 @@ import type { ExerciseDoubts } from "../doubts";
 export const DUDAS_E1B_ALGEBRA_GAUSS: ExerciseDoubts = {
   id: "e1b-algebra-gauss",
   setId: "e1b-algebra",
-  index: 3,
+  index: 4,
   course: "1.º de Bachillerato",
   sections: [
     {

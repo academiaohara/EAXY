@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -149,7 +149,7 @@ export default function A71LinealTrozos() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · leer la llave">Un tramo para cada intervalo</PageHeading>
+              <PageHeading eyebrow="Explicar; leer la llave">Un tramo para cada intervalo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Cada condición de <strong>x</strong> elige una expresión distinta:</p>
@@ -203,7 +203,7 @@ export default function A71LinealTrozos() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · extremos y saltos">¿Empalman o hay salto?</PageHeading>
+              <PageHeading eyebrow="Explicar; extremos y saltos">¿Empalman o hay salto?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Analizamos qué ocurre en el corte <strong>x = 0</strong>:</p>
@@ -263,7 +263,7 @@ export default function A71LinealTrozos() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · lectura de izquierda a derecha">De la gráfica a la fórmula</PageHeading>
+              <PageHeading eyebrow="Explicar; lectura de izquierda a derecha">De la gráfica a la fórmula</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Para escribir la fórmula de una gráfica a trozos se recorre de izquierda a derecha:</p>
@@ -321,7 +321,7 @@ export default function A71LinealTrozos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Construye la función a trozos
             </PageHeading>
             <div className="nb-columns">
@@ -334,9 +334,7 @@ export default function A71LinealTrozos() {
                   Tramo actual en [0, 3): <strong>y = {plainMiddleSegment(state.yB, state.yC)}</strong>.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

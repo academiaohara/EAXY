@@ -1,18 +1,20 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { arrowHeadPath, C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Rail } from "./atomo";
+import { MOL, ReactionBench, type Species } from "../interactivos/Reaccion";
 
 /** Física y Química 2.º ESO · 05 Cambios físicos y químicos · 3. Conservación de la masa y ajuste de ecuaciones. */
 
 /** Reto: ajustar a N₂ + b H₂ → c NH₃. */
 type State = { a: number; b: number; c: number; checked: boolean };
 const INITIAL: State = { a: 1, b: 1, c: 1, checked: false };
-const k = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= 6 ? v : 1);
+const MAX_MOLECULES = 6;
+const k = (v: unknown) => (typeof v === "number" && Number.isInteger(v) && v >= 0 && v <= MAX_MOLECULES ? v : 1);
 const validate = (raw: unknown): State => {
   const s = (raw ?? {}) as Partial<State>;
   return { a: k(s.a), b: k(s.b), c: k(s.c), checked: s.checked === true };
@@ -32,32 +34,16 @@ export function checkBalance(a: number, b: number, c: number) {
   return { ok: true, message: "Conseguido: N₂ + 3 H₂ → 2 NH₃. Dos átomos de N y seis de H a cada lado." };
 }
 
-function Tally({ x, n, h, label }: { x: number; n: number; h: number; label: string }) {
-  return (
-    <g>
-      {Array.from({ length: n }, (_, i) => (
-        <circle key={`n${i}`} cx={x + (i % 6) * 18} cy={70 + Math.floor(i / 6) * 18} r={7} fill={C.curve} />
-      ))}
-      {Array.from({ length: h }, (_, i) => (
-        <circle key={`h${i}`} cx={x + (i % 6) * 18} cy={130 + Math.floor(i / 6) * 18} r={6} fill="#fffef7" stroke={C.ink} />
-      ))}
-      <text x={x + 45} y={50} textAnchor="middle" fontSize={13} fill={C.muted}>
-        {label}
-      </text>
-      <text x={x - 12} y={74} textAnchor="end" fontSize={12} fill={C.curve}>
-        {n}
-      </text>
-      <text x={x - 12} y={134} textAnchor="end" fontSize={12} fill={C.ink}>
-        {h}
-      </text>
-    </g>
-  );
-}
+const AMMONIA: Species[] = [
+  { key: "a", side: "R", label: "N₂", mol: MOL.N2 },
+  { key: "b", side: "R", label: "H₂", mol: MOL.H2 },
+  { key: "c", side: "P", label: "NH₃", mol: MOL.NH3 },
+];
 
 export default function L23Ajuste() {
   const [state, setState] = useNotebookState("fq2-23", INITIAL, validate);
   const result = state.checked ? checkBalance(state.a, state.b, state.c) : null;
-  const t = tally(state.a, state.b, state.c);
+  const counts = { a: state.a, b: state.b, c: state.c };
   const co = (v: number) => (v === 1 ? "" : `${v}\\,`);
 
   const pages: NotebookPage[] = [
@@ -88,16 +74,16 @@ export default function L23Ajuste() {
   ];
 
   return (
-    <Notebook lessonId="fq2-23" title="Conservación de la masa y ajuste de ecuaciones" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-23" title="Conservación de la masa y ajuste de ecuaciones" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la ley de Lavoisier">La masa se conserva</PageHeading>
+              <PageHeading eyebrow="Explicar; la ley de Lavoisier">La masa se conserva</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
-                    <p>En un recipiente cerrado reaccionan 4 g de hidrógeno con 32 g de oxígeno. La balanza marca 36 g.</p>
+                    <p>La balanza se ha puesto a cero con el matraz vacío. Dentro reaccionan 4 g de hidrógeno y 32 g de oxígeno. El matraz está cerrado.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
                     <p>Después se ha formado agua y la balanza sigue marcando 36 g: <strong>la masa de los reactivos es igual a la de los productos</strong>.</p>
@@ -106,20 +92,72 @@ export default function L23Ajuste() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Matraz cerrado sobre una balanza antes y después de reaccionar">
-                    <rect x={140} y={230} width={200} height={40} rx={6} fill="#fffef7" stroke={C.ink} strokeWidth={2} />
-                    <rect x={200} y={240} width={80} height={22} fill={`${C.tangent}33`} stroke={C.tangent} />
-                    <text x={240} y={256} textAnchor="middle" fontSize={14} fill={C.tangent}>
+                    {/* Balanza digital */}
+                    <rect x={150} y={225} width={180} height={8} rx={3} fill="#cbd5e1" stroke={C.ink} strokeWidth={1.3} />
+                    <rect x={126} y={233} width={228} height={46} rx={10} fill="#f8fafc" stroke={C.ink} strokeWidth={2} />
+                    <rect x={196} y={242} width={88} height={28} rx={5} fill={`${C.tangent}22`} stroke={C.tangent} strokeWidth={1.4} />
+                    <text x={240} y={262} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.tangent}>
                       36 g
                     </text>
-                    <path d="M210,110 h60 v20 l40,90 h-140 l40,-90 z" fill="#fffef7" stroke={C.ink} strokeWidth={2} />
-                    <rect x={206} y={100} width={68} height={12} fill={C.ink} />
+
+                    {/* Matraz Erlenmeyer con tapón */}
+                    <path d="M214,88 h52 v28 l44,98 a8,8 0 0,1 -7,11 h-126 a8,8 0 0,1 -7,-11 l44,-98 z" fill="#fffef7" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" />
+                    <path d="M210,74 h60 l-4,16 h-52 z" fill="#475569" stroke={C.ink} strokeWidth={1.5} />
+                    <line x1={222} y1={126} x2={192} y2={194} stroke="#cbd5e1" strokeWidth={2.5} strokeLinecap="round" opacity={0.65} />
+
+                    {/* Rótulo tapón cerrado */}
+                    <line x1={154} x2={200} y1={78} y2={82} stroke={C.muted} strokeWidth={1.2} />
+                    <path d={arrowHeadPath(154, 78, 206, 82, 6.5)} fill={C.muted} />
+                    <text x={148} y={82} textAnchor="end" fontSize={12} fill={C.muted}>
+                      tapón cerrado
+                    </text>
+
                     {beat === 0 ? (
-                      <>
-                        <circle cx={220} cy={190} r={8} fill="#fffef7" stroke={C.ink} />
-                        <circle cx={260} cy={180} r={10} fill={C.derivative} />
-                      </>
+                      <g>
+                        {/* Moléculas de H₂ (azul) y O₂ (rojo) */}
+                        <line x1={212} y1={154} x2={224} y2={154} stroke="#6b5a45" strokeWidth={2.5} />
+                        <circle cx={212} cy={154} r={5.5} fill={C.curve} stroke="#123a7a" />
+                        <circle cx={224} cy={154} r={5.5} fill={C.curve} stroke="#123a7a" />
+                        <line x1={250} y1={194} x2={262} y2={194} stroke="#6b5a45" strokeWidth={2.5} />
+                        <circle cx={250} cy={194} r={5.5} fill={C.curve} stroke="#123a7a" />
+                        <circle cx={262} cy={194} r={5.5} fill={C.curve} stroke="#123a7a" />
+
+                        <line x1={246} y1={164} x2={264} y2={164} stroke="#6b5a45" strokeWidth={3} />
+                        <circle cx={246} cy={164} r={8.5} fill="#d0482f" stroke="#8f2918" />
+                        <circle cx={264} cy={164} r={8.5} fill="#d0482f" stroke="#8f2918" />
+
+                        <text x={324} y={142} fontSize={13} fontWeight={600} fill={C.ink}>
+                          {hsub("4 g H₂ + 32 g O₂")}
+                        </text>
+                        <line x1={320} x2={282} y1={146} y2={160} stroke={C.muted} strokeWidth={1.2} />
+                        <path d={arrowHeadPath(320, 146, 278, 162, 6.5)} fill={C.muted} />
+                        <text x={240} y={302} textAnchor="middle" fontSize={13} fill={C.muted}>
+                          Antes · 4 átomos de H y 2 de O en el modelo
+                        </text>
+                      </g>
                     ) : (
-                      <rect x={182} y={196} width={116} height={22} fill={`${C.curve}55`} />
+                      <g>
+                        {/* Agua formada en el fondo del matraz */}
+                        <path d="M185,186 Q240,191 295,186 L308,221 L172,221 Z" fill={`${C.curve}44`} />
+                        <path d="M185,186 Q240,191 295,186" fill="none" stroke={C.curve} strokeWidth={1.5} />
+                        {[214, 266].map((x) => (
+                          <g key={x} transform={`translate(${x} 208)`}>
+                            <path d="M-13 -10 L0 0 L13 -10" fill="none" stroke={C.ink} strokeWidth={3} />
+                            <circle r={8.5} fill="#d0482f" stroke="#8f2918" />
+                            <circle cx={-13} cy={-10} r={5.5} fill={C.curve} stroke="#123a7a" />
+                            <circle cx={13} cy={-10} r={5.5} fill={C.curve} stroke="#123a7a" />
+                          </g>
+                        ))}
+
+                        <text x={324} y={182} fontSize={13.5} fontWeight={600} fill={C.curve}>
+                          {hsub("36 g de H₂O")}
+                        </text>
+                        <line x1={320} x2={296} y1={182} y2={196} stroke={C.curve} strokeWidth={1.2} />
+                        <path d={arrowHeadPath(320, 182, 291, 198, 6.5)} fill={C.curve} />
+                        <text x={240} y={302} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={C.tangent}>
+                          Después · los mismos 4 H y 2 O forman dos moléculas de agua
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -129,7 +167,7 @@ export default function L23Ajuste() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar átomos">Ajustar una ecuación</PageHeading>
+              <PageHeading eyebrow="Explicar; contar átomos">Ajustar una ecuación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -150,27 +188,68 @@ export default function L23Ajuste() {
                     {(() => {
                       const left = [{ c: 1, h: 4, o: 2 }, { c: 1, h: 4, o: 2 }, { c: 1, h: 4, o: 4 }][beat]!;
                       const right = [{ c: 1, h: 2, o: 3 }, { c: 1, h: 4, o: 4 }, { c: 1, h: 4, o: 4 }][beat]!;
-                      const col = (x: number, v: { c: number; h: number; o: number }, label: string) => (
+                      const eqs = ["CH₄ + O₂ → CO₂ + H₂O", "CH₄ + O₂ → CO₂ + 2 H₂O", "CH₄ + 2 O₂ → CO₂ + 2 H₂O"];
+                      const col = (x: number, v: { c: number; h: number; o: number }, label: string, accent: string) => (
                         <g>
-                          <text x={x + 50} y={40} textAnchor="middle" fontSize={13} fill={C.muted}>
+                          <rect x={x - 16} y={48} width={154} height={206} rx={10} fill="#fffef7" stroke={`${accent}55`} strokeWidth={1.2} />
+                          <text x={x + 61} y={70} textAnchor="middle" fontSize={14} fontWeight={700} fill={accent}>
                             {label}
                           </text>
-                          {(["c", "h", "o"] as const).map((e, r) =>
-                            Array.from({ length: v[e] }, (_, i) => (
-                              <circle key={`${e}${i}`} cx={x + i * 22} cy={80 + r * 60} r={e === "h" ? 7 : 10} fill={e === "c" ? C.ink : e === "o" ? C.derivative : "#fffef7"} stroke={C.ink} />
-                            )),
-                          )}
+                          {(["c", "h", "o"] as const).map((e, r) => {
+                            const rowY = 110 + r * 54;
+                            const fill = e === "c" ? "#1e293b" : e === "o" ? "#d0482f" : C.curve;
+                            const stroke = e === "c" ? "#0f172a" : e === "o" ? "#8f2918" : "#123a7a";
+                            const rad = e === "h" ? 7.5 : 10;
+                            return (
+                              <g key={e}>
+                                {Array.from({ length: v[e] }, (_, i) => {
+                                  const cx = x + 10 + i * 24;
+                                  return (
+                                    <g key={`${e}${i}`}>
+                                      <circle cx={cx} cy={rowY} r={rad} fill={fill} stroke={stroke} strokeWidth={1.1} />
+                                      <circle cx={cx - rad * 0.3} cy={rowY - rad * 0.3} r={rad * 0.28} fill="#ffffff" opacity={0.45} />
+                                    </g>
+                                  );
+                                })}
+                                <text x={x + 122} y={rowY + 5} textAnchor="end" fontSize={14} fontWeight={700} fill={C.ink}>
+                                  {v[e]}
+                                </text>
+                              </g>
+                            );
+                          })}
                         </g>
                       );
                       return (
                         <>
-                          {col(60, left, "reactivos")}
-                          {col(290, right, "productos")}
-                          {["C", "H", "O"].map((t, r) => (
-                            <text key={t} x={30} y={85 + r * 60} fontSize={14} fill={C.muted}>
-                              {t}
-                            </text>
-                          ))}
+                          <text x={240} y={28} textAnchor="middle" fontSize={14.5} fontWeight={700} fill={beat === 2 ? C.tangent : C.ink}>
+                            {hsub(eqs[beat]!)}
+                          </text>
+                          {col(64, left, "Reactivos", C.curve)}
+                          {col(276, right, "Productos", C.derivative)}
+                          {(["C", "H", "O"] as const).map((t, r) => {
+                            const key = t.toLowerCase() as "c" | "h" | "o";
+                            const ok = left[key] === right[key];
+                            const y = 115 + r * 54;
+                            return (
+                              <g key={t}>
+                                <text x={28} y={y} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.muted}>
+                                  {t}
+                                </text>
+                                <circle cx={240} cy={y - 5} r={12} fill={ok ? `${C.tangent}22` : `${C.derivative}22`} stroke={ok ? C.tangent : C.derivative} strokeWidth={1.2} />
+                                <text x={240} y={y} textAnchor="middle" fontSize={15} fontWeight={700} fill={ok ? C.tangent : C.derivative}>
+                                  {ok ? "=" : "≠"}
+                                </text>
+                              </g>
+                            );
+                          })}
+                          {beat === 2 && (
+                            <g>
+                              <rect x={176} y={272} width={128} height={28} rx={8} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.2} />
+                              <text x={240} y={291} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={C.tangent}>
+                                ¡Ajustada! ✓
+                              </text>
+                            </g>
+                          )}
                         </>
                       );
                     })()}
@@ -182,26 +261,26 @@ export default function L23Ajuste() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ajusta el amoniaco</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ajusta el amoniaco</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Ajusta la ecuación: nitrógeno e hidrógeno forman amoniaco.</p>
-                <p className="nb-caption">Arrastra el punto de cada carril para cambiar su coeficiente. Los átomos de cada lado se cuentan solos.</p>
+                <p className="nb-caption">Pulsa «+» para añadir una molécula o pulsa una del dibujo para quitarla. Busca la combinación más pequeña con los mismos átomos a cada lado.</p>
                 <Formula tex={`${co(state.a)}\\mathrm{N_2} + ${co(state.b)}\\mathrm{H_2} \\to ${co(state.c)}\\mathrm{NH_3}`} />
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: ajustar la ecuación del amoniaco">
-                  <Tally x={60} n={t.nL} h={t.hL} label="izquierda" />
-                  <Tally x={290} n={t.nR} h={t.hR} label="derecha" />
-                  <Rail x0={60} y={230} width={90} value={state.a} max={6} label="N₂" color={C.curve} onChange={(v) => setState((s) => (s.a === v ? s : { ...s, a: v, checked: false }))} />
-                  <Rail x0={60} y={280} width={90} value={state.b} max={6} label="H₂" color={C.ink} onChange={(v) => setState((s) => (s.b === v ? s : { ...s, b: v, checked: false }))} />
-                  <Rail x0={290} y={255} width={90} value={state.c} max={6} label="NH₃" color={solved ? C.tangent : C.secant} onChange={(v) => setState((s) => (s.c === v ? s : { ...s, c: v, checked: false }))} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Banco de reacción del amoniaco">
+                  <ReactionBench
+                    species={AMMONIA}
+                    counts={counts}
+                    max={MAX_MOLECULES}
+                    done={solved}
+                    onChange={({ a, b, c }) => setState((s) => (s.a === a && s.b === b && s.c === c ? s : { a, b, c, checked: false }))}
+                  />
                 </svg>
               </div>
             </div>

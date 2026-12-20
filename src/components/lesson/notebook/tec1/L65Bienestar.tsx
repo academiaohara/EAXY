@@ -1,11 +1,11 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, SetStateAction } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Card } from "./piezas";
+import { Badge, CadBackdrop, ForceArrow, IsoBlock, TPAL, TecDefs, q, useTecId } from "./dibujo-tec";
 import { SvgButton } from "./robot";
 
 /** Tecnología 1.º ESO · 09 Digitalización del entorno personal · 7. Bienestar digital y propiedad intelectual. */
@@ -32,18 +32,250 @@ export function checkLicense(commercial: boolean, modify: number) {
 }
 
 const PARTS = [
-  { code: "BY", text: "citar al autor", color: C.curve },
-  { code: "NC", text: "sin uso comercial", color: C.secant },
-  { code: "SA", text: "compartir igual", color: C.tangent },
-  { code: "ND", text: "sin obras derivadas", color: C.derivative },
+  { code: "BY", text: "citar al autor", color: TPAL.blueprint, tone: "blue" as const },
+  { code: "NC", text: "sin uso comercial", color: TPAL.accent, tone: "accent" as const },
+  { code: "SA", text: "compartir igual", color: TPAL.ok, tone: "ok" as const },
+  { code: "ND", text: "sin obras derivadas", color: TPAL.warn, tone: "warn" as const },
 ];
 
-export default function L65Bienestar() {
-  const [state, setState] = useNotebookState("tec1-65", INITIAL, validate);
+function L65Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+
+  if (page === 0) {
+    const tiles = [
+      { label: "descanso", sub: "sin pantalla antes de dormir", tone: "blue" as const, x: 24, y: 46, show: true },
+      { label: "equilibrio", sub: "deporte y amistades", tone: "ok" as const, x: 250, y: 46, show: true },
+      { label: "intimidad", sub: "la tuya y la de los demás", tone: "accent" as const, x: 24, y: 176, show: beat >= 1 },
+      { label: "huella digital", sub: "difícil de borrar", tone: "warn" as const, x: 250, y: 176, show: beat >= 1 },
+    ];
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; descanso, equilibrio e intimidad">Cuidarte en el mundo digital</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Descanso: menos pantallas antes de dormir y pausas frecuentes. Equilibrio: combinar el tiempo en línea con deporte y amistades en persona.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Intimidad: tu imagen y tus datos son tuyos, y los de los demás también. Lo que publicas deja una huella difícil de borrar.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Descanso, equilibrio, intimidad y huella digital">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="HÁBITOS SALUDABLES EN LÍNEA" />
+
+              {tiles.map((item) =>
+                item.show ? (
+                  <g key={item.label}>
+                    <rect x={item.x} y={item.y} width={206} height={114} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+                    <Badge x={item.x + 103} y={item.y + 38} text={item.label} tone={item.tone} w={144} />
+                    <text x={item.x + 103} y={item.y + 78} textAnchor="middle" fontSize={11} fontWeight={600} fill={TPAL.muted}>
+                      {item.sub}
+                    </text>
+                  </g>
+                ) : null,
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const steps = ["1. no responder", "2. guardar pruebas", "3. bloquear y denunciar", "4. contarlo a un adulto"];
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; no responder, guardar, contar">Ciberacoso: qué hacer</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Ciberacoso: insultos, rumores o exclusión repetidos por medios digitales. Sextorsión: amenazar con difundir imágenes íntimas para conseguir algo.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>No respondas, guarda pruebas con capturas, bloquea y denuncia en la plataforma, y cuéntalo a un adulto de confianza o al centro.</p>
+              <Note tone="blue">Pedir ayuda es la forma más rápida de pararlo.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pasos ante el ciberacoso">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="PROTOCOLO ANTE EL CIBERACOSO" />
+
+              {steps.map((label, k) => {
+                if (k > 0 && beat === 0) return null;
+                const y = 46 + k * 64;
+                const isLast = k === 3;
+                return (
+                  <g key={label}>
+                    {k > 0 && <ForceArrow x1={240} y1={y - 16} x2={240} y2={y} color={TPAL.steelStroke} width={2} />}
+                    <rect
+                      x={74}
+                      y={y}
+                      width={332}
+                      height={46}
+                      rx={8}
+                      fill={isLast ? TPAL.okSoft : "#ffffff"}
+                      stroke={isLast ? TPAL.ok : TPAL.blueprint}
+                      strokeWidth={1.5}
+                    />
+                    <text x={240} y={y + 28} textAnchor="middle" fontSize={13} fontWeight={700} fill={isLast ? TPAL.ok : TPAL.blueprintDark}>
+                      {label}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 2) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; derechos de autor y licencias">Propiedad intelectual</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Una obra tiene autor y está protegida por derechos de autor. Para usarla hay que pedir permiso o comprobar su licencia, y siempre citar la fuente.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Las licencias Creative Commons dejan usar una obra con las condiciones que fija el autor, combinando cuatro piezas.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Piezas de las licencias Creative Commons">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="DERECHOS DE AUTOR Y CREATIVE COMMONS" />
+
+              <rect x={44} y={44} width={392} height={54} rx={8} fill="#ffffff" stroke={TPAL.steelStroke} strokeWidth={1.4} />
+              <Badge x={240} y={71} text="© todos los derechos reservados" tone="neutral" w={250} />
+
+              {beat >= 1 &&
+                PARTS.map((p, k) => {
+                  const x = 44 + (k % 2) * 202;
+                  const y = 114 + Math.floor(k / 2) * 92;
+                  return (
+                    <g key={p.code}>
+                      <rect x={x} y={y} width={190} height={78} rx={8} fill="#ffffff" stroke={p.color} strokeWidth={1.4} />
+                      <Badge x={x + 95} y={y + 28} text={p.code} tone={p.tone} w={68} />
+                      <text x={x + 95} y={y + 60} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={TPAL.ink}>
+                        {p.text}
+                      </text>
+                    </g>
+                  );
+                })}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkLicense(state.commercial, state.modify) : null;
   const solved = result?.ok === true;
   const l = license(state.commercial, state.modify);
   const codes = l.replace("CC ", "").split("-");
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Elige la licencia</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Publicas una foto tuya. Quieres que cualquiera la use citándote y que pueda modificarla, siempre que comparta su versión en las mismas condiciones. Pero nadie debe ganar dinero con ella.</p>
+          <p className="nb-caption">Pulsa cada condición para cambiarla. La licencia se monta al momento.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: condiciones de una licencia Creative Commons">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="GENERADOR DE LICENCIA CREATIVE COMMONS" />
+
+            <text x={32} y={56} fontSize={12.5} fontWeight={700} fill={TPAL.ink}>
+              ¿Uso comercial?
+            </text>
+            <SvgButton
+              x={224}
+              y={38}
+              w={226}
+              h={28}
+              label={state.commercial ? "sí" : "no"}
+              aria={`uso comercial: ${state.commercial ? "sí" : "no"}`}
+              onPress={() => setState((s) => ({ ...s, commercial: !s.commercial, checked: false }))}
+              color={TPAL.accent}
+            />
+
+            <text x={32} y={102} fontSize={12.5} fontWeight={700} fill={TPAL.ink}>
+              ¿Se puede modificar?
+            </text>
+            <SvgButton
+              x={224}
+              y={84}
+              w={226}
+              h={28}
+              label={MODIFY[state.modify]}
+              aria={`modificar: ${MODIFY[state.modify]}`}
+              onPress={() => setState((s) => ({ ...s, modify: (s.modify + 1) % 3, checked: false }))}
+              color={TPAL.ok}
+            />
+
+            {/* Placa ensamblada de la licencia */}
+            <IsoBlock
+              x={44}
+              y={136}
+              w={392}
+              h={154}
+              dx={6}
+              dy={-5}
+              frontFill="#ffffff"
+              topFill={TPAL.steelLight}
+              sideFill={TPAL.steelMid}
+              stroke={solved || l === TARGET ? TPAL.ok : TPAL.ink}
+            />
+            <text x={240} y={176} textAnchor="middle" fontSize={21} fontWeight={700} fill={solved || l === TARGET ? TPAL.ok : TPAL.ink}>
+              {l}
+            </text>
+
+            {codes.map((c, k) => {
+              const p = PARTS.find((part) => part.code === c);
+              if (!p) return null;
+              const x = 240 + (k - (codes.length - 1) / 2) * 116;
+              return (
+                <g key={c}>
+                  <rect x={q(x - 52)} y={200} width={104} height={68} rx={7} fill={TPAL.panel} stroke={p.color} strokeWidth={1.3} />
+                  <Badge x={x} y={222} text={c} tone={p.tone} w={54} />
+                  <text x={q(x)} y={252} textAnchor="middle" fontSize={10} fontWeight={600} fill={TPAL.ink}>
+                    {p.text}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L65Bienestar() {
+  const [state, setState] = useNotebookState("tec1-65", INITIAL, validate);
+  const solved = state.checked && checkLicense(state.commercial, state.modify).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -81,117 +313,8 @@ export default function L65Bienestar() {
   ];
 
   return (
-    <Notebook lessonId="tec1-65" title="Bienestar digital y propiedad intelectual" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · descanso, equilibrio e intimidad">Cuidarte en el mundo digital</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Descanso: menos pantallas antes de dormir y pausas frecuentes. Equilibrio: combinar el tiempo en línea con deporte y amistades en persona.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Intimidad: tu imagen y tus datos son tuyos, y los de los demás también. Lo que publicas deja una huella difícil de borrar.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Descanso, equilibrio, intimidad y huella digital">
-                    <Card x={130} y={90} w={190} h={56} label="descanso" sub="sin pantalla antes de dormir" color={C.curve} />
-                    <Card x={350} y={90} w={190} h={56} label="equilibrio" sub="deporte y amistades" color={C.tangent} />
-                    {beat >= 1 && <Card x={130} y={210} w={190} h={56} label="intimidad" sub="la tuya y la de los demás" color={C.secant} />}
-                    {beat >= 1 && <Card x={350} y={210} w={190} h={56} label="huella digital" sub="difícil de borrar" color={C.point} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · no responder, guardar, contar">Ciberacoso: qué hacer</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Ciberacoso: insultos, rumores o exclusión repetidos por medios digitales. Sextorsión: amenazar con difundir imágenes íntimas para conseguir algo.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>No respondas, guarda pruebas con capturas, bloquea y denuncia en la plataforma, y cuéntalo a un adulto de confianza o al centro.</p>
-                    <Note tone="blue">Pedir ayuda es la forma más rápida de pararlo.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pasos ante el ciberacoso">
-                    {["no responder", "guardar pruebas", "bloquear y denunciar", "contarlo a un adulto"].map((t, k) =>
-                      k === 0 || beat >= 1 ? <Card key={t} x={240} y={50 + k * 70} w={280} h={46} label={`${k + 1}. ${t}`} color={k === 3 ? C.tangent : C.curve} /> : null,
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 2)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · derechos de autor y licencias">Propiedad intelectual</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Una obra tiene autor y está protegida por derechos de autor. Para usarla hay que pedir permiso o comprobar su licencia, y siempre citar la fuente.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Las licencias Creative Commons dejan usar una obra con las condiciones que fija el autor, combinando cuatro piezas.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Piezas de las licencias Creative Commons">
-                    <Card x={240} y={50} w={300} h={44} label="© todos los derechos reservados" color={C.muted} />
-                    {beat >= 1 && PARTS.map((p, k) => <Card key={p.code} x={k % 2 === 0 ? 130 : 350} y={140 + Math.floor(k / 2) * 80} w={190} h={56} label={p.code} sub={p.text} color={p.color} />)}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Elige la licencia</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Publicas una foto tuya. Quieres que cualquiera la use citándote y que pueda modificarla, siempre que comparta su versión en las mismas condiciones. Pero nadie debe ganar dinero con ella.</p>
-                <p className="nb-caption">Pulsa cada condición para cambiarla. La licencia se monta al momento.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: condiciones de una licencia Creative Commons">
-                  <text x={30} y={50} fontSize={12} fill={C.ink}>
-                    ¿Uso comercial?
-                  </text>
-                  <SvgButton x={230} y={32} w={220} h={28} label={state.commercial ? "sí" : "no"} aria={`uso comercial: ${state.commercial ? "sí" : "no"}`} onPress={() => setState((s) => ({ ...s, commercial: !s.commercial, checked: false }))} color={C.secant} />
-                  <text x={30} y={98} fontSize={12} fill={C.ink}>
-                    ¿Se puede modificar?
-                  </text>
-                  <SvgButton x={230} y={80} w={220} h={28} label={MODIFY[state.modify]} aria={`modificar: ${MODIFY[state.modify]}`} onPress={() => setState((s) => ({ ...s, modify: (s.modify + 1) % 3, checked: false }))} color={C.tangent} />
-                  <rect x={60} y={150} width={360} height={130} rx={12} fill="#fffef7" stroke={solved ? C.tangent : C.ink} strokeWidth={2} />
-                  <text x={240} y={184} textAnchor="middle" fontSize={20} fill={solved ? C.tangent : C.ink}>
-                    {l}
-                  </text>
-                  {codes.map((c, k) => {
-                    const p = PARTS.find((q) => q.code === c);
-                    const x = 240 + (k - (codes.length - 1) / 2) * 114;
-                    return p ? <Card key={c} x={x} y={236} w={110} h={50} label={c} sub={p.text} color={p.color} /> : null;
-                  })}
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-65" title="Bienestar digital y propiedad intelectual" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L65Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

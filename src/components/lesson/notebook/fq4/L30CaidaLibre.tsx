@@ -1,12 +1,16 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { useRef } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
+import { num } from "../fq2/movimiento";
+import { Control } from "./laboratorio";
 import { Ball } from "../fq2/energia";
+import { hsub } from "../svg-sub";
+import { PelotaSketch } from "./tema7-sketches";
 
 /** Física y Química 4.º ESO · 07 Cinemática · 3. Caída libre y tiro vertical. */
 
@@ -42,13 +46,31 @@ export default function L30CaidaLibre() {
   const solved = result?.ok === true;
   const h = maxHeight(state.v);
 
+  const ball = useRef<SVGGElement>(null);
+  function launch(v: number) {
+    setState({ v, checked: false });
+    ball.current?.getAnimations?.().forEach((a) => a.cancel());
+    if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      // La altura sigue 2t − t² para una subida de duración normalizada.
+      ball.current?.animate?.([{ transform: `translateY(${Y(0) - Y(maxHeight(v))}px)` }, { transform: "translateY(0px)" }], {
+        duration: riseTime(v) * 1000,
+        easing: "cubic-bezier(0.333333,0.666667,0.666667,1)",
+      });
+    }
+  }
   const pages: NotebookPage[] = [
     {
       title: "Caída libre",
       beats: 2,
       tutor: {
         say: ["Sin rozamiento del aire, todos los cuerpos caen con la misma aceleración: g ≈ 9,8 m/s², que aquí redondeamos a 10."],
-        doubts: [{ id: "pluma", label: "¿Y una pluma?", message: "El aire la frena mucho y el modelo no sirve. En el vacío, una pluma y un martillo caen a la vez." }],
+        doubts: [
+          {
+            id: "pluma",
+            label: "¿Y una pluma?",
+            message: "El aire la frena mucho y el modelo no sirve. En el vacío, una pluma y un martillo caen a la vez.",
+          },
+        ],
       },
     },
     {
@@ -56,7 +78,13 @@ export default function L30CaidaLibre() {
       beats: 2,
       tutor: {
         say: ["Si se lanza hacia arriba, sube frenando, se para un instante y cae."],
-        doubts: [{ id: "arriba", label: "¿La aceleración es cero arriba?", message: "No: la velocidad es cero, pero la aceleración sigue siendo g hacia abajo. Por eso vuelve a caer." }],
+        doubts: [
+          {
+            id: "arriba",
+            label: "¿La aceleración es cero arriba?",
+            message: "No: la velocidad es cero, pero la aceleración sigue siendo g hacia abajo. Por eso vuelve a caer.",
+          },
+        ],
       },
     },
     {
@@ -70,12 +98,12 @@ export default function L30CaidaLibre() {
   ];
 
   return (
-    <Notebook lessonId="fq4-30" title="Caída libre y tiro vertical" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-30" title="Caída libre y tiro vertical" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · MRUA con a = g">Caída libre</PageHeading>
+              <PageHeading eyebrow="Explicar; MRUA con a = g">Caída libre</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -88,15 +116,39 @@ export default function L30CaidaLibre() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Posiciones de una piedra que cae, segundo a segundo">
-                    <line x1={160} x2={320} y1={280} y2={280} stroke={C.ink} />
-                    {[0, 1, 2, 3].map((k) => (
-                      <g key={k} opacity={beat >= 1 || k === 0 ? 1 : 0.15}>
-                        <Ball x={240} y={Y(45 - 5 * k * k)} r={10} />
-                        <text x={262} y={Y(45 - 5 * k * k) + 4} fontSize={12} fill={C.muted}>
-                          {`${k} s`}
-                        </text>
-                      </g>
-                    ))}
+                    <g pointerEvents="none">
+                      <rect x={28} y={18} width={424} height={284} rx={16} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                      <PelotaSketch x={392} y={70} w={54} opacity={0.85} />
+                      <line x1={120} x2={120} y1={Y(45)} y2={280} stroke={C.muted} strokeWidth={1.4} />
+                      {[0, 15, 30, 45].map((m) => (
+                        <g key={m}>
+                          <line x1={115} x2={125} y1={Y(m)} y2={Y(m)} stroke={C.muted} strokeWidth={1.3} />
+                          <text x={110} y={Y(m) + 4} textAnchor="end" fontSize={10.5} fill={C.muted}>
+                            {`${m} m`}
+                          </text>
+                        </g>
+                      ))}
+                      <rect x={148} y={280} width={184} height={12} rx={3} fill="#e8dfd0" />
+                      <line x1={144} x2={336} y1={280} y2={280} stroke={C.ink} strokeWidth={2} />
+                      <line x1={240} x2={240} y1={Y(45)} y2={280} stroke={C.muted} strokeDasharray="4 4" />
+                      {[0, 1, 2, 3].map((k) => {
+                        const cy = Y(45 - 5 * k * k);
+                        return (
+                          <g key={k} opacity={beat >= 1 || k === 0 ? 1 : 0.18}>
+                            <Ball x={240} y={cy} r={10} />
+                            <rect x={262} y={cy - 10} width={42} height={20} rx={10} fill="#fffef7" stroke="#d9d0be" strokeWidth={1} />
+                            <text x={283} y={cy + 4} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.ink}>
+                              {`${k} s`}
+                            </text>
+                            {k > 0 && (
+                              <text x={312} y={cy + (k === 3 ? -9 : 4)} fontSize={10.5} fill={C.curve}>
+                                {`${k * 10} m/s`}
+                              </text>
+                            )}
+                          </g>
+                        );
+                      })}
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -105,7 +157,7 @@ export default function L30CaidaLibre() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · subir frenando">Tiro vertical</PageHeading>
+              <PageHeading eyebrow="Explicar; subir frenando">Tiro vertical</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -117,14 +169,63 @@ export default function L30CaidaLibre() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pelota lanzada hacia arriba">
-                    <line x1={160} x2={320} y1={280} y2={280} stroke={C.ink} />
-                    <line x1={240} x2={240} y1={280} y2={beat >= 1 ? Y(45) : Y(25)} stroke={C.muted} strokeDasharray="4 4" />
-                    <Ball x={240} y={beat >= 1 ? Y(45) : Y(25)} r={10} color={C.derivative} />
-                    {beat >= 1 && (
-                      <text x={262} y={Y(45) + 4} fontSize={13} fill={C.derivative}>
-                        v = 0
+                    <g pointerEvents="none">
+                      <rect x={28} y={18} width={424} height={284} rx={16} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                      <PelotaSketch x={392} y={70} w={54} opacity={0.85} />
+                      <line x1={120} x2={120} y1={Y(45)} y2={280} stroke={C.muted} strokeWidth={1.4} />
+                      {[0, 25, 45].map((m) => (
+                        <g key={m}>
+                          <line x1={115} x2={125} y1={Y(m)} y2={Y(m)} stroke={C.muted} strokeWidth={1.3} />
+                          <text x={110} y={Y(m) + 4} textAnchor="end" fontSize={10.5} fill={C.muted}>
+                            {`${m} m`}
+                          </text>
+                        </g>
+                      ))}
+                      <rect x={148} y={280} width={184} height={12} rx={3} fill="#e8dfd0" />
+                      <line x1={144} x2={336} y1={280} y2={280} stroke={C.ink} strokeWidth={2} />
+                      <line x1={240} x2={240} y1={280} y2={beat >= 1 ? Y(45) : Y(25)} stroke={C.derivative} strokeDasharray="4 4" strokeWidth={2} />
+                      <path
+                        d="M192,272 v-54 m-5,8 l5,-8 l5,8"
+                        fill="none"
+                        stroke={C.curve}
+                        strokeWidth={2.2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <text x={192} y={208} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.curve}>
+                        {hsub("v₀ = 30 m/s")}
                       </text>
-                    )}
+                      <path
+                        d="M320,120 v46 m-5,-8 l5,8 l5,-8"
+                        fill="none"
+                        stroke={C.muted}
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                      <text x={332} y={146} fontSize={11} fill={C.muted}>
+                        {hsub("g = 10 m/s²")}
+                      </text>
+                      <Ball x={240} y={beat >= 1 ? Y(45) : Y(25)} r={10} color={C.derivative} />
+                      {beat >= 1 && (
+                        <>
+                          <rect
+                            x={260}
+                            y={Y(45) - 11}
+                            width={104}
+                            height={22}
+                            rx={11}
+                            fill="#fffef7"
+                            stroke={C.derivative}
+                            strokeOpacity={0.55}
+                            strokeWidth={1.2}
+                          />
+                          <text x={312} y={Y(45) + 4} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.derivative}>
+                            v = 0 · 45 m
+                          </text>
+                        </>
+                      )}
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -132,27 +233,111 @@ export default function L30CaidaLibre() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Lanza la pelota al balcón</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Lanza la pelota al balcón</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">Desde el suelo lanzas una pelota hacia arriba. El balcón está a 20 m. ¿Con qué velocidad hay que lanzarla para que llegue justo allí, parada? (g = 10 m/s²)</p>
-                <p className="nb-caption">Arrastra el punto de la escala de velocidad: se dibuja hasta dónde sube.</p>
+                <p className="nb-lead">
+                  Desde el suelo lanzas una pelota hacia arriba. El balcón está a 20 m. ¿Con qué velocidad hay que lanzarla para que llegue justo
+                  allí, parada? (g = 10 m/s²)
+                </p>
+                <p className="nb-caption">
+                  Pulsa una velocidad para lanzar la pelota. La imagen se congela en el punto más alto. Puedes repetir cada lanzamiento.
+                </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: velocidad de lanzamiento para llegar a un balcón a 20 metros">
-                  <rect x={300} y={Y(45)} width={90} height={Y(0) - Y(45)} fill="#f3ead6" stroke={C.ink} />
-                  <rect x={268} y={Y(BALCONY) - 2} width={32} height={6} fill={C.ink} />
-                  <path d={`M268,${Y(BALCONY) - 2} v-24 M276,${Y(BALCONY) - 2} v-24 M284,${Y(BALCONY) - 2} v-24 M292,${Y(BALCONY) - 2} v-24 M268,${Y(BALCONY) - 26} h32`} stroke={C.ink} />
-                  <line x1={150} x2={400} y1={280} y2={280} stroke={C.ink} strokeWidth={2} />
-                  <line x1={240} x2={240} y1={280} y2={Y(h)} stroke={C.muted} strokeDasharray="4 4" />
-                  <Ball x={240} y={Y(h) - 10} r={10} color={solved ? C.tangent : C.derivative} />
-                  <Scale x0={60} y={22} width={180} min={0} max={30} step={5} value={state.v} label="v₀" unit="m/s" color={C.derivative} onChange={(v) => setState((s) => (s.v === v ? s : { v, checked: false }))} />
+                <svg
+                  className="nb-graph"
+                  viewBox="0 0 480 320"
+                  role="group"
+                  aria-label="Reto: velocidad de lanzamiento para llegar a un balcón a 20 metros"
+                >
+                  <g pointerEvents="none">
+                    <rect x={28} y={50} width={424} height={254} rx={16} fill="#eaf5fa" stroke="#d9d0be" strokeWidth={1.4} />
+                    <path d="M296 62H400" stroke={C.ink} strokeWidth="6" strokeLinecap="round" />
+                    <rect x={302} y={Y(45) + 6} width={92} height={Y(0) - Y(45) - 6} rx={4} fill="#f3ead6" stroke={C.ink} strokeWidth={1.8} />
+                    {[0, 1, 2, 3].map((row) => (
+                      <g key={row}>
+                        <rect x={318} y={76 + row * 48} width={22} height={24} rx={3} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.1} />
+                        <rect x={356} y={76 + row * 48} width={22} height={24} rx={3} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.1} />
+                      </g>
+                    ))}
+
+                    <rect x={266} y={Y(BALCONY) - 2} width={36} height={7} rx={2} fill={C.ink} />
+                    <path
+                      d={`M268,${Y(BALCONY) - 2} v-24 M276,${Y(BALCONY) - 2} v-24 M284,${Y(BALCONY) - 2} v-24 M292,${Y(BALCONY) - 2} v-24 M268,${Y(BALCONY) - 26} h34`}
+                      stroke={C.ink}
+                      strokeWidth={1.6}
+                    />
+                    <line
+                      x1={236}
+                      x2={298}
+                      y1={Y(BALCONY)}
+                      y2={Y(BALCONY)}
+                      stroke={C.tangent}
+                      strokeOpacity={0.55}
+                      strokeWidth={1.4}
+                      strokeDasharray="4 4"
+                    />
+                    <rect
+                      x={310}
+                      y={Y(BALCONY) - 12}
+                      width={76}
+                      height={20}
+                      rx={10}
+                      fill="#fffef7"
+                      stroke={C.tangent}
+                      strokeOpacity={0.5}
+                      strokeWidth={1.1}
+                    />
+                    <text x={348} y={Y(BALCONY) + 2} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={C.tangent}>
+                      balcón · 20 m
+                    </text>
+                    <rect x={144} y={280} width={258} height={12} rx={3} fill="#e8dfd0" />
+                    <line x1={144} x2={406} y1={280} y2={280} stroke={C.ink} strokeWidth={2} />
+                    <line x1={240} x2={240} y1={280} y2={Y(h)} stroke={C.muted} strokeDasharray="4 4" strokeWidth={1.8} />
+                    <g ref={ball}>
+                      <Ball x={240} y={Y(h) - 10} r={10} color={solved ? C.tangent : C.derivative} />
+                    </g>
+                    <rect
+                      x={134}
+                      y={Math.max(60, Y(h) - 21)}
+                      width={96}
+                      height={22}
+                      rx={11}
+                      fill="#fffef7"
+                      stroke={solved ? C.tangent : C.derivative}
+                      strokeOpacity={0.5}
+                      strokeWidth={1.1}
+                    />
+                    <text
+                      x={182}
+                      y={Math.max(75, Y(h) - 6)}
+                      textAnchor="middle"
+                      fontSize={11}
+                      fontWeight={600}
+                      fill={solved ? C.tangent : C.derivative}
+                    >
+                      {hsub(`h máx = ${num(h)} m`)}
+                    </text>
+                  </g>
+                  <text x="240" y="29" textAnchor="middle" fill={C.ink} fontSize="16">
+                    Lanzamiento · {state.v} m/s · subida en {num(riseTime(state.v))} s
+                  </text>
+                  {[5, 10, 15, 20, 25, 30].map((v, i) => (
+                    <Control key={v} label={`Lanzar a ${v} m/s`} act={() => launch(v)}>
+                      <g transform={`translate(46 ${65 + i * 39})`}>
+                        <rect width="82" height="33" rx="10" stroke={C.curve} fill={state.v === v ? C.curve : "white"} />
+                        <path d="M14 24V9 M9 14L14 9L19 14" fill="none" stroke={state.v === v ? "white" : C.curve} strokeWidth="2" />
+                        <text x="49" y="21" fontSize="14" textAnchor="middle" fill={state.v === v ? "white" : C.ink}>
+                          {v} m/s
+                        </text>
+                      </g>
+                    </Control>
+                  ))}
                 </svg>
               </div>
             </div>

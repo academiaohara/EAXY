@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -65,7 +65,7 @@ export default function R10PlanoComplejo() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · representar">Cada complejo es un punto del plano</PageHeading>
+              <PageHeading eyebrow="Explicar; representar">Cada complejo es un punto del plano</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -94,7 +94,7 @@ export default function R10PlanoComplejo() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · simetrías">Conjugado y opuesto</PageHeading>
+              <PageHeading eyebrow="Explicar; simetrías">Conjugado y opuesto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">z = 2 + i</p>
@@ -124,7 +124,7 @@ export default function R10PlanoComplejo() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · paralelogramo">La suma es la suma de vectores</PageHeading>
+              <PageHeading eyebrow="Explicar; paralelogramo">La suma es la suma de vectores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(1 + 3i) + (3 − i)</p>
@@ -160,16 +160,14 @@ export default function R10PlanoComplejo() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Conjugado y opuesto</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Conjugado y opuesto</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   z = −3 + 4i. Arrastra los puntos hasta su <strong>conjugado</strong> (azul) y su <strong>opuesto</strong> (verde).
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

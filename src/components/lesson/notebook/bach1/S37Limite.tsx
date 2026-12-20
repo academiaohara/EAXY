@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { a37, checkN0, es } from "./sucesiones";
 
+import { hsub } from "../svg-sub";
 export { checkN0 };
 
 type State = { n0: number; checked: boolean };
@@ -95,7 +96,7 @@ export default function S37Limite() {
         if (page <= 1)
           return (
             <>
-              <PageHeading eyebrow={page === 0 ? "Explicar · idea" : "Explicar · definición"}>{page === 0 ? "Acercarse tanto como se quiera" : "Desde qué lugar"}</PageHeading>
+              <PageHeading eyebrow={page === 0 ? "Explicar; idea" : "Explicar; definición"}>{page === 0 ? "Acercarse tanto como se quiera" : "Desde qué lugar"}</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">aₙ = 2 + 2/n</p>
@@ -137,7 +138,7 @@ export default function S37Limite() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · infinito">Límites infinitos</PageHeading>
+              <PageHeading eyebrow="Explicar; infinito">Límites infinitos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -166,16 +167,14 @@ export default function S37Limite() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">¿Desde qué n₀?</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">¿Desde qué n₀?</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   aₙ = 2 + 1/n, ε = 0,1. Mueve la línea <strong>n₀</strong> hasta el <strong>primer</strong> lugar desde el que todos los términos quedan dentro de la banda.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -185,7 +184,7 @@ export default function S37Limite() {
                   <g pointerEvents="none">
                     <line x1={NX(state.n0) - 10} x2={NX(state.n0) - 10} y1={10} y2={262} stroke={ink} strokeWidth={2} strokeDasharray="5 4" />
                     <text x={NX(state.n0) - 6} y={20} fontSize={12} fontWeight={700} fill={ink}>
-                      {`n₀ = ${state.n0}`}
+                      {hsub(`n₀ = ${state.n0}`)}
                     </text>
                   </g>
                   <DraggablePoint

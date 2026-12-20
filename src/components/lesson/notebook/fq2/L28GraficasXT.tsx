@@ -1,11 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { useState } from "react";
+import { Recorrido } from "../interactivos/Recorrido";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { arrowHeadPath, C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Curve, Dot, Ejes, type Axes } from "../ejercicios/ejes";
+import { hsub } from "../svg-sub";
 import { num } from "./movimiento";
 
 /** Física y Química 2.º ESO · 06 El movimiento · 4. Gráficas posición-tiempo. */
@@ -42,6 +45,7 @@ export const TABLE: [number, number][] = [
 ];
 
 export default function L28GraficasXT() {
+  const [time, setTime] = useState(4);
   const [state, setState] = useNotebookState("fq2-28", INITIAL, validate);
   const result = state.checked ? checkWalk(state.start, state.end) : null;
 
@@ -81,12 +85,12 @@ export default function L28GraficasXT() {
   ];
 
   return (
-    <Notebook lessonId="fq2-28" title="Gráficas posición-tiempo" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-28" title="Gráficas posición-tiempo" level="Física y Química; 2.º ESO" pages={pages} onReset={() => { setTime(4); setState(INITIAL); }}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cada fila, un punto">De la tabla a la gráfica</PageHeading>
+              <PageHeading eyebrow="Explicar; cada fila, un punto">De la tabla a la gráfica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -116,10 +120,29 @@ export default function L28GraficasXT() {
                   <Ejes x0={0} x1={10} y0={0} y1={40} sy={5} step={2} label="Gráfica posición-tiempo del ciclista">
                     {(a) => (
                       <>
+                        <text x={a.X(0) + 12} y={a.Y(a.y1) - 3} fontSize={11} fill={C.muted}>
+                          x (m)
+                        </text>
+                        <text x={479} y={a.Y(0) + 16} textAnchor="end" fontSize={11} fill={C.muted}>
+                          t (s)
+                        </text>
                         {beat >= 1 && <Curve a={a} f={(t) => 5 + 5 * t} from={0} to={7} />}
                         {TABLE.map(([t, x]) => (
-                          <Dot key={t} a={a} x={t} y={x} />
+                          <g key={t}>
+                            {t > 0 && <path d={`M${a.X(t)},${a.Y(0)} V${a.Y(x)} H${a.X(0)}`} stroke={C.muted} strokeWidth={1} strokeDasharray="3 4" opacity={0.55} fill="none" />}
+                            <Dot a={a} x={t} y={x} color={t === 0 && beat >= 1 ? C.tangent : C.curve} />
+                            {!(t === 0 && beat >= 1) && (
+                              <text x={a.X(t) + 8} y={a.Y(x) + 14} fontSize={11.5} fill={C.muted}>
+                                {`(${t}, ${x})`}
+                              </text>
+                            )}
+                          </g>
                         ))}
+                        {beat >= 1 && (
+                          <text x={a.X(0) + 10} y={a.Y(5) - 6} fontSize={12.5} fontWeight={700} fill={C.tangent}>
+                            {hsub("x₀ = 5 m")}
+                          </text>
+                        )}
                       </>
                     )}
                   </Ejes>
@@ -130,7 +153,7 @@ export default function L28GraficasXT() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · lo que sube por segundo">La pendiente es la velocidad</PageHeading>
+              <PageHeading eyebrow="Explicar; lo que sube por segundo">La pendiente es la velocidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -144,18 +167,33 @@ export default function L28GraficasXT() {
                   <Ejes x0={0} x1={10} y0={0} y1={40} sy={5} step={2} label="Pendiente de la recta posición-tiempo">
                     {(a) => (
                       <>
+                        <text x={a.X(0) + 12} y={a.Y(a.y1) - 3} fontSize={11} fill={C.muted}>
+                          x (m)
+                        </text>
+                        <text x={479} y={a.Y(0) + 16} textAnchor="end" fontSize={11} fill={C.muted}>
+                          t (s)
+                        </text>
+                        <polygon points={`${a.X(2)},${a.Y(15)} ${a.X(6)},${a.Y(15)} ${a.X(6)},${a.Y(35)}`} fill={`${C.secant}18`} />
                         <Curve a={a} f={(t) => 5 + 5 * t} from={0} to={7} />
-                        <path d={`M${a.X(2)},${a.Y(15)} H${a.X(6)} V${a.Y(35)}`} stroke={C.secant} strokeWidth={2} fill="none" strokeDasharray="6 4" />
-                        <text x={(a.X(2) + a.X(6)) / 2} y={a.Y(15) + 18} textAnchor="middle" fontSize={13} fill={C.secant}>
+                        <line x1={a.X(2)} y1={a.Y(15)} x2={a.X(6) - 6} y2={a.Y(15)} stroke={C.secant} strokeWidth={2} strokeDasharray="5 4" />
+                        <path d={arrowHeadPath(a.X(2), a.Y(15), a.X(6), a.Y(15), 7.5)} fill={C.secant} />
+                        <line x1={a.X(6)} y1={a.Y(15)} x2={a.X(6)} y2={a.Y(35) + 6} stroke={C.secant} strokeWidth={2} strokeDasharray="5 4" />
+                        <path d={arrowHeadPath(a.X(6), a.Y(15), a.X(6), a.Y(35), 7.5)} fill={C.secant} />
+                        <Dot a={a} x={2} y={15} color={C.secant} />
+                        <Dot a={a} x={6} y={35} color={C.secant} />
+                        <text x={(a.X(2) + a.X(6)) / 2} y={a.Y(15) + 18} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.secant}>
                           Δt = 4 s
                         </text>
-                        <text x={a.X(6) + 8} y={a.Y(25)} fontSize={13} fill={C.secant}>
+                        <text x={a.X(6) + 10} y={a.Y(25) + 4} fontSize={13} fontWeight={600} fill={C.secant}>
                           Δx = 20 m
                         </text>
                         {beat >= 1 && (
-                          <text x={a.X(1)} y={a.Y(37)} fontSize={14} fill={C.tangent}>
-                            v = 5 m/s
-                          </text>
+                          <g>
+                            <rect x={a.X(0.4)} y={a.Y(38.5)} width={150} height={28} rx={7} fill={`${C.tangent}14`} stroke={C.tangent} strokeWidth={1.1} />
+                            <text x={a.X(0.4) + 75} y={a.Y(38.5) + 19} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={C.tangent}>
+                              v = 20 / 4 = 5 m/s
+                            </text>
+                          </g>
                         )}
                       </>
                     )}
@@ -167,7 +205,7 @@ export default function L28GraficasXT() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · otras formas">Parado y de vuelta</PageHeading>
+              <PageHeading eyebrow="Explicar; otras formas">Parado y de vuelta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -182,8 +220,25 @@ export default function L28GraficasXT() {
                   <Ejes x0={0} x1={10} y0={0} y1={40} sy={5} step={2} label="Rectas horizontal y descendente">
                     {(a) => (
                       <>
+                        <text x={a.X(0) + 12} y={a.Y(a.y1) - 3} fontSize={11} fill={C.muted}>
+                          x (m)
+                        </text>
+                        <text x={479} y={a.Y(0) + 16} textAnchor="end" fontSize={11} fill={C.muted}>
+                          t (s)
+                        </text>
                         <Curve a={a} f={() => 25} from={0} to={10} color={C.curve} />
-                        {beat >= 1 && <Curve a={a} f={(t) => 35 - 3 * t} from={0} to={10} color={C.derivative} />}
+                        <text x={a.X(5.4)} y={a.Y(27.2)} textAnchor="start" fontSize={13} fontWeight={600} fill={C.curve}>
+                          parado (v = 0 m/s)
+                        </text>
+                        {beat >= 1 && (
+                          <>
+                            <Curve a={a} f={(t) => 35 - 3 * t} from={0} to={10} color={C.derivative} />
+                            <path d={arrowHeadPath(a.X(4), a.Y(23), a.X(6.5), a.Y(15.5), 8)} fill={C.derivative} />
+                            <text x={a.X(5.2)} y={a.Y(12.5)} textAnchor="end" fontSize={13} fontWeight={600} fill={C.derivative}>
+                              vuelve (v = −3 m/s)
+                            </text>
+                          </>
+                        )}
                       </>
                     )}
                   </Ejes>
@@ -192,17 +247,19 @@ export default function L28GraficasXT() {
             </>
           );
         const solved = result?.ok === true;
+        const velocity = slope(state.start, state.end);
+        const here = state.start + velocity * time;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Dibuja el paseo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Dibuja el paseo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Un paseante está a 20 m del origen y vuelve hacia él a 2 m/s durante 10 s. Dibuja su gráfica posición-tiempo.</p>
-                <p className="nb-caption">Arrastra arriba o abajo los dos extremos de la recta, en t = 0 s y en t = 10 s.</p>
+                <p className="nb-caption">Arrastra los extremos de la recta. Avanza de dos en dos segundos para ver hacia dónde camina y cuánto se desplaza.</p>
+                <Recorrido t={time} select={setTime} a={here} reverse={velocity < 0} />
+                <p className="nb-caption">{hsub(`x₀ = ${state.start} m · v = ${num(velocity)} m/s`)}</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -210,10 +267,17 @@ export default function L28GraficasXT() {
                 <Ejes x0={0} x1={10} y0={0} y1={40} sy={5} step={2} label="Reto: gráfica posición-tiempo del paseante">
                   {(a) => (
                     <>
-                      <line x1={a.X(0)} y1={a.Y(state.start)} x2={a.X(10)} y2={a.Y(state.end)} stroke={solved ? C.tangent : C.curve} strokeWidth={2.6} />
-                      <text x={a.X(5)} y={a.Y(39)} textAnchor="middle" fontSize={13} fill={C.ink}>
-                        {`pendiente: ${num(slope(state.start, state.end))} m/s`}
+                      <text x={a.X(0) + 12} y={a.Y(a.y1) - 3} fontSize={11} fill={C.muted}>
+                        x (m)
                       </text>
+                      <text x={479} y={a.Y(0) + 16} textAnchor="end" fontSize={11} fill={C.muted}>
+                        t (s)
+                      </text>
+                      <line x1={a.X(0)} x2={a.X(10)} y1={a.Y(state.start)} y2={a.Y(state.start)} stroke={C.muted} strokeWidth={1} strokeDasharray="3 4" opacity={0.35} />
+                      <line x1={a.X(0)} x2={a.X(10)} y1={a.Y(state.end)} y2={a.Y(state.end)} stroke={C.muted} strokeWidth={1} strokeDasharray="3 4" opacity={0.35} />
+                      <line x1={a.X(0)} y1={a.Y(state.start)} x2={a.X(10)} y2={a.Y(state.end)} stroke={solved ? C.tangent : C.curve} strokeWidth={2.6} />
+                      <path d={`M${a.X(time)} ${a.Y(0)} V${a.Y(here)} H${a.X(0)}`} stroke={C.secant} strokeDasharray="4 4" fill="none" pointerEvents="none" />
+                      <circle cx={a.X(time)} cy={a.Y(here)} r={6} fill={C.secant} stroke="#fff" strokeWidth={2} pointerEvents="none" />
                       <DraggablePoint
                         x={a.X(0)}
                         y={a.Y(state.start)}

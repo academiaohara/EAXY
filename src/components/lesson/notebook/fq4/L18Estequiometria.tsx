@@ -1,13 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
+import { num } from "../fq2/movimiento";
 import { Arrow } from "../fq2/fuerzas";
-
+import { hsub } from "../svg-sub";
+import { Magnesium, WaterEquation } from "./reacciones";
 /** Física y Química 4.º ESO · 05 Reacciones químicas · 2. Cálculos estequiométricos. */
 
 /** Reto: 2 Mg + O₂ → 2 MgO. ¿Cuánto magnesio hay que quemar para obtener 80 g de MgO? */
@@ -66,12 +67,12 @@ export default function L18Estequiometria() {
   ];
 
   return (
-    <Notebook lessonId="fq4-18" title="Cálculos estequiométricos" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-18" title="Cálculos estequiométricos" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · coeficientes y moles">La proporción de la ecuación</PageHeading>
+              <PageHeading eyebrow="Explicar; coeficientes y moles">La proporción de la ecuación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -84,19 +85,7 @@ export default function L18Estequiometria() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Proporción de moles en la formación del agua">
-                    {["2 mol H₂", "1 mol O₂", "2 mol H₂O"].map((t, i) => (
-                      <g key={t}>
-                        <rect x={40 + i * 150} y={130} width={110} height={50} rx={8} fill="#fffef7" stroke={i === 2 ? C.tangent : C.ink} />
-                        <text x={95 + i * 150} y={160} textAnchor="middle" fontSize={14} fill={C.ink}>
-                          {t}
-                        </text>
-                      </g>
-                    ))}
-                    {beat >= 1 && (
-                      <text x={245} y={230} textAnchor="middle" fontSize={14} fill={C.tangent}>
-                        4 g de H₂ → 36 g de H₂O
-                      </text>
-                    )}
+                    <WaterEquation show={beat >= 1} />
                   </svg>
                 </div>
               </div>
@@ -105,7 +94,7 @@ export default function L18Estequiometria() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · gramos → moles → moles → gramos">Método en tres pasos</PageHeading>
+              <PageHeading eyebrow="Explicar; gramos → moles → moles → gramos">Método en tres pasos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -121,15 +110,41 @@ export default function L18Estequiometria() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cadena de gramos a moles y de moles a gramos">
-                    {["28 g N₂", "1 mol N₂", "2 mol NH₃", "34 g NH₃"].map((t, i) => (
-                      <g key={t} opacity={beat >= Math.max(0, i - 1) ? 1 : 0.15}>
-                        <rect x={20 + i * 116} y={140} width={96} height={46} rx={8} fill="#fffef7" stroke={i === 3 ? C.tangent : C.ink} />
-                        <text x={68 + i * 116} y={168} textAnchor="middle" fontSize={13} fill={C.ink}>
-                          {t}
+                    <rect x={14} y={10} width={452} height={300} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                    <rect x={28} y={22} width={300} height={22} rx={11} fill={`${C.curve}1c`} stroke={`${C.curve}55`} />
+                    <text x={178} y={37} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.curve}>
+                      {hsub("RUTA ESTEQUIOMÉTRICA · N₂ + 3 H₂ → 2 NH₃")}
+                    </text>
+
+                    {[
+                      { text: "28 g N₂", step: "", col: C.ink },
+                      { text: "1 mol N₂", step: "÷ 28", col: C.curve },
+                      { text: "2 mol NH₃", step: "× 2/1", col: C.derivative },
+                      { text: "34 g NH₃", step: "× 17", col: C.tangent },
+                    ].map((box, i) => (
+                      <g key={box.text} opacity={beat >= Math.max(0, i - 1) ? 1 : 0.16}>
+                        <rect x={22 + i * 116} y={126} width={92} height={60} rx={9} fill="#faf6ec" stroke={box.col} strokeWidth={i === 3 ? 1.6 : 1.2} />
+                        <text x={68 + i * 116} y={161} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={C.ink}>
+                          {hsub(box.text)}
                         </text>
-                        {i > 0 && <Arrow x1={118 + (i - 1) * 116} y1={163} x2={134 + (i - 1) * 116} y2={163} color={C.muted} />}
+                        {i > 0 && (
+                          <>
+                            <Arrow x1={115 + (i - 1) * 116} y1={156} x2={136 + (i - 1) * 116} y2={156} color={box.col} />
+                            <text x={125 + (i - 1) * 116} y={114} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={box.col}>
+                              {box.step}
+                            </text>
+                          </>
+                        )}
                       </g>
                     ))}
+
+                    <rect x={54} y={224} width={372} height={50} rx={9} fill="#faf6ec" stroke="#d9d0be" />
+                    <text x={240} y={246} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
+                      gramos → moles → coeficientes → gramos (o litros en CN)
+                    </text>
+                    <text x={240} y={264} textAnchor="middle" fontSize={11} fill={C.muted}>
+                      nunca se comparan masas directamente sin pasar por moles
+                    </text>
                   </svg>
                 </div>
               </div>
@@ -137,32 +152,19 @@ export default function L18Estequiometria() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Pesa el magnesio</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Pesa el magnesio</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">El magnesio arde: 2 Mg + O₂ → 2 MgO. ¿Cuántos gramos de magnesio hay que quemar para obtener 80 g de óxido de magnesio? (Mg = 24, MgO = 40 g/mol)</p>
-                <p className="nb-caption">Arrastra el punto de la escala de la balanza.</p>
+                <p className="nb-lead">El magnesio arde: 2 Mg + O₂ → 2 MgO. ¿Cuántos gramos de magnesio hay que quemar para obtener 80 g de óxido de magnesio? (Mg = 24 g/mol, MgO = 40 g/mol)</p>
+                <p className="nb-caption">Pulsa las piezas de magnesio para pesarlas. Para devolver una, púlsala en el plato. Hay oxígeno suficiente para que reaccione todo el magnesio.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: masa de magnesio para obtener 80 gramos de óxido">
-                  <rect x={120} y={170} width={240} height={60} rx={10} fill={`${C.muted}22`} stroke={C.ink} />
-                  <rect x={170} y={185} width={140} height={30} rx={4} fill="#1d2a22" />
-                  <text x={240} y={207} textAnchor="middle" fontSize={18} fontFamily="monospace" fill={solved ? "#7cf29a" : "#e9f5b0"}>
-                    {`${state.m} g`}
-                  </text>
-                  {Array.from({ length: state.m / 12 }, (_, i) => (
-                    <rect key={i} x={243 - (state.m / 12) * 15 + i * 30} y={150} width={24} height={14} rx={3} fill={`${C.muted}88`} stroke={C.ink} />
-                  ))}
-                  <text x={240} y={110} textAnchor="middle" fontSize={14} fill={C.ink}>
-                    {`n(Mg) = ${num(n)} mol`}
-                  </text>
-                  <Scale x0={110} y={285} width={240} min={12} max={72} step={12} value={state.m} label="Mg" unit="g" color={C.ink} onChange={(m) => setState((s) => (s.m === m ? s : { m, checked: false }))} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" data-notebook-interactive aria-label="Reto: masa de magnesio para obtener 80 gramos de óxido">
+                  <Magnesium mass={state.m} oxide={mgoFrom(state.m)} moles={n} change={(m) => setState({ m, checked: false })} />
                 </svg>
               </div>
             </div>

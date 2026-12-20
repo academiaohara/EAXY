@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const CALC_SRC = "/lesson/notebook/reales-4esoa/calculadora.png";
 
 function CalculadoraFallback({ x, y }: { x: number; y: number }) {
@@ -155,7 +156,7 @@ export default function A20FormaExponencial() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · forma exponencial">Un exponente fraccionario es una raíz</PageHeading>
+              <PageHeading eyebrow="Explicar; forma exponencial">Un exponente fraccionario es una raíz</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -179,7 +180,7 @@ export default function A20FormaExponencial() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Correspondencia entre índice y denominador en radicales como potencias">
                     <rect x={44} y={38} width={392} height={116} rx={12} fill="#f7f8fd" stroke="#d9deef" strokeWidth={1.5} />
                     <text x={148} y={108} textAnchor="middle" fontSize={30} fontWeight={700} fill={C.ink}>
-                      ⁿ√(aᵐ)
+                      {hsub("ⁿ√(aᵐ)")}
                     </text>
                     <text x={240} y={106} textAnchor="middle" fontSize={26} fontWeight={600} fill={C.muted}>
                       =
@@ -205,10 +206,10 @@ export default function A20FormaExponencial() {
                       <g>
                         <rect x={44} y={182} width={392} height={96} rx={12} fill={`${C.tangent}12`} stroke={C.tangent} strokeWidth={1.6} />
                         <text x={240} y={214} textAnchor="middle" fontSize={14} fill={C.muted}>
-                          Ejemplo: ³√64 = ³√(2⁶)
+                          {hsub("Ejemplo: ³√64 = ³√(2⁶)")}
                         </text>
                         <text x={240} y={248} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.tangent}>
-                          2^(6/3) = 2² = 4
+                          {hsub("2^(6/3) = 2² = 4")}
                         </text>
                       </g>
                     )}
@@ -222,7 +223,7 @@ export default function A20FormaExponencial() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · simplificar y evaluar">Simplificar y calcular primero la raíz</PageHeading>
+              <PageHeading eyebrow="Explicar; simplificar y evaluar">Simplificar y calcular primero la raíz</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -248,13 +249,13 @@ export default function A20FormaExponencial() {
                     </text>
                     <rect x={60} y={64} width={160} height={54} rx={10} fill={`${C.curve}14`} stroke={C.curve} strokeWidth={1.5} />
                     <text x={140} y={97} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.curve}>
-                      ⁴√(a⁶) = a^(6/4)
+                      {hsub("⁴√(a⁶) = a^(6/4)")}
                     </text>
                     <path d="M228,91 H252" stroke={C.ink} strokeWidth={2} />
                     <path d="M252,91 l-7,-4 v8 z" fill={C.ink} />
                     <rect x={260} y={64} width={160} height={54} rx={10} fill={`${C.tangent}14`} stroke={C.tangent} strokeWidth={1.5} />
                     <text x={340} y={97} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.tangent}>
-                      a^(3/2) = √(a³)
+                      {hsub("a^(3/2) = √(a³)")}
                     </text>
 
                     {beat >= 1 && (
@@ -281,7 +282,7 @@ export default function A20FormaExponencial() {
                         <path d="M296,210 H328" stroke={C.tangent} strokeWidth={2} />
                         <path d="M328,210 l-7,-4 v8 z" fill={C.tangent} />
                         <text x={312} y={198} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.tangent}>
-                          ( )²
+                          {hsub("( )²")}
                         </text>
 
                         <rect x={334} y={182} width={102} height={56} rx={10} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.8} />
@@ -293,7 +294,7 @@ export default function A20FormaExponencial() {
 
                     {beat >= 2 && (
                       <text x={240} y={278} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>
-                        36^(3/2) = 6³ = 216   ·   81^(3/4) = 3³ = 27
+                        {hsub("36^(3/2) = 6³ = 216   ·   81^(3/4) = 3³ = 27")}
                       </text>
                     )}
                   </svg>
@@ -306,7 +307,7 @@ export default function A20FormaExponencial() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · uso de la calculadora">Raíces con la calculadora</PageHeading>
+              <PageHeading eyebrow="Explicar; uso de la calculadora">Raíces con la calculadora</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -378,7 +379,7 @@ export default function A20FormaExponencial() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">De radical a potencia y su valor</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">De radical a potencia y su valor</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -387,9 +388,7 @@ export default function A20FormaExponencial() {
                 <Formula tex={`\\sqrt[4]{81^3} \\quad\\longrightarrow\\quad 81^{${state.m}/${state.n}}`} />
                 <Note tone="blue">Calcula primero la raíz y después la potencia para situar el valor.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

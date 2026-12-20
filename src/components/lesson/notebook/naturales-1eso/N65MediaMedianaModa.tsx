@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -146,7 +146,7 @@ export default function N65MediaMedianaModa() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · repartir por igual">La media</PageHeading>
+              <PageHeading eyebrow="Explicar; repartir por igual">La media</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -196,7 +196,7 @@ export default function N65MediaMedianaModa() {
           const even = [4, 6, 8, 8, 9, 10, 10, 10];
           return (
             <>
-              <PageHeading eyebrow="Explicar · el dato del centro">La mediana</PageHeading>
+              <PageHeading eyebrow="Explicar; el dato del centro">La mediana</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -236,7 +236,7 @@ export default function N65MediaMedianaModa() {
           const f = [1, 2, 3, 4, 5, 6].map((v) => DICE.filter((d) => d === v).length);
           return (
             <>
-              <PageHeading eyebrow="Explicar · el que más se repite">La moda</PageHeading>
+              <PageHeading eyebrow="Explicar; el que más se repite">La moda</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -274,15 +274,13 @@ export default function N65MediaMedianaModa() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Tres condiciones</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Tres condiciones</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra la parte de arriba de cada torre para conseguir cinco datos con:</p>
                 <Formula tex="\bar{x} = 6 \qquad Me = 5 \qquad Mo = 4" />
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

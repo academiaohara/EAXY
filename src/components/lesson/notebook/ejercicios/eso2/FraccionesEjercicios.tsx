@@ -41,6 +41,31 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\frac{3}{4} + \frac{5}{6} - \frac{1}{3} = \frac{5}{4}`,
   },
   {
+    title: "El kilo de cerezas",
+    level: "basico",
+    lesson: 4,
+    statement: String.raw`Por $\frac{3}{4}$ de kilo de cerezas hemos pagado $2{,}40$ €. ¿A cómo está el kilo?`,
+    steps: [
+      { tex: String.raw`2{,}40 : 3 = 0{,}80`, say: "Calculamos lo que cuesta un cuarto de kilo: los 2,40 € son 3 cuartos." },
+      { tex: String.raw`0{,}80 \cdot 4 = 3{,}20`, say: "Un kilo son 4 cuartos." },
+      { tex: String.raw`2{,}40 : \frac{3}{4} = \frac{2{,}40 \cdot 4}{3} = 3{,}20`, say: "En una sola cuenta: dividimos el precio entre la fracción de kilo." },
+    ],
+    answer: "El kilo está a 3,20 €",
+  },
+  {
+    title: "Los tarros de mermelada",
+    level: "basico",
+    lesson: 4,
+    statement: "Con dos kilos y cuarto de mermelada llenamos seis tarros iguales. ¿Qué fracción de kilo lleva cada tarro?",
+    steps: [
+      { tex: String.raw`2 + \frac{1}{4} = \frac{8}{4} + \frac{1}{4} = \frac{9}{4}`, say: "Escribimos dos kilos y cuarto como una sola fracción." },
+      { tex: String.raw`\frac{9}{4} : 6 = \frac{9}{4 \cdot 6} = \frac{9}{24}`, say: "Repartimos entre los 6 tarros: dividir entre 6 es multiplicar el denominador por 6." },
+      { tex: String.raw`\frac{9}{24} = \frac{9 : 3}{24 : 3} = \frac{3}{8}`, say: "Simplificamos entre 3." },
+    ],
+    answer: "Cada tarro lleva 3/8 de kilo",
+    answerTex: String.raw`\frac{3}{8} \text{ kg}`,
+  },
+  {
     title: "Multiplicar y dividir",
     level: "medio",
     statement: String.raw`Calcula: $$\left(\frac{2}{3} \cdot \frac{9}{4}\right) : \frac{3}{5}$$`,
@@ -63,6 +88,31 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`\frac{1}{2} + \frac{1}{2} = 1`, say: "Hacemos la suma." },
     ],
     answer: "El resultado es 1",
+  },
+  {
+    title: "La vela del apagón",
+    level: "medio",
+    lesson: 6,
+    statement: String.raw`Durante un apagón se gastan $\frac{3}{10}$ de una vela. El trozo que queda mide 28 cm. ¿Cuánto medía la vela entera?`,
+    steps: [
+      { tex: String.raw`1 - \frac{3}{10} = \frac{7}{10}`, say: "Calculamos la fracción de vela que queda." },
+      { tex: String.raw`28 : 7 = 4`, say: "Los 28 cm son 7 décimos: un décimo mide 4 cm." },
+      { tex: String.raw`4 \cdot 10 = 40`, say: "La vela entera son 10 décimos." },
+    ],
+    answer: "La vela medía 40 cm",
+  },
+  {
+    title: "El pienso del granjero",
+    level: "medio",
+    lesson: 6,
+    statement: String.raw`Un granjero tiene 3 500 kg de pienso. En junio gasta $\frac{3}{7}$ y en julio, $\frac{3}{4}$ de lo que le quedaba. ¿Cuántos kilos tiene a primeros de agosto?`,
+    steps: [
+      { tex: String.raw`\frac{3}{7} \text{ de } 3\,500 = \frac{3 \cdot 3\,500}{7} = 1\,500`, say: "Calculamos lo que gasta en junio." },
+      { tex: String.raw`3\,500 - 1\,500 = 2\,000`, say: "Restamos para saber lo que le queda al acabar junio." },
+      { tex: String.raw`\frac{3}{4} \text{ de } 2\,000 = 1\,500`, say: "En julio la fracción es de lo que quedaba, no del total." },
+      { tex: String.raw`2\,000 - 1\,500 = 500`, say: "Restamos lo de julio." },
+    ],
+    answer: "Le quedan 500 kg",
   },
   {
     title: "El depósito de agua",
@@ -92,6 +142,39 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "El resultado es 3/2",
     answerTex: String.raw`\left(\frac{2}{3}\right)^2 \cdot \left(\frac{3}{2}\right)^3 = \frac{3}{2}`,
+  },
+  {
+    title: "La cesta de manzanas",
+    level: "reto",
+    lesson: 6,
+    statement: (
+      <p>
+        María vuelve de la huerta con una cesta de manzanas. A su amiga Sara le da la mitad más media manzana. A su tía Rosa,
+        la mitad de las que le quedan más media. A Francisco, otra vez la mitad más media, y se queda sin ninguna. Nunca ha
+        partido una manzana. ¿Cuántas cogió?
+      </p>
+    ),
+    steps: [
+      { say: "Recorremos el problema al revés: sabemos cómo acaba, con 0 manzanas." },
+      { tex: String.raw`\frac{x}{2} - \frac{1}{2} = 0 \;\Rightarrow\; x = 1`, say: "Antes de Francisco tenía x: le da la mitad más media y le queda la otra mitad menos media, que es 0." },
+      { tex: String.raw`\frac{y}{2} - \frac{1}{2} = 1 \;\Rightarrow\; y = 3`, say: "Antes de Rosa: lo que le queda después es 1." },
+      { tex: String.raw`\frac{z}{2} - \frac{1}{2} = 3 \;\Rightarrow\; z = 7`, say: "Antes de Sara: lo que le queda es 3." },
+    ],
+    answer: "Cogió 7 manzanas",
+  },
+  {
+    title: "Parejas en el baile",
+    level: "reto",
+    lesson: 6,
+    statement: String.raw`En un baile, $\frac{3}{4}$ de los hombres bailan con $\frac{3}{5}$ de las mujeres, en parejas de un hombre y una mujer. ¿Qué fracción de los asistentes no está bailando?`,
+    steps: [
+      { tex: String.raw`\frac{3}{4} H = \frac{3}{5} M`, say: "Cada pareja es un hombre y una mujer: los que bailan de cada grupo son el mismo número." },
+      { tex: String.raw`H = 4 \qquad M = 5 \;\Rightarrow\; \frac{3}{4} \cdot 4 = 3 = \frac{3}{5} \cdot 5`, say: "Probamos con 4 hombres y 5 mujeres: bailan 3 de cada." },
+      { tex: String.raw`\frac{3 + 3}{4 + 5} = \frac{6}{9} = \frac{2}{3}`, say: "Bailan 6 de cada 9 asistentes." },
+      { tex: String.raw`1 - \frac{2}{3} = \frac{1}{3}`, say: "Restamos de la unidad para saber los que no bailan." },
+    ],
+    answer: "No baila 1/3 de los asistentes",
+    answerTex: String.raw`\frac{1}{3}`,
   },
 ];
 
@@ -198,7 +281,20 @@ function Deposito({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Equivalentes, Doceavos, null, null, Deposito, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Equivalentes,
+  Doceavos,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  Deposito,
+  null,
+  null,
+  null,
+];
 
 export default function FraccionesEjercicios() {
   return (

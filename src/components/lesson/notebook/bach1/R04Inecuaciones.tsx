@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -67,7 +67,7 @@ export default function R04Inecuaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · comparar">Desigualdad e inecuación</PageHeading>
+              <PageHeading eyebrow="Explicar; comparar">Desigualdad e inecuación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -92,7 +92,7 @@ export default function R04Inecuaciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · equivalencias">Transformaciones que mantienen la solución</PageHeading>
+              <PageHeading eyebrow="Explicar; equivalencias">Transformaciones que mantienen la solución</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Partimos de 1 &lt; 3.</p>
@@ -119,7 +119,7 @@ export default function R04Inecuaciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un ejemplo">Resolver una inecuación de primer grado</PageHeading>
+              <PageHeading eyebrow="Explicar; un ejemplo">Resolver una inecuación de primer grado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">3x − 5 &lt; x + 3</p>
@@ -144,16 +144,14 @@ export default function R04Inecuaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">−2x ≥ 6</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">−2x ≥ 6</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Construye la solución de <strong>−2x ≥ 6</strong>. Arrastra un extremo más allá del borde para llevarlo a ±∞ y toca su paréntesis para abrirlo o cerrarlo.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

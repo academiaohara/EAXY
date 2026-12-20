@@ -1,3 +1,5 @@
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L08, { D0, checkDistance, energy } from "@/components/lesson/notebook/fq1b/L08Ionico";
@@ -5,6 +7,7 @@ import L09, { aroundC, aroundO, checkCO2, electronsUsed } from "@/components/les
 import L10, { checkWater, totalDipole } from "@/components/lesson/notebook/fq1b/L10Geometria";
 import L11, { checkTrend } from "@/components/lesson/notebook/fq1b/L11Intermoleculares";
 import L12, { PHOTON_EV, checkGap, kindOf } from "@/components/lesson/notebook/fq1b/L12Metalico";
+import { TEMA3_FQ1B_READY_SRCS } from "@/components/lesson/notebook/fq1b/tema3-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -30,7 +33,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Física y Química 1.º Bachillerato · 03 Enlace químico", () => {
+describe("Física y Química 1.º Bachillerato; 03 Enlace químico", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     const slugs = ["enlace-ionico-redes", "enlace-covalente-lewis", "geometria-molecular-polaridad", "fuerzas-intermoleculares", "enlace-metalico-propiedades"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fb1`)).toBe(`fq1b-${String(8 + i).padStart(2, "0")}`));
@@ -111,9 +114,8 @@ describe("Física y Química 1.º Bachillerato · 03 Enlace químico", () => {
 
     openAt("fq1b-09", 2);
     render(<L09 />);
-    press(control(/^orden de enlace: /), "ArrowRight", 2);
-    press(control(/^orden de enlace: /), "ArrowLeft");
-    press(control(/^pares solitarios en cada O: /), "ArrowRight", 2);
+    press(control(/^Añadir enlace izquierdo/), "Enter");
+    press(control(/^Añadir par al oxígeno derecho/), "Enter", 2);
     expect(check()).toBe("true");
   });
 
@@ -137,5 +139,42 @@ describe("Física y Química 1.º Bachillerato · 03 Enlace químico", () => {
     press(control(/^banda prohibida: /), "ArrowLeft", 30);
     press(control(/^banda prohibida: /), "ArrowRight");
     expect(check()).toBe("true");
+  });
+
+  it("sin cuadros de texto en la página de reto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("los PNG reutilizados existen en public y pesan menos de 150 KB", () => {
+    for (const src of Object.values(TEMA3_FQ1B_READY_SRCS)) {
+      const abs = join(process.cwd(), "public", src.replace(/^\//, ""));
+      const stat = statSync(abs);
+      expect(stat.isFile()).toBe(true);
+      expect(stat.size).toBeGreaterThan(0);
+      expect(stat.size).toBeLessThan(150 * 1024);
+    }
+  });
+
+  it("geometría SVG libre de NaN e Infinity en todas las hojas", () => {
+    const attrs = ["d", "x1", "y1", "x2", "y2", "points"] as const;
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of Array.from(container.querySelectorAll("svg *"))) {
+          for (const attr of attrs) {
+            const v = el.getAttribute(attr);
+            if (v !== null) expect(v).not.toMatch(/NaN|Infinity/);
+          }
+        }
+        cleanup();
+      }
+    }
   });
 });

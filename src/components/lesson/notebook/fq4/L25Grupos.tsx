@@ -1,17 +1,19 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { EMPTY_MOLECULE, MoleculeBuilder, MoleculeDrawing, VALENCE, bondsOf, missing, moleculeStatus, template, validMolecule, type Molecule } from "../interactivos/Moleculas";
 
+import { hsub } from "../svg-sub";
+import { Bottle, arrange } from "./organica";
 /** Física y Química 4.º ESO · 06 Química del carbono · 3. Grupos funcionales. */
 
-const METHANOL = template([["C", -20, 0], ["O", 30, 0], ["H", 62, 0], ["H", -20, -36], ["H", -20, 36], ["H", -56, 0]], [[0, 1, 1], [1, 2, 1], [0, 3, 1], [0, 4, 1], [0, 5, 1]]);
+const METHANOL = template([["C", -37, 0], ["O", 30, 0], ["H", 84, 0], ["H", -37, -54], ["H", -37, 54], ["H", -91, 0]], [[0, 1, 1], [1, 2, 1], [0, 3, 1], [0, 4, 1], [0, 5, 1]]);
 const ACETIC = template(
-  [["C", -40, 0], ["C", 10, 0], ["O", 10, -40], ["O", 56, 14], ["H", 86, 14], ["H", -76, 0], ["H", -40, -36], ["H", -40, 36]],
+  [["C", -63, 0], ["C", 5, 0], ["O", 5, -63], ["O", 65, 24], ["H", 119, 24], ["H", -117, 0], ["H", -63, -54], ["H", -63, 54]],
   [[0, 1, 1], [1, 2, 2], [1, 3, 1], [3, 4, 1], [0, 5, 1], [0, 6, 1], [0, 7, 1]],
 );
 
@@ -80,12 +82,12 @@ export default function L25Grupos() {
   ];
 
   return (
-    <Notebook lessonId="fq4-25" title="Grupos funcionales" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-25" title="Grupos funcionales" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cadena + grupo funcional">El grupo que da carácter</PageHeading>
+              <PageHeading eyebrow="Explicar; cadena + grupo funcional">El grupo que da carácter</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -98,13 +100,23 @@ export default function L25Grupos() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="El metanol y su grupo −OH">
-                    <MoleculeDrawing value={METHANOL} x={230} y={150} scale={1.2} />
-                    {beat >= 1 && <circle cx={230 + 46 * 1.2} cy={150} r={48} fill="none" stroke={C.tangent} strokeWidth={2} strokeDasharray="5 4" />}
-                    {beat >= 1 && (
-                      <text x={286} y={225} textAnchor="middle" fontSize={14} fill={C.tangent}>
-                        −OH
+                    <g pointerEvents="none">
+                      <rect x={32} y={28} width={416} height={264} rx={16} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                      {beat >= 1 && <circle cx={230 + 57 * 1.2} cy={146} r={63} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={2} strokeDasharray="5 4" />}
+                      <MoleculeDrawing value={METHANOL} x={230} y={146} scale={1.2} />
+                      <rect x={76} y={232} width={142} height={28} rx={14} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                      <text x={147} y={251} textAnchor="middle" fontSize={13.5} fontWeight={600} fill={C.ink}>
+                        {hsub("metanol · CH₃OH")}
                       </text>
-                    )}
+                      {beat >= 1 && (
+                        <>
+                          <rect x={234} y={232} width={164} height={28} rx={14} fill="#fffef7" stroke={C.tangent} strokeOpacity={0.65} strokeWidth={1.3} />
+                          <text x={316} y={251} textAnchor="middle" fontSize={13.5} fontWeight={600} fill={C.tangent}>
+                            grupo alcohol: −OH
+                          </text>
+                        </>
+                      )}
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -113,7 +125,7 @@ export default function L25Grupos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · terminaciones">Familias principales</PageHeading>
+              <PageHeading eyebrow="Explicar; terminaciones">Familias principales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -126,16 +138,50 @@ export default function L25Grupos() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Ácido etanoico">
                     {beat === 0 ? (
-                      <text x={240} y={160} textAnchor="middle" fontSize={24} fill={C.ink}>
-                        −OH · −CHO · −CO−
-                      </text>
-                    ) : (
-                      <>
-                        <MoleculeDrawing value={ACETIC} x={230} y={150} scale={1.1} />
-                        <text x={240} y={250} textAnchor="middle" fontSize={14} fill={C.tangent}>
-                          ácido etanoico · CH₃−COOH
+                      <g pointerEvents="none">
+                        <rect x={112} y={20} width={256} height={24} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                        <text x={240} y={36} textAnchor="middle" fontSize={12} fill={C.muted}>
+                          Grupos oxigenados más frecuentes
                         </text>
-                      </>
+                        {[
+                          { group: "−OH", family: "alcoholes", ex: "CH₃−OH", color: C.tangent },
+                          { group: "−CHO", family: "aldehídos", ex: "H−CHO", color: C.curve },
+                          { group: "−CO−", family: "cetonas", ex: "CH₃−CO−CH₃", color: C.derivative },
+                        ].map((item, i) => {
+                          const x = 22 + i * 150;
+                          return (
+                            <g key={item.group}>
+                              <rect x={x} y={62} width={136} height={206} rx={14} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.4} />
+                              <rect x={x + 18} y={84} width={100} height={46} rx={10} fill="#fffef7" stroke={item.color} strokeOpacity={0.5} strokeWidth={1.5} />
+                              <text x={x + 68} y={114} textAnchor="middle" fontSize={20} fontWeight={700} fill={item.color}>
+                                {item.group}
+                              </text>
+                              <text x={x + 68} y={168} textAnchor="middle" fontSize={14.5} fontWeight={600} fill={C.ink}>
+                                {item.family}
+                              </text>
+                              <rect x={x + 14} y={196} width={108} height={28} rx={14} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.1} />
+                              <text x={x + 68} y={215} textAnchor="middle" fontSize={12} fill={C.muted}>
+                                {hsub(item.ex)}
+                              </text>
+                            </g>
+                          );
+                        })}
+                      </g>
+                    ) : (
+                      <g pointerEvents="none">
+                        <rect x={22} y={28} width={436} height={264} rx={16} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                        <rect x={155} y={47} width={176} height={154} rx={26} fill={`${C.tangent}12`} stroke={C.tangent} strokeDasharray="5 4" />
+                        <MoleculeDrawing value={ACETIC} x={182} y={146} scale={1.06} />
+                        <rect x={338} y={76} width={102} height={134} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                        <Bottle x={389} y={132} vinegar />
+                        <text x={389} y={196} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.muted}>
+                          CH₃COOH (ac)
+                        </text>
+                        <rect x={92} y={236} width={296} height={30} rx={15} fill="#fffef7" stroke={C.tangent} strokeOpacity={0.55} strokeWidth={1.4} />
+                        <text x={240} y={256} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
+                          {hsub("ácido etanoico · CH₃−COOH")}
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -144,21 +190,19 @@ export default function L25Grupos() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye el etanol</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye el etanol</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Construye la molécula de etanol, C₂H₆O.</p>
-                <p className="nb-caption">Pulsa un elemento de la bandeja para ponerlo. Pulsa dos átomos seguidos para unirlos; arrastra un átomo para recolocarlo.</p>
+                <p className="nb-caption">Pulsa los elementos de la bandeja y une los átomos por parejas. Repite una pareja para crear un enlace doble. Puedes arrastrar cada átomo.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: construir el etanol">
-                  <MoleculeBuilder value={state.mol} onChange={(mol) => setState({ mol, checked: false })} palette={["C", "H", "O"]} maxAtoms={10} done={solved} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" data-notebook-interactive aria-label="Reto: construir el etanol">
+                  <MoleculeBuilder value={state.mol} onChange={(mol) => setState({ mol:arrange(state.mol,mol,"ethanol"), checked: false })} palette={["C", "H", "O"]} maxAtoms={10} done={solved} />
                 </svg>
               </div>
             </div>

@@ -24,7 +24,7 @@ export function Lm73Definicion() {
       check={(s) => checkDelta(s.n)}
       theory={[
         {
-          eyebrow: "Explicar · idea",
+          eyebrow: "Explicar; idea",
           title: "Acercarse sin llegar",
           say: "lím x→a f(x) = L significa que, al acercarse x a a, los valores f(x) se acercan a L tanto como se quiera. Importa lo que pasa cerca de a, no en a.",
           doubt: ["¿Y si f(a) no existe?", "Puede haber límite igual: el límite no mira el valor en a."],
@@ -41,7 +41,7 @@ export function Lm73Definicion() {
           ),
         },
         {
-          eyebrow: "Explicar · ε y δ",
+          eyebrow: "Explicar; ε y δ",
           title: "La definición precisa",
           say: "Para cada distancia ε a L, por pequeña que sea, existe una distancia δ a a tal que, si x está a menos de δ de a (sin ser a), f(x) está a menos de ε de L.",
           doubt: ["¿Quién elige primero?", "Primero ε (la banda horizontal); después se busca δ (la franja vertical)."],
@@ -58,7 +58,7 @@ export function Lm73Definicion() {
           ),
         },
         {
-          eyebrow: "Explicar · laterales",
+          eyebrow: "Explicar; laterales",
           title: "Límites laterales",
           say: "Acercándose solo por la izquierda (x → a⁻) o solo por la derecha (x → a⁺) se obtienen los límites laterales. El límite existe si y solo si coinciden.",
           doubt: ["¿|x|/x en 0?", "Por la izquierda vale −1 y por la derecha 1: no existe el límite."],
@@ -118,7 +118,7 @@ export function Lm74Operaciones() {
       check={(s) => checkProducto(s.y)}
       theory={[
         {
-          eyebrow: "Explicar · reglas",
+          eyebrow: "Explicar; reglas",
           title: "Límite de una operación",
           say: "Si lím f = A y lím g = B, finitos, el límite de la suma, la resta, el producto y el cociente (con B ≠ 0) es la misma operación con A y B.",
           doubt: ["¿Y las potencias?", "lím fⁿ = Aⁿ, y lím √f = √A si tiene sentido."],
@@ -130,7 +130,7 @@ export function Lm74Operaciones() {
           ),
         },
         {
-          eyebrow: "Explicar · sustituir",
+          eyebrow: "Explicar; sustituir",
           title: "Funciones continuas: sustituir",
           say: "En las funciones elementales, en un punto de su dominio, el límite es el valor de la función: basta sustituir.",
           doubt: ["¿(x² − 2x)/(x − 1) en 3?", "(9 − 6)/2 = 3/2 = 1,5."],
@@ -142,7 +142,7 @@ export function Lm74Operaciones() {
           ),
         },
         {
-          eyebrow: "Explicar · c/0",
+          eyebrow: "Explicar; c/0",
           title: "Dividir entre cero",
           say: "Si lím f = 3 y lím g = 0, el cociente f/g no tiene límite finito: se hace tan grande como se quiera (∞, con el signo que toque).",
           doubt: ["¿Es indeterminado?", "No: c/0 con c ≠ 0 da ∞. Indeterminado es 0/0."],
@@ -196,7 +196,7 @@ export function Lm75Infinitos() {
       check={(s) => checkInfinitoDosLados(s.c, s.n)}
       theory={[
         {
-          eyebrow: "Explicar · infinito",
+          eyebrow: "Explicar; infinito",
           title: "Cuando la función crece sin cota",
           say: "lím x→a f(x) = +∞ si f(x) supera cualquier número al acercarse x a a. Pasa típicamente con c/0, c ≠ 0.",
           doubt: ["¿Qué signo tiene?", "El de c entre el signo del denominador a cada lado."],
@@ -208,7 +208,7 @@ export function Lm75Infinitos() {
           ),
         },
         {
-          eyebrow: "Explicar · asíntota",
+          eyebrow: "Explicar; asíntota",
           title: "Asíntota vertical",
           say: "Si algún límite lateral en a es ±∞, la recta x = a es una asíntota vertical. Se buscan donde se anula el denominador y no el numerador.",
           doubt: ["¿(x + 1)/(x − 4)?", "x = 4 anula el denominador y no el numerador: asíntota x = 4."],
@@ -220,7 +220,7 @@ export function Lm75Infinitos() {
           ),
         },
         {
-          eyebrow: "Explicar · potencia par",
+          eyebrow: "Explicar; potencia par",
           title: "Potencia par en el denominador",
           say: "Con (x − a)² abajo, el denominador es positivo a los dos lados: los dos laterales tienen el mismo signo.",
           doubt: ["¿1/(x − 3)²?", "+∞ por los dos lados."],
@@ -273,7 +273,7 @@ export function Lm76Infinito() {
       check={(s) => checkAsintotaH(s.p, s.a)}
       theory={[
         {
-          eyebrow: "Explicar · grados",
+          eyebrow: "Explicar; grados",
           title: "Comparar grados",
           say: "En un cociente de polinomios, cuando x → ±∞ manda el término de mayor grado de arriba y de abajo.",
           doubt: ["¿Por qué?", "Los demás términos son despreciables frente al de mayor grado."],
@@ -283,7 +283,7 @@ export function Lm76Infinito() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplos",
+          eyebrow: "Explicar; ejemplos",
           title: "Tres casos",
           say: "(5x³ − 2)/(2x³ + 1) → 5/2. (x² + 1)/x³ → 0. x³/(x² + 1) → +∞ cuando x → +∞.",
           doubt: ["¿Y en −∞?", "Mismo razonamiento, cuidando el signo de las potencias impares."],
@@ -295,7 +295,7 @@ export function Lm76Infinito() {
           ),
         },
         {
-          eyebrow: "Explicar · asíntota",
+          eyebrow: "Explicar; asíntota",
           title: "Asíntotas horizontales",
           say: "Si lím x→±∞ f(x) = L finito, la recta y = L es asíntota horizontal: la gráfica se pega a ella en los extremos.",
           doubt: ["¿Puede cortarla?", "Sí, en la parte central; lo que importa es lo que pasa lejos."],
@@ -348,7 +348,7 @@ export function Lm77CeroCero() {
       check={(s) => checkHueco2(s.x, s.y)}
       theory={[
         {
-          eyebrow: "Explicar · factorizar",
+          eyebrow: "Explicar; factorizar",
           title: "Simplificar el factor que se anula",
           say: "Si al sustituir queda 0/0, numerador y denominador tienen el factor (x − a). Se factoriza, se simplifica y se vuelve a sustituir.",
           doubt: ["¿Por qué se puede simplificar?", "Porque en el límite x ≠ a: el factor no es 0."],
@@ -360,7 +360,7 @@ export function Lm77CeroCero() {
           ),
         },
         {
-          eyebrow: "Explicar · trinomio",
+          eyebrow: "Explicar; trinomio",
           title: "Con dos trinomios",
           say: "(x² − 3x + 2)/(x² − 1) en x = 1: los dos se anulan. Se factorizan con sus raíces.",
           doubt: ["¿Factorizaciones?", "(x − 1)(x − 2) arriba y (x − 1)(x + 1) abajo."],
@@ -372,7 +372,7 @@ export function Lm77CeroCero() {
           ),
         },
         {
-          eyebrow: "Explicar · conjugado",
+          eyebrow: "Explicar; conjugado",
           title: "Con raíces: el conjugado",
           say: "Si hay una raíz, se multiplica arriba y abajo por el conjugado y se usa (a − b)(a + b) = a² − b².",
           doubt: ["¿(√(x + 1) − 2)/(x − 3)?", "Queda 1/(√(x + 1) + 2) → 1/4."],
@@ -421,7 +421,7 @@ export function Lm78InfInf() {
       check={(s) => checkConjugado(s.b)}
       theory={[
         {
-          eyebrow: "Explicar · ∞/∞",
+          eyebrow: "Explicar; ∞/∞",
           title: "Dividir por la mayor potencia",
           say: "Con ∞/∞ se divide arriba y abajo entre la mayor potencia de x: los términos 1/xᵏ tienden a 0.",
           doubt: ["¿Con una raíz?", "√(4x² + 1)/x = √(4 + 1/x²) → 2, para x → +∞."],
@@ -433,7 +433,7 @@ export function Lm78InfInf() {
           ),
         },
         {
-          eyebrow: "Explicar · ∞ − ∞",
+          eyebrow: "Explicar; ∞ − ∞",
           title: "Con raíces: el conjugado",
           say: "√(x² + x) − x da ∞ − ∞. Se multiplica y divide por el conjugado √(x² + x) + x.",
           doubt: ["¿Qué queda?", "x / (√(x² + x) + x) → 1/2."],
@@ -445,7 +445,7 @@ export function Lm78InfInf() {
           ),
         },
         {
-          eyebrow: "Explicar · fracciones",
+          eyebrow: "Explicar; fracciones",
           title: "Restar fracciones",
           say: "Si ∞ − ∞ viene de dos fracciones, se restan con denominador común y suele quedar un 0/0.",
           doubt: ["¿1/(x − 1) − 2/(x² − 1) en 1?", "Queda (x − 1)/(x² − 1) = 1/(x + 1) → 1/2."],

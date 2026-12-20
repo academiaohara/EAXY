@@ -169,7 +169,7 @@ export default function N04OrdenOperaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explorar · dos lecturas">¿Quién tiene razón?</PageHeading>
+              <PageHeading eyebrow="Explorar; dos lecturas">¿Quién tiene razón?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Ana y Leo calculan 6 + 2 · 4.</p>
@@ -184,7 +184,7 @@ export default function N04OrdenOperaciones() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Las dos formas de calcular 6 + 2 · 4">
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Las dos formas de calcular 6 + 2; 4">
                     <text x={240} y={50} textAnchor="middle" fontSize={28} fill={C.ink}>
                       6 + 2 · 4
                     </text>
@@ -217,7 +217,7 @@ export default function N04OrdenOperaciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el orden fijo">Los niveles</PageHeading>
+              <PageHeading eyebrow="Explicar; el orden fijo">Los niveles</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">3 + 4 · (5 − 2) − 6 : 2</p>
@@ -244,7 +244,7 @@ export default function N04OrdenOperaciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · empates">Mismo nivel: de izquierda a derecha</PageHeading>
+              <PageHeading eyebrow="Explicar; empates">Mismo nivel: de izquierda a derecha</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Cuando hay empate de nivel, manda el orden de lectura.</p>
@@ -282,7 +282,7 @@ export default function N04OrdenOperaciones() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Aplicar · escribir la cuenta">Del problema a la expresión</PageHeading>
+              <PageHeading eyebrow="Aplicar; escribir la cuenta">Del problema a la expresión</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -332,7 +332,7 @@ export default function N04OrdenOperaciones() {
         const { tokens, next } = STAGES[state.stage]!;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Resuelve por niveles</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Resuelve por niveles</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Pulsa la operación que toca hacer primero. La expresión se irá reduciendo.</p>

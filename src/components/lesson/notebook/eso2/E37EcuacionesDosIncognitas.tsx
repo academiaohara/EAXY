@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, PageHeading, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -163,7 +163,7 @@ export default function E37EcuacionesDosIncognitas() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ax + by = c">Una ecuación, muchas parejas</PageHeading>
+              <PageHeading eyebrow="Explicar; ax + by = c">Una ecuación, muchas parejas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -197,7 +197,7 @@ export default function E37EcuacionesDosIncognitas() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · sustituir y despejar">Soluciones: parejas que cumplen la igualdad</PageHeading>
+              <PageHeading eyebrow="Explicar; sustituir y despejar">Soluciones: parejas que cumplen la igualdad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="3x + y = 12" />
@@ -252,7 +252,7 @@ export default function E37EcuacionesDosIncognitas() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · representación gráfica">Las soluciones forman una recta</PageHeading>
+              <PageHeading eyebrow="Explicar; representación gráfica">Las soluciones forman una recta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -313,7 +313,7 @@ export default function E37EcuacionesDosIncognitas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: traza 2x + y = 7</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: traza 2x + y = 7</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -322,9 +322,7 @@ export default function E37EcuacionesDosIncognitas() {
                 </p>
                 <Formula tex="2x + y = 7" />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

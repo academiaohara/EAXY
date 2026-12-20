@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -79,14 +79,14 @@ export function checkEllipseVertices(px: number, py: number, qx: number, qy: num
     const pos = sumP < 10 ? "dentro" : "fuera";
     return {
       ok: false,
-      message: `Para P(${es(px)}, ${es(py)}), la suma PF + PF' es ${plainRelation(sumP).replace(/^= /, "")} ≠ 10: P queda por ${pos} de la elipse.`,
+      message: `Para P(${es(px)}, ${es(py)}), la suma PF + PF' es ${plainRelation(sumP).replace(/^=\s/, "")} ≠ 10: P queda por ${pos} de la elipse.`,
     };
   }
   if (Math.abs(sumQ - 10) > 0.05) {
     const pos = sumQ < 10 ? "dentro" : "fuera";
     return {
       ok: false,
-      message: `Para Q(${es(qx)}, ${es(qy)}), la suma QF + QF' es ${plainRelation(sumQ).replace(/^= /, "")} ≠ 10: Q queda por ${pos} de la elipse.`,
+      message: `Para Q(${es(qx)}, ${es(qy)}), la suma QF + QF' es ${plainRelation(sumQ).replace(/^=\s/, "")} ≠ 10: Q queda por ${pos} de la elipse.`,
     };
   }
   if (Math.abs(Math.abs(px) - Math.abs(qx)) < 0.5) {
@@ -189,7 +189,7 @@ export default function T51Conicas() {
           const onEllipse = Math.abs(sum - 10) <= 0.12;
           return (
             <>
-              <PageHeading eyebrow="Explicar · suma de distancias constante">
+              <PageHeading eyebrow="Explicar; suma de distancias constante">
                 La elipse
               </PageHeading>
               <div className="nb-columns">
@@ -254,7 +254,7 @@ export default function T51Conicas() {
                             strokeWidth={2}
                           />
                           <text x={240} y={34} textAnchor="middle" fontSize={14} fill={onEllipse ? C.tangent : C.point}>
-                            PF {plainRelation(dF1).replace(/^= /, "")} + PF′ {plainRelation(dF2).replace(/^= /, "")} {plainRelation(sum)}
+                            PF {plainRelation(dF1).replace(/^=\s/, "")} + PF′ {plainRelation(dF2).replace(/^=\s/, "")} {plainRelation(sum)}
                           </text>
                         </>
                       )}
@@ -298,7 +298,7 @@ export default function T51Conicas() {
 
           return (
             <>
-              <PageHeading eyebrow="Explicar · foco y recta directriz">
+              <PageHeading eyebrow="Explicar; foco y recta directriz">
                 La parábola
               </PageHeading>
               <div className="nb-columns">
@@ -365,7 +365,7 @@ export default function T51Conicas() {
                         strokeDasharray="4 4"
                       />
                       <text x={180} y={34} textAnchor="middle" fontSize={14} fill={onParab ? C.tangent : C.point}>
-                        PF {plainRelation(pf)} · dist(P, d) {plainRelation(pd)}
+                        PF {plainRelation(pf)}; dist(P, d) {plainRelation(pd)}
                       </text>
                     </g>
 
@@ -412,7 +412,7 @@ export default function T51Conicas() {
 
           return (
             <>
-              <PageHeading eyebrow="Explicar · diferencia de distancias constante">
+              <PageHeading eyebrow="Explicar; diferencia de distancias constante">
                 La hipérbola y resumen de cónicas
               </PageHeading>
               <div className="nb-columns">
@@ -485,7 +485,7 @@ export default function T51Conicas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Dos vértices de la elipse
             </PageHeading>
             <div className="nb-columns">
@@ -498,9 +498,7 @@ export default function T51Conicas() {
                 />
                 <Note tone="blue">Cada paso mueve una unidad entera sobre la cuadrícula.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

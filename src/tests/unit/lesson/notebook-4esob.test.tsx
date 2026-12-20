@@ -63,7 +63,7 @@ describe("4.º ESO B · 01 Números reales: intervalos", () => {
         openAt(id, page);
         render(<Lesson />);
         expect(screen.getByLabelText(/4\.º de ESO B/)).toBeInTheDocument();
-        fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+        fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
         cleanup();
       }
       openAt(id, 3);
@@ -125,7 +125,7 @@ describe("4.º ESO B · 03 Ecuaciones, inecuaciones y sistemas: lecciones propia
       for (const page of [0, 1, 2]) {
         openAt(id, page);
         render(<Lesson />);
-        fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+        fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
         cleanup();
       }
     }

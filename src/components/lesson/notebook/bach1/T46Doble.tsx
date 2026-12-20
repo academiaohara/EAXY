@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -65,7 +65,7 @@ export default function T46Doble() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · doble", "Explicar · ejemplo", "Explicar · mitad"][page]}>{["Ángulo doble", "Un ejemplo", "Ángulo mitad"][page]}</PageHeading>
+              <PageHeading eyebrow={["Explicar; doble", "Explicar; ejemplo", "Explicar; mitad"][page]}>{["Ángulo doble", "Un ejemplo", "Ángulo mitad"][page]}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 && (
@@ -139,16 +139,14 @@ export default function T46Doble() {
         const ink = C.tangent;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Coloca 2α</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Coloca 2α</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   El radio naranja es <strong>α</strong>, con cos α = 3/5. Gira el punto verde (de grado en grado) hasta el ángulo <strong>2α</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -64,7 +64,7 @@ export default function A112ProbRepaso() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Repaso · tabla de dos dados">Qué herramienta uso</PageHeading>
+              <PageHeading eyebrow="Repaso; tabla de dos dados">Qué herramienta uso</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">«Los dos dados sacan la misma puntuación».</p>
@@ -90,7 +90,7 @@ export default function A112ProbRepaso() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Repaso · independientes y dependientes">Una baraja o dos</PageHeading>
+              <PageHeading eyebrow="Repaso; independientes y dependientes">Una baraja o dos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Probabilidad de sacar dos sietes (hay cuatro en cada baraja de 40).</p>
@@ -132,7 +132,7 @@ export default function A112ProbRepaso() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Repaso · el contrario">Uno mayor que el otro</PageHeading>
+              <PageHeading eyebrow="Repaso; el contrario">Uno mayor que el otro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">«Uno de los dados tiene más puntos que el otro».</p>
@@ -157,16 +157,14 @@ export default function A112ProbRepaso() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Un 6 en alguno</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Un 6 en alguno</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Pulsa las casillas del suceso <strong>«sale un 6 en alguno de los dos dados»</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

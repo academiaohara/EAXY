@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -84,7 +84,7 @@ export default function B26CombVariaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · variaciones">Importa el orden, sin repetir</PageHeading>
+              <PageHeading eyebrow="Explicar; variaciones">Importa el orden, sin repetir</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Tiras de 5 elementos tomados de 9, sin repetir.</p>
@@ -120,7 +120,7 @@ export default function B26CombVariaciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un ejemplo">Cargos distintos</PageHeading>
+              <PageHeading eyebrow="Explicar; un ejemplo">Cargos distintos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">8 candidatos para presidente, secretario y tesorero.</p>
@@ -156,7 +156,7 @@ export default function B26CombVariaciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · comparar">Con o sin repetición</PageHeading>
+              <PageHeading eyebrow="Explicar; comparar">Con o sin repetición</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Números de dos cifras con los dígitos del 1 al 8.</p>
@@ -193,16 +193,14 @@ export default function B26CombVariaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Delegado y subdelegado</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Delegado y subdelegado</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Toca las fichas para cambiar de persona. Consigue las <strong>6 parejas distintas</strong> de delegado y subdelegado entre A, B y C.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

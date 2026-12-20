@@ -170,7 +170,7 @@ export function OhmIncognitaExplorador({ block }: { block: ToolBlock }) {
       </Svg>
       <Readout>
         <Stat color={MANIM.yellow} label="Fórmula">{formula}</Stat>
-        <Stat color={MANIM.green} label="Operación">{inc === "V" ? `${datos.a[2]} · ${datos.b[2]}` : `${datos.a[2]} ÷ ${datos.b[2]}`}</Stat>
+        <Stat color={MANIM.green} label="Operación">{inc === "V" ? `${datos.a[2]}; ${datos.b[2]}` : `${datos.a[2]} ÷ ${datos.b[2]}`}</Stat>
         <Stat color={MANIM.blue} label="Resultado">{f2(res)} {unidad}</Stat>
       </Readout>
       <Note>Tapa con el dedo la magnitud que buscas: si quedan una encima de otra, se dividen; si quedan una al lado de otra, se multiplican.</Note>

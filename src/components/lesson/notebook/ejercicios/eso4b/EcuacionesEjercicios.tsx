@@ -34,6 +34,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`x_1 = 3 \qquad x_2 = 2`,
   },
   {
+    title: "Una bicuadrada",
+    level: "basico",
+    lesson: 4,
+    statement: String.raw`Resuelve: $$x^4 - 13x^2 + 36 = 0$$`,
+    steps: [
+      { tex: String.raw`z = x^2: \quad z^2 - 13z + 36 = 0`, say: "Cambiamos x² por z." },
+      { tex: String.raw`z = \frac{13 \pm \sqrt{169 - 144}}{2} = \frac{13 \pm 5}{2} \;\Rightarrow\; z = 9,\ z = 4`, say: "Resolvemos la de segundo grado." },
+      { tex: String.raw`x = \pm 3, \quad x = \pm 2`, say: "Deshacemos el cambio: cada z positiva da dos x." },
+    ],
+    answer: "x = 3, −3, 2 y −2",
+    answerTex: String.raw`x = \pm 3,\ \pm 2`,
+  },
+  {
     title: "Ecuación irracional",
     level: "medio",
     lesson: 4,
@@ -60,6 +73,31 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`(-2,\ 3)`,
   },
   {
+    title: "Dos capitales",
+    level: "medio",
+    lesson: 13,
+    statement: "Invertimos 5 000 € en dos partes: una al 3 % anual y otra al 5 %. En un año ganamos 190 €. ¿Cuánto pusimos en cada una?",
+    steps: [
+      { tex: String.raw`\begin{cases} x + y = 5\,000 \\ 0{,}03x + 0{,}05y = 190 \end{cases}`, say: "Contamos el dinero invertido y los intereses." },
+      { tex: String.raw`0{,}03x + 0{,}05\,(5\,000 - x) = 190 \;\Rightarrow\; 250 - 0{,}02x = 190`, say: "Sustituimos y = 5 000 − x." },
+      { tex: String.raw`x = 3\,000 \qquad y = 2\,000`, say: "Despejamos." },
+    ],
+    answer: "3 000 € al 3 % y 2 000 € al 5 %",
+  },
+  {
+    title: "El camino alrededor del jardín",
+    level: "medio",
+    lesson: 3,
+    statement: "Un jardín de 12 m por 8 m está rodeado por un camino de anchura constante. Jardín y camino ocupan juntos 165 m². ¿Qué anchura tiene el camino?",
+    steps: [
+      { tex: String.raw`(12 + 2x)(8 + 2x) = 165`, say: "El camino añade x por cada lado: 2x al largo y 2x al ancho." },
+      { tex: String.raw`4x^2 + 40x - 69 = 0`, say: "Desarrollamos y pasamos todo a un lado." },
+      { tex: String.raw`x = \frac{-40 \pm \sqrt{1\,600 + 1\,104}}{8} = \frac{-40 \pm 52}{8}`, say: "Aplicamos la fórmula." },
+      { tex: String.raw`x = 1{,}5 \text{ m}`, say: "La solución negativa no vale: una anchura es positiva." },
+    ],
+    answer: "El camino mide 1,5 m de ancho",
+  },
+  {
     title: "Sistema de inecuaciones",
     level: "reto",
     lesson: 15,
@@ -84,6 +122,33 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "(4, 3) y (−3, −4)",
     answerTex: String.raw`(4,\ 3) \qquad (-3,\ -4)`,
+  },
+  {
+    title: "Diferencia 3 y producto 108",
+    level: "reto",
+    lesson: 11,
+    statement: "Halla dos números cuya diferencia es 3 y cuyo producto es 108.",
+    steps: [
+      { tex: String.raw`\begin{cases} x - y = 3 \\ x\,y = 108 \end{cases}`, say: "Escribimos el sistema: es no lineal por el producto." },
+      { tex: String.raw`(y + 3)\,y = 108 \;\Rightarrow\; y^2 + 3y - 108 = 0`, say: "Sustituimos x = y + 3." },
+      { tex: String.raw`y = \frac{-3 \pm 21}{2} \;\Rightarrow\; y = 9 \ \text{o}\ y = -12`, say: "Resolvemos." },
+      { tex: String.raw`(12,\ 9) \quad \text{o} \quad (-9,\ -12)`, say: "Calculamos x en cada caso." },
+    ],
+    answer: "12 y 9, o bien −9 y −12",
+  },
+  {
+    title: "Un área mayor que 21",
+    level: "reto",
+    lesson: 14,
+    statement: String.raw`Un rectángulo tiene lados $x$ y $10 - x$. ¿Para qué valores de $x$ su área es mayor que 21?`,
+    steps: [
+      { tex: String.raw`x\,(10 - x) > 21`, say: "Escribimos el área y pedimos que pase de 21." },
+      { tex: String.raw`x^2 - 10x + 21 < 0`, say: "Pasamos todo a un lado; al cambiar los signos, el sentido se invierte." },
+      { tex: String.raw`x^2 - 10x + 21 = 0 \;\Rightarrow\; x = 3,\ x = 7`, say: "Buscamos dónde vale cero." },
+      { tex: String.raw`3 < x < 7`, say: "La parábola abre hacia arriba: es negativa entre sus raíces." },
+    ],
+    answer: "Para x entre 3 y 7: (3, 7)",
+    answerTex: String.raw`x \in (3,\ 7)`,
   },
 ];
 
@@ -170,7 +235,19 @@ function RectaCirculo({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, null, Irracional, Parabola, SistemaIneq, RectaCirculo];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  null,
+  null,
+  Irracional,
+  Parabola,
+  null,
+  null,
+  SistemaIneq,
+  RectaCirculo,
+  null,
+  null,
+];
 
 export default function EcuacionesEjercicios() {
   return (

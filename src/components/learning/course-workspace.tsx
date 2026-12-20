@@ -109,7 +109,7 @@ export function CourseWorkspace({
   const Icon = SUBJECT_ICONS[subjectKey];
   const variant = getCourseVariantLabel(course.title);
   const context =
-    variant === subject?.label ? subject.label : `${subject?.label ?? "Curso"} · ${variant}`;
+    variant === subject?.label ? subject.label : `${subject?.label ?? "Curso"}; ${variant}`;
   const hasStarted = modules.some((courseModule) =>
     courseModule.lessons.some((lesson) => lesson.pathStatus !== "not_started"),
   );
@@ -183,7 +183,7 @@ export function CourseWorkspace({
                   <Link
                     href={resolveLessonHref(next.lesson.id)}
                     data-testid="course-hero-primary-cta"
-                    title={`Tema ${next.moduleNumber} · ${stripLessonNumber(next.lesson.title)}`}
+                    title={`Tema ${next.moduleNumber}; ${stripLessonNumber(next.lesson.title)}`}
                   />
                 }
               >
@@ -453,9 +453,9 @@ function TopicPanel({ courseSlug, courseModule, mode, onModeChange, prev, nextMo
           <div className="min-w-0">
             <p className={cn("text-xs", isExercises ? "font-medium text-orange-700" : "text-ink-muted")}>
               {isExercises
-                ? `Ejercicios · ${exerciseTotal} ${exerciseTotal === 1 ? "ejercicio" : "ejercicios"}`
+                ? `Ejercicios; ${exerciseTotal} ${exerciseTotal === 1 ? "ejercicio" : "ejercicios"}`
                 : `${total > 0 ? `${completed} de ${total} lecciones` : "Tema"}${
-                    exerciseTotal > 0 ? ` · ${exerciseTotal} ejercicios` : ""
+                    exerciseTotal > 0 ? `; ${exerciseTotal} ejercicios` : ""
                   }`}
             </p>
             <h2 className="line-clamp-2 font-brand text-3xl font-medium leading-tight tracking-[-0.015em] text-ink">

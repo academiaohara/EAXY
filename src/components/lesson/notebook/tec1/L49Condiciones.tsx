@@ -1,13 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, SetStateAction } from "react";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "../fq2/movimiento";
-import { Card, Link } from "./piezas";
 import { FlowShape } from "./L47Diagramas";
+import { Badge, CadBackdrop, ForceArrow, TPAL, TecDefs, TechRail, ToggleChip, useLiveClock, useTecId } from "./dibujo-tec";
 import { Board, SvgButton, runConditional, type World } from "./robot";
 
 /** Tecnología 1.º ESO · 07 Pensamiento computacional · 5. Condiciones y decisiones. */
@@ -31,11 +31,231 @@ export function checkDecision(n: number, side: "L" | "R") {
   return { ok: true, message: `Conseguido: con ${n} repeticiones girando a la ${SIDE_NAME[side]}, el robot decide en cada paso y acaba en la meta.` };
 }
 
-export default function L49Condiciones() {
-  const [state, setState] = useNotebookState("tec1-49", INITIAL, validate);
+function L49Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const [wallFront, setWallFront] = useState(true);
+  const [raining, setRaining] = useState(true);
+  const t = useLiveClock(page === 2, 1.2);
+
+  if (page === 0) {
+    const condArrow = `${id}-cond-arrow`;
+    const activeYes = beat === 0 || wallFront;
+    const activeNo = beat >= 1 && !wallFront;
+
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; una pregunta, dos caminos">Si…, entonces…, si no…</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>«Si hay muro delante, girar» solo gira cuando la condición es verdadera.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Con «si no» se añade lo que hay que hacer cuando es falsa: «si no, avanzar». Siempre se ejecuta una de las dos ramas, nunca las dos.</p>
+              <Note tone="blue">Las condiciones permiten que un programa reaccione a lo que encuentra.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Decisión: si hay muro delante girar, si no avanzar">
+              <defs>
+                <marker id={condArrow} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 z" fill={TPAL.muted} />
+                </marker>
+              </defs>
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="DECISIÓN · DOS CAMINOS EXCLUYENTES" />
+
+              {beat >= 1 && (
+                <ToggleChip
+                  x={288}
+                  y={16}
+                  w={172}
+                  h={22}
+                  label={wallFront ? "Sensor: muro delante" : "Sensor: camino libre"}
+                  ariaLabel="Simular muro delante o camino libre"
+                  active={wallFront}
+                  color={TPAL.warn}
+                  onClick={() => setWallFront((v) => !v)}
+                />
+              )}
+
+              <rect x={22} y={46} width={436} height={246} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <FlowShape shape={2} x={240} y={102} w={210} color={TPAL.warn} text="¿hay muro delante?" />
+
+              {/* Rama SÍ -> girar */}
+              <path d="M135,102 L106,102 L106,178" fill="none" stroke={activeYes ? TPAL.ok : TPAL.muted} strokeWidth={activeYes ? 2.4 : 1.4} markerEnd={`url(#${condArrow})`} />
+              <Badge x={112} y={82} text="sí" tone={activeYes ? "ok" : "neutral"} w={36} />
+              <FlowShape shape={1} x={106} y={200} w={132} color={activeYes ? TPAL.ok : TPAL.muted} text="girar" />
+
+              {/* Rama NO -> avanzar */}
+              {beat >= 1 && (
+                <g>
+                  <path d="M345,102 L374,102 L374,178" fill="none" stroke={activeNo ? TPAL.blueprint : TPAL.muted} strokeWidth={activeNo ? 2.4 : 1.4} markerEnd={`url(#${condArrow})`} />
+                  <Badge x={368} y={82} text="no" tone={activeNo ? "blue" : "neutral"} w={36} />
+                  <FlowShape shape={1} x={374} y={200} w={132} color={activeNo ? TPAL.blueprint : TPAL.muted} text="avanzar" />
+                  <Badge
+                    x={240}
+                    y={260}
+                    text={wallFront ? "camino elegido: sí → girar" : "camino elegido: no → avanzar"}
+                    tone={wallFront ? "ok" : "blue"}
+                    w={230}
+                  />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const firstActive = beat >= 1 && raining;
+    const secondActive = beat >= 1 && !raining;
+
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; condiciones encadenadas">La primera que se cumple</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Si llueve, coger el paraguas; si no, si hace más de 25 °C, coger la gorra; si no, no coger nada.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Un día con lluvia y 30 °C se cumplen las dos condiciones, pero el programa coge solo el paraguas: la primera que es verdadera decide y el resto ni se mira.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Condiciones encadenadas: lluvia, calor y ninguna">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="CASCADA DE CONDICIONES (30 °C)" />
+
+              {beat >= 1 && (
+                <ToggleChip
+                  x={288}
+                  y={16}
+                  w={172}
+                  h={22}
+                  label={raining ? "Lluvia: SÍ (y 30 °C)" : "Lluvia: NO (y 30 °C)"}
+                  ariaLabel="Activar o desactivar la lluvia en la cascada de condiciones"
+                  active={raining}
+                  color={TPAL.warn}
+                  onClick={() => setRaining((v) => !v)}
+                />
+              )}
+
+              <rect x={22} y={46} width={436} height={248} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+
+              {/* Condición 1 */}
+              <FlowShape shape={2} x={144} y={88} w={172} h={34} color={firstActive ? TPAL.warn : TPAL.blueprint} text="¿llueve?" />
+              <ForceArrow x1={230} y1={88} x2={296} y2={88} color={firstActive ? TPAL.warn : TPAL.muted} width={2.2} label="sí" />
+              <FlowShape shape={1} x={372} y={88} w={140} h={34} color={firstActive ? TPAL.warn : TPAL.muted} text="paraguas" />
+
+              {/* Flecha si no -> Condición 2 */}
+              <ForceArrow x1={144} y1={112} x2={144} y2={140} color={secondActive ? TPAL.ok : TPAL.muted} width={2.2} label="no" />
+              <FlowShape shape={2} x={144} y={164} w={172} h={34} color={secondActive ? TPAL.ok : TPAL.blueprint} text="¿más de 25 °C?" />
+              <ForceArrow x1={230} y1={164} x2={296} y2={164} color={secondActive ? TPAL.ok : TPAL.muted} width={2.2} label="sí" />
+              <FlowShape shape={1} x={372} y={164} w={140} h={34} color={secondActive ? TPAL.ok : TPAL.muted} text="gorra" />
+
+              {/* Flecha si no -> nada */}
+              <ForceArrow x1={144} y1={188} x2={144} y2={216} color={TPAL.muted} width={2} label="no" />
+              <FlowShape shape={1} x={144} y={236} w={140} h={32} color={TPAL.muted} text="nada" />
+
+              {beat >= 1 && (
+                <Badge
+                  x={340}
+                  y={240}
+                  text={raining ? "lluvia y 30 °C: decide la primera" : "sin lluvia y 30 °C: pasa a la 2.ª"}
+                  tone={raining ? "warn" : "ok"}
+                  w={196}
+                />
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkDecision(state.n, state.side) : null;
   const solved = result?.ok === true;
   const r = runConditional(WORLD, state.n, state.side);
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">El robot que decide</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">El robot repite «si hay muro delante, girar; si no, avanzar». Elige hacia qué lado gira y cuántas veces se repite para que termine en la meta.</p>
+          <p className="nb-caption">Pulsa el giro para cambiar de lado y mueve la escala de repeticiones. El recorrido se dibuja al momento.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: robot con una condición repetida">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="ROBOT CON SENSOR DE MURO" />
+
+            <Board world={WORLD} gx={22} gy={46} s={38} result={r} color={solved ? TPAL.ok : TPAL.blueprint} pulse={t} />
+
+            {/* Bloque visual de código condicional */}
+            <rect x={264} y={44} width={196} height={164} rx={8} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.5} />
+            <rect x={264} y={44} width={196} height={28} rx={7} fill={TPAL.accentSoft} />
+            <text x={278} y={62} fontSize={12.5} fontWeight={700} fill={TPAL.accent}>
+              {`repetir ${state.n} veces:`}
+            </text>
+            <text x={282} y={92} fontSize={12} fontWeight={600} fill={TPAL.ink}>
+              si hay muro delante:
+            </text>
+            <SvgButton
+              x={290}
+              y={102}
+              w={156}
+              label={`girar a la ${SIDE_NAME[state.side]}`}
+              aria={`giro: ${SIDE_NAME[state.side]}`}
+              onPress={() => setState((s) => ({ ...s, side: s.side === "L" ? "R" : "L", checked: false }))}
+              color={TPAL.accent}
+            />
+            <text x={282} y={152} fontSize={12} fontWeight={600} fill={TPAL.ink}>
+              si no:
+            </text>
+            <Badge x={362} y={178} text="↑ avanzar" tone="blue" w={120} />
+
+            <TechRail
+              x0={148}
+              y={282}
+              width={220}
+              min={1}
+              max={MAX_N}
+              step={1}
+              value={state.n}
+              label="repeticiones"
+              unit=""
+              color={TPAL.accent}
+              onChange={(n) => setState((s) => (s.n === n ? s : { ...s, n, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L49Condiciones() {
+  const [state, setState] = useNotebookState("tec1-49", INITIAL, validate);
+  const solved = state.checked && checkDecision(state.n, state.side).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -65,118 +285,8 @@ export default function L49Condiciones() {
   ];
 
   return (
-    <Notebook lessonId="tec1-49" title="Condiciones y decisiones" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · una pregunta, dos caminos">Si…, entonces…, si no…</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>«Si hay muro delante, girar» solo gira cuando la condición es verdadera.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Con «si no» se añade lo que hay que hacer cuando es falsa: «si no, avanzar». Siempre se ejecuta una de las dos ramas, nunca las dos.</p>
-                    <Note tone="blue">Las condiciones permiten que un programa reaccione a lo que encuentra.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Decisión: si hay muro delante girar, si no avanzar">
-                    <defs>
-                      <marker id="cond-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                        <path d="M0,0 L10,5 L0,10 z" fill={C.muted} />
-                      </marker>
-                    </defs>
-                    <FlowShape shape={2} x={240} y={90} w={200} color={C.secant} text="¿hay muro delante?" />
-                    <path d="M140,90 L110,90 L110,180" fill="none" stroke={C.muted} strokeWidth={1.5} markerEnd="url(#cond-arrow)" />
-                    <text x={118} y={84} fontSize={11} fill={C.tangent}>
-                      sí
-                    </text>
-                    <FlowShape shape={1} x={110} y={200} w={140} color={C.curve} text="girar" />
-                    {beat >= 1 && <path d="M340,90 L370,90 L370,180" fill="none" stroke={C.muted} strokeWidth={1.5} markerEnd="url(#cond-arrow)" />}
-                    {beat >= 1 && (
-                      <text x={346} y={84} fontSize={11} fill={C.derivative}>
-                        no
-                      </text>
-                    )}
-                    {beat >= 1 && <FlowShape shape={1} x={370} y={200} w={140} color={C.curve} text="avanzar" />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · condiciones encadenadas">La primera que se cumple</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Si llueve, coger el paraguas; si no, si hace más de 25 °C, coger la gorra; si no, no coger nada.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Un día con lluvia y 30 °C se cumplen las dos condiciones, pero el programa coge solo el paraguas: la primera que es verdadera decide y el resto ni se mira.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Condiciones encadenadas: lluvia, calor y ninguna">
-                    <Card x={150} y={60} w={180} h={44} label="¿llueve?" color={beat >= 1 ? C.derivative : C.secant} />
-                    <Link x1={240} y1={60} x2={318} y2={60} />
-                    <Card x={390} y={60} w={130} h={44} label="paraguas" color={beat >= 1 ? C.derivative : C.curve} />
-                    <Link x1={150} y1={82} x2={150} y2={128} />
-                    <Card x={150} y={150} w={180} h={44} label="¿más de 25 °C?" color={C.secant} />
-                    <Link x1={240} y1={150} x2={318} y2={150} />
-                    <Card x={390} y={150} w={130} h={44} label="gorra" color={C.curve} />
-                    <Link x1={150} y1={172} x2={150} y2={218} />
-                    <Card x={150} y={240} w={180} h={44} label="nada" color={C.muted} />
-                    {beat >= 1 && (
-                      <text x={240} y={305} textAnchor="middle" fontSize={12} fill={C.derivative}>
-                        lluvia y 30 °C: decide la primera
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">El robot que decide</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">El robot repite «si hay muro delante, girar; si no, avanzar». Elige hacia qué lado gira y cuántas veces se repite para que termine en la meta.</p>
-                <p className="nb-caption">Pulsa el giro para cambiar de lado y mueve la escala de repeticiones. El recorrido se dibuja al momento.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: robot con una condición repetida">
-                  <Board world={WORLD} gx={20} gy={20} s={40} result={r} color={solved ? C.tangent : C.curve} />
-                  <text x={285} y={36} fontSize={13} fill={C.ink}>
-                    {`repetir ${state.n} veces:`}
-                  </text>
-                  <text x={300} y={64} fontSize={13} fill={C.secant}>
-                    si hay muro delante:
-                  </text>
-                  <SvgButton x={315} y={74} w={150} label={`girar a la ${SIDE_NAME[state.side]}`} aria={`giro: ${SIDE_NAME[state.side]}`} onPress={() => setState((s) => ({ ...s, side: s.side === "L" ? "R" : "L", checked: false }))} color={C.secant} />
-                  <text x={300} y={128} fontSize={13} fill={C.secant}>
-                    si no:
-                  </text>
-                  <text x={315} y={152} fontSize={13} fill={C.curve}>
-                    avanzar
-                  </text>
-                  <Scale x0={130} y={270} width={260} min={1} max={MAX_N} step={1} value={state.n} label="repeticiones" unit="" color={C.point} onChange={(n) => setState((s) => (s.n === n ? s : { ...s, n, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-49" title="Condiciones y decisiones" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L49Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

@@ -14,7 +14,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("3.º ESO · 07 Funciones y gráficas", () => {
+describe("3.º ESO; 07 Funciones y gráficas", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("funciones-graficas-3eso")).toBe("n3e-36");
     expect(notebookTopicForLesson("crecimiento-extremos-3eso")).toBe("n3e-37");

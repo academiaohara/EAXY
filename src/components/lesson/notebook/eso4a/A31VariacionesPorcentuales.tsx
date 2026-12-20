@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -159,7 +159,7 @@ export default function A31VariacionesPorcentuales() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · factor único">El índice de variación</PageHeading>
+              <PageHeading eyebrow="Explicar; factor único">El índice de variación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -223,7 +223,7 @@ export default function A31VariacionesPorcentuales() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar índices">Variaciones encadenadas: se multiplican</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar índices">Variaciones encadenadas: se multiplican</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -286,7 +286,7 @@ export default function A31VariacionesPorcentuales() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · deshacer una variación">Al revés: hallar el precio inicial</PageHeading>
+              <PageHeading eyebrow="Explicar; deshacer una variación">Al revés: hallar el precio inicial</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -357,7 +357,7 @@ export default function A31VariacionesPorcentuales() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Variaciones seguidas y precio inicial</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Variaciones seguidas y precio inicial</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -371,9 +371,7 @@ export default function A31VariacionesPorcentuales() {
                   Camisa: inicial {state.shirtBefore} € → con −10 % queda en {es(shirtAfter, 2)} €.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -144,7 +144,7 @@ export default function A18RealesRecta() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · conjuntos anidados">Los reales: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</PageHeading>
+              <PageHeading eyebrow="Explicar; conjuntos anidados">Los reales: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -211,7 +211,7 @@ export default function A18RealesRecta() {
           const r5x = ox + Math.sqrt(5) * u;
           return (
             <>
-              <PageHeading eyebrow="Explicar · construcción pitagórica">La recta real con regla y compás</PageHeading>
+              <PageHeading eyebrow="Explicar; construcción pitagórica">La recta real con regla y compás</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -317,7 +317,7 @@ export default function A18RealesRecta() {
           const zx = (v: number) => zL + ((v - 1.7) / 0.1) * (zR - zL);
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · comparar en decimal">Ordenar y situar reales</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; comparar en decimal">Ordenar y situar reales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -399,7 +399,7 @@ export default function A18RealesRecta() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye √5 y sitúa −√3</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye √5 y sitúa −√3</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -409,12 +409,10 @@ export default function A18RealesRecta() {
                   2. Arrastra <strong>B</strong> a la décima más cercana a <strong>−√3</strong>.
                 </p>
                 <Note tone="blue">
-                  Actual: √({state.b}² + {state.h}²) = √{rad} {rad === 5 ? "≈ 2,24" : ""} · B = {dec(state.neg, 1)}
+                  Actual: √({state.b}² + {state.h}²) = √{rad} {rad === 5 ? "≈ 2,24" : ""}; B = {dec(state.neg, 1)}
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

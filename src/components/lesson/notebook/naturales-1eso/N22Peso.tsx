@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { IsoCube, nat, readTable, UnitTable } from "./shared";
 
+import { hsub } from "../svg-sub";
 export const MASS = ["kg", "hg", "dag", "g", "dg", "cg", "mg"];
 const MASS_BIG = ["t", "q", "mag", "kg"];
 /** Paquete del reto: 1,35 kg. Pesas disponibles, en gramos. */
@@ -109,7 +110,7 @@ export default function N22Peso() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la unidad de peso">El gramo</PageHeading>
+              <PageHeading eyebrow="Explicar; la unidad de peso">El gramo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -126,7 +127,7 @@ export default function N22Peso() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cubito de agua de un gramo y tabla de peso">
                     <IsoCube x={215} y={70} n={1} u={40} color={C.curve} />
                     <text x={240} y={140} textAnchor="middle" fontSize={15} fill={C.curve}>
-                      1 cm³ de agua → 1 g
+                      {hsub("1 cm³ de agua → 1 g")}
                     </text>
                     {beat >= 1 && <UnitTable units={MASS} digits={MASS.map(() => null)} comma={3} y={190} lit={[3]} commaColor="transparent" />}
                   </svg>
@@ -138,7 +139,7 @@ export default function N22Peso() {
           const d: (string | null)[] = ["8", "2", "0", "0"];
           return (
             <>
-              <PageHeading eyebrow="Explicar · pesos grandes">Quintal y tonelada</PageHeading>
+              <PageHeading eyebrow="Explicar; pesos grandes">Quintal y tonelada</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -169,7 +170,7 @@ export default function N22Peso() {
           const d: (string | null)[] = ["1", "2", "0", "6", null, null, null];
           return (
             <>
-              <PageHeading eyebrow="Explicar · juntar y separar">Forma compleja e incompleja</PageHeading>
+              <PageHeading eyebrow="Explicar; juntar y separar">Forma compleja e incompleja</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">1 206 g</p>
@@ -217,7 +218,7 @@ export default function N22Peso() {
         const placed = WEIGHTS.map((w, i) => ({ w, i })).filter((p) => state.on[p.i]);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Equilibra la balanza</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Equilibra la balanza</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El paquete pesa 1,35 kg. Pulsa las pesas para ponerlas o quitarlas del plato derecho.</p>
@@ -236,9 +237,7 @@ export default function N22Peso() {
                   ))}
                 </div>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

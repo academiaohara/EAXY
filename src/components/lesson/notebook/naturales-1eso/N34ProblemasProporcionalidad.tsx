@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -169,7 +169,7 @@ export default function N34ProblemasProporcionalidad() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el valor de uno">Reducción a la unidad</PageHeading>
+              <PageHeading eyebrow="Explicar; el valor de uno">Reducción a la unidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Tres chocolatinas pesan 60 g. ¿Cuánto pesan cuatro?</p>
@@ -204,7 +204,7 @@ export default function N34ProblemasProporcionalidad() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fracciones iguales">Regla de tres directa</PageHeading>
+              <PageHeading eyebrow="Explicar; fracciones iguales">Regla de tres directa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -240,7 +240,7 @@ export default function N34ProblemasProporcionalidad() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · al revés">Proporcionalidad inversa</PageHeading>
+              <PageHeading eyebrow="Explicar; al revés">Proporcionalidad inversa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Dos albañiles tardan 30 días en levantar un muro. ¿Y cuatro?</p>
@@ -277,15 +277,13 @@ export default function N34ProblemasProporcionalidad() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El precio de las manzanas</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El precio de las manzanas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">3 kg de manzanas cuestan 3,75 €. Arrastra P por la recta de los euros hasta el precio de 4 kg.</p>
                 <p className="nb-caption">P se mueve de 5 en 5 céntimos. Las marcas de abajo van de euro en euro.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

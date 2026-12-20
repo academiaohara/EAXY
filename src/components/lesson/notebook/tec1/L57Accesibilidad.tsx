@@ -1,13 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, SetStateAction } from "react";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
+import { num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
-import { Card } from "./piezas";
+import { Badge, CadBackdrop, DimLine, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 08 Tecnología sostenible · 6. Seguridad, salud y accesibilidad en el diseño. */
 
@@ -32,15 +33,232 @@ export function checkRamp(length: number) {
   return { ok: true, message: `Conseguido: pendiente = ${calc}. Es la rampa más corta que cumple el 8 %.` };
 }
 
-const PX = 45;
+const PX = 42;
 
-export default function L57Accesibilidad() {
-  const [state, setState] = useNotebookState("tec1-57", INITIAL, validate);
+function L57Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const [slouched, setSlouched] = useState(false);
+  const t = useLiveClock(page === 2, 0.9);
+
+  if (page === 0) {
+    const pillars = [
+      { y: 74, title: "seguridad", sub: "esquinas redondeadas, aislamiento", tone: "warn" as const, show: true },
+      { y: 156, title: "salud y ergonomía", sub: "adaptado al cuerpo", tone: "ok" as const, show: beat >= 1 },
+      { y: 238, title: "accesibilidad", sub: "rampas, braille, avisos sonoros", tone: "blue" as const, show: beat >= 2 },
+    ];
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; seguro, saludable y accesible">Diseñar para todas las personas</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Seguridad: evitar accidentes con esquinas redondeadas, materiales no tóxicos y aislamiento eléctrico.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Salud y ergonomía: adaptar el objeto al cuerpo, como la altura de una silla o la forma de un mango.</p>
+            </Reveal>
+            <Reveal at={2} beat={beat}>
+              <p>Accesibilidad: que lo puedan usar personas con movilidad reducida, con discapacidad visual o auditiva, niños y mayores.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Seguridad, salud y accesibilidad">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="DISEÑO UNIVERSAL · TRES PILARES" />
+
+              {pillars.map(
+                (p) =>
+                  p.show && (
+                    <g key={p.title}>
+                      <rect x={28} y={p.y - 26} width={424} height={64} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+                      <Badge x={122} y={p.y + 6} text={p.title} tone={p.tone} w={156} />
+                      <text x={324} y={p.y + 10} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={TPAL.muted}>
+                        {p.sub}
+                      </text>
+                    </g>
+                  ),
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const headX = slouched ? 186 : 142;
+    const headY = slouched ? 118 : 90;
+    const shoulderX = slouched ? 168 : 142;
+    const shoulderY = slouched ? 142 : 126;
+
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; silla, espalda y pantalla">Ergonomía en tu mesa de trabajo</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Pies apoyados en el suelo, rodillas a unos 90° y la espalda recta contra el respaldo.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>La pantalla, a la altura de los ojos y a un brazo de distancia. Cada hora, un descanso para estirarse y mirar a lo lejos.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Postura correcta frente al ordenador">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="ERGONOMÍA · PUESTO DE TRABAJO" />
+
+              {beat >= 1 && (
+                <ToggleChip
+                  x={278}
+                  y={16}
+                  w={182}
+                  h={22}
+                  label={slouched ? "Postura: encorvada" : "Simular mala postura"}
+                  ariaLabel="Comparar postura correcta frente a postura encorvada"
+                  active={slouched}
+                  color={TPAL.warn}
+                  onClick={() => setSlouched((v) => !v)}
+                />
+              )}
+
+              <rect x={22} y={44} width={436} height={248} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <line x1={38} x2={442} y1={264} y2={264} stroke={TPAL.steelStroke} strokeWidth={2.2} />
+
+              {/* Silla ergonómica */}
+              <path d="M108,118 L108,200 L186,200 M122,200 L122,264 M174,200 L174,264" fill="none" stroke={TPAL.steelStroke} strokeWidth={3.5} strokeLinecap="round" />
+
+              {/* Persona */}
+              <circle cx={headX} cy={headY} r={15} fill={slouched ? TPAL.warnSoft : TPAL.okSoft} stroke={slouched ? TPAL.warn : TPAL.ink} strokeWidth={2} />
+              <path
+                d={`M${headX},${headY + 15} L${shoulderX},${shoulderY} L142,194 L232,194 L232,262 L254,262 M${shoulderX},${shoulderY} L204,162 L266,162`}
+                fill="none"
+                stroke={slouched ? TPAL.warn : TPAL.ink}
+                strokeWidth={3.2}
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
+
+              {/* Ángulo de 90° en rodilla */}
+              <path d="M218,194 L218,181 L232,181" fill="none" stroke={TPAL.ok} strokeWidth={1.8} />
+              <text x={246} y={214} fontSize={11} fontWeight={700} fill={TPAL.ok}>
+                90°
+              </text>
+
+              {/* Mesa */}
+              <line x1={250} x2={418} y1={168} y2={168} stroke={TPAL.woodStroke} strokeWidth={4} />
+              <line x1={396} x2={396} y1={168} y2={264} stroke={TPAL.steelStroke} strokeWidth={3.5} />
+
+              {/* Pantalla y línea de ojos */}
+              {beat >= 1 && (
+                <g>
+                  <rect x={368} y={64} width={11} height={60} rx={2} fill={TPAL.blueprintSoft} stroke={TPAL.blueprint} strokeWidth={2} />
+                  <line x1={374} x2={374} y1={124} y2={168} stroke={TPAL.blueprint} strokeWidth={2.5} />
+                  <line x1={headX + 16} x2={366} y1={headY} y2={92} stroke={slouched ? TPAL.warn : TPAL.blueprint} strokeWidth={1.6} strokeDasharray="5 4" />
+                  <Badge
+                    x={280}
+                    y={62}
+                    text={slouched ? "cuello forzado" : "a la altura de los ojos"}
+                    tone={slouched ? "warn" : "blue"}
+                    w={152}
+                  />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkRamp(state.length) : null;
   const solved = result?.ok === true;
   const p = slope(state.length);
-  const x1 = 40 + state.length * PX;
-  const color = solved ? C.tangent : p > MAX_SLOPE ? C.derivative : C.curve;
+  const okSlope = p <= MAX_SLOPE + 1e-9;
+  const x0 = 56;
+  const x1 = x0 + state.length * PX;
+  const rampColor = solved || okSlope ? TPAL.ok : TPAL.warn;
+
+  // Silla de ruedas subiendo por la rampa cuando la pendiente cumple
+  const u = okSlope ? (t * 0.45) % 1 : 0.18;
+  const chairX = x0 + u * (x1 - x0);
+  const chairY = 200 - u * 56;
+  const rampDeg = -(Math.atan2(56, x1 - x0) * 180) / Math.PI;
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Una rampa accesible</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">La entrada de un local tiene un escalón de 40 cm. Diseña la rampa más corta que lo salve con una pendiente del 8 % como máximo.</p>
+          <p className="nb-caption">Mueve la escala de longitud. El desnivel del dibujo está exagerado para que se vea.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: longitud de una rampa que salva 40 cm">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="DISEÑO DE RAMPA ACCESIBLE · MÁX. 8 %" />
+
+            <rect x={22} y={40} width={436} height={212} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+
+            {/* Telemetría de pendiente */}
+            <Badge x={196} y={62} text={`pendiente = 0,40 ÷ ${num(state.length)} · 100 ${plainRelation(p, 1)} %`} tone={okSlope ? "ok" : "warn"} w={252} />
+            <Badge x={392} y={62} text="máximo: 8 %" tone="neutral" w={98} />
+
+            {/* Suelo, escalón y rampa */}
+            <line x1={32} x2={444} y1={200} y2={200} stroke={TPAL.steelStroke} strokeWidth={2} />
+            <rect x={q(x1)} y={144} width={q(436 - x1)} height={56} fill={TPAL.steelLight} stroke={TPAL.steelStroke} strokeWidth={1.4} />
+            <polygon points={`${x0},200 ${q(x1)},200 ${q(x1)},144`} fill={rampColor} fillOpacity={0.22} stroke={rampColor} strokeWidth={2} strokeLinejoin="round" />
+
+            {/* Silla de ruedas esquemática sobre la rampa */}
+            <g transform={`translate(${q(chairX)}, ${q(chairY)}) rotate(${q(rampDeg)})`}>
+              <circle cx={0} cy={-7} r={7} fill="#ffffff" stroke={rampColor} strokeWidth={2} />
+              <circle cx={0} cy={-7} r={2} fill={rampColor} />
+              <path d="M-4,-10 L-4,-22 L6,-22 L9,-10" fill="none" stroke={rampColor} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+
+            {/* Cotas ISO */}
+            <text x={q(Math.min(420, x1 + 10))} y={176} fontSize={10.5} fontWeight={700} fill={TPAL.ink}>
+              40 cm
+            </text>
+            <DimLine x1={x0} y1={202} x2={x1} y2={202} offset={24} label={`${num(state.length)} m`} color={TPAL.blueprint} />
+
+            <TechRail
+              x0={148}
+              y={284}
+              width={236}
+              min={1}
+              max={8}
+              step={0.5}
+              value={state.length}
+              label="longitud"
+              unit="m"
+              color={TPAL.accent}
+              onChange={(length) => setState((s) => (s.length === length ? s : { length, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L57Accesibilidad() {
+  const [state, setState] = useNotebookState("tec1-57", INITIAL, validate);
+  const solved = state.checked && checkRamp(state.length).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -70,111 +288,8 @@ export default function L57Accesibilidad() {
   ];
 
   return (
-    <Notebook lessonId="tec1-57" title="Seguridad, salud y accesibilidad en el diseño" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · seguro, saludable y accesible">Diseñar para todas las personas</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Seguridad: evitar accidentes con esquinas redondeadas, materiales no tóxicos y aislamiento eléctrico.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Salud y ergonomía: adaptar el objeto al cuerpo, como la altura de una silla o la forma de un mango.</p>
-                  </Reveal>
-                  <Reveal at={2} beat={beat}>
-                    <p>Accesibilidad: que lo puedan usar personas con movilidad reducida, con discapacidad visual o auditiva, niños y mayores.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Seguridad, salud y accesibilidad">
-                    <Card x={240} y={60} w={320} h={50} label="seguridad" sub="esquinas redondeadas, aislamiento" color={C.derivative} />
-                    {beat >= 1 && <Card x={240} y={150} w={320} h={50} label="salud y ergonomía" sub="adaptado al cuerpo" color={C.tangent} />}
-                    {beat >= 2 && <Card x={240} y={240} w={320} h={50} label="accesibilidad" sub="rampas, braille, avisos sonoros" color={C.curve} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · silla, espalda y pantalla">Ergonomía en tu mesa de trabajo</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Pies apoyados en el suelo, rodillas a unos 90° y la espalda recta contra el respaldo.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>La pantalla, a la altura de los ojos y a un brazo de distancia. Cada hora, un descanso para estirarse y mirar a lo lejos.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Postura correcta frente al ordenador">
-                    <line x1={20} x2={460} y1={270} y2={270} stroke={C.muted} />
-                    <path d="M110,120 L110,205 L180,205 M120,205 L120,270 M175,205 L175,270" fill="none" stroke={C.muted} strokeWidth={3} />
-                    <circle cx={140} cy={92} r={15} fill="none" stroke={C.ink} strokeWidth={2} />
-                    <path d="M140,107 L140,198 L230,198 L230,268 L250,268 M140,130 L200,165 L262,165" fill="none" stroke={C.ink} strokeWidth={3} strokeLinejoin="round" />
-                    <path d="M218,198 L218,186 L230,186" fill="none" stroke={C.tangent} strokeWidth={1.5} />
-                    <text x={246} y={214} fontSize={11} fill={C.tangent}>
-                      90°
-                    </text>
-                    <line x1={250} x2={420} y1={172} y2={172} stroke={C.secant} strokeWidth={3} />
-                    <line x1={400} x2={400} y1={172} y2={270} stroke={C.secant} strokeWidth={3} />
-                    {beat >= 1 && <rect x={370} y={66} width={12} height={62} fill={`${C.curve}33`} stroke={C.curve} strokeWidth={2} />}
-                    {beat >= 1 && <line x1={376} x2={376} y1={128} y2={172} stroke={C.curve} strokeWidth={2} />}
-                    {beat >= 1 && <line x1={156} x2={368} y1={92} y2={92} stroke={C.curve} strokeDasharray="5 4" />}
-                    {beat >= 1 && (
-                      <text x={262} y={84} textAnchor="middle" fontSize={11} fill={C.curve}>
-                        a la altura de los ojos
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Una rampa accesible</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">La entrada de un local tiene un escalón de 40 cm. Diseña la rampa más corta que lo salve con una pendiente del 8 % como máximo.</p>
-                <p className="nb-caption">Mueve la escala de longitud. El desnivel del dibujo está exagerado para que se vea.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: longitud de una rampa que salva 40 cm">
-                  <line x1={20} x2={460} y1={200} y2={200} stroke={C.muted} />
-                  <rect x={x1} y={140} width={460 - x1} height={60} fill={`${C.muted}22`} stroke={C.muted} />
-                  <polygon points={`40,200 ${x1},200 ${x1},140`} fill={`${color}33`} stroke={color} strokeWidth={2} />
-                  <text x={x1 + 8} y={174} fontSize={11} fill={C.ink}>
-                    40 cm
-                  </text>
-                  <line x1={40} x2={x1} y1={214} y2={214} stroke={C.ink} />
-                  <text x={(40 + x1) / 2} y={230} textAnchor="middle" fontSize={11} fill={C.ink}>
-                    {`${num(state.length)} m`}
-                  </text>
-                  <text x={40} y={60} fontSize={13} fill={color}>
-                    {`pendiente = 0,40 ÷ ${num(state.length)} · 100 ${plainRelation(p, 1)} %`}
-                  </text>
-                  <text x={40} y={82} fontSize={11} fill={C.muted}>
-                    máximo: 8 %
-                  </text>
-                  <Scale x0={130} y={284} width={260} min={1} max={8} step={0.5} value={state.length} label="longitud" unit="m" color={C.point} onChange={(length) => setState((s) => (s.length === length ? s : { length, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-57" title="Seguridad, salud y accesibilidad en el diseño" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L57Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

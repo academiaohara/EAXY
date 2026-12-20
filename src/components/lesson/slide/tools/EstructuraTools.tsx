@@ -333,7 +333,7 @@ export function CovalenteExplorador({ block }: { block: ToolBlock }) {
       stacked
       hint={block.hint ?? "Elige un elemento: cuenta cuántos electrones le faltan para completar su capa y cuántos pares comparten los dos átomos."}
       onReset={() => setI(init)}
-      controls={<Choice label="Elemento (molécula X₂)" value={i} onChange={setI} items={COV_ELEM.map((e, k) => ({ value: k, label: `${e.a} · ${e.name}` }))} />}
+      controls={<Choice label="Elemento (molécula X₂)" value={i} onChange={setI} items={COV_ELEM.map((e, k) => ({ value: k, label: `${e.a}; ${e.name}` }))} />}
     >
       <Readout>
         <Stat color={el.color} label="Electrones de valencia">
@@ -578,9 +578,9 @@ export function CellDrawing({ cell, angle, cx = 260, cy = 130, size = 1 }: { cel
 }
 
 const CELL_INFO: Record<Cell, { nombre: string; atomos: string; total: number; coord: number; ejemplos: string }> = {
-  bcc: { nombre: "BCC · cúbica centrada en el cuerpo (CC)", atomos: "8 · 1/8 + 1", total: 2, coord: 8, ejemplos: "Fe (a temperatura ambiente), Cr, Na" },
-  fcc: { nombre: "FCC · cúbica centrada en las caras (CCC)", atomos: "8 · 1/8 + 6 · 1/2", total: 4, coord: 12, ejemplos: "Al, Cu, Ni, Ca" },
-  hcp: { nombre: "HCP · hexagonal compacta", atomos: "12 · 1/6 + 2 · 1/2 + 3", total: 6, coord: 12, ejemplos: "Ti, Co" },
+  bcc: { nombre: "BCC; cúbica centrada en el cuerpo (CC)", atomos: "8 · 1/8 + 1", total: 2, coord: 8, ejemplos: "Fe (a temperatura ambiente), Cr, Na" },
+  fcc: { nombre: "FCC; cúbica centrada en las caras (CCC)", atomos: "8 · 1/8 + 6 · 1/2", total: 4, coord: 12, ejemplos: "Al, Cu, Ni, Ca" },
+  hcp: { nombre: "HCP; hexagonal compacta", atomos: "12 · 1/6 + 2 · 1/2 + 3", total: 6, coord: 12, ejemplos: "Ti, Co" },
 };
 
 export function CeldaExplorador({ block }: { block: ToolBlock }) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -81,7 +81,7 @@ export default function E15Sexagesimal() {
           const turn = `M${from.x},${from.y} A${r + 12},${r + 12} 0 1 1 ${to.x},${to.y}`;
           return (
             <>
-              <PageHeading eyebrow="Explicar · grupos de 60">Contar de 60 en 60</PageHeading>
+              <PageHeading eyebrow="Explicar; grupos de 60">Contar de 60 en 60</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -166,7 +166,7 @@ export default function E15Sexagesimal() {
           );
           return (
             <>
-              <PageHeading eyebrow="Explicar · bajar y subir de unidad">Tiempo y ángulos</PageHeading>
+              <PageHeading eyebrow="Explicar; bajar y subir de unidad">Tiempo y ángulos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -204,7 +204,7 @@ export default function E15Sexagesimal() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · todo a segundos">De complejo a incomplejo</PageHeading>
+              <PageHeading eyebrow="Explicar; todo a segundos">De complejo a incomplejo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="3 \text{ h } 10 \text{ min } 50 \text{ s}" />
@@ -253,7 +253,7 @@ export default function E15Sexagesimal() {
           const rowY = (r: number) => 90 + r * 56;
           return (
             <>
-              <PageHeading eyebrow="Explicar · dividir entre 60">De incomplejo a complejo</PageHeading>
+              <PageHeading eyebrow="Explicar; dividir entre 60">De incomplejo a complejo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="7\,624 \text{ s}" />
@@ -305,7 +305,7 @@ export default function E15Sexagesimal() {
         const change = (key: "h" | "m" | "s", d: number, max: number) => setState((s) => ({ ...s, [key]: Math.max(0, Math.min(max, s[key] + d)), checked: false }));
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">El cronómetro en 4 000 s</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">El cronómetro en 4 000 s</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Pon el cronómetro en 4 000 segundos, escritos en horas, minutos y segundos.</p>
@@ -319,9 +319,7 @@ export default function E15Sexagesimal() {
                   </div>
                 ))}
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

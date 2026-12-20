@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 /** Polinomio del reto: P(x) = x² − x − 6, con raíces en x = −2 y x = 3. */
 export const evalPoly3 = (x: number) => x * x - x - 6;
 
@@ -128,7 +129,7 @@ export default function T21Polinomios() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · reducir antes de clasificar">Qué es un polinomio y su grado</PageHeading>
+              <PageHeading eyebrow="Explicar; reducir antes de clasificar">Qué es un polinomio y su grado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -150,22 +151,22 @@ export default function T21Polinomios() {
                     </text>
                     <rect x={52} y={58} width={118} height={44} rx={8} fill={`${C.curve}1e`} stroke={C.curve} strokeWidth={1.6} />
                     <text x={111} y={85} textAnchor="middle" fontSize={17} fill={C.curve}>
-                      +7x³
+                      {hsub("+7x³")}
                     </text>
                     <rect x={182} y={58} width={118} height={44} rx={8} fill={`${C.curve}1e`} stroke={C.curve} strokeWidth={1.6} />
                     <text x={241} y={85} textAnchor="middle" fontSize={17} fill={C.curve}>
-                      +3x³
+                      {hsub("+3x³")}
                     </text>
                     <rect x={312} y={58} width={118} height={44} rx={8} fill={`${INK.red}1c`} stroke={INK.red} strokeWidth={1.6} />
                     <text x={371} y={85} textAnchor="middle" fontSize={17} fill={INK.red}>
-                      −10x³
+                      {hsub("−10x³")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <rect x={92} y={128} width={296} height={46} rx={9} fill={beat >= 2 ? `${INK.red}14` : `${C.point}14`} stroke={beat >= 2 ? INK.red : C.point} strokeWidth={1.8} />
                         <text x={240} y={156} textAnchor="middle" fontSize={16} fontWeight={600} fill={beat >= 2 ? INK.red : C.point}>
-                          (7 + 3 − 10)x³ = 0x³ → ¡se anula!
+                          {hsub("(7 + 3 − 10)x³ = 0x³ → ¡se anula!")}
                         </text>
                       </g>
                     )}
@@ -174,7 +175,7 @@ export default function T21Polinomios() {
                       <g>
                         <rect x={112} y={206} width={256} height={64} rx={10} fill={`${C.tangent}20`} stroke={C.tangent} strokeWidth={2} />
                         <text x={240} y={234} textAnchor="middle" fontSize={19} fontWeight={700} fill={C.tangent}>
-                          Queda: 5x² − 2x
+                          {hsub("Queda: 5x² − 2x")}
                         </text>
                         <text x={240} y={258} textAnchor="middle" fontSize={14} fill={C.tangent}>
                           Grado 2 · término independiente 0
@@ -191,7 +192,7 @@ export default function T21Polinomios() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sustituir con jerarquía">Valor numérico</PageHeading>
+              <PageHeading eyebrow="Explicar; sustituir con jerarquía">Valor numérico</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -211,7 +212,7 @@ export default function T21Polinomios() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Evaluación paso a paso de P(2) y Q(−1)">
                     <rect x={54} y={42} width={372} height={48} rx={9} fill={`${C.curve}16`} stroke={C.curve} strokeWidth={1.8} />
                     <text x={240} y={72} textAnchor="middle" fontSize={18} fontWeight={600} fill={C.curve}>
-                      P(2) = 2 · 2³ − 5 · 2² + 7
+                      {hsub("P(2) = 2 · 2³ − 5 · 2² + 7")}
                     </text>
 
                     {beat >= 1 && (
@@ -238,7 +239,7 @@ export default function T21Polinomios() {
                       <g>
                         <rect x={54} y={208} width={372} height={74} rx={10} fill={`${C.point}16`} stroke={C.point} strokeWidth={1.8} />
                         <text x={240} y={236} textAnchor="middle" fontSize={15} fill={C.point}>
-                          Cuidado con signos: (−1)³ = −1, pero (−1)² = +1
+                          {hsub("Cuidado con signos: (−1)³ = −1, pero (−1)² = +1")}
                         </text>
                         <text x={240} y={264} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.ink}>
                           Q(−1) = (−1) − 2(1) + 3(−1) + 1 = −5
@@ -255,7 +256,7 @@ export default function T21Polinomios() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuando P(a) = 0">Raíces de un polinomio</PageHeading>
+              <PageHeading eyebrow="Explicar; cuando P(a) = 0">Raíces de un polinomio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -313,7 +314,7 @@ export default function T21Polinomios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Busca las raíces de x² − x − 6</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Busca las raíces de x² − x − 6</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -323,9 +324,7 @@ export default function T21Polinomios() {
                   A: x = {es(state.r1)} → P({es(state.r1)}) = {es(v1)} · B: x = {es(state.r2)} → P({es(state.r2)}) = {es(v2)}
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { KeyboardEvent } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading, WorkedSteps } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -360,7 +360,7 @@ export default function E39MetodoSustitucion() {
           const right: Tok[] = [{ u: beat >= 2 ? 6 : 8 }];
           return (
             <>
-              <PageHeading eyebrow="Explicar · cambiar una letra por su valor">Sustituir: cambiar x por lo que vale</PageHeading>
+              <PageHeading eyebrow="Explicar; cambiar una letra por su valor">Sustituir: cambiar x por lo que vale</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\begin{cases} x + y = 8 \\ x = y + 2 \end{cases}" />
@@ -388,7 +388,7 @@ export default function E39MetodoSustitucion() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · despejar, sustituir, resolver, volver">El método en cuatro pasos</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; despejar, sustituir, resolver, volver">El método en cuatro pasos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\begin{cases} 3x - y = 3 \\ x + 2y = 8 \end{cases}" />
@@ -427,7 +427,7 @@ export default function E39MetodoSustitucion() {
           const right: Tok[] = [{ u: beat >= 2 ? 3 : 7 }];
           return (
             <>
-              <PageHeading eyebrow="Explicar · error frecuente">Paréntesis: cada x trae su + 2</PageHeading>
+              <PageHeading eyebrow="Explicar; error frecuente">Paréntesis: cada x trae su + 2</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\begin{cases} 2x + y = 7 \\ x = y + 2 \end{cases}" />
@@ -455,7 +455,7 @@ export default function E39MetodoSustitucion() {
         const secondRight: Tok[] = state.back ? [{ u: state.ru + K }] : ["y", { u: K }];
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: resuelve sustituyendo en la balanza</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: resuelve sustituyendo en la balanza</PageHeading>
             <div className="nb-columns">
               <div>
                 <Formula tex="\begin{cases} 2x + y = 12 \\ x - y = 3 \end{cases}" />
@@ -471,9 +471,7 @@ export default function E39MetodoSustitucion() {
                   <button type="button" onClick={divide}>
                     Repartir en grupos iguales
                   </button>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, wrong: null, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, wrong: null, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

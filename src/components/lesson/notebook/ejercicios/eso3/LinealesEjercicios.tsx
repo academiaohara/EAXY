@@ -33,6 +33,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`y = 3x - 1`,
   },
   {
+    title: "Cambiar euros por dólares",
+    level: "basico",
+    lesson: 1,
+    statement: "En el banco nos dan 216 dólares por 200 euros. Escribe la función que da los dólares según los euros. ¿Cuántos dólares nos dan por 350 €? ¿Cuántos euros hemos cambiado si nos dan 270 $?",
+    steps: [
+      { tex: String.raw`m = \frac{216}{200} = 1{,}08`, say: "Calculamos cuántos dólares dan por cada euro: es la pendiente." },
+      { tex: String.raw`y = 1{,}08\,x`, say: "Es una proporcionalidad: 0 euros dan 0 dólares." },
+      { tex: String.raw`y = 1{,}08 \cdot 350 = 378`, say: "Sustituimos x = 350." },
+      { tex: String.raw`270 = 1{,}08\,x \;\Rightarrow\; x = 250`, say: "Ahora conocemos y: despejamos x dividiendo entre 1,08." },
+    ],
+    answer: "y = 1,08x; 378 $ por 350 €; 270 $ son 250 €",
+  },
+  {
     title: "Recta por dos puntos",
     level: "medio",
     lesson: 5,
@@ -57,6 +70,31 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "y = (2/3)x + 2; m = 2/3 y n = 2",
     answerTex: String.raw`y = \frac{2}{3}x + 2`,
+  },
+  {
+    title: "El billete de tren",
+    level: "medio",
+    lesson: 5,
+    statement: "El precio de un billete de tren depende de los kilómetros. Por 150 km pagamos 20 € y por 400 km, 45 €. Escribe la ecuación de la recta que da el precio, y, según los kilómetros, x.",
+    steps: [
+      { tex: String.raw`m = \frac{45 - 20}{400 - 150} = \frac{25}{250} = 0{,}1`, say: "Calculamos la pendiente con los dos puntos: lo que sube el precio entre lo que aumentan los kilómetros." },
+      { tex: String.raw`y - 20 = 0{,}1\,(x - 150)`, say: "Usamos la ecuación punto-pendiente con (150, 20)." },
+      { tex: String.raw`y = 0{,}1\,x + 5`, say: "Despejamos y: hay 5 € fijos más 10 céntimos por kilómetro." },
+    ],
+    answer: "y = 0,1x + 5",
+    answerTex: String.raw`y = 0{,}1\,x + 5`,
+  },
+  {
+    title: "Un depósito se vacía y otro se llena",
+    level: "medio",
+    lesson: 7,
+    statement: "El depósito A tiene 150 L y pierde 15 L cada minuto. El B empieza vacío y recibe 10 L por minuto. Escribe sus ecuaciones. ¿Cuándo tienen la misma cantidad de agua?",
+    steps: [
+      { tex: String.raw`y_A = 150 - 15\,x \qquad y_B = 10\,x`, say: "Escribimos el agua de cada uno según los minutos, x: A empieza en 150 y baja; B empieza en 0 y sube." },
+      { tex: String.raw`150 - 15\,x = 10\,x`, say: "Igualamos las dos para ver cuándo tienen lo mismo." },
+      { tex: String.raw`150 = 25\,x \;\Rightarrow\; x = 6 \qquad y = 60`, say: "Despejamos: a los 6 minutos, los dos con 60 litros.", fig: { from: 0 } },
+    ],
+    answer: "A los 6 minutos, con 60 L cada uno",
   },
   {
     title: "Recta paralela",
@@ -87,6 +125,32 @@ const EXERCISES: ExerciseSpec[] = [
       { say: "Comparamos a partir de 200 minutos: la recta de B queda por encima, así que B sale más cara.", fig: { from: 0 } },
     ],
     answer: "A partir de 200 minutos es más barata la tarifa A",
+  },
+  {
+    title: "Dos contratos de vendedor",
+    level: "reto",
+    lesson: 7,
+    statement: "A un vendedor le ofrecen dos contratos. A: 1 200 € fijos al mes. B: 900 € fijos más el 15 % de lo que venda. ¿Cuánto tiene que vender para ganar lo mismo con los dos? ¿Cuánto gana entonces?",
+    steps: [
+      { tex: String.raw`y_A = 1\,200 \qquad y_B = 900 + 0{,}15\,x`, say: "Llamamos x a las ventas del mes e y al sueldo: A es una función constante." },
+      { tex: String.raw`900 + 0{,}15\,x = 1\,200 \;\Rightarrow\; 0{,}15\,x = 300`, say: "Igualamos los dos sueldos." },
+      { tex: String.raw`x = \frac{300}{0{,}15} = 2\,000`, say: "Despejamos las ventas.", fig: { from: 0 } },
+      { say: "Comparamos: con ventas de más de 2 000 € le conviene B; con menos, A." },
+    ],
+    answer: "Vendiendo 2 000 € gana lo mismo, 1 200 €",
+  },
+  {
+    title: "El recibo de la luz",
+    level: "reto",
+    lesson: 3,
+    statement: "La luz cuesta 0,15 € por kWh. Además, se pagan 10 € al mes de alquiler del contador, y a todo se le suma un 21 % de IVA. Escribe la función que da lo que pagamos según los kWh consumidos. ¿Cuánto pagamos si gastamos 300 kWh?",
+    steps: [
+      { tex: String.raw`y = 0{,}15\,x`, say: "Solo por la energía, el coste es proporcional al consumo." },
+      { tex: String.raw`y = 0{,}15\,x + 10`, say: "Sumamos los 10 € fijos: la recta sube 10 unidades." },
+      { tex: String.raw`y = 1{,}21\,(0{,}15\,x + 10) = 0{,}1815\,x + 12{,}1`, say: "Con el IVA multiplicamos todo por 1,21: cambian la pendiente y la ordenada." },
+      { tex: String.raw`y = 0{,}1815 \cdot 300 + 12{,}1 = 66{,}55`, say: "Sustituimos x = 300." },
+    ],
+    answer: "y = 0,1815x + 12,1; con 300 kWh pagamos 66,55 €",
   },
 ];
 
@@ -215,7 +279,53 @@ function Tarifas({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Decreciente, PuntoPendiente, DosPuntos, General, Paralela, Tarifas];
+function Depositos({ beat }: { beat: number }) {
+  const k = useTween(beat >= 3 ? 1 : 0, beat, 1600);
+  return (
+    <Ejes x0={0} x1={10} y0={0} y1={160} label="Agua en los depósitos (L)" sy={20} step={1}>
+      {(a) => (
+        <>
+          <Curve a={a} f={(x) => 150 - 15 * x} from={0} to={10} k={k} color={C.curve} />
+          <Curve a={a} f={(x) => 10 * x} from={0} to={10} k={k} color={C.tangent} />
+          <Show at={3} beat={beat}>
+            <Dot a={a} x={6} y={60} color={C.derivative} label="(6, 60)" />
+          </Show>
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+function Sueldos({ beat }: { beat: number }) {
+  const k = useTween(beat >= 3 ? 1 : 0, beat, 1600);
+  return (
+    <Ejes x0={0} x1={4000} y0={0} y1={1600} label="Sueldo según las ventas (€)" sx={500} sy={200} step={2}>
+      {(a) => (
+        <>
+          <Curve a={a} f={() => 1200} from={0} to={4000} k={k} color={C.curve} />
+          <Curve a={a} f={(x) => 900 + 0.15 * x} from={0} to={4000} k={k} color={C.tangent} />
+          <Show at={3} beat={beat}>
+            <Dot a={a} x={2000} y={1200} color={C.derivative} />
+          </Show>
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+const FIGURES: (ExerciseFigure | null)[] = [
+  Decreciente,
+  PuntoPendiente,
+  null,
+  DosPuntos,
+  General,
+  null,
+  Depositos,
+  Paralela,
+  Tarifas,
+  Sueldos,
+  null,
+];
 
 export default function LinealesEjercicios() {
   return <ExerciseNotebook id="e3e-lineales" title="Funciones lineales" level="3.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -92,7 +92,7 @@ export default function A98EstadisticaTablas() {
           const rows = [0, 1, 2, 3, 4].map((v) => ({ v, f: HERMANOS.filter((x) => x === v).length }));
           return (
             <>
-              <PageHeading eyebrow="Explicar · frecuencias">Tabla de frecuencias</PageHeading>
+              <PageHeading eyebrow="Explicar; frecuencias">Tabla de frecuencias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Número de hermanos de 16 alumnos.</p>
@@ -159,7 +159,7 @@ export default function A98EstadisticaTablas() {
           const s = scale(10, 35);
           return (
             <>
-              <PageHeading eyebrow="Explicar · datos agrupados">Agrupar en intervalos</PageHeading>
+              <PageHeading eyebrow="Explicar; datos agrupados">Agrupar en intervalos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">16 tiempos de un trayecto, de 12 a 31 minutos.</p>
@@ -207,7 +207,7 @@ export default function A98EstadisticaTablas() {
           const s = scale(10, 35);
           return (
             <>
-              <PageHeading eyebrow="Explicar · representación">El histograma</PageHeading>
+              <PageHeading eyebrow="Explicar; representación">El histograma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Se cuenta cuántos datos caen en cada intervalo.</p>
@@ -238,16 +238,14 @@ export default function A98EstadisticaTablas() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El histograma de las estaturas</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El histograma de las estaturas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arriba están las estaturas de 20 alumnos. Arrastra la parte de arriba de cada barra hasta la <strong>frecuencia</strong> de su intervalo.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

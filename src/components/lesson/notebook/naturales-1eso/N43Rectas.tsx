@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -113,7 +113,7 @@ export default function N43Rectas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres líneas">Recta, semirrecta y segmento</PageHeading>
+              <PageHeading eyebrow="Explicar; tres líneas">Recta, semirrecta y segmento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -169,7 +169,7 @@ export default function N43Rectas() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · cortarse o no">Posiciones de dos rectas</PageHeading>
+              <PageHeading eyebrow="Explicar; cortarse o no">Posiciones de dos rectas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -230,7 +230,7 @@ export default function N43Rectas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · longitud y punto medio">Medir un segmento</PageHeading>
+              <PageHeading eyebrow="Explicar; longitud y punto medio">Medir un segmento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -278,15 +278,13 @@ export default function N43Rectas() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Perpendicular</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Perpendicular</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La recta r está fija. Arrastra G para girar s alrededor de P hasta que s sea perpendicular a r.</p>
                 <p className="nb-caption">s gira de 5° en 5°.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

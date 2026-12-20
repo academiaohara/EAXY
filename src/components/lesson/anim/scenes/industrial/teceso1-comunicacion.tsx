@@ -69,7 +69,7 @@ export function buildExtrusionPerfil(): AnimBuild {
         <Fade show={beat === 4}>
           <circle cx={iso(0.45, 2.2, h)[0]} cy={iso(0.45, 2.2, h)[1]} r={9} fill={MANIM.surface} stroke={MANIM.orange} strokeWidth={3} />
           <Txt x={560} y={400} size={18} color={MANIM.orange}>
-            agujero · chaflán · redondeo → impresión 3D
+            agujero; chaflán; redondeo → impresión 3D
           </Txt>
         </Fade>
       </Canvas>

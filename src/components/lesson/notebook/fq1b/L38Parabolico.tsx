@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,8 @@ import { Feedback } from "../derivadas-1bach/shared";
 import { Scale, num } from "../fq2/movimiento";
 import { Arrow } from "../fq2/fuerzas";
 import { plainRelation } from "../format";
+import { hsub } from "../svg-sub";
+import { PelotaTiroSketch } from "./tema9-sketches";
 
 /** Física y Química 1.º Bachillerato · 09 Cinemática · 3. Caída libre y movimiento parabólico. */
 
@@ -29,7 +31,7 @@ const validate = (raw: unknown): State => {
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 /** Altura en el dibujo de la hoja 1, a intervalos de tiempo iguales. */
-const BY = (k: number) => 270 - (60 * k - 7.5 * k * k) * 1.7;
+const BY = (k: number) => 256 - (60 * k - 7.5 * k * k) * 1.45;
 export const range = (th: number) => Math.round(((V0 * V0 * Math.sin(2 * rad(th))) / G) * 1e9) / 1e9;
 export const flightTime = (th: number) => (2 * V0 * Math.sin(rad(th))) / G;
 /** Altura al pasar por el muro, o null si no llega a él. */
@@ -50,8 +52,9 @@ export function checkShot(th: number) {
 }
 
 /** Ejes del reto: 8 px por metro. */
-const X = (x: number) => 50 + x * 8;
-const Y = (y: number) => 250 - y * 8;
+const X = (x: number) => 56 + x * 8;
+const Y = (y: number) => 242 - y * 8;
+const r2 = (n: number) => Number(n.toFixed(2));
 
 function trajectory(th: number) {
   const vx = V0 * Math.cos(rad(th));
@@ -59,7 +62,7 @@ function trajectory(th: number) {
   const hw = heightAtWall(th);
   const tEnd = hw !== null && hw < WALL_H ? WALL_X / vx : flightTime(th);
   return Array.from({ length: 41 }, (_, i) => (tEnd * i) / 40)
-    .map((t, i) => `${i === 0 ? "M" : "L"}${X(vx * t)},${Y(vy * t - 0.5 * G * t * t)}`)
+    .map((t, i) => `${i === 0 ? "M" : "L"}${r2(X(vx * t))},${r2(Y(vy * t - 0.5 * G * t * t))}`)
     .join(" ");
 }
 
@@ -97,13 +100,20 @@ export default function L38Parabolico() {
     },
   ];
 
+  const wallStatus =
+    hw === null
+      ? "no llega al muro"
+      : blocked
+        ? `choca a ${num(hw, 1)} m`
+        : `pasa a ${num(hw, 1)} m`;
+
   return (
-    <Notebook lessonId="fq1b-38" title="Caída libre y movimiento parabólico" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-38" title="Caída libre y movimiento parabólico" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un MRUA con a = −g">Caída libre y tiro vertical</PageHeading>
+              <PageHeading eyebrow="Explicar; un MRUA con a = −g">Caída libre y tiro vertical</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -120,31 +130,44 @@ export default function L38Parabolico() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pelota lanzada hacia arriba con su velocidad en cada tramo">
-                    <line x1={120} x2={380} y1={282} y2={282} stroke={C.muted} />
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={224} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={140} y={40} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      Tiro vertical (a = −g)
+                    </text>
+                    <PelotaTiroSketch x={432} y={42} w={40} />
+                    <rect x={28} y={56} width={424} height={236} rx={12} fill="#fffef7" stroke="#ddd0b8" />
+                    {[0, 1, 2, 3, 4].map((k) => (
+                      <line key={k} x1={96} x2={384} y1={BY(k)} y2={BY(k)} stroke="#efe8d8" strokeDasharray="3 3" />
+                    ))}
+                    <rect x={96} y={258} width={288} height={16} rx={4} fill="#efe6d2" stroke="#c8b896" />
                     {[0, 1, 2, 3].map((k) => (
                       <g key={k}>
-                        <circle cx={180} cy={BY(k)} r={8} fill={`${C.curve}55`} stroke={C.curve} />
-                        <Arrow x1={198} y1={BY(k)} x2={198} y2={BY(k) - (4 - k) * 10} color={C.curve} width={2} />
+                        <circle cx={166} cy={BY(k)} r={8.5} fill={`${C.curve}44`} stroke={C.curve} strokeWidth={1.8} />
+                        <Arrow x1={184} y1={BY(k)} x2={184} y2={BY(k) - (4 - k) * 9} color={C.curve} width={2} />
                       </g>
                     ))}
-                    <text x={170} y={BY(0) + 4} textAnchor="end" fontSize={12} fill={C.curve}>
+                    <text x={150} y={BY(0) + 4} textAnchor="end" fontSize={12} fontWeight={700} fill={C.curve}>
                       sube
                     </text>
-                    {beat >= 1 && <circle cx={240} cy={BY(4)} r={8} fill={`${C.derivative}55`} stroke={C.derivative} />}
                     {beat >= 1 && (
-                      <text x={256} y={BY(4) - 10} fontSize={13} fill={C.derivative}>
-                        v = 0 · altura máxima
-                      </text>
+                      <g>
+                        <circle cx={240} cy={BY(4)} r={9} fill={`${C.derivative}44`} stroke={C.derivative} strokeWidth={2} />
+                        <rect x={256} y={BY(4) - 12} width={144} height={22} rx={7} fill={`${C.derivative}1e`} stroke={`${C.derivative}66`} />
+                        <text x={328} y={BY(4) + 3} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.derivative}>
+                          v = 0 · altura máx
+                        </text>
+                      </g>
                     )}
                     {beat >= 2 &&
                       [3, 2, 1, 0].map((k) => (
                         <g key={`b${k}`}>
-                          <circle cx={300} cy={BY(k)} r={8} fill={`${C.tangent}33`} stroke={C.tangent} />
-                          <Arrow x1={318} y1={BY(k)} x2={318} y2={BY(k) + (4 - k) * 10} color={C.tangent} width={2} />
+                          <circle cx={314} cy={BY(k)} r={8.5} fill={`${C.tangent}33`} stroke={C.tangent} strokeWidth={1.8} />
+                          <Arrow x1={332} y1={BY(k)} x2={332} y2={BY(k) + (4 - k) * 9} color={C.tangent} width={2} />
                         </g>
                       ))}
                     {beat >= 2 && (
-                      <text x={330} y={BY(0) + 4} fontSize={12} fill={C.tangent}>
+                      <text x={346} y={BY(0) + 4} fontSize={12} fontWeight={700} fill={C.tangent}>
                         baja
                       </text>
                     )}
@@ -156,7 +179,7 @@ export default function L38Parabolico() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · horizontal y vertical por separado">Composición de movimientos</PageHeading>
+              <PageHeading eyebrow="Explicar; horizontal y vertical por separado">Composición de movimientos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -172,26 +195,39 @@ export default function L38Parabolico() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tiro oblicuo descompuesto en movimiento horizontal y vertical">
-                    <line x1={60} x2={440} y1={270} y2={270} stroke={C.muted} />
-                    <line x1={60} x2={60} y1={270} y2={40} stroke={C.muted} />
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={250} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={153} y={40} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      Independencia de ejes en tiro oblicuo
+                    </text>
+                    <PelotaTiroSketch x={432} y={42} w={40} />
+                    <rect x={28} y={56} width={424} height={236} rx={12} fill="#fffef7" stroke="#ddd0b8" />
+                    <line x1={74} x2={428} y1={250} y2={250} stroke={C.ink} strokeWidth={1.6} />
+                    <line x1={74} x2={74} y1={250} y2={76} stroke={C.ink} strokeWidth={1.6} />
                     {[0, 1, 2, 3, 4, 5, 6].map((k) => {
-                      const x = 60 + k * 60;
-                      const y = 270 - (k * 60 - 10 * k * k) * 2;
+                      const x = 74 + k * 54;
+                      const y = 250 - (k * 54 - 9 * k * k) * 1.8;
                       return (
                         <g key={k}>
-                          <circle cx={x} cy={276} r={4} fill={C.curve} />
-                          {beat >= 1 && <circle cx={54} cy={y} r={4} fill={C.derivative} />}
-                          {beat >= 2 && <circle cx={x} cy={y} r={6} fill={`${C.tangent}55`} stroke={C.tangent} />}
+                          {beat >= 2 && (
+                            <>
+                              <line x1={x} x2={x} y1={y} y2={250} stroke="#e2d7c1" strokeDasharray="2 3" />
+                              <line x1={74} x2={x} y1={y} y2={y} stroke="#e2d7c1" strokeDasharray="2 3" />
+                            </>
+                          )}
+                          <circle cx={x} cy={258} r={4.5} fill={C.curve} />
+                          {beat >= 1 && <circle cx={66} cy={y} r={4.5} fill={C.derivative} />}
+                          {beat >= 2 && <circle cx={x} cy={y} r={6.5} fill={`${C.tangent}55`} stroke={C.tangent} strokeWidth={1.8} />}
                         </g>
                       );
                     })}
-                    {beat >= 2 && <path d="M60,270 Q240,-90 420,270" fill="none" stroke={C.tangent} strokeDasharray="5 5" />}
-                    <text x={440} y={296} textAnchor="end" fontSize={12} fill={C.curve}>
-                      MRU en x
+                    {beat >= 2 && <path d="M74,250 Q236,-41 398,250" fill="none" stroke={C.tangent} strokeWidth={2.2} strokeDasharray="5 5" />}
+                    <text x={428} y={278} textAnchor="end" fontSize={11.5} fontWeight={700} fill={C.curve}>
+                      {hsub("MRU en x (vₓ cte)")}
                     </text>
                     {beat >= 1 && (
-                      <text x={70} y={50} fontSize={12} fill={C.derivative}>
-                        MRUA en y
+                      <text x={86} y={92} fontSize={11.5} fontWeight={700} fill={C.derivative}>
+                        {hsub("MRUA en y (−g)")}
                       </text>
                     )}
                   </svg>
@@ -201,34 +237,63 @@ export default function L38Parabolico() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Salta el muro</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Salta el muro</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Lanzas una pelota a 20 m/s desde el suelo. El blanco está a 34,6 m y a 20 m hay un muro de 8 m. Elige el ángulo para que caiga en el blanco (g = 10 m/s²).</p>
                 <p className="nb-caption">Arrastra el punto de la escala de ángulo. La línea es la trayectoria de la pelota.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: ángulo de lanzamiento para saltar un muro y caer en el blanco">
-                  <line x1={40} x2={440} y1={250} y2={250} stroke={C.ink} />
-                  <rect x={X(WALL_X) - 5} y={Y(WALL_H)} width={10} height={WALL_H * 8} fill="#d8cdb6" stroke={C.ink} />
-                  <text x={X(WALL_X)} y={Y(WALL_H) - 6} textAnchor="middle" fontSize={11} fill={C.ink}>
-                    8 m
-                  </text>
-                  <rect x={X(TARGET) - 12} y={246} width={24} height={8} fill={solved ? C.tangent : C.derivative} />
-                  <text x={X(TARGET)} y={270} textAnchor="middle" fontSize={11} fill={C.ink}>
-                    blanco
-                  </text>
-                  {state.th > 0 && <path d={trajectory(state.th)} fill="none" stroke={solved ? C.tangent : blocked ? C.curve : C.point} strokeWidth={2.5} />}
-                  <line x1={X(0)} y1={Y(0)} x2={X(0) + 40 * Math.cos(rad(state.th))} y2={Y(0) - 40 * Math.sin(rad(state.th))} stroke={C.ink} strokeWidth={3} />
-                  <text x={430} y={40} textAnchor="end" fontSize={12} fill={C.ink}>
+                  <rect x={14} y={8} width={452} height={258} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                  <rect x={24} y={15} width={226} height={22} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                  <text x={137} y={30} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.ink}>
                     {`alcance sin muro ${plainRelation(range(state.th), 1)} m`}
                   </text>
+                  <rect
+                    x={260}
+                    y={15}
+                    width={196}
+                    height={22}
+                    rx={8}
+                    fill={blocked ? `${C.curve}22` : solved ? `${C.tangent}22` : "#fffef7"}
+                    stroke={blocked ? C.curve : solved ? C.tangent : "#d8ccb4"}
+                  />
+                  <text x={358} y={30} textAnchor="middle" fontSize={11} fontWeight={700} fill={blocked ? C.curve : solved ? C.tangent : C.muted}>
+                    {`Muro (8 m): ${wallStatus}`}
+                  </text>
+                  <rect x={24} y={44} width={432} height={212} rx={11} fill="#fffef7" stroke="#ddd0b8" />
+                  <rect x={36} y={242} width={408} height={10} rx={3} fill="#efe6d2" />
+                  <line x1={36} x2={444} y1={242} y2={242} stroke={C.ink} strokeWidth={1.5} />
+                  <rect x={X(WALL_X) - 6} y={Y(WALL_H)} width={12} height={WALL_H * 8} rx={2} fill="#d8cdb6" stroke={C.ink} strokeWidth={1.4} />
+                  <text x={X(WALL_X)} y={Y(WALL_H) - 6} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.ink}>
+                    8 m
+                  </text>
+                  <rect x={X(TARGET) - 14} y={238} width={28} height={8} rx={3} fill={solved ? C.tangent : C.derivative} />
+                  <text x={X(TARGET)} y={232} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={solved ? C.tangent : C.derivative}>
+                    blanco
+                  </text>
+                  {state.th > 0 && (
+                    <path
+                      d={`M${X(0) + 28},${Y(0)} A28,28 0 0 0 ${r2(X(0) + 28 * Math.cos(rad(state.th)))},${r2(Y(0) - 28 * Math.sin(rad(state.th)))}`}
+                      fill="none"
+                      stroke={C.point}
+                      strokeWidth={1.6}
+                    />
+                  )}
+                  {state.th > 0 && <path d={trajectory(state.th)} fill="none" stroke={solved ? C.tangent : blocked ? C.curve : C.point} strokeWidth={2.6} strokeLinecap="round" />}
+                  {blocked && hw !== null && (
+                    <g transform={`translate(${X(WALL_X)}, ${Y(hw)})`}>
+                      <line x1={-5} y1={-5} x2={5} y2={5} stroke={C.curve} strokeWidth={2.4} />
+                      <line x1={-5} y1={5} x2={5} y2={-5} stroke={C.curve} strokeWidth={2.4} />
+                    </g>
+                  )}
+                  <line x1={X(0)} y1={Y(0)} x2={X(0) + 38 * Math.cos(rad(state.th))} y2={Y(0) - 38 * Math.sin(rad(state.th))} stroke={C.ink} strokeWidth={3.2} strokeLinecap="round" />
+                  <circle cx={X(0)} cy={Y(0)} r={5} fill={C.ink} />
                   <Scale x0={150} y={296} width={216} min={0} max={90} step={5} value={state.th} label="ángulo" unit="°" color={C.point} onChange={(v) => setState((s) => (s.th === v ? s : { th: v, checked: false }))} />
                 </svg>
               </div>

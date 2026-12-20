@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -199,7 +199,7 @@ export default function E42AplicacionesPitagoras() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · triángulos ocultos">
+              <PageHeading eyebrow="Explicar; triángulos ocultos">
                 Diagonal del rectángulo y lado del rombo
               </PageHeading>
               <div className="nb-columns">
@@ -295,7 +295,7 @@ export default function E42AplicacionesPitagoras() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · alturas y apotemas">
+              <PageHeading eyebrow="Explicar; alturas y apotemas">
                 Altura de un triángulo y apotema
               </PageHeading>
               <div className="nb-columns">
@@ -413,7 +413,7 @@ export default function E42AplicacionesPitagoras() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · problema de escalera">
+              <PageHeading eyebrow="Ejemplo desarrollado; problema de escalera">
                 Escalera apoyada en la pared
               </PageHeading>
               <div className="nb-columns">
@@ -477,7 +477,7 @@ export default function E42AplicacionesPitagoras() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Apoya la escalera a 4 m
             </PageHeading>
             <div className="nb-columns">
@@ -490,9 +490,7 @@ export default function E42AplicacionesPitagoras() {
                   Calcula d antes de mover el pie. Al pulsar «Comprobar», la escalera se apoya en la pared.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

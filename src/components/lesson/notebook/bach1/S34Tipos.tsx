@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -90,7 +90,7 @@ export default function S34Tipos() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · comportamiento">¿Qué hacen los términos al avanzar?</PageHeading>
+              <PageHeading eyebrow="Explicar; comportamiento">¿Qué hacen los términos al avanzar?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -115,7 +115,7 @@ export default function S34Tipos() {
         if (page === 1 || page === 2)
           return (
             <>
-              <PageHeading eyebrow={page === 1 ? "Explicar · crecer y acotar" : "Explicar · teorema"}>{page === 1 ? "Monotonía y acotación" : "Un teorema"}</PageHeading>
+              <PageHeading eyebrow={page === 1 ? "Explicar; crecer y acotar" : "Explicar; teorema"}>{page === 1 ? "Monotonía y acotación" : "Un teorema"}</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">aₙ = 2 − 1/n: 1; 1,5; 1,67; 1,75; …</p>
@@ -157,16 +157,14 @@ export default function S34Tipos() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Oscila y converge</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Oscila y converge</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Los puntos son <strong>aₙ = rⁿ</strong>. Mueve r (de 0,25 en 0,25) hasta que la sucesión <strong>oscile y converja</strong> a la vez.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

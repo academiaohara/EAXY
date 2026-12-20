@@ -10,7 +10,7 @@ describe("herramientas de estadística de CCSS I", () => {
     expect(screen.getByTestId("tool-rc-r2-lineal")).toHaveTextContent("0,607");
     expect(screen.getByTestId("tool-rc-r2-cuad")).toHaveTextContent("0,938");
     expect(screen.getByTestId("tool-rc-ecuaciones")).toHaveTextContent("y = 0,819·x − 0,143");
-    expect(screen.getByTestId("tool-rc-prediccion")).toHaveTextContent("recta 7,23 · parábola 6,98");
+    expect(screen.getByTestId("tool-rc-prediccion")).toHaveTextContent("recta 7,23; parábola 6,98");
   });
   it("regresion-cuadratica-explorador: extrapolación, estatura y valores raros", () => {
     show("regresion-cuadratica-explorador", [1, 12]);

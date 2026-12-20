@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve, Tag } from "../kit";
@@ -144,7 +144,7 @@ export default function L14MaximosMinimos() {
           const [x0, x1, y0, y1] = c.box;
           return (
             <>
-              <PageHeading eyebrow="Explicar · dónde buscar">Puntos críticos</PageHeading>
+              <PageHeading eyebrow="Explicar; dónde buscar">Puntos críticos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -191,7 +191,7 @@ export default function L14MaximosMinimos() {
             m = df(a);
           return (
             <>
-              <PageHeading eyebrow="Criterios · f′ y f″">¿Máximo, mínimo o ninguno?</PageHeading>
+              <PageHeading eyebrow="Criterios; f′ y f″">¿Máximo, mínimo o ninguno?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -242,7 +242,7 @@ export default function L14MaximosMinimos() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Aplicar · comparar candidatos">Máximo absoluto en [0, 7]</PageHeading>
+              <PageHeading eyebrow="Aplicar; comparar candidatos">Máximo absoluto en [0, 7]</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">f(x) = x³ − 9x² + 24x en el intervalo [0, 7].</p>
@@ -284,7 +284,7 @@ export default function L14MaximosMinimos() {
         }
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               Coloca los extremos de g
             </PageHeading>
             <div className="nb-columns">
@@ -295,9 +295,7 @@ export default function L14MaximosMinimos() {
                 </p>
                 <p className="nb-caption">Los puntos se mueven de 0,25 en 0,25.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

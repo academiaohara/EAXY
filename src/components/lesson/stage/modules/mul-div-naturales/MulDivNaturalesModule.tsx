@@ -857,7 +857,7 @@ function RepartoIgual({
           <div className={cn(STAGE_FORMULA_LINE, "space-y-1.5 animate-in fade-in duration-500")}>
             <p>
               <span className="text-[#a78bfa]">{divisor}</span>
-              <span className="text-[color:var(--stage-muted)]"> · </span>
+              <span className="text-[color:var(--stage-muted)]">; </span>
               <span className="text-[#7dd3fc]">{quotient}</span>
               <span className="text-[color:var(--stage-muted)]"> = </span>
               <span>{dividend}</span>

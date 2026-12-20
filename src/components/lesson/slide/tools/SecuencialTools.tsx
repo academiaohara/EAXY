@@ -273,7 +273,7 @@ export function BiestableJkExplorador({ block }: { block: ToolBlock }) {
         </text>
       </Svg>
       <MathRenderer
-        text={s.tipo === "jk" ? "$J K = 00$: mantiene · $01$: reset · $10$: set · $11$: cambia de estado" : s.tipo === "t" ? "$T = 1$: cambia de estado en cada flanco; $T = 0$: mantiene" : "$Q^{+} = D$: copia la entrada en cada flanco"}
+        text={s.tipo === "jk" ? "$J K = 00$: mantiene · $01$: reset · $10$: set; $11$: cambia de estado" : s.tipo === "t" ? "$T = 1$: cambia de estado en cada flanco; $T = 0$: mantiene" : "$Q^{+} = D$: copia la entrada en cada flanco"}
         className="text-base"
       />
       <Note>El J-K elimina la indeterminación del R-S: con J = K = 1 conmuta. Si se unen J y K se obtiene el T. El D copia su entrada.</Note>

@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 /** Formatea un polinomio c2·x² + c1·x + c0 en notación española. */
 export function formatPoly3(c2: number, c1: number, c0: number) {
   const parts: string[] = [];
@@ -150,7 +151,7 @@ export default function T22OperarPolinomios() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · columnas y opuesto">Sumar y restar polinomios</PageHeading>
+              <PageHeading eyebrow="Explicar; columnas y opuesto">Sumar y restar polinomios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -220,7 +221,7 @@ export default function T22OperarPolinomios() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · propiedad distributiva">Monomio por polinomio</PageHeading>
+              <PageHeading eyebrow="Explicar; propiedad distributiva">Monomio por polinomio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -239,7 +240,7 @@ export default function T22OperarPolinomios() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Distributiva visual de 2x por x² + 3x − 1 y de −7x⁵">
                     <text x={44} y={42} fontSize={14} fill={C.curve}>
-                      Área repartida: 2x · (x² + 3x − 1)
+                      {hsub("Área repartida: 2x · (x² + 3x − 1)")}
                     </text>
                     {[
                       { w: 120, top: "x²", area: "2x³", col: C.curve, x: 94 },
@@ -264,7 +265,7 @@ export default function T22OperarPolinomios() {
                       <g>
                         <rect x={64} y={158} width={352} height={42} rx={8} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.6} />
                         <text x={240} y={184} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.tangent}>
-                          3x² · (x³ − 2x² − 1) = 3x⁵ − 6x⁴ − 3x²
+                          {hsub("3x² · (x³ − 2x² − 1) = 3x⁵ − 6x⁴ − 3x²")}
                         </text>
                       </g>
                     )}
@@ -273,10 +274,10 @@ export default function T22OperarPolinomios() {
                       <g>
                         <rect x={44} y={224} width={392} height={56} rx={9} fill={`${C.point}16`} stroke={C.point} strokeWidth={1.8} />
                         <text x={240} y={248} textAnchor="middle" fontSize={14} fill={C.point}>
-                          Regla de signos con −7x⁵:
+                          {hsub("Regla de signos con −7x⁵:")}
                         </text>
                         <text x={240} y={269} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
-                          −14x⁷ + 21x⁶ + 7x⁵
+                          {hsub("−14x⁷ + 21x⁶ + 7x⁵")}
                         </text>
                       </g>
                     )}
@@ -290,7 +291,7 @@ export default function T22OperarPolinomios() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · todos con todos">Polinomio por polinomio</PageHeading>
+              <PageHeading eyebrow="Explicar; todos con todos">Polinomio por polinomio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -308,7 +309,7 @@ export default function T22OperarPolinomios() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tabla 2 por 2 de productos parciales para (2x² − 1)(3x + 4) y (x + 2)(x + 3)">
                     <text x={110} y={38} fontSize={14} fill={C.muted}>
-                      Tabla de (2x² − 1)(3x + 4):
+                      {hsub("Tabla de (2x² − 1)(3x + 4):")}
                     </text>
                     <text x={210} y={62} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.curve}>
                       3x
@@ -317,7 +318,7 @@ export default function T22OperarPolinomios() {
                       +4
                     </text>
                     <text x={132} y={100} textAnchor="end" fontSize={16} fontWeight={600} fill={C.point}>
-                      2x²
+                      {hsub("2x²")}
                     </text>
                     <text x={132} y={154} textAnchor="end" fontSize={16} fontWeight={600} fill={INK.red}>
                       −1
@@ -339,7 +340,7 @@ export default function T22OperarPolinomios() {
 
                     {beat >= 1 && (
                       <text x={272} y={200} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.tangent}>
-                        = 6x³ + 8x² − 3x − 4
+                        {hsub("= 6x³ + 8x² − 3x − 4")}
                       </text>
                     )}
 
@@ -350,7 +351,7 @@ export default function T22OperarPolinomios() {
                           (x + 2)(x + 3) → 3x + 2x se reducen:
                         </text>
                         <text x={240} y={272} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.ink}>
-                          x² + 5x + 6
+                          {hsub("x² + 5x + 6")}
                         </text>
                       </g>
                     )}
@@ -370,7 +371,7 @@ export default function T22OperarPolinomios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Desarrolla (2x − 1)(x + 3)</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Desarrolla (2x − 1)(x + 3)</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -380,9 +381,7 @@ export default function T22OperarPolinomios() {
                   Tu polinomio: <strong>{exprText}</strong>
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

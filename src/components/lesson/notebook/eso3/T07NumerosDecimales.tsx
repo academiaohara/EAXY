@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -173,7 +173,7 @@ export default function T07NumerosDecimales() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · clasificación racional">Tipos de decimales y denominador</PageHeading>
+              <PageHeading eyebrow="Explicar; clasificación racional">Tipos de decimales y denominador</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -241,7 +241,7 @@ export default function T07NumerosDecimales() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · de decimal a fracción">Generatriz: exactos y periódicos puros</PageHeading>
+              <PageHeading eyebrow="Explicar; de decimal a fracción">Generatriz: exactos y periódicos puros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -314,7 +314,7 @@ export default function T07NumerosDecimales() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · anteperiodo + periodo">Generatriz: periódicos mixtos</PageHeading>
+              <PageHeading eyebrow="Explicar; anteperiodo + periodo">Generatriz: periódicos mixtos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -503,7 +503,7 @@ export default function T07NumerosDecimales() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye dos fracciones generatrices</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye dos fracciones generatrices</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -516,9 +516,7 @@ export default function T07NumerosDecimales() {
                   2. Decimal periódico mixto: <strong>0,1666…</strong>
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

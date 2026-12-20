@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { useTween } from "../tween";
@@ -175,7 +175,7 @@ export default function T17SumaAritmetica() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · parejas simétricas">El truco de Gauss</PageHeading>
+              <PageHeading eyebrow="Explicar; parejas simétricas">El truco de Gauss</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -206,7 +206,7 @@ export default function T17SumaAritmetica() {
           const base = 248;
           return (
             <>
-              <PageHeading eyebrow="Explicar · términos equidistantes">Fórmula de la suma</PageHeading>
+              <PageHeading eyebrow="Explicar; términos equidistantes">Fórmula de la suma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -279,7 +279,7 @@ export default function T17SumaAritmetica() {
           const days = Array.from({ length: 12 }, (_, i) => ({ d: i + 1, mg: 100 - 5 * i }));
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo desarrollado">Aplicación paso a paso</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo desarrollado">Aplicación paso a paso</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -353,7 +353,7 @@ export default function T17SumaAritmetica() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">El rectángulo de Gauss</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">El rectángulo de Gauss</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -362,9 +362,7 @@ export default function T17SumaAritmetica() {
                 </p>
                 <Note tone="blue">Cada columna completa debe sumar a₁ + a₄.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

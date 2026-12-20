@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -219,7 +219,7 @@ export default function E66PoblacionVariables() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · del todo a una parte">Población y muestra</PageHeading>
+              <PageHeading eyebrow="Explicar; del todo a una parte">Población y muestra</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -305,7 +305,7 @@ export default function E66PoblacionVariables() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cualidades o números">Tipos de variables</PageHeading>
+              <PageHeading eyebrow="Explicar; cualidades o números">Tipos de variables</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -335,7 +335,7 @@ export default function E66PoblacionVariables() {
                       Cualitativa: palabras (deporte favorito)
                     </text>
                     <text x={46} y={76} fontSize={14} fill={C.ink}>
-                      fútbol · baloncesto · tenis · natación
+                      fútbol; baloncesto; tenis; natación
                     </text>
 
                     {beat >= 1 && (
@@ -388,7 +388,7 @@ export default function E66PoblacionVariables() {
           const N = 40;
           return (
             <>
-              <PageHeading eyebrow="Explicar · absoluta y relativa">Tabla de frecuencias</PageHeading>
+              <PageHeading eyebrow="Explicar; absoluta y relativa">Tabla de frecuencias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -541,7 +541,7 @@ export default function E66PoblacionVariables() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Clasifica las variables</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Clasifica las variables</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -552,9 +552,7 @@ export default function E66PoblacionVariables() {
                   Cualidad → cualitativa. Número contado → discreta. Número medido → continua.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

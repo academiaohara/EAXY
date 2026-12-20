@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -167,7 +167,7 @@ export default function E48Circunferencias() {
           const [bx, by] = polar(cx, cy, rr, 35);
           return (
             <>
-              <PageHeading eyebrow="Explicar · línea y superficie">Elementos de la circunferencia</PageHeading>
+              <PageHeading eyebrow="Explicar; línea y superficie">Elementos de la circunferencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -237,7 +237,7 @@ export default function E48Circunferencias() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · comparar d y r">Recta y circunferencia</PageHeading>
+              <PageHeading eyebrow="Explicar; comparar d y r">Recta y circunferencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -306,7 +306,7 @@ export default function E48Circunferencias() {
           const k = 13;
           return (
             <>
-              <PageHeading eyebrow="Explicar · suma y resta de radios">Dos circunferencias</PageHeading>
+              <PageHeading eyebrow="Explicar; suma y resta de radios">Dos circunferencias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -355,7 +355,7 @@ export default function E48Circunferencias() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Recta tangente y tangente interior</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Recta tangente y tangente interior</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -369,9 +369,7 @@ export default function E48Circunferencias() {
                 </p>
                 <p className="nb-caption">La recta y P se mueven de media en media casilla; cada casilla mide 1.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

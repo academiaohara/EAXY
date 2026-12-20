@@ -66,7 +66,7 @@ export function M07Traspuesta() {
       check={(s) => checkTraspuesta(s.place)}
       theory={[
         {
-          eyebrow: "Explicar · traspuesta",
+          eyebrow: "Explicar; traspuesta",
           title: "Cambiar filas por columnas",
           say: "La traspuesta Aᵗ se obtiene escribiendo las filas de A como columnas. Si A es m × n, Aᵗ es n × m.",
           doubt: ["¿Qué pasa con (AB)ᵗ?", "Se invierte el orden: (AB)ᵗ = Bᵗ Aᵗ."],
@@ -79,7 +79,7 @@ export function M07Traspuesta() {
           ),
         },
         {
-          eyebrow: "Explicar · simétrica",
+          eyebrow: "Explicar; simétrica",
           title: "Simétricas y antisimétricas",
           say: "A es simétrica si Aᵗ = A: es un espejo respecto de la diagonal. Es antisimétrica si Aᵗ = −A: la diagonal es nula.",
           doubt: ["¿Puede no ser cuadrada?", "No: para que Aᵗ y A sean iguales tienen que tener la misma dimensión."],
@@ -91,7 +91,7 @@ export function M07Traspuesta() {
           ),
         },
         {
-          eyebrow: "Explicar · producto",
+          eyebrow: "Explicar; producto",
           title: "La traspuesta de un producto",
           say: "Con A de 2 × 3 y D de 3 × 1, AD es 2 × 1 y su traspuesta es 1 × 2 = DᵗAᵗ. En el otro orden ni siquiera se puede multiplicar.",
           doubt: ["¿Por qué se invierte?", "Para que las dimensiones encajen: Dᵗ es 1 × 3 y Aᵗ es 3 × 2."],
@@ -160,7 +160,7 @@ export function M08Inversa() {
       check={(s) => checkInversa(s.b)}
       theory={[
         {
-          eyebrow: "Explicar · inversa",
+          eyebrow: "Explicar; inversa",
           title: "Regular y singular",
           say: "A es regular si existe A⁻¹ con A·A⁻¹ = A⁻¹·A = I. Geométricamente, A⁻¹ deshace lo que hace A. Si no existe, A es singular.",
           doubt: ["¿Toda matriz no nula tiene inversa?", "No: si A aplasta el plano en una recta, no se puede deshacer."],
@@ -178,7 +178,7 @@ export function M08Inversa() {
           ),
         },
         {
-          eyebrow: "Explicar · sistema",
+          eyebrow: "Explicar; sistema",
           title: "Calcularla con un sistema",
           say: "Se escribe A⁻¹ = (a b; c d) y se impone A·A⁻¹ = I: salen dos sistemas de dos ecuaciones.",
           doubt: ["¿Hay un método más rápido?", "Gauss-Jordan, en la lección siguiente."],
@@ -192,7 +192,7 @@ export function M08Inversa() {
           ),
         },
         {
-          eyebrow: "Explicar · singular",
+          eyebrow: "Explicar; singular",
           title: "Una matriz singular",
           say: "Si las filas son proporcionales, A aplasta el plano en una recta: el sistema para la inversa es incompatible.",
           doubt: ["¿Cómo se detecta?", "Al resolver sale una contradicción, como 3 = 0."],
@@ -270,7 +270,7 @@ export function M09GaussJordan() {
       check={(s) => checkGaussJordan(s.ids)}
       theory={[
         {
-          eyebrow: "Explicar · método",
+          eyebrow: "Explicar; método",
           title: "Convertir A en la identidad",
           say: "Se escribe [A | I] y se hacen operaciones por filas hasta que a la izquierda quede I. Lo que queda a la derecha es A⁻¹.",
           doubt: ["¿Qué operaciones valen?", "Intercambiar filas, multiplicar una fila por un número no nulo y sumarle a una fila un múltiplo de otra."],
@@ -283,7 +283,7 @@ export function M09GaussJordan() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Paso a paso",
           say: "Con A = (1 2; 3 4): F₂ − 3F₁ hace un cero; luego se normaliza y se hace cero arriba.",
           doubt: ["¿Y si un pivote es 0?", "Se intercambia con una fila de debajo que no lo tenga."],
@@ -295,7 +295,7 @@ export function M09GaussJordan() {
           ),
         },
         {
-          eyebrow: "Explicar · 3 × 3",
+          eyebrow: "Explicar; 3 × 3",
           title: "El mismo método con una 3 × 3",
           say: "Primero ceros bajo el primer pivote, luego bajo el segundo; después se normalizan los pivotes y se hacen ceros hacia arriba.",
           doubt: ["¿Cómo sé que no tiene inversa?", "Si aparece una fila de ceros a la izquierda, A es singular."],
@@ -356,7 +356,7 @@ export function M10Ecuaciones() {
       check={(s) => checkDespeje(s.side)}
       theory={[
         {
-          eyebrow: "Explicar · despejar",
+          eyebrow: "Explicar; despejar",
           title: "Multiplicar por la inversa",
           say: "No se divide entre matrices: se multiplica por la inversa, y por el mismo lado en que está A junto a la incógnita.",
           doubt: ["¿Por qué importa el lado?", "Porque A⁻¹B y BA⁻¹ son, en general, distintas."],
@@ -370,7 +370,7 @@ export function M10Ecuaciones() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un ejemplo completo",
           say: "Se calcula A⁻¹ por Gauss-Jordan y después se multiplica en el orden correcto.",
           doubt: ["¿Cómo compruebo?", "Sustituyendo: A · X tiene que dar B."],
@@ -382,7 +382,7 @@ export function M10Ecuaciones() {
           ),
         },
         {
-          eyebrow: "Explicar · agrupar",
+          eyebrow: "Explicar; agrupar",
           title: "Sacar factor común",
           say: "En ecuaciones como AX + X = B se saca X factor común: (A + I)X = B. Sin la I no tendría sentido A + 1.",
           doubt: ["¿Por qué I y no 1?", "Porque no se puede sumar un número a una matriz."],
@@ -407,8 +407,8 @@ export function M10Ecuaciones() {
         draw: (s, set, ink) => (
           <Svg label="Reto: ecuación matricial" group>
             <T x={240} y={50} size={20} bold>X · A = B</T>
-            <Btn x={60} y={70} w={170} label="Multiplicar por A⁻¹ por la izquierda" text="A⁻¹ · (…) izquierda" color={ink} active={s.side === "izquierda"} onTap={() => set((q) => ({ ...q, side: "izquierda" }))} />
-            <Btn x={250} y={70} w={170} label="Multiplicar por A⁻¹ por la derecha" text="(…) · A⁻¹ derecha" color={ink} active={s.side === "derecha"} onTap={() => set((q) => ({ ...q, side: "derecha" }))} />
+            <Btn x={60} y={70} w={170} label="Multiplicar por A⁻¹ por la izquierda" text="A⁻¹; (…) izquierda" color={ink} active={s.side === "izquierda"} onTap={() => set((q) => ({ ...q, side: "izquierda" }))} />
+            <Btn x={250} y={70} w={170} label="Multiplicar por A⁻¹ por la derecha" text="(…); A⁻¹ derecha" color={ink} active={s.side === "derecha"} onTap={() => set((q) => ({ ...q, side: "derecha" }))} />
             {s.side === "izquierda" && <T x={240} y={140} size={18} bold color={RED}>A⁻¹ · X · A = A⁻¹ · B</T>}
             {s.side === "derecha" && (
               <>
@@ -441,7 +441,7 @@ export function M11Rango() {
       check={(s) => checkRango(s.ids)}
       theory={[
         {
-          eyebrow: "Explicar · rango",
+          eyebrow: "Explicar; rango",
           title: "Cuántas filas aportan información",
           say: "El rango es el número de filas linealmente independientes: las que no se obtienen a partir de las demás.",
           doubt: ["¿Y por columnas?", "Sale lo mismo: el rango por filas y por columnas coinciden."],
@@ -453,7 +453,7 @@ export function M11Rango() {
           ),
         },
         {
-          eyebrow: "Explicar · escalonar",
+          eyebrow: "Explicar; escalonar",
           title: "Calcular el rango escalonando",
           say: "Con operaciones por filas se hacen ceros hasta obtener una matriz escalonada. El rango es el número de filas no nulas.",
           doubt: ["¿Las operaciones cambian el rango?", "No: las operaciones elementales lo conservan."],
@@ -465,7 +465,7 @@ export function M11Rango() {
           ),
         },
         {
-          eyebrow: "Explicar · proporcionales",
+          eyebrow: "Explicar; proporcionales",
           title: "Filas proporcionales",
           say: "Si todas las filas son múltiplos de una, el rango es 1.",
           doubt: ["¿Y una fila de ceros?", "Nunca aporta: no cuenta para el rango."],
@@ -552,7 +552,7 @@ export function M12Grafos() {
       check={(s) => checkAdyacencia(s.ones)}
       theory={[
         {
-          eyebrow: "Explicar · adyacencia",
+          eyebrow: "Explicar; adyacencia",
           title: "De un grafo a una matriz",
           say: "Un grafo son nodos unidos por aristas. La matriz de adyacencia tiene un 1 en (i, j) si hay arista de i a j y un 0 si no.",
           doubt: ["¿Y si el grafo no es dirigido?", "Cada arista va en los dos sentidos: la matriz es simétrica."],
@@ -565,7 +565,7 @@ export function M12Grafos() {
           ),
         },
         {
-          eyebrow: "Explicar · caminos",
+          eyebrow: "Explicar; caminos",
           title: "Las potencias cuentan caminos",
           say: "El elemento (i, j) de Aⁿ es el número de caminos de longitud n de i a j.",
           doubt: ["¿Por qué?", "En el producto fila por columna, aᵢₖ · aₖⱼ vale 1 solo si se puede ir de i a k y de k a j."],
@@ -577,7 +577,7 @@ export function M12Grafos() {
           ),
         },
         {
-          eyebrow: "Explicar · aplicación",
+          eyebrow: "Explicar; aplicación",
           title: "Vuelos con trasbordo",
           say: "Si A recoge los vuelos directos entre ciudades, A² cuenta las rutas con un trasbordo.",
           doubt: ["¿Y A + A²?", "Rutas con como mucho un trasbordo."],

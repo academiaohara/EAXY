@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -81,7 +81,7 @@ export default function A96AnaliticaPerpendiculares() {
           const O: V = [3, 1];
           return (
             <>
-              <PageHeading eyebrow="Explicar · giro de 90°">Un vector perpendicular</PageHeading>
+              <PageHeading eyebrow="Explicar; giro de 90°">Un vector perpendicular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Partimos de u = (3, 1).</p>
@@ -122,7 +122,7 @@ export default function A96AnaliticaPerpendiculares() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · m₁ · m₂ = −1">Pendientes de rectas perpendiculares</PageHeading>
+              <PageHeading eyebrow="Explicar; m₁; m₂ = −1">Pendientes de rectas perpendiculares</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">La recta de dirección (3, 1) tiene pendiente 1/3; la de dirección (−1, 3), pendiente −3.</p>
@@ -157,7 +157,7 @@ export default function A96AnaliticaPerpendiculares() {
           const T: V = [4, 1];
           return (
             <>
-              <PageHeading eyebrow="Explicar · perpendicular por un punto">La perpendicular por un punto</PageHeading>
+              <PageHeading eyebrow="Explicar; perpendicular por un punto">La perpendicular por un punto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Perpendicular a r: y = 2x − 3 que pasa por T(4, 1).</p>
@@ -196,16 +196,14 @@ export default function A96AnaliticaPerpendiculares() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La perpendicular por T</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La perpendicular por T</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   La recta r tiene vector dirección (3, 1). Arrastra Q para que la recta <strong>TQ</strong> sea <strong>perpendicular a r</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

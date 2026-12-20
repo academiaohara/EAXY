@@ -20,7 +20,7 @@ describe("agrupar-explorador", () => {
   it("6 intervalos de longitud 5; frecuencias del libro", () => {
     render(<SlideTool block={{ kind: "tool", tool: "agrupar-explorador", params: { a: 6 } }} />);
     expect(screen.getByTestId("tool-agr-len")).toHaveTextContent("longitud de cada intervalo = 5");
-    expect(screen.getByTestId("tool-agr-freq")).toHaveTextContent("2 · 4 · 11 · 14 · 5 · 4 (total 40)");
+    expect(screen.getByTestId("tool-agr-freq")).toHaveTextContent("2; 4; 11; 14; 5; 4 (total 40)");
     fireEvent.click(screen.getByRole("button", { name: "8 intervalos" }));
     expect(screen.getByTestId("tool-agr-len")).toHaveTextContent("r′ = 32");
   });
@@ -29,14 +29,14 @@ describe("agrupar-explorador", () => {
 describe("cuartiles-explorador", () => {
   it("estaturas: Q1 = 160,5, Me = 166, Q3 = 169,5 y el 189 es atípico; con 175 ya no", () => {
     render(<SlideTool block={{ kind: "tool", tool: "cuartiles-explorador", params: { a: 1 } }} />);
-    expect(screen.getByTestId("tool-cuart-valores")).toHaveTextContent("Q1 = 160,5 · Me = 166 · Q3 = 169,5");
+    expect(screen.getByTestId("tool-cuart-valores")).toHaveTextContent("Q1 = 160,5; Me = 166; Q3 = 169,5");
     expect(screen.getByTestId("tool-cuart-atipicos")).toHaveTextContent("189");
     fireEvent.change(slider("Mayor valor"), { target: { value: "175" } });
     expect(screen.getByTestId("tool-cuart-atipicos")).toHaveTextContent("No hay");
   });
   it("17 datos", () => {
     render(<SlideTool block={{ kind: "tool", tool: "cuartiles-explorador", params: { a: 0 } }} />);
-    expect(screen.getByTestId("tool-cuart-valores")).toHaveTextContent("Q1 = 4 · Me = 5 · Q3 = 7");
+    expect(screen.getByTestId("tool-cuart-valores")).toHaveTextContent("Q1 = 4; Me = 5; Q3 = 7");
   });
 });
 

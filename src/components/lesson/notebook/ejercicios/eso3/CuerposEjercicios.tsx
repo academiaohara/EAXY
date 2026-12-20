@@ -34,6 +34,32 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "El área total es 323,04 cm²",
   },
   {
+    title: "Cilindro con su circunferencia",
+    level: "basico",
+    lesson: 4,
+    statement: "Un cilindro mide 20 cm de altura y la circunferencia de su base, 50 cm. Calcula su área total.",
+    steps: [
+      { tex: String.raw`A_{\text{lat}} = 50 \cdot 20 = 1\,000 \text{ cm}^2`, say: "Desenrollamos la cara lateral: es un rectángulo de largo la circunferencia y alto la altura." },
+      { tex: String.raw`r = \frac{50}{2\pi} \approx 7{,}96 \text{ cm}`, say: "Despejamos el radio de la longitud de la circunferencia." },
+      { tex: String.raw`2 \cdot \pi r^2 \approx 2 \cdot \pi \cdot 63{,}33 \approx 397{,}9 \text{ cm}^2`, say: "Calculamos las dos bases." },
+      { tex: String.raw`A_T \approx 1\,000 + 397{,}9 = 1\,397{,}9 \text{ cm}^2`, say: "Sumamos lateral y bases." },
+    ],
+    answer: "Unos 1 397,9 cm²",
+  },
+  {
+    title: "Volumen del cono con la generatriz",
+    level: "basico",
+    lesson: 7,
+    statement: "Calcula el volumen de un cono de 5 cm de radio y 13 cm de generatriz.",
+    steps: [
+      { tex: String.raw`h = \sqrt{13^2 - 5^2} = \sqrt{144} = 12 \text{ cm}`, say: "Altura, radio y generatriz forman un triángulo rectángulo: la generatriz es la hipotenusa." },
+      { tex: String.raw`V = \frac{\pi r^2 h}{3} = \frac{\pi \cdot 25 \cdot 12}{3} = 100\pi`, say: "Aplicamos la fórmula del cono: un tercio del cilindro." },
+      { tex: String.raw`100\pi \approx 314{,}16 \text{ cm}^3`, say: "Multiplicamos por pi." },
+    ],
+    answer: "100π ≈ 314,16 cm³",
+    answerTex: String.raw`V = 100\pi \approx 314{,}16 \text{ cm}^3`,
+  },
+  {
     title: "Tronco de cono",
     level: "medio",
     lesson: 4,
@@ -60,6 +86,45 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "El volumen es 24π cm³, unos 75,40 cm³",
     answerTex: String.raw`V = 24\pi \approx 75{,}40\ \text{cm}^3`,
+  },
+  {
+    title: "Dos conos de un mismo triángulo",
+    level: "medio",
+    lesson: 4,
+    statement: "Un triángulo rectángulo tiene catetos de 6 cm y 8 cm. Al girarlo alrededor de cada cateto se obtienen dos conos. Calcula el área total de cada uno.",
+    steps: [
+      { tex: String.raw`g = \sqrt{6^2 + 8^2} = 10 \text{ cm}`, say: "La hipotenusa es la generatriz de los dos conos." },
+      { tex: String.raw`\text{eje el de 8: } r = 6 \quad A = \pi \cdot 6 \cdot 10 + \pi \cdot 6^2 = 96\pi \approx 301{,}6 \text{ cm}^2`, say: "Si gira alrededor del cateto de 8, ese es la altura y el otro, el radio." },
+      { tex: String.raw`\text{eje el de 6: } r = 8 \quad A = \pi \cdot 8 \cdot 10 + \pi \cdot 8^2 = 144\pi \approx 452{,}4 \text{ cm}^2`, say: "Si gira alrededor del de 6, el radio pasa a ser 8." },
+    ],
+    answer: "96π ≈ 301,6 cm² y 144π ≈ 452,4 cm²",
+    answerTex: String.raw`96\pi \approx 301{,}6 \qquad 144\pi \approx 452{,}4 \text{ cm}^2`,
+  },
+  {
+    title: "Pirámide hexagonal regular",
+    level: "medio",
+    lesson: 7,
+    statement: "Una pirámide hexagonal regular tiene arista de la base de 5 cm y arista lateral de 13 cm. Calcula su volumen.",
+    steps: [
+      { tex: String.raw`h = \sqrt{13^2 - 5^2} = 12 \text{ cm}`, say: "La arista lateral, el radio de la base y la altura forman un triángulo rectángulo; en el hexágono, el radio es igual al lado." },
+      { tex: String.raw`a = \sqrt{5^2 - 2{,}5^2} = \sqrt{18{,}75} \approx 4{,}33 \text{ cm}`, say: "Calculamos la apotema de la base." },
+      { tex: String.raw`A_B = \frac{30 \cdot 4{,}33}{2} \approx 64{,}95 \text{ cm}^2`, say: "Área de la base: perímetro por apotema entre 2." },
+      { tex: String.raw`V = \frac{64{,}95 \cdot 12}{3} \approx 259{,}8 \text{ cm}^3`, say: "El volumen es un tercio de base por altura." },
+    ],
+    answer: "Unos 259,8 cm³",
+  },
+  {
+    title: "Cilindro dentro de un prisma",
+    level: "medio",
+    lesson: 6,
+    statement: "Metemos el mayor cilindro posible en un prisma de base cuadrada de 10 cm de lado y 12 cm de altura. ¿Qué volumen tiene el cilindro? ¿Cuánto espacio queda libre?",
+    steps: [
+      { tex: String.raw`r = 5 \text{ cm} \qquad h = 12 \text{ cm}`, say: "El círculo de la base toca los cuatro lados del cuadrado: su diámetro es el lado." },
+      { tex: String.raw`V_{\text{cil}} = \pi \cdot 5^2 \cdot 12 = 300\pi \approx 942{,}48 \text{ cm}^3`, say: "Calculamos el volumen del cilindro: base por altura." },
+      { tex: String.raw`V_{\text{prisma}} = 10^2 \cdot 12 = 1\,200 \text{ cm}^3`, say: "Calculamos el volumen del prisma." },
+      { tex: String.raw`1\,200 - 942{,}48 = 257{,}52 \text{ cm}^3`, say: "Restamos para saber lo que queda libre." },
+    ],
+    answer: "El cilindro tiene unos 942,48 cm³ y quedan libres unos 257,52 cm³",
   },
   {
     title: "La esfera",
@@ -90,6 +155,31 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`12 - 6 = 6`, say: "Restamos 6 horas." },
     ],
     answer: "Son las 6:00",
+  },
+  {
+    title: "La zona esférica",
+    level: "reto",
+    lesson: 5,
+    statement: "En una esfera de 10 cm de radio damos dos cortes paralelos, uno a cada lado del centro, a 3 cm y 5 cm de él. Calcula la superficie de la zona esférica que queda entre los dos cortes.",
+    steps: [
+      { tex: String.raw`h = 3 + 5 = 8 \text{ cm}`, say: "Los cortes están a lados opuestos del centro: la altura de la zona es la suma." },
+      { tex: String.raw`A = 2\pi R h`, say: "El área de una zona esférica es como la del cilindro que la envuelve, con la misma altura." },
+      { tex: String.raw`A = 2\pi \cdot 10 \cdot 8 = 160\pi \approx 502{,}65 \text{ cm}^2`, say: "Sustituimos y multiplicamos." },
+    ],
+    answer: "160π ≈ 502,65 cm²",
+    answerTex: String.raw`160\pi \approx 502{,}65 \text{ cm}^2`,
+  },
+  {
+    title: "Dos ciudades en el mismo meridiano",
+    level: "reto",
+    lesson: 9,
+    statement: "Dos ciudades tienen la misma longitud. Sus latitudes son 28° 15′ N y 16° 45′ S. ¿Qué distancia las separa? (Toma 40 000 km para la longitud de un meridiano completo.)",
+    steps: [
+      { tex: String.raw`28^\circ 15' + 16^\circ 45' = 45^\circ`, say: "Una está al norte y otra al sur del ecuador: sumamos las latitudes." },
+      { tex: String.raw`\frac{45}{360} = \frac{1}{8}`, say: "Calculamos qué parte de la vuelta completa es ese ángulo." },
+      { tex: String.raw`\frac{40\,000}{8} = 5\,000 \text{ km}`, say: "Tomamos esa parte de la circunferencia de la Tierra." },
+    ],
+    answer: "5 000 km",
   },
 ];
 
@@ -200,7 +290,21 @@ function Husos({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Octaedro, null, Tronco, null, null, Husos];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Octaedro,
+  null,
+  null,
+  null,
+  Tronco,
+  null,
+  null,
+  null,
+  null,
+  null,
+  Husos,
+  null,
+  null,
+];
 
 export default function CuerposEjercicios() {
   return (

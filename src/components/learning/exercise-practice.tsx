@@ -49,11 +49,11 @@ export function ExercisePractice({
             { label: "Ejercicio" },
           ]}
         />
-        <div className="rounded-[2rem] bg-night-sky p-8 text-white shadow-[0_24px_64px_-44px_rgb(18_26_61/0.75)]">
-          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-sky">
+        <div className="border-b border-ink/[0.08] pb-6">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-indigo-brand">
             Zona de práctica
           </p>
-          <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight">
+          <h1 className="mt-1.5 font-brand text-[2.4rem] font-medium leading-[1.08] tracking-[-0.02em] text-ink">
             Practicar
           </h1>
         </div>

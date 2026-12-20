@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -117,7 +117,7 @@ export default function R14Logaritmos() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un exponente">El logaritmo es un exponente</PageHeading>
+              <PageHeading eyebrow="Explicar; un exponente">El logaritmo es un exponente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -142,7 +142,7 @@ export default function R14Logaritmos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · log y ln">Los dos logaritmos de la calculadora</PageHeading>
+              <PageHeading eyebrow="Explicar; log y ln">Los dos logaritmos de la calculadora</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -182,7 +182,7 @@ export default function R14Logaritmos() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · casos fijos">Consecuencias inmediatas</PageHeading>
+              <PageHeading eyebrow="Explicar; casos fijos">Consecuencias inmediatas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -207,16 +207,14 @@ export default function R14Logaritmos() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">log₂ 0,25</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">log₂ 0,25</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Mueve el punto por la curva y = 2ˣ hasta que su altura sea <strong>0,25</strong>. Su abscisa será log₂ 0,25.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

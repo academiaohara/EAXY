@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -89,7 +89,7 @@ export default function A81SemejanzaFiguras() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · razón de semejanza">Misma forma, distinto tamaño</PageHeading>
+              <PageHeading eyebrow="Explicar; razón de semejanza">Misma forma, distinto tamaño</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -158,7 +158,7 @@ export default function A81SemejanzaFiguras() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · comprobar la razón">¿Son semejantes?</PageHeading>
+              <PageHeading eyebrow="Explicar; comprobar la razón">¿Son semejantes?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">¿Son semejantes un rectángulo de 4 × 6 y otro de 6 × 8?</p>
@@ -205,7 +205,7 @@ export default function A81SemejanzaFiguras() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un problema">Una fotografía</PageHeading>
+              <PageHeading eyebrow="Explicar; un problema">Una fotografía</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En una foto, Alberto mide 8 cm e Iván 7,5 cm. Alberto mide en realidad 1,76 m. ¿Y Iván?</p>
@@ -243,16 +243,14 @@ export default function A81SemejanzaFiguras() {
         const p: [number, number] = [8 + state.w, 1 + state.h];
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Un rectángulo semejante</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Un rectángulo semejante</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra P hasta tener un rectángulo <strong>semejante</strong> al azul, de 2 × 3, y con <strong>perímetro 20</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

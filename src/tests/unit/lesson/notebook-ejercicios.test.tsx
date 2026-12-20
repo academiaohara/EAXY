@@ -15,7 +15,7 @@ const openAt = (page: number) =>
   localStorage.setItem(notebookKey("reading:e1e-fracciones"), JSON.stringify({ page, visited: [page] }));
 const next = () => fireEvent.keyDown(window, { key: "ArrowRight" });
 
-describe("Ejercicios resueltos · 1.º ESO Las fracciones", () => {
+describe("Ejercicios resueltos; 1.º ESO Las fracciones", () => {
   it("el tema tiene su cuaderno de ejercicios y el recuento coincide", () => {
     const set = exerciseSetFor("matematicas-1-eso", "fracciones");
     expect(set?.id).toBe("e1e-fracciones");
@@ -54,7 +54,7 @@ describe("Ejercicios resueltos · 1.º ESO Las fracciones", () => {
       render(<FraccionesEjercicios />);
       expect(screen.getByRole("heading", { level: 2, name: spec.title })).toBeTruthy();
       expect(screen.queryByTestId("exercise-steps")).toBeNull();
-      fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+      fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
       expect(within(screen.getByTestId("exercise-steps")).getAllByRole("listitem")).toHaveLength(spec.steps.length);
       expect(screen.getByTestId("exercise-answer")).toBeTruthy();
       cleanup();
@@ -84,7 +84,7 @@ describe("Ejercicios resueltos · 1.º ESO Las fracciones", () => {
     // Ni se confunde \top con \to, ni \left con \le.
     expect(splitHandMath(String.raw`\top \left( 1 \right)`)).toHaveLength(1);
     expect(handTex(String.raw`\frac{\square}{12}`)).toBe(String.raw`\frac{\boxed{\phantom{0}}}{12}`);
-    expect(handTex(String.raw`3 \cdot 5`)).toBe(String.raw`3 \mathbin{\text{·}} 5`);
+    expect(handTex(String.raw`3 \cdot 5`)).toBe(String.raw`3 \mathbin{⋅} 5`);
     expect(splitHandMath(String.raw`|x - 3| < 2 \iff x \in (1,\ 5)`)).toEqual([
       { tex: String.raw`\text{|}x - 3\text{|} < 2 ` },
       { symbol: "iff" },
@@ -107,7 +107,7 @@ describe("Ejercicios resueltos · 1.º ESO Las fracciones", () => {
 
   it("las cuentas de la pizarra salen con las flechas dibujadas", () => {
     render(<FraccionesEjercicios />);
-    fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+    fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
     expect(screen.getAllByRole("img", { name: "implica" }).length).toBeGreaterThan(0);
   });
 

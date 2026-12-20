@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -99,7 +99,7 @@ export default function N32ProblemasFracciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · leer el enunciado">Del total o del resto</PageHeading>
+              <PageHeading eyebrow="Explicar; leer el enunciado">Del total o del resto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -144,7 +144,7 @@ export default function N32ProblemasFracciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · paso a paso">Un problema completo</PageHeading>
+              <PageHeading eyebrow="Explicar; paso a paso">Un problema completo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Marta gasta 1/2 de su dinero en un concierto y 1/3 de lo que le quedaba en una revista.</p>
@@ -185,7 +185,7 @@ export default function N32ProblemasFracciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el problema al revés">Conocido lo que queda</PageHeading>
+              <PageHeading eyebrow="Explicar; el problema al revés">Conocido lo que queda</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Iván gasta 2/3 de su dinero y después 1/5 de lo que le queda. Aún tiene 12 €.</p>
@@ -230,7 +230,7 @@ export default function N32ProblemasFracciones() {
         const hi = Math.max(a, b);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El camino en tres días</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El camino en tres días</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -238,9 +238,7 @@ export default function N32ProblemasFracciones() {
                   acaba cada día.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

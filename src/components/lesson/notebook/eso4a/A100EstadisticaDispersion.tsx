@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { Feedback, num } from "../derivadas-1bach/shared";
 import { Axis, AxisHandle, Mark, scale, type Scale } from "./estadistica-dibujo";
 import { checkDesviacion, es, mean } from "./estadistica";
 
+import { hsub } from "../svg-sub";
 export { checkDesviacion };
 
 type State = { xs: number[]; checked: boolean };
@@ -100,7 +101,7 @@ export default function A100EstadisticaDispersion() {
           const s = scale(0, 10, 60, 420);
           return (
             <>
-              <PageHeading eyebrow={page === 0 ? "Explicar · desviaciones" : "Explicar · varianza"}>
+              <PageHeading eyebrow={page === 0 ? "Explicar; desviaciones" : "Explicar; varianza"}>
                 {page === 0 ? "Lo que se alejan de la media" : "Varianza y desviación típica"}
               </PageHeading>
               <div className="nb-columns">
@@ -155,7 +156,7 @@ export default function A100EstadisticaDispersion() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · otra fórmula">La fórmula cómoda</PageHeading>
+              <PageHeading eyebrow="Explicar; otra fórmula">La fórmula cómoda</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Con los mismos datos 2, 4, 4, 6 y 9:</p>
@@ -178,14 +179,14 @@ export default function A100EstadisticaDispersion() {
                         <g key={i}>
                           <rect x={X} y={260 - side} width={side} height={side} fill={`${C.curve}26`} stroke={C.curve} />
                           <text x={X + side / 2} y={280} textAnchor="middle" fontSize={12} fill={C.muted}>
-                            {x}² = {x * x}
+                            {x}{hsub("² = ")}{x * x}
                           </text>
                         </g>
                       );
                     })}
                     {beat >= 1 && (
                       <text x={240} y={40} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.point}>
-                        153 : 5 − 5² = 5,6
+                        {hsub("153 : 5 − 5² = 5,6")}
                       </text>
                     )}
                   </svg>
@@ -199,16 +200,14 @@ export default function A100EstadisticaDispersion() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Media 5 y σ = 2</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Media 5 y σ = 2</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Mueve los cuatro datos para que su <strong>media sea 5</strong> y su <strong>desviación típica sea 2</strong>. Los cuadrados verdes son las desviaciones al cuadrado.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

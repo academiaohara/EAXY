@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { board, GridLines } from "../naturales-1eso/geo";
 import { Round } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const CONO_SRC = "/lesson/notebook/cuerpos-2eso/cono-trafico.png";
 
 function ConoFallback({ x, y }: { x: number; y: number }) {
@@ -142,7 +143,7 @@ export default function E53Conos() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · triángulo que gira">El cono y su generatriz</PageHeading>
+              <PageHeading eyebrow="Explicar; triángulo que gira">El cono y su generatriz</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -205,7 +206,7 @@ export default function E53Conos() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sector circular + base">Desarrollo y superficie</PageHeading>
+              <PageHeading eyebrow="Explicar; sector circular + base">Desarrollo y superficie</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -251,7 +252,7 @@ export default function E53Conos() {
                           r
                         </text>
                         <text x={240} y={306} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
-                          πrg + πr²
+                          {hsub("πrg + πr²")}
                         </text>
                       </g>
                     )}
@@ -265,7 +266,7 @@ export default function E53Conos() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo desarrollado">Cuando se conoce la altura</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo desarrollado">Cuando se conoce la altura</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -308,7 +309,7 @@ export default function E53Conos() {
 
                     {beat >= 2 && (
                       <text x={240} y={36} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
-                        204,1 + 78,5 = 282,6 cm²
+                        {hsub("204,1 + 78,5 = 282,6 cm²")}
                       </text>
                     )}
                   </svg>
@@ -328,7 +329,7 @@ export default function E53Conos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Cono de generatriz 5 cm</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Cono de generatriz 5 cm</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -338,9 +339,7 @@ export default function E53Conos() {
                 </p>
                 <Note tone="blue">Cada división de la cuadrícula vale 1 cm. Mueve R para el radio y V para la altura.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

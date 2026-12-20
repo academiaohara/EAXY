@@ -169,7 +169,7 @@ export function TablaBloquesFb1Explorador({ block }: { block: ToolBlock }) {
       </Svg>
       <Readout>
         <Stat color={MANIM.yellow} label="Elemento">{`${nombreElemento(Z)} (${simbolo(Z)}), Z = ${Z}`}</Stat>
-        <Stat color={MANIM.green} label="Periodo · grupo · bloque">{`${p.periodo} · ${p.grupo} · ${p.bloque}`}</Stat>
+        <Stat color={MANIM.green} label="Periodo; grupo; bloque">{`${p.periodo}; ${p.grupo}; ${p.bloque}`}</Stat>
         <Stat color={MANIM.blue} label="Configuración">{configAbreviada(Z)}</Stat>
         <Stat color={MANIM.orange} label="Electrones en la capa más externa">{`${ext}`}</Stat>
         <Stat color={MANIM.purple} label="Tipo">{caracter(Z)}</Stat>
@@ -256,8 +256,8 @@ export function RadiosIonicosFb1Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.yellow} label="Ion">{`${ion.sim} (Z = ${ion.Z}, ${ion.q > 0 ? "catión" : "anión"})`}</Stat>
         <Stat color={MANIM.blue} label="Radio del átomo → radio del ion">{`${ra} pm → ${ion.r} pm (${ion.r < ra ? "se contrae" : "se expande"} un ${f0(Math.abs(1 - ion.r / ra) * 100)} %)`}</Stat>
-        <Stat color={MANIM.orange} label="Electrones · protones">{`${ion.Z - ion.q} · ${ion.Z}`}</Stat>
-        <Stat color={MANIM.purple} label={`Serie isoelectrónica (como el ${ion.serie})`}>{mismaSerie.map((x) => `${x.sim} ${x.r}`).join(" · ")}</Stat>
+        <Stat color={MANIM.orange} label="Electrones; protones">{`${ion.Z - ion.q}; ${ion.Z}`}</Stat>
+        <Stat color={MANIM.purple} label={`Serie isoelectrónica (como el ${ion.serie})`}>{mismaSerie.map((x) => `${x.sim} ${x.r}`).join("; ")}</Stat>
       </Readout>
       <Note>Al <b>perder electrones</b>, un átomo se convierte en un <b>catión</b> <b>más pequeño</b> (desaparece la capa externa y los electrones restantes sienten más la carga nuclear); al <b>ganarlos</b> forma un <b>anión</b> <b>mayor</b> (más repulsión entre electrones). Los iones con <b>el mismo número de electrones</b> forman una serie <b>isoelectrónica</b> (N³⁻, O²⁻, F⁻, Ne, Na⁺, Mg²⁺, Al³⁺): su radio <b>disminuye al aumentar Z</b>, porque más protones atraen más a los mismos electrones. Radios iónicos aproximados (pm).</Note>
     </Frame>
@@ -297,8 +297,8 @@ export function ReactividadFb1Explorador({ block }: { block: ToolBlock }) {
         <Stat color={MANIM.yellow} label="Elemento">{`${nombreElemento(Z)} (${simbolo(Z)}): ${car}`}</Stat>
         <Stat color={MANIM.orange} label="Tendencia">{tendencia}</Stat>
         <Stat color={MANIM.blue} label="Ion más probable">{q === null ? "—" : `${simbolo(Z)}${q > 0 ? (q > 1 ? `${q}+` : "+") : (-q > 1 ? `${-q}−` : "−")}`}</Stat>
-        <Stat color={MANIM.green} label="Óxido típico · carácter">{ox ? `${ox.formula} · ${ox.naturaleza}` : "—"}</Stat>
-        <Stat color={MANIM.purple} label="E. ionización · afinidad · electronegatividad">{`${f0(ie)} kJ/mol · ${f0(ea)} kJ/mol · ${en === null ? "—" : f2(en)}`}</Stat>
+        <Stat color={MANIM.green} label="Óxido típico; carácter">{ox ? `${ox.formula}; ${ox.naturaleza}` : "—"}</Stat>
+        <Stat color={MANIM.purple} label="E. ionización; afinidad; electronegatividad">{`${f0(ie)} kJ/mol; ${f0(ea)} kJ/mol; ${en === null ? "—" : f2(en)}`}</Stat>
       </Readout>
       <Note>Los átomos tienden a alcanzar la <b>configuración de gas noble</b> (regla del octeto). Los <b>metales</b> (baja energía de ionización y electronegatividad) <b>pierden</b> electrones y forman <b>cationes</b>: son <b>reductores</b>, sus óxidos son <b>básicos</b> y la reactividad de los <b>alcalinos</b> <b>aumenta al bajar en el grupo</b> (el electrón externo está más lejos y se arranca más fácil). Los <b>no metales</b> (alta afinidad electrónica y electronegatividad) <b>ganan</b> electrones y forman <b>aniones</b>: son <b>oxidantes</b>, con óxidos <b>ácidos</b>; la reactividad de los <b>halógenos</b> <b>disminuye al bajar</b> en el grupo. Los <b>gases nobles</b> (capa completa) son muy poco reactivos. El Al y los semimetales dan óxidos <b>anfóteros</b>.</Note>
     </Frame>

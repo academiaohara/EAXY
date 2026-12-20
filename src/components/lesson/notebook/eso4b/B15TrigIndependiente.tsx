@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -67,7 +67,7 @@ export default function B15TrigIndependiente() {
         if (page === 0 || page === 1)
           return (
             <>
-              <PageHeading eyebrow={page === 0 ? "Explicar · semejanza" : "Explicar · razones del ángulo"}>
+              <PageHeading eyebrow={page === 0 ? "Explicar; semejanza" : "Explicar; razones del ángulo"}>
                 {page === 0 ? "Mismo ángulo, mismas razones" : "Las razones son del ángulo"}
               </PageHeading>
               <div className="nb-columns">
@@ -118,7 +118,7 @@ export default function B15TrigIndependiente() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un cálculo">Aplicar la propiedad</PageHeading>
+              <PageHeading eyebrow="Explicar; un cálculo">Aplicar la propiedad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En un triángulo rectángulo, sen α = 0,6 y la hipotenusa mide 10.</p>
@@ -146,16 +146,14 @@ export default function B15TrigIndependiente() {
         const By = Y0 - 3 * state.k * U;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Hipotenusa 10</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Hipotenusa 10</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   El ángulo α es el del triángulo 4, 3, 5. Desliza <strong>B</strong> por la recta hasta que la <strong>hipotenusa mida 10</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

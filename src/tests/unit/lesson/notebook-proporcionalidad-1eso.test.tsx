@@ -12,7 +12,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("1.º ESO · Proporcionalidad y porcentajes", () => {
+describe("1.º ESO; Proporcionalidad y porcentajes", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("proporcionalidad-magnitudes")).toBe("n1e-33");
     expect(notebookTopicForLesson("proporcionalidad-directa-problemas")).toBe("n1e-34");

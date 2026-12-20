@@ -192,7 +192,7 @@ export const DUDAS_E1C_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e1c-derivadas-velocidad",
     setId: "e1c-derivadas",
-    index: 2,
+    index: 3,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -280,7 +280,7 @@ export const DUDAS_E1C_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e1c-derivadas-extremos",
     setId: "e1c-derivadas",
-    index: 3,
+    index: 4,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -378,7 +378,7 @@ export const DUDAS_E1C_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e1c-derivadas-marginal",
     setId: "e1c-derivadas",
-    index: 4,
+    index: 7,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -465,7 +465,7 @@ export const DUDAS_E1C_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e1c-derivadas-beneficio",
     setId: "e1c-derivadas",
-    index: 5,
+    index: 8,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -544,6 +544,207 @@ export const DUDAS_E1C_DERIVADAS: ExerciseDoubts[] = [
               { say: "Vemos que es menos: a partir de 35, cada unidad cuesta más de lo que se cobra por ella." },
             ],
             result: { say: "No: pasado el máximo, fabricar más reduce el beneficio." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-derivadas-tangente",
+    setId: "e1c-derivadas",
+    index: 2,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dec1-tangente-1a",
+            question: "¿Para qué f(3)?",
+            steps: [
+              { say: "Buscamos el punto por el que pasa la tangente: (3, 2)." },
+            ],
+            result: { say: "Punto de la curva." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dec1-tangente-2a",
+            question: "¿Por qué la derivada?",
+            steps: [
+              { say: "Recordamos que la derivada en un punto es la pendiente de la tangente." },
+            ],
+            result: { say: "Pendiente 2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dec1-tangente-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sustituimos x = 3 en la recta: y = 2." },
+            ],
+            result: { say: "Pasa por (3, 2)." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-derivadas-ingreso-marginal",
+    setId: "e1c-derivadas",
+    index: 5,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dec1-ingreso-marginal-1a",
+            question: "¿Qué es marginal?",
+            steps: [
+              { say: "Medimos cuánto aumenta el ingreso al vender una unidad más." },
+            ],
+            result: { say: "La derivada." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dec1-ingreso-marginal-2a",
+            question: "¿Por qué baja?",
+            steps: [
+              { say: "Comprobamos que vender más obliga a bajar el precio: cada unidad aporta menos." },
+            ],
+            result: { say: "50 − q." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dec1-ingreso-marginal-3a",
+            question: "¿Es máximo?",
+            steps: [
+              { say: "Miramos la segunda derivada: −1, negativa." },
+            ],
+            result: { say: "Máximo en 50." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-derivadas-coste-medio",
+    setId: "e1c-derivadas",
+    index: 6,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dec1-coste-medio-1a",
+            question: "¿Por qué dividir?",
+            steps: [
+              { say: "Buscamos lo que cuesta cada unidad, no el total." },
+            ],
+            result: { say: "Coste medio." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dec1-coste-medio-2a",
+            question: "¿Por qué q = 10?",
+            steps: [
+              { say: "Despejamos q² = 100 y nos quedamos con la raíz positiva." },
+            ],
+            result: { say: "10 unidades." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dec1-coste-medio-3a",
+            question: "¿Cómo sé que es mínimo?",
+            steps: [
+              { say: "Probamos q = 5 y q = 20: dan 29 y 29, más que 24." },
+            ],
+            result: { say: "Es el menor." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-derivadas-recaudacion",
+    setId: "e1c-derivadas",
+    index: 9,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dec1-recaudacion-1a",
+            question: "¿Por qué 400 + 50x?",
+            steps: [
+              { say: "Sumamos 50 entradas por cada euro de rebaja." },
+            ],
+            result: { say: "Entradas vendidas." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dec1-recaudacion-2a",
+            question: "¿Cómo sale 100x?",
+            steps: [
+              { say: "Multiplicamos 10 · 50x = 500x y −x · 400 = −400x, y juntamos." },
+            ],
+            result: { say: "4 000 + 100x − 50x²." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dec1-recaudacion-3a",
+            question: "¿Es máximo?",
+            steps: [
+              { say: "Miramos la segunda derivada: −100, negativa." },
+            ],
+            result: { say: "Máximo en x = 1." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "dec1-recaudacion-4a",
+            question: "¿Y si bajo más?",
+            steps: [
+              { say: "Calculamos con 8 €: 8 · 500 = 4 000 €, menos que 4 050." },
+            ],
+            result: { say: "9 € es el mejor." },
           },
         ],
       },

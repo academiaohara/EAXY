@@ -218,7 +218,7 @@ export function ConfiguracionElectronicaFq3Explorador({ block }: { block: ToolBl
         <text x={300} y={50} fill={MANIM.yellow} fontSize={16} fontWeight={700}>{`${el.nombre} (${el.sim})`}</text>
         <text x={300} y={78} fill={MANIM.ink} fontSize={13}>{`Capas: ${cp.join(" – ")}`}</text>
         <text x={300} y={100} fill={MANIM.blue} fontSize={13}>{`Última capa: ${val} ${val === 1 ? "electrón" : "electrones"}`}</text>
-        <text x={300} y={122} fill={MANIM.muted} fontSize={13}>{`Grupo ${pos.grupo} · periodo ${pos.periodo}`}</text>
+        <text x={300} y={122} fill={MANIM.muted} fontSize={13}>{`Grupo ${pos.grupo}; periodo ${pos.periodo}`}</text>
       </Svg>
       <Readout>
         <Stat color={MANIM.blue} label="Electrones de valencia">{`${val}`}</Stat>

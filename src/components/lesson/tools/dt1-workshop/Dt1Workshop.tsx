@@ -140,7 +140,7 @@ export function Dt1Workshop({
           {isPlan && dimensions ? (
             <g>
               <text x="40" y="40" fontSize="17" fill="#475569">
-                PLACA · ALZADO · cotas en mm
+                PLACA; ALZADO; cotas en mm
               </text>
               <rect
                 x="150"
@@ -196,7 +196,7 @@ export function Dt1Workshop({
                 ESCALA 1:{state.scale}
               </text>
               <text x="385" y="395" fontSize="12">
-                Documento de trabajo · revisar antes de fabricar
+                Documento de trabajo; revisar antes de fabricar
               </text>
             </g>
           ) : (
@@ -260,7 +260,7 @@ export function Dt1Workshop({
                   : "1 cuadrícula = 1 unidad"}
               </text>
               <text x="35" y="410" fontSize="13" fill="#475569">
-                Clic para situar el punto · coordenadas editables en el panel
+                Clic para situar el punto; coordenadas editables en el panel
               </text>
             </g>
           )}

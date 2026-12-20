@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -63,7 +63,7 @@ export default function E17Equivalentes() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · misma parte, otros trozos">La misma porción</PageHeading>
+              <PageHeading eyebrow="Explicar; misma parte, otros trozos">La misma porción</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -104,7 +104,7 @@ export default function E17Equivalentes() {
             rh = gh / 15;
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar en cruz">Productos cruzados</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar en cruz">Productos cruzados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>¿Son equivalentes 2/5 y 6/15? Se dibujan las dos en el mismo rectángulo de 5 columnas y 15 filas: 5 · 15 = 75 casillas.</p>
@@ -156,7 +156,7 @@ export default function E17Equivalentes() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · por lo mismo arriba y abajo">Amplificar y simplificar</PageHeading>
+              <PageHeading eyebrow="Explicar; por lo mismo arriba y abajo">Amplificar y simplificar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -200,7 +200,7 @@ export default function E17Equivalentes() {
         };
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: 36/60 irreducible</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: 36/60 irreducible</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Simplifica 36/60: divide arriba y abajo hasta llegar a la fracción irreducible.</p>
@@ -222,9 +222,7 @@ export default function E17Equivalentes() {
                 </div>
                 {warn && <Note tone="purple">{warn}</Note>}
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

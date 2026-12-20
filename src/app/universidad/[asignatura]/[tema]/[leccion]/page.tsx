@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { NotebookCourseProvider } from "@/components/lesson/notebook/course";
 import { NotebookTopicView } from "@/components/lesson/notebook/NotebookTopicView";
-import { UNIVERSITY_SUBJECTS, universityHref, universityLesson } from "@/content/university/catalog";
+import { UNIVERSITY_SUBJECTS, universityHref, universityLesson, universityProgressId } from "@/content/university/catalog";
 
 type Props = { params: Promise<{ asignatura: string; tema: string; leccion: string }> };
 
@@ -29,7 +29,9 @@ export default async function UniversityLessonPage({ params }: Props) {
       value={{
         backHref: `${universityHref(subject.slug)}?tema=${topic.slug}`,
         backLabel: subject.title,
-        kicker: `${subject.title} · Tema ${topic.number}. ${topic.title}`,
+        kicker: `${subject.title}; Tema ${topic.number}. ${topic.title}`,
+        handFormulas: true,
+        curriculumLessonId: universityProgressId(lesson.notebook),
       }}
     >
       <NotebookTopicView topic={lesson.notebook} />

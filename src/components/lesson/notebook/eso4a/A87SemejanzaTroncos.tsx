@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -131,7 +131,7 @@ export default function A87SemejanzaTroncos() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · semejanza en el espacio">Completar el cono</PageHeading>
+              <PageHeading eyebrow="Explicar; semejanza en el espacio">Completar el cono</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Tronco de cono de radios 20 cm y 8 cm y altura 9 cm. Lo cortamos por el eje.</p>
@@ -158,7 +158,7 @@ export default function A87SemejanzaTroncos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · restar volúmenes">El volumen del tronco</PageHeading>
+              <PageHeading eyebrow="Explicar; restar volúmenes">El volumen del tronco</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">El cono grande tiene radio 20 y altura 15; el pequeño, radio 8 y altura 6.</p>
@@ -185,7 +185,7 @@ export default function A87SemejanzaTroncos() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · otro tronco">Tronco de pirámide</PageHeading>
+              <PageHeading eyebrow="Explicar; otro tronco">Tronco de pirámide</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Tronco de pirámide cuadrangular regular: bases de lado 140 cm y 80 cm, altura 150 cm.</p>
@@ -235,16 +235,14 @@ export default function A87SemejanzaTroncos() {
         const Y = (v: number) => 270 - v * u;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El vértice que falta</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El vértice que falta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Tronco de cono de radios <strong>35</strong> y <strong>20</strong> y altura <strong>9</strong>. Arrastra V por el eje hasta el vértice del cono completo.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

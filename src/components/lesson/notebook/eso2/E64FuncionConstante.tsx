@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -130,7 +130,7 @@ export default function E64FuncionConstante() {
           const hours = beat >= 1 ? [0, 1, 2, 3, 4] : [0, 1, 2];
           return (
             <>
-              <PageHeading eyebrow="Explicar · y = k">El valor de y no depende de x</PageHeading>
+              <PageHeading eyebrow="Explicar; y = k">El valor de y no depende de x</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -182,7 +182,7 @@ export default function E64FuncionConstante() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · paralelas al eje X">Rectas horizontales</PageHeading>
+              <PageHeading eyebrow="Explicar; paralelas al eje X">Rectas horizontales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -230,7 +230,7 @@ export default function E64FuncionConstante() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · no las confundas">Constante, lineal o vertical</PageHeading>
+              <PageHeading eyebrow="Comparar; no las confundas">Constante, lineal o vertical</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -305,7 +305,7 @@ export default function E64FuncionConstante() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Depósito a nivel constante</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Depósito a nivel constante</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -318,9 +318,7 @@ export default function E64FuncionConstante() {
                 </Note>
                 <Formula tex={texLine(slope, intercept)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

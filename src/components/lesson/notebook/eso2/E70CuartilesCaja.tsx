@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 export const BOX_DATA = [1, 3, 4, 5, 6, 8, 9, 10, 12, 13, 15, 16];
 const EX_FOURTEEN = [1, 2, 2, 2, 3, 4, 5, 6, 6, 7, 8, 8, 8, 9];
 const QUART_DATA = [1, 2, 4, 5, 7, 10, 11, 15];
@@ -150,7 +151,7 @@ export default function E70CuartilesCaja() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuatro partes con los mismos datos">Los cuartiles</PageHeading>
+              <PageHeading eyebrow="Explicar; cuatro partes con los mismos datos">Los cuartiles</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -239,7 +240,7 @@ export default function E70CuartilesCaja() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · mitad inferior y mitad superior">Calcular cuartiles</PageHeading>
+              <PageHeading eyebrow="Explicar; mitad inferior y mitad superior">Calcular cuartiles</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Con 14 datos ordenados, la mediana parte la lista en dos mitades de 7 datos:</p>
@@ -287,14 +288,14 @@ export default function E70CuartilesCaja() {
 
                     <line x1={231} y1={72} x2={231} y2={152} stroke={C.secant} strokeWidth={2.2} strokeDasharray="4 3" />
                     <text x={231} y={62} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.secant}>
-                      Q₂ = 5,5
+                      {hsub("Q₂ = 5,5")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <path d="M17,146 V158 H222 V146" fill="none" stroke={C.curve} strokeWidth={1.6} />
                         <text x={123} y={182} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>
-                          Q₁ = 2 (4.º de la mitad inferior)
+                          {hsub("Q₁ = 2 (4.º de la mitad inferior)")}
                         </text>
                       </g>
                     )}
@@ -303,7 +304,7 @@ export default function E70CuartilesCaja() {
                       <g>
                         <path d="M240,146 V158 H445 V146" fill="none" stroke={C.point} strokeWidth={1.6} />
                         <text x={340} y={214} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.point}>
-                          Q₃ = 8 (4.º de la mitad superior)
+                          {hsub("Q₃ = 8 (4.º de la mitad superior)")}
                         </text>
                       </g>
                     )}
@@ -318,7 +319,7 @@ export default function E70CuartilesCaja() {
           const xEx = (v: number) => 44 + (v / 10) * 392;
           return (
             <>
-              <PageHeading eyebrow="Explicar · los cinco números">Diagrama de caja y bigotes</PageHeading>
+              <PageHeading eyebrow="Explicar; los cinco números">Diagrama de caja y bigotes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -412,7 +413,7 @@ export default function E70CuartilesCaja() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye la caja</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye la caja</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -422,9 +423,7 @@ export default function E70CuartilesCaja() {
                 </p>
                 <p className="nb-caption">Las marcas se mueven de 0,5 en 0,5 sobre la escala.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -486,13 +485,13 @@ export default function E70CuartilesCaja() {
                     />
 
                     <text x={xPos(state.q1) - 4} y={114} textAnchor="end" fontSize={13} fontWeight={600} fill={C.curve}>
-                      Q₁
+                      {hsub("Q₁")}
                     </text>
                     <text x={xPos(state.q2)} y={114} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.secant}>
-                      Q₂
+                      {hsub("Q₂")}
                     </text>
                     <text x={xPos(state.q3) + 4} y={114} textAnchor="start" fontSize={13} fontWeight={600} fill={C.point}>
-                      Q₃
+                      {hsub("Q₃")}
                     </text>
                   </g>
 

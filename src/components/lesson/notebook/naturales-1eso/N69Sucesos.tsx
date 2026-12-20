@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -99,7 +99,7 @@ export default function N69Sucesos() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · grupos de resultados">Suceso, seguro e imposible</PageHeading>
+              <PageHeading eyebrow="Explicar; grupos de resultados">Suceso, seguro e imposible</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -143,7 +143,7 @@ export default function N69Sucesos() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · una condición, un grupo">Cartas del 1 al 8</PageHeading>
+              <PageHeading eyebrow="Explicar; una condición, un grupo">Cartas del 1 al 8</PageHeading>
               <div className="nb-columns">
                 <div>
                   {rows.map((r, i) => (
@@ -180,15 +180,13 @@ export default function N69Sucesos() {
         const toggle = (k: number) => setState((s) => ({ on: s.on.map((v, j) => (j === k ? !v : v)), checked: false }));
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Suma 8</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Suma 8</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Se tiran dos dados. Marca todas las parejas del suceso «la suma es 8».</p>
                 <p className="nb-caption">Fila: primer dado. Columna: segundo dado. Pulsar una casilla la marca o la desmarca.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

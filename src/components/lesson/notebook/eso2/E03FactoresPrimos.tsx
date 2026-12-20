@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -89,7 +89,7 @@ export default function E03FactoresPrimos() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuántos rectángulos">Primos y compuestos</PageHeading>
+              <PageHeading eyebrow="Explicar; cuántos rectángulos">Primos y compuestos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -148,7 +148,7 @@ export default function E03FactoresPrimos() {
           const edge = (x1: number, y1: number, x2: number, y2: number) => <line key={`${x1}${y1}${x2}${y2}`} x1={x1} y1={y1 + 20} x2={x2} y2={y2 - 20} stroke={C.ink} strokeWidth={1.4} />;
           return (
             <>
-              <PageHeading eyebrow="Explicar · un árbol de factores">Descomponer en factores primos</PageHeading>
+              <PageHeading eyebrow="Explicar; un árbol de factores">Descomponer en factores primos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -206,7 +206,7 @@ export default function E03FactoresPrimos() {
           const shown = beat === 0 ? 2 : rows.length;
           return (
             <>
-              <PageHeading eyebrow="Explicar · dividir entre primos">La línea vertical</PageHeading>
+              <PageHeading eyebrow="Explicar; dividir entre primos">La línea vertical</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -241,7 +241,7 @@ export default function E03FactoresPrimos() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · con fichas de primos">Múltiplos y divisores con primos</PageHeading>
+              <PageHeading eyebrow="Explicar; con fichas de primos">Múltiplos y divisores con primos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -275,7 +275,7 @@ export default function E03FactoresPrimos() {
         const rows = steps.map((p, i) => ({ n: TARGET / steps.slice(0, i).reduce((x, y) => x * y, 1), p }));
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: descompón 1 260</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: descompón 1 260</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Descompón 1 260: elige el primo por el que divides en cada paso, hasta llegar a 1.</p>
@@ -297,9 +297,7 @@ export default function E03FactoresPrimos() {
                   >
                     Deshacer
                   </button>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 {warn && <Note tone="purple">{warn}</Note>}
                 <Feedback result={result} />

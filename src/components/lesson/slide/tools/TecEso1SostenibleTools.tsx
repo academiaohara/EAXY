@@ -163,14 +163,14 @@ export function AhorroEnergiaExplorador({ block }: { block: ToolBlock }) {
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="rounded-lg border p-3 text-[color:var(--stage-ink,#fff)]" style={{ borderColor: MANIM.red }}>
           <p className="font-bold" style={{ color: MANIM.red }}>
-            Opción antigua · {ap.viejo} W
+            Opción antigua; {ap.viejo} W
           </p>
           <p>{f0(eViejo)} kWh al año</p>
           <p>{f2(eViejo * PRECIO_KWH)} € al año</p>
         </div>
         <div className="rounded-lg border p-3 text-[color:var(--stage-ink,#fff)]" style={{ borderColor: MANIM.green }}>
           <p className="font-bold" style={{ color: MANIM.green }}>
-            Opción eficiente · {ap.nuevo} W
+            Opción eficiente; {ap.nuevo} W
           </p>
           <p>{f0(eNuevo)} kWh al año</p>
           <p>{f2(eNuevo * PRECIO_KWH)} € al año</p>

@@ -1,7 +1,7 @@
 "use client";
 
 import type { KeyboardEvent } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -309,7 +309,7 @@ export default function E40ProblemasSistemas() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · nombrar, plantear, resolver, comprobar">Cuatro pasos para plantear</PageHeading>
+              <PageHeading eyebrow="Explicar; nombrar, plantear, resolver, comprobar">Cuatro pasos para plantear</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Pepa tiene 5 años más que Enrique, y entre los dos suman 21 años.</p>
@@ -345,7 +345,7 @@ export default function E40ProblemasSistemas() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · un dato, una recta">Dos datos, dos rectas</PageHeading>
+              <PageHeading eyebrow="Explicar; un dato, una recta">Dos datos, dos rectas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -406,7 +406,7 @@ export default function E40ProblemasSistemas() {
           );
           return (
             <>
-              <PageHeading eyebrow="Explicar · precios con decimales">Precios en una cafetería</PageHeading>
+              <PageHeading eyebrow="Explicar; precios con decimales">Precios en una cafetería</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -479,7 +479,7 @@ export default function E40ProblemasSistemas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: entradas de cine</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: entradas de cine</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -492,9 +492,7 @@ export default function E40ProblemasSistemas() {
                 </p>
                 <Formula tex={secondTex(state.subs)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

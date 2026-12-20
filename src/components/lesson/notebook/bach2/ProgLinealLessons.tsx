@@ -69,7 +69,7 @@ export function Pl148Semiplano() {
       check={(s) => checkSemiplano(s.a, s.b, s.below)}
       theory={[
         {
-          eyebrow: "Explicar · semiplano",
+          eyebrow: "Explicar; semiplano",
           title: "Una recta que divide el plano",
           say: "La recta ax + by = c divide el plano en dos semiplanos. Las soluciones de ax + by ≤ c forman uno de ellos.",
           doubt: ["¿Cuál de los dos?", "Se prueba un punto que no esté en la recta, por ejemplo el origen."],
@@ -86,7 +86,7 @@ export function Pl148Semiplano() {
           ),
         },
         {
-          eyebrow: "Explicar · probar",
+          eyebrow: "Explicar; probar",
           title: "Probar un punto",
           say: "Se sustituye un punto en la inecuación: si la cumple, su lado es la solución; si no, el otro.",
           doubt: ["¿(3, 3) en 2x + y ≤ 8?", "2 · 3 + 3 = 9 > 8: no es solución."],
@@ -105,7 +105,7 @@ export function Pl148Semiplano() {
           ),
         },
         {
-          eyebrow: "Explicar · borde",
+          eyebrow: "Explicar; borde",
           title: "Estricta o amplia",
           say: "Con ≤ o ≥ la recta forma parte de la solución (línea continua); con < o > no (línea discontinua).",
           doubt: ["¿x − y > 2?", "Recta x − y = 2 discontinua y el lado que no contiene al origen."],
@@ -175,7 +175,7 @@ export function Pl149Sistemas() {
       check={(s) => checkSistemaIneq(s.s1, s.s2, s.p)}
       theory={[
         {
-          eyebrow: "Explicar · intersección",
+          eyebrow: "Explicar; intersección",
           title: "Intersectar semiplanos",
           say: "Las soluciones de un sistema de inecuaciones son los puntos que cumplen todas a la vez: la intersección de los semiplanos.",
           doubt: ["¿Cómo se dibuja?", "Se sombrea cada semiplano y se queda la parte común."],
@@ -193,7 +193,7 @@ export function Pl149Sistemas() {
           ),
         },
         {
-          eyebrow: "Explicar · esquina",
+          eyebrow: "Explicar; esquina",
           title: "Puntos de corte",
           say: "Las esquinas de la región son cortes de las rectas frontera: se resuelve el sistema de las dos ecuaciones.",
           doubt: ["¿x + y = 4, x − y = 1?", "Sumando: 2x = 5, x = 2,5 e y = 1,5."],
@@ -210,7 +210,7 @@ export function Pl149Sistemas() {
           ),
         },
         {
-          eyebrow: "Explicar · vacía",
+          eyebrow: "Explicar; vacía",
           title: "Región vacía",
           say: "Si los semiplanos no tienen puntos en común, el sistema no tiene solución.",
           doubt: ["¿x + y ≤ 2 y x + y ≥ 5?", "Son bandas paralelas sin parte común: no hay solución."],
@@ -282,7 +282,7 @@ export function Pl150Vertices() {
       check={(s) => checkVertices(s.ps)}
       theory={[
         {
-          eyebrow: "Explicar · factible",
+          eyebrow: "Explicar; factible",
           title: "La región de soluciones posibles",
           say: "La región factible es el conjunto de puntos que cumplen todas las restricciones. Suele ser un polígono convexo.",
           doubt: ["¿Por qué x, y ≥ 0?", "Suelen ser cantidades: no pueden ser negativas."],
@@ -300,7 +300,7 @@ export function Pl150Vertices() {
           ),
         },
         {
-          eyebrow: "Explicar · vértices",
+          eyebrow: "Explicar; vértices",
           title: "Los vértices",
           say: "Los vértices son los cortes de dos rectas frontera que cumplen las demás restricciones.",
           doubt: ["¿(2, 4)?", "x + y = 6 y 2x + y = 8: restando, x = 2 e y = 4."],
@@ -319,7 +319,7 @@ export function Pl150Vertices() {
           ),
         },
         {
-          eyebrow: "Explicar · descartar",
+          eyebrow: "Explicar; descartar",
           title: "Cortes que no valen",
           say: "No todo corte de dos rectas es vértice: (0, 8) está en 2x + y = 8 y en x = 0, pero no cumple x + y ≤ 6.",
           doubt: ["¿Y (6, 0)?", "Tampoco: 2 · 6 = 12 > 8."],
@@ -381,7 +381,7 @@ export function Pl151Modelo() {
       check={(s) => checkRestriccion(s.a, s.b, s.c)}
       theory={[
         {
-          eyebrow: "Explicar · qué es",
+          eyebrow: "Explicar; qué es",
           title: "Qué es la programación lineal",
           say: "Buscar el máximo o el mínimo de una función lineal Z = ax + by (función objetivo) sujeta a restricciones lineales.",
           doubt: ["¿Para qué?", "Producción, dietas, transporte: repartir recursos limitados."],
@@ -393,7 +393,7 @@ export function Pl151Modelo() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Mesas y sillas",
           say: "Un taller hace x mesas (30 € cada una) e y sillas (20 €). Hay 6 h de montaje (1 h cada pieza) y 8 h de carpintería (2 h por mesa, 1 h por silla).",
           doubt: ["¿Beneficio de 2 mesas y 3 sillas?", "30 · 2 + 20 · 3 = 120 €."],
@@ -411,7 +411,7 @@ export function Pl151Modelo() {
           ),
         },
         {
-          eyebrow: "Explicar · elementos",
+          eyebrow: "Explicar; elementos",
           title: "Elementos del modelo",
           say: "Cada frase del enunciado se traduce: lo que se decide (variables), lo que se quiere optimizar (función objetivo) y los límites (restricciones).",
           doubt: ["¿Y «al menos 1 silla»?", "Restricción y ≥ 1."],
@@ -469,7 +469,7 @@ export function Pl152Teorema() {
       check={(s) => checkOptimo(s.p)}
       theory={[
         {
-          eyebrow: "Explicar · teorema",
+          eyebrow: "Explicar; teorema",
           title: "El óptimo está en un vértice",
           say: "Si la región factible es un polígono acotado, el máximo y el mínimo de Z = ax + by se alcanzan en vértices (o en todo un lado entre dos vértices).",
           doubt: ["¿Por qué en un vértice?", "Z crece en una dirección fija: lo más lejos posible en esa dirección es una esquina."],
@@ -488,7 +488,7 @@ export function Pl152Teorema() {
           ),
         },
         {
-          eyebrow: "Explicar · algebraico",
+          eyebrow: "Explicar; algebraico",
           title: "Método algebraico",
           say: "Se calculan los vértices, se evalúa Z en cada uno y se elige el mayor (o el menor).",
           doubt: ["¿Con Z = 30x + 20y?", "0, 120, 140 y 120: máximo 140 en (2, 4)."],
@@ -509,7 +509,7 @@ export function Pl152Teorema() {
           ),
         },
         {
-          eyebrow: "Explicar · mínimo",
+          eyebrow: "Explicar; mínimo",
           title: "Máximo y mínimo",
           say: "El mismo método da el mínimo: el menor de los valores en los vértices. Aquí, Z = 0 en (0, 0).",
           doubt: ["¿Y si dos vértices empatan?", "Todo el lado entre ellos es solución: infinitas soluciones."],
@@ -564,7 +564,7 @@ export function Pl153Nivel() {
       check={(s) => checkNivel(10 * s.k)}
       theory={[
         {
-          eyebrow: "Explicar · nivel",
+          eyebrow: "Explicar; nivel",
           title: "Una familia de rectas paralelas",
           say: "Las rectas 30x + 20y = k son las rectas de nivel de Z: en cada una Z vale k. Todas son paralelas, con pendiente −30/20 = −1,5.",
           doubt: ["¿Hacia dónde crece Z?", "Hacia arriba a la derecha: al alejarse del origen."],
@@ -583,7 +583,7 @@ export function Pl153Nivel() {
           ),
         },
         {
-          eyebrow: "Explicar · desplazar",
+          eyebrow: "Explicar; desplazar",
           title: "Desplazar hasta el último contacto",
           say: "Se desplaza la recta de nivel en el sentido en que crece Z. El último punto de la región que toca es el máximo.",
           doubt: ["¿Y el mínimo?", "El primer punto que toca al entrar en la región."],
@@ -600,7 +600,7 @@ export function Pl153Nivel() {
           ),
         },
         {
-          eyebrow: "Explicar · paralela a un lado",
+          eyebrow: "Explicar; paralela a un lado",
           title: "Si la recta es paralela a un lado",
           say: "Si las rectas de nivel son paralelas a un lado de la región, el último contacto es todo ese lado: infinitas soluciones.",
           doubt: ["¿Ejemplo?", "Z = 2x + y con el lado 2x + y = 8."],

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, PointOnCurve, Tag } from "../kit";
@@ -281,7 +281,7 @@ export default function T36FuncionesGraficas() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · variables y escalas">Dos variables, dos ejes</PageHeading>
+              <PageHeading eyebrow="Explicar; variables y escalas">Dos variables, dos ejes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -357,7 +357,7 @@ export default function T36FuncionesGraficas() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · criterio de la vertical">Un único valor para cada x</PageHeading>
+              <PageHeading eyebrow="Explicar; criterio de la vertical">Un único valor para cada x</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -433,7 +433,7 @@ export default function T36FuncionesGraficas() {
           const tag = labelSide(eagleFn, state.inspectT, false, 0.6);
           return (
             <>
-              <PageHeading eyebrow="Explorar · ejes X e Y">Dominio y recorrido</PageHeading>
+              <PageHeading eyebrow="Explorar; ejes X e Y">Dominio y recorrido</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -523,7 +523,7 @@ export default function T36FuncionesGraficas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Dominio, recorrido y función</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Dominio, recorrido y función</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -536,9 +536,7 @@ export default function T36FuncionesGraficas() {
                   <br />• Pasa con un vértice por <strong>(5, 4)</strong>.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -158,7 +158,7 @@ export const DUDAS_E4B_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e4b-ecuaciones-irracional",
     setId: "e4b-ecuaciones",
-    index: 2,
+    index: 3,
     course: "4.º de ESO",
     sections: [
       {
@@ -246,7 +246,7 @@ export const DUDAS_E4B_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e4b-ecuaciones-inecuacion-2",
     setId: "e4b-ecuaciones",
-    index: 3,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -328,7 +328,7 @@ export const DUDAS_E4B_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e4b-ecuaciones-sistema-ineq",
     setId: "e4b-ecuaciones",
-    index: 4,
+    index: 7,
     course: "4.º de ESO",
     sections: [
       {
@@ -400,7 +400,7 @@ export const DUDAS_E4B_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e4b-ecuaciones-recta-circ",
     setId: "e4b-ecuaciones",
-    index: 5,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -477,6 +477,280 @@ export const DUDAS_E4B_ECUACIONES: ExerciseDoubts[] = [
               { say: "Sustituimos en la recta.", tex: String.raw`-3 - (-4) = 1` },
             ],
             result: { say: "Cumple las dos: es un punto de corte." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-ecuaciones-bicuadrada",
+    setId: "e4b-ecuaciones",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecb4-bicuadrada-1a",
+            question: "¿Por qué el cambio?",
+            steps: [
+              { say: "Vemos que solo hay potencias cuarta y segunda de x: con z = x² nos queda de segundo grado." },
+            ],
+            result: { say: "z² − 13z + 36 = 0." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecb4-bicuadrada-2a",
+            question: "¿Por qué 169 − 144?",
+            steps: [
+              { say: "Calculamos el discriminante: 13² − 4 · 36." },
+            ],
+            result: { say: "La raíz de 25 es 5." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecb4-bicuadrada-3a",
+            question: "¿Por qué dos signos?",
+            steps: [
+              { say: "Resolvemos x² = 9: tanto 3 como −3 al cuadrado dan 9." },
+            ],
+            result: { say: "Cuatro soluciones." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-ecuaciones-capitales",
+    setId: "e4b-ecuaciones",
+    index: 5,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecb4-capitales-1a",
+            question: "¿Por qué 0,03x?",
+            steps: [
+              { say: "Calculamos el 3 % de lo que ponemos al 3 %: los intereses de un año." },
+            ],
+            result: { say: "0,03x + 0,05y = 190." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecb4-capitales-2a",
+            question: "¿De dónde sale 250?",
+            steps: [
+              { say: "Multiplicamos 0,05 · 5 000 = 250 y juntamos 0,03x − 0,05x = −0,02x." },
+            ],
+            result: { say: "0,02x = 60." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecb4-capitales-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos los intereses: 90 € + 100 € = 190 €." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-ecuaciones-camino",
+    setId: "e4b-ecuaciones",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecb4-camino-1a",
+            question: "¿Por qué 2x?",
+            steps: [
+              { say: "Sumamos el camino por los dos extremos de cada lado." },
+            ],
+            result: { say: "15 por 11 con x = 1,5." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecb4-camino-2a",
+            question: "¿Cómo sale −69?",
+            steps: [
+              { say: "Multiplicamos: 96 + 24x + 16x + 4x², y restamos 165." },
+            ],
+            result: { say: "4x² + 40x − 69 = 0." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecb4-camino-3a",
+            question: "¿Por qué 1 104?",
+            steps: [
+              { say: "Calculamos −4ac: −4 · 4 · (−69) = +1 104." },
+            ],
+            result: { say: "Discriminante 2 704, raíz 52." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecb4-camino-4a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Multiplicamos 15 · 11 = 165." },
+            ],
+            result: { say: "Coincide." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-ecuaciones-producto-diferencia",
+    setId: "e4b-ecuaciones",
+    index: 9,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecb4-producto-diferencia-1a",
+            question: "¿Por qué no lineal?",
+            steps: [
+              { say: "Vemos que las incógnitas se multiplican entre sí." },
+            ],
+            result: { say: "Saldrá una ecuación de segundo grado." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecb4-producto-diferencia-2a",
+            question: "¿Por qué x = y + 3?",
+            steps: [
+              { say: "Despejamos x en la ecuación sencilla, la de la diferencia." },
+            ],
+            result: { say: "y² + 3y − 108 = 0." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecb4-producto-diferencia-3a",
+            question: "¿Por qué 21?",
+            steps: [
+              { say: "Calculamos el discriminante: 9 + 432 = 441, cuya raíz es 21." },
+            ],
+            result: { say: "y = 9 o y = −12." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecb4-producto-diferencia-4a",
+            question: "¿Valen los negativos?",
+            steps: [
+              { say: "Comprobamos: −9 − (−12) = 3 y (−9) · (−12) = 108." },
+            ],
+            result: { say: "Sí, hay dos parejas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-ecuaciones-inecuacion-area",
+    setId: "e4b-ecuaciones",
+    index: 10,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecb4-inecuacion-area-1a",
+            question: "¿Por qué mayor estricto?",
+            steps: [
+              { say: "Leemos «mayor que 21»: el 21 justo no cuenta." },
+            ],
+            result: { say: "Intervalo abierto." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecb4-inecuacion-area-2a",
+            question: "¿Por qué se da la vuelta?",
+            steps: [
+              { say: "Multiplicamos los dos lados por −1 para dejar x² positivo, y eso invierte el sentido." },
+            ],
+            result: { say: "x² − 10x + 21 < 0." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecb4-inecuacion-area-3a",
+            question: "¿Para qué las raíces?",
+            steps: [
+              { say: "Buscamos los puntos donde cambia de signo." },
+            ],
+            result: { say: "3 y 7." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecb4-inecuacion-area-4a",
+            question: "¿Cómo sé que es entre ellas?",
+            steps: [
+              { say: "Probamos un valor de en medio, x = 5: 25 − 50 + 21 = −4, negativo." },
+            ],
+            result: { say: "Se cumple entre 3 y 7." },
           },
         ],
       },

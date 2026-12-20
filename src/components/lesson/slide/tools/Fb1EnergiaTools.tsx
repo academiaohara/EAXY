@@ -165,7 +165,7 @@ export function TeoremaEnergiaCineticaFb1Explorador({ block }: { block: ToolBloc
       <Readout>
         <Stat color={MANIM.blue} label="Energía cinética inicial ½·m·v₀²">{`${f1(E0 / 1000)} kJ`}</Stat>
         <Stat color={MANIM.orange} label="Trabajo de la fuerza neta W = F·d">{`${f1(cero(W) / 1000)} kJ`}</Stat>
-        <Stat color={MANIM.green} label="Velocidad final · energía cinética final">{Number.isFinite(vf) ? `${f2(vf)} m/s (${f1(vf * 3.6)} km/h) · ${f1(Ef / 1000)} kJ` : "el cuerpo se detiene antes de recorrer esa distancia"}</Stat>
+        <Stat color={MANIM.green} label="Velocidad final; energía cinética final">{Number.isFinite(vf) ? `${f2(vf)} m/s (${f1(vf * 3.6)} km/h); ${f1(Ef / 1000)} kJ` : "el cuerpo se detiene antes de recorrer esa distancia"}</Stat>
         <Stat color={MANIM.red} label="Si frena: distancia hasta pararse">{Number.isFinite(parada) ? `${f1(parada)} m` : "— (la fuerza no frena)"}</Stat>
       </Readout>
       <Note>La <b>energía cinética</b> es la que posee un cuerpo por su movimiento: <b>Ec = ½·m·v²</b> (J). El <b>teorema de las fuerzas vivas</b> (o trabajo-energía cinética) afirma que el <b>trabajo de la fuerza neta</b> es la variación de Ec: <b>W_neto = ΔEc = ½·m·v² − ½·m·v₀²</b>. Sirve para fuerzas variables y trayectorias curvas, sin necesidad de calcular la aceleración. La Ec depende del <b>cuadrado de la velocidad</b>: al doblar v, la distancia de frenado se <b>cuadruplica</b> (d = Ec/F). Si la fuerza es contraria al movimiento y W &lt; −Ec₀, el cuerpo se detiene antes de acabar el recorrido.</Note>
@@ -214,7 +214,7 @@ export function RampaEnergiaFb1Explorador({ block }: { block: ToolBlock }) {
         ))}
       </Svg>
       <Readout>
-        <Stat color={MANIM.green} label="Altura · energía potencial m·g·h">{`${f2(r.h)} m · ${f1(r.Ep)} J`}</Stat>
+        <Stat color={MANIM.green} label="Altura; energía potencial m·g·h">{`${f2(r.h)} m; ${f1(r.Ep)} J`}</Stat>
         <Stat color={MANIM.blue} label="Energía cinética ½·m·v²">{`${f1(r.Ec)} J${r.Ec > 0 ? ` (v = ${f2(Math.sqrt((2 * r.Ec) / s.m))} m/s)` : ""}`}</Stat>
         <Stat color={MANIM.red} label="Calor disipado por rozamiento Q = μ·m·g·cos θ·s">{`${f1(r.Q)} J`}</Stat>
         <Stat color={MANIM.yellow} label="Conservación: Ep + Ec + Q = energía inicial">{`${f1(r.Ep + r.Ec + r.Q)} J = ${f1(r.Etot)} J`}</Stat>
@@ -254,7 +254,7 @@ export function MuelleEnergiaFb1Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.blue} label="Energía elástica almacenada ½·k·x²">{`${f2(r.Ep)} J`}</Stat>
         <Stat color={MANIM.red} label="Trabajo del rozamiento durante la descompresión">{`${f2(r.Wr)} J`}</Stat>
-        <Stat color={MANIM.green} label="Energía cinética al soltarse · velocidad">{`${f2(r.Ec)} J · ${fin(r.v, f2)} m/s`}</Stat>
+        <Stat color={MANIM.green} label="Energía cinética al soltarse; velocidad">{`${f2(r.Ec)} J; ${fin(r.v, f2)} m/s`}</Stat>
         <Stat color={MANIM.yellow} label="Altura que alcanzaría subiendo en vertical (v²/2g)">{`${fin(r.hMax, f2)} m`}</Stat>
         <Stat color={MANIM.purple} label="Distancia que seguiría deslizando hasta pararse">{Number.isFinite(r.distancia) ? `${f2(r.distancia)} m` : "sin límite (no hay rozamiento)"}</Stat>
       </Readout>
@@ -293,9 +293,9 @@ export function PotenciaRendimientoFb1Explorador({ block }: { block: ToolBlock }
       <Readout>
         <Stat color={MANIM.green} label="Trabajo útil W = m·g·h">{`${f1(r.Wu / 1000)} kJ`}</Stat>
         <Stat color={MANIM.green} label="Potencia útil P = W/t">{`${fin(r.Pu, f0)} W (${fin(r.cv, f2)} CV)`}</Stat>
-        <Stat color={MANIM.yellow} label="Energía consumida W/η · potencia consumida">{`${fin(r.Wc / 1000, f1)} kJ · ${fin(r.Pc, f0)} W`}</Stat>
+        <Stat color={MANIM.yellow} label="Energía consumida W/η; potencia consumida">{`${fin(r.Wc / 1000, f1)} kJ; ${fin(r.Pc, f0)} W`}</Stat>
         <Stat color={MANIM.red} label="Energía perdida (calor, rozamiento…)">{`${fin(r.perdida / 1000, f1)} kJ`}</Stat>
-        <Stat color={MANIM.purple} label="Energía en kWh · coste a 0,15 €/kWh">{`${fin(r.kWh, (v) => fmtEs(v, 4))} kWh · ${fin(r.coste, (v) => fmtEs(v, 4))} €`}</Stat>
+        <Stat color={MANIM.purple} label="Energía en kWh; coste a 0,15 €/kWh">{`${fin(r.kWh, (v) => fmtEs(v, 4))} kWh; ${fin(r.coste, (v) => fmtEs(v, 4))} €`}</Stat>
       </Readout>
       <Note>La <b>potencia</b> es la rapidez con que se realiza trabajo o se transfiere energía: <b>P = W/t</b> (vatio, 1 W = 1 J/s). Para una fuerza constante y un cuerpo con velocidad v: <b>P = F·v</b>. Otras unidades: <b>1 CV = 735,5 W</b> y el <b>kWh</b> (<b>1 kWh = 3,6·10⁶ J</b>), unidad de <b>energía</b> en la factura eléctrica. El <b>rendimiento</b> es η = W_útil/W_consumido = P_útil/P_consumida (siempre menor que 1): la diferencia se disipa, sobre todo en forma de <b>calor</b>. En una cadena de máquinas, los rendimientos <b>se multiplican</b>. Para elevar m a una altura h en un tiempo t: P_útil = m·g·h/t.</Note>
     </Frame>

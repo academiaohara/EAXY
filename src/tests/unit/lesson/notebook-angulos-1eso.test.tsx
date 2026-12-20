@@ -14,7 +14,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("1.º ESO · Rectas y ángulos", () => {
+describe("1.º ESO; Rectas y ángulos", () => {
   it("las seis lecciones del tema abren su libreta", () => {
     for (const [slug, id] of [
       ["rectas-y-angulos-rectas", "n1e-43"],

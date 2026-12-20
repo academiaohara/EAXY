@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, PointOnCurve, Tag } from "../kit";
@@ -215,7 +215,7 @@ export default function T39TendenciasPeriodicidad() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · comportamiento a largo plazo">Tendencia de una función</PageHeading>
+              <PageHeading eyebrow="Explicar; comportamiento a largo plazo">Tendencia de una función</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -280,7 +280,7 @@ export default function T39TendenciasPeriodicidad() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · repetición regular">Funciones periódicas</PageHeading>
+              <PageHeading eyebrow="Explicar; repetición regular">Funciones periódicas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -338,7 +338,7 @@ export default function T39TendenciasPeriodicidad() {
           const yVal = Math.round(ecgPeriodic(state.inspectX));
           return (
             <>
-              <PageHeading eyebrow="Explorar · restar periodos">Predecir usando el periodo</PageHeading>
+              <PageHeading eyebrow="Explorar; restar periodos">Predecir usando el periodo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -426,7 +426,7 @@ export default function T39TendenciasPeriodicidad() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Segunda vuelta de la noria</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Segunda vuelta de la noria</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -437,9 +437,7 @@ export default function T39TendenciasPeriodicidad() {
                   segundo periodo completo respetando la repetición.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

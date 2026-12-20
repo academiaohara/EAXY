@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { Feedback, num } from "../derivadas-1bach/shared";
 import { IsoCube } from "../naturales-1eso/shared";
 import { checkJardin, es } from "./polinomios";
 
+import { hsub } from "../svg-sub";
 export { checkJardin };
 
 type State = { x: number; checked: boolean };
@@ -75,7 +76,7 @@ export default function B11Problemas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · traducir">Nombrar, expresar, operar</PageHeading>
+              <PageHeading eyebrow="Explicar; traducir">Nombrar, expresar, operar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un ortoedro mide x, 2x y 5 cm.</p>
@@ -110,7 +111,7 @@ export default function B11Problemas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · geometría">Un jardín rectangular</PageHeading>
+              <PageHeading eyebrow="Explicar; geometría">Un jardín rectangular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un jardín rectangular de perímetro 70 m y base x.</p>
@@ -135,7 +136,7 @@ export default function B11Problemas() {
                     </text>
                     {beat >= 1 && (
                       <text x={170} y={165} textAnchor="middle" fontSize={18} fill={C.point} fontFamily="Georgia, serif">
-                        35x − x²
+                        {hsub("35x − x²")}
                       </text>
                     )}
                   </svg>
@@ -147,7 +148,7 @@ export default function B11Problemas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · porcentajes">Dinero que crece o se pierde</PageHeading>
+              <PageHeading eyebrow="Explicar; porcentajes">Dinero que crece o se pierde</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Se invierten x euros.</p>
@@ -190,16 +191,14 @@ export default function B11Problemas() {
         const area = state.x * (35 - state.x);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El jardín más grande</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El jardín más grande</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   El jardín tiene siempre <strong>70 m de perímetro</strong>. Arrastra su esquina para cambiar la base y busca el área <strong>mayor</strong>. A la derecha, su punto en A(x) = 35x − x².
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -223,7 +222,7 @@ export default function B11Problemas() {
                     />
                     <circle cx={ax(state.x)} cy={ay(area)} r={6} fill={ink} />
                     <text x={AX0 + 4} y={AY1 - 16} fontSize={12} fill={C.muted}>
-                      A (m²)
+                      {hsub("A (m²)")}
                     </text>
                     <text x={AX1} y={AY0 + 16} textAnchor="end" fontSize={12} fill={C.muted}>
                       x (m)

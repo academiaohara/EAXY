@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 /** Medidas de las fichas: x es largo, 1 es corto. */
 const X = 70,
   U = 18;
@@ -122,7 +123,7 @@ export default function N38Monomios() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · operaciones indicadas">Expresiones algebraicas</PageHeading>
+              <PageHeading eyebrow="Explicar; operaciones indicadas">Expresiones algebraicas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -169,7 +170,7 @@ export default function N38Monomios() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · misma parte literal">Sumar semejantes</PageHeading>
+              <PageHeading eyebrow="Explicar; misma parte literal">Sumar semejantes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -195,7 +196,7 @@ export default function N38Monomios() {
                       <>
                         <Tiles x0={40} y0={170} sq={1} x={3} />
                         <text x={210} y={210} fontSize={18} fill={C.ink}>
-                          x² + 3x
+                          {hsub("x² + 3x")}
                         </text>
                       </>
                     )}
@@ -207,7 +208,7 @@ export default function N38Monomios() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · área de un rectángulo">Multiplicar monomios</PageHeading>
+              <PageHeading eyebrow="Explicar; área de un rectángulo">Multiplicar monomios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">2x · 3x</p>
@@ -245,7 +246,7 @@ export default function N38Monomios() {
                     </text>
                     {beat >= 2 && (
                       <text x={120 + 1.5 * X} y={60 + 2 * X + 36} textAnchor="middle" fontSize={20} fontWeight={600} fill={C.point}>
-                        6x²
+                        {hsub("6x²")}
                       </text>
                     )}
                   </svg>
@@ -265,7 +266,7 @@ export default function N38Monomios() {
         );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Construye 2(x + 3)</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Construye 2(x + 3)</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Añade o quita fichas hasta que la mesa muestre 2(x + 3).</p>
@@ -278,9 +279,7 @@ export default function N38Monomios() {
                   {btn("− cuadradito 1", "u", -1, 12)}
                 </div>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

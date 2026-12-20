@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const RUEDA_SRC = "/lesson/notebook/reales-4esoa/rueda-bici.png";
 
 function RuedaFallback({ x, y, r = 28 }: { x: number; y: number; r?: number }) {
@@ -211,7 +212,7 @@ export default function A17Irracionales() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · decimal infinito no periódico">Los que no son cociente de enteros</PageHeading>
+              <PageHeading eyebrow="Explicar; decimal infinito no periódico">Los que no son cociente de enteros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -288,7 +289,7 @@ export default function A17Irracionales() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · raíz n-ésima no exacta">La diagonal del cuadrado: √2</PageHeading>
+              <PageHeading eyebrow="Explicar; raíz n-ésima no exacta">La diagonal del cuadrado: √2</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -344,7 +345,7 @@ export default function A17Irracionales() {
                           No exacta → Irracional (𝕀)
                         </text>
                         <text x={340} y={234} textAnchor="middle" fontSize={16} fontWeight={600} fill={INK.red}>
-                          √12   ·   ∛4   ·   ⁵√10
+                          {hsub("√12   ·   ∛4   ·   ⁵√10")}
                         </text>
                       </g>
                     )}
@@ -366,7 +367,7 @@ export default function A17Irracionales() {
           const poly = pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
           return (
             <>
-              <PageHeading eyebrow="Explicar · proporción áurea y circunferencia">Dos irracionales célebres: Φ y π</PageHeading>
+              <PageHeading eyebrow="Explicar; proporción áurea y circunferencia">Dos irracionales célebres: Φ y π</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -448,7 +449,7 @@ export default function A17Irracionales() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Clasifica en racionales e irracionales</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Clasifica en racionales e irracionales</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -458,9 +459,7 @@ export default function A17Irracionales() {
                   Si ves una raíz o un decimal con periodo, decide primero si equivale o no a una fracción a/b.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

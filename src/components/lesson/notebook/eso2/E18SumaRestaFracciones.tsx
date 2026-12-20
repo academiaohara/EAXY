@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -71,7 +71,7 @@ export default function E18SumaRestaFracciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · trozos iguales">Mismo denominador</PageHeading>
+              <PageHeading eyebrow="Explicar; trozos iguales">Mismo denominador</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -111,7 +111,7 @@ export default function E18SumaRestaFracciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · partir en trozos iguales">Distinto denominador</PageHeading>
+              <PageHeading eyebrow="Explicar; partir en trozos iguales">Distinto denominador</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -152,7 +152,7 @@ export default function E18SumaRestaFracciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · estimar">¿Más o menos que 1?</PageHeading>
+              <PageHeading eyebrow="Explicar; estimar">¿Más o menos que 1?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -197,7 +197,7 @@ export default function E18SumaRestaFracciones() {
         const toggle = (k: number) => setState((s) => ({ ...s, on: s.on.map((v, j) => (j === k ? !v : v)), checked: false }));
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: la tarta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: la tarta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Por la mañana se come 1/3 de la tarta y por la tarde 1/4. Parte la tarta en trozos iguales y marca lo que se come.</p>
@@ -211,9 +211,7 @@ export default function E18SumaRestaFracciones() {
                 </div>
                 <p className="nb-caption">Cambiar el número de trozos borra lo marcado. Pulsa un trozo para marcarlo.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -32,6 +32,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`P(D \mid M) = 0{,}6`,
   },
   {
+    title: "La moneda trucada",
+    level: "basico",
+    lesson: 5,
+    statement: "En una moneda trucada, la probabilidad de cara es el doble que la de cruz. La lanzamos tres veces. ¿Qué probabilidad hay de sacar al menos una cruz?",
+    steps: [
+      { tex: String.raw`P(C) + P(X) = 1,\ P(C) = 2P(X) \;\Rightarrow\; P(X) = \frac{1}{3},\ P(C) = \frac{2}{3}`, say: "Repartimos la probabilidad total." },
+      { tex: String.raw`P(\text{ninguna cruz}) = \left(\frac{2}{3}\right)^3 = \frac{8}{27}`, say: "Tres caras seguidas: lanzamientos independientes." },
+      { tex: String.raw`P(\text{al menos una cruz}) = 1 - \frac{8}{27} = \frac{19}{27}`, say: "Usamos el suceso contrario." },
+    ],
+    answer: "19/27",
+    answerTex: String.raw`\frac{19}{27}`,
+  },
+  {
     title: "¿Son independientes?",
     level: "medio",
     lesson: 6,
@@ -58,10 +71,47 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`P(R) = \frac{2}{5}`,
   },
   {
+    title: "Las gafas de la clase",
+    level: "medio",
+    lesson: 8,
+    statement: "En una clase hay 18 chicos y 12 chicas. Llevan gafas la mitad de las chicas y la tercera parte de los chicos. Elegimos a alguien al azar: ¿qué probabilidad hay de que lleve gafas? Si lleva gafas, ¿qué probabilidad hay de que sea chica?",
+    steps: [
+      { tex: String.raw`\text{gafas: } 6 \text{ chicas} + 6 \text{ chicos} = 12`, say: "Completamos la tabla con los recuentos." },
+      { tex: String.raw`P(G) = \frac{12}{30} = \frac{2}{5}`, say: "Casos con gafas entre el total." },
+      { tex: String.raw`P(M \mid G) = \frac{6}{12} = \frac{1}{2}`, say: "Al saber que lleva gafas, solo miramos esa columna." },
+    ],
+    answer: "2/5; 1/2",
+    answerTex: String.raw`P(G) = \frac{2}{5} \qquad P(M \mid G) = \frac{1}{2}`,
+  },
+  {
+    title: "Suma 7 y sale un 2",
+    level: "medio",
+    lesson: 6,
+    statement: "Lanzamos dos dados y la suma es 7. ¿Qué probabilidad hay de que en alguno haya salido un 2?",
+    steps: [
+      { tex: String.raw`(1,6)\ (2,5)\ (3,4)\ (4,3)\ (5,2)\ (6,1)`, say: "Escribimos los casos que suman 7." },
+      { tex: String.raw`P(\text{un } 2 \mid S = 7) = \frac{2}{6} = \frac{1}{3}`, say: "Hay un 2 en (2, 5) y en (5, 2)." },
+    ],
+    answer: "1/3",
+    answerTex: String.raw`\frac{1}{3}`,
+  },
+  {
+    title: "Artículos defectuosos",
+    level: "medio",
+    lesson: 7,
+    statement: "En un lote de 20 artículos hay 3 defectuosos. Sacamos 2 al azar sin devolver. ¿Qué probabilidad hay de que alguno sea defectuoso?",
+    steps: [
+      { tex: String.raw`P(\text{ninguno}) = \frac{17}{20} \cdot \frac{16}{19} = \frac{68}{95}`, say: "Seguimos la rama del árbol de dos artículos buenos." },
+      { tex: String.raw`P(\text{alguno}) = 1 - \frac{68}{95} = \frac{27}{95}`, say: "Restamos de 1." },
+    ],
+    answer: "27/95, algo menos del 30 %",
+    answerTex: String.raw`\frac{27}{95}`,
+  },
+  {
     title: "Teorema de Bayes",
     level: "reto",
     lesson: 11,
-    statement: <p>En la experiencia anterior ha salido roja. ¿Qué probabilidad hay de que venga de la urna 1?</p>,
+    statement: <p>La urna 1 tiene 3 bolas rojas y 2 azules; la urna 2, 1 roja y 4 azules. Elegimos urna con una moneda y sacamos una bola: ha salido roja (en «Probabilidad total» vimos que P(roja) = 2/5). ¿Qué probabilidad hay de que venga de la urna 1?</p>,
     steps: [
       { tex: String.raw`P(U_1 \mid R) = \frac{P(U_1) \cdot P(R \mid U_1)}{P(R)}`, say: "Escribimos Bayes: la rama que nos interesa entre todas las que dan roja." },
       { tex: String.raw`\frac{\frac{3}{10}}{\frac{2}{5}} = \frac{3}{10} \cdot \frac{5}{2} = \frac{3}{4}`, say: "Operamos: tres de cada cuatro rojas salen de la urna 1.", fig: { from: 0 } },
@@ -83,6 +133,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Alrededor del 15 %",
     answerTex: String.raw`P(E \mid +) \approx 0{,}154`,
+  },
+  {
+    title: "¿Suma 9 o suma 10?",
+    level: "reto",
+    lesson: 3,
+    statement: "Lanzamos tres dados. ¿Qué es más probable, que la suma sea 9 o que sea 10?",
+    steps: [
+      { tex: String.raw`6^3 = 216 \text{ casos}`, say: "Contamos los resultados ordenados de tres dados." },
+      { tex: String.raw`9:\ 126,\ 135,\ 144,\ 225,\ 234,\ 333 \;\to\; 6 + 6 + 3 + 3 + 6 + 1 = 25`, say: "Para cada trío de números contamos sus ordenaciones." },
+      { tex: String.raw`10:\ 136,\ 145,\ 226,\ 235,\ 244,\ 334 \;\to\; 6 + 6 + 3 + 6 + 3 + 3 = 27`, say: "Lo mismo para la suma 10." },
+      { tex: String.raw`P(9) = \frac{25}{216} < P(10) = \frac{27}{216}`, say: "Comparamos." },
+    ],
+    answer: "Es más probable sumar 10 (27/216 frente a 25/216)",
   },
 ];
 
@@ -194,7 +257,19 @@ function Bayes({ beat }: { beat: number }) {
   return <Urnas beat={beat} at={2} focus />;
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Venn, Tabla, null, Total, Bayes, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Venn,
+  Tabla,
+  null,
+  null,
+  Total,
+  null,
+  null,
+  null,
+  Bayes,
+  null,
+  null,
+];
 
 export default function ProbabilidadEjercicios() {
   return <ExerciseNotebook id="e1b-probabilidad" title="Probabilidad" level="1.º de Bachillerato" exercises={EXERCISES} figures={FIGURES} />;

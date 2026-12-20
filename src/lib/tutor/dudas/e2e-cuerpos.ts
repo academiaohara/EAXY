@@ -183,7 +183,7 @@ export const DUDAS_E2E_CUERPOS: ExerciseDoubts[] = [
   {
     id: "e2e-cuerpos-ortoedro",
     setId: "e2e-cuerpos",
-    index: 2,
+    index: 3,
     course: "2.º de ESO",
     sections: [
       {
@@ -272,7 +272,7 @@ export const DUDAS_E2E_CUERPOS: ExerciseDoubts[] = [
   {
     id: "e2e-cuerpos-piramide",
     setId: "e2e-cuerpos",
-    index: 3,
+    index: 4,
     course: "2.º de ESO",
     sections: [
       {
@@ -365,7 +365,7 @@ export const DUDAS_E2E_CUERPOS: ExerciseDoubts[] = [
   {
     id: "e2e-cuerpos-cilindro",
     setId: "e2e-cuerpos",
-    index: 4,
+    index: 7,
     course: "2.º de ESO",
     sections: [
       {
@@ -467,7 +467,7 @@ export const DUDAS_E2E_CUERPOS: ExerciseDoubts[] = [
   {
     id: "e2e-cuerpos-cono",
     setId: "e2e-cuerpos",
-    index: 5,
+    index: 8,
     course: "2.º de ESO",
     sections: [
       {
@@ -560,6 +560,319 @@ export const DUDAS_E2E_CUERPOS: ExerciseDoubts[] = [
               { say: "Contamos solo un círculo, el de abajo." },
             ],
             result: { say: "El cono tiene una sola base." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-cuerpos-alambre",
+    setId: "e2e-cuerpos",
+    index: 2,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue2-alm-entre2",
+            question: "¿Por qué dividimos entre 2?",
+            steps: [
+              { say: "Miramos una arista del cubo: separa dos caras." },
+              { say: "Al contar los lados de cada cara, esa arista la hemos contado dos veces." },
+            ],
+            result: { say: "Cada arista la comparten dos caras." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue2-alm-cubo",
+            question: "¿Cómo compruebo las 12 del cubo?",
+            steps: [
+              { say: "Contamos: 4 aristas arriba, 4 abajo y 4 verticales." },
+            ],
+            result: { say: "Son 12, como da la fórmula." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue2-alm-caras",
+            question: "¿Cómo sé cuántas caras tiene cada uno?",
+            steps: [
+              { say: "Leemos el nombre en griego: tetra es 4, octa es 8, dodeca es 12, icosa es 20." },
+              { say: "Llamamos cubo al hexaedro, que tiene 6 caras." },
+            ],
+            result: { say: "El nombre dice el número de caras." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "cue2-alm-euler",
+            question: "¿Puedo comprobarlo con Euler?",
+            steps: [
+              { say: "Usamos el icosaedro: 20 caras, 12 vértices y 30 aristas." },
+              { say: "Calculamos caras + vértices − aristas = 20 + 12 − 30 = 2." },
+            ],
+            result: { say: "Cumple la fórmula de Euler." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-cuerpos-cajon",
+    setId: "e2e-cuerpos",
+    index: 5,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue2-caj-tres",
+            question: "¿Por qué solo tres productos?",
+            steps: [
+              { say: "Miramos el cajón: tapa y fondo son iguales, delante y detrás también, y los dos lados también." },
+              { say: "Calculamos una de cada pareja." },
+            ],
+            result: { say: "Hay tres tipos de cara, cada uno dos veces." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue2-caj-por2",
+            question: "¿Por qué por 2?",
+            steps: [
+              { say: "Sumamos las dos caras de cada pareja." },
+            ],
+            result: { say: "Área total = 2 · (suma de las tres caras distintas)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue2-caj-unidad",
+            question: "¿Hay que cambiar de unidad?",
+            steps: [
+              { say: "Comprobamos que las medidas ya están en metros y el precio es por metro cuadrado." },
+            ],
+            result: { say: "Las unidades casan: no hace falta cambiar nada." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "cue2-caj-aristas",
+            question: "¿Por qué 4 de cada?",
+            steps: [
+              { say: "Contamos las aristas largas: 4, una en cada esquina del largo." },
+              { say: "Hacemos lo mismo con el ancho y el alto: 12 aristas en total." },
+            ],
+            result: { say: "El listón mide 6 m." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-cuerpos-rombo",
+    setId: "e2e-cuerpos",
+    index: 6,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue2-rom-lado",
+            question: "¿Para qué necesito el lado?",
+            steps: [
+              { say: "Vemos que cada cara lateral tiene como base un lado del rombo." },
+              { say: "Sin el lado no podemos calcular esos rectángulos." },
+            ],
+            result: { say: "El lado del rombo es la base de las caras laterales." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue2-rom-area",
+            question: "¿Por qué diagonal por diagonal entre 2?",
+            steps: [
+              { say: "Encajamos el rombo en un rectángulo de 16 por 12." },
+              { say: "Vemos que el rombo ocupa justo la mitad." },
+            ],
+            result: { say: "Área del rombo = D · d / 2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue2-rom-lateral",
+            question: "¿Por qué son rectángulos?",
+            steps: [
+              { say: "Recordamos que el prisma es recto: las caras laterales son perpendiculares a las bases." },
+            ],
+            result: { say: "Cada cara lateral es un rectángulo de lado por altura." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "cue2-rom-dos-bases",
+            question: "¿Por qué dos veces la base?",
+            steps: [
+              { say: "Contamos las tapas: el prisma tiene una base arriba y otra abajo." },
+            ],
+            result: { say: "Área total = lateral + 2 bases." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-cuerpos-tetraedro",
+    setId: "e2e-cuerpos",
+    index: 9,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue2-tet-caras",
+            question: "¿Por qué todas las caras son iguales?",
+            steps: [
+              { say: "Recordamos que un poliedro regular tiene todas sus caras polígonos regulares iguales." },
+            ],
+            result: { say: "Basta con calcular una cara y multiplicar por 4." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue2-tet-mitad",
+            question: "¿Por qué 5 y no 10?",
+            steps: [
+              { say: "Trazamos la altura del triángulo equilátero: cae justo en el punto medio de la base." },
+              { say: "Nos queda un triángulo rectángulo con hipotenusa 10 y un cateto de 5." },
+            ],
+            result: { say: "La altura parte la base por la mitad." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue2-tet-raiz",
+            question: "¿Cómo sale 8,66?",
+            steps: [
+              { say: "Probamos: 8,6² = 73,96 y 8,7² = 75,69; está entre los dos." },
+              { say: "Usamos la calculadora: la raíz de 75 es 8,660… y redondeamos." },
+            ],
+            result: { say: "La altura mide unos 8,66 cm." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "cue2-tet-desarrollo",
+            question: "¿Cómo es su desarrollo?",
+            steps: [
+              { say: "Desplegamos el tetraedro: nos queda un triángulo grande partido en 4 triángulos iguales." },
+            ],
+            result: { say: "El área es la de esos 4 triángulos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-cuerpos-casquete",
+    setId: "e2e-cuerpos",
+    index: 10,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue2-cas-radio",
+            question: "¿Por qué el radio y no el diámetro?",
+            steps: [
+              { say: "Usamos fórmulas de la esfera escritas con el radio." },
+            ],
+            result: { say: "R = 5 dm." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue2-cas-cilindro",
+            question: "¿Por qué como un cilindro?",
+            steps: [
+              { say: "Envolvemos la esfera en un cilindro que la toca por todo el ecuador." },
+              { say: "Usamos lo que vio Arquímedes: una franja de la esfera y la del cilindro a la misma altura tienen la misma área." },
+              { say: "Desenrollamos la franja del cilindro: un rectángulo de 2 pi R de largo por h de alto." },
+            ],
+            result: { say: "Área de un casquete o de una zona = 2 pi R h." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue2-cas-esfera",
+            question: "¿Y si h fuera el diámetro entero?",
+            steps: [
+              { say: "Sustituimos h = 10: nos da 2 pi · 5 · 10 = 100 pi." },
+              { say: "Comparamos con 4 pi R² = 4 pi · 25 = 100 pi." },
+            ],
+            result: { say: "Sale la esfera entera: la fórmula funciona." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "cue2-cas-doble",
+            question: "¿Por qué la zona es el doble?",
+            steps: [
+              { say: "Vemos que el área depende solo de la altura, no de dónde se corte." },
+              { say: "Con el doble de altura, nos da el doble de área." },
+            ],
+            result: { say: "4 dm de altura: el doble que 2 dm." },
           },
         ],
       },

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -164,7 +164,7 @@ export default function A10DecimalAFraccion() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · decimales exactos">Decimales exactos: basta leerlos</PageHeading>
+              <PageHeading eyebrow="Explicar; decimales exactos">Decimales exactos: basta leerlos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -228,7 +228,7 @@ export default function A10DecimalAFraccion() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · método algebraico">Periódicos puros: restar para cancelar la cola</PageHeading>
+              <PageHeading eyebrow="Explicar; método algebraico">Periódicos puros: restar para cancelar la cola</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -300,7 +300,7 @@ export default function A10DecimalAFraccion() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · atajo de los nueves">Atajo para puros y el caso 0,999…</PageHeading>
+              <PageHeading eyebrow="Explicar; atajo de los nueves">Atajo para puros y el caso 0,999…</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -382,7 +382,7 @@ export default function A10DecimalAFraccion() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye dos fracciones generatrices</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye dos fracciones generatrices</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -395,9 +395,7 @@ export default function A10DecimalAFraccion() {
                   2. Periódico puro (barra de 1 unidad): <strong>0,2727…</strong>
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

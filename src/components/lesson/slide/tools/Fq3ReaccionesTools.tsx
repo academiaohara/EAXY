@@ -119,8 +119,8 @@ export function EstequiometriaMasasFq3Explorador({ block }: { block: ToolBlock }
         })}
       </Svg>
       <Readout>
-        <Stat color={MANIM.orange} label="Reactivos (g)">{r.reactivos.map((f, i) => `${sf(f)}: ${f1(masas[i]!)}`).join(" · ")}</Stat>
-        <Stat color={MANIM.green} label="Productos (g)">{r.productos.map((f, i) => `${sf(f)}: ${f1(masas[nr + i]!)}`).join(" · ")}</Stat>
+        <Stat color={MANIM.orange} label="Reactivos (g)">{r.reactivos.map((f, i) => `${sf(f)}: ${f1(masas[i]!)}`).join("; ")}</Stat>
+        <Stat color={MANIM.green} label="Productos (g)">{r.productos.map((f, i) => `${sf(f)}: ${f1(masas[nr + i]!)}`).join("; ")}</Stat>
         <Stat color={MANIM.purple} label="Masa antes − después">{`${f2(masas.slice(0, nr).reduce((a, b) => a + b, 0) - masas.slice(nr).reduce((a, b) => a + b, 0))} g`}</Stat>
       </Readout>
       <Note>En una reacción <b>la masa se conserva</b>: la masa de los reactivos que se consumen es igual a la de los productos que se forman (aquí la diferencia sale 0). Para calcular masas: <b>1)</b> pasa los gramos a <b>moles</b> (n = m / M); <b>2)</b> usa la <b>proporción de coeficientes</b> de la ecuación ajustada; <b>3)</b> pasa los moles a gramos (m = n · M). Se usan masas atómicas redondeadas (H 1, C 12, N 14, O 16, Mg 24, Ca 40).</Note>

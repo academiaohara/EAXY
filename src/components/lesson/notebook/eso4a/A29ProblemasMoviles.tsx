@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -203,7 +203,7 @@ export default function A29ProblemasMoviles() {
           const xB = 424 - ((120 * t) / 350) * 368;
           return (
             <>
-              <PageHeading eyebrow="Explicar · sentidos opuestos">Encuentros: sentidos opuestos, se suman</PageHeading>
+              <PageHeading eyebrow="Explicar; sentidos opuestos">Encuentros: sentidos opuestos, se suman</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -267,7 +267,7 @@ export default function A29ProblemasMoviles() {
                       <g>
                         <line x1={xA} y1={134} x2={xA} y2={212} stroke={C.tangent} strokeWidth={1.8} strokeDasharray="4 3" />
                         <text x={xA} y={232} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.tangent}>
-                          Cruce en 140 km · 10:45
+                          Cruce en 140 km; 10:45
                         </text>
                         <text x={xA} y={252} textAnchor="middle" fontSize={12} fill={C.muted}>
                           (80 · 1,75 = 140 km | 120 · 1,75 = 210 km)
@@ -287,7 +287,7 @@ export default function A29ProblemasMoviles() {
           const x2 = 56 + (((22 + 14 * t)) / 40) * 368;
           return (
             <>
-              <PageHeading eyebrow="Explicar · mismo sentido">Alcances: mismo sentido, se restan</PageHeading>
+              <PageHeading eyebrow="Explicar; mismo sentido">Alcances: mismo sentido, se restan</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -369,7 +369,7 @@ export default function A29ProblemasMoviles() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · salida en distinto instante">Salida con retraso</PageHeading>
+              <PageHeading eyebrow="Explicar; salida en distinto instante">Salida con retraso</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -451,7 +451,7 @@ export default function A29ProblemasMoviles() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Cruce y alcance en carretera</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Cruce y alcance en carretera</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -465,9 +465,7 @@ export default function A29ProblemasMoviles() {
                   Alcance: {formatHoursMin(state.tChase)} ({es(posFast)} km vs {es(posSlow)} km).
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

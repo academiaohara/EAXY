@@ -32,6 +32,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`6x + 3y + 2z - 6 = 0`,
   },
   {
+    title: "Plano con un vector normal",
+    level: "basico",
+    lesson: 4,
+    statement: String.raw`Halla el plano que pasa por $P(1,\ -2,\ 3)$ y es perpendicular al vector $\vec n = (2,\ 1,\ -1)$.`,
+    steps: [
+      { tex: String.raw`2x + y - z + D = 0`, say: "Las coordenadas del vector normal son los coeficientes de x, y, z." },
+      { tex: String.raw`2 - 2 - 3 + D = 0 \;\Rightarrow\; D = 3`, say: "Obligamos a que pase por P." },
+      { tex: String.raw`\pi: \ 2x + y - z + 3 = 0`, say: "Escribimos el plano." },
+    ],
+    answer: "2x + y − z + 3 = 0",
+    answerTex: String.raw`2x + y - z + 3 = 0`,
+  },
+  {
     title: "Posición de dos planos",
     level: "medio",
     lesson: 6,
@@ -54,6 +67,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "El punto (8/3, 5/3, 5/3)",
     answerTex: String.raw`\left(\tfrac{8}{3},\ \tfrac{5}{3},\ \tfrac{5}{3}\right)`,
+  },
+  {
+    title: "Donde la recta atraviesa el plano",
+    level: "medio",
+    lesson: 8,
+    statement: String.raw`Halla el punto donde la recta $(x,\ y,\ z) = (1,\ 0,\ 2) + t\,(1,\ 1,\ -1)$ corta al plano $x + 2y + z = 9$.`,
+    steps: [
+      { tex: String.raw`(1 + t) + 2t + (2 - t) = 9`, say: "Sustituimos las paramétricas de la recta en el plano." },
+      { tex: String.raw`3 + 2t = 9 \;\Rightarrow\; t = 3`, say: "Despejamos el parámetro." },
+      { tex: String.raw`(4,\ 3,\ -1)`, say: "Lo llevamos a la recta." },
+    ],
+    answer: "(4, 3, −1)",
+    answerTex: String.raw`(4,\ 3,\ -1)`,
   },
   {
     title: "Dos rectas que se cruzan",
@@ -79,6 +105,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "x − y + z − 1 = 0",
     answerTex: String.raw`x - y + z - 1 = 0`,
+  },
+  {
+    title: "Tres planos con una recta común",
+    level: "reto",
+    lesson: 7,
+    statement: String.raw`Estudia la posición de los planos $x + y + z = 3$, $x - y + z = 1$ y $2x + 2z = 4$.`,
+    steps: [
+      { tex: String.raw`(x + y + z) + (x - y + z) = 2x + 2z = 4`, say: "Al sumar las dos primeras ecuaciones sale la tercera." },
+      { tex: String.raw`\operatorname{rg} A = \operatorname{rg} A^* = 2`, say: "Solo hay dos ecuaciones independientes y son compatibles." },
+      { tex: String.raw`y = 1,\ x + z = 2 \;\Rightarrow\; (t,\ 1,\ 2 - t)`, say: "Resolvemos: restando las dos primeras, 2y = 2." },
+    ],
+    answer: "Se cortan en una recta: (t, 1, 2 − t)",
+    answerTex: String.raw`(x,\ y,\ z) = (t,\ 1,\ 2 - t)`,
   },
 ];
 
@@ -129,7 +168,17 @@ function Cruzan({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Recta, Plano, null, null, Cruzan, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Recta,
+  Plano,
+  null,
+  null,
+  null,
+  null,
+  Cruzan,
+  null,
+  null,
+];
 
 export default function RectasPlanosEjercicios() {
   return (

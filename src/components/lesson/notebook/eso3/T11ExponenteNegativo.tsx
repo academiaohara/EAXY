@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const LEFT = 46;
 const RIGHT = 446;
 const MIN_V = -2;
@@ -167,7 +168,7 @@ export default function T11ExponenteNegativo() {
           const exps = [3, 2, 1, 0];
           return (
             <>
-              <PageHeading eyebrow="Explicar · dividir entre la base">El exponente cero</PageHeading>
+              <PageHeading eyebrow="Explicar; dividir entre la base">El exponente cero</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -220,7 +221,7 @@ export default function T11ExponenteNegativo() {
                     })}
                     {beat >= 2 && (
                       <text x={376} y={194} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                        a⁰ = 1
+                        {hsub("a⁰ = 1")}
                       </text>
                     )}
                   </svg>
@@ -235,7 +236,7 @@ export default function T11ExponenteNegativo() {
           const xAtExp = (e: number) => 240 + e * 62;
           return (
             <>
-              <PageHeading eyebrow="Explicar · inversa de la potencia">Exponentes negativos</PageHeading>
+              <PageHeading eyebrow="Explicar; inversa de la potencia">Exponentes negativos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -316,7 +317,7 @@ export default function T11ExponenteNegativo() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · mismas propiedades">Propiedades con exponentes enteros</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; mismas propiedades">Propiedades con exponentes enteros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -381,16 +382,14 @@ export default function T11ExponenteNegativo() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">En la recta real</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">En la recta real</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra cada punto hasta el valor exacto de la potencia en la recta numérica:</p>
                 <Formula tex="A = \left(-\dfrac{7}{5}\right)^0 \quad B = 2^{-2} \quad C = \left(\dfrac{2}{3}\right)^{-2}" />
                 <Note tone="blue">Cada división pequeña de la recta vale 0,25. Fíjate bien en qué lado del 0 cae cada potencia.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

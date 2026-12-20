@@ -2,67 +2,17 @@
 
 import { Notebook, Reveal, type NotebookPage } from "../notebook";
 import { Formula, Note, PageHeading, WorkedSteps } from "../primitives";
-import { C } from "../kit";
-import { Wire } from "../fq3/circuito";
 import { LEVEL } from "./dibujo";
+import { BaseChangeFigure, PerUnitZonesFigure } from "./L08PorUnidadFiguras";
+import { L08_DOUBTS } from "./tema1-dudas";
 
 /** Máquinas Eléctricas · Tema 1 · 8. Valores por unidad. */
 
-/** Transformador en esquema unifilar: dos círculos que se cortan. */
-function Tr({ x, y, vertical = false }: { x: number; y: number; vertical?: boolean }) {
-  const dx = vertical ? 0 : 11;
-  const dy = vertical ? 11 : 0;
-  return (
-    <g>
-      <circle cx={x - dx} cy={y - dy} r={15} fill="#fffef7" stroke={C.curve} strokeWidth={2} />
-      <circle cx={x + dx} cy={y + dy} r={15} fill="none" stroke={C.point} strokeWidth={2} />
-    </g>
-  );
-}
-
-/** Esquema unifilar: red → T1 → línea → T2 ∥ T3 → barras de 6 kV. `zones` sombrea las tres zonas de tensión. */
-function OneLine({ zones = false }: { zones?: boolean }) {
-  const y = 150;
-  return (
-    <g>
-      {zones && (
-        <g>
-          <rect x={20} y={60} width={110} height={170} fill={`${C.curve}12`} />
-          <rect x={130} y={60} width={200} height={170} fill={`${C.secant}12`} />
-          <rect x={330} y={60} width={130} height={170} fill={`${C.point}12`} />
-          <text x={75} y={250} textAnchor="middle" fontSize={13} fill={C.curve}>U<tspan baselineShift="sub" fontSize={10}>b</tspan> = 66 kV</text>
-          <text x={230} y={250} textAnchor="middle" fontSize={13} fill={C.secant}>U<tspan baselineShift="sub" fontSize={10}>b</tspan> = 20 kV</text>
-          <text x={395} y={250} textAnchor="middle" fontSize={13} fill={C.point}>U<tspan baselineShift="sub" fontSize={10}>b</tspan> = 6 kV</text>
-        </g>
-      )}
-      <circle cx={45} cy={y} r={18} fill="#fffef7" stroke={C.ink} strokeWidth={2} />
-      <path d={`M${33},${y} q6,-10 12,0 t12,0`} fill="none" stroke={C.ink} strokeWidth={1.6} />
-      <text x={45} y={y - 28} textAnchor="middle" fontSize={12} fill={C.ink}>red</text>
-      <Wire points={[[63, y], [104, y]]} />
-      <Tr x={130} y={y} />
-      <text x={130} y={y - 26} textAnchor="middle" fontSize={12} fill={C.ink}>T1</text>
-      <Wire points={[[156, y], [300, y]]} />
-      <text x={228} y={y - 10} textAnchor="middle" fontSize={12} fill={C.ink}>línea</text>
-      <Wire points={[[300, y - 40], [300, y + 40]]} />
-      <Wire points={[[300, y - 40], [314, y - 40]]} />
-      <Wire points={[[300, y + 40], [314, y + 40]]} />
-      <Tr x={330} y={y - 40} />
-      <Tr x={330} y={y + 40} />
-      <text x={330} y={y - 64} textAnchor="middle" fontSize={12} fill={C.ink}>T2</text>
-      <text x={330} y={y + 72} textAnchor="middle" fontSize={12} fill={C.ink}>T3</text>
-      <Wire points={[[356, y - 40], [370, y - 40]]} />
-      <Wire points={[[356, y + 40], [370, y + 40]]} />
-      <line x1={370} y1={y - 60} x2={370} y2={y + 60} stroke={C.ink} strokeWidth={5} />
-      <text x={380} y={y + 4} fontSize={12} fill={C.ink}>barras 6 kV</text>
-    </g>
-  );
-}
-
 export default function L08PorUnidad() {
   const pages: NotebookPage[] = [
-    { title: "Una base para todo el sistema", beats: 3 },
-    { title: "Cambiar de base", beats: 2 },
-    { title: "Cómo se calcula: cortocircuito por unidad" },
+    { title: "Una base para todo el sistema", beats: 3, tutor: { doubts: L08_DOUBTS[0] } },
+    { title: "Cambiar de base", beats: 2, tutor: { doubts: L08_DOUBTS[1] } },
+    { title: "Cómo se calcula: cortocircuito por unidad", tutor: { doubts: L08_DOUBTS[2] } },
   ];
 
   return (
@@ -71,14 +21,14 @@ export default function L08PorUnidad() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · los transformadores desaparecen del cálculo">Una base para todo el sistema</PageHeading>
+              <PageHeading eyebrow="Explicar; los transformadores desaparecen del cálculo">Una base para todo el sistema</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
-                    <p>Con varios transformadores, cada tramo tiene su tensión. En lugar de reducir impedancias de un lado a otro, se expresa todo como fracción de unas magnitudes base.</p>
+                    <p>Con varios transformadores, cada tramo tiene su tensión. En lugar de reducir impedancias de un lado a otro, se expresa todo como <strong>fracción de unas magnitudes base</strong>.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
-                    <p>Se elige una potencia base S<sub>b</sub>, la misma para todo el sistema, y una tensión base en un tramo. Las demás tensiones base salen de las relaciones de transformación.</p>
+                    <p>Se elige una <strong>potencia base S<sub>b</sub>, la misma para todo el sistema</strong>, y una tensión base en un tramo. Las demás tensiones base salen de las relaciones de transformación.</p>
                   </Reveal>
                   <Reveal at={2} beat={beat}>
                     <Formula tex={String.raw`Z_b = \frac{U_b^2}{S_b},\qquad I_b = \frac{S_b}{\sqrt3\,U_b},\qquad z = \frac{Z}{Z_b}`} />
@@ -86,9 +36,7 @@ export default function L08PorUnidad() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Esquema unifilar con tres zonas de tensión base">
-                    <OneLine zones={beat >= 1} />
-                  </svg>
+                  <PerUnitZonesFigure beat={beat} />
                 </div>
               </div>
             </>
@@ -96,7 +44,7 @@ export default function L08PorUnidad() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cada dato viene en su propia base">Cambiar de base</PageHeading>
+              <PageHeading eyebrow="Explicar; cada dato viene en su propia base">Cambiar de base</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -109,16 +57,14 @@ export default function L08PorUnidad() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Esquema unifilar del ejemplo">
-                    <OneLine zones />
-                  </svg>
+                  <BaseChangeFigure beat={beat} />
                 </div>
               </div>
             </>
           );
         return (
           <>
-    <PageHeading eyebrow="Cómo se calcula · fórmula y proceso">Cómo se calcula: cortocircuito por unidad</PageHeading>
+    <PageHeading eyebrow="Cómo se calcula; fórmula y proceso">Cómo se calcula: cortocircuito por unidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Datos: potencia de cortocircuito de la red, transformadores con su tensión de cortocircuito y líneas en ohmios. Se pide la corriente de un cortocircuito en un punto.</p>

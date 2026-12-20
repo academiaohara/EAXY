@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { Abaco } from "../interactivos/Abaco";
 import { useNotebookState } from "../state";
@@ -210,7 +210,7 @@ export default function N01Numeracion() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sistema aditivo">Egipto: símbolos que se suman</PageHeading>
+              <PageHeading eyebrow="Explicar; sistema aditivo">Egipto: símbolos que se suman</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -259,7 +259,7 @@ export default function N01Numeracion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sumar y restar letras">Roma: sumar y, a veces, restar</PageHeading>
+              <PageHeading eyebrow="Explicar; sumar y restar letras">Roma: sumar y, a veces, restar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1 000.</p>
@@ -307,7 +307,7 @@ export default function N01Numeracion() {
           // Ábaco: 9 unidades → la décima no cabe y viaja a las decenas → 1 decena y 0 unidades.
           return (
             <>
-              <PageHeading eyebrow="Explicar · el canje">Diez forman uno</PageHeading>
+              <PageHeading eyebrow="Explicar; el canje">Diez forman uno</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">El sistema decimal usa solo diez cifras: 0, 1, 2, 3, 4, 5, 6, 7, 8 y 9.</p>
@@ -341,7 +341,7 @@ export default function N01Numeracion() {
           const lit = beat === 0 ? 1 : beat === 1 ? 2 : -1;
           return (
             <>
-              <PageHeading eyebrow="Explicar · sistema posicional">El valor lo da el lugar</PageHeading>
+              <PageHeading eyebrow="Explicar; sistema posicional">El valor lo da el lugar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En el sistema decimal, cada cifra vale según la columna que ocupa.</p>
@@ -394,7 +394,7 @@ export default function N01Numeracion() {
                         </g>
                       ))}
                   </svg>
-                  <p className="nb-caption">DM: decenas de millar · UM: unidades de millar · C · D · U.</p>
+                  <p className="nb-caption">DM: decenas de millar; UM: unidades de millar · C · D · U.</p>
                 </div>
               </div>
             </>
@@ -405,7 +405,7 @@ export default function N01Numeracion() {
           const r = roundTo(n, 1000);
           return (
             <>
-              <PageHeading eyebrow="Explicar · redondeo">Redondear</PageHeading>
+              <PageHeading eyebrow="Explicar; redondeo">Redondear</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Redondear a los millares es cambiar el número por el millar más cercano.</p>
@@ -459,15 +459,13 @@ export default function N01Numeracion() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Redondea a las centenas</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Redondea a las centenas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Lleva R al redondeo de 24 963 a las centenas.</p>
                 <p className="nb-caption">R salta de centena en centena.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -857,7 +857,7 @@ export function buildAceleradorAsr(): AnimBuild {
           <Fade show={beat === 3}>
             <rect x={60} y={355} width={680} height={44} rx={10} fill={MANIM.panel} stroke={MANIM.red} strokeWidth={3} />
             <Txt x={400} y={384} size={18} color={MANIM.red}>
-              Sistema duplicado · en caso de avería grave el muelle cierra la mariposa
+              Sistema duplicado; en caso de avería grave el muelle cierra la mariposa
             </Txt>
           </Fade>
         </Canvas>

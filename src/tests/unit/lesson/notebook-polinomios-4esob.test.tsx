@@ -96,7 +96,7 @@ describe("4.º ESO B · 02 Polinomios y fracciones algebraicas", () => {
         openAt(id, page);
         render(<Lesson />);
         expect(screen.getByLabelText(/4\.º de ESO B/)).toBeInTheDocument();
-        fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+        fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
         cleanup();
       }
     }

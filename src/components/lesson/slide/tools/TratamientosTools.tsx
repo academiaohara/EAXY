@@ -315,7 +315,7 @@ export function TemperaturasTratamiento({ block }: { block: ToolBlock }) {
       }
     >
       <Readout>
-        <Stat color={color} label={`${TRATAMIENTOS.find((x) => x.id === s.t)!.label} · acero ${hypo ? "hipoeutectoide" : "hipereutectoide"}`}>
+        <Stat color={color} label={`${TRATAMIENTOS.find((x) => x.id === s.t)!.label}; acero ${hypo ? "hipoeutectoide" : "hipereutectoide"}`}>
           {lo === hi ? `${fmtEs(lo, 0)} °C` : `${fmtEs(lo, 0)} a ${fmtEs(hi, 0)} °C`}
         </Stat>
         <span className="text-base text-[color:var(--stage-ink,#fff)]">{nota}</span>

@@ -161,7 +161,7 @@ export const DUDAS_E3E_FRACCIONES: ExerciseDoubts[] = [
   {
     id: "e3e-fracciones-operador",
     setId: "e3e-fracciones",
-    index: 2,
+    index: 4,
     course: "3.º de ESO",
     sections: [
       {
@@ -222,7 +222,7 @@ export const DUDAS_E3E_FRACCIONES: ExerciseDoubts[] = [
   {
     id: "e3e-fracciones-combinadas",
     setId: "e3e-fracciones",
-    index: 3,
+    index: 5,
     course: "3.º de ESO",
     sections: [
       {
@@ -300,7 +300,7 @@ export const DUDAS_E3E_FRACCIONES: ExerciseDoubts[] = [
   {
     id: "e3e-fracciones-porcentaje",
     setId: "e3e-fracciones",
-    index: 4,
+    index: 8,
     course: "3.º de ESO",
     sections: [
       {
@@ -360,7 +360,7 @@ export const DUDAS_E3E_FRACCIONES: ExerciseDoubts[] = [
   {
     id: "e3e-fracciones-mixto",
     setId: "e3e-fracciones",
-    index: 5,
+    index: 9,
     course: "3.º de ESO",
     sections: [
       {
@@ -425,6 +425,318 @@ export const DUDAS_E3E_FRACCIONES: ExerciseDoubts[] = [
               { say: "Dividimos 37 entre 30.", tex: String.raw`37 : 30 = 1{,}2333\ldots` },
             ],
             result: { say: "Sale el número del enunciado." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-fracciones-perfume",
+    setId: "e3e-fracciones",
+    index: 2,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra3-per-dividir",
+            question: "¿Por qué se divide?",
+            steps: [
+              { say: "Repartimos una cantidad en partes iguales: eso siempre es dividir." },
+            ],
+            result: { say: "Cada frasco lleva la botella entre 25." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra3-per-cruz",
+            question: "¿Por qué el 25 va abajo?",
+            steps: [
+              { say: "Escribimos 25 como 25/1 y multiplicamos en cruz." },
+              { say: "Nos queda el 1 arriba con el 3 y el 25 abajo con el 4." },
+            ],
+            result: { say: "Dividir entre un entero multiplica el denominador." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra3-per-ml",
+            question: "¿Cómo paso a mililitros?",
+            steps: [
+              { say: "Multiplicamos por 1 000, porque un litro tiene 1 000 mL: 0,03 · 1 000 = 30." },
+            ],
+            result: { say: "Cada frasco lleva 30 mL." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-fracciones-iva",
+    setId: "e3e-fracciones",
+    index: 3,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra3-iva-resta",
+            question: "¿Por qué restamos?",
+            steps: [
+              { say: "Separamos lo que pagamos en dos partes: el precio y el impuesto." },
+            ],
+            result: { say: "El IVA son 157,50 €." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra3-iva-base",
+            question: "¿Por qué entre 750 y no entre 907,50?",
+            steps: [
+              { say: "Calculamos el IVA siempre sobre el precio sin impuesto." },
+              { say: "Si dividimos entre 907,50, nos sale otra cosa: qué parte del total es impuesto." },
+            ],
+            result: { say: "El porcentaje se mide sobre la base, 750 €." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra3-iva-indice",
+            question: "¿Hay un camino más corto?",
+            steps: [
+              { say: "Dividimos el precio final entre el inicial.", tex: String.raw`907{,}50 : 750 = 1{,}21` },
+              { say: "Restamos 1: nos queda 0,21, un 21 % de subida." },
+            ],
+            result: { say: "El índice de variación es 1,21." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-fracciones-premio",
+    setId: "e3e-fracciones",
+    index: 6,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra3-pre-total",
+            question: "¿Por qué multiplicamos 6 por 25?",
+            steps: [
+              { say: "Juntamos lo de los seis amigos: es la parte del premio que conocemos." },
+            ],
+            result: { say: "Los 3/7 del premio son 150 €." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra3-pre-septimo",
+            question: "¿Por qué dividimos entre 3?",
+            steps: [
+              { say: "Vemos que 150 € son 3 séptimos: dividimos entre 3 para tener un séptimo." },
+              { say: "Multiplicamos por 7 para tener el premio entero." },
+            ],
+            result: { say: "Del trozo al total: entre el numerador y por el denominador." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra3-pre-ong",
+            question: "¿Se puede calcular directamente lo de la ONG?",
+            steps: [
+              { say: "Calculamos la fracción que donan: 1 − 3/7 = 4/7." },
+              { say: "Multiplicamos 4 séptimos de 50: 4 · 50 = 200." },
+            ],
+            result: { say: "Sale lo mismo: 200 €." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-fracciones-deposito",
+    setId: "e3e-fracciones",
+    index: 7,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra3-dep-falta",
+            question: "¿Por qué restamos de 1?",
+            steps: [
+              { say: "Tomamos el depósito lleno como 1 y le quitamos lo que ya tiene." },
+            ],
+            result: { say: "Falta 2/7 del depósito." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra3-dep-cual",
+            question: "¿Por qué los 400 L son los 2/7 y no los 5/7?",
+            steps: [
+              { say: "Leemos el enunciado: los 400 L son lo que falta, no lo que hay." },
+            ],
+            result: { say: "Lo que falta es 2/7: esos son los 400 L." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra3-dep-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos 5/7 de 1 400: 1 000 litros." },
+              { say: "Sumamos los 400 que faltan: 1 400." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-fracciones-cuenta",
+    setId: "e3e-fracciones",
+    index: 10,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra3-cue-queda",
+            question: "¿Por qué pensamos en lo que queda?",
+            steps: [
+              { say: "Conocemos lo que queda al final, así que seguimos la pista a lo que queda en cada paso." },
+            ],
+            result: { say: "Tras la primera retirada queda 5/8." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra3-cue-de",
+            question: "¿Por qué se multiplica?",
+            steps: [
+              { say: "Calculamos una fracción de otra fracción: «3/10 de 5/8»." },
+              { say: "El «de» entre fracciones lo traducimos por una multiplicación." },
+            ],
+            result: { say: "Queda 3/16 del dinero inicial." },
+          },
+          {
+            id: "fra3-cue-no-resta",
+            question: "¿Por qué no resto 3/8 + 7/10?",
+            steps: [
+              { say: "Comprobamos que 7/10 es de lo que quedaba, no del total: no podemos sumarlas." },
+            ],
+            result: { say: "Solo se suman fracciones del mismo todo." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra3-cue-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Retiramos 3/8 de 9 600: 3 600. Nos quedan 6 000." },
+              { say: "Retiramos 7/10 de 6 000: 4 200. Nos quedan 1 800." },
+            ],
+            result: { say: "Coincide con el saldo actual." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-fracciones-congreso",
+    setId: "e3e-fracciones",
+    index: 11,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra3-con-30",
+            question: "¿Por qué el 30 %?",
+            steps: [
+              { say: "Repartimos a todos en europeos y no europeos: entre los dos suman el 100 %." },
+            ],
+            result: { say: "Los 90 no europeos son el 30 %." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra3-con-inverso",
+            question: "¿Por qué dividimos entre 0,30?",
+            steps: [
+              { say: "Planteamos: el 30 % del total son 90, o sea, 0,30 · x = 90." },
+              { say: "Despejamos x dividiendo entre 0,30." },
+            ],
+            result: { say: "Asisten 300 personas." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra3-con-de-cuales",
+            question: "¿La quinta parte de quién?",
+            steps: [
+              { say: "Leemos «de estos últimos»: las fracciones se aplican a los 90 no europeos, no al total." },
+            ],
+            result: { say: "Asiáticos 90 : 5 y africanos 90 : 3." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "fra3-con-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos todos: 210 + 18 + 30 + 42 = 300." },
+            ],
+            result: { say: "Coincide con el total." },
           },
         ],
       },

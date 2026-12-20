@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -63,7 +63,7 @@ export default function E23PotenciasFracciones() {
             y0 = 40;
           return (
             <>
-              <PageHeading eyebrow="Explicar · un cuadrado dentro de otro">Potencia de una fracción</PageHeading>
+              <PageHeading eyebrow="Explicar; un cuadrado dentro de otro">Potencia de una fracción</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -110,7 +110,7 @@ export default function E23PotenciasFracciones() {
           });
           return (
             <>
-              <PageHeading eyebrow="Explicar · juntar antes de elevar">Juntar antes de elevar</PageHeading>
+              <PageHeading eyebrow="Explicar; juntar antes de elevar">Juntar antes de elevar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\left(\dfrac{2}{3}\right)^3 \cdot \left(\dfrac{3}{2}\right)^3" />
@@ -157,7 +157,7 @@ export default function E23PotenciasFracciones() {
           const halves = [1, 2, 3, 4, 5];
           return (
             <>
-              <PageHeading eyebrow="Explicar · reglas de exponentes">Misma base</PageHeading>
+              <PageHeading eyebrow="Explicar; reglas de exponentes">Misma base</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -199,15 +199,13 @@ export default function E23PotenciasFracciones() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: (3/4)²</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: (3/4)²</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra la esquina para dibujar (3/4)² dentro del cuadrado unidad.</p>
                 <p className="nb-caption">El cuadrado unidad está partido en 12 × 12 casillas.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

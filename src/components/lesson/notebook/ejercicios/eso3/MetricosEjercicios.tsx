@@ -3,6 +3,7 @@
 import { C } from "../../kit";
 import { useTween } from "../../tween";
 import { ExerciseNotebook, Show, type ExerciseFigure, type ExerciseSpec } from "../ExerciseSheet";
+import { Ejes } from "../ejes";
 
 /** 3.º ESO · 09 Problemas métricos en el plano: ejercicios resueltos en pizarra. */
 const EXERCISES: ExerciseSpec[] = [
@@ -34,6 +35,30 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`h \approx 8{,}66\ \text{cm} \qquad A \approx 43{,}30\ \text{cm}^2`,
   },
   {
+    title: "Del lado y la diagonal al área",
+    level: "basico",
+    lesson: 2,
+    statement: "La diagonal de un rectángulo mide 29 cm y uno de sus lados, 20 cm. Calcula su perímetro y su área.",
+    steps: [
+      { tex: String.raw`b = \sqrt{29^2 - 20^2} = \sqrt{841 - 400} = \sqrt{441} = 21`, say: "La diagonal es la hipotenusa: despejamos el otro lado con Pitágoras." },
+      { tex: String.raw`P = 2 \cdot 20 + 2 \cdot 21 = 82 \text{ cm}`, say: "Sumamos los cuatro lados." },
+      { tex: String.raw`A = 20 \cdot 21 = 420 \text{ cm}^2`, say: "Multiplicamos base por altura." },
+    ],
+    answer: "Perímetro 82 cm y área 420 cm²",
+  },
+  {
+    title: "¿Rectángulo, acutángulo u obtusángulo?",
+    level: "basico",
+    lesson: 2,
+    statement: "Clasifica según sus ángulos los triángulos de lados: a) 12, 14 y 19 m; b) 9, 40 y 41 m; c) 10, 12 y 15 m.",
+    steps: [
+      { tex: String.raw`\text{a) } 12^2 + 14^2 = 340 < 19^2 = 361`, say: "Comparamos el cuadrado del lado mayor con la suma de los otros dos: si es mayor, el triángulo es obtusángulo." },
+      { tex: String.raw`\text{b) } 9^2 + 40^2 = 1\,681 = 41^2`, say: "Si coinciden, se cumple Pitágoras: es rectángulo." },
+      { tex: String.raw`\text{c) } 10^2 + 12^2 = 244 > 15^2 = 225`, say: "Si el lado mayor al cuadrado es menor, es acutángulo." },
+    ],
+    answer: "a) obtusángulo; b) rectángulo; c) acutángulo",
+  },
+  {
     title: "¿Está en la mediatriz?",
     level: "medio",
     lesson: 3,
@@ -57,6 +82,30 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`A = \frac{(12 + 6) \cdot 4}{2} = 36`, say: "Calculamos el área: media de las bases por la altura." },
     ],
     answer: "El área es 36 cm²",
+  },
+  {
+    title: "Área del hexágono regular",
+    level: "medio",
+    lesson: 7,
+    statement: "Calcula la apotema y el área de un hexágono regular de 8 cm de lado.",
+    steps: [
+      { tex: String.raw`r = l = 8 \text{ cm}`, say: "En el hexágono regular, el radio mide lo mismo que el lado: está formado por seis triángulos equiláteros." },
+      { tex: String.raw`a = \sqrt{8^2 - 4^2} = \sqrt{48} \approx 6{,}93 \text{ cm}`, say: "La apotema, el radio y medio lado forman un triángulo rectángulo." },
+      { tex: String.raw`A = \frac{P \cdot a}{2} = \frac{48 \cdot 6{,}93}{2} \approx 166{,}3 \text{ cm}^2`, say: "Multiplicamos perímetro por apotema y dividimos entre 2." },
+    ],
+    answer: "Apotema de unos 6,93 cm y área de unos 166,3 cm²",
+  },
+  {
+    title: "La suma de distancias es 20",
+    level: "medio",
+    lesson: 4,
+    statement: "¿Cuál es el lugar geométrico de los puntos cuya suma de distancias a dos puntos fijos es 20 cm? Si los dos puntos están a 12 cm uno del otro, ¿cuánto miden sus ejes?",
+    steps: [
+      { say: "Reconocemos la definición de elipse: la suma de distancias a los focos es constante." },
+      { tex: String.raw`2a = 20 \;\Rightarrow\; a = 10 \qquad 2c = 12 \;\Rightarrow\; c = 6`, say: "La suma es el eje mayor; la distancia entre los focos es la distancia focal." },
+      { tex: String.raw`b = \sqrt{a^2 - c^2} = \sqrt{100 - 36} = 8`, say: "Desde un extremo del eje menor, cada foco está a a = 10: sale un triángulo rectángulo." },
+    ],
+    answer: "Una elipse de focos esos dos puntos; eje mayor 20 cm y eje menor 16 cm",
   },
   {
     title: "Corona circular",
@@ -83,6 +132,33 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Área 6π cm² y arco 2π cm",
     answerTex: String.raw`A = 6\pi \approx 18{,}85\ \text{cm}^2 \qquad L = 2\pi \approx 6{,}28\ \text{cm}`,
+  },
+  {
+    title: "Herón y los catetos",
+    level: "reto",
+    lesson: 6,
+    statement: "Comprueba que el triángulo de lados 15, 20 y 25 cm es rectángulo y calcula su área de dos formas: con los catetos y con la fórmula de Herón.",
+    steps: [
+      { tex: String.raw`15^2 + 20^2 = 225 + 400 = 625 = 25^2`, say: "Comprobamos Pitágoras: sí es rectángulo." },
+      { tex: String.raw`A = \frac{15 \cdot 20}{2} = 150 \text{ cm}^2`, say: "Los catetos hacen de base y altura." },
+      { tex: String.raw`s = \frac{15 + 20 + 25}{2} = 30`, say: "Para Herón calculamos el semiperímetro." },
+      { tex: String.raw`A = \sqrt{30 \cdot 15 \cdot 10 \cdot 5} = \sqrt{22\,500} = 150 \text{ cm}^2`, say: "Multiplicamos el semiperímetro por lo que le falta a cada lado para llegar a él, y hacemos la raíz." },
+    ],
+    answer: "Es rectángulo; su área es 150 cm² por los dos caminos",
+  },
+  {
+    title: "El rombo dentro de la elipse",
+    level: "reto",
+    lesson: 9,
+    statement: "Un rombo tiene sus vértices en los extremos de los ejes de una elipse. Sus diagonales miden 20 cm y 12 cm. Halla el área de la parte de la elipse que queda fuera del rombo.",
+    datos: true,
+    steps: [
+      { tex: String.raw`a = 10 \qquad b = 6`, say: "Las diagonales son los ejes de la elipse: los semiejes son sus mitades." },
+      { tex: String.raw`A_{\text{elipse}} = \pi \cdot a \cdot b = 60\pi \approx 188{,}50 \text{ cm}^2`, say: "Calculamos el área de la elipse: pi por los dos semiejes.", fig: { from: 1 } },
+      { tex: String.raw`A_{\text{rombo}} = \frac{20 \cdot 12}{2} = 120 \text{ cm}^2`, say: "Calculamos el área del rombo: diagonal por diagonal entre 2.", fig: { from: 2 } },
+      { tex: String.raw`188{,}50 - 120 = 68{,}50 \text{ cm}^2`, say: "Restamos: lo que queda es la zona entre las dos figuras.", fig: { from: 3 } },
+    ],
+    answer: "Unos 68,50 cm²",
   },
 ];
 
@@ -263,7 +339,65 @@ function Sector({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Diagonal, Equilatero, Mediatriz, Trapecio, Corona, Sector];
+function RomboElipse({ beat }: { beat: number }) {
+  const e = useTween(beat >= 2 ? 1 : 0, beat, 900);
+  const r = useTween(beat >= 3 ? 1 : 0, beat, 900);
+  return (
+    <Ejes x0={-12} x1={12} y0={-8} y1={8} label="Rombo inscrito en la elipse" sx={2} sy={2} step={2}>
+      {(a) => (
+        <>
+          <ellipse
+            cx={a.X(0)}
+            cy={a.Y(0)}
+            rx={a.X(10) - a.X(0)}
+            ry={a.Y(0) - a.Y(6)}
+            fill={C.curve}
+            fillOpacity={0.12 + 0.18 * e}
+            stroke={C.curve}
+            strokeWidth={2.6}
+          />
+          <polygon
+            points={[
+              [10, 0],
+              [0, 6],
+              [-10, 0],
+              [0, -6],
+            ]
+              .map(([x, y]) => `${a.X(x)},${a.Y(y)}`)
+              .join(" ")}
+            fill="#fffef7"
+            fillOpacity={0.4 + 0.6 * r}
+            stroke={C.secant}
+            strokeWidth={2.6}
+          />
+          <Show at={1} beat={beat}>
+            <text x={a.X(5)} y={a.Y(0) - 6} textAnchor="middle" fontSize={14} fill={C.tangent}>
+              a = 10
+            </text>
+            <text x={a.X(0) + 6} y={a.Y(3)} fontSize={14} fill={C.tangent}>
+              b = 6
+            </text>
+          </Show>
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+const FIGURES: (ExerciseFigure | null)[] = [
+  Diagonal,
+  Equilatero,
+  null,
+  null,
+  Mediatriz,
+  Trapecio,
+  null,
+  null,
+  Corona,
+  Sector,
+  null,
+  RomboElipse,
+];
 
 export default function MetricosEjercicios() {
   return (

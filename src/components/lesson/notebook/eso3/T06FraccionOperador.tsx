@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -142,7 +142,7 @@ export default function T06FraccionOperador() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · operador sobre una cantidad">Fracción de una cantidad</PageHeading>
+              <PageHeading eyebrow="Explicar; operador sobre una cantidad">Fracción de una cantidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -200,7 +200,7 @@ export default function T06FraccionOperador() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · problema inverso">Hallar el total conocida la parte</PageHeading>
+              <PageHeading eyebrow="Explicar; problema inverso">Hallar el total conocida la parte</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -276,7 +276,7 @@ export default function T06FraccionOperador() {
           const gy = 68;
           return (
             <>
-              <PageHeading eyebrow="Explicar · sobre lo que queda">Fracción de otra fracción</PageHeading>
+              <PageHeading eyebrow="Explicar; sobre lo que queda">Fracción de otra fracción</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -351,7 +351,7 @@ export default function T06FraccionOperador() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Etapa ciclista en dos tramos</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Etapa ciclista en dos tramos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -364,9 +364,7 @@ export default function T06FraccionOperador() {
                   Marcado: M = {es(state.morning)} km · T = {es(state.total)} km (pasos de 10 km).
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

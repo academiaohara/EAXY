@@ -1,36 +1,37 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { decimalNumber } from "../format";
 
+import { hsub } from "../svg-sub";
 /** Física y Química 2.º ESO · 03 Sustancias puras y mezclas · 5. Mezclas en la vida cotidiana y la industria. */
 
-/** Reto: una barra de 24 partes; se pinta de oro hasta tener oro de 18 quilates. */
+/** Cada pieza representa la misma masa, independientemente del metal. */
 export const PARTS = 24;
-const BX = 40;
-const BW = 400;
-const part = BW / PARTS;
-
-type State = { gold: number; checked: boolean };
-const INITIAL: State = { gold: 12, checked: false };
+const tray = (gold: number) => Array.from({ length: PARTS }, (_, i) => i < gold);
+type State = { pieces: boolean[]; checked: boolean };
+const INITIAL: State = { pieces: tray(12), checked: false };
 const validate = (raw: unknown): State => {
-  const s = (raw ?? {}) as Partial<State>;
-  const g = typeof s.gold === "number" && Number.isInteger(s.gold) && s.gold >= 0 && s.gold <= PARTS ? s.gold : 12;
-  return { gold: g, checked: s.checked === true };
+  const s = (raw ?? {}) as Partial<State> & { gold?: number };
+  const old = typeof s.gold === "number" && Number.isInteger(s.gold) && s.gold >= 0 && s.gold <= PARTS ? s.gold : 12;
+  const pieces = Array.isArray(s.pieces) && s.pieces.length === PARTS && s.pieces.every((p) => typeof p === "boolean")
+    ? s.pieces : tray(old);
+  return { pieces, checked: s.checked === true };
 };
 
 export function checkKarat(gold: number) {
   if (gold === 18) return { ok: true, message: "Conseguido: 18 partes de 24 son oro, un 75 %. Las otras 6 son cobre y plata, que lo endurecen." };
-  return { ok: false, message: `Has pintado ${gold} partes de oro de 24: eso es oro de ${gold} quilates, no de 18.` };
+  return { ok: false, message: `Has preparado ${gold} partes de oro de 24: eso es oro de ${gold} quilates, no de 18.` };
 }
 
 export default function L15MezclasCotidianas() {
   const [state, setState] = useNotebookState("fq2-15", INITIAL, validate);
-  const result = state.checked ? checkKarat(state.gold) : null;
+  const gold = state.pieces.filter(Boolean).length;
+  const result = state.checked ? checkKarat(gold) : null;
 
   const pages: NotebookPage[] = [
     {
@@ -61,23 +62,23 @@ export default function L15MezclasCotidianas() {
       title: "Oro de 18 quilates",
       done: result?.ok === true,
       tutor: {
-        say: ["El oro se mide en quilates: partes de oro de cada 24. Pinta una barra de oro de 18 quilates."],
+        say: ["El oro se mide en quilates: partes de oro de cada 24. Prepara una aleación de 18 quilates."],
         doubts: [{ id: "pista", label: "Dame una pista", message: "18 quilates: 18 de las 24 partes de la barra son oro." }],
       },
     },
   ];
 
   return (
-    <Notebook lessonId="fq2-15" title="Mezclas en la vida cotidiana y la industria" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-15" title="Mezclas en la vida cotidiana y la industria" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · una mezcla de gases">El aire</PageHeading>
+              <PageHeading eyebrow="Explicar; una mezcla de gases">El aire</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
-                    <p>El aire tiene un 78 % de nitrógeno y un 21 % de oxígeno. El 1 % restante es argón, dióxido de carbono y vapor de agua.</p>
+                    <p>En el aire seco hay aproximadamente un 78 % de nitrógeno y un 21 % de oxígeno. El resto es sobre todo argón, junto con dióxido de carbono y otros gases.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
                     <p>En 200 L de aire hay:</p>
@@ -85,16 +86,16 @@ export default function L15MezclasCotidianas() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Composición del aire en una barra de cien cuadros">
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Composición del aire en una cuadrícula de cien cuadros">
                     {Array.from({ length: 100 }, (_, i) => {
                       const color = i < 78 ? C.curve : i < 99 ? C.derivative : C.muted;
                       return <rect key={i} x={90 + (i % 10) * 30} y={30 + Math.floor(i / 10) * 26} width={28} height={24} fill={`${color}${beat >= 1 && i >= 78 && i < 99 ? "cc" : "55"}`} />;
                     })}
                     <text x={60} y={140} textAnchor="end" fontSize={13} fill={C.curve}>
-                      N₂
+                      {hsub("N₂")}
                     </text>
                     <text x={60} y={250} textAnchor="end" fontSize={13} fill={C.derivative}>
-                      O₂
+                      {hsub("O₂")}
                     </text>
                   </svg>
                 </div>
@@ -104,7 +105,7 @@ export default function L15MezclasCotidianas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · mezclas de metales">Las aleaciones</PageHeading>
+              <PageHeading eyebrow="Explicar; mezclas de metales">Las aleaciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -140,7 +141,7 @@ export default function L15MezclasCotidianas() {
           const steps = ["captación", "decantación", "filtración", "desinfección", "depósito"];
           return (
             <>
-              <PageHeading eyebrow="Explicar · separar a gran escala">Agua potable y reciclaje</PageHeading>
+              <PageHeading eyebrow="Explicar; separar a gran escala">Agua potable y reciclaje</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -155,11 +156,20 @@ export default function L15MezclasCotidianas() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Etapas de una potabilizadora">
                     {steps.map((t, i) => (
                       <g key={t}>
-                        <rect x={30 + i * 88} y={130} width={76} height={50} rx={8} fill={`${C.curve}${beat >= 0 ? "22" : "11"}`} stroke={C.curve} />
-                        <text x={68 + i * 88} y={160} textAnchor="middle" fontSize={11} fill={C.curve}>
+                        <g transform={`translate(${68 + i * 88} 120)`} stroke={C.ink} strokeWidth={1.8} fill="none" strokeLinejoin="round">
+                          <path d="M-29 -32 V30 H29 V-32" />
+                          <path d="M-28 -15 H28 V29 H-28 Z" fill={`${C.curve}33`} stroke="none" />
+                          {i < 2 && Array.from({ length: 10 }, (_, j) => (
+                            <circle key={j} cx={-22 + j % 5 * 11} cy={i ? 20 + j % 3 * 3 : -10 + (j * 17) % 35} r={2.2} stroke="none" fill={C.secant} />
+                          ))}
+                          {i === 2 && <path d="M-28 -4 H28 V8 H-28 Z M-27 2 H27" fill={`${C.muted}44`} strokeDasharray="3 2" />}
+                          {i === 3 && <path d="M0 -46 Q-15 -28 0 -26 Q15 -28 0 -46 Z M-6 4 H6 M0 -2 V10" fill={C.tangent} stroke={C.tangent} />}
+                          {i === 4 && <path d="M-32 -32 L0 -45 L32 -32 Z M29 10 H36 V20" fill="#fffef7" />}
+                        </g>
+                        <text x={68 + i * 88} y={179} textAnchor="middle" fontSize={13} fill={C.curve}>
                           {t}
                         </text>
-                        {i < steps.length - 1 && <path d={`M${106 + i * 88},155 h12 m-5,-4 l5,4 l-5,4`} stroke={C.muted} fill="none" />}
+                        {i < steps.length - 1 && <path d={`M${100 + i * 88},120 h24 m-5,-4 l5,4 l-5,4`} stroke={C.muted} fill="none" />}
                       </g>
                     ))}
                   </svg>
@@ -171,43 +181,35 @@ export default function L15MezclasCotidianas() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Oro de 18 quilates</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Oro de 18 quilates</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">La barra tiene 24 partes. Pinta de oro las que hacen falta para tener oro de 18 quilates.</p>
-                <p className="nb-caption">Arrastra el punto morado: el oro avanza parte a parte.</p>
-                <Formula tex={`\\dfrac{${state.gold}}{24} \\cdot 100 ${(state.gold * 100) % 24 === 0 ? "=" : "\\approx"} ${decimalNumber((state.gold / 24) * 100, 1).tex}\\,\\%`} />
+                <p className="nb-lead">Una joyería necesita oro de 18 quilates. Prepara la mezcla con 24 porciones de la misma masa.</p>
+                <p className="nb-caption">Pulsa cada pieza para intercambiar oro y otros metales. Cada quilate representa una parte de oro de las 24.</p>
+                <Formula tex={`\\dfrac{${gold}}{24} \\cdot 100 ${(gold * 100) % 24 === 0 ? "=" : "\\approx"} ${decimalNumber((gold / 24) * 100, 1).tex}\\,\\%`} />
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: barra de 24 partes para pintar de oro">
-                  {Array.from({ length: PARTS }, (_, i) => (
-                    <rect key={i} x={BX + i * part} y={130} width={part} height={60} fill={i < state.gold ? (solved ? `${C.tangent}99` : "#e2b23c") : `${C.secant}55`} stroke={C.ink} strokeWidth={0.6} />
-                  ))}
-                  <rect x={BX} y={130} width={BW} height={60} fill="none" stroke={C.ink} strokeWidth={2} />
-                  <text x={BX} y={118} fontSize={13} fill={C.ink}>
-                    {`${state.gold} partes de oro`}
-                  </text>
-                  <text x={BX + BW} y={118} textAnchor="end" fontSize={13} fill={C.secant}>
-                    {`${PARTS - state.gold} de otros metales`}
-                  </text>
-                  <DraggablePoint
-                    x={BX + state.gold * part}
-                    y={220}
-                    label={`Partes de oro: ${state.gold}`}
-                    color={solved ? C.tangent : C.point}
-                    step={part}
-                    onMove={(mx) => {
-                      const g = Math.max(0, Math.min(PARTS, Math.round((mx - BX) / part)));
-                      setState((s) => (s.gold === g ? s : { gold: g, checked: false }));
-                    }}
-                  />
-                </svg>
+                <div data-notebook-interactive>
+                  <div role="group" aria-label="Bandeja de 24 porciones de igual masa"
+                    style={{ display: "grid", gridTemplateColumns: "repeat(6, 1fr)", gap: 5, padding: 10, border: `2px solid ${solved ? C.tangent : C.muted}`, borderRadius: 12 }}>
+                    {state.pieces.map((isGold, i) => (
+                      <button key={i} type="button" aria-pressed={isGold} aria-label={`Oro en la posición ${i + 1}`}
+                        style={{ background: "transparent", cursor: "pointer", border: 0, padding: 1 }}
+                        onClick={() => setState((s) => ({ pieces: s.pieces.map((p, j) => i === j ? !p : p), checked: false }))}>
+                        <svg viewBox="0 0 56 48" style={{ display: "block", width: "100%" }} aria-hidden="true">
+                          <path d="M3 32 L9 10 H47 L53 32 V39 H3 Z" fill={isGold ? "#d29a24" : "#94a3b8"} stroke={C.ink} strokeWidth={1.5} />
+                          <path d="M3 32 L9 10 H47 L53 32 Z" fill={isGold ? "#ffdf78" : "#e2e8f0"} stroke={C.ink} strokeWidth={1.5} />
+                          <text x={28} y={26} textAnchor="middle" fontSize={13} fill={C.ink}>{isGold ? "Au" : "Cu/Ag"}</text>
+                        </svg>
+                      </button>
+                    ))}
+                  </div>
+                  <p className="nb-caption" role="status">Oro (Au) · {gold} partes. Cobre y plata (Cu/Ag) · {PARTS - gold} partes.</p>
+                </div>
               </div>
             </div>
           </>

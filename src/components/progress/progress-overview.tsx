@@ -185,7 +185,7 @@ function CourseProgressCard({ stat }: { stat: CourseStat }) {
             ) : null}
           </h3>
           <p className="text-xs text-ink-muted">
-            {done}/{total} lecciones · {topicsDone}/{topics.length} temas completos
+            {done}/{total} lecciones; {topicsDone}/{topics.length} temas completos
           </p>
         </div>
         <p className="font-brand text-3xl font-medium tabular-nums text-ink">

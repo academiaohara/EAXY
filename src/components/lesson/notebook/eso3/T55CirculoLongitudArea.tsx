@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { Dot } from "../naturales-1eso/geo";
 
+import { hsub } from "../svg-sub";
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
 function sectorStrip(x: number, y: number, rr: number, deg: number, up: boolean) {
@@ -141,7 +142,7 @@ export default function T55CirculoLongitudArea() {
           const rolled = beat >= 1 ? diam * Math.PI : 0;
           return (
             <>
-              <PageHeading eyebrow="Explicar · la razón constante π">Longitud de la circunferencia</PageHeading>
+              <PageHeading eyebrow="Explicar; la razón constante π">Longitud de la circunferencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -232,7 +233,7 @@ export default function T55CirculoLongitudArea() {
           const stepX = 16;
           return (
             <>
-              <PageHeading eyebrow="Explicar · polígono límite de radio r">Área del círculo</PageHeading>
+              <PageHeading eyebrow="Explicar; polígono límite de radio r">Área del círculo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -299,7 +300,7 @@ export default function T55CirculoLongitudArea() {
                     )}
                     {beat >= 2 && (
                       <text x={240} y={282} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.tangent}>
-                        A = π · 5² = 25π ≈ 78,54 cm²
+                        {hsub("A = π · 5² = 25π ≈ 78,54 cm²")}
                       </text>
                     )}
                   </svg>
@@ -312,7 +313,7 @@ export default function T55CirculoLongitudArea() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuidado con d y con k²">Diámetro y escala cuadrática</PageHeading>
+              <PageHeading eyebrow="Explicar; cuidado con d y con k²">Diámetro y escala cuadrática</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -339,7 +340,7 @@ export default function T55CirculoLongitudArea() {
                       r
                     </text>
                     <text x={116} y={214} textAnchor="middle" fontSize={14} fill={C.curve}>
-                      L₁ · A₁
+                      {hsub("L₁ · A₁")}
                     </text>
 
                     {/* Círculo radio 2r */}
@@ -349,7 +350,7 @@ export default function T55CirculoLongitudArea() {
                       2r
                     </text>
                     <text x={326} y={248} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                      2 · L₁ y 4 · A₁
+                      {hsub("2 · L₁ y 4 · A₁")}
                     </text>
                     {beat >= 1 && (
                       <text x={240} y={42} textAnchor="middle" fontSize={13} fill={INK.red}>
@@ -377,7 +378,7 @@ export default function T55CirculoLongitudArea() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Doble longitud y razón de áreas</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Doble longitud y razón de áreas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -388,9 +389,7 @@ export default function T55CirculoLongitudArea() {
                   Actual: r₂ = {es(r)} cm (diámetro {es(2 * r)} cm) · razón marcada = {es(ratio)}×
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -407,10 +406,10 @@ export default function T55CirculoLongitudArea() {
                     <line x1={CX1} y1={CY_RING} x2={CX1 + 3 * U} y2={CY_RING} stroke={C.curve} strokeWidth={2} />
                     <Dot x={CX1} y={CY_RING} color={C.curve} />
                     <text x={CX1} y={34} textAnchor="middle" fontSize={13} fill={C.curve}>
-                      r₁ = 3 cm
+                      {hsub("r₁ = 3 cm")}
                     </text>
                     <text x={CX1} y={206} textAnchor="middle" fontSize={12} fill={C.muted}>
-                      L₁ = 6π · A₁ = 9π
+                      {hsub("L₁ = 6π · A₁ = 9π")}
                     </text>
 
                     {/* Círculo ajustable r2 */}
@@ -418,12 +417,12 @@ export default function T55CirculoLongitudArea() {
                     <line x1={CX2} y1={CY_RING} x2={CX2 + rPx} y2={CY_RING} stroke={color} strokeWidth={2} />
                     <Dot x={CX2} y={CY_RING} color={color} />
                     <text x={CX2 + rPx / 2} y={CY_RING - 10} textAnchor="middle" fontSize={13} fontWeight={600} fill={color}>
-                      r₂ = {es(r)} cm
+                      {hsub("r₂ = ")}{es(r)} cm
                     </text>
 
                     {/* Barra inferior de razón de áreas (1× .. 6×) */}
                     <text x={BAR_LEFT} y={BAR_Y - 18} fontSize={13} fill={C.ink}>
-                      ¿Cuántas veces es mayor A₂ que A₁?
+                      {hsub("¿Cuántas veces es mayor A₂ que A₁?")}
                     </text>
                     <line x1={BAR_LEFT} y1={BAR_Y} x2={BAR_RIGHT} y2={BAR_Y} stroke={C.muted} strokeWidth={2} />
                     {[1, 2, 3, 4, 5, 6].map((k) => (

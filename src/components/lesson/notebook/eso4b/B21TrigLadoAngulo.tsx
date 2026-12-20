@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -99,7 +99,7 @@ export default function B21TrigLadoAngulo() {
         if (page === 0 || page === 1)
           return (
             <>
-              <PageHeading eyebrow={page === 0 ? "Explicar · el cateto opuesto" : "Explicar · completar el triángulo"}>
+              <PageHeading eyebrow={page === 0 ? "Explicar; el cateto opuesto" : "Explicar; completar el triángulo"}>
                 {page === 0 ? "Hipotenusa y un ángulo" : "Los demás elementos"}
               </PageHeading>
               <div className="nb-columns">
@@ -148,7 +148,7 @@ export default function B21TrigLadoAngulo() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · otro caso">Cateto y un ángulo</PageHeading>
+              <PageHeading eyebrow="Explicar; otro caso">Cateto y un ángulo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un cateto mide 12 y el ángulo opuesto a él, 35°.</p>
@@ -188,16 +188,14 @@ export default function B21TrigLadoAngulo() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Cometa a 18 m</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Cometa a 18 m</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   El hilo sigue midiendo 36 m. Mueve la <strong>cometa</strong> hasta que esté a <strong>18 m</strong> de altura sobre la mano.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -86,7 +86,7 @@ export default function A90AnaliticaModulo() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · módulo">El tamaño de un vector</PageHeading>
+              <PageHeading eyebrow="Explicar; módulo">El tamaño de un vector</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -120,7 +120,7 @@ export default function A90AnaliticaModulo() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · raíces">Raíces que no son exactas</PageHeading>
+              <PageHeading eyebrow="Explicar; raíces">Raíces que no son exactas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">No todos los vectores de coordenadas enteras miden un número entero.</p>
@@ -159,7 +159,7 @@ export default function A90AnaliticaModulo() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · los tres rasgos">Dirección y sentido</PageHeading>
+              <PageHeading eyebrow="Explicar; los tres rasgos">Dirección y sentido</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Además del módulo, un vector tiene dirección y sentido.</p>
@@ -206,16 +206,14 @@ export default function A90AnaliticaModulo() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Módulo 5 inclinado</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Módulo 5 inclinado</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra B para que el vector AB tenga <strong>módulo 5</strong> y no sea ni horizontal ni vertical.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

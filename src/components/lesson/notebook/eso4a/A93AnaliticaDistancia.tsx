@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -83,7 +83,7 @@ export default function A93AnaliticaDistancia() {
           const B: V = [1, 6];
           return (
             <>
-              <PageHeading eyebrow="Explicar · distancia">El módulo del vector AB</PageHeading>
+              <PageHeading eyebrow="Explicar; distancia">El módulo del vector AB</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Distancia entre A(−2, 2) y B(1, 6):</p>
@@ -119,7 +119,7 @@ export default function A93AnaliticaDistancia() {
           const B: V = [8, 5];
           return (
             <>
-              <PageHeading eyebrow="Explicar · casos sencillos">Misma ordenada o misma abscisa</PageHeading>
+              <PageHeading eyebrow="Explicar; casos sencillos">Misma ordenada o misma abscisa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">A(−2, 5) y B(8, 5) están a la misma altura.</p>
@@ -163,7 +163,7 @@ export default function A93AnaliticaDistancia() {
           const B: V = [2, 6];
           return (
             <>
-              <PageHeading eyebrow="Explicar · raíces">Distancias que no son exactas</PageHeading>
+              <PageHeading eyebrow="Explicar; raíces">Distancias que no son exactas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Distancia entre A(−1, 0) y B(2, 6):</p>
@@ -199,16 +199,14 @@ export default function A93AnaliticaDistancia() {
         const P: V = [state.px, 0];
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">A 5 de A sobre el eje X</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">A 5 de A sobre el eje X</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra P por el <strong>eje X</strong> hasta que esté a <strong>distancia 5</strong> de A(2, 4).
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

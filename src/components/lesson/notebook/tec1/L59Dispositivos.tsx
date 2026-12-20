@@ -1,13 +1,13 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Card } from "./piezas";
 import { raise } from "./L48Variables";
+import { Badge, CadBackdrop, ForceArrow, IsoBlock, TPAL, TecDefs, ToggleChip, q, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 09 Digitalización del entorno personal · 1. Hardware y software. */
 
@@ -35,14 +35,255 @@ export function checkLayers(order: readonly number[]) {
 const onKey = (fn: () => void) => (e: KeyboardEvent) => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
+    e.stopPropagation();
     fn();
   }
 };
 
-export default function L59Dispositivos() {
-  const [state, setState] = useNotebookState("tec1-59", INITIAL, validate);
+function L59Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const [powerOff, setPowerOff] = useState(true);
+
+  if (page === 0) {
+    const hw = ["procesador", "memoria RAM", "pantalla", "teclado"];
+    const sw = ["sistema operativo", "navegador", "un juego", "un documento"];
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; lo que se toca y lo que no">Hardware y software</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Hardware: las piezas físicas. Procesador, memoria, disco, pantalla, teclado, batería.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Software: los programas y los datos. Sistema operativo, aplicaciones, documentos. Le dicen al hardware qué hacer.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Ejemplos de hardware y de software">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="PARTES FÍSICAS VS PROGRAMAS" />
+
+              <rect x={22} y={44} width={208} height={248} rx={8} fill="#ffffff" stroke={TPAL.warn} strokeWidth={1.3} />
+              <Badge x={126} y={66} text="hardware (físico)" tone="warn" w={146} />
+              {hw.map((t, k) => (
+                <g key={t}>
+                  <IsoBlock x={42} y={88 + k * 50} w={164} h={34} dx={4} dy={-3} frontFill={`url(#${id}-steel)`} topFill={TPAL.steelLight} sideFill={TPAL.steelDark} stroke={TPAL.steelStroke} />
+                  <text x={124} y={109 + k * 50} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={TPAL.ink}>
+                    {t}
+                  </text>
+                </g>
+              ))}
+
+              {beat >= 1 && (
+                <g>
+                  <rect x={248} y={44} width={210} height={248} rx={8} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+                  <Badge x={353} y={66} text="software (programas)" tone="blue" w={156} />
+                  {sw.map((t, k) => (
+                    <g key={t}>
+                      <rect x={268} y={88 + k * 50} width={170} height={36} rx={6} fill={TPAL.blueprintSoft} stroke={TPAL.blueprint} strokeWidth={1.3} strokeDasharray="5 3" />
+                      <text x={353} y={110 + k * 50} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={TPAL.blueprintDark}>
+                        {t}
+                      </text>
+                    </g>
+                  ))}
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const blackOut = beat >= 1 && powerOff;
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; temporal y permanente">Memoria RAM y disco</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>La RAM es rápida y guarda lo que se está usando: el trabajo que escribes, las pestañas abiertas.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Al apagar, la RAM se borra. Lo que no se ha guardado en el disco se pierde.</p>
+              <Note tone="blue">Guardar es copiar de la RAM al disco.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="La RAM se borra al apagar; el disco conserva los archivos">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="RAM VOLÁTIL VS DISCO PERMANENTE" />
+
+              {beat >= 1 && (
+                <ToggleChip
+                  x={276}
+                  y={16}
+                  w={184}
+                  h={22}
+                  label={powerOff ? "Corriente: apagado" : "Corriente: encendido"}
+                  ariaLabel="Simular corte de corriente en RAM y disco"
+                  active={powerOff}
+                  color={TPAL.warn}
+                  onClick={() => setPowerOff((v) => !v)}
+                />
+              )}
+
+              <rect x={22} y={46} width={436} height={246} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+
+              {/* Módulo RAM */}
+              <IsoBlock
+                x={44}
+                y={88}
+                w={148}
+                h={74}
+                dx={6}
+                dy={-5}
+                frontFill={blackOut ? TPAL.warnSoft : TPAL.blueprintSoft}
+                topFill="#eff6ff"
+                sideFill="#cbd5e1"
+                stroke={blackOut ? TPAL.warn : TPAL.blueprint}
+              />
+              <text x={118} y={118} textAnchor="middle" fontSize={14} fontWeight={700} fill={blackOut ? TPAL.warn : TPAL.blueprintDark}>
+                RAM
+              </text>
+              <text x={118} y={142} textAnchor="middle" fontSize={11} fontWeight={600} fill={blackOut ? TPAL.warn : TPAL.ink}>
+                {blackOut ? "apagado: vacía" : beat >= 1 ? "RAM: trabajo activo" : "trabajo sin guardar"}
+              </text>
+
+              {/* Flecha guardar */}
+              <ForceArrow x1={202} y1={126} x2={278} y2={126} color={TPAL.ok} width={2.6} label="guardar" />
+
+              {/* Disco permanente */}
+              <IsoBlock
+                x={288}
+                y={88}
+                w={148}
+                h={74}
+                dx={6}
+                dy={-5}
+                frontFill={TPAL.okSoft}
+                topFill="#d1fae5"
+                sideFill="#a7f3d0"
+                stroke={TPAL.ok}
+              />
+              <text x={362} y={118} textAnchor="middle" fontSize={14} fontWeight={700} fill={TPAL.ok}>
+                disco
+              </text>
+              <text x={362} y={142} textAnchor="middle" fontSize={11} fontWeight={600} fill={TPAL.ink}>
+                archivos guardados
+              </text>
+
+              {beat >= 1 && (
+                <Badge
+                  x={240}
+                  y={236}
+                  text={blackOut ? "se va la luz: lo que solo estaba en la RAM se pierde" : "con corriente: RAM y disco conservan los datos"}
+                  tone={blackOut ? "warn" : "ok"}
+                  w={356}
+                />
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkLayers(state.order) : null;
   const solved = result?.ok === true;
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ordena las capas</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Coloca las tres capas de un dispositivo entre el usuario, arriba, y la mesa, abajo.</p>
+          <p className="nb-caption">Pulsa una capa para subirla un puesto; la de arriba pasa abajo.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: capas de un dispositivo digital">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="ARQUITECTURA POR CAPAS" />
+
+            <circle cx={240} cy={46} r={11} fill={TPAL.blueprintSoft} stroke={TPAL.ink} strokeWidth={1.8} />
+            <path d="M222,74 q18,-22 36,0" fill="none" stroke={TPAL.ink} strokeWidth={1.8} />
+            <Badge x={304} y={54} text="usuario" tone="neutral" w={72} />
+
+            {state.order.map((layer, k) => {
+              const l = LAYERS[layer];
+              const color = solved ? TPAL.ok : l.kind === "hardware" ? TPAL.warn : TPAL.blueprint;
+              const y = 84 + k * 66;
+              const press = () => setState((s) => ({ order: raise(s.order, k), checked: false }));
+              return (
+                <g
+                  key={l.name}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`capa ${k + 1}: ${l.name}`}
+                  data-notebook-interactive="true"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    press();
+                  }}
+                  onKeyDown={onKey(press)}
+                  style={{ cursor: "pointer" }}
+                >
+                  <IsoBlock
+                    x={94}
+                    y={y}
+                    w={292}
+                    h={52}
+                    dx={6}
+                    dy={-4}
+                    frontFill="#ffffff"
+                    topFill={TPAL.steelLight}
+                    sideFill={TPAL.steelMid}
+                    stroke={color}
+                  />
+                  <rect x={96} y={y + 2} width={288} height={48} rx={4} fill={color} fillOpacity={0.11} pointerEvents="none" />
+                  <text x={240} y={q(y + 23)} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={color} pointerEvents="none">
+                    {l.name}
+                  </text>
+                  <text x={240} y={q(y + 40)} textAnchor="middle" fontSize={10.5} fill={TPAL.muted} pointerEvents="none">
+                    {l.sub}
+                  </text>
+                  <text x={368} y={q(y + 30)} textAnchor="end" fontSize={12} fontWeight={700} fill={color} pointerEvents="none">
+                    ↑
+                  </text>
+                </g>
+              );
+            })}
+
+            <line x1={62} x2={418} y1={288} y2={288} stroke={TPAL.steelStroke} strokeWidth={3.5} />
+            <text x={240} y={302} textAnchor="middle" fontSize={10} fontWeight={600} fill={TPAL.muted}>
+              mesa (soporte físico)
+            </text>
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L59Dispositivos() {
+  const [state, setState] = useNotebookState("tec1-59", INITIAL, validate);
+  const solved = state.checked && checkLayers(state.order).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -72,121 +313,8 @@ export default function L59Dispositivos() {
   ];
 
   return (
-    <Notebook lessonId="tec1-59" title="Dispositivos digitales: hardware y software" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · lo que se toca y lo que no">Hardware y software</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Hardware: las piezas físicas. Procesador, memoria, disco, pantalla, teclado, batería.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Software: los programas y los datos. Sistema operativo, aplicaciones, documentos. Le dicen al hardware qué hacer.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Ejemplos de hardware y de software">
-                    <text x={125} y={36} textAnchor="middle" fontSize={13} fill={C.secant}>
-                      hardware
-                    </text>
-                    {["procesador", "memoria RAM", "pantalla", "teclado"].map((t, k) => (
-                      <Card key={t} x={125} y={76 + k * 56} w={170} h={40} label={t} color={C.secant} />
-                    ))}
-                    {beat >= 1 && (
-                      <text x={355} y={36} textAnchor="middle" fontSize={13} fill={C.curve}>
-                        software
-                      </text>
-                    )}
-                    {beat >= 1 && ["sistema operativo", "navegador", "un juego", "un documento"].map((t, k) => <Card key={t} x={355} y={76 + k * 56} w={170} h={40} label={t} color={C.curve} />)}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · temporal y permanente">Memoria RAM y disco</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>La RAM es rápida y guarda lo que se está usando: el trabajo que escribes, las pestañas abiertas.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Al apagar, la RAM se borra. Lo que no se ha guardado en el disco se pierde.</p>
-                    <Note tone="blue">Guardar es copiar de la RAM al disco.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="La RAM se borra al apagar; el disco conserva los archivos">
-                    <Card x={130} y={90} w={170} h={56} label="RAM" sub={beat >= 1 ? "apagado: vacía" : "trabajo sin guardar"} color={beat >= 1 ? C.derivative : C.secant} />
-                    <Card x={350} y={90} w={170} h={56} label="disco" sub="archivos guardados" color={C.tangent} />
-                    <path d="M215,90 L262,90" stroke={C.muted} strokeWidth={1.5} markerEnd="url(#ram-arrow)" />
-                    <defs>
-                      <marker id="ram-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                        <path d="M0,0 L10,5 L0,10 z" fill={C.muted} />
-                      </marker>
-                    </defs>
-                    <text x={238} y={80} textAnchor="middle" fontSize={11} fill={C.muted}>
-                      guardar
-                    </text>
-                    {beat >= 1 && (
-                      <text x={240} y={200} textAnchor="middle" fontSize={13} fill={C.derivative}>
-                        se va la luz: lo que solo estaba en la RAM se pierde
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ordena las capas</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Coloca las tres capas de un dispositivo entre el usuario, arriba, y la mesa, abajo.</p>
-                <p className="nb-caption">Pulsa una capa para subirla un puesto; la de arriba pasa abajo.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: capas de un dispositivo digital">
-                  <circle cx={240} cy={28} r={12} fill="none" stroke={C.ink} strokeWidth={2} />
-                  <path d="M222,58 q18,-24 36,0" fill="none" stroke={C.ink} strokeWidth={2} />
-                  <text x={272} y={44} fontSize={12} fill={C.ink}>
-                    usuario
-                  </text>
-                  {state.order.map((layer, k) => {
-                    const l = LAYERS[layer];
-                    const color = solved ? C.tangent : l.kind === "hardware" ? C.secant : C.curve;
-                    const press = () => setState((s) => ({ order: raise(s.order, k), checked: false }));
-                    return (
-                      <g key={l.name} role="button" tabIndex={0} aria-label={`capa ${k + 1}: ${l.name}`} onClick={press} onKeyDown={onKey(press)} style={{ cursor: "pointer" }}>
-                        <rect x={100} y={70 + k * 70} width={280} height={58} rx={8} fill={`${color}22`} stroke={color} strokeWidth={1.8} />
-                        <text x={240} y={95 + k * 70} textAnchor="middle" fontSize={14} fill={color}>
-                          {l.name}
-                        </text>
-                        <text x={240} y={113 + k * 70} textAnchor="middle" fontSize={11} fill={C.muted}>
-                          {l.sub}
-                        </text>
-                      </g>
-                    );
-                  })}
-                  <line x1={60} x2={420} y1={290} y2={290} stroke={C.muted} strokeWidth={3} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-59" title="Dispositivos digitales: hardware y software" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L59Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

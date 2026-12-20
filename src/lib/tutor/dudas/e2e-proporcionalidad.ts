@@ -141,7 +141,7 @@ export const DUDAS_E2E_PROPORCIONALIDAD: ExerciseDoubts[] = [
   {
     id: "e2e-proporcionalidad-porcentaje",
     setId: "e2e-proporcionalidad",
-    index: 2,
+    index: 4,
     course: "2.º de ESO",
     sections: [
       {
@@ -193,7 +193,7 @@ export const DUDAS_E2E_PROPORCIONALIDAD: ExerciseDoubts[] = [
   {
     id: "e2e-proporcionalidad-sueldo",
     setId: "e2e-proporcionalidad",
-    index: 3,
+    index: 5,
     course: "2.º de ESO",
     sections: [
       {
@@ -256,7 +256,7 @@ export const DUDAS_E2E_PROPORCIONALIDAD: ExerciseDoubts[] = [
   {
     id: "e2e-proporcionalidad-dos-descuentos",
     setId: "e2e-proporcionalidad",
-    index: 4,
+    index: 9,
     course: "2.º de ESO",
     sections: [
       {
@@ -330,7 +330,7 @@ export const DUDAS_E2E_PROPORCIONALIDAD: ExerciseDoubts[] = [
   {
     id: "e2e-proporcionalidad-precio-antes",
     setId: "e2e-proporcionalidad",
-    index: 5,
+    index: 10,
     course: "2.º de ESO",
     sections: [
       {
@@ -402,6 +402,334 @@ export const DUDAS_E2E_PROPORCIONALIDAD: ExerciseDoubts[] = [
             question: "¿Cuánto me he ahorrado?",
             steps: [{ say: "Restamos los dos precios.", tex: String.raw`80 - 68 = 12` }],
             result: { say: "12 €, que es el 15 % de 80." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-proporcionalidad-tren",
+    setId: "e2e-proporcionalidad",
+    index: 2,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro2-tre-inversa",
+            question: "¿Cómo sé que es inversa?",
+            steps: [
+              { say: "Nos preguntamos: si la velocidad se duplica, ¿qué pasa con el tiempo? Se reduce a la mitad." },
+            ],
+            result: { say: "Una magnitud sube y la otra baja en la misma proporción: inversa." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro2-tre-producto",
+            question: "¿Por qué multiplicamos 90 por 6?",
+            steps: [
+              { say: "En la proporcionalidad inversa buscamos el producto, que no cambia." },
+              { say: "Vemos que ese producto son los kilómetros del recorrido." },
+            ],
+            result: { say: "Velocidad por tiempo da siempre 540 km." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro2-tre-regla",
+            question: "¿Se puede hacer con regla de tres?",
+            steps: [
+              { say: "Planteamos la regla de tres inversa: multiplicamos en línea, no en cruz.", tex: String.raw`x = \frac{90 \cdot 6}{100} = 5{,}4` },
+            ],
+            result: { say: "Sale lo mismo: 5,4 horas." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "pro2-tre-min",
+            question: "¿Por qué 5,4 h no son 5 h 40 min?",
+            steps: [
+              { say: "Leemos 0,4 como cuatro décimas de hora." },
+              { say: "Multiplicamos por 60 para pasarlas a minutos: 24 minutos." },
+            ],
+            result: { say: "5,4 h = 5 h 24 min." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-proporcionalidad-jersey",
+    setId: "e2e-proporcionalidad",
+    index: 3,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro2-jer-euros",
+            question: "¿Por qué restamos primero?",
+            steps: [
+              { say: "Buscamos lo que ha bajado, no lo que cuesta ahora." },
+            ],
+            result: { say: "La rebaja son 8 €." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro2-jer-base",
+            question: "¿Por qué entre 50 y no entre 42?",
+            steps: [
+              { say: "Calculamos el porcentaje sobre el precio de partida, el que tenía antes de la rebaja." },
+              { say: "Si dividimos entre 42, nos da otra cosa: cuánto sube de 42 a 50." },
+            ],
+            result: { say: "La rebaja se mide respecto al precio inicial." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro2-jer-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos el 16 % de 50.", tex: String.raw`50 \cdot 0{,}16 = 8` },
+              { say: "Restamos: 50 − 8 = 42." },
+            ],
+            result: { say: "Coincide con el precio rebajado." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-proporcionalidad-ciclista",
+    setId: "e2e-proporcionalidad",
+    index: 6,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro2-cic-cuarto",
+            question: "¿Por qué un cuarto de hora es 0,25?",
+            steps: [
+              { say: "Dividimos una hora en 4 partes: 1 : 4 = 0,25." },
+            ],
+            result: { say: "Un cuarto de hora es 0,25 h, o 15 minutos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro2-cic-unidad",
+            question: "¿Qué es reducir a la unidad?",
+            steps: [
+              { say: "Calculamos lo que corresponde a una sola unidad: aquí, a una hora." },
+              { say: "Con eso ya podemos calcular cualquier otro caso." },
+            ],
+            result: { say: "En una hora recorre 24 km." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro2-cic-regla",
+            question: "¿Y con una regla de tres?",
+            steps: [
+              { say: "Planteamos: 30 km son 1,25 h; 66 km son x." },
+              { say: "Multiplicamos en cruz y dividimos.", tex: String.raw`x = \frac{66 \cdot 1{,}25}{30} = 2{,}75` },
+            ],
+            result: { say: "Sale lo mismo: 2,75 horas." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "pro2-cic-minutos",
+            question: "¿Por qué 2,75 h no son 2 h 75 min?",
+            steps: [
+              { say: "Recordamos que una hora tiene 60 minutos: no puede haber 75 minutos sueltos." },
+              { say: "Multiplicamos 0,75 por 60 y nos da 45." },
+            ],
+            result: { say: "2,75 h = 2 h 45 min." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-proporcionalidad-hotel",
+    setId: "e2e-proporcionalidad",
+    index: 7,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro2-hot-total",
+            question: "¿Por qué no calculo el 85 % de 153?",
+            steps: [
+              { say: "Vemos que 153 ya es una parte del hotel, no el hotel entero." },
+              { say: "Buscamos el total, que es mayor que 153." },
+            ],
+            result: { say: "Es un porcentaje inverso: buscamos el total." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro2-hot-uno",
+            question: "¿Por qué entre 85?",
+            steps: [
+              { say: "Repartimos las 153 habitaciones en 85 partes iguales: cada parte es el 1 %." },
+            ],
+            result: { say: "El 1 % son 1,8 habitaciones." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro2-hot-decimal",
+            question: "¿1,8 habitaciones tiene sentido?",
+            steps: [
+              { say: "Usamos ese número solo como paso intermedio, no es una cantidad real." },
+              { say: "Al multiplicar por 100 nos sale un número entero, 180." },
+            ],
+            result: { say: "El resultado final sí es entero." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "pro2-hot-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos el 85 % de 180.", tex: String.raw`180 \cdot 0{,}85 = 153` },
+            ],
+            result: { say: "Coincide con las habitaciones ocupadas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-proporcionalidad-embalse",
+    setId: "e2e-proporcionalidad",
+    index: 8,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro2-emb-queda",
+            question: "¿Por qué calculamos lo que queda?",
+            steps: [
+              { say: "Nos preguntan por el agua final, no por la que se ha ido." },
+              { say: "Restamos al 100 % lo que baja." },
+            ],
+            result: { say: "Queda el 32 %." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro2-emb-indice",
+            question: "¿De dónde sale 0,32?",
+            steps: [
+              { say: "Escribimos 32 % como 32/100 = 0,32." },
+            ],
+            result: { say: "Multiplicar por 0,32 es calcular el 32 %." },
+          },
+          {
+            id: "pro2-emb-dos-pasos",
+            question: "¿Y si lo hago en dos pasos?",
+            steps: [
+              { say: "Calculamos lo que baja: 750 · 0,68 = 510." },
+              { say: "Restamos: 750 − 510 = 240." },
+            ],
+            result: { say: "Sale igual: 240 dam³." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-proporcionalidad-prestamo",
+    setId: "e2e-proporcionalidad",
+    index: 11,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro2-pre-0045",
+            question: "¿Por qué 4,5 % es 0,045?",
+            steps: [
+              { say: "Dividimos 4,5 entre 100: movemos la coma dos lugares a la izquierda." },
+            ],
+            result: { say: "4,5 % = 0,045." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro2-pre-anual",
+            question: "¿Qué quiere decir anual?",
+            steps: [
+              { say: "Entendemos que ese 4,5 % es lo que se paga por tener el dinero un año entero." },
+              { say: "Si lo tenemos menos tiempo, pagamos la parte que toca." },
+            ],
+            result: { say: "Los intereses son proporcionales al tiempo." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro2-pre-fraccion",
+            question: "¿Se puede hacer de golpe?",
+            steps: [
+              { say: "Escribimos 4 meses como 4/12 de año.", tex: String.raw`8\,000 \cdot 0{,}045 \cdot \frac{4}{12} = 120` },
+            ],
+            result: { say: "Sale lo mismo: 120 €." },
           },
         ],
       },

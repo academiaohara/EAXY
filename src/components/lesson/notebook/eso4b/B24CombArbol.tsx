@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -133,7 +133,7 @@ export default function B24CombArbol() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ramas que se multiplican">Dos partidos, una quiniela</PageHeading>
+              <PageHeading eyebrow="Explicar; ramas que se multiplican">Dos partidos, una quiniela</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En cada partido se puede poner 1, X o 2.</p>
@@ -160,7 +160,7 @@ export default function B24CombArbol() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sin repetir">Cuando las opciones disminuyen</PageHeading>
+              <PageHeading eyebrow="Explicar; sin repetir">Cuando las opciones disminuyen</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Antonio, Beatriz y Carmen juegan una final a tres. Hay copa para el campeón y placa para el subcampeón.</p>
@@ -186,7 +186,7 @@ export default function B24CombArbol() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el árbol imaginado">Contar sin dibujar</PageHeading>
+              <PageHeading eyebrow="Explicar; el árbol imaginado">Contar sin dibujar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Oro, plata y bronce entre 12 corredoras.</p>
@@ -234,7 +234,7 @@ export default function B24CombArbol() {
         const left = BRANCHES.length - state.pruned.length;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Poda el árbol</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Poda el árbol</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -244,9 +244,7 @@ export default function B24CombArbol() {
                   Primer nivel: campeón. Segundo nivel: subcampeón. Quedan {left} ramas.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

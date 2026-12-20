@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -152,7 +152,7 @@ export default function A48Inecuaciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · intervalos y semirrectas">Una desigualdad con incógnita</PageHeading>
+              <PageHeading eyebrow="Explicar; intervalos y semirrectas">Una desigualdad con incógnita</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -229,7 +229,7 @@ export default function A48Inecuaciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cambio de sentido">Dividir entre un negativo invierte el signo</PageHeading>
+              <PageHeading eyebrow="Explicar; cambio de sentido">Dividir entre un negativo invierte el signo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -304,7 +304,7 @@ export default function A48Inecuaciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · aplicaciones">De la recta al problema</PageHeading>
+              <PageHeading eyebrow="Explicar; aplicaciones">De la recta al problema</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -380,7 +380,7 @@ export default function A48Inecuaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Representa −2x + 1 &gt; −5</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Representa −2x + 1 &gt; −5</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -407,9 +407,7 @@ export default function A48Inecuaciones() {
                   </button>
                 </div>
                 <div className="nb-controls" data-notebook-interactive="true" style={{ marginTop: "0.45em" }}>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

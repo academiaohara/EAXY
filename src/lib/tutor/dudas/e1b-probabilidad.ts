@@ -196,7 +196,7 @@ export const DUDAS_E1B_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e1b-probabilidad-independientes",
     setId: "e1b-probabilidad",
-    index: 2,
+    index: 3,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -282,7 +282,7 @@ export const DUDAS_E1B_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e1b-probabilidad-total",
     setId: "e1b-probabilidad",
-    index: 3,
+    index: 4,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -390,7 +390,7 @@ export const DUDAS_E1B_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e1b-probabilidad-bayes",
     setId: "e1b-probabilidad",
-    index: 4,
+    index: 8,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -438,10 +438,10 @@ export const DUDAS_E1B_PROBABILIDAD: ExerciseDoubts[] = [
             id: "prob-bayes-datos",
             question: "¿De dónde salen 3/10 y 2/5?",
             steps: [
-              { say: "Tomamos el numerador de la rama de la urna 1 del ejercicio anterior.", tex: String.raw`\frac{1}{2} \cdot \frac{3}{5} = \frac{3}{10}` },
+              { say: "Tomamos el numerador de la rama de la urna 1 del ejercicio «Probabilidad total».", tex: String.raw`\frac{1}{2} \cdot \frac{3}{5} = \frac{3}{10}` },
               { say: "Tomamos el denominador de la probabilidad total de roja, que ya calculamos.", tex: String.raw`P(R) = \frac{2}{5}` },
             ],
-            result: { say: "Los dos números vienen del árbol del ejercicio anterior." },
+            result: { say: "Los dos números vienen del árbol del ejercicio «Probabilidad total»." },
           },
           {
             id: "prob-bayes-dividir",
@@ -492,7 +492,7 @@ export const DUDAS_E1B_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e1b-probabilidad-test-medico",
     setId: "e1b-probabilidad",
-    index: 5,
+    index: 9,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -588,6 +588,228 @@ export const DUDAS_E1B_PROBABILIDAD: ExerciseDoubts[] = [
             question: "¿Cómo paso 0,154 a porcentaje?",
             steps: [{ say: "Multiplicamos por 100.", tex: String.raw`0{,}154 \cdot 100 = 15{,}4\,\%` }],
             result: { say: "Alrededor del 15 %." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-probabilidad-trucada",
+    setId: "e1b-probabilidad",
+    index: 2,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "prb1-trucada-1a",
+            question: "¿Por qué 1/3?",
+            steps: [
+              { say: "Llamamos p a la cruz: p + 2p = 1, así que p = 1/3." },
+            ],
+            result: { say: "Cara, 2/3." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "prb1-trucada-2a",
+            question: "¿Por qué se multiplica?",
+            steps: [
+              { say: "Pensamos que cada lanzamiento no influye en el siguiente." },
+            ],
+            result: { say: "(2/3)³." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "prb1-trucada-3a",
+            question: "¿Por qué el contrario?",
+            steps: [
+              { say: "Comparamos: «al menos una» tiene muchos casos y su contrario, uno solo." },
+            ],
+            result: { say: "19/27." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-probabilidad-gafas",
+    setId: "e1b-probabilidad",
+    index: 5,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "prb1-gafas-1a",
+            question: "¿Cómo salen los 6?",
+            steps: [
+              { say: "Calculamos la mitad de 12 chicas y la tercera parte de 18 chicos." },
+            ],
+            result: { say: "12 con gafas." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "prb1-gafas-2a",
+            question: "¿Por qué entre 30?",
+            steps: [
+              { say: "Contamos a todos los alumnos: 18 + 12." },
+            ],
+            result: { say: "2/5." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "prb1-gafas-3a",
+            question: "¿Por qué entre 12?",
+            steps: [
+              { say: "Reducimos el grupo a los que llevan gafas: la condición cambia el total." },
+            ],
+            result: { say: "1/2." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-probabilidad-suma-siete",
+    setId: "e1b-probabilidad",
+    index: 6,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "prb1-suma-siete-1a",
+            question: "¿Por qué solo esos 6?",
+            steps: [
+              { say: "Usamos la información que nos dan: ya sabemos que la suma es 7." },
+            ],
+            result: { say: "El espacio se reduce a 6 casos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "prb1-suma-siete-2a",
+            question: "¿Por qué no es 11/36?",
+            steps: [
+              { say: "Comparamos: 11/36 sería sin saber la suma; la condición cambia la probabilidad." },
+            ],
+            result: { say: "1/3." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-probabilidad-defectuosos",
+    setId: "e1b-probabilidad",
+    index: 7,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "prb1-defectuosos-1a",
+            question: "¿Por qué 16/19?",
+            steps: [
+              { say: "Quitamos el artículo bueno que ya hemos sacado: quedan 16 buenos entre 19." },
+            ],
+            result: { say: "Sin devolución." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "prb1-defectuosos-2a",
+            question: "¿Por qué el contrario?",
+            steps: [
+              { say: "Vemos que «alguno» incluye uno o dos defectuosos; su contrario es un solo caso." },
+            ],
+            result: { say: "27/95." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-probabilidad-tres-dados",
+    setId: "e1b-probabilidad",
+    index: 10,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "prb1-tres-dados-1a",
+            question: "¿Por qué 216?",
+            steps: [
+              { say: "Multiplicamos 6 caras por 6 por 6." },
+            ],
+            result: { say: "Casos igual de probables." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "prb1-tres-dados-2a",
+            question: "¿Por qué 6, 3 o 1?",
+            steps: [
+              { say: "Contamos las ordenaciones: tres números distintos se ordenan de 6 formas; con dos iguales, de 3; los tres iguales, de 1." },
+            ],
+            result: { say: "25 para el 9." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "prb1-tres-dados-3a",
+            question: "¿Si hay seis tríos en cada uno?",
+            steps: [
+              { say: "Comprobamos que pesan distinto: el 333 cuenta 1 vez y el 235, 6." },
+            ],
+            result: { say: "27 para el 10." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "prb1-tres-dados-4a",
+            question: "¿Es mucha diferencia?",
+            steps: [
+              { say: "Comparamos: son 2 casos de 216, menos del 1 %." },
+            ],
+            result: { say: "Pero el 10 gana." },
           },
         ],
       },

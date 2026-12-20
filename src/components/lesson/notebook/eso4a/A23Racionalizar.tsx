@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { decimalNumber } from "../format";
 import { Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 export type RationalizeState = {
   n1: number;
   d1: number;
@@ -174,7 +175,7 @@ export default function A23Racionalizar() {
           const px = (v: number) => 54 + (v / 3) * 372;
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar por 1">Multiplicar por 1 para quitar la raíz</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar por 1">Multiplicar por 1 para quitar la raíz</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -269,7 +270,7 @@ export default function A23Racionalizar() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · simplificar antes o después">Con radical arriba y simplificación</PageHeading>
+              <PageHeading eyebrow="Explicar; simplificar antes o después">Con radical arriba y simplificación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -336,7 +337,7 @@ export default function A23Racionalizar() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · índice mayor que 2">Con una raíz cúbica</PageHeading>
+              <PageHeading eyebrow="Explicar; índice mayor que 2">Con una raíz cúbica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -358,7 +359,7 @@ export default function A23Racionalizar() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Completar tres factores de 7 dentro de la raíz cúbica">
                     <text x={40} y={38} fontSize={13} fill={C.muted}>
-                      Huecos para completar ∛(7³) = 7 en el denominador:
+                      {hsub("Huecos para completar ∛(7³) = 7 en el denominador:")}
                     </text>
 
                     {/* 3 ranuras del denominador */}
@@ -401,11 +402,11 @@ export default function A23Racionalizar() {
                     {beat >= 1 && (
                       <g>
                         <text x={240} y={164} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.tangent}>
-                          Faltaban dos 7 → multiplicamos por ∛(7²) = ∛49
+                          {hsub("Faltaban dos 7 → multiplicamos por ∛(7²) = ∛49")}
                         </text>
                         <rect x={86} y={188} width={308} height={64} rx={10} fill={`${C.tangent}14`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={240} y={226} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.tangent}>
-                          1/∛7 · ∛(7²)/∛(7²) = ∛49 / 7
+                          {hsub("1/∛7 · ∛(7²)/∛(7²) = ∛49 / 7")}
                         </text>
                       </g>
                     )}
@@ -483,7 +484,7 @@ export default function A23Racionalizar() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Completa el factor 1</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Completa el factor 1</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -494,9 +495,7 @@ export default function A23Racionalizar() {
                   Pulsa las casillas de la derecha para multiplicar el numerador y el denominador por √2 o por ∛7 (pulsa la última activa para quitarla).
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

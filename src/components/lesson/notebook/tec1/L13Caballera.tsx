@@ -1,11 +1,23 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { PointerEvent } from "react";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "../fq2/movimiento";
+import { useTween } from "../tween";
+import {
+  Badge,
+  CadBackdrop,
+  DimLine,
+  q,
+  TecDefs,
+  TechRail,
+  ToggleChip,
+  TPAL,
+  useTecId,
+} from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 02 Expresión y comunicación gráfica · 6. Perspectiva caballera. */
 
@@ -31,38 +43,58 @@ export function checkCavalier(deg: number, depth: number) {
   return { ok: false, message: `Fondo dibujado: ${depth} mm a ${deg}°. Tiene que ser la mitad de 50 mm, a 45°.` };
 }
 
-/** Caja del reto: 2 px por mm, cara frontal con la esquina inferior izquierda en (O.x, O.y). */
-const K = 2;
-const O = { x: 110, y: 230 };
+/** Caja del reto: 2 px por mm, cara frontal con esquina inferior izquierda en O. */
+const K = 1.95;
+const O = { x: 120, y: 204 };
 
-/** Caja en caballera: cara frontal y trasera, con las aristas ocultas en discontinuo. */
-function Box({ deg, depth, color }: { deg: number; depth: number; color: string }) {
+function CavalierBox({
+  deg,
+  depth,
+  frontFill,
+  topFill,
+  sideFill,
+  stroke = TPAL.ink,
+}: {
+  deg: number;
+  depth: number;
+  frontFill: string;
+  topFill: string;
+  sideFill: string;
+  stroke?: string;
+}) {
   const t = (deg * Math.PI) / 180;
-  const dx = depth * K * Math.cos(t);
-  const dy = -depth * K * Math.sin(t);
-  const w = FRONT_W * K;
-  const h = FRONT_H * K;
-  const f = [
+  const dx = q(depth * K * Math.cos(t));
+  const dy = q(-depth * K * Math.sin(t));
+  const w = q(FRONT_W * K);
+  const h = q(FRONT_H * K);
+  const f: [number, number][] = [
     [O.x, O.y],
-    [O.x + w, O.y],
-    [O.x + w, O.y - h],
-    [O.x, O.y - h],
+    [q(O.x + w), O.y],
+    [q(O.x + w), q(O.y - h)],
+    [O.x, q(O.y - h)],
   ];
-  const b = f.map(([x, y]) => [x + dx, y + dy]);
+  const b: [number, number][] = f.map(([x, y]) => [q(x + dx), q(y + dy)]);
+  const pts = (arr: [number, number][]) => arr.map((p) => p.join(",")).join(" ");
+
   return (
-    <g>
-      <line x1={b[0][0]} y1={b[0][1]} x2={b[1][0]} y2={b[1][1]} stroke={C.muted} strokeDasharray="4 3" />
-      <line x1={b[0][0]} y1={b[0][1]} x2={b[3][0]} y2={b[3][1]} stroke={C.muted} strokeDasharray="4 3" />
-      <line x1={f[0][0]} y1={f[0][1]} x2={b[0][0]} y2={b[0][1]} stroke={C.muted} strokeDasharray="4 3" />
-      <polygon points={[f[3], f[2], b[2], b[3]].map((p) => p.join(",")).join(" ")} fill={`${color}22`} stroke={C.ink} strokeWidth={2} />
-      <polygon points={[f[1], b[1], b[2], f[2]].map((p) => p.join(",")).join(" ")} fill={`${color}44`} stroke={C.ink} strokeWidth={2} />
-      <polygon points={f.map((p) => p.join(",")).join(" ")} fill={`${color}33`} stroke={C.ink} strokeWidth={2.5} />
+    <g pointerEvents="none">
+      {/* Aristas ocultas */}
+      <line x1={b[0][0]} y1={b[0][1]} x2={b[1][0]} y2={b[1][1]} stroke={TPAL.muted} strokeDasharray="4 3" strokeWidth={1.1} />
+      <line x1={b[0][0]} y1={b[0][1]} x2={b[3][0]} y2={b[3][1]} stroke={TPAL.muted} strokeDasharray="4 3" strokeWidth={1.1} />
+      <line x1={f[0][0]} y1={f[0][1]} x2={b[0][0]} y2={b[0][1]} stroke={TPAL.muted} strokeDasharray="4 3" strokeWidth={1.1} />
+      {/* Caras visibles */}
+      <polygon points={pts([f[3], f[2], b[2], b[3]])} fill={topFill} stroke={stroke} strokeWidth={1.5} strokeLinejoin="round" />
+      <polygon points={pts([f[1], b[1], b[2], f[2]])} fill={sideFill} stroke={stroke} strokeWidth={1.5} strokeLinejoin="round" />
+      <polygon points={pts(f)} fill={frontFill} stroke={stroke} strokeWidth={2} strokeLinejoin="round" />
     </g>
   );
 }
 
 export default function L13Caballera() {
+  const svgId = useTecId();
   const [state, setState] = useNotebookState("tec1-13", INITIAL, validate);
+  const [noReduction, setNoReduction] = useState(false);
+
   const result = state.checked ? checkCavalier(state.deg, state.depth) : null;
   const solved = result?.ok === true;
 
@@ -87,106 +119,304 @@ export default function L13Caballera() {
       title: "Dibuja la caja",
       done: solved,
       tutor: {
-        say: ["Ajusta el ángulo y la longitud de las aristas de fondo para dibujar la caja en caballera."],
+        say: ["Arrastra el vértice trasero de la caja o ajusta ángulo y fondo en los rieles."],
         doubts: [{ id: "pista", label: "Dame una pista", message: "Coeficiente de reducción 0,5: 50 mm de fondo se dibujan como 25 mm." }],
       },
     },
   ];
 
+  const resetAll = () => {
+    setNoReduction(false);
+    setState(INITIAL);
+  };
+
   return (
-    <Notebook lessonId="tec1-13" title="Perspectiva caballera" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · verdadera magnitud de frente">La cara frontal no se deforma</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Las vistas separan la pieza en dibujos planos. La perspectiva la muestra entera, como se vería.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>En la caballera, la cara frontal se dibuja con sus medidas y ángulos reales: el agujero del frente sigue siendo una circunferencia.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Caja en caballera con un agujero circular en el frente">
-                    <Box deg={45} depth={beat >= 1 ? 25 : 0} color={C.secant} />
-                    <circle cx={O.x + FRONT_W} cy={O.y - FRONT_H} r={22} fill="#fff" stroke={C.ink} strokeWidth={2} />
-                    {beat >= 1 && (
-                      <text x={O.x + FRONT_W} y={O.y + 24} textAnchor="middle" fontSize={12} fill={C.tangent}>
-                        frente real
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · coeficiente de reducción 0,5">Fondo a 45° y a la mitad</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Primero se dibuja la cara frontal en verdadera magnitud.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Desde cada esquina salen las aristas de fondo, paralelas y a 45°.</p>
-                  </Reveal>
-                  <Reveal at={2} beat={beat}>
-                    <p>Se miden a la mitad y se cierra la cara trasera. Las aristas ocultas van en discontinuo.</p>
-                    <Note tone="blue">Sin reducir, la caja parecería demasiado alargada.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Construcción de una caja en caballera">
-                    {beat === 0 && <Box deg={45} depth={0} color={C.secant} />}
-                    {beat === 1 && <Box deg={45} depth={0} color={C.secant} />}
-                    {beat === 1 &&
-                      [
-                        [O.x, O.y - FRONT_H * K],
-                        [O.x + FRONT_W * K, O.y - FRONT_H * K],
-                        [O.x + FRONT_W * K, O.y],
-                      ].map(([x, y]) => <line key={`${x}-${y}`} x1={x} y1={y} x2={x + 90} y2={y - 90} stroke={C.derivative} strokeDasharray="5 4" />)}
-                    {beat >= 2 && <Box deg={45} depth={25} color={C.secant} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Dibuja la caja</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Una caja mide 60 × 40 mm de frente y 50 mm de fondo. Ajusta las aristas de fondo para dibujarla en perspectiva caballera.</p>
-                <p className="nb-caption">Arrastra los puntos de las escalas de ángulo y de fondo dibujado.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: ángulo y longitud de las aristas de fondo">
-                  <Box deg={state.deg} depth={state.depth} color={solved ? C.tangent : C.secant} />
-                  <text x={O.x + FRONT_W} y={O.y + 18} textAnchor="middle" fontSize={11} fill={C.muted}>
-                    60
-                  </text>
-                  <text x={O.x - 8} y={O.y - FRONT_H} textAnchor="end" fontSize={11} fill={C.muted}>
-                    40
-                  </text>
-                  <Scale x0={180} y={270} width={180} min={0} max={90} step={15} value={state.deg} label="ángulo del fondo" unit="°" color={C.point} onChange={(v) => setState((s) => (s.deg === v ? s : { ...s, deg: v, checked: false }))} />
-                  <Scale x0={180} y={302} width={180} min={0} max={50} step={5} value={state.depth} label="fondo dibujado" unit="mm" color={C.derivative} onChange={(v) => setState((s) => (s.depth === v ? s : { ...s, depth: v, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-13" title="Perspectiva caballera" level="Tecnología; 1.º ESO" pages={pages} onReset={resetAll}>
+      {(page, beat) => (
+        <L13Body
+          svgId={svgId}
+          page={page}
+          beat={beat}
+          state={state}
+          setState={setState}
+          result={result}
+          solved={solved}
+          noReduction={noReduction}
+          setNoReduction={setNoReduction}
+        />
+      )}
     </Notebook>
+  );
+}
+
+function L13Body({
+  svgId,
+  page,
+  beat,
+  state,
+  setState,
+  result,
+  solved,
+  noReduction,
+  setNoReduction,
+}: {
+  svgId: string;
+  page: number;
+  beat: number;
+  state: State;
+  setState: (updater: State | ((prev: State) => State)) => void;
+  result: { ok: boolean; message: string } | null;
+  solved: boolean;
+  noReduction: boolean;
+  setNoReduction: (v: boolean | ((p: boolean) => boolean)) => void;
+}) {
+  const extrude = useTween(page === 0 ? (beat >= 1 ? 25 : 0) : noReduction ? 50 : 25, `${page}-${beat}-${noReduction}`);
+
+  if (page === 0) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; verdadera magnitud de frente">La cara frontal no se deforma</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Las vistas separan el objeto en planos. La perspectiva muestra las tres dimensiones juntas en una única imagen.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>En caballera, la cara frontal mantiene sus medidas y ángulos reales: un círculo frontal se dibuja con compás como círculo perfecto.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Caja en perspectiva caballera con taladro circular perfecto en la cara frontal">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Cara frontal en verdadera magnitud" />
+
+              <CavalierBox
+                deg={45}
+                depth={q(extrude)}
+                frontFill={`url(#${svgId}-wood)`}
+                topFill={TPAL.woodLight}
+                sideFill={TPAL.woodDark}
+                stroke={TPAL.woodStroke}
+              />
+              <circle cx={q(O.x + (FRONT_W * K) / 2)} cy={q(O.y - (FRONT_H * K) / 2)} r={22} fill="#ffffff" stroke={TPAL.ink} strokeWidth={1.8} />
+              <line x1={q(O.x + (FRONT_W * K) / 2)} x2={q(O.x + (FRONT_W * K) / 2)} y1={q(O.y - (FRONT_H * K) / 2 - 28)} y2={q(O.y - (FRONT_H * K) / 2 + 28)} stroke={TPAL.blueprint} strokeWidth={0.8} strokeDasharray="4 2 1 2" />
+              <line x1={q(O.x + (FRONT_W * K) / 2 - 28)} x2={q(O.x + (FRONT_W * K) / 2 + 28)} y1={q(O.y - (FRONT_H * K) / 2)} y2={q(O.y - (FRONT_H * K) / 2)} stroke={TPAL.blueprint} strokeWidth={0.8} strokeDasharray="4 2 1 2" />
+
+              <DimLine x1={O.x} y1={O.y} x2={q(O.x + FRONT_W * K)} y2={O.y} label="60" offset={-18} color={TPAL.blueprint} />
+              <DimLine x1={O.x} y1={O.y} x2={O.x} y2={q(O.y - FRONT_H * K)} label="40" offset={20} color={TPAL.blueprint} />
+
+              {beat >= 1 && <Badge x={360} y={136} text="Círculo frontal sin deformar" tone="ok" />}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; coeficiente de reducción 0,5">Fondo a 45° y a la mitad</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Primero se traza la cara frontal en verdadera magnitud.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Desde cada vértice salen las líneas de profundidad, paralelas y a 45°.</p>
+            </Reveal>
+            <Reveal at={2} beat={beat}>
+              <p>Se miden a la mitad (coeficiente 0,5) y se cierra la cara trasera con las aristas ocultas en discontinuo.</p>
+              <Note tone="blue">Sin reducir, la pieza parecería estirada de forma antinatural.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Construcción de caja en caballera y comparación de reducción 0,5 frente a 1,0">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Trazado del fondo · compara sin reducir" />
+
+              {beat === 0 && (
+                <CavalierBox
+                  deg={45}
+                  depth={0}
+                  frontFill={`url(#${svgId}-steel)`}
+                  topFill={TPAL.steelLight}
+                  sideFill={TPAL.steelDark}
+                />
+              )}
+              {beat === 1 && (
+                <g pointerEvents="none">
+                  <CavalierBox
+                    deg={45}
+                    depth={0}
+                    frontFill={`url(#${svgId}-steel)`}
+                    topFill={TPAL.steelLight}
+                    sideFill={TPAL.steelDark}
+                  />
+                  {[
+                    [O.x, O.y - FRONT_H * K],
+                    [O.x + FRONT_W * K, O.y - FRONT_H * K],
+                    [O.x + FRONT_W * K, O.y],
+                  ].map(([x, y]) => (
+                    <line key={`${x}-${y}`} x1={x} y1={y} x2={q(x + 68)} y2={q(y - 68)} stroke={TPAL.warn} strokeWidth={1.6} strokeDasharray="5 3" />
+                  ))}
+                  <Badge x={364} y={118} text="Aristas paralelas a 45°" tone="warn" />
+                </g>
+              )}
+              {beat >= 2 && (
+                <g>
+                  <CavalierBox
+                    deg={45}
+                    depth={q(extrude)}
+                    frontFill={noReduction ? TPAL.warnSoft : `url(#${svgId}-steel)`}
+                    topFill={noReduction ? "#fed7aa" : TPAL.steelLight}
+                    sideFill={noReduction ? "#fdba74" : TPAL.steelDark}
+                    stroke={noReduction ? TPAL.warn : TPAL.ink}
+                  />
+                  <ToggleChip
+                    x={24}
+                    y={274}
+                    w={210}
+                    label={noReduction ? "Con reducción 0,5 (25 mm)" : "Comparar sin reducir 1,0 (50 mm)"}
+                    active={noReduction}
+                    color={TPAL.warn}
+                    ariaLabel="Comparar fondo reducido a 25 mm frente a 50 mm sin reducir"
+                    onClick={() => setNoReduction((v) => !v)}
+                  />
+                  <Badge
+                    x={456}
+                    y={286}
+                    text={noReduction ? "Sin reducir: parece estirada" : "Reducción 0,5 → 25 mm"}
+                    tone={noReduction ? "warn" : "ok"}
+                    anchor="end"
+                  />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  const rad = (state.deg * Math.PI) / 180;
+  const fx = q(O.x + FRONT_W * K);
+  const fy = q(O.y - FRONT_H * K);
+  const hx = q(fx + state.depth * K * Math.cos(rad));
+  const hy = q(fy - state.depth * K * Math.sin(rad));
+
+  const dragVertex = (e: PointerEvent<SVGGElement>) => {
+    const svg = e.currentTarget.ownerSVGElement;
+    const matrix = svg?.getScreenCTM?.();
+    if (!svg || !matrix) return;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const local = pt.matrixTransform(matrix.inverse());
+    const dx = Math.max(0, local.x - fx);
+    const dy = Math.max(0, fy - local.y);
+    const rawDeg = dx === 0 && dy === 0 ? 45 : (Math.atan2(dy, dx) * 180) / Math.PI;
+    const deg = Math.max(0, Math.min(90, Math.round(rawDeg / 15) * 15));
+    const depth = Math.max(0, Math.min(50, Math.round(Math.hypot(dx, dy) / K / 5) * 5));
+    setState((s) => (s.deg === deg && s.depth === depth ? s : { deg, depth, checked: false }));
+  };
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Dibuja la caja</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Una caja mide 60 × 40 mm de frente y 50 mm de fondo. Ajusta las aristas de fondo para dibujarla en perspectiva caballera.</p>
+          <p className="nb-caption">Arrastra el vértice trasero de la caja o ajusta ángulo y longitud en los rieles.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Caja interactiva en perspectiva caballera">
+            <TecDefs id={svgId} />
+            <CadBackdrop id={svgId} title="Caballera · arrastra el vértice trasero" />
+
+            {/* Ejes de referencia */}
+            <line x1={fx} x2={fx + 100} y1={fy} y2={fy} stroke={TPAL.panelBorder} strokeDasharray="3 3" />
+            <line x1={fx} x2={fx} y1={fy} y2={fy - 90} stroke={TPAL.panelBorder} strokeDasharray="3 3" />
+
+            <CavalierBox
+              deg={state.deg}
+              depth={state.depth}
+              frontFill={solved ? TPAL.okSoft : `url(#${svgId}-wood)`}
+              topFill={solved ? "#bbf7d0" : TPAL.woodLight}
+              sideFill={solved ? "#86efac" : TPAL.woodDark}
+              stroke={solved ? TPAL.ok : TPAL.woodStroke}
+            />
+
+            <text x={q(O.x + (FRONT_W * K) / 2)} y={O.y + 15} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={TPAL.muted}>
+              60 mm
+            </text>
+            <text x={O.x - 8} y={q(O.y - (FRONT_H * K) / 2 + 4)} textAnchor="end" fontSize={10.5} fontWeight={600} fill={TPAL.muted}>
+              40
+            </text>
+
+            {/* Vértice trasero arrastrable directamente en 3D */}
+            <g
+              role="button"
+              tabIndex={0}
+              aria-label="Arrastrar vértice trasero de profundidad"
+              data-notebook-interactive="true"
+              style={{ cursor: "grab" }}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                e.currentTarget.focus();
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+                dragVertex(e);
+              }}
+              onPointerMove={(e) => {
+                if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                  e.preventDefault();
+                  dragVertex(e);
+                }
+              }}
+              onPointerUp={(e) => {
+                if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture?.(e.pointerId);
+              }}
+            >
+              <circle cx={hx} cy={hy} r={14} fill="transparent" />
+              <circle cx={hx} cy={hy} r={6} fill={solved ? TPAL.ok : TPAL.accent} stroke="#ffffff" strokeWidth={1.6} />
+            </g>
+
+            <Badge x={456} y={48} text={`Fondo real: 50 mm · Dibujo: ${state.depth} mm a ${state.deg}°`} tone={solved ? "ok" : "blue"} anchor="end" />
+
+            <TechRail
+              x0={164}
+              y={256}
+              width={210}
+              min={0}
+              max={90}
+              step={15}
+              value={state.deg}
+              label="ángulo del fondo"
+              unit="°"
+              color={TPAL.accent}
+              onChange={(v) => setState((s) => (s.deg === v ? s : { ...s, deg: v, checked: false }))}
+            />
+            <TechRail
+              x0={164}
+              y={290}
+              width={210}
+              min={0}
+              max={50}
+              step={5}
+              value={state.depth}
+              label="fondo dibujado"
+              unit="mm"
+              color={TPAL.warn}
+              onChange={(v) => setState((s) => (s.depth === v ? s : { ...s, depth: v, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
   );
 }

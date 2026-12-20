@@ -1,7 +1,7 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
@@ -12,10 +12,10 @@ import { decimalNumber } from "../format";
 /** Reto: 180 g de agua; se añade sal de 5 en 5 g hasta que la disolución tenga un 10 % en masa. */
 export const WATER = 180;
 type State = { salt: number; checked: boolean };
-const INITIAL: State = { salt: 45, checked: false };
+const INITIAL: State = { salt: 0, checked: false };
 const validate = (raw: unknown): State => {
   const s = (raw ?? {}) as Partial<State>;
-  const v = typeof s.salt === "number" && Number.isFinite(s.salt) ? Math.max(0, Math.min(60, Math.round(s.salt / 5) * 5)) : 45;
+  const v = typeof s.salt === "number" && Number.isFinite(s.salt) ? Math.max(0, Math.min(60, Math.round(s.salt / 5) * 5)) : 0;
   return { salt: v, checked: s.checked === true };
 };
 export const percent = (salt: number) => (salt / (salt + WATER)) * 100;
@@ -29,17 +29,47 @@ export function checkSolution(salt: number) {
   };
 }
 
-/** Vaso con agua y granos de sal; los granos se reparten por el líquido. */
-function Vaso({ x, salt, liters = 1, color = C.secant }: { x: number; salt: number; liters?: number; color?: string }) {
-  const h = 60 + liters * 90;
+/** Vaso con agua y granos de sal (o soluto) disueltos o en el fondo. */
+function Vaso({ x, salt, liters = 1, color, mound = false }: { x: number; salt: number; liters?: number; color?: string; mound?: boolean }) {
+  const h = liters * 150;
   const grains = Math.round(salt * 1.2);
+  const grainFill = color ?? "#ffffff";
+  const grainStroke = color ? undefined : "#64748b";
   return (
     <g>
       <rect x={x} y={250 - h} width={150} height={h} fill={`${C.curve}33`} />
-      <path d={`M${x},70 V250 H${x + 150} V70`} fill="none" stroke={C.ink} strokeWidth={2.2} />
+      <path d={`M${x},${250 - h} q37.5,-3 75,0 t75,0`} fill="none" stroke={`${C.curve}88`} strokeWidth={1.4} />
+      {mound && (
+        <g>
+          <path d={`M${x + 32},249 Q${x + 75},212 ${x + 118},249 Z`} fill="#f8fafc" stroke="#94a3b8" strokeWidth={1.3} strokeLinejoin="round" />
+          <path d={`M${x + 48},249 Q${x + 75},224 ${x + 102},249`} fill="none" stroke="#ffffff" strokeWidth={1.6} />
+          {[
+            [42, 244],
+            [56, 238],
+            [68, 233],
+            [80, 234],
+            [92, 240],
+            [106, 244],
+            [24, 245],
+            [123, 245],
+          ].map(([dx, cy], i) => (
+            <rect key={i} x={x + dx} y={cy} width={3.5} height={3.5} fill="#ffffff" stroke="#94a3b8" strokeWidth={0.7} />
+          ))}
+        </g>
+      )}
       {Array.from({ length: grains }, (_, i) => (
-        <rect key={i} x={x + 8 + ((i * 37) % 134)} y={246 - ((i * 53) % Math.max(10, h - 10))} width={4} height={4} fill={color} />
+        <rect
+          key={i}
+          x={x + 8 + ((i * 37) % 134)}
+          y={246 - ((i * 53) % Math.max(10, h - 10))}
+          width={4}
+          height={4}
+          fill={grainFill}
+          stroke={grainStroke}
+          strokeWidth={grainStroke ? 0.7 : undefined}
+        />
       ))}
+      <path d={`M${x},70 V250 H${x + 150} V70`} fill="none" stroke={C.ink} strokeWidth={2.2} strokeLinejoin="round" />
     </g>
   );
 }
@@ -84,12 +114,12 @@ export default function L12Concentracion() {
   ];
 
   return (
-    <Notebook lessonId="fq2-12" title="Disoluciones y concentración" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-12" title="Disoluciones y concentración" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · quién disuelve a quién">Soluto y disolvente</PageHeading>
+              <PageHeading eyebrow="Explicar; quién disuelve a quién">Soluto y disolvente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -101,8 +131,7 @@ export default function L12Concentracion() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Sal que se disuelve en agua">
-                    <Vaso x={160} salt={beat >= 1 ? 20 : 0} />
-                    {beat === 0 && <path d="M200,236 q35,-24 70,0 z" fill={C.secant} />}
+                    <Vaso x={160} salt={beat >= 1 ? 20 : 0} mound={beat === 0} />
                     <text x={235} y={280} textAnchor="middle" fontSize={14} fill={C.ink}>
                       {beat === 0 ? "sal en el fondo" : "sal disuelta"}
                     </text>
@@ -114,7 +143,7 @@ export default function L12Concentracion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · gramos en cada 100 g">Porcentaje en masa</PageHeading>
+              <PageHeading eyebrow="Explicar; gramos en cada 100 g">Porcentaje en masa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -152,7 +181,7 @@ export default function L12Concentracion() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · masa entre volumen">Gramos por litro</PageHeading>
+              <PageHeading eyebrow="Explicar; masa entre volumen">Gramos por litro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -183,47 +212,50 @@ export default function L12Concentracion() {
             </>
           );
         const solved = result?.ok === true;
-        const scale = (g: number) => 260 - g * 3;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Prepara una disolución al 10 %</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Prepara una disolución al 10 %</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">En el vaso hay 180 g de agua. Echa la sal necesaria para que la disolución tenga un 10 % de sal.</p>
-                <p className="nb-caption">Arrastra el punto morado del montón de sal: sube o baja de 5 en 5 g.</p>
-                <Formula tex={`\\dfrac{${state.salt}}{${state.salt} + 180} \\cdot 100 ${percent(state.salt) === 10 ? "=" : "\\approx"} ${decimalNumber(percent(state.salt), 1).tex}\\,\\%`} />
+                <p className="nb-caption">Elige sobres de sal y observa la masa total. Si te pasas, prepara otro vaso con agua limpia.</p>
+                <Formula tex={`\\dfrac{${state.salt}}{${state.salt} + 180} \\cdot 100 ${(state.salt * 1000) % (state.salt + WATER) === 0 ? "=" : "\\approx"} ${decimalNumber(percent(state.salt), 1).tex}\\,\\%`} />
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: añadir sal a 180 gramos de agua">
-                  <Vaso x={60} salt={state.salt} color={solved ? C.tangent : C.secant} />
-                  <line x1={330} x2={330} y1={scale(0)} y2={scale(60)} stroke={C.ink} strokeWidth={1.4} />
-                  {[0, 20, 40, 60].map((g) => (
-                    <g key={g}>
-                      <line x1={324} x2={336} y1={scale(g)} y2={scale(g)} stroke={C.ink} />
-                      <text x={344} y={scale(g) + 4} fontSize={12} fill={C.muted}>
-                        {`${g} g`}
-                      </text>
-                    </g>
-                  ))}
-                  <rect x={300} y={scale(state.salt)} width={22} height={scale(0) - scale(state.salt)} fill={`${C.secant}88`} />
-                  <DraggablePoint
-                    x={311}
-                    y={scale(state.salt)}
-                    label={`Sal: ${state.salt} gramos`}
-                    color={solved ? C.tangent : C.point}
-                    step={15}
-                    onMove={(_, my) => {
-                      const g = Math.max(0, Math.min(60, Math.round((260 - my) / 3 / 5) * 5));
-                      setState((s) => (s.salt === g ? s : { salt: g, checked: false }));
-                    }}
-                  />
-                </svg>
+                <div data-notebook-interactive>
+                  <svg className="nb-graph" viewBox="0 0 480 306" role="img" aria-label={`Vaso con 180 g de agua y ${state.salt} g de sal`}>
+                    <Vaso x={55} salt={state.salt} color={solved ? C.tangent : undefined} />
+                    <rect x={32} y={250} width={196} height={9} rx={4} fill={C.muted} />
+                    <rect x={41} y={259} width={178} height={42} rx={8} fill="#fffef7" stroke={C.ink} strokeWidth={2} />
+                    <rect x={82} y={265} width={96} height={29} rx={4} fill={`${C.tangent}20`} />
+                    <text x={130} y={286} textAnchor="middle" fill={C.ink} fontSize={19}>{WATER + state.salt} g</text>
+                    <text x={130} y={50} textAnchor="middle" fontSize={16} fill={C.muted}>Vaso tarado</text>
+                    <text x={342} y={75} textAnchor="middle" fontSize={17} fill={C.ink}>Masa de la disolución</text>
+                    <rect x={248} y={100} width={188} height={35} rx={4} fill={`${C.curve}33`} stroke={C.curve} />
+                    <rect x={248 + 188 * WATER / (WATER + state.salt)} y={100} width={188 * state.salt / (WATER + state.salt)} height={35} fill={C.secant} />
+                    <text x={248} y={168} fill={C.curve} fontSize={17}>Agua · {WATER} g</text>
+                    <text x={248} y={198} fill={C.secant} fontSize={17}>Sal · {state.salt} g</text>
+                  </svg>
+                  <div className="nb-controls">
+                    {[5, 10, 15].map((dose) => (
+                      <button key={dose} type="button" aria-label={`Añadir un sobre de ${dose} g de sal`}
+                        disabled={state.salt + dose > 60}
+                        onClick={() => setState((s) => ({ salt: Math.min(60, s.salt + dose), checked: false }))}>
+                        <svg width={58} height={54} viewBox="0 0 58 54" aria-hidden="true">
+                          <path d="M5 3 H53 L51 12 V42 L53 51 H5 L7 42 V12 Z" fill="#fffef7" stroke={C.secant} strokeWidth={1.6} />
+                          <path d="M7 10 H51 M7 44 H51" stroke={C.secant} strokeDasharray="3 2" />
+                          <text x={29} y={33} fontSize={16} textAnchor="middle" fill={C.ink}>{dose} g</text>
+                        </svg>
+                      </button>
+                    ))}
+                    <button type="button" disabled={!state.salt} onClick={() => setState(INITIAL)}>Otro vaso</button>
+                    <span role="status">{state.salt} g de sal · {state.salt + WATER} g en total</span>
+                  </div>
+                </div>
               </div>
             </div>
           </>

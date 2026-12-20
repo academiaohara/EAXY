@@ -16,7 +16,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("3.º ESO · 08 Funciones lineales", () => {
+describe("3.º ESO; 08 Funciones lineales", () => {
   it("las siete lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("proporcionalidad-mx-3eso")).toBe("n3e-41");
     expect(notebookTopicForLesson("funcion-mx-n-3eso")).toBe("n3e-42");

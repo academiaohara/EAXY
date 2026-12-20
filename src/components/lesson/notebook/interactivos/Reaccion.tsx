@@ -110,8 +110,10 @@ export function ReactionBench({
   };
   const st = balanceStatus(species, counts);
   const set = (key: string, v: number) => onChange?.({ ...counts, [key]: Math.max(0, Math.min(max, v)) });
-  const Y0 = 40;
-  const DY = 48;
+  const compact = max > 4;
+  const Y0 = compact ? 30 : 40;
+  const DY = compact ? 32 : 48;
+  const drawingScale = compact ? Math.min(scale, 0.4) : scale;
 
   return (
     <g>
@@ -135,8 +137,8 @@ export function ReactionBench({
                   ? { role: "button", tabIndex: 0, "aria-label": `Quitar una molécula de ${s.label} (hay ${n})`, style: { cursor: "pointer" }, ...press(() => set(s.key, n - 1)) }
                   : {})}
               >
-                <rect x={x - 46} y={Y0 + k * DY - 23} width={92} height={46} rx={8} fill="transparent" />
-                <MoleculeDrawing value={s.mol} x={x} y={Y0 + k * DY} scale={scale} color={done ? C.tangent : "#6b5a45"} />
+                <rect x={x - 46} y={Y0 + k * DY - (DY - 2) / 2} width={92} height={DY - 2} rx={8} fill="transparent" />
+                <MoleculeDrawing value={s.mol} x={x} y={Y0 + k * DY} scale={drawingScale} color={done ? C.tangent : "#6b5a45"} />
               </g>
             ))}
             <text x={x} y={226} textAnchor="middle" fontSize={15} fill={C.ink}>

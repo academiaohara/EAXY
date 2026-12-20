@@ -4,6 +4,7 @@ import { C } from "../../kit";
 import { useTween } from "../../tween";
 import { ExerciseNotebook, Show, type ExerciseFigure, type ExerciseSpec } from "../ExerciseSheet";
 
+import { hsub } from "../../svg-sub";
 /** 4.º ESO · 05 Expresiones algebraicas: ejercicios resueltos en pizarra. */
 const EXERCISES: ExerciseSpec[] = [
   {
@@ -29,6 +30,32 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "−12x⁴y³ y 3x³",
     answerTex: String.raw`-12x^4y^3 \qquad 3x^3`,
+  },
+  {
+    title: "El ortoedro",
+    level: "basico",
+    lesson: 3,
+    statement: String.raw`Un ortoedro mide $x$, $2x$ y 5 cm. Escribe con polinomios su volumen y su área total.`,
+    steps: [
+      { tex: String.raw`V = x \cdot 2x \cdot 5 = 10x^3`, say: "Multiplicamos las tres dimensiones: los números por un lado y las x por otro." },
+      { tex: String.raw`A = 2\,(x \cdot 2x + x \cdot 5 + 2x \cdot 5)`, say: "El ortoedro tiene tres parejas de caras iguales." },
+      { tex: String.raw`A = 2\,(2x^2 + 5x + 10x) = 4x^2 + 30x`, say: "Reducimos dentro del paréntesis y multiplicamos por 2." },
+    ],
+    answer: "V = 10x³ cm³; A = 4x² + 30x cm²",
+    answerTex: String.raw`V = 10x^3 \qquad A = 4x^2 + 30x`,
+  },
+  {
+    title: "Diferencia de dos cuadrados",
+    level: "basico",
+    lesson: 8,
+    statement: String.raw`Expresa y simplifica la diferencia de áreas entre un cuadrado de lado $x + 3$ y otro de lado $x$.`,
+    steps: [
+      { tex: String.raw`(x + 3)^2 - x^2`, say: "Escribimos las dos áreas y las restamos." },
+      { tex: String.raw`x^2 + 6x + 9 - x^2`, say: "Desarrollamos el cuadrado de una suma." },
+      { tex: String.raw`6x + 9`, say: "Los x² se anulan." },
+    ],
+    answer: "6x + 9",
+    answerTex: String.raw`6x + 9`,
   },
   {
     title: "Restar polinomios",
@@ -57,6 +84,32 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`(2x - 1)(x^2 + 3x - 2) = 2x^3 + 5x^2 - 7x + 2`,
   },
   {
+    title: "Quitar denominadores",
+    level: "medio",
+    lesson: 7,
+    statement: String.raw`Multiplica por el mínimo común múltiplo de los denominadores y simplifica: $$\frac{x + 1}{2} + \frac{x - 3}{5}$$`,
+    steps: [
+      { tex: String.raw`\text{m.c.m.}(2,\,5) = 10`, say: "Buscamos el mínimo común múltiplo." },
+      { tex: String.raw`10 \cdot \frac{x + 1}{2} + 10 \cdot \frac{x - 3}{5} = 5\,(x + 1) + 2\,(x - 3)`, say: "Multiplicamos cada fracción por 10: se van los denominadores." },
+      { tex: String.raw`5x + 5 + 2x - 6 = 7x - 1`, say: "Quitamos paréntesis y reducimos." },
+    ],
+    answer: "7x − 1",
+    answerTex: String.raw`7x - 1`,
+  },
+  {
+    title: "El jardín de 70 m de perímetro",
+    level: "medio",
+    lesson: 8,
+    statement: String.raw`Un jardín rectangular tiene 70 m de perímetro y $x$ metros de base. Expresa su superficie.`,
+    steps: [
+      { tex: String.raw`2x + 2h = 70 \;\Rightarrow\; h = 35 - x`, say: "Despejamos la altura del perímetro: base más altura son 35." },
+      { tex: String.raw`A = x\,(35 - x)`, say: "Multiplicamos base por altura." },
+      { tex: String.raw`A = 35x - x^2`, say: "Quitamos el paréntesis." },
+    ],
+    answer: "A = 35x − x² m²",
+    answerTex: String.raw`A = 35x - x^2`,
+  },
+  {
     title: "Sacar factor común",
     level: "reto",
     lesson: 6,
@@ -82,6 +135,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "El camino ocupa 4x + 4 m²",
     answerTex: String.raw`A = 4x + 4`,
+  },
+  {
+    title: "Opera y factoriza",
+    level: "reto",
+    lesson: 8,
+    statement: String.raw`Opera, simplifica y factoriza: $$(x - 3)(x + 3) + (x - 4)(x + 4) - 25$$`,
+    steps: [
+      { tex: String.raw`(x - 3)(x + 3) = x^2 - 9 \qquad (x - 4)(x + 4) = x^2 - 16`, say: "Las dos son sumas por diferencias: cuadrado menos cuadrado." },
+      { tex: String.raw`x^2 - 9 + x^2 - 16 - 25 = 2x^2 - 50`, say: "Juntamos términos semejantes." },
+      { tex: String.raw`2x^2 - 50 = 2\,(x^2 - 25) = 2\,(x - 5)(x + 5)`, say: "Sacamos factor común 2 y reconocemos otra suma por diferencia." },
+    ],
+    answer: "2x² − 50 = 2(x − 5)(x + 5)",
+    answerTex: String.raw`2\,(x - 5)(x + 5)`,
   },
 ];
 
@@ -136,7 +202,7 @@ function Jardin({ beat }: { beat: number }) {
       <rect x={x0} y={y0} width={X + 2 * m} height={X + 2 * m} fill={`${C.secant}${k > 0 ? "55" : "22"}`} stroke={C.secant} strokeWidth={2} />
       <rect x={x0 + m} y={y0 + m} width={X} height={X} fill={`${C.tangent}44`} stroke={C.tangent} strokeWidth={2} />
       <text x={x0 + m + X / 2} y={y0 + m + X / 2 + 6} textAnchor="middle" fontSize={18} fill={C.tangent}>
-        x²
+        {hsub("x²")}
       </text>
       <text x={x0 + m + X / 2} y={y0 + m + X + 20} textAnchor="middle" fontSize={15} fill={C.tangent}>
         x
@@ -151,7 +217,19 @@ function Jardin({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, null, null, Tabla, null, Jardin];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  null,
+  null,
+  null,
+  null,
+  Tabla,
+  null,
+  null,
+  null,
+  Jardin,
+  null,
+];
 
 export default function ExpresionesEjercicios() {
   return (

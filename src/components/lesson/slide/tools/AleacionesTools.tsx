@@ -385,7 +385,7 @@ export function DiagramaEutectico({ block }: { block: ToolBlock }) {
         </Stat>
         {kind === "LA" || kind === "LB" ? (
           <Stat color={MANIM.blue} label="Reparto">
-            Líquido ({fmtEs(cl, 0)} % B): {fmtEs(wl * 100, 0)} % · Sólido: {fmtEs((1 - wl) * 100, 0)} %
+            Líquido ({fmtEs(cl, 0)} % B): {fmtEs(wl * 100, 0)} %; Sólido: {fmtEs((1 - wl) * 100, 0)} %
           </Stat>
         ) : null}
         {kind === "sol" && s.c !== CE && s.c !== 0 && s.c !== 100 ? (

@@ -132,7 +132,7 @@ export function RepartoExplorador({ block }: { block: ToolBlock }) {
       }
     >
       <div className="text-[color:var(--stage-ink,#fff)]" data-testid="tool-readout">
-        <MathRenderer text={`$${v.a} + ${v.b} + ${v.c} = ${S}$ partes · cada parte: $${tx(v.total / S)}$`} className="text-lg" />
+        <MathRenderer text={`$${v.a} + ${v.b} + ${v.c} = ${S}$ partes; cada parte: $${tx(v.total / S)}$`} className="text-lg" />
         <div className="mt-2 grid grid-cols-3 gap-3 text-center" data-testid="tool-reparto">
           {amounts.map((m, i) => (
             <div key={i}>

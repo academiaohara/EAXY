@@ -1,5 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { getActiveAppDestination } from "@/lib/navigation/app-destinations";
+import { APP_DESTINATIONS, getActiveAppDestination } from "@/lib/navigation/app-destinations";
+
+describe("APP_DESTINATIONS", () => {
+  it("muestra las cinco secciones originales de illi school", () => {
+    expect(APP_DESTINATIONS).toEqual([
+      { key: "inicio", label: "Inicio", href: "/school" },
+      { key: "aprender", label: "Mi curso", href: "/aprender" },
+      { key: "explorar", label: "Explorar", href: "/aprender/explorar" },
+      { key: "repasar", label: "Repasar", href: "/repasar" },
+      { key: "progreso", label: "Mi progreso", href: "/perfil" },
+    ]);
+  });
+});
 
 describe("getActiveAppDestination", () => {
   it.each([

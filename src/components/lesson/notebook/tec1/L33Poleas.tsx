@@ -1,13 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, SetStateAction } from "react";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "../fq2/movimiento";
-import { Arrow } from "../fq2/fuerzas";
 import { plainRelation } from "../format";
+import { Badge, CadBackdrop, DimLine, ForceArrow, IsoBlock, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { PulleyWheel } from "./mecanismos";
 
 /** Tecnología 1.º ESO · 05 Mecanismos básicos · 3. Poleas y polipastos. */
 
@@ -34,17 +35,363 @@ export function checkHoist(n: number) {
 }
 
 /** Dibujo del reto. */
-const TOP = 40;
-const BLOCK_W = 150;
-const BX = 170;
+const TOP = 54;
+const BLOCK_W = 148;
+const BX = 152;
 
-export default function L33Poleas() {
-  const [state, setState] = useNotebookState("tec1-33", INITIAL, validate);
+function L33Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const [hoistAnim, setHoistAnim] = useState(true);
+  const [testLift, setTestLift] = useState(false);
+
+  const t = useLiveClock((page === 0 && hoistAnim) || (page === 1 && beat >= 1) || (page === 2 && testLift), 1.3);
+
+  if (page === 0) {
+    const pullStroke = hoistAnim ? (1 - Math.cos(t * 2)) * 18 : 0;
+    const fixedLoadY = 208 - pullStroke;
+    const fixedHandY = 178 + pullStroke;
+    const mobilePulleyY = 176 - pullStroke * 0.5;
+    const mobileHandY = 104 - pullStroke;
+
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; cambiar la dirección o reducir la fuerza">Polea fija y polea móvil</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Polea fija: su eje no se mueve. Solo cambia la dirección de la fuerza: F = R.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Polea móvil: sube con la carga, y la carga cuelga de dos tramos de cuerda. Reduce la fuerza a la mitad: F = R ÷ 2.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Polea fija y polea móvil">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="POLEA FIJA VS POLEA MÓVIL" />
+              <ToggleChip
+                x={306}
+                y={16}
+                w={154}
+                h={22}
+                label={hoistAnim ? "Pausar izado" : "Simular izado"}
+                ariaLabel="Simular el izado en polea fija y polea móvil"
+                active={hoistAnim}
+                color={TPAL.blueprint}
+                onClick={() => setHoistAnim((v) => !v)}
+              />
+
+              {/* Viga superior */}
+              <rect x={32} y={42} width={416} height={10} rx={3} fill={`url(#${id}-steel)`} stroke={TPAL.steelStroke} strokeWidth={1.2} />
+
+              {/* Polea fija (izquierda) */}
+              <line x1={126} y1={52} x2={126} y2={82} stroke={TPAL.steelStroke} strokeWidth={4} />
+              <line x1={104} y1={94} x2={104} y2={q(fixedLoadY)} stroke={TPAL.ink} strokeWidth={2.2} />
+              <line x1={148} y1={94} x2={148} y2={q(fixedHandY)} stroke={TPAL.warn} strokeWidth={2.2} />
+              <PulleyWheel cx={126} cy={94} r={22} angle={pullStroke / 22} color={TPAL.blueprint} strap="top" />
+
+              <IsoBlock
+                x={84}
+                y={q(fixedLoadY)}
+                w={40}
+                h={34}
+                dx={5}
+                dy={-4}
+                frontFill={`url(#${id}-stone)`}
+                topFill={TPAL.stoneLight}
+                sideFill={TPAL.stoneDark}
+                stroke={TPAL.stoneStroke}
+              />
+              <text x={104} y={q(fixedLoadY + 21)} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={TPAL.ink}>
+                R
+              </text>
+              <ForceArrow x1={148} y1={q(fixedHandY)} x2={148} y2={q(fixedHandY + 42)} color={TPAL.warn} width={2.6} label="F" />
+              <Badge x={126} y={288} text="fija: F = R" tone="blue" w={112} />
+
+              {/* Polea móvil (derecha) */}
+              {beat >= 1 && (
+                <g>
+                  <line x1={314} y1={52} x2={314} y2={q(mobilePulleyY)} stroke={TPAL.ink} strokeWidth={2.2} />
+                  <line x1={358} y1={q(mobilePulleyY)} x2={358} y2={q(mobileHandY)} stroke={TPAL.warn} strokeWidth={2.2} />
+                  <line x1={336} y1={q(mobilePulleyY)} x2={336} y2={q(mobilePulleyY + 34)} stroke={TPAL.steelStroke} strokeWidth={3} />
+
+                  <PulleyWheel cx={336} cy={q(mobilePulleyY)} r={22} angle={-pullStroke / 22} color={TPAL.ok} strap="bottom" />
+
+                  <IsoBlock
+                    x={316}
+                    y={q(mobilePulleyY + 34)}
+                    w={40}
+                    h={34}
+                    dx={5}
+                    dy={-4}
+                    frontFill={`url(#${id}-stone)`}
+                    topFill={TPAL.stoneLight}
+                    sideFill={TPAL.stoneDark}
+                    stroke={TPAL.stoneStroke}
+                  />
+                  <text x={336} y={q(mobilePulleyY + 55)} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={TPAL.ink}>
+                    R
+                  </text>
+
+                  <ForceArrow x1={358} y1={q(mobileHandY + 14)} x2={358} y2={q(mobileHandY - 26)} color={TPAL.warn} width={2.6} label="F" />
+
+                  <Badge x={282} y={q(mobilePulleyY - 38)} text="R/2" tone="ok" w={44} />
+                  <Badge x={392} y={q(mobilePulleyY - 38)} text="R/2" tone="ok" w={44} />
+                  <Badge x={336} y={288} text="móvil: F = R ÷ 2" tone="ok" w={132} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const liftPx = beat >= 1 ? (1 - Math.cos(t * 2)) * 11 : 0;
+    const lowerBlockY = 178 - liftPx;
+    const strandXs = [154, 198, 242, 286];
+
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; n tramos de cuerda">Polipasto: la carga se reparte</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Un polipasto combina poleas fijas y móviles. Si la carga cuelga de n tramos de cuerda, cada uno lleva una parte:</p>
+              <Formula tex="F = \dfrac{R}{n}" />
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>A cambio, para subir la carga una altura h hay que recoger n · h de cuerda.</p>
+              <Note tone="blue">Menos fuerza, más cuerda.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Polipasto de cuatro tramos">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="POLIPASTO DE 4 TRAMOS · REPARTO DE CARGA" />
+
+              {/* Viga superior */}
+              <rect x={92} y={42} width={276} height={10} rx={3} fill={`url(#${id}-steel)`} stroke={TPAL.steelStroke} strokeWidth={1.2} />
+
+              {/* 4 tramos de cuerda */}
+              {strandXs.map((x, idx) => (
+                <g key={x}>
+                  <line x1={x} y1={72} x2={x} y2={q(lowerBlockY)} stroke={TPAL.ink} strokeWidth={2} />
+                  <Badge x={x} y={q((72 + lowerBlockY) / 2 + (idx % 2 === 0 ? -10 : 12))} text="R/4" tone="blue" w={38} />
+                </g>
+              ))}
+
+              {/* Cuerda hacia el tirón de salida */}
+              <line x1={286} y1={72} x2={342} y2={72} stroke={TPAL.warn} strokeWidth={2} />
+              <ForceArrow x1={342} y1={72} x2={342} y2={q(126 + liftPx * 2.5)} color={TPAL.warn} width={2.6} label="F = R/4" />
+
+              {/* Cuadernal superior */}
+              <rect x={136} y={54} width={168} height={24} rx={6} fill={`url(#${id}-steel)`} stroke={TPAL.blueprint} strokeWidth={1.5} />
+              <PulleyWheel cx={176} cy={66} r={11} angle={liftPx * 0.25} color={TPAL.blueprint} />
+              <PulleyWheel cx={264} cy={66} r={11} angle={liftPx * 0.45} color={TPAL.blueprint} />
+
+              {/* Cuadernal inferior + carga R */}
+              <rect x={136} y={q(lowerBlockY - 10)} width={168} height={24} rx={6} fill={`url(#${id}-steel)`} stroke={TPAL.ok} strokeWidth={1.5} />
+              <PulleyWheel cx={176} cy={q(lowerBlockY + 2)} r={11} angle={liftPx * 0.15} color={TPAL.ok} />
+              <PulleyWheel cx={264} cy={q(lowerBlockY + 2)} r={11} angle={liftPx * 0.35} color={TPAL.ok} />
+
+              <line x1={220} y1={q(lowerBlockY + 14)} x2={220} y2={q(lowerBlockY + 28)} stroke={TPAL.steelStroke} strokeWidth={3} />
+              <IsoBlock
+                x={192}
+                y={q(lowerBlockY + 26)}
+                w={56}
+                h={40}
+                dx={6}
+                dy={-5}
+                frontFill={`url(#${id}-wood)`}
+                topFill={TPAL.woodLight}
+                sideFill={TPAL.woodDark}
+                stroke={TPAL.woodStroke}
+              />
+              <text x={220} y={q(lowerBlockY + 51)} textAnchor="middle" fontSize={12} fontWeight={700} fill={TPAL.ink}>
+                R
+              </text>
+
+              <Badge x={80} y={118} text="4 tramos" tone="neutral" w={80} />
+              {beat >= 1 && (
+                <g>
+                  <DimLine x1={120} y1={178} x2={120} y2={156} offset={-18} label="sube 1 m" color={TPAL.ok} />
+                  <Badge x={240} y={290} text="sube 1 m → recoges 4 m de cuerda" tone="warn" w={238} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkHoist(state.n) : null;
   const solved = result?.ok === true;
   const f = pull(state.n);
-  const lowY = 190;
-  const xs = Array.from({ length: state.n }, (_, k) => BX + 20 + (k * (BLOCK_W - 40)) / Math.max(1, state.n - 1));
+  const canLift = f <= MAX_F;
+  const liftOffset = testLift && canLift ? (1 - Math.cos(t * 2.1)) * 16 : 0;
+  const lowY = 176 - liftOffset;
+  const xs = Array.from({ length: state.n }, (_, k) =>
+    state.n === 1 ? BX + BLOCK_W / 2 : BX + 18 + (k * (BLOCK_W - 36)) / (state.n - 1),
+  );
+  const ropeBarH = Math.min(130, rope(state.n) * 9.5);
+  const gaugeRatio = Math.min(1, f / 200);
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Monta el polipasto</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Hay que subir 2 m un motor de 200 kg. Puedes tirar como mucho con 50 kg y quieres recoger la menor cuerda posible. Elige de cuántos tramos cuelga el motor.</p>
+          <p className="nb-caption">Arrastra el punto de la escala.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: número de tramos de cuerda de un polipasto">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="POLIPASTO DE TALLER · MOTOR 200 kg" />
+
+            <ToggleChip
+              x={338}
+              y={16}
+              w={122}
+              h={22}
+              label={testLift ? "Detener izado" : "Probar izado"}
+              ariaLabel="Simular el izado del motor con este polipasto"
+              active={testLift}
+              color={canLift ? TPAL.ok : TPAL.warn}
+              onClick={() => setTestLift((v) => !v)}
+            />
+
+            {/* Indicador lateral de cuerda recogida */}
+            <rect x={22} y={76} width={96} height={154} rx={7} fill="#ffffff" stroke={TPAL.panelBorder} />
+            <text x={70} y={94} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.muted}>
+              CUERDA
+            </text>
+            <rect x={54} y={102} width={32} height={116} rx={4} fill="#f1f5f9" stroke={TPAL.panelBorder} />
+            <rect x={56} y={q(216 - ropeBarH)} width={28} height={q(ropeBarH)} rx={3} fill={state.n === 4 ? TPAL.ok : TPAL.blueprint} fillOpacity={0.85} />
+            <Badge x={70} y={244} text={`cuerda: ${rope(state.n)} m`} tone={state.n === 4 ? "ok" : "neutral"} w={96} />
+
+            {/* Viga superior en I */}
+            <rect x={BX - 24} y={TOP - 14} width={BLOCK_W + 48} height={10} rx={3} fill={`url(#${id}-steel)`} stroke={TPAL.steelStroke} strokeWidth={1.2} />
+
+            {/* Tramos de cuerda */}
+            {xs.map((x) => (
+              <line key={x} x1={q(x)} x2={q(x)} y1={TOP + 18} y2={q(lowY - 12)} stroke={solved ? TPAL.ok : TPAL.ink} strokeWidth={2} />
+            ))}
+
+            {/* Cuadernal superior */}
+            <rect x={BX} y={TOP} width={BLOCK_W} height={22} rx={6} fill={`url(#${id}-steel)`} stroke={TPAL.blueprint} strokeWidth={1.4} />
+            {xs.map((x, idx) => (
+              <PulleyWheel key={idx} cx={x} cy={TOP + 11} r={8.5} angle={liftOffset * 0.25} color={TPAL.blueprint} />
+            ))}
+
+            {/* Cuadernal inferior */}
+            <rect x={BX} y={q(lowY - 22)} width={BLOCK_W} height={22} rx={6} fill={`url(#${id}-steel)`} stroke={solved ? TPAL.ok : TPAL.accent} strokeWidth={1.4} />
+            {xs.map((x, idx) => (
+              <PulleyWheel key={idx} cx={x} cy={q(lowY - 11)} r={8.5} angle={-liftOffset * 0.2} color={solved ? TPAL.ok : TPAL.accent} />
+            ))}
+
+            {/* Gancho y motor 2.5D de 200 kg */}
+            <line x1={BX + BLOCK_W / 2} y1={q(lowY)} x2={BX + BLOCK_W / 2} y2={q(lowY + 12)} stroke={TPAL.steelStroke} strokeWidth={3.2} />
+            <IsoBlock
+              x={BX + BLOCK_W / 2 - 38}
+              y={q(lowY + 12)}
+              w={76}
+              h={44}
+              dx={7}
+              dy={-5}
+              frontFill={`url(#${id}-steel)`}
+              topFill={TPAL.steelLight}
+              sideFill={TPAL.steelDark}
+              stroke={solved ? TPAL.ok : TPAL.steelStroke}
+            />
+            {[0, 1, 2, 3].map((k) => (
+              <line
+                key={k}
+                x1={BX + BLOCK_W / 2 - 28}
+                x2={BX + BLOCK_W / 2 + 28}
+                y1={q(lowY + 20 + k * 5)}
+                y2={q(lowY + 20 + k * 5)}
+                stroke={TPAL.steelStroke}
+                strokeWidth={1}
+                strokeOpacity={0.4}
+              />
+            ))}
+            <text x={BX + BLOCK_W / 2} y={q(lowY + 48)} textAnchor="middle" fontSize={12} fontWeight={700} fill={TPAL.ink}>
+              200 kg
+            </text>
+
+            {/* Cuerda hacia dinamómetro de la derecha */}
+            <line x1={BX + BLOCK_W} x2={342} y1={TOP + 11} y2={TOP + 11} stroke={canLift ? TPAL.ok : TPAL.warn} strokeWidth={2} />
+            <ForceArrow
+              x1={342}
+              y1={TOP + 11}
+              x2={342}
+              y2={q(TOP + 24 + Math.min(108, f * 0.54))}
+              color={canLift ? TPAL.ok : TPAL.warn}
+              width={2.6}
+            />
+
+            {/* Dinamómetro visual frente al límite de 50 kg */}
+            <rect x={360} y={56} width={96} height={176} rx={7} fill="#ffffff" stroke={TPAL.panelBorder} />
+            <text x={408} y={73} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={TPAL.muted}>
+              DINAMÓMETRO
+            </text>
+            <rect x={392} y={82} width={32} height={106} rx={4} fill="#f1f5f9" stroke={TPAL.panelBorder} />
+            <rect
+              x={394}
+              y={q(186 - gaugeRatio * 102)}
+              width={28}
+              height={q(gaugeRatio * 102)}
+              rx={3}
+              fill={canLift ? `url(#${id}-ok-bar)` : `url(#${id}-warn-bar)`}
+            />
+            {/* Línea límite 50 kg (25% de 200) */}
+            <line x1={382} x2={434} y1={q(186 - 0.25 * 102)} y2={q(186 - 0.25 * 102)} stroke={TPAL.ink} strokeWidth={1.6} strokeDasharray="3 2" />
+            <text x={436} y={q(186 - 0.25 * 102 + 3)} fontSize={8.5} fontWeight={700} fill={TPAL.ink}>
+              50
+            </text>
+            <Badge x={408} y={214} text={`F ${plainRelation(f, 1)} kg`} tone={canLift ? "ok" : "warn"} w={86} />
+
+            <TechRail
+              x0={160}
+              y={286}
+              width={220}
+              min={1}
+              max={6}
+              step={1}
+              value={state.n}
+              label="tramos"
+              unit=""
+              color={TPAL.accent}
+              onChange={(v) => setState((s) => (s.n === v ? s : { n: v, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L33Poleas() {
+  const [state, setState] = useNotebookState("tec1-33", INITIAL, validate);
+  const solved = state.checked && checkHoist(state.n).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -74,133 +421,8 @@ export default function L33Poleas() {
   ];
 
   return (
-    <Notebook lessonId="tec1-33" title="Poleas y polipastos" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · cambiar la dirección o reducir la fuerza">Polea fija y polea móvil</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Polea fija: su eje no se mueve. Solo cambia la dirección de la fuerza: F = R.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Polea móvil: sube con la carga, y la carga cuelga de dos tramos de cuerda. Reduce la fuerza a la mitad: F = R ÷ 2.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Polea fija y polea móvil">
-                    <line x1={40} x2={440} y1={30} y2={30} stroke={C.ink} strokeWidth={4} />
-                    <line x1={130} x2={130} y1={30} y2={60} stroke={C.ink} />
-                    <circle cx={130} cy={80} r={20} fill={`${C.curve}22`} stroke={C.curve} strokeWidth={2} />
-                    <line x1={110} x2={110} y1={80} y2={210} stroke={C.ink} />
-                    <line x1={150} x2={150} y1={80} y2={190} stroke={C.ink} />
-                    <rect x={90} y={210} width={40} height={36} fill={`${C.muted}88`} stroke={C.ink} />
-                    <Arrow x1={150} y1={190} x2={150} y2={240} color={C.derivative} />
-                    <text x={130} y={280} textAnchor="middle" fontSize={12} fill={C.curve}>
-                      fija: F = R
-                    </text>
-                    {beat >= 1 && (
-                      <g>
-                        <line x1={300} x2={300} y1={30} y2={170} stroke={C.ink} />
-                        <circle cx={320} cy={170} r={20} fill={`${C.tangent}22`} stroke={C.tangent} strokeWidth={2} />
-                        <line x1={340} x2={340} y1={170} y2={80} stroke={C.ink} />
-                        <rect x={302} y={196} width={36} height={34} fill={`${C.muted}88`} stroke={C.ink} />
-                        <line x1={320} x2={320} y1={190} y2={196} stroke={C.ink} />
-                        <Arrow x1={340} y1={100} x2={340} y2={50} color={C.derivative} />
-                        <text x={320} y={280} textAnchor="middle" fontSize={12} fill={C.tangent}>
-                          móvil: F = R ÷ 2
-                        </text>
-                      </g>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · n tramos de cuerda">Polipasto: la carga se reparte</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Un polipasto combina poleas fijas y móviles. Si la carga cuelga de n tramos de cuerda, cada uno lleva una parte:</p>
-                    <Formula tex="F = \dfrac{R}{n}" />
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>A cambio, para subir la carga una altura h hay que recoger n · h de cuerda.</p>
-                    <Note tone="blue">Menos fuerza, más cuerda.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Polipasto de cuatro tramos">
-                    <line x1={120} x2={360} y1={30} y2={30} stroke={C.ink} strokeWidth={4} />
-                    <rect x={170} y={40} width={140} height={20} rx={8} fill={`${C.curve}33`} stroke={C.curve} />
-                    <rect x={170} y={170} width={140} height={20} rx={8} fill={`${C.tangent}33`} stroke={C.tangent} />
-                    {[190, 223, 257, 290].map((x) => (
-                      <line key={x} x1={x} x2={x} y1={60} y2={170} stroke={C.ink} strokeWidth={1.5} />
-                    ))}
-                    <line x1={240} x2={240} y1={190} y2={200} stroke={C.ink} />
-                    <rect x={210} y={200} width={60} height={50} fill={`${C.muted}88`} stroke={C.ink} />
-                    <text x={240} y={230} textAnchor="middle" fontSize={12} fill={C.ink}>
-                      R
-                    </text>
-                    <text x={330} y={120} fontSize={12} fill={C.ink}>
-                      4 tramos
-                    </text>
-                    {beat >= 1 && (
-                      <text x={240} y={286} textAnchor="middle" fontSize={12} fill={C.derivative}>
-                        sube 1 m → recoges 4 m
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Monta el polipasto</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Hay que subir 2 m un motor de 200 kg. Puedes tirar como mucho con 50 kg y quieres recoger la menor cuerda posible. Elige de cuántos tramos cuelga el motor.</p>
-                <p className="nb-caption">Arrastra el punto de la escala.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: número de tramos de cuerda de un polipasto">
-                  <line x1={BX - 30} x2={BX + BLOCK_W + 30} y1={TOP - 10} y2={TOP - 10} stroke={C.ink} strokeWidth={4} />
-                  <rect x={BX} y={TOP} width={BLOCK_W} height={18} rx={8} fill={`${C.curve}33`} stroke={C.curve} />
-                  <rect x={BX} y={lowY - 18} width={BLOCK_W} height={18} rx={8} fill={`${C.tangent}33`} stroke={C.tangent} />
-                  {xs.map((x) => (
-                    <line key={x} x1={x} x2={x} y1={TOP + 18} y2={lowY - 18} stroke={solved ? C.tangent : C.ink} strokeWidth={1.8} />
-                  ))}
-                  <line x1={BX + BLOCK_W} x2={BX + BLOCK_W + 40} y1={TOP + 9} y2={TOP + 9} stroke={C.ink} strokeWidth={1.8} />
-                  <Arrow x1={BX + BLOCK_W + 40} y1={TOP + 9} x2={BX + BLOCK_W + 40} y2={TOP + 9 + Math.min(140, f * 0.7)} color={f > MAX_F ? C.derivative : C.tangent} />
-                  <text x={BX + BLOCK_W + 50} y={TOP + 40} fontSize={12} fill={f > MAX_F ? C.derivative : C.tangent}>
-                    {`F ${plainRelation(f, 1)} kg`}
-                  </text>
-                  <rect x={BX + BLOCK_W / 2 - 35} y={lowY} width={70} height={50} fill={`${C.muted}88`} stroke={C.ink} />
-                  <text x={BX + BLOCK_W / 2} y={lowY + 30} textAnchor="middle" fontSize={12} fill={C.ink}>
-                    200 kg
-                  </text>
-                  <text x={BX - 20} y={130} textAnchor="end" fontSize={12} fill={C.muted}>
-                    {`cuerda: ${rope(state.n)} m`}
-                  </text>
-                  <Scale x0={170} y={290} width={200} min={1} max={6} step={1} value={state.n} label="tramos" unit="" color={C.point} onChange={(v) => setState((s) => (s.n === v ? s : { n: v, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-33" title="Poleas y polipastos" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L33Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

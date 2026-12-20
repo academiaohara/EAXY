@@ -47,7 +47,7 @@ export function buildRadioAtomico(): AnimBuild {
           <Atomo x={660} r={150} carga="+19" nombre="K" capas={[30, 70, 110, 150]} color={MANIM.yellow} />
         </Fade>
         <Fade show={beat >= 4}>
-          <Txt x={400} y={34} size={24} color={MANIM.yellow}>← r aumenta · r disminuye →</Txt>
+          <Txt x={400} y={34} size={24} color={MANIM.yellow}>← r aumenta; r disminuye →</Txt>
         </Fade>
       </Canvas>
     ),

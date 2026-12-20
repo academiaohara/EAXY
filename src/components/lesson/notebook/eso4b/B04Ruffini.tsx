@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -66,7 +66,7 @@ export default function B04Ruffini() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la tabla">Dividir sin escribir las x</PageHeading>
+              <PageHeading eyebrow="Explicar; la tabla">Dividir sin escribir las x</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(2x³ + 3x + 1) : (x − 1). Coeficientes 2, 0, 3, 1 (falta x²) y a = 1.</p>
@@ -93,7 +93,7 @@ export default function B04Ruffini() {
           const r = ruffini(P, 1);
           return (
             <>
-              <PageHeading eyebrow="Explicar · resultado">Leer el cociente y el resto</PageHeading>
+              <PageHeading eyebrow="Explicar; resultado">Leer el cociente y el resto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">La fila de abajo es 2, 2, 5 | 6.</p>
@@ -132,7 +132,7 @@ export default function B04Ruffini() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · x + a">El signo de a</PageHeading>
+              <PageHeading eyebrow="Explicar; x + a">El signo de a</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Para dividir entre x + 4:</p>
@@ -159,16 +159,14 @@ export default function B04Ruffini() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Dividir entre x + 2</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Dividir entre x + 2</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra <strong>a</strong> sobre la recta para que la tabla divida <strong>2x³ − 5x² + 3</strong> entre <strong>x + 2</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

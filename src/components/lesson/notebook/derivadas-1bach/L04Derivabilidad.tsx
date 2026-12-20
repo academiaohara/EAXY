@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { useTween } from "../tween";
@@ -152,7 +152,7 @@ export default function L04Derivabilidad() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Relacionar · derivabilidad y continuidad">
+              <PageHeading eyebrow="Relacionar; derivabilidad y continuidad">
                 Si es derivable, es continua
               </PageHeading>
               <div className="nb-columns">
@@ -186,7 +186,7 @@ export default function L04Derivabilidad() {
           );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               Empalma sin esquina
             </PageHeading>
             <div className="nb-columns">
@@ -198,9 +198,7 @@ export default function L04Derivabilidad() {
                 </p>
                 <Formula tex={String.raw`f(x)=\begin{cases}x^2 & x\le 1\\ ${texSigned(state.c, state.m)} & x>1\end{cases}`} />
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -254,7 +252,7 @@ function LateralSheet({ beat }: { beat: number }) {
   const q = right ? h : -h;
   return (
     <>
-      <PageHeading eyebrow="Explicar · un límite con dos lados">
+      <PageHeading eyebrow="Explicar; un límite con dos lados">
         Derivada por la derecha y por la izquierda
       </PageHeading>
       <div className="nb-columns">
@@ -300,7 +298,7 @@ function CasesSheet({ beat }: { beat: number }) {
   const isJump = beat === 2;
   return (
     <>
-      <PageHeading eyebrow="Clasificar · cuatro situaciones">
+      <PageHeading eyebrow="Clasificar; cuatro situaciones">
         Cuándo falla la derivabilidad
       </PageHeading>
       <div className="nb-columns">

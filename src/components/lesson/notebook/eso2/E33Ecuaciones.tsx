@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -347,7 +347,7 @@ export default function E33Ecuaciones() {
           const boxValue = beat === 0 ? 1 : 2;
           return (
             <>
-              <PageHeading eyebrow="Explicar · igualdad con letras">Ecuación e identidad</PageHeading>
+              <PageHeading eyebrow="Explicar; igualdad con letras">Ecuación e identidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -420,7 +420,7 @@ export default function E33Ecuaciones() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · lo mismo en los dos miembros">La balanza y las operaciones</PageHeading>
+              <PageHeading eyebrow="Explicar; lo mismo en los dos miembros">La balanza y las operaciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -453,7 +453,7 @@ export default function E33Ecuaciones() {
           const color = beat >= 1 ? C.tangent : C.derivative;
           return (
             <>
-              <PageHeading eyebrow="Explicar · sustituir en los dos miembros">Comprobar una solución</PageHeading>
+              <PageHeading eyebrow="Explicar; sustituir en los dos miembros">Comprobar una solución</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -486,7 +486,7 @@ export default function E33Ecuaciones() {
         const boxColor = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Equilibra 3x − 4 = 8</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Equilibra 3x − 4 = 8</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -503,9 +503,7 @@ export default function E33Ecuaciones() {
                     Repartir en grupos iguales
                   </button>
                   <div style={{ display: "flex", gap: "0.5em", flexWrap: "wrap" }}>
-                    <button type="button" onClick={() => setState((s) => ({ ...s, checked: true, wrong: null }))}>
-                      Comprobar construcción
-                    </button>
+                    <CheckButton onClick={() => setState((s) => ({ ...s, checked: true, wrong: null }))} />
                     {state.history.length > 0 && (
                       <button
                         type="button"

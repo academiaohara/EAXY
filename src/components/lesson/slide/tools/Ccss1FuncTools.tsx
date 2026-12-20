@@ -59,7 +59,7 @@ export function InterpolacionExplorador({ block }: { block: ToolBlock }) {
         </Stat>
       </Readout>
       <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-int-tipo">
-        {`Recta: ${dentroL ? "interpolación" : "extrapolación"} · parábola: ${dentroC ? "interpolación" : "extrapolación"}`}
+        {`Recta: ${dentroL ? "interpolación" : "extrapolación"}; parábola: ${dentroC ? "interpolación" : "extrapolación"}`}
       </p>
       <p className="text-sm text-[color:var(--stage-ink,#fff)]" data-testid="tool-int-ecuaciones">
         {`y = ${m(rec.m, 3)}·x + ${m(rec.n, 3)}   ·   y = ${m(par.a, 3)}·x² + ${m(par.b, 3)}·x + ${m(par.c, 3)}`}

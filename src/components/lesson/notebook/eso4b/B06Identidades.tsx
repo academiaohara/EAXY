@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { checkCuadrado } from "./polinomios";
 
+import { hsub } from "../svg-sub";
 export { checkCuadrado };
 
 type State = { b: number; checked: boolean };
@@ -30,7 +31,7 @@ function SquareTiles({ b, x0 = 40, y0 = 30, labels = true }: { b: number; x0?: n
       <rect x={x0} y={y0} width={X} height={X} fill={`${C.curve}33`} stroke={C.curve} strokeWidth={2} />
       {labels && (
         <text x={x0 + X / 2} y={y0 + X / 2 + 7} textAnchor="middle" fontSize={20} fontFamily="Georgia, serif" fill={C.curve}>
-          x²
+          {hsub("x²")}
         </text>
       )}
       {Array.from({ length: b }, (_, k) => (
@@ -108,7 +109,7 @@ export default function B06Identidades() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · (a + b)²">Cuadrado de una suma</PageHeading>
+              <PageHeading eyebrow="Explicar; (a + b)²">Cuadrado de una suma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un cuadrado de lado x + 2.</p>
@@ -133,7 +134,7 @@ export default function B06Identidades() {
                     )}
                     {beat >= 0 && (
                       <text x={300} y={225} fontSize={16} fill={C.tangent}>
-                        2² = 4
+                        {hsub("2² = 4")}
                       </text>
                     )}
                   </svg>
@@ -145,7 +146,7 @@ export default function B06Identidades() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · (a − b)²">Cuadrado de una diferencia</PageHeading>
+              <PageHeading eyebrow="Explicar; (a − b)²">Cuadrado de una diferencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x − 7)²</p>
@@ -164,7 +165,7 @@ export default function B06Identidades() {
                     <rect x={60} y={40} width={220} height={220} fill={`${C.curve}22`} stroke={C.curve} strokeWidth={2} />
                     <rect x={60} y={40} width={150} height={150} fill={`${C.tangent}22`} stroke={C.tangent} strokeWidth={2} />
                     <text x={135} y={122} textAnchor="middle" fontSize={18} fontFamily="Georgia, serif" fill={C.tangent}>
-                      (x − 7)²
+                      {hsub("(x − 7)²")}
                     </text>
                     {beat >= 0 && (
                       <>
@@ -202,7 +203,7 @@ export default function B06Identidades() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · (a + b)(a − b)">Suma por diferencia</PageHeading>
+              <PageHeading eyebrow="Explicar; (a + b)(a − b)">Suma por diferencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x + 5)(x − 5)</p>
@@ -219,12 +220,12 @@ export default function B06Identidades() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Los términos cruzados se anulan">
                     <text x={240} y={120} textAnchor="middle" fontSize={26} fontFamily="Georgia, serif" fill={C.ink}>
-                      x² <tspan fill={C.secant} textDecoration={beat >= 1 ? "line-through" : undefined}>− 5x</tspan>{" "}
+                      {hsub("x² ")}<tspan fill={C.secant} textDecoration={beat >= 1 ? "line-through" : undefined}>− 5x</tspan>{" "}
                       <tspan fill={C.secant} textDecoration={beat >= 1 ? "line-through" : undefined}>+ 5x</tspan> − 25
                     </text>
                     {beat >= 1 && (
                       <text x={240} y={190} textAnchor="middle" fontSize={26} fontFamily="Georgia, serif" fill={C.tangent}>
-                        x² − 25
+                        {hsub("x² − 25")}
                       </text>
                     )}
                   </svg>
@@ -237,16 +238,14 @@ export default function B06Identidades() {
         const side = X + state.b * U;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El cuadrado de x² + 6x + 9</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El cuadrado de x² + 6x + 9</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra la esquina del cuadrado para cambiar su lado x + b hasta que sus fichas formen <strong>x² + 6x + 9</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

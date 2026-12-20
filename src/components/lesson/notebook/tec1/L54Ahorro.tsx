@@ -1,13 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, SetStateAction } from "react";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
+import { num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
-import { Card } from "./piezas";
+import { Badge, CadBackdrop, DimLine, IsoBlock, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { SvgButton } from "./robot";
 
 /** Tecnología 1.º ESO · 08 Tecnología sostenible · 3. Ahorro de materiales y de energía. */
@@ -42,13 +43,235 @@ export function checkLamp(bulb: number, hours: number) {
 
 const MAX_BAR = 4;
 
-export default function L54Ahorro() {
-  const [state, setState] = useNotebookState("tec1-54", INITIAL, validate);
+function L54Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const [compareLed, setCompareLed] = useState(false);
+  const t = useLiveClock(page === 2, 1.3);
+
+  if (page === 0) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; ahorrar desde el diseño">Ahorrar materiales</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Un perfil hueco tiene el mismo tamaño que uno macizo y gasta mucho menos material.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>También se ahorra aprovechando los recortes, eligiendo materiales reciclados o reciclables y haciendo productos duraderos y reparables.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Perfil macizo y perfil hueco del mismo tamaño">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="DISEÑO ESTRUCTURAL · MACIZO VS HUECO" />
+
+              <rect x={24} y={40} width={432} height={140} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+
+              {/* Perfil macizo 2.5D */}
+              <IsoBlock x={92} y={62} w={76} h={76} dx={12} dy={-9} frontFill={`url(#${id}-steel)`} topFill={TPAL.steelLight} sideFill={TPAL.steelDark} stroke={TPAL.warn} strokeWidth={1.6} />
+              <Badge x={134} y={160} text="macizo · 100 % material" tone="warn" w={144} />
+
+              {/* Perfil hueco 2.5D con abertura pasante */}
+              <polygon points="300,62 312,53 388,53 376,62" fill={TPAL.okSoft} stroke={TPAL.ok} strokeWidth={1.5} strokeLinejoin="round" />
+              <polygon points="376,62 388,53 388,129 376,138" fill="#86efac" stroke={TPAL.ok} strokeWidth={1.5} strokeLinejoin="round" />
+              <path d="M300,62 h76 v76 h-76 z M314,76 v48 h48 v-48 z" fill={TPAL.okSoft} fillRule="evenodd" stroke={TPAL.ok} strokeWidth={1.8} />
+              <DimLine x1={300} y1={138} x2={376} y2={138} offset={-90} label="mismo ancho" color={TPAL.blueprint} />
+              <Badge x={342} y={160} text="hueco · −44 % material" tone="ok" w={152} />
+
+              {beat >= 1 && (
+                <g>
+                  <Badge x={134} y={214} text="aprovechar recortes" tone="blue" w={172} />
+                  <Badge x={346} y={214} text="reciclado y reciclable" tone="blue" w={172} />
+                  <Badge x={240} y={268} text="duradero y reparable" tone="ok" w={248} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; vatios por horas">Energía = potencia × tiempo</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>La energía que gasta un aparato es su potencia por el tiempo que está encendido. Con la potencia en W y el tiempo en h, dividiendo entre 1000 sale en kilovatios hora (kWh).</p>
+              <Formula tex="E\ (\text{kWh}) = \dfrac{P\ (\text{W}) \cdot t\ (\text{h})}{1000}" />
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Una bombilla de 60 W encendida 5 h al día: E = 60 · 5 ÷ 1000 = 0,3 kWh al día, y 0,3 · 30 = 9 kWh al mes.</p>
+              <Note tone="blue">Para gastar menos: menos potencia o menos horas.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Rectángulo de energía: potencia por tiempo">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="ENERGÍA = ÁREA (POTENCIA × TIEMPO)" />
+
+              {beat >= 1 && (
+                <ToggleChip
+                  x={276}
+                  y={16}
+                  w={184}
+                  h={22}
+                  label={compareLed ? "Ocultar LED (8 W)" : "Comparar con LED (8 W)"}
+                  ariaLabel="Comparar bombilla de 60 W frente a LED de 8 W en el gráfico de energía"
+                  active={compareLed}
+                  color={TPAL.ok}
+                  onClick={() => setCompareLed((v) => !v)}
+                />
+              )}
+
+              <rect x={24} y={44} width={432} height={250} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <line x1={68} x2={68} y1={56} y2={256} stroke={TPAL.steelStroke} strokeWidth={2} />
+              <line x1={68} x2={428} y1={256} y2={256} stroke={TPAL.steelStroke} strokeWidth={2} />
+              <text x={58} y={62} textAnchor="end" fontSize={11} fontWeight={700} fill={TPAL.muted}>
+                W
+              </text>
+              <text x={428} y={274} textAnchor="end" fontSize={11} fontWeight={700} fill={TPAL.muted}>
+                h
+              </text>
+
+              {/* Rectángulo 60 W × 5 h */}
+              <rect x={68} y={76} width={300} height={180} fill={TPAL.warnSoft} stroke={TPAL.warn} strokeWidth={1.8} />
+              <text x={58} y={82} textAnchor="end" fontSize={11} fontWeight={700} fill={TPAL.warn}>
+                60
+              </text>
+              <text x={368} y={274} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.warn}>
+                5 h
+              </text>
+
+              {beat >= 1 && <Badge x={218} y={142} text="área = 300 Wh = 0,3 kWh" tone="warn" w={184} />}
+
+              {/* Rectángulo LED 8 W × 5 h superpuesto */}
+              {beat >= 1 && compareLed && (
+                <g>
+                  <rect x={68} y={232} width={300} height={24} fill={TPAL.ok} fillOpacity={0.35} stroke={TPAL.ok} strokeWidth={1.8} />
+                  <text x={58} y={248} textAnchor="end" fontSize={10.5} fontWeight={700} fill={TPAL.ok}>
+                    8
+                  </text>
+                  <Badge x={218} y={244} text="LED: 40 Wh = 0,04 kWh" tone="ok" w={164} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkLamp(state.bulb, state.hours) : null;
   const solved = result?.ok === true;
   const { name, w } = BULBS[state.bulb];
   const e = monthly(w, state.hours);
   const barW = (Math.min(e, MAX_BAR) / MAX_BAR) * 300;
+  const exact = Math.abs(e - TARGET) < 1e-9;
+  const meterSpin = q((t * w * 6) % 360);
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Una lámpara de 1,2 kWh al mes</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">La lámpara del escritorio debe gastar 1,2 kWh al mes. Elige la bombilla y cuántas horas al día está encendida.</p>
+          <p className="nb-caption">Pulsa la bombilla para cambiarla y mueve la escala de horas.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: bombilla y horas de una lámpara">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="CONTADOR MENSUAL · OBJETIVO 1,2 kWh" />
+
+            <rect x={22} y={40} width={436} height={214} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+
+            {/* Bombilla y halo proporcional */}
+            <circle cx={96} cy={98} r={q(22 + Math.min(20, w * 0.35))} fill="#facc15" fillOpacity={0.22} />
+            <circle cx={96} cy={98} r={22} fill="#fef9c3" stroke={TPAL.ink} strokeWidth={1.8} />
+            <path d="M84,98 q6,-13 12,0 q6,13 12,0" fill="none" stroke={TPAL.warn} strokeWidth={2.2} />
+
+            {/* Disco contador que gira más rápido con más potencia */}
+            <g transform={`translate(402, 98) rotate(${meterSpin})`}>
+              <circle cx={0} cy={0} r={18} fill={TPAL.panel} stroke={TPAL.steelStroke} strokeWidth={1.5} />
+              <line x1={0} y1={-15} x2={0} y2={15} stroke={TPAL.blueprint} strokeWidth={2} />
+              <circle cx={0} cy={-12} r={2.5} fill={TPAL.warn} />
+            </g>
+
+            <SvgButton
+              x={152}
+              y={74}
+              w={212}
+              h={30}
+              label={`${name}; ${w} W`}
+              aria={`bombilla: ${name}, ${w} W`}
+              onPress={() => setState((s) => ({ ...s, bulb: (s.bulb + 1) % 3, checked: false }))}
+              color={TPAL.accent}
+            />
+            <text x={258} y={122} textAnchor="middle" fontSize={10.5} fill={TPAL.muted}>
+              las tres dan una luz parecida
+            </text>
+
+            {/* Fórmula en vivo y barra comparadora frente a 1,2 kWh */}
+            <text x={60} y={166} fontSize={12} fontWeight={700} fill={TPAL.ink}>
+              {`E = ${w} · ${num(state.hours)} · 30 ÷ 1000 ${plainRelation(e)} kWh al mes`}
+            </text>
+            <rect x={60} y={178} width={300} height={26} rx={5} fill="#f1f5f9" stroke={TPAL.panelBorder} />
+            <rect
+              x={62}
+              y={180}
+              width={q(Math.max(4, barW - 4))}
+              height={22}
+              rx={4}
+              fill={solved || exact ? `url(#${id}-ok-bar)` : `url(#${id}-warn-bar)`}
+            />
+            {e > MAX_BAR && (
+              <text x={368} y={196} fontSize={12} fontWeight={700} fill={TPAL.warn}>
+                → {num(e, 1)}
+              </text>
+            )}
+            <line x1={q(60 + (TARGET / MAX_BAR) * 300)} x2={q(60 + (TARGET / MAX_BAR) * 300)} y1={172} y2={212} stroke={TPAL.ok} strokeWidth={2} strokeDasharray="4 3" />
+            <Badge x={q(60 + (TARGET / MAX_BAR) * 300)} y={228} text="meta: 1,2 kWh" tone="ok" w={104} />
+
+            <TechRail
+              x0={148}
+              y={284}
+              width={236}
+              min={0.5}
+              max={8}
+              step={0.5}
+              value={state.hours}
+              label="horas al día"
+              unit="h"
+              color={TPAL.accent}
+              onChange={(hours) => setState((s) => (s.hours === hours ? s : { ...s, hours, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L54Ahorro() {
+  const [state, setState] = useNotebookState("tec1-54", INITIAL, validate);
+  const solved = state.checked && checkLamp(state.bulb, state.hours).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -78,124 +301,8 @@ export default function L54Ahorro() {
   ];
 
   return (
-    <Notebook lessonId="tec1-54" title="Ahorro de materiales y de energía" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · ahorrar desde el diseño">Ahorrar materiales</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Un perfil hueco tiene el mismo tamaño que uno macizo y gasta mucho menos material.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>También se ahorra aprovechando los recortes, eligiendo materiales reciclados o reciclables y haciendo productos duraderos y reparables.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Perfil macizo y perfil hueco del mismo tamaño">
-                    <rect x={90} y={40} width={90} height={90} fill={`${C.secant}55`} stroke={C.secant} strokeWidth={2} />
-                    <text x={135} y={150} textAnchor="middle" fontSize={12} fill={C.ink}>
-                      macizo
-                    </text>
-                    <path d="M300,40 h90 v90 h-90 z M312,52 v66 h66 v-66 z" fill={`${C.tangent}55`} fillRule="evenodd" stroke={C.tangent} strokeWidth={2} />
-                    <text x={345} y={150} textAnchor="middle" fontSize={12} fill={C.ink}>
-                      hueco: menos material
-                    </text>
-                    {beat >= 1 && <Card x={130} y={210} w={170} h={40} label="aprovechar recortes" color={C.curve} />}
-                    {beat >= 1 && <Card x={350} y={210} w={170} h={40} label="reciclado y reciclable" color={C.curve} />}
-                    {beat >= 1 && <Card x={240} y={270} w={240} h={40} label="duradero y reparable" color={C.tangent} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · vatios por horas">Energía = potencia × tiempo</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>La energía que gasta un aparato es su potencia por el tiempo que está encendido. Con la potencia en W y el tiempo en h, dividiendo entre 1000 sale en kilovatios hora (kWh).</p>
-                    <Formula tex="E\ (\text{kWh}) = \dfrac{P\ (\text{W}) \cdot t\ (\text{h})}{1000}" />
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Una bombilla de 60 W encendida 5 h al día: E = 60 · 5 ÷ 1000 = 0,3 kWh al día, y 0,3 · 30 = 9 kWh al mes.</p>
-                    <Note tone="blue">Para gastar menos: menos potencia o menos horas.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Rectángulo de energía: potencia por tiempo">
-                    <line x1={60} x2={60} y1={40} y2={260} stroke={C.muted} />
-                    <line x1={60} x2={440} y1={260} y2={260} stroke={C.muted} />
-                    <text x={50} y={44} textAnchor="end" fontSize={11} fill={C.muted}>
-                      W
-                    </text>
-                    <text x={440} y={278} textAnchor="end" fontSize={11} fill={C.muted}>
-                      h
-                    </text>
-                    <rect x={60} y={260 - 180} width={5 * 60} height={180} fill={`${C.secant}33`} stroke={C.secant} />
-                    <text x={50} y={84} textAnchor="end" fontSize={11} fill={C.secant}>
-                      60
-                    </text>
-                    <text x={360} y={278} textAnchor="middle" fontSize={11} fill={C.secant}>
-                      5
-                    </text>
-                    {beat >= 1 && (
-                      <text x={210} y={176} textAnchor="middle" fontSize={14} fill={C.ink}>
-                        área = 300 Wh = 0,3 kWh
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Una lámpara de 1,2 kWh al mes</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">La lámpara del escritorio debe gastar 1,2 kWh al mes. Elige la bombilla y cuántas horas al día está encendida.</p>
-                <p className="nb-caption">Pulsa la bombilla para cambiarla y mueve la escala de horas.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: bombilla y horas de una lámpara">
-                  <circle cx={110} cy={90} r={26 + w * 0.5} fill={C.secant} opacity={0.12} />
-                  <circle cx={110} cy={90} r={24} fill="#fffef7" stroke={C.ink} strokeWidth={1.8} />
-                  <path d="M98,90 q6,-14 12,0 q6,14 12,0" fill="none" stroke={C.secant} strokeWidth={2} />
-                  <SvgButton x={190} y={64} w={220} h={30} label={`${name} · ${w} W`} aria={`bombilla: ${name}, ${w} W`} onPress={() => setState((s) => ({ ...s, bulb: (s.bulb + 1) % 3, checked: false }))} color={C.secant} />
-                  <text x={190} y={120} fontSize={11} fill={C.muted}>
-                    las tres dan una luz parecida
-                  </text>
-                  <text x={60} y={176} fontSize={12} fill={C.ink}>
-                    {`E = ${w} · ${num(state.hours)} · 30 ÷ 1000 ${plainRelation(e)} kWh al mes`}
-                  </text>
-                  <rect x={60} y={188} width={barW} height={26} fill={`${solved ? C.tangent : C.derivative}44`} stroke={solved ? C.tangent : C.derivative} />
-                  {e > MAX_BAR && (
-                    <text x={366} y={206} fontSize={11} fill={C.derivative}>
-                      …
-                    </text>
-                  )}
-                  <line x1={60 + (TARGET / MAX_BAR) * 300} x2={60 + (TARGET / MAX_BAR) * 300} y1={182} y2={220} stroke={C.tangent} strokeDasharray="4 3" />
-                  <text x={60 + (TARGET / MAX_BAR) * 300} y={232} textAnchor="middle" fontSize={10} fill={C.tangent}>
-                    1,2 kWh
-                  </text>
-                  <Scale x0={130} y={284} width={260} min={0.5} max={8} step={0.5} value={state.hours} label="horas al día" unit="h" color={C.point} onChange={(hours) => setState((s) => (s.hours === hours ? s : { ...s, hours, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-54" title="Ahorro de materiales y de energía" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L54Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

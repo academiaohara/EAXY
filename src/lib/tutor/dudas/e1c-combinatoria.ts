@@ -134,7 +134,7 @@ export const DUDAS_E1C_COMBINATORIA: ExerciseDoubts[] = [
   {
     id: "e1c-combinatoria-variaciones",
     setId: "e1c-combinatoria",
-    index: 2,
+    index: 3,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -192,7 +192,7 @@ export const DUDAS_E1C_COMBINATORIA: ExerciseDoubts[] = [
   {
     id: "e1c-combinatoria-primitiva",
     setId: "e1c-combinatoria",
-    index: 3,
+    index: 4,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -267,7 +267,7 @@ export const DUDAS_E1C_COMBINATORIA: ExerciseDoubts[] = [
   {
     id: "e1c-combinatoria-binomio",
     setId: "e1c-combinatoria",
-    index: 4,
+    index: 7,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -342,7 +342,7 @@ export const DUDAS_E1C_COMBINATORIA: ExerciseDoubts[] = [
   {
     id: "e1c-combinatoria-probabilidad",
     setId: "e1c-combinatoria",
-    index: 5,
+    index: 8,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -403,6 +403,189 @@ export const DUDAS_E1C_COMBINATORIA: ExerciseDoubts[] = [
             question: "¿Cuánto tardaría en acertar jugando una vez por semana?",
             steps: [{ say: "Dividimos las combinaciones entre las 52 semanas del año.", tex: String.raw`13\,983\,816 : 52 \approx 268\,920` }],
             result: { say: "De media, unos 269 000 años." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-combinatoria-foto",
+    setId: "e1c-combinatoria",
+    index: 2,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "coc1-foto-1a",
+            question: "¿Qué es 6!?",
+            steps: [
+              { say: "Multiplicamos 6 · 5 · 4 · 3 · 2 · 1: cada sitio tiene una persona menos para elegir." },
+            ],
+            result: { say: "720." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "coc1-foto-2a",
+            question: "¿Por qué un bloque?",
+            steps: [
+              { say: "Tratamos a la pareja como una sola pieza: quedan 5 piezas." },
+            ],
+            result: { say: "120 órdenes." },
+          },
+          {
+            id: "coc1-foto-2b",
+            question: "¿Por qué por 2?",
+            steps: [
+              { say: "Contamos que dentro del bloque pueden ir Ana-Luis o Luis-Ana." },
+            ],
+            result: { say: "240." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-combinatoria-comite",
+    setId: "e1c-combinatoria",
+    index: 5,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "coc1-comite-1a",
+            question: "¿Por qué separar?",
+            steps: [
+              { say: "Vemos que el presidente es un cargo distinto y los vocales son iguales entre sí." },
+            ],
+            result: { say: "Primero el presidente." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "coc1-comite-2a",
+            question: "¿Por qué entre 2?",
+            steps: [
+              { say: "Contamos 7 · 6 parejas ordenadas, pero Ana-Luis y Luis-Ana son la misma pareja de vocales." },
+            ],
+            result: { say: "21." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "coc1-comite-3a",
+            question: "¿Puedo empezar por los vocales?",
+            steps: [
+              { say: "Calculamos C(8, 2) · 6 = 28 · 6 = 168." },
+            ],
+            result: { say: "Sale igual." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-combinatoria-contrasenas",
+    setId: "e1c-combinatoria",
+    index: 6,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "coc1-contrasenas-1a",
+            question: "¿Por qué variaciones?",
+            steps: [
+              { say: "Comprobamos que ABCD y DCBA son contraseñas distintas." },
+            ],
+            result: { say: "Importa el orden." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "coc1-contrasenas-2a",
+            question: "¿Por qué 10²?",
+            steps: [
+              { say: "Contamos 10 cifras posibles en cada uno de los 2 huecos." },
+            ],
+            result: { say: "100." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "coc1-contrasenas-3a",
+            question: "¿Por qué multiplicar?",
+            steps: [
+              { say: "Combinamos cada bloque de letras con cada bloque de cifras." },
+            ],
+            result: { say: "Principio de multiplicación." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-combinatoria-poker",
+    setId: "e1c-combinatoria",
+    index: 9,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "coc1-poker-1a",
+            question: "¿Por qué combinaciones?",
+            steps: [
+              { say: "Comprobamos que tener las mismas cinco cartas en otro orden es la misma mano." },
+            ],
+            result: { say: "658 008 manos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "coc1-poker-2a",
+            question: "¿Por qué 36?",
+            steps: [
+              { say: "Elegimos la quinta carta entre las que no son ases." },
+            ],
+            result: { say: "36 manos favorables." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "coc1-poker-3a",
+            question: "¿Cómo se simplifica?",
+            steps: [
+              { say: "Dividimos 658 008 entre 36." },
+            ],
+            result: { say: "18 278." },
           },
         ],
       },

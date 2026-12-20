@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { LessonTutorDock } from "@/components/lesson/LessonTutorDock";
 import { TutorPanel } from "@/components/lesson/TutorPanel";
+import { NotebookDoubtView } from "@/components/tutor/notebook-doubt-view";
 import type { HelpNode, HelpOption } from "@/lib/lesson/help-route";
 import type { TutorLogEntry } from "@/lib/lesson/tutor-log";
 
@@ -22,7 +23,7 @@ export type NotebookTutor = {
   /** Frases que dice al abrir la hoja (una a una, en el globo). */
   say?: string[];
   /** Dudas que se pueden preguntar desde su panel. */
-  doubts?: NotebookDoubt[];
+  doubts?: readonly NotebookDoubt[];
   /** Frases que dice una sola vez, al llegar al último paso de la hoja. */
   finalSay?: string[];
   /** Si está, pulsar a Illi llama a esto en vez de abrir su panel (la hoja enseña su propio índice de dudas). */
@@ -35,7 +36,7 @@ export type NotebookTutor = {
 
 const ROOT = "root";
 
-function helpNodeFor(id: string, doubts: NotebookDoubt[]): HelpNode | null {
+function helpNodeFor(id: string, doubts: readonly NotebookDoubt[]): HelpNode | null {
   if (id === ROOT)
     return {
       id: ROOT,
@@ -64,7 +65,8 @@ function helpNodeFor(id: string, doubts: NotebookDoubt[]): HelpNode | null {
 
 /**
  * Illi en el cuaderno: habla al abrir cada hoja y, al pulsarlo, abre el panel
- * con lo que ha dicho y las dudas frecuentes de esa hoja, como en las lecciones.
+ * con lo que ha dicho y las dudas frecuentes de esa hoja. Cada duda elegida se
+ * explica, además, en una pizarra por encima de la hoja (`NotebookDoubtView`).
  */
 export function NotebookTutorLayer({
   page,
@@ -80,7 +82,11 @@ export function NotebookTutorLayer({
 }) {
   const [open, setOpen] = useState(false);
   const [log, setLog] = useState<TutorLogEntry[]>([]);
-  const [nodeId, setNodeId] = useState<string | null>(null);
+  const [nodePage, setNodePage] = useState<{ page: number; id: string } | null>(null);
+  const nodeId = nodePage?.page === page ? nodePage.id : null;
+  // Duda elegida: se explica en una pizarra por encima de la hoja, como en los ejercicios resueltos.
+  const [board, setBoard] = useState<{ page: number; doubt: NotebookDoubt } | null>(null);
+  const boardDoubt = board?.page === page ? board.doubt : null;
   // Habla solo la primera vez que se abre cada hoja; después, todo queda en su panel.
   const [spoken, setSpoken] = useState<number[]>([]);
   const [spokenEnd, setSpokenEnd] = useState<number[]>([]);
@@ -114,7 +120,9 @@ export function NotebookTutorLayer({
 
   const enterNode = (id: string) => {
     const node = helpNodeFor(id, doubts);
-    setNodeId(node ? id : null);
+    setNodePage(node ? { page, id } : null);
+    const doubt = doubts.find((item) => item.id === id);
+    if (doubt) setBoard({ page, doubt });
     if (node)
       add({
         key: `help:${stepId}:${id}:${Date.now()}`,
@@ -133,7 +141,7 @@ export function NotebookTutorLayer({
       stepId,
     });
     if (option.next === null) {
-      setNodeId(null);
+      setNodePage(null);
       add({
         key: `help:${stepId}:fin:${Date.now()}`,
         author: "tutor",
@@ -141,6 +149,17 @@ export function NotebookTutorLayer({
         stepId,
       });
     } else enterNode(option.next);
+  };
+
+  const openPanel = () => {
+    setOpen(true);
+    if (say.length === 0 && doubts.length > 0 && nodeId === null) {
+      const root = helpNodeFor(ROOT, doubts);
+      if (root) {
+        setNodePage({ page, id: ROOT });
+        add({ key: `help:${stepId}:${ROOT}`, author: "tutor", text: root.message, stepId });
+      }
+    }
   };
 
   const helpNode = nodeId ? helpNodeFor(nodeId, doubts) : null;
@@ -154,7 +173,7 @@ export function NotebookTutorLayer({
         <LessonTutorDock
           speechKey={`notebook:${stepId}${ending ? ":fin" : ""}`}
           messages={ending ? finalSay : firstVisit ? say : []}
-          onOpenPanel={onOpen ?? (() => setOpen(true))}
+          onOpenPanel={onOpen ?? openPanel}
           openLabel={onOpen ? tutor?.openLabel : undefined}
           onSpeak={onSpeak}
           panelOpen={open}
@@ -169,7 +188,7 @@ export function NotebookTutorLayer({
         reaction={helpNode ? "thinking" : "idle"}
         onClose={() => {
           setOpen(false);
-          setNodeId(null);
+          setNodePage(null);
         }}
         onStartHelp={() => {
           add({
@@ -182,6 +201,13 @@ export function NotebookTutorLayer({
         }}
         onChooseOption={choose}
       />
+      {boardDoubt && (
+        <NotebookDoubtView
+          doubt={boardDoubt}
+          pageLabel={pageTitles[page] ? `Hoja ${page + 1} · ${pageTitles[page]}` : `Hoja ${page + 1}`}
+          onClose={() => setBoard(null)}
+        />
+      )}
     </>
   );
 }

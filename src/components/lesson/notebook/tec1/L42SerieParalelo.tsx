@@ -1,13 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, SetStateAction } from "react";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "../fq2/movimiento";
-import { Battery, Lamp, Wire } from "../fq3/circuito";
 import { plainRelation } from "../format";
+import { Badge, CadBackdrop, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { CurrentFlow, Dot, TechBattery, TechLamp } from "./circuitos";
 
 /** Tecnología 1.º ESO · 06 Iniciación a la electricidad · 5. Circuitos en serie y en paralelo. */
 
@@ -38,54 +39,341 @@ export function checkGarland(mode: Mode, n: number) {
   return { ok: false, message: `En serie con ${n} lámparas, cada una recibe 4,5 ÷ ${n} ${plainRelation(v, 2)} V, menos de 1,5: lucen débiles.` };
 }
 
-/** Grieta roja sobre una lámpara fundida. */
-function Crack({ x, y }: { x: number; y: number }) {
-  return <path d={`M${x - 6},${y - 18} l4,6 l-4,4 l5,5`} fill="none" stroke={C.derivative} strokeWidth={1.6} />;
-}
-
-/** Circuito pequeño de dos lámparas, en serie o en paralelo, con la esquina superior izquierda en (x0, y0).
- *  `out` funde la segunda lámpara. */
-function Pair({ x0, y0, mode, out = false }: { x0: number; y0: number; mode: Mode; out?: boolean }) {
-  const serieGlow = out ? 0 : 0.45;
-  if (mode === "serie")
+/** Circuito pequeño de dos lámparas, en serie o en paralelo, con flujo animado. */
+function Pair({ x0, y0, mode, out = false, phase }: { x0: number; y0: number; mode: Mode; out?: boolean; phase: number }) {
+  const serieGlow = out ? 0 : 0.48;
+  if (mode === "serie") {
     return (
       <g>
-        <Wire points={[[x0, y0 + 60], [x0, y0], [x0 + 170, y0], [x0 + 170, y0 + 120], [x0, y0 + 120], [x0, y0 + 60]]} />
-        <Battery x={x0} y={y0 + 60} />
-        <Lamp x={x0 + 60} y={y0} glow={serieGlow} />
-        <Lamp x={x0 + 115} y={y0} glow={serieGlow} />
-        {out && <Crack x={x0 + 115} y={y0} />}
+        <CurrentFlow
+          points={[
+            [x0, y0 + 60],
+            [x0, y0],
+            [x0 + 170, y0],
+            [x0 + 170, y0 + 120],
+            [x0, y0 + 120],
+            [x0, y0 + 60],
+          ]}
+          active={!out}
+          phase={phase}
+          speed={30}
+        />
+        <TechBattery x={x0} y={y0 + 60} />
+        <TechLamp x={x0 + 60} y={y0} glow={serieGlow} />
+        <TechLamp x={x0 + 118} y={y0} glow={serieGlow} blown={out} />
       </g>
     );
+  }
   return (
     <g>
-      <Wire points={[[x0, y0 + 60], [x0, y0], [x0 + 170, y0]]} />
-      <Wire points={[[x0 + 170, y0 + 120], [x0, y0 + 120], [x0, y0 + 60]]} />
-      <Wire points={[[x0 + 80, y0], [x0 + 80, y0 + 120]]} />
-      <Wire points={[[x0 + 170, y0], [x0 + 170, y0 + 120]]} />
-      <Battery x={x0} y={y0 + 60} />
-      <Lamp x={x0 + 80} y={y0 + 60} glow={0.9} />
-      <Lamp x={x0 + 170} y={y0 + 60} glow={out ? 0 : 0.9} />
-      {out && <Crack x={x0 + 170} y={y0 + 60} />}
+      <CurrentFlow
+        points={[
+          [x0, y0 + 60],
+          [x0, y0],
+          [x0 + 82, y0],
+        ]}
+        active
+        phase={phase}
+        speed={48}
+      />
+      <CurrentFlow
+        points={[
+          [x0 + 82, y0 + 120],
+          [x0, y0 + 120],
+          [x0, y0 + 60],
+        ]}
+        active
+        phase={phase}
+        speed={48}
+      />
+      <CurrentFlow
+        points={[
+          [x0 + 82, y0],
+          [x0 + 82, y0 + 120],
+        ]}
+        active
+        phase={phase}
+        speed={48}
+      />
+      <CurrentFlow
+        points={[
+          [x0 + 82, y0],
+          [x0 + 170, y0],
+          [x0 + 170, y0 + 120],
+          [x0 + 82, y0 + 120],
+        ]}
+        active={!out}
+        phase={phase}
+        speed={48}
+      />
+      <Dot x={x0 + 82} y={y0} />
+      <Dot x={x0 + 82} y={y0 + 120} />
+      <TechBattery x={x0} y={y0 + 60} />
+      <TechLamp x={x0 + 82} y={y0 + 60} glow={0.92} />
+      <TechLamp x={x0 + 170} y={y0 + 60} glow={out ? 0 : 0.92} blown={out} />
     </g>
   );
 }
 
 /** Dibujo del reto. */
-const TOP = 80;
-const BOT = 240;
-const X0 = 50;
-const X1 = 430;
+const TOP = 84;
+const BOT = 224;
+const X0 = 56;
+const X1 = 428;
 
-export default function L42SerieParalelo() {
-  const [state, setState] = useNotebookState("tec1-42", INITIAL, validate);
+function L42Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const [secondBroken, setSecondBroken] = useState(true);
+  const t = useLiveClock(true, 1.3);
+
+  if (page === 0) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; uno tras otro o cada uno en su rama">Un camino o varios</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>En serie, los receptores van uno a continuación del otro: la corriente tiene un único camino. La tensión de la pila se reparte entre ellos y lucen menos.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>En paralelo, cada receptor está en su propia rama: hay varios caminos. Cada uno recibe la tensión entera de la pila.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Dos lámparas en serie y dos lámparas en paralelo">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="CONEXIÓN EN SERIE VS EN PARALELO" />
+
+              <rect x={22} y={44} width={210} height={250} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <Pair x0={48} y0={92} mode="serie" phase={t} />
+              <Badge x={127} y={258} text="serie: 2,25 V cada una" tone="blue" w={156} />
+
+              {beat >= 1 && (
+                <g>
+                  <rect x={246} y={44} width={212} height={250} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+                  <Pair x0={270} y0={92} mode="paralelo" phase={t} />
+                  <Badge x={352} y={258} text="paralelo: 4,5 V cada una" tone="ok" w={162} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; quitar una y mirar la otra">Si una lámpara se funde</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>En serie, si una lámpara se funde, el único camino queda cortado y se apagan todas.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>En paralelo, solo se apaga la que falla; las demás ramas siguen cerradas.</p>
+              <Note tone="blue">Por eso las instalaciones de una casa van en paralelo.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Al quitar una lámpara, en serie se apagan todas y en paralelo sigue la otra">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="EFECTO DE UNA LÁMPARA FUNDIDA" />
+              <ToggleChip
+                x={276}
+                y={16}
+                w={186}
+                h={22}
+                label={secondBroken ? "2.ª lámpara: fundida" : "2.ª lámpara: sana"}
+                ariaLabel="Fundir o reponer la segunda lámpara para comparar serie y paralelo"
+                active={secondBroken}
+                color={TPAL.warn}
+                onClick={() => setSecondBroken((v) => !v)}
+              />
+
+              <rect x={22} y={46} width={210} height={248} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <Pair x0={48} y0={92} mode="serie" out={secondBroken} phase={t} />
+              <Badge
+                x={127}
+                y={258}
+                text={secondBroken ? "serie: se apagan todas" : "serie: ambas lucen débiles"}
+                tone={secondBroken ? "warn" : "blue"}
+                w={168}
+              />
+
+              {beat >= 1 && (
+                <g>
+                  <rect x={246} y={46} width={212} height={248} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+                  <Pair x0={270} y0={92} mode="paralelo" out={secondBroken} phase={t} />
+                  <Badge
+                    x={352}
+                    y={258}
+                    text={secondBroken ? "paralelo: la otra sigue" : "paralelo: ambas lucen fuerte"}
+                    tone="ok"
+                    w={168}
+                  />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkGarland(state.mode, state.n) : null;
   const solved = result?.ok === true;
   const v = lampVoltage(state.mode, state.n);
   const blown = v > RATED;
-  const xs = Array.from({ length: state.n }, (_, k) => 110 + ((k + 0.5) * (X1 - 130)) / state.n);
+  const activeFlow = !blown;
+  const xs = Array.from({ length: state.n }, (_, k) => 116 + ((k + 0.5) * (X1 - 134)) / state.n);
   const toggle = () => setState((s) => ({ ...s, mode: s.mode === "serie" ? "paralelo" : "serie", checked: false }));
   const lampY = state.mode === "serie" ? TOP : (TOP + BOT) / 2;
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Guirnalda de 4,5 V</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Tienes una pila de 4,5 V y lámparas pequeñas de 1,5 V. Monta una guirnalda en la que todas luzcan bien: ni débiles ni fundidas.</p>
+          <p className="nb-caption">Pulsa el recuadro del montaje para cambiarlo y arrastra el punto de la escala.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: guirnalda de lámparas en serie o en paralelo">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="GUIRNALDA DE 4,5 V · LÁMPARAS DE 1,5 V" />
+
+            <rect x={22} y={40} width={436} height={224} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+
+            {/* Selector serie / paralelo */}
+            <g
+              role="button"
+              tabIndex={0}
+              aria-label={`montaje: ${state.mode}`}
+              data-notebook-interactive="true"
+              onClick={(e) => {
+                e.stopPropagation();
+                toggle();
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  toggle();
+                }
+              }}
+              style={{ cursor: "pointer" }}
+            >
+              <rect x={306} y={46} width={142} height={26} rx={6} fill={TPAL.accentSoft} stroke={TPAL.accent} strokeWidth={1.3} />
+              <text x={377} y={63} textAnchor="middle" fontSize={12} fontWeight={700} fill={TPAL.accent}>
+                {`montaje: ${state.mode}`}
+              </text>
+            </g>
+
+            {/* Lazo principal y ramas en paralelo */}
+            {state.mode === "serie" ? (
+              <CurrentFlow
+                points={[
+                  [X0, 154],
+                  [X0, TOP],
+                  [X1, TOP],
+                  [X1, BOT],
+                  [X0, BOT],
+                  [X0, 154],
+                ]}
+                active={activeFlow}
+                phase={t}
+                speed={v === RATED ? 42 : 24}
+              />
+            ) : (
+              <g>
+                <CurrentFlow
+                  points={[
+                    [X0, 154],
+                    [X0, TOP],
+                    [xs[xs.length - 1], TOP],
+                  ]}
+                  active={activeFlow}
+                  phase={t}
+                />
+                <CurrentFlow
+                  points={[
+                    [xs[xs.length - 1], BOT],
+                    [X0, BOT],
+                    [X0, 154],
+                  ]}
+                  active={activeFlow}
+                  phase={t}
+                />
+                {xs.map((x) => (
+                  <g key={x}>
+                    <CurrentFlow
+                      points={[
+                        [x, TOP],
+                        [x, BOT],
+                      ]}
+                      active={activeFlow}
+                      phase={t}
+                    />
+                    <Dot x={x} y={TOP} />
+                    <Dot x={x} y={BOT} />
+                  </g>
+                ))}
+              </g>
+            )}
+
+            <TechBattery x={X0} y={154} label="4,5 V" />
+
+            {xs.map((x) => (
+              <TechLamp key={x} x={q(x)} y={lampY} glow={blown ? 0 : Math.min(1, v / RATED) * 0.92} blown={blown} />
+            ))}
+
+            <Badge
+              x={244}
+              y={state.mode === "serie" ? 154 : 248}
+              text={`tensión en cada lámpara ${plainRelation(v, 2)} V${blown ? " · fundidas" : v < RATED ? " · débiles" : " · óptima"}`}
+              tone={blown ? "warn" : solved || v === RATED ? "ok" : "blue"}
+              w={274}
+            />
+
+            <TechRail
+              x0={148}
+              y={290}
+              width={218}
+              min={1}
+              max={6}
+              step={1}
+              value={state.n}
+              label="lámparas"
+              unit=""
+              color={TPAL.accent}
+              onChange={(n) => setState((s) => (s.n === n ? s : { ...s, n, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L42SerieParalelo() {
+  const [state, setState] = useNotebookState("tec1-42", INITIAL, validate);
+  const solved = state.checked && checkGarland(state.mode, state.n).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -115,115 +403,8 @@ export default function L42SerieParalelo() {
   ];
 
   return (
-    <Notebook lessonId="tec1-42" title="Circuitos en serie y en paralelo" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · uno tras otro o cada uno en su rama">Un camino o varios</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>En serie, los receptores van uno a continuación del otro: la corriente tiene un único camino. La tensión de la pila se reparte entre ellos y lucen menos.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>En paralelo, cada receptor está en su propia rama: hay varios caminos. Cada uno recibe la tensión entera de la pila.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Dos lámparas en serie y dos lámparas en paralelo">
-                    <Pair x0={40} y0={90} mode="serie" />
-                    <text x={125} y={250} textAnchor="middle" fontSize={12} fill={C.curve}>
-                      serie: 2,25 V cada una
-                    </text>
-                    {beat >= 1 && <Pair x0={270} y0={90} mode="paralelo" />}
-                    {beat >= 1 && (
-                      <text x={355} y={250} textAnchor="middle" fontSize={12} fill={C.tangent}>
-                        paralelo: 4,5 V cada una
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · quitar una y mirar la otra">Si una lámpara se funde</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>En serie, si una lámpara se funde, el único camino queda cortado y se apagan todas.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>En paralelo, solo se apaga la que falla; las demás ramas siguen cerradas.</p>
-                    <Note tone="blue">Por eso las instalaciones de una casa van en paralelo.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Al quitar una lámpara, en serie se apagan todas y en paralelo sigue la otra">
-                    <Pair x0={40} y0={90} mode="serie" out />
-                    <text x={125} y={250} textAnchor="middle" fontSize={12} fill={C.derivative}>
-                      serie: se apagan todas
-                    </text>
-                    {beat >= 1 && <Pair x0={270} y0={90} mode="paralelo" out />}
-                    {beat >= 1 && (
-                      <text x={355} y={250} textAnchor="middle" fontSize={12} fill={C.tangent}>
-                        paralelo: la otra sigue
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Guirnalda de 4,5 V</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Tienes una pila de 4,5 V y lámparas pequeñas de 1,5 V. Monta una guirnalda en la que todas luzcan bien: ni débiles ni fundidas.</p>
-                <p className="nb-caption">Pulsa el recuadro del montaje para cambiarlo y arrastra el punto de la escala.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: guirnalda de lámparas en serie o en paralelo">
-                  <Wire points={[[X0, 160], [X0, TOP], [X1, TOP], [X1, BOT], [X0, BOT], [X0, 160]]} />
-                  {state.mode === "paralelo" && xs.map((x) => <Wire key={x} points={[[x, TOP], [x, BOT]]} />)}
-                  <Battery x={X0} y={160} label="4,5 V" />
-                  {xs.map((x) => (
-                    <g key={x}>
-                      <Lamp x={x} y={lampY} glow={blown ? 0 : Math.min(1, v / RATED) * 0.9} />
-                      {blown && <Crack x={x} y={lampY} />}
-                    </g>
-                  ))}
-                  <text x={240} y={state.mode === "serie" ? 120 : 270} textAnchor="middle" fontSize={12} fill={blown ? C.derivative : solved ? C.tangent : C.ink}>
-                    {`tensión en cada lámpara ${plainRelation(v, 2)} V${blown ? " · fundidas" : ""}`}
-                  </text>
-                  <g role="button" tabIndex={0} aria-label={`montaje: ${state.mode}`} onClick={toggle} onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      toggle();
-                    }
-                  }} style={{ cursor: "pointer" }}>
-                    <rect x={330} y={22} width={130} height={30} rx={6} fill={`${C.point}18`} stroke={C.point} />
-                    <text x={395} y={42} textAnchor="middle" fontSize={13} fill={C.point}>
-                      {`montaje: ${state.mode}`}
-                    </text>
-                  </g>
-                  <Scale x0={150} y={296} width={200} min={1} max={6} step={1} value={state.n} label="lámparas" unit="" color={C.secant} onChange={(n) => setState((s) => (s.n === n ? s : { ...s, n, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-42" title="Circuitos en serie y en paralelo" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L42Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

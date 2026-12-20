@@ -36,7 +36,7 @@ export const controladoresProgramablesLesson: InteractiveLesson = {
     calc("calc-adc", "De número a tensión", "Un conversor A/D de 10 bits con referencia de 5 V lee $768$. ¿Qué tensión, en V, hay en la entrada? (2 decimales)",
       nums(3.75, 3.76, 3.754), "$V = 768/1023\\cdot 5 \\approx 3{,}75$ V.", "Proporción de 1023 sobre 5 V."),
     calc("calc-pwm", "Tensión media", "Una salida PWM de $5$ V tiene un ciclo de trabajo del $40\\,\\%$. ¿Cuál es su tensión media en V?",
-      nums(2), "$V_{media} = 0{,}40\\cdot 5 = 2$ V.", "D · Vcc."),
+      nums(2), "$V_{media} = 0{,}40\\cdot 5 = 2$ V.", "D; Vcc."),
     sort("clasifica-pin", "Tipo de pin", "Clasifica cada conexión de la placa.",
       [["ed", "Entrada digital", "cobalt"], ["ea", "Entrada analógica", "amber"], ["sd", "Salida digital", "emerald"], ["pwm", "Salida PWM", "violet"]],
       [["Pulsador", "ed"], ["Final de carrera", "ed"], ["LDR en divisor", "ea"], ["Sensor de temperatura analógico", "ea"], ["Zumbador (suena o no)", "sd"], ["Relé", "sd"], ["Brillo de un LED", "pwm"], ["Velocidad de un motor", "pwm"]],

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -94,7 +94,7 @@ export default function A108ProbCompuestas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · experiencias independientes">Independientes</PageHeading>
+              <PageHeading eyebrow="Explicar; experiencias independientes">Independientes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Se lanza un dado y después una moneda.</p>
@@ -129,7 +129,7 @@ export default function A108ProbCompuestas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · experiencias dependientes">Dependientes</PageHeading>
+              <PageHeading eyebrow="Explicar; experiencias dependientes">Dependientes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">De una baraja de 40 cartas se sacan dos, sin devolver la primera.</p>
@@ -167,7 +167,7 @@ export default function A108ProbCompuestas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · reemplazamiento">Con y sin reemplazamiento</PageHeading>
+              <PageHeading eyebrow="Explicar; reemplazamiento">Con y sin reemplazamiento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Urna con 3 bolas verdes y 2 rojas. Sale una roja.</p>
@@ -200,16 +200,14 @@ export default function A108ProbCompuestas() {
         const take = (c: "g" | "r") => setState((s) => ({ ...s, green: s.green - (c === "g" ? 1 : 0), red: s.red - (c === "r" ? 1 : 0), checked: false }));
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La urna después de sacar</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La urna después de sacar</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   En la urna hay 3 verdes y 2 rojas. Sale una <strong>verde</strong> y <strong>no se devuelve</strong>. Deja la urna de la derecha como queda: pulsa una bola para sacarla o una de la reserva para meterla.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

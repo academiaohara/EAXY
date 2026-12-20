@@ -1,11 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
+import { num } from "../fq2/movimiento";
+import { Balloon } from "./laboratorio";
+import { GasPump, MoleSamples } from "./reacciones";
 
 /** Física y Química 4.º ESO · 05 Reacciones químicas · 1. Mol, masa molar y volumen de un gas. */
 
@@ -17,11 +19,11 @@ export const MOLAR_V = 22.4;
 export const STEP_L = 5.6;
 
 type State = { k: number; checked: boolean };
-const INITIAL: State = { k: 5, checked: false };
+const INITIAL: State = { k: 0, checked: false };
 const validate = (raw: unknown): State => {
   const s = (raw ?? {}) as Partial<State>;
   const ok = typeof s.k === "number" && Number.isInteger(s.k) && s.k >= 0 && s.k <= 6;
-  return { k: ok ? (s.k as number) : 5, checked: s.checked === true };
+  return { k: ok ? (s.k as number) : 0, checked: s.checked === true };
 };
 
 /** Moles a partir de la masa (n = m / M) y volumen de un gas en CN (V = n · 22,4). */
@@ -41,8 +43,6 @@ export default function L17MolGases() {
   const [state, setState] = useNotebookState("fq4-17", INITIAL, validate);
   const result = state.checked ? checkBalloon(state.k) : null;
   const solved = result?.ok === true;
-  const V = state.k * STEP_L;
-  const r = 22 + Math.sqrt(V) * 14;
 
   const pages: NotebookPage[] = [
     {
@@ -72,16 +72,16 @@ export default function L17MolGases() {
   ];
 
   return (
-    <Notebook lessonId="fq4-17" title="Mol, masa molar y volumen de un gas" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-17" title="Mol, masa molar y volumen de un gas" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar partículas">El mol</PageHeading>
+              <PageHeading eyebrow="Explicar; contar partículas">El mol</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
-                    <p>La <strong>masa molar</strong> M (g/mol) es la masa de 1 mol y coincide con la masa molecular: M(H₂O) = 18 g/mol.</p>
+                    <p>La <strong>masa molar</strong> M (g/mol) es la masa de 1 mol y su valor numérico coincide con el de la masa molecular en u: M(H₂O) = 18 g/mol.</p>
                     <Formula tex="n = \dfrac{m}{M} \qquad N = n \cdot N_A" />
                   </Reveal>
                   <Reveal at={1} beat={beat}>
@@ -90,18 +90,7 @@ export default function L17MolGases() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Un mol de agua y un mol de oxígeno">
-                    <rect x={90} y={150} width={90} height={80} rx={8} fill={`${C.curve}33`} stroke={C.ink} />
-                    <text x={135} y={255} textAnchor="middle" fontSize={13} fill={C.ink}>
-                      1 mol H₂O · 18 g
-                    </text>
-                    {beat >= 1 && (
-                      <>
-                        <rect x={290} y={120} width={90} height={110} rx={8} fill={`${C.derivative}33`} stroke={C.ink} />
-                        <text x={335} y={255} textAnchor="middle" fontSize={13} fill={C.ink}>
-                          1 mol O₂ · 32 g
-                        </text>
-                      </>
-                    )}
+                    <MoleSamples show={beat >= 1} />
                   </svg>
                 </div>
               </div>
@@ -110,26 +99,56 @@ export default function L17MolGases() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · PV = nRT">Gases</PageHeading>
+              <PageHeading eyebrow="Explicar; PV = nRT">Gases</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
                     <Formula tex="P \cdot V = n \cdot R \cdot T \qquad R = 0{,}082\ \tfrac{\text{atm·L}}{\text{mol·K}}" />
-                    <p>Con T en kelvin: K = °C + 273.</p>
+                    <p>Con T en kelvin: T (K) = t (°C) + 273,15.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
-                    <p>En condiciones normales (0 °C y 1 atm), 1 mol de cualquier gas ocupa 22,4 L.</p>
+                    <p>En condiciones normales (0 °C y 1 atm), 1 mol de gas ideal ocupa aproximadamente 22,4 L.</p>
                     <Note tone="blue">A 300 K y 1 atm, 1 mol ocupa 0,082 · 300 = 24,6 L.</Note>
                   </Reveal>
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Un mol de gas en condiciones normales">
-                    <rect x={160} y={70} width={160} height={160} fill={`${C.curve}18`} stroke={C.ink} />
-                    <text x={240} y={160} textAnchor="middle" fontSize={16} fill={C.ink}>
+                    <rect x={14} y={10} width={452} height={300} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                    <rect x={28} y={22} width={250} height={22} rx={11} fill={`${C.curve}1c`} stroke={`${C.curve}55`} />
+                    <text x={153} y={37} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.curve}>
+                      VOLUMEN MOLAR DE UN GAS
+                    </text>
+                    <Balloon x={426} y={56} w={36} h={42} />
+
+                    <polygon points="104,108 142,78 272,78 234,108" fill={`${C.curve}22`} stroke={C.ink} strokeWidth={1.3} strokeLinejoin="round" />
+                    <polygon points="234,108 272,78 272,208 234,238" fill={`${C.curve}18`} stroke={C.ink} strokeWidth={1.3} strokeLinejoin="round" />
+                    <rect x={104} y={108} width={130} height={130} fill={`${C.curve}14`} stroke={C.ink} strokeWidth={1.5} />
+                    {[0, 1, 2, 3, 4, 5].map((i) => (
+                      <circle key={i} cx={128 + ((i * 37) % 86)} cy={128 + ((i * 29) % 92)} r={4} fill={C.curve} opacity={0.7} />
+                    ))}
+                    <rect x={126} y={154} width={86} height={34} rx={8} fill="#fffef7" stroke={C.curve} />
+                    <text x={169} y={177} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.curve}>
                       {beat >= 1 ? "22,4 L" : "1 mol"}
                     </text>
-                    <text x={240} y={255} textAnchor="middle" fontSize={12} fill={C.muted}>
-                      0 °C · 1 atm
+
+                    <rect x={300} y={106} width={144} height={54} rx={9} fill="#faf6ec" stroke="#d9d0be" />
+                    <text x={372} y={129} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.ink}>
+                      Condiciones normales
+                    </text>
+                    <text x={372} y={148} textAnchor="middle" fontSize={11.5} fill={C.muted}>
+                      0 °C (273 K) · 1 atm
+                    </text>
+
+                    <rect x={300} y={174} width={144} height={58} rx={9} fill="#faf6ec" stroke="#d9d0be" />
+                    <text x={372} y={198} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.derivative}>
+                      A 300 K y 1 atm
+                    </text>
+                    <text x={372} y={218} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
+                      {beat >= 1 ? "1 mol → 24,6 L" : "P · V = n · R · T"}
+                    </text>
+
+                    <text x={240} y={276} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.muted}>
+                      {beat >= 1 ? "Gas ideal en CN · aproximadamente 22,4 L por mol" : "T siempre en kelvin: T (K) = t (°C) + 273,15"}
                     </text>
                   </svg>
                 </div>
@@ -138,42 +157,19 @@ export default function L17MolGases() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Infla el globo de oxígeno</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Infla el globo de oxígeno</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Metes 16 g de oxígeno (O₂) en un globo, a 0 °C y 1 atm. ¿Qué volumen ocupa?</p>
-                <p className="nb-caption">Arrastra el punto de la escala de volumen: el globo se infla.</p>
+                <p className="nb-caption">Pulsa la bomba para inflar el globo. Si te pasas, abre la válvula. Cada pulsación añade o retira 5,6 L en condiciones normales.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: volumen de 16 gramos de oxígeno en condiciones normales">
-                  <ellipse cx={240} cy={140} rx={r * 0.85} ry={r} fill={solved ? `${C.tangent}55` : `${C.derivative}44`} stroke={solved ? C.tangent : C.derivative} strokeWidth={2} />
-                  <path d={`M240,${140 + r} l-6,10 h12 z`} fill={C.derivative} />
-                  <path d={`M240,${150 + r} q-10,20 4,40`} fill="none" stroke={C.ink} />
-                  <text x={240} y={145} textAnchor="middle" fontSize={14} fill={C.ink}>
-                    O₂ · 16 g
-                  </text>
-                  <Scale
-                    x0={110}
-                    y={295}
-                    width={240}
-                    min={0}
-                    max={33.6}
-                    step={STEP_L}
-                    value={V}
-                    label="V"
-                    unit="L"
-                    color={C.derivative}
-                    onChange={(v) => {
-                      const k = Math.round(v / STEP_L);
-                      setState((s) => (s.k === k ? s : { k, checked: false }));
-                    }}
-                  />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" data-notebook-interactive aria-label="Reto: volumen de 16 gramos de oxígeno en condiciones normales">
+                  <GasPump k={state.k} step={STEP_L} change={(k) => setState({ k, checked: false })} />
                 </svg>
               </div>
             </div>

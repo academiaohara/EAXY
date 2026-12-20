@@ -24,10 +24,10 @@ export const TEMA_3: TestQuestion[] = [
     lesson: "construccion-placa",
     q: "¿Por qué un motor de inducción no llega nunca a la velocidad de sincronismo?",
     options: [
-      "Solo por el rozamiento de los rodamientos",
-      "Porque el campo se para al acercarse",
-      "Porque a esa velocidad el rotor no corta flujo: no hay corriente en el rotor ni par",
-      "Porque el núcleo se saturaría",
+      "Solo por el rozamiento de los rodamientos y del ventilador",
+      "Porque el campo se frena al acercarse el rotor a su velocidad",
+      "Porque en sincronismo el rotor no corta flujo y se queda sin par",
+      "Porque el núcleo se saturaría al llegar a esa velocidad",
     ],
     answer: 2,
     steps: [
@@ -51,7 +51,7 @@ export const TEMA_3: TestQuestion[] = [
     id: "t3-fases",
     lesson: "campo-giratorio",
     q: "Se intercambian dos fases de la alimentación de un motor en marcha. ¿Qué ocurre?",
-    options: ["El campo invierte su sentido: el motor frena y arranca al revés", "Nada", "Se para y ya no arranca", "Gira al doble de velocidad"],
+    options: ["El campo cambia de sentido: el motor frena y gira al revés", "Nada: el campo y el motor siguen girando en el mismo sentido", "Se para y ya no vuelve a arrancar por sí solo", "Gira al doble de velocidad en el mismo sentido"],
     answer: 0,
     steps: [
       {
@@ -81,10 +81,6 @@ export const TEMA_3: TestQuestion[] = [
         say: "La frecuencia que ve el rotor se calcula como la de la red, pero con esa velocidad relativa:",
         tex: String.raw`f_2 = \frac{p \cdot (n_1 - n)}{60} \paso{Sustituyo la diferencia} f_2 = s \cdot \frac{p \cdot n_1}{60} = s \cdot f`,
       },
-      {
-        say: "Con un deslizamiento del 3 % a 50 Hz, el rotor ve solo 1,5 Hz:",
-        tex: String.raw`f_2 = 0{,}03 \cdot 50 = 1{,}5 \text{ Hz}`,
-      },
     ],
   },
   {
@@ -92,10 +88,10 @@ export const TEMA_3: TestQuestion[] = [
     lesson: "campo-giratorio",
     q: "Un campo magnético giratorio se puede crear…",
     options: [
-      "solo con un imán que gira",
-      "con bobinas trifásicas fijas recorridas por corrientes trifásicas, o con un imán o electroimán que se hace girar",
-      "solo con corriente continua",
-      "solo con un rotor de jaula",
+      "con un imán que gira, pero nunca con bobinas fijas",
+      "con bobinas fijas y corrientes trifásicas, o con un imán que gira",
+      "solo con corriente continua en bobinas fijas",
+      "solo con un rotor de jaula alimentado en trifásica a través de anillos",
     ],
     answer: 1,
     steps: [
@@ -122,10 +118,10 @@ export const TEMA_3: TestQuestion[] = [
     lesson: "campo-giratorio",
     q: "El porcentaje de armónicos de espacio de la fuerza magnetomotriz de un devanado…",
     options: [
-      "crece con la corriente",
-      "desaparece en vacío",
-      "depende de la forma del devanado y no de la corriente, que solo escala su amplitud",
-      "solo depende de la frecuencia",
+      "crece con la corriente que recorre el devanado",
+      "desaparece en vacío, cuando la corriente magnetizante es pequeña",
+      "depende de cómo está hecho el devanado, no de la corriente",
+      "solo depende de la frecuencia de alimentación",
     ],
     answer: 2,
     steps: [
@@ -148,10 +144,10 @@ export const TEMA_3: TestQuestion[] = [
     lesson: "campo-giratorio",
     q: "¿Para qué se reparte cada fase en varias ranuras por polo y se acorta el paso de las bobinas?",
     options: [
-      "Para acercar la fuerza magnetomotriz a una senoide y reducir armónicos",
-      "Para ahorrar cobre",
-      "Para aumentar la corriente de vacío",
-      "Para cambiar el número de polos",
+      "Para que la fuerza magnetomotriz se parezca más a una senoide",
+      "Para ahorrar cobre en las cabezas de las bobinas",
+      "Para aumentar la corriente de vacío y con ella el flujo del entrehierro",
+      "Para cambiar el número de polos del devanado",
     ],
     answer: 0,
     steps: [
@@ -197,10 +193,10 @@ export const TEMA_3: TestQuestion[] = [
     lesson: "circuito-equivalente-par",
     q: "En el arranque directo de un motor de jaula…",
     options: [
-      "la corriente es parecida a la nominal",
-      "la corriente es varias veces la nominal y el factor de potencia es bajo",
-      "el par es nulo",
-      "el deslizamiento vale 0",
+      "la corriente es parecida a la nominal, pero el par de arranque es muy bajo",
+      "la corriente es varias veces la nominal, con factor de potencia bajo",
+      "el par es nulo hasta que el rotor empieza a girar",
+      "el deslizamiento vale 0 porque el rotor está parado",
     ],
     answer: 1,
     steps: [
@@ -234,10 +230,6 @@ export const TEMA_3: TestQuestion[] = [
         say: "Las pérdidas en la jaula son las de su resistencia real:",
         tex: String.raw`P_{Cu2} = 3 \cdot R^{\,\prime}_2 \cdot {I^{\,\prime}_2}^2 \paso{Comparo con la del entrehierro} P_{Cu2} = s \cdot P_a`,
       },
-      {
-        say: "El resto se convierte en potencia mecánica interna:",
-        tex: String.raw`P_{mi} = P_a - P_{Cu2} = (1 - s) \cdot P_a`,
-      },
     ],
   },
   {
@@ -245,10 +237,10 @@ export const TEMA_3: TestQuestion[] = [
     lesson: "construccion-placa",
     q: "¿Por qué los motores se diseñan con un deslizamiento nominal pequeño?",
     options: [
-      "Porque la jaula se queda con la fracción $s$ de la potencia del entrehierro: con $s$ pequeño hay buen rendimiento",
-      "Para que giren más despacio",
-      "Para tener más par de arranque",
-      "Para no necesitar ventilador",
+      "Porque la jaula pierde la fracción $s$ de la potencia que le llega",
+      "Porque así giran más despacio y dan más par",
+      "Para tener más par de arranque con la misma corriente",
+      "Para no necesitar ventilador aunque trabajen muchas horas seguidas",
     ],
     answer: 0,
     steps: [
@@ -269,7 +261,7 @@ export const TEMA_3: TestQuestion[] = [
     id: "t3-vacio",
     lesson: "construccion-placa",
     q: "En proporción a la nominal, la corriente de vacío de un motor es mucho mayor que la de un transformador. ¿Por qué?",
-    options: ["Por las pérdidas mecánicas", "Porque el rotor es de jaula", "Por la frecuencia del rotor", "Porque el flujo tiene que cruzar el entrehierro"],
+    options: ["Por las pérdidas mecánicas del rozamiento y la ventilación", "Porque el rotor es de jaula y está en cortocircuito", "Por la frecuencia de las corrientes del rotor", "Porque el flujo tiene que cruzar el entrehierro"],
     answer: 3,
     steps: [
       {
@@ -308,7 +300,7 @@ export const TEMA_3: TestQuestion[] = [
     id: "t3-tension-desliz",
     lesson: "caracteristica-lineal",
     q: "Un motor mueve una carga de par constante y baja la tensión. ¿Qué pasa con el deslizamiento?",
-    options: ["Baja", "No cambia", "Sube, y con él las pérdidas en la jaula", "Se anula"],
+    options: ["Baja, y con él las pérdidas en la jaula", "No cambia, porque el par es el mismo", "Sube, y con él las pérdidas en la jaula", "Se anula, y el motor se para"],
     answer: 2,
     steps: [
       {
@@ -320,11 +312,6 @@ export const TEMA_3: TestQuestion[] = [
         tex: String.raw`k \cdot U^2 \cdot s = k \cdot U^{\,\prime 2} \cdot s^{\,\prime} \paso{Despejo el nuevo deslizamiento} s^{\,\prime} = s \cdot \left(\frac{U}{U^{\,\prime}}\right)^2`,
       },
       {
-        say: "En esa zona la corriente del rotor es la tensión entre R′2/s. Con un 10 % menos de tensión, s sube un 23 % y la corriente un 11 %:",
-        tex: String.raw`I^{\,\prime}_2 \approx \frac{U}{R^{\,\prime}_2 / s} = \frac{U \cdot s}{R^{\,\prime}_2}
-          \frac{I_{nueva}}{I} = 0{,}9 \cdot \frac{1}{0{,}81} \approx 1{,}11`,
-      },
-      {
         say: "Con el mismo par, la potencia del entrehierro no cambia, y la jaula se queda una fracción mayor de ella: sus pérdidas suben un 23 %.",
         tex: String.raw`P_a = M \cdot \omega_1 \paso{Mismo par} P_{Cu2} = s^{\,\prime} \cdot P_a \approx 1{,}23 \cdot s \cdot P_a`,
       },
@@ -334,7 +321,7 @@ export const TEMA_3: TestQuestion[] = [
     id: "t3-estrella-triangulo",
     lesson: "estrella-triangulo",
     q: "En el arranque estrella-triángulo, la corriente de línea y el par de arranque son…",
-    options: ["un tercio de los del arranque directo en triángulo", "la mitad", "$\\sqrt{3}$ veces menores", "iguales"],
+    options: ["un tercio de los del arranque directo", "la mitad de los del arranque directo", "$\\sqrt{3}$ veces menores que en arranque directo", "iguales a los del arranque directo"],
     answer: 0,
     steps: [
       {
@@ -384,10 +371,10 @@ export const TEMA_3: TestQuestion[] = [
     lesson: "construccion-placa",
     q: "Frente a un motor de jaula, el de rotor bobinado…",
     options: [
-      "es más barato y robusto",
-      "permite añadir resistencias en el rotor para arrancar con más par y menos corriente, a cambio de escobillas",
-      "no necesita alimentación del rotor ni del estátor",
-      "tiene menos corriente de vacío",
+      "es más barato y robusto, porque no tiene barras en cortocircuito",
+      "admite resistencias en el rotor para arrancar mejor, a cambio de escobillas",
+      "no necesita alimentar el estátor, porque es el rotor bobinado el que crea el campo",
+      "tiene menos corriente de vacío y mejor factor de potencia",
     ],
     answer: 1,
     steps: [
@@ -411,7 +398,7 @@ export const TEMA_3: TestQuestion[] = [
     id: "t3-ventilador",
     lesson: "construccion-placa",
     q: "Un motor autoventilado trabaja muchas horas a baja velocidad, con un variador y su par nominal. ¿Qué riesgo hay?",
-    options: ["Que se embale", "Que baje su corriente", "Que se caliente por encima de su clase, porque su ventilador sopla menos", "Ninguno"],
+    options: ["Que se embale cuando la carga deje de frenarlo", "Que baje su corriente y pierda par en el eje", "Que se caliente de más: su ventilador sopla menos", "Ninguno: con su par nominal trabaja dentro de su clase"],
     answer: 2,
     steps: [
       {
@@ -431,10 +418,10 @@ export const TEMA_3: TestQuestion[] = [
     lesson: "construccion-placa",
     q: "¿Qué indica el grado IP55 en la placa de un motor?",
     options: [
-      "La protección de la envolvente contra polvo (primera cifra) y contra chorros de agua (segunda)",
-      "Su clase térmica",
-      "Su rendimiento",
-      "Su altura de eje",
+      "Su grado de protección frente a polvo y agua",
+      "Su clase térmica, la temperatura que aguanta el aislamiento",
+      "Su clase de rendimiento a plena carga",
+      "Su tamaño constructivo, la altura del eje",
     ],
     answer: 0,
     steps: [
@@ -453,7 +440,7 @@ export const TEMA_3: TestQuestion[] = [
     id: "t3-tamano",
     lesson: "construccion-placa",
     q: "¿Qué identifica el tamaño constructivo de un motor, por ejemplo «160»?",
-    options: ["La potencia en kW", "El número de polos", "La velocidad", "La altura del eje sobre la base, en milímetros"],
+    options: ["La potencia nominal en el eje, en kW", "El número de polos del devanado", "La velocidad nominal, en r/min", "La altura del eje, en milímetros"],
     answer: 3,
     steps: [
       {
@@ -462,16 +449,13 @@ export const TEMA_3: TestQuestion[] = [
       {
         say: "Un tamaño 160 tiene el eje a 160 mm de su base, sea del fabricante que sea.",
       },
-      {
-        say: "Así un motor se cambia por otro del mismo tamaño sin tocar la bancada ni el acoplamiento.",
-      },
     ],
   },
   {
     id: "t3-polos-tamano",
     lesson: "construccion-placa",
     q: "Dos motores de la misma potencia, uno de 2 polos y otro de 6. ¿Cuál es más grande?",
-    options: ["El de 2 polos", "El de 6 polos: gira más despacio y necesita más par", "Son iguales", "Depende solo de la tensión"],
+    options: ["El de 2 polos: gira más deprisa y da más potencia", "El de 6 polos: gira más despacio y necesita más par", "Son iguales: la potencia es la misma", "Depende solo de la tensión de alimentación"],
     answer: 1,
     steps: [
       {

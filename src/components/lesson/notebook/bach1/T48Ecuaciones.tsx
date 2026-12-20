@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -65,9 +65,7 @@ function MultiPointLesson({
             <div className="nb-columns">
               <div>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -134,7 +132,7 @@ const PAGES48: NotebookPage[] = [
 function theory48(page: number, beat: number) {
   return (
     <>
-      <PageHeading eyebrow={["Explicar · periodicidad", "Explicar · cortar la circunferencia", "Explicar · sin solución"][page]}>{(PAGES48[page] as { title: string }).title}</PageHeading>
+      <PageHeading eyebrow={["Explicar; periodicidad", "Explicar; cortar la circunferencia", "Explicar; sin solución"][page]}>{(PAGES48[page] as { title: string }).title}</PageHeading>
       <div className="nb-columns">
         <div>
           {page === 0 && (
@@ -204,7 +202,7 @@ export default function T48Ecuaciones() {
       aria="Reto: soluciones de cos x = −1/2"
       prompt={
         <>
-          <PageHeading eyebrow="Tu construcción · sin respuestas escritas">cos x = −1/2</PageHeading>
+          <PageHeading eyebrow="Tu construcción; sin respuestas escritas">cos x = −1/2</PageHeading>
           <p className="nb-lead">
             Gira los dos puntos (de 15° en 15°) hasta las <strong>dos soluciones</strong> de cos x = −1/2 en una vuelta.
           </p>
@@ -251,7 +249,7 @@ const PAGES49: NotebookPage[] = [
 function theory49(page: number, beat: number) {
   return (
     <>
-      <PageHeading eyebrow={["Explicar · estrategia", "Explicar · cambio t = sen x", "Explicar · contar"][page]}>{(PAGES49[page] as { title: string }).title}</PageHeading>
+      <PageHeading eyebrow={["Explicar; estrategia", "Explicar; cambio t = sen x", "Explicar; contar"][page]}>{(PAGES49[page] as { title: string }).title}</PageHeading>
       <div className="nb-columns">
         <div>
           {page === 0 && (
@@ -323,7 +321,7 @@ export function T49Metodos() {
       aria="Reto: soluciones de 2 sen² x − sen x − 1 = 0"
       prompt={
         <>
-          <PageHeading eyebrow="Tu construcción · sin respuestas escritas">2 sen² x − sen x − 1 = 0</PageHeading>
+          <PageHeading eyebrow="Tu construcción; sin respuestas escritas">2 sen² x − sen x − 1 = 0</PageHeading>
           <p className="nb-lead">
             Gira los tres puntos (de 15° en 15°) hasta <strong>todas las soluciones</strong> en una vuelta.
           </p>

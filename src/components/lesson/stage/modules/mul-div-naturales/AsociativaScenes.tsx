@@ -218,7 +218,7 @@ export function AsociativaHuevosDiscover({
   return (
     <div className="mx-auto w-full max-w-4xl space-y-3" aria-label="Descubrir la propiedad asociativa con huevos">
       <p className={cn(STAGE_CAPTION, "text-center")}>
-        {a} estantes · {b} cajas · {c} huevos en cada caja
+        {a} estantes; {b} cajas; {c} huevos en cada caja
       </p>
 
       <div

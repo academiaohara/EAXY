@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { board, GridLines } from "../naturales-1eso/geo";
 import { Round } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const LATA_SRC = "/lesson/notebook/cuerpos-2eso/lata-refresco.png";
 
 function LataFallback({ x, y }: { x: number; y: number }) {
@@ -148,7 +149,7 @@ export default function E52Cilindros() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuerpo de revolución">El cilindro como giro</PageHeading>
+              <PageHeading eyebrow="Explicar; cuerpo de revolución">El cilindro como giro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -220,7 +221,7 @@ export default function E52Cilindros() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · rectángulo + dos círculos">Desarrollo y superficie</PageHeading>
+              <PageHeading eyebrow="Explicar; rectángulo + dos círculos">Desarrollo y superficie</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -270,7 +271,7 @@ export default function E52Cilindros() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo desarrollado">Cerrado frente a abierto</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo desarrollado">Cerrado frente a abierto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -310,11 +311,11 @@ export default function E52Cilindros() {
                         sin tapa
                       </text>
                       <text x={398} y={170} fontSize={13} fontWeight={600} fill={C.curve}>
-                        ≈ 125,6 m²
+                        {hsub("≈ 125,6 m²")}
                       </text>
                       {beat >= 1 && (
                         <text x={330} y={276} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.secant}>
-                          suelo ≈ 50,24 m²
+                          {hsub("suelo ≈ 50,24 m²")}
                         </text>
                       )}
                       <text x={330} y={300} textAnchor="middle" fontSize={13} fill={C.curve}>
@@ -324,7 +325,7 @@ export default function E52Cilindros() {
 
                     {beat >= 2 && (
                       <text x={330} y={56} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                        total ≈ 175,84 m²
+                        {hsub("total ≈ 175,84 m²")}
                       </text>
                     )}
                   </svg>
@@ -346,7 +347,7 @@ export default function E52Cilindros() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye el aljibe</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye el aljibe</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -356,9 +357,7 @@ export default function E52Cilindros() {
                 </p>
                 <Note tone="blue">Cada división de la cuadrícula vale 1 cm. Pulsa la tapa del cilindro para quitarla o ponerla.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

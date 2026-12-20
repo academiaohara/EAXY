@@ -11,6 +11,8 @@ export type NotebookCourse = {
   kicker: string;
   /** Id de la lección en el currículo: se marca empezada y completada. */
   curriculumLessonId?: string;
+  /** Las fórmulas de la teoría se escriben a mano, como en la pizarra de los problemas (University). */
+  handFormulas?: boolean;
 };
 
 const NotebookCourseContext = createContext<NotebookCourse | null>(null);

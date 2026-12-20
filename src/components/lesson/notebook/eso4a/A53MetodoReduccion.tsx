@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const K_MIN = -7;
 const K_MAX = 7;
 const XY_MIN = 0;
@@ -174,7 +175,7 @@ export default function A53MetodoReduccion() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · coeficientes opuestos">Sumar para eliminar una incógnita</PageHeading>
+              <PageHeading eyebrow="Explicar; coeficientes opuestos">Sumar para eliminar una incógnita</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -239,7 +240,7 @@ export default function A53MetodoReduccion() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · doble reducción">Multiplicadores con el m.c.m.</PageHeading>
+              <PageHeading eyebrow="Explicar; doble reducción">Multiplicadores con el m.c.m.</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -305,7 +306,7 @@ export default function A53MetodoReduccion() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · interpretación gráfica">Cuando desaparecen las dos letras</PageHeading>
+              <PageHeading eyebrow="Explicar; interpretación gráfica">Cuando desaparecen las dos letras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Al reducir puede ocurrir que se anulen <strong>x</strong> e <strong>y</strong> a la vez:</p>
@@ -371,7 +372,7 @@ export default function A53MetodoReduccion() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Aplica la reducción</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Aplica la reducción</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -379,12 +380,10 @@ export default function A53MetodoReduccion() {
                 </p>
                 <Formula tex="\begin{cases} 7x + 2y = 25 \\ 3x - 5y = -1 \end{cases}" />
                 <Note tone="blue">
-                  k₁ = {es(k1)} · k₂ = {es(k2)} · x = {es(state.x)} · y = {es(state.y)}
+                  k₁ = {es(k1)}; k₂ = {es(k2)}; x = {es(state.x)}; y = {es(state.y)}
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -393,7 +392,7 @@ export default function A53MetodoReduccion() {
                   {/* Escala k1 */}
                   <g pointerEvents="none">
                     <text x={22} y={40} fontSize={13} fontWeight={600} fill={C.curve}>
-                      k₁ = {es(k1)}
+                      {hsub("k₁ = ")}{es(k1)}
                     </text>
                     <line x1={LEFT} y1={36} x2={RIGHT} y2={36} stroke="#cbd5e1" strokeWidth={2} />
                     {[-7, -5, -3, 0, 3, 5, 7].map((v) => (
@@ -423,7 +422,7 @@ export default function A53MetodoReduccion() {
                   {/* Escala k2 */}
                   <g pointerEvents="none">
                     <text x={22} y={84} fontSize={13} fontWeight={600} fill={C.point}>
-                      k₂ = {es(k2)}
+                      {hsub("k₂ = ")}{es(k2)}
                     </text>
                     <line x1={LEFT} y1={80} x2={RIGHT} y2={80} stroke="#cbd5e1" strokeWidth={2} />
                     {[-7, -5, -3, 0, 3, 5, 7].map((v) => (
@@ -454,10 +453,10 @@ export default function A53MetodoReduccion() {
                   <g pointerEvents="none">
                     <rect x={28} y={112} width={424} height={82} rx={8} fill={`${multColor}14`} stroke={multColor} strokeWidth={1.6} />
                     <text x={44} y={133} fontSize={13} fill={C.curve}>
-                      k₁·(1.ª): {fmtTerm(a1, "x", true)}{fmtTerm(b1, "y", false)} = {es(c1)}
+                      {hsub("k₁·(1.ª): ")}{fmtTerm(a1, "x", true)}{fmtTerm(b1, "y", false)} = {es(c1)}
                     </text>
                     <text x={44} y={154} fontSize={13} fill={C.point}>
-                      k₂·(2.ª): {fmtTerm(a2, "x", true)}{fmtTerm(b2, "y", false)} = {es(c2)}
+                      {hsub("k₂·(2.ª): ")}{fmtTerm(a2, "x", true)}{fmtTerm(b2, "y", false)} = {es(c2)}
                     </text>
                     <line x1={44} y1={163} x2={436} y2={163} stroke={multColor} strokeWidth={1.2} />
                     <text x={44} y={183} fontSize={14} fontWeight={600} fill={multColor}>

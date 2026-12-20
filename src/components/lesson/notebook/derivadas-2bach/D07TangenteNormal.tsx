@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve } from "../kit";
@@ -146,7 +146,7 @@ export default function D07TangenteNormal() {
           const flat = Math.abs(m) < 1e-9;
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos rectas perpendiculares">Tangente y normal</PageHeading>
+              <PageHeading eyebrow="Explicar; dos rectas perpendiculares">Tangente y normal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Mueve P por y = x². Las dos rectas pasan por P.</p>
@@ -188,7 +188,7 @@ export default function D07TangenteNormal() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Ejemplos · f(a) y f′(a)">Dos ejemplos</PageHeading>
+              <PageHeading eyebrow="Ejemplos; f(a) y f′(a)">Dos ejemplos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">y = x³ − 3x en x = 2</p>
@@ -221,7 +221,7 @@ export default function D07TangenteNormal() {
           const flat = Math.abs(m) < 1e-9;
           return (
             <>
-              <PageHeading eyebrow="Atención · pendiente cero">Tangente horizontal, normal vertical</PageHeading>
+              <PageHeading eyebrow="Atención; pendiente cero">Tangente horizontal, normal vertical</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Mueve P por y = x³ − 3x hasta x = 1 o x = −1.</p>
@@ -257,7 +257,7 @@ export default function D07TangenteNormal() {
           m = 2 * q;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               Una normal que pase por Q
             </PageHeading>
             <div className="nb-columns">
@@ -268,9 +268,7 @@ export default function D07TangenteNormal() {
                 </p>
                 <p className="nb-caption">P se mueve de 0,1 en 0,1.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

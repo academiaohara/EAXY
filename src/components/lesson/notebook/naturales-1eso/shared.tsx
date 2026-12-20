@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { DraggablePoint } from "../primitives";
-import { C } from "../kit";
+import { C, curvedArrow } from "../kit";
 
 /**
  * Número natural escrito como en un libro: a partir de cuatro cifras, los
@@ -109,20 +109,23 @@ export function Jump({
   const h = Math.min(70, Math.max(w < 30 ? 12 : 22, w * 0.35)) * lift * (below ? -1 : 1);
   const mid = (a + b) / 2;
   const peak = line.y - h;
-  const dir = Math.sign(b - a) || 1;
+  const s = Math.sign(h) || 1;
+  const y0 = line.y - 3 * s;
+  const headSize = Math.min(9.5, Math.max(6.5, w * 0.35));
+  const tipBack = Math.min(3.5, w * 0.14);
+  const { arc, head } = curvedArrow(a, y0, mid, line.y - 2 * h, b, y0, { size: headSize, tipBack });
   return (
     <g>
-      <path
-        d={`M${a},${line.y - 3 * Math.sign(h)} Q${mid},${line.y - 2 * h} ${b},${line.y - 3 * Math.sign(h)}`}
-        fill="none"
-        stroke={color}
-        strokeWidth={2.2}
-        strokeDasharray={dashed ? "5 4" : undefined}
-      />
-      <path
-        d={`M${b},${line.y - 3 * Math.sign(h)} l${-8 * dir},${-7 * Math.sign(h)} l${-1 * dir},${8 * Math.sign(h)} z`}
-        fill={color}
-      />
+      {arc && (
+        <path
+          d={arc}
+          fill="none"
+          stroke={color}
+          strokeWidth={2.2}
+          strokeDasharray={dashed ? "5 4" : undefined}
+        />
+      )}
+      {head && <path d={head} fill={color} />}
       {label && (
         <text x={mid} y={below ? peak + 18 : peak - 8} textAnchor="middle" fontSize={15} fontWeight={600} fill={color}>
           {label}

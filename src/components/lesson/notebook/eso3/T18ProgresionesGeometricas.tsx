@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Tag } from "../kit";
@@ -153,7 +153,7 @@ export default function T18ProgresionesGeometricas() {
           const g2 = [80, -40, 20, -10, 5];
           return (
             <>
-              <PageHeading eyebrow="Explicar · razón constante r">Multiplicar siempre por lo mismo</PageHeading>
+              <PageHeading eyebrow="Explicar; razón constante r">Multiplicar siempre por lo mismo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -251,7 +251,7 @@ export default function T18ProgresionesGeometricas() {
           const geom = ns.map((n) => 2 * 2 ** (n - 1)); // 2, 4, 8, 16, 32
           return (
             <>
-              <PageHeading eyebrow="Explicar · potencia de la razón">Término general</PageHeading>
+              <PageHeading eyebrow="Explicar; potencia de la razón">Término general</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -326,7 +326,7 @@ export default function T18ProgresionesGeometricas() {
           const vals = [250, 300, 360, 432, 518.4, 622.08];
           return (
             <>
-              <PageHeading eyebrow="Explicar · cociente y porcentajes">Hallar la razón</PageHeading>
+              <PageHeading eyebrow="Explicar; cociente y porcentajes">Hallar la razón</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -393,7 +393,7 @@ export default function T18ProgresionesGeometricas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Crecimiento geométrico</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Crecimiento geométrico</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -402,9 +402,7 @@ export default function T18ProgresionesGeometricas() {
                 </p>
                 <Note tone="blue">Cada término duplica al anterior: ten cuidado de no avanzar en línea recta sumando 2.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

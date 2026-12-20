@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -96,7 +96,7 @@ export default function S38CalculoLimites() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · piezas">Los límites básicos</PageHeading>
+              <PageHeading eyebrow="Explicar; piezas">Los límites básicos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -121,7 +121,7 @@ export default function S38CalculoLimites() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dividir">Cociente de polinomios en n</PageHeading>
+              <PageHeading eyebrow="Explicar; dividir">Cociente de polinomios en n</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">lim (4n + 1)/(2n + 5)</p>
@@ -147,7 +147,7 @@ export default function S38CalculoLimites() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · grados">La regla de los grados</PageHeading>
+              <PageHeading eyebrow="Explicar; grados">La regla de los grados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -178,16 +178,14 @@ export default function S38CalculoLimites() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Límite 1,5</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Límite 1,5</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   aₙ = (3n² + n)/(b·n² + 4). Mueve <strong>b</strong> hasta que los puntos se amontonen sobre la recta <strong>1,5</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

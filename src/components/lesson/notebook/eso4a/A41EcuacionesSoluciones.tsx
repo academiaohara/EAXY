@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { plainRelation } from "../format";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const CALCULADORA_SRC = "/lesson/notebook/ecuaciones-1-4esoa/calculadora.png";
 
 function CalculadoraFallback({ x, y }: { x: number; y: number }) {
@@ -192,7 +193,7 @@ export default function A41EcuacionesSoluciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos tipos de igualdad">Identidad o ecuación</PageHeading>
+              <PageHeading eyebrow="Explicar; dos tipos de igualdad">Identidad o ecuación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -220,7 +221,7 @@ export default function A41EcuacionesSoluciones() {
                     ))}
 
                     <text x={20} y={102} fontSize={13} fontWeight={700} fill={C.tangent}>
-                      3x(x + 5) = 3x² + 15x
+                      {hsub("3x(x + 5) = 3x² + 15x")}
                     </text>
                     {[-5, -2, 0, 1].map((v, i) => {
                       const cx = 196 + i * 68;
@@ -284,7 +285,7 @@ export default function A41EcuacionesSoluciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sustituir en los dos miembros">Comprobar una solución</PageHeading>
+              <PageHeading eyebrow="Explicar; sustituir en los dos miembros">Comprobar una solución</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -312,7 +313,7 @@ export default function A41EcuacionesSoluciones() {
                       1.º miembro (x = 3)
                     </text>
                     <text x={125} y={92} textAnchor="middle" fontSize={17} fontWeight={700} fill={INK.red}>
-                      3³ + 5 = 32
+                      {hsub("3³ + 5 = 32")}
                     </text>
                     <text x={240} y={86} textAnchor="middle" fontSize={24} fontWeight={700} fill={INK.red}>
                       ≠
@@ -332,7 +333,7 @@ export default function A41EcuacionesSoluciones() {
                           1.º miembro (x = 4)
                         </text>
                         <text x={125} y={216} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.tangent}>
-                          4³ + 5 = 69
+                          {hsub("4³ + 5 = 69")}
                         </text>
                         <text x={240} y={210} textAnchor="middle" fontSize={24} fontWeight={700} fill={C.tangent}>
                           =
@@ -362,7 +363,7 @@ export default function A41EcuacionesSoluciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · acotar y afinar con décimas">Resolver por tanteo</PageHeading>
+              <PageHeading eyebrow="Explicar; acotar y afinar con décimas">Resolver por tanteo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -392,11 +393,11 @@ export default function A41EcuacionesSoluciones() {
                     <line x1={64} y1={92} x2={372} y2={92} stroke={C.ink} strokeWidth={2} />
                     <circle cx={96} cy={92} r={5} fill={C.curve} />
                     <text x={96} y={76} textAnchor="middle" fontSize={13} fill={C.curve}>
-                      8⁴ = 4 096
+                      {hsub("8⁴ = 4 096")}
                     </text>
                     <circle cx={340} cy={92} r={5} fill={C.curve} />
                     <text x={340} y={76} textAnchor="middle" fontSize={13} fill={C.curve}>
-                      9⁴ = 6 561
+                      {hsub("9⁴ = 6 561")}
                     </text>
                     <rect x={182} y={84} width={44} height={16} rx={4} fill={`${C.point}33`} stroke={C.point} strokeWidth={1.6} />
 
@@ -410,11 +411,11 @@ export default function A41EcuacionesSoluciones() {
                         <line x1={72} y1={196} x2={408} y2={196} stroke={C.ink} strokeWidth={2} />
                         <circle cx={124} cy={196} r={5.5} fill={C.point} />
                         <text x={124} y={180} textAnchor="middle" fontSize={13} fill={C.point}>
-                          8,4⁴ ≈ 4 978,7
+                          {hsub("8,4⁴ ≈ 4 978,7")}
                         </text>
                         <circle cx={356} cy={196} r={5.5} fill={C.secant} />
                         <text x={356} y={180} textAnchor="middle" fontSize={13} fill={C.secant}>
-                          8,5⁴ ≈ 5 220,1
+                          {hsub("8,5⁴ ≈ 5 220,1")}
                         </text>
                       </g>
                     )}
@@ -423,7 +424,7 @@ export default function A41EcuacionesSoluciones() {
                       <g>
                         <circle cx={154} cy={196} r={6.5} fill={C.tangent} />
                         <text x={240} y={248} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.tangent}>
-                          5 000 queda entre 8,4⁴ y 8,5⁴ → defecto: 8,4
+                          {hsub("5 000 queda entre 8,4⁴ y 8,5⁴ → defecto: 8,4")}
                         </text>
                         <text x={240} y={272} textAnchor="middle" fontSize={13} fill={C.muted}>
                           En 4ˣ = 200: 4^(3,8) ≈ 193,6 &lt; 200 &lt; 222,9 ≈ 4^(3,9)
@@ -439,7 +440,7 @@ export default function A41EcuacionesSoluciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Acota x⁴ = 2 000 por tanteo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Acota x⁴ = 2 000 por tanteo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -447,12 +448,10 @@ export default function A41EcuacionesSoluciones() {
                 </p>
                 <Formula tex="x^4 = 2\,000" />
                 <Note tone="blue">
-                  A = {es(state.a, 1)} → A⁴ {plainRelation(a4, 1)} · B = {es(state.b, 1)} → B⁴ {plainRelation(b4, 1)}.
+                  A = {es(state.a, 1)} → A⁴ {plainRelation(a4, 1)}; B = {es(state.b, 1)} → B⁴ {plainRelation(b4, 1)}.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -514,7 +513,7 @@ export default function A41EcuacionesSoluciones() {
                   {/* Barras de comparación en escala fija [0, 2 800] */}
                   <g pointerEvents="none">
                     <text x={BAR_LEFT} y={148} fontSize={13} fontWeight={600} fill={colA}>
-                      A⁴ = {es(state.a, 1)}⁴ {plainRelation(a4, 1)}
+                      {hsub("A⁴ = ")}{es(state.a, 1)}{hsub("⁴ ")}{plainRelation(a4, 1)}
                     </text>
                     <rect x={BAR_LEFT} y={156} width={wBar(a4)} height={22} rx={5} fill={`${colA}33`} stroke={colA} strokeWidth={1.6} />
 
@@ -524,7 +523,7 @@ export default function A41EcuacionesSoluciones() {
                     <rect x={BAR_LEFT} y={212} width={wBar(TARGET)} height={22} rx={5} fill={`${C.tangent}22`} stroke={C.tangent} strokeWidth={1.6} />
 
                     <text x={BAR_LEFT} y={260} fontSize={13} fontWeight={600} fill={colB}>
-                      B⁴ = {es(state.b, 1)}⁴ {plainRelation(b4, 1)}
+                      {hsub("B⁴ = ")}{es(state.b, 1)}{hsub("⁴ ")}{plainRelation(b4, 1)}
                     </text>
                     <rect x={BAR_LEFT} y={268} width={wBar(b4)} height={22} rx={5} fill={`${colB}33`} stroke={colB} strokeWidth={1.6} />
 

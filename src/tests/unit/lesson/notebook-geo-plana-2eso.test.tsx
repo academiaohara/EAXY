@@ -14,7 +14,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("2.º ESO · 09 Cuerpos geométricos (1–5)", () => {
+describe("2.º ESO; 09 Cuerpos geométricos (1–5)", () => {
   it("las cinco primeras lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("triangulos-2eso")).toBe("n2e-45");
     expect(notebookTopicForLesson("cuadrilateros-2eso")).toBe("n2e-46");

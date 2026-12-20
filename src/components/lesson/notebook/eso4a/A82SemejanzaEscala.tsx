@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -120,7 +120,7 @@ export default function A82SemejanzaEscala() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · escala 1 : 10 000">La escala es una razón</PageHeading>
+              <PageHeading eyebrow="Explicar; escala 1 : 10 000">La escala es una razón</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -164,7 +164,7 @@ export default function A82SemejanzaEscala() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · escalas grandes">Mapas de carreteras</PageHeading>
+              <PageHeading eyebrow="Explicar; escalas grandes">Mapas de carreteras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En un mapa, cada centímetro vale muchos kilómetros.</p>
@@ -202,7 +202,7 @@ export default function A82SemejanzaEscala() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · al revés">Del terreno al mapa</PageHeading>
+              <PageHeading eyebrow="Explicar; al revés">Del terreno al mapa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">¿A cuántos cm estarán en el mapa 1 : 1 500 000 dos ciudades a 180 km?</p>
@@ -246,16 +246,14 @@ export default function A82SemejanzaEscala() {
         const bx = X0 + state.cm * PX_CM;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Dos ciudades en el mapa</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Dos ciudades en el mapa</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Mapa a escala <strong>1 : 1 500 000</strong>. Arrastra B por la carretera hasta que esté a <strong>180 km</strong> reales de A.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

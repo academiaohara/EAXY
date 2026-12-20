@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Rail } from "../fq2/atomo";
 import { plainRelation } from "../format";
+import { AtomoSketch, BombonaGasSketch, PesaSketch } from "./tema5-sketches";
 
 /** Física y Química 1.º Bachillerato · 05 Cantidad de sustancia · 3. Fórmula empírica y fórmula molecular. */
 
@@ -39,19 +41,19 @@ export function checkFormula(c: number, h: number) {
 
 /** Indicador horizontal con marca de objetivo. */
 function Gauge({ y, value, min, max, target, label, text, ok }: { y: number; value: number; min: number; max: number; target: number; label: string; text: string; ok: boolean }) {
-  const X = (v: number) => 120 + ((Math.max(min, Math.min(max, v)) - min) / (max - min)) * 300;
+  const X = (v: number) => 114 + ((Math.max(min, Math.min(max, v)) - min) / (max - min)) * 256;
   return (
     <g>
-      <text x={110} y={y + 15} textAnchor="end" fontSize={13} fill={C.ink}>
+      <text x={106} y={y + 15} textAnchor="end" fontSize={12.5} fontWeight={600} fill={C.ink}>
         {label}
       </text>
-      <rect x={120} y={y} width={300} height={22} fill="#fffef7" stroke={C.muted} />
-      <rect x={120} y={y} width={X(value) - 120} height={22} fill={ok ? `${C.tangent}77` : `${C.curve}55`} />
-      <line x1={X(target)} x2={X(target)} y1={y - 6} y2={y + 28} stroke={C.ink} strokeDasharray="3 3" strokeWidth={1.5} />
-      <text x={X(target)} y={y - 9} textAnchor="middle" fontSize={10} fill={C.ink}>
+      <rect x={114} y={y} width={256} height={22} rx={5} fill="#fffef7" stroke="#d9d0be" />
+      <rect x={114} y={y} width={Math.max(0, X(value) - 114)} height={22} rx={5} fill={ok ? `${C.tangent}77` : `${C.curve}55`} />
+      <line x1={X(target)} x2={X(target)} y1={y - 6} y2={y + 28} stroke={C.ink} strokeDasharray="3 3" strokeWidth={1.6} />
+      <text x={X(target)} y={y - 9} textAnchor="middle" fontSize={10} fontWeight={700} fill={C.ink}>
         {String(target).replace(".", ",")}
       </text>
-      <text x={428} y={y + 15} fontSize={12} fill={ok ? C.tangent : C.muted}>
+      <text x={380} y={y + 15} fontSize={12} fontWeight={700} fill={ok ? C.tangent : C.muted}>
         {text}
       </text>
     </g>
@@ -73,6 +75,7 @@ export default function L19Empirica() {
   const set = (key: "c" | "h") => (v: number) => setState((s) => (s[key] === v || v < 1 ? s : { ...s, [key]: v, checked: false }));
   const pc = percentC(state.c, state.h);
   const m = molarMass(state.c, state.h);
+  const ratioOk = state.h === 2 * state.c;
 
   const pages: NotebookPage[] = [
     {
@@ -102,12 +105,12 @@ export default function L19Empirica() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-19" title="Fórmula empírica y fórmula molecular" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-19" title="Fórmula empírica y fórmula molecular" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · proporción y número real">Empírica frente a molecular</PageHeading>
+              <PageHeading eyebrow="Explicar; proporción y número real">Empírica frente a molecular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -120,26 +123,35 @@ export default function L19Empirica() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="La glucosa y el ácido acético comparten la fórmula empírica CH₂O">
-                    <text x={240} y={90} textAnchor="middle" fontSize={30} fill={C.derivative}>
-                      CH₂O
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <AtomoSketch x={418} y={50} w={46} />
+
+                    <rect x={146} y={40} width={188} height={74} rx={12} fill="#fffef7" stroke={C.derivative} strokeWidth={1.6} />
+                    <text x={240} y={80} textAnchor="middle" fontSize={28} fontWeight={700} fill={C.derivative}>
+                      {hsub("CH₂O")}
                     </text>
-                    <text x={240} y={115} textAnchor="middle" fontSize={12} fill={C.muted}>
+                    <text x={240} y={102} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.muted}>
                       empírica · 30 g/mol
                     </text>
+
                     {beat >= 1 && (
                       <g>
-                        <line x1={220} y1={125} x2={140} y2={185} stroke={C.muted} />
-                        <line x1={260} y1={125} x2={340} y2={185} stroke={C.muted} />
-                        <text x={130} y={215} textAnchor="middle" fontSize={24} fill={C.ink}>
-                          C₂H₄O₂
+                        <line x1={212} y1={114} x2={132} y2={174} stroke={C.muted} strokeWidth={1.6} />
+                        <line x1={268} y1={114} x2={348} y2={174} stroke={C.muted} strokeWidth={1.6} />
+
+                        <rect x={44} y={174} width={176} height={94} rx={12} fill="#fffef7" stroke="#d9d0be" />
+                        <text x={132} y={214} textAnchor="middle" fontSize={23} fontWeight={700} fill={C.ink}>
+                          {hsub("C₂H₄O₂")}
                         </text>
-                        <text x={130} y={240} textAnchor="middle" fontSize={12} fill={C.muted}>
+                        <text x={132} y={240} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.muted}>
                           n = 2 · ácido acético
                         </text>
-                        <text x={350} y={215} textAnchor="middle" fontSize={24} fill={C.ink}>
-                          C₆H₁₂O₆
+
+                        <rect x={260} y={174} width={176} height={94} rx={12} fill="#fffef7" stroke="#d9d0be" />
+                        <text x={348} y={214} textAnchor="middle" fontSize={23} fontWeight={700} fill={C.ink}>
+                          {hsub("C₆H₁₂O₆")}
                         </text>
-                        <text x={350} y={240} textAnchor="middle" fontSize={12} fill={C.muted}>
+                        <text x={348} y={240} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.muted}>
                           n = 6 · glucosa
                         </text>
                       </g>
@@ -152,7 +164,7 @@ export default function L19Empirica() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el método">De los porcentajes a la fórmula</PageHeading>
+              <PageHeading eyebrow="Explicar; el método">De los porcentajes a la fórmula</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Un hidrocarburo con 82,8 % de C, 17,2 % de H y M = 58 g/mol.</p>
@@ -171,16 +183,23 @@ export default function L19Empirica() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pasos para hallar la fórmula del butano">
-                    {STEPS.slice(0, beat + 1).map((st, i) => (
-                      <g key={st.a}>
-                        <text x={150} y={70 + i * 50} textAnchor="end" fontSize={13} fill={C.muted}>
-                          {st.a}
-                        </text>
-                        <text x={170} y={70 + i * 50} fontSize={16} fill={i === STEPS.length - 1 ? C.tangent : C.ink}>
-                          {st.b}
-                        </text>
-                      </g>
-                    ))}
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <BombonaGasSketch x={422} y={258} w={44} />
+
+                    {STEPS.slice(0, beat + 1).map((st, i) => {
+                      const last = i === STEPS.length - 1;
+                      return (
+                        <g key={st.a}>
+                          <rect x={38} y={36 + i * 50} width={352} height={38} rx={9} fill="#fffef7" stroke={last ? C.tangent : "#d9d0be"} strokeWidth={last ? 1.6 : 1.2} />
+                          <text x={152} y={60 + i * 50} textAnchor="end" fontSize={12.5} fontWeight={600} fill={C.muted}>
+                            {st.a}
+                          </text>
+                          <text x={172} y={60 + i * 50} fontSize={15} fontWeight={700} fill={last ? C.tangent : C.ink}>
+                            {hsub(st.b)}
+                          </text>
+                        </g>
+                      );
+                    })}
                   </svg>
                 </div>
               </div>
@@ -188,27 +207,36 @@ export default function L19Empirica() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye el hidrocarburo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye el hidrocarburo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Un hidrocarburo tiene un 85,7 % de carbono y su masa molar es 56 g/mol. ¿Cuál es su fórmula molecular? (C = 12, H = 1)</p>
                 <p className="nb-caption">Arrastra el punto de cada carril. Las barras comparan el % de C y la masa molar con los datos (rayas discontinuas).</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: átomos de carbono e hidrógeno del hidrocarburo">
-                  <text x={240} y={50} textAnchor="middle" fontSize={28} fill={solved ? C.tangent : C.ink}>
-                    {hydrocarbon(state.c, state.h)}
+                  <rect x={14} y={10} width={452} height={194} rx={12} fill="#faf6ec" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.5} />
+                  <PesaSketch x={432} y={40} w={36} />
+
+                  <rect x={30} y={22} width={156} height={38} rx={10} fill="#fffef7" stroke={solved ? C.tangent : "#d9d0be"} />
+                  <text x={108} y={49} textAnchor="middle" fontSize={24} fontWeight={700} fill={solved ? C.tangent : C.ink}>
+                    {hsub(hydrocarbon(state.c, state.h))}
                   </text>
-                  <Gauge y={90} value={pc} min={70} max={100} target={TARGET_PC} label="% de C" text={`${plainRelation(pc, 1)} %`} ok={Math.abs(pc - TARGET_PC) < 0.05} />
-                  <Gauge y={150} value={m} min={0} max={90} target={TARGET_M} label="M (g/mol)" text={`= ${m}`} ok={m === TARGET_M} />
-                  <Rail x0={150} y={232} width={150} value={state.c} max={MAX_C} label="carbonos" color={C.ink} onChange={set("c")} />
-                  <Rail x0={150} y={282} width={240} value={state.h} max={MAX_H} label="hidrógenos" color={C.curve} onChange={set("h")} />
+
+                  <rect x={200} y={26} width={196} height={30} rx={9} fill={ratioOk ? `${C.tangent}18` : "#fffef7"} stroke={ratioOk ? C.tangent : "#d9d0be"} />
+                  <text x={298} y={45} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={ratioOk ? C.tangent : C.muted}>
+                    {hsub(ratioOk ? "empírica CH₂ (1 : 2) ✓" : `proporción ${state.c} : ${state.h}`)}
+                  </text>
+
+                  <Gauge y={88} value={pc} min={70} max={100} target={TARGET_PC} label="% de C" text={`${plainRelation(pc, 1)} %`} ok={Math.abs(pc - TARGET_PC) < 0.05} />
+                  <Gauge y={148} value={m} min={0} max={90} target={TARGET_M} label="M (g/mol)" text={`= ${m}`} ok={m === TARGET_M} />
+
+                  <Rail x0={150} y={236} width={150} value={state.c} max={MAX_C} label="carbonos" color={C.ink} onChange={set("c")} />
+                  <Rail x0={150} y={286} width={240} value={state.h} max={MAX_H} label="hidrógenos" color={C.curve} onChange={set("h")} />
                 </svg>
               </div>
             </div>

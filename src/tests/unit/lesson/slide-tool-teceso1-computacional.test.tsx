@@ -101,14 +101,14 @@ describe("resultados de las herramientas del tema 7", () => {
     expect(text()).toContain("Fin");
   });
 
-  it("diagrama de flujo: contar hasta 3 escribe 1 · 2 · 3", () => {
+  it("diagrama de flujo: contar hasta 3 escribe 1; 2; 3", () => {
     mount("flujo-sencillo-explorador", { n: 2 });
     for (let i = 0; i < 20; i += 1) {
       const b = screen.getByRole("button", { name: "Siguiente paso" }) as HTMLButtonElement;
       if (b.disabled) break;
       fireEvent.click(b);
     }
-    expect(text()).toContain("1 · 2 · 3");
+    expect(text()).toContain("1; 2; 3");
   });
 
   it("variables: tras cuatro líneas, puntos vale 30", () => {

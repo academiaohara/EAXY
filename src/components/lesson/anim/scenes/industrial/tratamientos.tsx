@@ -1,4 +1,4 @@
-import { Canvas, Fade, Txt } from "@/components/lesson/anim/primitives";
+import { Canvas, Fade, quadArrowHead, Txt } from "@/components/lesson/anim/primitives";
 import { MANIM } from "@/components/lesson/anim/palette";
 import type { AnimBuild } from "@/components/lesson/anim/types";
 import { Axes, DrawPath } from "@/components/lesson/anim/scenes/industrial/common";
@@ -615,7 +615,7 @@ export function buildAireacionDiferencial(): AnimBuild {
             (exterior)
           </Txt>
           <path d="M 300 262 C 330 340 520 360 600 262" stroke={MANIM.yellow} strokeWidth={3.5} fill="none" strokeDasharray="9 6" />
-          <polygon points="600,262 588,270 598,277" fill={MANIM.yellow} />
+          <polygon points={quadArrowHead(520, 360, 600, 262, 13)} fill={MANIM.yellow} />
           <Txt x={450} y={378} size={17} color={MANIM.yellow}>
             e⁻ por el metal
           </Txt>

@@ -280,7 +280,7 @@ export function buildRodaduraCarrera(): AnimBuild {
                 {b.name}
               </Txt>
               <Txt x={22} y={26} size={14} color={MANIM.muted} anchor="start" weight={500}>
-                {b.k === 0 ? "sin giro" : `I = ${f1(b.k, 2)}·m·r²`} · a = {f1(1 / (1 + b.k), 2)}·g·sen θ
+                {b.k === 0 ? "sin giro" : `I = ${f1(b.k, 2)}·m·r²`}; a = {f1(1 / (1 + b.k), 2)}·g·sen θ
               </Txt>
             </g>
           ))}

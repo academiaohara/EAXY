@@ -130,7 +130,7 @@ export const DUDAS_E1C_NUMEROS: ExerciseDoubts[] = [
   {
     id: "e1c-numeros-exponente-racional",
     setId: "e1c-numeros",
-    index: 2,
+    index: 4,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -176,7 +176,7 @@ export const DUDAS_E1C_NUMEROS: ExerciseDoubts[] = [
   {
     id: "e1c-numeros-racionalizar",
     setId: "e1c-numeros",
-    index: 3,
+    index: 5,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -227,7 +227,7 @@ export const DUDAS_E1C_NUMEROS: ExerciseDoubts[] = [
   {
     id: "e1c-numeros-logaritmos",
     setId: "e1c-numeros",
-    index: 4,
+    index: 7,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -295,7 +295,7 @@ export const DUDAS_E1C_NUMEROS: ExerciseDoubts[] = [
   {
     id: "e1c-numeros-exponencial",
     setId: "e1c-numeros",
-    index: 5,
+    index: 8,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -344,6 +344,155 @@ export const DUDAS_E1C_NUMEROS: ExerciseDoubts[] = [
               { say: "Calculamos 2 elevado a 5,64 con la calculadora.", tex: String.raw`2^{5{,}64} \approx 49{,}9` },
             ],
             result: { say: "Sale casi 50; la diferencia es por redondear." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-numeros-deuda",
+    setId: "e1c-numeros",
+    index: 2,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "nuc1-deuda-1a",
+            question: "¿Por qué 10⁵?",
+            steps: [
+              { say: "Restamos los exponentes al dividir: 12 − 7." },
+            ],
+            result: { say: "10 elevado a 5." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "nuc1-deuda-2a",
+            question: "¿Por qué cambia el exponente?",
+            steps: [
+              { say: "Dejamos delante un número entre 1 y 10: multiplicamos 0,333 por 10 y restamos 1 al exponente." },
+            ],
+            result: { say: "3,33 · 10 elevado a 4." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-numeros-definicion-log",
+    setId: "e1c-numeros",
+    index: 3,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "nuc1-definicion-log-1a",
+            question: "¿Qué es un logaritmo?",
+            steps: [
+              { say: "Preguntamos: ¿a qué número elevamos 2 para que salga 32?" },
+            ],
+            result: { say: "Es un exponente." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "nuc1-definicion-log-2a",
+            question: "¿Por qué negativo?",
+            steps: [
+              { say: "Recordamos que un exponente negativo da el inverso: 3 elevado a −2 es 1/9." },
+            ],
+            result: { say: "−2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "nuc1-definicion-log-3a",
+            question: "¿Qué base es log?",
+            steps: [
+              { say: "Leemos log sin número: es el logaritmo decimal, de base 10." },
+            ],
+            result: { say: "−3." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-numeros-radicales",
+    setId: "e1c-numeros",
+    index: 6,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "nuc1-radicales-1a",
+            question: "¿Cómo sé qué extraer?",
+            steps: [
+              { say: "Buscamos el mayor cuadrado que divide a cada número." },
+            ],
+            result: { say: "25, 9 y 4." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "nuc1-radicales-2a",
+            question: "¿Por qué 6?",
+            steps: [
+              { say: "Multiplicamos el 2 de delante por el 3 que ha salido de raíz de 18." },
+            ],
+            result: { say: "5 − 6 + 2 = 1." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-numeros-duplicar",
+    setId: "e1c-numeros",
+    index: 9,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "nuc1-duplicar-1a",
+            question: "¿Por qué no 50 años?",
+            steps: [
+              { say: "Comprobamos que cada año crece el 2 % de lo que ya hay, que es cada vez más." },
+            ],
+            result: { say: "Crecimiento compuesto." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "nuc1-duplicar-2a",
+            question: "¿Para qué el logaritmo?",
+            steps: [
+              { say: "Usamos que el logaritmo de una potencia es el exponente por el logaritmo de la base." },
+            ],
+            result: { say: "t = log 2 / log 1,02." },
           },
         ],
       },

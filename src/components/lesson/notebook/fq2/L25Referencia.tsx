@@ -1,10 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { DraggablePoint, Note, PageHeading } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { Note, PageHeading } from "../primitives";
+import { Agarre } from "../interactivos/Agarre";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { arrowHeadPath, C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "./movimiento";
 
@@ -38,30 +39,48 @@ export function checkTrip(end: number) {
 function Street({ children, marks = true }: { children?: ReactNode; marks?: boolean }) {
   return (
     <>
-      <line x1={X(-200)} x2={X(400) + 10} y1={LINE_Y} y2={LINE_Y} stroke={C.ink} strokeWidth={1.6} />
+      <rect x={X(-200) - 6} y={LINE_Y - 5} width={X(400) - X(-200) + 18} height={10} rx={3} fill="#7e91a7" />
+      <line x1={X(-200) - 6} x2={X(400) + 12} y1={LINE_Y - 5} y2={LINE_Y - 5} stroke={C.ink} strokeWidth={1.2} />
+      <line x1={X(-200) - 6} x2={X(400) + 12} y1={LINE_Y + 5} y2={LINE_Y + 5} stroke={C.ink} strokeWidth={1.2} />
+      <line x1={X(-200)} x2={X(400) + 6} y1={LINE_Y} y2={LINE_Y} stroke="#ffffff" strokeWidth={1.2} strokeDasharray="8 6" opacity={0.9} />
       {Array.from({ length: 13 }, (_, i) => -200 + i * 50).map((m) => (
         <g key={m}>
-          <line x1={X(m)} x2={X(m)} y1={LINE_Y - (m % 100 === 0 ? 6 : 3)} y2={LINE_Y + (m % 100 === 0 ? 6 : 3)} stroke={C.ink} />
+          <line x1={X(m)} x2={X(m)} y1={LINE_Y + 5} y2={LINE_Y + (m % 100 === 0 ? 12 : 9)} stroke={m === 0 ? C.ink : C.muted} strokeWidth={m === 0 ? 1.8 : 1.1} />
           {m % 100 === 0 && (
-            <text x={X(m)} y={LINE_Y + 22} textAnchor="middle" fontSize={12} fill={m === 0 ? C.ink : C.muted}>
+            <text x={X(m)} y={LINE_Y + 26} textAnchor="middle" fontSize={12} fontWeight={m === 0 ? 700 : 400} fill={m === 0 ? C.ink : C.muted}>
               {num(m)}
             </text>
           )}
         </g>
       ))}
-      <text x={X(400) + 14} y={LINE_Y + 22} fontSize={12} fill={C.muted}>
+      <text x={X(400) + 18} y={LINE_Y + 26} fontSize={12} fill={C.muted}>
         m
       </text>
       {marks && (
         <>
-          <path d={`M${X(0) - 12},${LINE_Y - 20} l12,-12 l12,12 v14 h-24 z`} fill="#fffef7" stroke={C.ink} />
-          <text x={X(0)} y={LINE_Y - 42} textAnchor="middle" fontSize={12} fill={C.ink}>
-            casa
-          </text>
-          <rect x={X(KIOSK) - 10} y={LINE_Y - 30} width={20} height={22} fill={`${C.secant}33`} stroke={C.secant} />
-          <text x={X(KIOSK)} y={LINE_Y - 38} textAnchor="middle" fontSize={12} fill={C.secant}>
-            quiosco
-          </text>
+          <g transform={`translate(${X(0)} ${LINE_Y - 5})`} stroke={C.ink} strokeWidth={1.4} strokeLinejoin="round">
+            <path d="M-19 0 V-25 L0 -40 L19 -25 V0 Z" fill="#ffedc5" />
+            <path d="M9 -32 V-42 H15 V-27" fill="#df8665" />
+            <path d="M-24 -25 L0 -45 L24 -25 L20 -21 L0 -37 L-20 -21 Z" fill="#c6553b" />
+            <path d="M-5 0 V-16 H5 V0 Z" fill="#a35132" />
+            <circle cx={0} cy={-26} r={4} fill="#b9ddf8" />
+            {[-13, 13].map((x) => <rect key={x} x={x - 3} y={-18} width={6} height={9} fill="#b9ddf8" />)}
+            <text y={-53} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink} stroke="none">Casa · 0 m</text>
+          </g>
+          <g transform={`translate(${X(KIOSK)} ${LINE_Y - 5})`} stroke={C.ink} strokeWidth={1.4} strokeLinejoin="round">
+            <rect x={-21} y={-31} width={42} height={31} rx={2} fill="#9ad7c8" />
+            <path d="M-16 -23 H16 V-9 H-16 Z" fill="#fffef7" />
+            {["#426ea0", "#dd8456", "#569d88", "#f0c05e"].map((fill, i) => (
+              <rect key={fill} x={-13 + i * 7} y={-18 + i % 2 * 3} width={5} height={9 - i % 2 * 3} fill={fill} stroke="none" />
+            ))}
+            <path d="M-24 -9 H24" strokeWidth={3} />
+            <path d="M-21 -42 H21 L28 -28 H-28 Z" fill="#fff8e6" />
+            {[-3, -1, 1, 3].map((i) => (
+              <path key={i} d={`M${6 * i - 3} -42 h6 L${8 * i + 4} -28 h-8 Z`} fill="#d56839" stroke="none" />
+            ))}
+            <path d="M-28 -28 H28" />
+            <text y={-53} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.secant} stroke="none">Quiosco · +300 m</text>
+          </g>
         </>
       )}
       {children}
@@ -69,9 +88,18 @@ function Street({ children, marks = true }: { children?: ReactNode; marks?: bool
   );
 }
 
-const arrow = (from: number, to: number, y: number, color: string) => (
-  <path d={`M${X(from)},${y} H${X(to)} l${to > from ? -8 : 8},-5 m${to > from ? 8 : -8},5 l${to > from ? -8 : 8},5`} stroke={color} strokeWidth={2.4} fill="none" />
-);
+const arrow = (from: number, to: number, y: number, color: string) => {
+  const x0 = X(from);
+  const x1 = X(to);
+  if (Math.abs(x1 - x0) < 4) return null;
+  const dir = x1 > x0 ? 1 : -1;
+  return (
+    <g>
+      <line x1={x0} x2={x1 - dir * 6} y1={y} y2={y} stroke={color} strokeWidth={2.2} strokeLinecap="round" />
+      <path d={arrowHeadPath(x0, y, x1, y, 8)} fill={color} />
+    </g>
+  );
+};
 
 export default function L25Referencia() {
   const [state, setState] = useNotebookState("fq2-25", INITIAL, validate);
@@ -106,12 +134,12 @@ export default function L25Referencia() {
   ];
 
   return (
-    <Notebook lessonId="fq2-25" title="Sistema de referencia, trayectoria y desplazamiento" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-25" title="Sistema de referencia, trayectoria y desplazamiento" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · desde dónde se mide">Sistema de referencia</PageHeading>
+              <PageHeading eyebrow="Explicar; desde dónde se mide">Sistema de referencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -125,15 +153,23 @@ export default function L25Referencia() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Calle con la casa como origen">
                     <Street>
-                      {arrow(0, 100, 120, C.curve)}
-                      <text x={X(50)} y={110} textAnchor="middle" fontSize={12} fill={C.curve}>
-                        +
+                      <line x1={X(0)} x2={X(0)} y1={76} y2={LINE_Y - 74} stroke={C.muted} strokeWidth={1.1} strokeDasharray="3 4" />
+                      {arrow(0, 140, 102, C.curve)}
+                      <text x={X(0) + 10} y={90} textAnchor="start" fontSize={12} fontWeight={600} fill={C.curve}>
+                        sentido positivo (+)
                       </text>
                       {beat >= 1 && (
                         <>
-                          <circle cx={X(-150)} cy={LINE_Y - 16} r={10} fill={`${C.tangent}55`} stroke={C.tangent} />
-                          <text x={X(-150)} y={LINE_Y - 34} textAnchor="middle" fontSize={12} fill={C.tangent}>
-                            parque
+                          {arrow(0, -150, 102, C.tangent)}
+                          <text x={X(0) - 10} y={90} textAnchor="end" fontSize={12} fontWeight={600} fill={C.tangent}>
+                            sentido negativo (−)
+                          </text>
+                          <line x1={X(-150) - 6} x2={X(-150) - 6} y1={LINE_Y - 5} y2={LINE_Y - 16} stroke="#78350f" strokeWidth={2.2} />
+                          <circle cx={X(-150) - 6} cy={LINE_Y - 22} r={8.5} fill={`${C.tangent}55`} stroke={C.tangent} strokeWidth={1.2} />
+                          <line x1={X(-150) + 7} x2={X(-150) + 7} y1={LINE_Y - 5} y2={LINE_Y - 14} stroke="#78350f" strokeWidth={2} />
+                          <circle cx={X(-150) + 7} cy={LINE_Y - 19} r={7} fill={`${C.tangent}55`} stroke={C.tangent} strokeWidth={1.2} />
+                          <text x={X(-150)} y={LINE_Y - 37} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.tangent}>
+                            parque (−150 m)
                           </text>
                         </>
                       )}
@@ -146,7 +182,7 @@ export default function L25Referencia() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · camino frente a cambio de posición">Distancia y desplazamiento</PageHeading>
+              <PageHeading eyebrow="Explicar; camino frente a cambio de posición">Distancia y desplazamiento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -159,14 +195,28 @@ export default function L25Referencia() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Ida al quiosco y vuelta parcial">
+                    <rect x={118} y={18} width={244} height={28} rx={8} fill="#fffef7" stroke={`${C.muted}55`} strokeWidth={1.1} />
+                    <text x={240} y={37} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.ink}>
+                      distancia = 300 + 100 = 400 m
+                    </text>
                     <Street>
-                      {arrow(0, 300, 100, C.curve)}
-                      {arrow(300, 200, 130, C.derivative)}
-                      {beat >= 1 && arrow(0, 200, 270, C.tangent)}
+                      <line x1={X(0)} x2={X(0)} y1={86} y2={264} stroke={C.muted} strokeWidth={1} strokeDasharray="3 4" opacity={0.5} />
+                      <line x1={X(200)} x2={X(200)} y1={120} y2={264} stroke={C.muted} strokeWidth={1} strokeDasharray="3 4" opacity={0.5} />
+                      {arrow(0, 300, 88, C.curve)}
+                      <text x={X(150)} y={77} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.curve}>
+                        ida: 300 m
+                      </text>
+                      {arrow(300, 200, 120, C.derivative)}
+                      <text x={X(250)} y={110} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.derivative}>
+                        vuelta: 100 m
+                      </text>
                       {beat >= 1 && (
-                        <text x={X(100)} y={292} textAnchor="middle" fontSize={13} fill={C.tangent}>
-                          desplazamiento +200 m
-                        </text>
+                        <>
+                          {arrow(0, 200, 264, C.tangent)}
+                          <text x={X(100)} y={288} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={C.tangent}>
+                            desplazamiento = +200 m
+                          </text>
+                        </>
                       )}
                     </Street>
                   </svg>
@@ -177,41 +227,62 @@ export default function L25Referencia() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ajusta la vuelta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ajusta la vuelta</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">Sales de casa, llegas al quiosco y vuelves hacia casa. Para donde tengas que parar para haber recorrido 500 m con un desplazamiento de +100 m.</p>
-                <p className="nb-caption">Arrastra el punto de llegada por la calle.</p>
+                <p className="nb-lead">Has pedaleado hasta el quiosco. ¿Dónde debes parar a la vuelta para recorrer 500 m en total y acabar a +100 m de casa?</p>
+                <p className="nb-caption">Arrastra la bicicleta o muévela con las flechas. Cada marca de la calle representa 50 m.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: elegir el punto de llegada">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: elegir el punto de llegada">
+                  <rect x={36} y={16} width={198} height={32} rx={8} fill="#fffef7" stroke={`${C.muted}55`} strokeWidth={1.1} />
+                  <text x={135} y={37} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink}>
+                    {`distancia: ${t.distance} m`}
+                  </text>
+                  <rect x={246} y={16} width={198} height={32} rx={8} fill={solved ? `${C.tangent}14` : "#fffef7"} stroke={solved ? C.tangent : `${C.secant}66`} strokeWidth={1.1} />
+                  <text x={345} y={37} textAnchor="middle" fontSize={13} fontWeight={700} fill={solved ? C.tangent : C.secant}>
+                    {`desplazamiento: ${t.displacement > 0 ? "+" : ""}${num(t.displacement)} m`}
+                  </text>
                   <Street>
+                    <line x1={X(state.end)} x2={X(state.end)} y1={120} y2={264} stroke={C.point} strokeWidth={1.1} strokeDasharray="3 4" opacity={0.6} />
                     {arrow(0, 300, 90, C.curve)}
-                    {state.end !== KIOSK && arrow(300, state.end, 120, C.derivative)}
-                    {state.end !== 0 && arrow(0, state.end, 270, solved ? C.tangent : C.secant)}
-                    <text x={60} y={40} fontSize={14} fill={C.ink}>
-                      {`distancia recorrida: ${t.distance} m`}
+                    <text x={X(150)} y={79} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.curve}>
+                      ida: 300 m
                     </text>
-                    <text x={60} y={62} fontSize={14} fill={solved ? C.tangent : C.secant}>
-                      {`desplazamiento: ${t.displacement > 0 ? "+" : ""}${num(t.displacement)} m`}
-                    </text>
-                    <DraggablePoint
-                      x={X(state.end)}
-                      y={LINE_Y}
-                      label={`Punto de llegada: ${num(state.end)} m`}
-                      color={C.point}
-                      step={30}
+                    {state.end !== KIOSK && (
+                      <>
+                        {arrow(300, state.end, 122, C.derivative)}
+                        <text x={(X(300) + X(state.end)) / 2} y={112} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.derivative}>
+                          {`${state.end > KIOSK ? "avance" : "vuelta"} · ${Math.abs(state.end - KIOSK)} m`}
+                        </text>
+                      </>
+                    )}
+                    {state.end !== 0 && (
+                      <>
+                        {arrow(0, state.end, 264, solved ? C.tangent : C.secant)}
+                        <text x={(X(0) + X(state.end)) / 2} y={288} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={solved ? C.tangent : C.secant}>
+                          {`desplazamiento: ${t.displacement > 0 ? "+" : ""}${num(t.displacement)} m`}
+                        </text>
+                      </>
+                    )}
+                    <Agarre x={X(state.end)} y={243} label={`Bicicleta en ${num(state.end)} m`}
                       onMove={(mx) => {
-                        const m = Math.max(-200, Math.min(400, Math.round((mx - 60) / 0.6 / 50) * 50 - 200));
-                        setState((s) => (s.end === m ? s : { end: m, checked: false }));
+                        const end = Math.max(-200, Math.min(400, Math.round((mx - X(0)) / 30) * 50));
+                        setState((s) => s.end === end ? s : { end, checked: false });
                       }}
-                    />
+                      onStep={(d) => setState((s) => ({ end: Math.max(-200, Math.min(400, s.end + d * 50)), checked: false }))}>
+                      <g transform={`scale(${state.end > KIOSK ? 1 : -1} 1)`} stroke={C.ink} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                        <rect x={-30} y={-15} width={60} height={30} fill="transparent" stroke="none" />
+                        {[-17, 17].map((x) => <circle key={x} cx={x} cy={5} r={9} fill="#fffef7" />)}
+                        <path d="M-17 5 L-7 -7 H12 L0 5 H-17 M-8 -10 L0 5 M17 5 L10 -12" fill="none" stroke={solved ? C.tangent : C.curve} strokeWidth={2.8} />
+                        <path d="M-12 -10 H-5 M10 -12 H15" />
+                        <circle cy={5} r={2.3} fill={C.ink} />
+                      </g>
+                    </Agarre>
                   </Street>
                 </svg>
               </div>

@@ -126,7 +126,7 @@ export const DUDAS_E2E_FRACCIONES: ExerciseDoubts[] = [
   {
     id: "e2e-fracciones-mult-div",
     setId: "e2e-fracciones",
-    index: 2,
+    index: 4,
     course: "2.º de ESO",
     sections: [
       {
@@ -175,7 +175,7 @@ export const DUDAS_E2E_FRACCIONES: ExerciseDoubts[] = [
   {
     id: "e2e-fracciones-combinadas",
     setId: "e2e-fracciones",
-    index: 3,
+    index: 5,
     course: "2.º de ESO",
     sections: [
       {
@@ -233,7 +233,7 @@ export const DUDAS_E2E_FRACCIONES: ExerciseDoubts[] = [
   {
     id: "e2e-fracciones-deposito",
     setId: "e2e-fracciones",
-    index: 4,
+    index: 8,
     course: "2.º de ESO",
     sections: [
       {
@@ -302,7 +302,7 @@ export const DUDAS_E2E_FRACCIONES: ExerciseDoubts[] = [
   {
     id: "e2e-fracciones-potencias",
     setId: "e2e-fracciones",
-    index: 5,
+    index: 9,
     course: "2.º de ESO",
     sections: [
       {
@@ -351,6 +351,345 @@ export const DUDAS_E2E_FRACCIONES: ExerciseDoubts[] = [
             question: "¿Cómo compruebo 3/2?",
             steps: [{ say: "Simplificamos 108/72 entre 36.", tex: String.raw`\frac{108 : 36}{72 : 36} = \frac{3}{2}` }],
             result: { say: "Sale lo mismo." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-fracciones-cerezas",
+    setId: "e2e-fracciones",
+    index: 2,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra2-cer-cuarto",
+            question: "¿Por qué dividimos entre 3?",
+            steps: [
+              { say: "Vemos que tres cuartos de kilo son 3 trozos de un cuarto." },
+              { say: "Repartimos lo que hemos pagado entre esos 3 trozos." },
+            ],
+            result: { say: "Un cuarto de kilo cuesta 0,80 €." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra2-cer-cuatro",
+            question: "¿Por qué por 4?",
+            steps: [
+              { say: "Juntamos 4 cuartos para tener el kilo entero." },
+            ],
+            result: { say: "El kilo vale 4 veces lo que vale un cuarto." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra2-cer-dividir",
+            question: "¿Por qué se divide entre la fracción?",
+            steps: [
+              { say: "Buscamos el precio por kilo: dividimos el dinero entre los kilos, aunque sean una fracción." },
+              { say: "Recordamos que dividir entre 3/4 es multiplicar por 4/3." },
+            ],
+            result: { say: "Precio del kilo = dinero entre kilos.", tex: String.raw`2{,}40 \cdot \frac{4}{3} = 3{,}20` },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-fracciones-tarros",
+    setId: "e2e-fracciones",
+    index: 3,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra2-tar-ocho",
+            question: "¿De dónde sale 8/4?",
+            steps: [
+              { say: "Partimos cada kilo en 4 cuartos: dos kilos son 8 cuartos." },
+              { say: "Sumamos el cuarto que sobra: 9 cuartos." },
+            ],
+            result: { say: "Dos kilos y cuarto son 9/4 de kilo." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra2-tar-denominador",
+            question: "¿Por qué el 6 va abajo?",
+            steps: [
+              { say: "Escribimos 6 como 6/1 y multiplicamos por su inversa, 1/6.", tex: String.raw`\frac{9}{4} \cdot \frac{1}{6} = \frac{9}{24}` },
+            ],
+            result: { say: "Dividir entre un número entero multiplica el denominador." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra2-tar-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Multiplicamos lo de un tarro por los 6 tarros.", tex: String.raw`6 \cdot \frac{3}{8} = \frac{18}{8} = \frac{9}{4}` },
+            ],
+            result: { say: "Volvemos a los dos kilos y cuarto." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-fracciones-vela",
+    setId: "e2e-fracciones",
+    index: 6,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra2-vel-queda",
+            question: "¿Por qué restamos de 1?",
+            steps: [
+              { say: "Tomamos la vela entera como 1, o sea, 10/10." },
+              { say: "Le quitamos lo que se ha gastado y nos queda 7/10." },
+            ],
+            result: { say: "Los 28 cm corresponden a lo que queda: 7/10." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra2-vel-no-multiplicar",
+            question: "¿Por qué no calculo 3/10 de 28?",
+            steps: [
+              { say: "Vemos que 28 cm no es la vela entera, es un trozo." },
+              { say: "Buscamos el total a partir de una parte: dividimos, no multiplicamos." },
+            ],
+            result: { say: "La fracción se aplica a la vela entera, que es lo que buscamos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra2-vel-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos lo gastado: 3/10 de 40 son 12 cm." },
+              { say: "Restamos: 40 − 12 = 28 cm." },
+            ],
+            result: { say: "Coincide con el trozo que queda." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-fracciones-pienso",
+    setId: "e2e-fracciones",
+    index: 7,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra2-pie-de",
+            question: "¿Cómo se calcula 3/7 de 3 500?",
+            steps: [
+              { say: "Dividimos entre el denominador: 3 500 : 7 = 500." },
+              { say: "Multiplicamos por el numerador: 3 · 500 = 1 500." },
+            ],
+            result: { say: "En junio gasta 1 500 kg." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra2-pie-resto",
+            question: "¿Hace falta restar ya?",
+            steps: [
+              { say: "Necesitamos lo que queda, porque la fracción de julio se aplica a eso." },
+            ],
+            result: { say: "Sí: julio trabaja sobre los 2 000 kg que quedan." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra2-pie-sumar",
+            question: "¿Puedo sumar 3/7 + 3/4?",
+            steps: [
+              { say: "Comprobamos que no: las dos fracciones no se refieren a la misma cantidad." },
+              { say: "Vemos que 3/7 es del total y 3/4 es de lo que quedaba." },
+            ],
+            result: { say: "Solo se suman fracciones del mismo todo." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "fra2-pie-fraccion",
+            question: "¿Qué fracción del total le queda?",
+            steps: [
+              { say: "Nos queda 1/4 de los 4/7 que había tras junio.", tex: String.raw`\frac{1}{4} \cdot \frac{4}{7} = \frac{1}{7}` },
+              { say: "Calculamos un séptimo de 3 500: 500." },
+            ],
+            result: { say: "Le queda 1/7 del pienso: 500 kg." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-fracciones-manzanas",
+    setId: "e2e-fracciones",
+    index: 10,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra2-man-reves",
+            question: "¿Por qué empezamos por el final?",
+            steps: [
+              { say: "Del principio no sabemos nada; del final sabemos que le quedan 0." },
+              { say: "Deshacemos los repartos uno a uno, de atrás hacia delante." },
+            ],
+            result: { say: "Ir al revés nos deja usar el único dato seguro." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra2-man-queda",
+            question: "¿Por qué le queda la mitad menos media?",
+            steps: [
+              { say: "Tenemos x manzanas y quitamos la mitad: nos queda la otra mitad." },
+              { say: "Quitamos además media manzana: la mitad menos media." },
+            ],
+            result: { say: "Si da la mitad más media, le queda la mitad menos media." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra2-man-tres",
+            question: "¿Cómo sale y = 3?",
+            steps: [
+              { say: "Sumamos media a los dos lados: y/2 = 1 + 1/2 = 3/2." },
+              { say: "Multiplicamos por 2: y = 3." },
+            ],
+            result: { say: "Antes de ver a Rosa tenía 3 manzanas." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "fra2-man-comprobar",
+            question: "¿Cómo compruebo que son 7?",
+            steps: [
+              { say: "Damos a Sara 3,5 + 0,5 = 4 y nos quedan 3." },
+              { say: "Damos a Rosa 1,5 + 0,5 = 2 y nos queda 1; a Francisco, 0,5 + 0,5 = 1." },
+            ],
+            result: { say: "Siempre da manzanas enteras y acaba con 0." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-fracciones-baile",
+    setId: "e2e-fracciones",
+    index: 11,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fra2-bai-igual",
+            question: "¿Por qué ponemos un igual?",
+            steps: [
+              { say: "Contamos las parejas: cada una tiene un hombre y una mujer." },
+              { say: "Deducimos que bailan tantos hombres como mujeres." },
+            ],
+            result: { say: "Tres cuartos de los hombres = tres quintos de las mujeres." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fra2-bai-probar",
+            question: "¿Y si hay más gente, por ejemplo 40 hombres?",
+            steps: [
+              { say: "Calculamos: bailan 30 hombres, así que también 30 mujeres." },
+              { say: "Si 30 son 3/5 de las mujeres, calculamos que hay 50." },
+              { say: "Vemos que siempre hay 4 hombres por cada 5 mujeres." },
+            ],
+            result: { say: "La proporción no cambia, y la fracción tampoco." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fra2-bai-no-sumar",
+            question: "¿Por qué no sumo 3/4 + 3/5?",
+            steps: [
+              { say: "Vemos que 3/4 es de los hombres y 3/5 de las mujeres: son de grupos distintos." },
+              { say: "Contamos personas en vez de sumar fracciones." },
+            ],
+            result: { say: "Bailan 6 de 9 personas." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "fra2-bai-quienes",
+            question: "¿Quiénes no bailan?",
+            steps: [
+              { say: "Contamos: de 4 hombres no baila 1, y de 5 mujeres no bailan 2." },
+              { say: "Sumamos: 3 de 9 asistentes." },
+            ],
+            result: { say: "No baila 1/3 de la gente." },
           },
         ],
       },

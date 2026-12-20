@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -63,7 +63,7 @@ export default function B18TrigNotables() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · 45°">45°: la mitad de un cuadrado</PageHeading>
+              <PageHeading eyebrow="Explicar; 45°">45°: la mitad de un cuadrado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un cuadrado de lado 1 partido por su diagonal.</p>
@@ -104,7 +104,7 @@ export default function B18TrigNotables() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · 30° y 60°">30° y 60°: medio triángulo equilátero</PageHeading>
+              <PageHeading eyebrow="Explicar; 30° y 60°">30° y 60°: medio triángulo equilátero</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un triángulo equilátero de lado 1 partido por su altura.</p>
@@ -146,7 +146,7 @@ export default function B18TrigNotables() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · resumen">La tabla que conviene recordar</PageHeading>
+              <PageHeading eyebrow="Explicar; resumen">La tabla que conviene recordar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Los tres ángulos en la circunferencia de radio 1:</p>
@@ -172,16 +172,14 @@ export default function B18TrigNotables() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">sen α = 1/2</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">sen α = 1/2</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra <strong>P</strong> (salta de 5° en 5°) hasta el ángulo con <strong>sen α = 1/2</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -49,7 +49,7 @@ export function F73Trigonometricas() {
       check={(s) => checkSenoAB(s.A, B_VALUES[s.bi]!)}
       theory={[
         {
-          eyebrow: "Explicar · gráficas",
+          eyebrow: "Explicar; gráficas",
           title: "Seno, coseno y tangente como funciones",
           say: "sen x y cos x oscilan entre −1 y 1 con periodo 2π. tg x tiene periodo π y asíntotas donde cos x = 0.",
           doubt: ["¿Por qué el coseno es el seno desplazado?", "cos x = sen(x + π/2): la misma onda, un cuarto de periodo antes."],
@@ -57,7 +57,7 @@ export function F73Trigonometricas() {
           draw: (beat) => <Graph label="Seno y coseno" x0={0} x1={6.6} y0={-3.2} y1={3.2} fns={[{ f: Math.sin }, ...(beat >= 1 ? [{ f: Math.cos, color: C.secant }] : [])]} />,
         },
         {
-          eyebrow: "Explicar · parámetros",
+          eyebrow: "Explicar; parámetros",
           title: "y = A·sen(Bx)",
           say: "A estira la gráfica en vertical: la amplitud es |A|. B la comprime en horizontal: el periodo es 2π/B.",
           doubt: ["¿Y con + C y + D?", "C la desplaza en horizontal y D en vertical."],
@@ -65,7 +65,7 @@ export function F73Trigonometricas() {
           draw: (beat) => <Graph label="Amplitud y periodo" x0={0} x1={6.6} y0={-3.2} y1={3.2} fns={[{ f: Math.sin, color: C.muted }, { f: beat >= 1 ? (x: number) => Math.sin(2 * x) : (x: number) => 3 * Math.sin(x) }]} />,
         },
         {
-          eyebrow: "Explicar · recorrido",
+          eyebrow: "Explicar; recorrido",
           title: "Amplitud, periodo y recorrido",
           say: "y = A sen(Bx) + D tiene recorrido [D − |A|, D + |A|].",
           doubt: ["¿Y la tangente?", "Su recorrido es todo ℝ: no está acotada."],
@@ -124,7 +124,7 @@ export function F74Trozos() {
       check={(s) => checkAbs(s.v[0], s.v[1], s.m)}
       theory={[
         {
-          eyebrow: "Explicar · a trozos",
+          eyebrow: "Explicar; a trozos",
           title: "Una fórmula distinta en cada tramo",
           say: "Una función a trozos usa una expresión en cada intervalo. Para evaluarla, primero se mira en qué tramo está x.",
           doubt: ["¿Puede tener un salto?", "Sí, si los trozos no coinciden en el punto donde cambian."],
@@ -132,7 +132,7 @@ export function F74Trozos() {
           draw: () => <Graph label="Función a trozos" y0={-3} y1={5} fns={[{ f: (x) => (x < 1 ? x + 1 : NaN) }, { f: (x) => (x >= 1 ? 3 - x : NaN), color: C.secant }]} />,
         },
         {
-          eyebrow: "Explicar · valor absoluto",
+          eyebrow: "Explicar; valor absoluto",
           title: "El valor absoluto de una función",
           say: "|f(x)| deja igual lo que está por encima del eje y refleja hacia arriba lo que está por debajo.",
           doubt: ["¿Puede ser negativa?", "No: |f(x)| ≥ 0 siempre."],
@@ -140,7 +140,7 @@ export function F74Trozos() {
           draw: (beat) => <Graph label="x² − 4 y su valor absoluto" y0={-4} y1={6} fns={[{ f: (x) => x * x - 4, color: beat >= 1 ? C.muted : C.curve }, ...(beat >= 1 ? [{ f: (x: number) => Math.abs(x * x - 4), color: C.point }] : [])]} />,
         },
         {
-          eyebrow: "Explicar · a trozos",
+          eyebrow: "Explicar; a trozos",
           title: "Escribir |f| a trozos",
           say: "Se busca dónde f cambia de signo: allí cambia la fórmula.",
           doubt: ["¿Y |2x − 4|?", "2x − 4 ≥ 0 si x ≥ 2: vale 2x − 4 a la derecha y 4 − 2x a la izquierda."],
@@ -188,7 +188,7 @@ export function F75Mercado() {
       check={(s) => checkMercado(s.d0, s.d5, s.e)}
       theory={[
         {
-          eyebrow: "Explicar · oferta y demanda",
+          eyebrow: "Explicar; oferta y demanda",
           title: "Oferta creciente, demanda decreciente",
           say: "Al subir el precio, los vendedores quieren vender más (oferta creciente) y los compradores, comprar menos (demanda decreciente).",
           doubt: ["¿Por qué el precio va en el eje vertical?", "Es la costumbre en economía: p en vertical y la cantidad q en horizontal."],
@@ -196,7 +196,7 @@ export function F75Mercado() {
           draw: (beat) => <Graph label="Oferta y demanda" x0={0} x1={8} y0={0} y1={22} xLabel="q" yLabel="p" fns={[{ f: (q) => 2 * q + 2 }, ...(beat >= 1 ? [{ f: (q: number) => 20 - 3 * q, color: C.secant }] : [])]} />,
         },
         {
-          eyebrow: "Explicar · equilibrio",
+          eyebrow: "Explicar; equilibrio",
           title: "Punto de equilibrio",
           say: "El equilibrio es el corte: al precio de equilibrio se ofrece exactamente lo que se demanda.",
           doubt: ["¿Y si el precio es mayor?", "Se ofrece más de lo que se compra: sobra producto y el precio tiende a bajar."],
@@ -208,7 +208,7 @@ export function F75Mercado() {
           ),
         },
         {
-          eyebrow: "Explicar · interpretar",
+          eyebrow: "Explicar; interpretar",
           title: "Leer la gráfica",
           say: "Por encima del precio de equilibrio hay exceso de oferta; por debajo, exceso de demanda.",
           doubt: ["¿Qué es un precio máximo?", "El precio al que la demanda se hace 0: donde la recta de demanda corta el eje p."],
@@ -260,7 +260,7 @@ export function F76Composicion() {
       check={(s) => checkComposicion(s.v)}
       theory={[
         {
-          eyebrow: "Explicar · operaciones",
+          eyebrow: "Explicar; operaciones",
           title: "Suma, resta, producto y cociente",
           say: "Con dos funciones se opera punto a punto: (f + g)(x) = f(x) + g(x). El dominio es el común (y en el cociente, sin los ceros de g).",
           doubt: ["¿Y el dominio de f/g?", "El común, quitando los x en los que g(x) = 0."],
@@ -268,7 +268,7 @@ export function F76Composicion() {
           draw: (beat) => <Graph label="Suma de funciones" y0={-3} y1={7} fns={[{ f: (x) => x * x, color: C.muted }, { f: (x) => x - 1, color: C.muted }, ...(beat >= 1 ? [{ f: (x: number) => x * x + x - 1 }] : [])]} />,
         },
         {
-          eyebrow: "Explicar · composición",
+          eyebrow: "Explicar; composición",
           title: "Composición: f∘g",
           say: "(f∘g)(x) = f(g(x)): primero se aplica g y al resultado se le aplica f.",
           doubt: ["¿Por qué se lee al revés?", "Porque g es la que actúa primero sobre x: está más cerca de x."],
@@ -276,7 +276,7 @@ export function F76Composicion() {
           draw: () => <Graph label="Gráfica de (x + 2)²" y0={-2} y1={8} fns={[{ f: (x) => x * x, color: C.muted }, { f: (x) => (x + 2) ** 2 }]} />,
         },
         {
-          eyebrow: "Explicar · orden",
+          eyebrow: "Explicar; orden",
           title: "No es conmutativa",
           say: "En general f∘g ≠ g∘f: el orden cambia el resultado.",
           doubt: ["¿Nunca coinciden?", "A veces sí, por ejemplo con funciones inversas, pero no en general."],
@@ -319,7 +319,7 @@ export function F77Inversa() {
       check={(s) => checkInversa(s.P, s.Q)}
       theory={[
         {
-          eyebrow: "Explicar · deshacer",
+          eyebrow: "Explicar; deshacer",
           title: "Deshacer lo que hizo f",
           say: "La inversa f⁻¹ deshace lo que hace f: si f(a) = b, entonces f⁻¹(b) = a.",
           doubt: ["¿Es 1/f?", "No: f⁻¹ no es el inverso de f(x), sino la función que deshace f."],
@@ -327,7 +327,7 @@ export function F77Inversa() {
           draw: () => <Graph label="f y su inversa" fns={[{ f: (x) => 2 * x + 3 }, { f: (x) => (x - 3) / 2, color: C.point }, { f: (x) => x, color: C.muted, dashed: true }]} />,
         },
         {
-          eyebrow: "Explicar · cálculo",
+          eyebrow: "Explicar; cálculo",
           title: "Cómo se calcula",
           say: "Se escribe y = f(x), se despeja x y se intercambian los nombres de x e y.",
           doubt: ["¿Por qué intercambiar?", "Para escribir la inversa con x como variable, como cualquier función."],
@@ -335,7 +335,7 @@ export function F77Inversa() {
           draw: () => <Graph label="Gráfica de f" fns={[{ f: (x) => 2 * x + 3 }]} />,
         },
         {
-          eyebrow: "Explicar · simetría",
+          eyebrow: "Explicar; simetría",
           title: "Simetría respecto a y = x",
           say: "La gráfica de f⁻¹ es la de f reflejada en la recta y = x: el punto (a, b) pasa a (b, a).",
           doubt: ["¿Toda función tiene inversa?", "Solo si no repite valores (inyectiva). x² no la tiene en todo ℝ."],

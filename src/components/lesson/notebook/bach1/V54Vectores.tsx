@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -65,7 +65,7 @@ export default function V54Vectores() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · vector", "Explicar · módulo", "Explicar · punto medio"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
+              <PageHeading eyebrow={["Explicar; vector", "Explicar; módulo", "Explicar; punto medio"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">A(−2, −3) y B(1, 1)</p>
@@ -128,16 +128,14 @@ export default function V54Vectores() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El cuarto vértice</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El cuarto vértice</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   A{pt(A)}, B{pt(B)} y C{pt(Cv)}. Arrastra <strong>D</strong> para que ABCD sea un <strong>paralelogramo</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

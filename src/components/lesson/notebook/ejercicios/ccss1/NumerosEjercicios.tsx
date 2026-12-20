@@ -35,6 +35,31 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`(2^{-3} \cdot 4^2) : 8^{-1} = 16`,
   },
   {
+    title: "La deuda por habitante",
+    level: "basico",
+    lesson: 13,
+    statement: String.raw`Un país tiene una deuda de $1{,}6 \cdot 10^{12}$ € y $4{,}8 \cdot 10^{7}$ habitantes. ¿Cuánto debe cada habitante?`,
+    steps: [
+      { tex: String.raw`\frac{1{,}6 \cdot 10^{12}}{4{,}8 \cdot 10^{7}} = \frac{1{,}6}{4{,}8} \cdot 10^{5}`, say: "Dividimos los números por un lado y las potencias por otro." },
+      { tex: String.raw`0{,}333\ldots \cdot 10^5 = 3{,}33 \cdot 10^4 \text{ €}`, say: "Ajustamos a notación científica." },
+    ],
+    answer: "Unos 33 300 € por habitante",
+    answerTex: String.raw`3{,}33 \cdot 10^4 \text{ €}`,
+  },
+  {
+    title: "Logaritmos con la definición",
+    level: "basico",
+    lesson: 14,
+    statement: String.raw`Calcula sin calculadora: $\log_2 32$, $\log_3 \frac{1}{9}$ y $\log 0{,}001$.`,
+    steps: [
+      { tex: String.raw`\log_2 32 = 5 \quad \text{porque} \quad 2^5 = 32`, say: "Buscamos a qué hay que elevar la base para obtener el número." },
+      { tex: String.raw`\log_3 \frac{1}{9} = -2 \quad \text{porque} \quad 3^{-2} = \frac{1}{9}`, say: "Un número menor que 1 tiene logaritmo negativo." },
+      { tex: String.raw`\log 0{,}001 = -3 \quad \text{porque} \quad 10^{-3} = 0{,}001`, say: "Sin base escrita, la base es 10." },
+    ],
+    answer: "5; −2; −3",
+    answerTex: String.raw`5 \qquad -2 \qquad -3`,
+  },
+  {
     title: "Exponente racional",
     level: "medio",
     lesson: 9,
@@ -60,6 +85,18 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\frac{6}{\sqrt{5} - \sqrt{2}} = 2\,(\sqrt{5} + \sqrt{2})`,
   },
   {
+    title: "Sumar radicales",
+    level: "medio",
+    lesson: 11,
+    statement: String.raw`Simplifica $\sqrt{50} - 2\sqrt{18} + \sqrt{8}$.`,
+    steps: [
+      { tex: String.raw`\sqrt{50} = 5\sqrt{2} \quad \sqrt{18} = 3\sqrt{2} \quad \sqrt{8} = 2\sqrt{2}`, say: "Extraemos factores: 50 = 25 · 2, 18 = 9 · 2, 8 = 4 · 2." },
+      { tex: String.raw`5\sqrt{2} - 6\sqrt{2} + 2\sqrt{2} = \sqrt{2}`, say: "Ya son semejantes: sumamos los coeficientes." },
+    ],
+    answer: "√2",
+    answerTex: String.raw`\sqrt{2}`,
+  },
+  {
     title: "Propiedades de los logaritmos",
     level: "reto",
     lesson: 15,
@@ -83,6 +120,17 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "x ≈ 5,64",
     answerTex: String.raw`x = \log_2 50 \approx 5{,}64`,
+  },
+  {
+    title: "¿Cuándo se duplica la población?",
+    level: "reto",
+    lesson: 15,
+    statement: "Una población crece un 2 % cada año. ¿Cuántos años tarda en duplicarse?",
+    steps: [
+      { tex: String.raw`P_0 \cdot 1{,}02^t = 2P_0 \;\Rightarrow\; 1{,}02^t = 2`, say: "Cada año se multiplica por 1,02." },
+      { tex: String.raw`t = \frac{\log 2}{\log 1{,}02} = \frac{0{,}3010}{0{,}0086} \approx 35`, say: "Tomamos logaritmos para bajar el exponente." },
+    ],
+    answer: "Unos 35 años",
   },
 ];
 
@@ -121,7 +169,18 @@ function Exponencial({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Entorno, null, null, null, null, Exponencial];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Entorno,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  Exponencial,
+  null,
+];
 
 export default function NumerosEjercicios() {
   return (

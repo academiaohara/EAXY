@@ -72,7 +72,7 @@ describe("Ejercicios resueltos de 4.º ESO B", () => {
       expect(screen.getByRole("heading", { level: 2, name: spec.title })).toBeTruthy();
       expect(screen.queryByTestId("exercise-steps")).toBeNull();
       expect(screen.queryByTestId("exercise-answer")).toBeNull();
-      fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+      fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
       expect(within(screen.getByTestId("exercise-steps")).getAllByRole("listitem")).toHaveLength(spec.steps.length);
       expect(screen.getByTestId("exercise-answer")).toBeTruthy();
       cleanup();

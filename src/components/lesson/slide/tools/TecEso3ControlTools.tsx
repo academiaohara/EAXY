@@ -408,7 +408,7 @@ export function RiegoAutomaticoExplorador({ block }: { block: ToolBlock }) {
         </text>
       </Svg>
       <Readout>
-        <Stat color={MANIM.green} label="Riego con sensor: horas de bomba">{r.horasBomba} h · {r.litrosAuto} L</Stat>
+        <Stat color={MANIM.green} label="Riego con sensor: horas de bomba">{r.horasBomba} h; {r.litrosAuto} L</Stat>
         <Stat color={MANIM.green} label="Humedad mínima con sensor">{fmtEs(Math.min(...r.auto), 0)} %</Stat>
         <Stat color={MANIM.orange} label="Riego programado (3 h fijas): agua">{r.litrosTemp} L</Stat>
         <Stat color={MANIM.orange} label="Humedad mínima programado">{fmtEs(Math.min(...r.temp), 0)} %</Stat>

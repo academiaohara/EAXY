@@ -161,7 +161,7 @@ export function IntensidadTensionFq3Explorador({ block }: { block: ToolBlock }) 
       <Readout>
         <Stat color={MANIM.blue} label="Intensidad I = Q / t">{`${f2(I)} A (${fmtEs(I * 1000, 0)} mA)`}</Stat>
         <Stat color={MANIM.orange} label="Tensión V = E / Q">{`${f2(V)} V`}</Stat>
-        <Stat color={MANIM.purple} label="Electrones por segundo">{`${fmtEs(electronesPorSegundo(I) / 1e18, 2)} · 10¹⁸`}</Stat>
+        <Stat color={MANIM.purple} label="Electrones por segundo">{`${fmtEs(electronesPorSegundo(I) / 1e18, 2)}; 10¹⁸`}</Stat>
       </Readout>
       <Note>La <b>corriente eléctrica</b> es un movimiento ordenado de <b>cargas</b> (electrones en los metales). La <b>intensidad</b> I es la carga que atraviesa una sección del conductor por unidad de tiempo: <b>I = Q / t</b>, en <b>amperios (A)</b> (1 A = 1 C/s), y se mide con un <b>amperímetro</b> en serie. La <b>tensión</b> o <b>diferencia de potencial</b> V es la energía que cada culombio recibe del generador (o cede en un receptor): <b>V = E / Q</b>, en <b>voltios (V)</b>, y se mide con un <b>voltímetro</b> en paralelo. Una carga elemental es de 1,6·10⁻¹⁹ C.</Note>
     </Frame>
@@ -286,8 +286,8 @@ export function CircuitoFq3Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.purple} label="Resistencia equivalente">{`${f2(c.Req)} Ω`}</Stat>
         <Stat color={MANIM.orange} label="Intensidad total">{`${f2(c.I)} A`}</Stat>
-        <Stat color={MANIM.blue} label="R₁: V e I">{`${f2(c.V1)} V · ${f2(c.I1)} A`}</Stat>
-        <Stat color={MANIM.green} label="R₂: V e I">{`${f2(c.V2)} V · ${f2(c.I2)} A`}</Stat>
+        <Stat color={MANIM.blue} label="R₁: V e I">{`${f2(c.V1)} V; ${f2(c.I1)} A`}</Stat>
+        <Stat color={MANIM.green} label="R₂: V e I">{`${f2(c.V2)} V; ${f2(c.I2)} A`}</Stat>
       </Readout>
       <Note>En un <b>circuito en serie</b> los receptores están uno a continuación de otro: por todos pasa la <b>misma intensidad</b>, la tensión total se <b>reparte</b> (V = V₁ + V₂) y la resistencia total es la <b>suma</b>: R = R₁ + R₂. Si uno se funde, se <b>corta</b> todo el circuito. En un <b>circuito en paralelo</b> cada receptor está conectado a los dos bornes: todos tienen la <b>misma tensión</b>, la intensidad total se <b>reparte</b> (I = I₁ + I₂) y <b>1/R = 1/R₁ + 1/R₂</b> (la total es <b>menor</b> que la menor). Es como están conectados los enchufes de una casa.</Note>
     </Frame>

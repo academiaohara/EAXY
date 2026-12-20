@@ -34,7 +34,6 @@ import { cn } from "@/lib/utils";
 
 const handwriting = Caveat({
   subsets: ["latin"],
-  weight: ["500", "600"],
 });
 
 type TopicExercisesSectionProps = {

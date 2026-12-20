@@ -7,6 +7,8 @@ import {
   type SetStateAction,
 } from "react";
 
+import { useSolution } from "./solution";
+
 export const notebookKey = (key: string) => `eaxy:notebook:v1:${key}`;
 
 /** A stable snapshot also works in private browsing, where storage may throw. */
@@ -69,6 +71,8 @@ function createNotebookStore<T extends object>(
   };
 }
 
+const ignoreDemoEdit = () => {};
+
 export function useNotebookState<T extends object>(
   key: string,
   initial: T,
@@ -80,8 +84,14 @@ export function useNotebookState<T extends object>(
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [key],
   );
-  return [
-    useSyncExternalStore(store.subscribe, store.read, store.server),
-    store.set,
-  ];
+  const saved = useSyncExternalStore(store.subscribe, store.read, store.server);
+  const preview = useSolution()?.preview;
+  // Never send the demonstration through the student's persistent store.
+  if (preview?.key === key) {
+    return [
+      validate ? validate(preview.value) : (preview.value as T),
+      ignoreDemoEdit,
+    ];
+  }
+  return [saved, store.set];
 }

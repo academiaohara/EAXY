@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { dec } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 export const RADS = [20, 50, 90];
 const K = 32,
   X0 = 48;
@@ -72,7 +73,7 @@ export default function E09Raices() {
           const u = 30;
           return (
             <>
-              <PageHeading eyebrow="Explicar · del área al lado">Inversa del cuadrado</PageHeading>
+              <PageHeading eyebrow="Explicar; del área al lado">Inversa del cuadrado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -100,7 +101,7 @@ export default function E09Raices() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · raíz exacta">Cuadrados perfectos</PageHeading>
+              <PageHeading eyebrow="Explicar; raíz exacta">Cuadrados perfectos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>1, 4, 9, 16, 25, 36, 49, 64, 81, 100… son cuadrados perfectos: se pueden colocar en un cuadrado sin que sobre nada.</p>
@@ -128,7 +129,7 @@ export default function E09Raices() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos, una o ninguna">Raíces de enteros</PageHeading>
+              <PageHeading eyebrow="Explicar; dos, una o ninguna">Raíces de enteros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -153,10 +154,10 @@ export default function E09Raices() {
                     <circle cx={240 + 7 * 28} cy={160} r={8} fill={C.curve} />
                     <circle cx={240 - 7 * 28} cy={160} r={8} fill={C.derivative} />
                     <text x={240 + 7 * 28} y={130} textAnchor="middle" fontSize={15} fill={C.curve}>
-                      7² = 49
+                      {hsub("7² = 49")}
                     </text>
                     <text x={240 - 7 * 28} y={130} textAnchor="middle" fontSize={15} fill={C.derivative}>
-                      (−7)² = 49
+                      {hsub("(−7)² = 49")}
                     </text>
                     {beat >= 1 && (
                       <text x={240} y={250} textAnchor="middle" fontSize={16} fill={C.muted}>
@@ -171,7 +172,7 @@ export default function E09Raices() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · entre dos cuadrados">Raíz entera</PageHeading>
+              <PageHeading eyebrow="Explicar; entre dos cuadrados">Raíz entera</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -200,7 +201,7 @@ export default function E09Raices() {
                     <rect x={px(7)} y={150} width={K} height={20} fill={`${C.secant}44`} />
                     {beat >= 1 && <circle cx={px(Math.sqrt(50))} cy={160} r={6} fill={C.point} />}
                     <text x={px(0) - 6} y={140} textAnchor="end" fontSize={10} fill={C.muted}>
-                      n²
+                      {hsub("n²")}
                     </text>
                   </svg>
                 </div>
@@ -210,15 +211,13 @@ export default function E09Raices() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: raíces en la recta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: raíces en la recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra cada raíz al tramo de la recta donde está.</p>
                 <p className="nb-caption">Cada marca se coloca en un tramo entre dos enteros, o encima de un entero.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

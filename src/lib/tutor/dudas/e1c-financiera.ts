@@ -128,7 +128,7 @@ export const DUDAS_E1C_FINANCIERA: ExerciseDoubts[] = [
   {
     id: "e1c-financiera-compuesto",
     setId: "e1c-financiera",
-    index: 2,
+    index: 3,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -197,7 +197,7 @@ export const DUDAS_E1C_FINANCIERA: ExerciseDoubts[] = [
   {
     id: "e1c-financiera-tae",
     setId: "e1c-financiera",
-    index: 3,
+    index: 4,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -263,7 +263,7 @@ export const DUDAS_E1C_FINANCIERA: ExerciseDoubts[] = [
   {
     id: "e1c-financiera-ahorro",
     setId: "e1c-financiera",
-    index: 4,
+    index: 8,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -332,7 +332,7 @@ export const DUDAS_E1C_FINANCIERA: ExerciseDoubts[] = [
   {
     id: "e1c-financiera-prestamo",
     setId: "e1c-financiera",
-    index: 5,
+    index: 9,
     course: "1.º de Bachillerato CCSS",
     sections: [
       {
@@ -405,6 +405,202 @@ export const DUDAS_E1C_FINANCIERA: ExerciseDoubts[] = [
             question: "¿Y si se devuelve en 10 años?",
             steps: [{ say: "Repetimos con n = 10.", tex: String.raw`\frac{600}{1 - 1{,}06^{-10}} \approx \frac{600}{0{,}4416} \approx 1\,358{,}68` }],
             result: { say: "La cuota baja, pero se pagan más intereses en total." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-financiera-sube-baja",
+    setId: "e1c-financiera",
+    index: 2,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fic1-sube-baja-1a",
+            question: "¿Por qué multiplicar?",
+            steps: [
+              { say: "Aplicamos el segundo cambio sobre el precio ya subido, no sobre el inicial." },
+            ],
+            result: { say: "Índices encadenados." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fic1-sube-baja-2a",
+            question: "¿Por qué no se compensa?",
+            steps: [
+              { say: "Comparamos: el 10 % que baja se calcula sobre un precio mayor." },
+            ],
+            result: { say: "Pierde un 1 %." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-financiera-abuela",
+    setId: "e1c-financiera",
+    index: 5,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fic1-abuela-1a",
+            question: "¿Por qué 1,03 elevado a 18?",
+            steps: [
+              { say: "Multiplicamos cada año el capital por 1,03." },
+            ],
+            result: { say: "10 214,60 €." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fic1-abuela-2a",
+            question: "¿Por qué 1,5 % y 36?",
+            steps: [
+              { say: "Repartimos el 3 % entre los dos semestres de cada año: 1,5 % cada uno, y 18 · 2 = 36 periodos." },
+            ],
+            result: { say: "Algo más: 10 254,84 €." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-financiera-ahorro-mensual",
+    setId: "e1c-financiera",
+    index: 6,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fic1-ahorro-mensual-1a",
+            question: "¿Por qué 0,005?",
+            steps: [
+              { say: "Dividimos el 6 % anual entre los 12 meses." },
+            ],
+            result: { say: "0,5 % al mes." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fic1-ahorro-mensual-2a",
+            question: "¿Por qué otro 1,005 delante?",
+            steps: [
+              { say: "Comprobamos que ingresamos al principio de cada mes: el último ingreso ya gana un mes de intereses." },
+            ],
+            result: { say: "Suma geométrica." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fic1-ahorro-mensual-3a",
+            question: "¿Cuánto es interés?",
+            steps: [
+              { say: "Restamos lo ingresado: 5 436,83 − 4 800." },
+            ],
+            result: { say: "636,83 € de intereses." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-financiera-dos-ofertas",
+    setId: "e1c-financiera",
+    index: 7,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fic1-dos-ofertas-1a",
+            question: "¿Qué es la TAE?",
+            steps: [
+              { say: "Calculamos cuánto crece de verdad el dinero en un año, con todos los abonos." },
+            ],
+            result: { say: "Sirve para comparar." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fic1-dos-ofertas-2a",
+            question: "¿Por qué tan parecidas?",
+            steps: [
+              { say: "Comprobamos que abonar cada mes suma intereses sobre intereses, pero solo un poco." },
+            ],
+            result: { say: "3,97 % frente a 4 %." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1c-financiera-hipoteca",
+    setId: "e1c-financiera",
+    index: 10,
+    course: "1.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fic1-hipoteca-1a",
+            question: "¿Por qué 240?",
+            steps: [
+              { say: "Multiplicamos 20 años por 12 meses." },
+            ],
+            result: { say: "240 cuotas." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fic1-hipoteca-2a",
+            question: "¿De dónde sale la fórmula?",
+            steps: [
+              { say: "Igualamos lo que vale hoy el préstamo con lo que valen hoy todas las cuotas: es una suma geométrica." },
+            ],
+            result: { say: "a = C · i / (1 − (1 + i) elevado a −n)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fic1-hipoteca-3a",
+            question: "¿Cuánto son intereses?",
+            steps: [
+              { say: "Restamos 159 724 − 120 000." },
+            ],
+            result: { say: "Unos 39 724 € de intereses." },
           },
         ],
       },

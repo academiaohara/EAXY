@@ -9,7 +9,7 @@ afterEach(() => {
   window.localStorage.clear();
 });
 
-const subject = UNIVERSITY_SUBJECTS.find((s) => s.slug === "maquinas-electricas")!;
+const TEST_SUBJECTS = UNIVERSITY_SUBJECTS.filter((s) => s.theoryExam === "test");
 
 const item = (k: number): QuizItem => ({
   id: `q${k}`,
@@ -19,8 +19,16 @@ const item = (k: number): QuizItem => ({
   steps: [{ say: `Porque ${k}`, tex: "x = 1" }, { say: "Y por eso" }],
 });
 
-describe("University · test por tema y simulacro", () => {
-  it("cada tema tiene preguntas bien formadas que apuntan a una lección suya", () => {
+describe("University; test por tema y simulacro", () => {
+  it("solo las asignaturas que se examinan con test tienen test y simulacro", () => {
+    for (const s of UNIVERSITY_SUBJECTS) {
+      const hasTest = universitySubjectTest(s.slug).length > 0;
+      expect(hasTest, s.slug).toBe(s.theoryExam === "test");
+    }
+    expect(UNIVERSITY_SUBJECTS.find((s) => s.slug === "planificacion-produccion")?.theoryExam).toBe("ninguna");
+  });
+
+  it.each(TEST_SUBJECTS.map((s) => [s.slug, s] as const))("%s: cada tema tiene preguntas bien formadas que apuntan a una lección suya", (_, subject) => {
     const ids = new Set<string>();
     for (const topic of subject.topics) {
       const questions = universityTopicTest(subject.slug, topic.slug);
@@ -52,7 +60,7 @@ describe("University · test por tema y simulacro", () => {
   const next = () => fireEvent.click(screen.getByRole("button", { name: "Hoja siguiente" }));
 
   it("el test del tema va en la pizarra: marca la buena y la mala, explica por pasos y deja repetir las falladas", () => {
-    render(<TopicQuiz id="t" title="Test · Prueba" items={[item(1), item(2)]} />);
+    render(<TopicQuiz id="t" title="Test; Prueba" items={[item(1), item(2)]} />);
     fireEvent.click(screen.getByRole("button", { name: /c1/ }));
     expect(screen.getByRole("button", { name: /c1/ })).toHaveAttribute("data-state", "right");
     const explanation = screen.getByTestId("quiz-explanation");
@@ -78,7 +86,7 @@ describe("University · test por tema y simulacro", () => {
   });
 
   it("el test se reinicia desde la propia hoja, con confirmación", () => {
-    render(<TopicQuiz id="t-reset" title="Test · Prueba" items={[item(1), item(2)]} />);
+    render(<TopicQuiz id="t-reset" title="Test; Prueba" items={[item(1), item(2)]} />);
     fireEvent.click(screen.getByRole("button", { name: /c1/ }));
     expect(screen.getByText("Contestadas 1 de 2")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Reiniciar el test" }));
@@ -104,7 +112,7 @@ describe("University · test por tema y simulacro", () => {
         },
       ],
     };
-    render(<TopicQuiz id="t-doubt" title="Test · Prueba" items={[withDoubt]} />);
+    render(<TopicQuiz id="t-doubt" title="Test; Prueba" items={[withDoubt]} />);
     fireEvent.click(screen.getByRole("button", { name: /c1/ }));
     const marks = screen.getAllByTestId("exercise-doubts");
     expect(marks).toHaveLength(1);
@@ -124,7 +132,7 @@ describe("University · test por tema y simulacro", () => {
 
   it("un paso puede llevar su dibujo a mano", () => {
     const drawn: QuizItem = { ...item(1), steps: [{ say: "Se satura el núcleo", figure: "curva-saturacion" }, { say: "Y por eso" }] };
-    render(<TopicQuiz id="t-fig" title="Test · Prueba" items={[drawn]} />);
+    render(<TopicQuiz id="t-fig" title="Test; Prueba" items={[drawn]} />);
     fireEvent.click(screen.getByRole("button", { name: /c1/ }));
     const figure = screen.getByTestId("quiz-figure");
     expect(figure).toHaveAttribute("data-figure", "curva-saturacion");
@@ -133,7 +141,7 @@ describe("University · test por tema y simulacro", () => {
 
   it("al corregir, cada opción que no vale tiene un «¿por qué no?» que se despliega", () => {
     const why: QuizItem = { ...item(1), optionWhy: ["No es a1", "No es b1", null, "No es d1"] };
-    render(<TopicQuiz id="t-why" title="Test · Prueba" items={[why]} />);
+    render(<TopicQuiz id="t-why" title="Test; Prueba" items={[why]} />);
     expect(screen.queryByTestId("quiz-why")).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /b1/ }));
     const marks = screen.getAllByTestId("quiz-why");
@@ -147,15 +155,54 @@ describe("University · test por tema y simulacro", () => {
   });
 
   it("el test se puede abrir en una pregunta concreta", () => {
-    render(<TopicQuiz id="t-start" title="Test · Prueba" items={[item(1), item(2), item(3)]} start={2} />);
+    render(<TopicQuiz id="t-start" title="Test; Prueba" items={[item(1), item(2), item(3)]} start={2} />);
     expect(screen.getByRole("heading", { name: "Pregunta 3" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /c3/ })).toBeInTheDocument();
+  });
+
+  it("no muestra puntos de navegación a la derecha y ofrece ir al resumen con recuento en directo", () => {
+    render(<TopicQuiz id="t-nav" title="Test; Prueba" items={[item(1), item(2), item(3)]} />);
+    expect(screen.queryByRole("navigation", { name: "Hojas del cuaderno" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: /c1/ }));
+    expect(screen.getByText("1 bien")).toBeInTheDocument();
+    expect(screen.getByText("0 falladas")).toBeInTheDocument();
+    next();
+    fireEvent.click(screen.getByRole("button", { name: /a2/ }));
+    expect(screen.getByText("1 bien")).toBeInTheDocument();
+    expect(screen.getByText("1 fallada")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId("quiz-go-summary"));
+    expect(screen.getByTestId("quiz-summary")).toBeInTheDocument();
+    expect(screen.queryByTestId("quiz-go-summary")).toBeNull();
+  });
+
+  it("el test se puede abrir directamente en el resumen", () => {
+    render(<TopicQuiz id="t-resumen" title="Test; Prueba" items={[item(1), item(2)]} start={2} />);
+    expect(screen.getByTestId("quiz-summary")).toBeInTheDocument();
+    expect(screen.queryByTestId("quiz-go-summary")).toBeNull();
+  });
+
+  it("al repetir falladas conserva allAnswers de las acertadas y las borra al reiniciar", () => {
+    render(<TopicQuiz id="t-keep" title="Test; Prueba" items={[item(1), item(2)]} />);
+    fireEvent.click(screen.getByRole("button", { name: /c1/ }));
+    next();
+    fireEvent.click(screen.getByRole("button", { name: /a2/ }));
+    fireEvent.click(screen.getByTestId("quiz-go-summary"));
+    fireEvent.click(screen.getByRole("button", { name: "Repetir las falladas" }));
+    const saved = JSON.parse(window.localStorage.getItem("eaxy:notebook:v1:quiz:t-keep")!);
+    expect(saved.only).toEqual(["q2"]);
+    expect(saved.allAnswers).toEqual({ q1: 2, q2: 0 });
+    fireEvent.click(screen.getByRole("button", { name: "Volver al test completo" }));
+    fireEvent.click(screen.getByRole("button", { name: /pulsa otra vez/ }));
+    const resetSaved = JSON.parse(window.localStorage.getItem("eaxy:notebook:v1:quiz:t-keep")!);
+    expect(resetSaved.allAnswers).toEqual({});
   });
 
   it("el simulacro saca 20 preguntas, una por hoja, y las puntúa al corregir", () => {
     const items = Array.from({ length: 30 }, (_, k) => item(k));
     render(<ExamQuiz id="e" title="Simulacro de test" items={items} />);
-    expect(screen.getByRole("button", { name: "Hoja 21: Corregir" })).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Hojas del cuaderno" })).toBeNull();
+    expect(screen.getByTestId("quiz-go-summary")).toHaveTextContent("Resumen y corregir");
     const answer = (pattern: RegExp) => {
       const option = screen.getAllByRole("button").find((b) => b.classList.contains("qz-option") && pattern.test(b.textContent ?? ""))!;
       fireEvent.click(option);
@@ -166,7 +213,7 @@ describe("University · test por tema y simulacro", () => {
     answer(/c\d+$/);
     next();
     answer(/a\d+$/);
-    fireEvent.click(screen.getByRole("button", { name: "Hoja 21: Corregir" }));
+    fireEvent.click(screen.getByTestId("quiz-go-summary"));
     expect(screen.getByTestId("exam-correct").textContent).toContain("Contestadas 3 de 20");
     fireEvent.click(screen.getByRole("button", { name: "Corregir" }));
     const score = screen.getByTestId("exam-score").textContent;

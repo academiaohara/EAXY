@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { useTween } from "../tween";
@@ -130,7 +130,7 @@ export default function L02DerivadaPunto() {
         if (page === 2) return <CarSheet beat={beat} />;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               La tangente a y = x² en x = 3
             </PageHeading>
             <div className="nb-columns">
@@ -144,9 +144,7 @@ export default function L02DerivadaPunto() {
                   pendiente. Con H seleccionado también sirven ↑ y ↓.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -186,7 +184,7 @@ function ApproachSheet({
   const last = beat === H.length - 1;
   return (
     <>
-      <PageHeading eyebrow="Explicar · de la media al instante">
+      <PageHeading eyebrow="Explicar; de la media al instante">
         De la secante a la tangente
       </PageHeading>
       <div className="nb-columns">
@@ -252,7 +250,7 @@ function ApproachSheet({
 function DefinitionSheet({ beat }: { beat: number }) {
   return (
     <>
-      <PageHeading eyebrow="Definir · el límite de las tasas medias">
+      <PageHeading eyebrow="Definir; el límite de las tasas medias">
         La derivada en un punto
       </PageHeading>
       <div className="nb-columns">
@@ -302,7 +300,7 @@ function CarSheet({ beat }: { beat: number }) {
   ];
   return (
     <>
-      <PageHeading eyebrow="Ejemplo · velocidad instantánea">
+      <PageHeading eyebrow="Ejemplo; velocidad instantánea">
         La velocidad a las 4 horas
       </PageHeading>
       <div className="nb-columns">

@@ -134,7 +134,7 @@ export function TalesExplorador({ block }: { block: ToolBlock }) {
           <>
             <MathRenderer text={`$\\dfrac{AD}{AB} = \\dfrac{${ad}}{${s.ab}} = ${num(f, 3).replace(",", "{,}")}$`} className="text-lg" />
             <p className="text-base" style={{ color: MANIM.orange }} data-testid="tool-tales-lados">
-              {`AE = ${num(fourth(s.ab, s.ac, ad))} · DE = ${num(fourth(s.ab, s.bc, ad))} · razón de áreas ${num(f * f, 3)}`}
+              {`AE = ${num(fourth(s.ab, s.ac, ad))}; DE = ${num(fourth(s.ab, s.bc, ad))}; razón de áreas ${num(f * f, 3)}`}
             </p>
             <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-tales-razon">{`Los triángulos ADE y ABC están en posición de Tales: razón ${num(f, 3)}`}</p>
           </>
@@ -236,7 +236,7 @@ export function HomoteciaExplorador({ block }: { block: ToolBlock }) {
     >
       <div className="flex flex-col gap-1 text-[color:var(--stage-ink,#fff)]" data-testid="tool-readout">
         <p className="text-lg font-semibold" style={{ color: MANIM.yellow }} data-testid="tool-homo-razon">{`Razón ${num(k, 1)}: ${kind}`}</p>
-        <p className="text-base" data-testid="tool-homo-medidas">{`Longitudes × ${num(Math.abs(k), 1)} · áreas × ${num(k * k, 2)} · lados paralelos a los originales`}</p>
+        <p className="text-base" data-testid="tool-homo-medidas">{`Longitudes × ${num(Math.abs(k), 1)}; áreas × ${num(k * k, 2)}; lados paralelos a los originales`}</p>
       </div>
       <Plane>
         {[...img.map((p) => p)].map((p, i) => (

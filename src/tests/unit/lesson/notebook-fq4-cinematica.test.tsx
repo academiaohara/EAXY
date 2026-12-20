@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L28, { checkWalk, displacement, pathLength } from "@/components/lesson/notebook/fq4/L28Posicion";
@@ -5,6 +7,7 @@ import L29, { checkMeeting, posB, timeA } from "@/components/lesson/notebook/fq4
 import L30, { checkThrow, maxHeight, riseTime } from "@/components/lesson/notebook/fq4/L30CaidaLibre";
 import L31, { checkCarousel, omegaPi, speedPi } from "@/components/lesson/notebook/fq4/L31Circular";
 import L32, { brakingDistance, checkObstacle, reactionDistance, stoppingDistance } from "@/components/lesson/notebook/fq4/L32SeguridadVial";
+import { TEMA7_FQ4_READY_SRCS } from "@/components/lesson/notebook/fq4/tema7-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -21,7 +24,7 @@ const LESSONS = [
   ["fq4-32", L32],
 ] as const;
 
-describe("Física y Química 4.º ESO · 07 Cinemática", () => {
+describe("Física y Química 4.º ESO; 07 Cinemática", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     const slugs = ["posicion-velocidad-aceleracion", "mru-mrua", "caida-libre-tiro-vertical", "movimiento-circular-uniforme", "graficas-seguridad-vial"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq4`)).toBe(`fq4-${28 + i}`));
@@ -101,5 +104,80 @@ describe("Física y Química 4.º ESO · 07 Cinemática", () => {
     expect(b()).toHaveAccessibleName("B: 3 m al este, 4 m al norte");
     fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
     expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("la bandera permite repetir el encuentro", () => {
+    openAt("fq4-29", 2);
+    render(<L29 />);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Bandera en 200 m");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+    click("Bandera en 150 m");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
+  });
+
+  it("otro lanzamiento cambia la altura alcanzada", () => {
+    openAt("fq4-30", 2);
+    render(<L30 />);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Lanzar a 20 m/s");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+    click("Lanzar a 25 m/s");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
+  });
+
+  it("el periodo ajusta la velocidad del asiento", () => {
+    openAt("fq4-31", 2);
+    render(<L31 />);
+    fireEvent.click(screen.getByRole("button", { name: "Vuelta en 4 s" }));
+    fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("el cono se puede colocar en el punto de detención", () => {
+    openAt("fq4-32", 2);
+    render(<L32 />);
+    for (let i = 0; i < 3; i++) {
+      fireEvent.keyDown(screen.getByRole("button", { name: /^Cono a / }), { key: "ArrowRight" });
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("ninguna hoja de reto usa cuadros de texto", () => {
+    for (const [id, Comp] of LESSONS) {
+      openAt(id, 2);
+      render(<Comp />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+    }
+  });
+
+  it("los PNG reutilizados de tema7 existen en public y pesan menos de 150 KB", () => {
+    for (const src of Object.values(TEMA7_FQ4_READY_SRCS)) {
+      const full = path.join(process.cwd(), "public", src.replace(/^\/+/, ""));
+      expect(fs.existsSync(full)).toBe(true);
+      expect(fs.statSync(full).size).toBeLessThan(150 * 1024);
+    }
+  });
+
+  it("ningún SVG genera NaN o Infinity en su geometría", () => {
+    for (const [id, Comp] of LESSONS) {
+      for (const page of [0, 1, 2]) {
+        openAt(id, page);
+        const { container } = render(<Comp />);
+        for (const el of container.querySelectorAll("svg [d], svg [x1], svg [y1], svg [x2], svg [y2], svg [points]")) {
+          for (const attr of ["d", "x1", "y1", "x2", "y2", "points"]) {
+            const val = el.getAttribute(attr);
+            if (val !== null) expect(val).not.toMatch(/NaN|Infinity/);
+          }
+        }
+        cleanup();
+      }
+    }
   });
 });

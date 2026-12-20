@@ -466,7 +466,7 @@ export function BalanceCcExplorador({ block }: { block: ToolBlock }) {
         ]}
         height={42}
       />
-      <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]">Verde: potencia útil · naranja: cobre del inductor · rojo: cobre del inducido · morado: hierro + mecánicas.</p>
+      <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]">Verde: potencia útil; naranja: cobre del inductor; rojo: cobre del inducido; morado: hierro + mecánicas.</p>
       <Note>
         Pérdidas fijas en vacío (Fe + mecánicas) = U·I₀ − P_Cu1 = {fmtEs(PfeM, 0)} W. Con I = I_i + I_ex = {fmtEs(Ii, 1)} + {fmtEs(Iex, 2)} A, P_Cu2 = rᵢ·Iᵢ² = {fmtEs(Pcu2, 0)} W.
       </Note>

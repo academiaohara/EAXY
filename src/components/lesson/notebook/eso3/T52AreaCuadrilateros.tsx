@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -164,7 +164,7 @@ export default function T52AreaCuadrilateros() {
           const shift = beat >= 1 ? 62 : 0;
           return (
             <>
-              <PageHeading eyebrow="Explicar · base por altura perpendicular">Rectángulo, cuadrado y paralelogramo</PageHeading>
+              <PageHeading eyebrow="Explicar; base por altura perpendicular">Rectángulo, cuadrado y paralelogramo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -240,7 +240,7 @@ export default function T52AreaCuadrilateros() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · mitad del rectángulo y Pitágoras">Rombo</PageHeading>
+              <PageHeading eyebrow="Explicar; mitad del rectángulo y Pitágoras">Rombo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -329,7 +329,7 @@ export default function T52AreaCuadrilateros() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · semisuma de bases por altura">Trapecio</PageHeading>
+              <PageHeading eyebrow="Explicar; semisuma de bases por altura">Trapecio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -413,7 +413,7 @@ export default function T52AreaCuadrilateros() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Trapecio isósceles de 28 cm²</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Trapecio isósceles de 28 cm²</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -424,9 +424,7 @@ export default function T52AreaCuadrilateros() {
                   Actual: b = {es(bMinor)} cm · a = {es(h)} cm · lado {plainRelation(side, 2)} cm · A = {es(area)} cm²
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -45,15 +45,15 @@ describe("Física y Química 2.º ESO · 09 La luz y el sonido", () => {
 
   it("los retos del tema", () => {
     expect(checkShadow(50).ok).toBe(true);
-    expect(checkShadow(100).message).toMatch(/= 15 cm.*Acerca/);
-    expect(checkShadow(75).message).toMatch(/= 20 cm/);
-    expect(checkShadow(25).message).toMatch(/= 60 cm.*Aleja/);
+    expect(checkShadow(100).message).toMatch(/=\s15 cm.*Acerca/);
+    expect(checkShadow(75).message).toMatch(/=\s20 cm/);
+    expect(checkShadow(25).message).toMatch(/=\s60 cm.*Aleja/);
     expect(checkMirror(60).ok).toBe(true);
-    expect(checkMirror(30).message).toMatch(/i ≈ 27°.*a 140 cm.*derecha/);
+    expect(checkMirror(30).message).toMatch(/i ≈\s27°.*a 140 cm.*derecha/);
     expect(checkMirror(80).message).toMatch(/a 15 cm.*izquierda/);
     expect(checkGlass(200).ok).toBe(true);
-    expect(checkGlass(275).message).toMatch(/n = 300 000 \/ 275 000 ≈ 1,09.*más despacio/);
-    expect(checkGlass(125).message).toMatch(/= 2,4.*más deprisa/);
+    expect(checkGlass(275).message).toMatch(/n = 300 000 \/ 275 000 ≈\s1,09.*más despacio/);
+    expect(checkGlass(125).message).toMatch(/=\s2,4.*más deprisa/);
     expect(checkEcho(340).ok).toBe(true);
     expect(checkEcho(170).message).toMatch(/340 \/ 340 = 1 s/);
     expect(checkEcho(255).message).toMatch(/= 1,5 s/);
@@ -76,6 +76,26 @@ describe("Física y Química 2.º ESO · 09 La luz y el sonido", () => {
         }
         cleanup();
       }
+    }
+  });
+
+  it("resuelve los cuatro montajes desde el propio dibujo y borra la corrección al moverlo", () => {
+    for (const [id, Lesson, page, name, key, steps] of [
+      ["fq2-41", L41, 2, /^Punto del espejo/, "ArrowRight", 6],
+      ["fq2-42", L42, 2, /^Rayo refractado/, "ArrowLeft", 3],
+      ["fq2-43", L43, 3, /^Pared a /, "ArrowRight", 2],
+      ["fq2-44", L44, 2, /^Sonómetro a /, "ArrowRight", 2],
+    ] as const) {
+      openAt(id, page);
+      render(<Lesson />);
+      const point = screen.getByRole("button", { name });
+      for (let i = 0; i < steps; i++) fireEvent.keyDown(point, { key });
+      fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+      expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+      fireEvent.keyDown(point, { key });
+      expect(screen.queryByRole("status")).toBeNull();
+      cleanup();
+      localStorage.clear();
     }
   });
 

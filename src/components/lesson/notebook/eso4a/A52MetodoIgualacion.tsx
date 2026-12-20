@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -150,7 +150,7 @@ export default function A52MetodoIgualacion() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · idea del método">Despejar la misma incógnita e igualar</PageHeading>
+              <PageHeading eyebrow="Explicar; idea del método">Despejar la misma incógnita e igualar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -230,7 +230,7 @@ export default function A52MetodoIgualacion() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · quitar denominadores">Igualación con denominadores</PageHeading>
+              <PageHeading eyebrow="Explicar; quitar denominadores">Igualación con denominadores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\begin{cases} 3x - 5y = 1 \\ x + 2y = 15 \end{cases}" />
@@ -306,7 +306,7 @@ export default function A52MetodoIgualacion() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · elegir método">Igualación frente a sustitución</PageHeading>
+              <PageHeading eyebrow="Explicar; elegir método">Igualación frente a sustitución</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -362,7 +362,7 @@ export default function A52MetodoIgualacion() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Iguala y equilibra</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Iguala y equilibra</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -371,12 +371,10 @@ export default function A52MetodoIgualacion() {
                 </p>
                 <Formula tex="\begin{cases} y = 2x - 1 \\ y = x + 3 \end{cases}" />
                 <Note tone="blue">
-                  x = {es(state.x)} → 2x − 1 = {es(lhs)}, x + 3 = {es(rhs)} · y = {es(state.y)}
+                  x = {es(state.x)} → 2x − 1 = {es(lhs)}, x + 3 = {es(rhs)}; y = {es(state.y)}
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

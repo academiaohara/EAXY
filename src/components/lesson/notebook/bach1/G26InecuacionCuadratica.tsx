@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -61,7 +61,7 @@ export default function G26InecuacionCuadratica() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · signo">El signo de la parábola</PageHeading>
+              <PageHeading eyebrow="Explicar; signo">El signo de la parábola</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x² − 5x + 6 ≤ 0</p>
@@ -91,7 +91,7 @@ export default function G26InecuacionCuadratica() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fuera de las raíces">Entre las raíces o fuera</PageHeading>
+              <PageHeading eyebrow="Explicar; fuera de las raíces">Entre las raíces o fuera</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x² − 2x − 3 &gt; 0</p>
@@ -119,7 +119,7 @@ export default function G26InecuacionCuadratica() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · Δ negativo">Sin raíces</PageHeading>
+              <PageHeading eyebrow="Explicar; Δ negativo">Sin raíces</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x² + 2x + 5</p>
@@ -145,16 +145,14 @@ export default function G26InecuacionCuadratica() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">x² − x − 6 &lt; 0</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">x² − x − 6 &lt; 0</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Construye en la recta de abajo la solución de <strong>x² − x − 6 &lt; 0</strong>: mueve los extremos y toca cada uno para abrirlo o cerrarlo.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

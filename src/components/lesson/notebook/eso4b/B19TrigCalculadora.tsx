@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -123,7 +123,7 @@ export default function B19TrigCalculadora() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · razones de un ángulo">Las teclas sin, cos y tan</PageHeading>
+              <PageHeading eyebrow="Explicar; razones de un ángulo">Las teclas sin, cos y tan</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Para calcular sen 34°:</p>
@@ -149,7 +149,7 @@ export default function B19TrigCalculadora() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · funciones inversas">Del valor al ángulo</PageHeading>
+              <PageHeading eyebrow="Explicar; funciones inversas">Del valor al ángulo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Si tg α = 0,75, ¿cuánto mide α?</p>
@@ -176,7 +176,7 @@ export default function B19TrigCalculadora() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sistema sexagesimal">Grados, minutos y segundos</PageHeading>
+              <PageHeading eyebrow="Explicar; sistema sexagesimal">Grados, minutos y segundos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">36,87° en grados, minutos y segundos:</p>
@@ -203,16 +203,14 @@ export default function B19TrigCalculadora() {
         const value = sinInMode(30, state.mode);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El modo de la calculadora</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El modo de la calculadora</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Alguien ha tocado la calculadora y sen 30 no da lo esperado. Pulsa <strong>MODE</strong> hasta dejarla bien para los ángulos de este curso.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -30,14 +30,14 @@ export function HomeContinueCard({ entry }: HomeContinueCardProps) {
           {entry.actionLabel === "Continuar" ? "Retoma tu estudio" : "Tu siguiente paso"}
         </p>
         <p className="mt-6 text-sm font-bold text-ink-muted">
-          {subject?.label} · {formatCourseLevel(entry.courseTitle)}
+          {subject?.label}; {formatCourseLevel(entry.courseTitle)}
         </p>
         <h2 className="mt-2 max-w-sm font-brand text-[1.75rem] font-medium leading-tight tracking-tight">
           {entry.lessonTitle}
         </h2>
         <p className="mt-3 flex items-center gap-2 text-sm text-ink-muted">
           <BookOpenCheckIcon className="size-4 text-indigo-brand" aria-hidden />
-          Tema {entry.moduleNumber} · {lessonMeta}
+          Tema {entry.moduleNumber}; {lessonMeta}
         </p>
         <Button
           variant="brand"

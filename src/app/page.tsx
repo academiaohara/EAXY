@@ -22,12 +22,14 @@ export default function LandingPage() {
 
       <header className="mx-auto flex h-[4.25rem] w-full max-w-7xl items-center justify-between px-6 lg:px-8">
         <BrandLogo tone="dark" section="general" />
-        <Link
-          href="/login"
-          className="rounded-full px-4 py-2 text-sm font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"
-        >
-          Entrar
-        </Link>
+        <nav className="flex items-center gap-1">
+          <Link
+            href="/login"
+            className="rounded-full px-4 py-2 text-sm font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"
+          >
+            Entrar
+          </Link>
+        </nav>
       </header>
 
       <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-20 pt-10 lg:px-8">

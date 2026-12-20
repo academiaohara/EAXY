@@ -222,7 +222,7 @@ export const DUDAS_E4E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e4e-ecuaciones-producto-cero",
     setId: "e4e-ecuaciones",
-    index: 2,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -303,7 +303,7 @@ export const DUDAS_E4E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e4e-ecuaciones-bicuadrada",
     setId: "e4e-ecuaciones",
-    index: 3,
+    index: 5,
     course: "4.º de ESO",
     sections: [
       {
@@ -392,7 +392,7 @@ export const DUDAS_E4E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e4e-ecuaciones-inecuacion",
     setId: "e4e-ecuaciones",
-    index: 4,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -488,7 +488,7 @@ export const DUDAS_E4E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e4e-ecuaciones-consecutivos",
     setId: "e4e-ecuaciones",
-    index: 5,
+    index: 10,
     course: "4.º de ESO",
     sections: [
       {
@@ -562,6 +562,390 @@ export const DUDAS_E4E_ECUACIONES: ExerciseDoubts[] = [
               { say: "Descartamos x = −13 y nos quedamos con 12 y 13.", tex: String.raw`12 \cdot 13 = 156` },
             ],
             result: { say: "Con naturales solo valdría la pareja 12 y 13." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-ecuaciones-cena",
+    setId: "e4e-ecuaciones",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu4-cena-1a",
+            question: "¿Por qué 30?",
+            steps: [
+              { say: "Sumamos los 10 € de más a los 20 € que paga cada uno." },
+            ],
+            result: { say: "x − 3 amigos a 30 €." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu4-cena-2a",
+            question: "¿Por qué igualamos?",
+            steps: [
+              { say: "Comparamos dos formas de calcular la misma cuenta: tienen que dar lo mismo." },
+            ],
+            result: { say: "20x = 30(x − 3)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu4-cena-3a",
+            question: "¿Cómo sale 9?",
+            steps: [
+              { say: "Pasamos 20x a la derecha: 0 = 10x − 90, y despejamos." },
+            ],
+            result: { say: "x = 9." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu4-cena-4a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Repartimos 180 entre 6 amigos: 30 €, que son 10 € más." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-ecuaciones-hermanos",
+    setId: "e4e-ecuaciones",
+    index: 3,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu4-hermanos-1a",
+            question: "¿Por qué x a Berta?",
+            steps: [
+              { say: "Elegimos a la mayor para que el otro salga restando y no con fracciones." },
+            ],
+            result: { say: "Jorge = x − 7." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu4-hermanos-2a",
+            question: "¿De dónde sale 48?",
+            steps: [
+              { say: "Pasamos el −7 al otro lado sumando: 41 + 7." },
+            ],
+            result: { say: "2x = 48." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu4-hermanos-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos 24 + 17 = 41 y restamos 24 − 17 = 7." },
+            ],
+            result: { say: "Cumple las dos cosas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-ecuaciones-aceite",
+    setId: "e4e-ecuaciones",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu4-aceite-1a",
+            question: "¿Por qué pensar en un litro?",
+            steps: [
+              { say: "Tomamos un litro de mezcla porque el precio está dado por litro: así los porcentajes son litros." },
+            ],
+            result: { say: "0,7 L y 0,3 L." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu4-aceite-2a",
+            question: "¿Por qué 3,5?",
+            steps: [
+              { say: "Multiplicamos 0,7 · 5 = 3,5: lo que cuesta el virgen de un litro de mezcla." },
+            ],
+            result: { say: "Faltan 0,75 € del otro." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu4-aceite-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos 3,5 + 0,3 · 2,5 = 3,5 + 0,75 = 4,25." },
+            ],
+            result: { say: "Coincide." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-ecuaciones-nota",
+    setId: "e4e-ecuaciones",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu4-nota-1a",
+            question: "¿Por qué una inecuación?",
+            steps: [
+              { say: "Leemos «al menos un 6»: nos vale un 6 o cualquier nota mayor." },
+            ],
+            result: { say: "Usamos «mayor o igual»." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu4-nota-2a",
+            question: "¿De dónde sale 1,5?",
+            steps: [
+              { say: "Calculamos lo que aporta la lectura: 0,3 · 5." },
+            ],
+            result: { say: "Quedan 4,5 puntos por conseguir." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu4-nota-3a",
+            question: "¿Cuándo cambia el sentido?",
+            steps: [
+              { say: "Cambiamos el sentido solo si multiplicamos o dividimos por un negativo." },
+            ],
+            result: { say: "0,7 es positivo: se queda igual." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-ecuaciones-rectangulo",
+    setId: "e4e-ecuaciones",
+    index: 8,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu4-rectangulo-1a",
+            question: "¿Por qué 13?",
+            steps: [
+              { say: "Dividimos el perímetro entre 2: base y altura suman 13." },
+            ],
+            result: { say: "y = 13 − x." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu4-rectangulo-2a",
+            question: "¿Cómo queda x² − 13x + 40?",
+            steps: [
+              { say: "Quitamos el paréntesis: 13x − x² = 40." },
+              { say: "Pasamos todo a la derecha para que x² quede positivo." },
+            ],
+            result: { say: "x² − 13x + 40 = 0." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu4-rectangulo-3a",
+            question: "¿Por qué 169 − 160?",
+            steps: [
+              { say: "Calculamos b² − 4ac: 13² − 4 · 1 · 40." },
+            ],
+            result: { say: "La raíz de 9 es 3." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu4-rectangulo-4a",
+            question: "¿Por qué dos soluciones si es un rectángulo?",
+            steps: [
+              { say: "Comprobamos: si x = 8, el otro lado es 5; si x = 5, es 8." },
+            ],
+            result: { say: "Es el mismo rectángulo." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-ecuaciones-triangulo",
+    setId: "e4e-ecuaciones",
+    index: 11,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu4-triangulo-1a",
+            question: "¿Por qué 4h/5?",
+            steps: [
+              { say: "Calculamos cuatro quintos de la hipotenusa: multiplicamos h por 4/5." },
+            ],
+            result: { say: "Un cateto es 4h/5." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu4-triangulo-2a",
+            question: "¿Cómo se simplifica?",
+            steps: [
+              { say: "Desarrollamos (h − 8)² = h² − 16h + 64 y restamos h² a los dos lados." },
+              { say: "Multiplicamos por 25 y dividimos todo entre 16." },
+            ],
+            result: { say: "h² − 25h + 100 = 0." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu4-triangulo-3a",
+            question: "¿Por qué 15?",
+            steps: [
+              { say: "Calculamos el discriminante: 625 − 400 = 225, cuya raíz es 15." },
+            ],
+            result: { say: "h = 20 o h = 5." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu4-triangulo-4a",
+            question: "¿Por qué descartamos 5?",
+            steps: [
+              { say: "Sustituimos h = 5 en h − 8: −3, y un lado no puede ser negativo." },
+            ],
+            result: { say: "Solo vale h = 20." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-ecuaciones-trabajo",
+    setId: "e4e-ecuaciones",
+    index: 12,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu4-trabajo-1a",
+            question: "¿Por qué 1/x?",
+            steps: [
+              { say: "Pensamos que si alguien tarda x horas, en una hora hace la x-ésima parte del trabajo." },
+            ],
+            result: { say: "Juntas suman lo de cada una." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu4-trabajo-2a",
+            question: "¿Por qué ese denominador común?",
+            steps: [
+              { say: "Multiplicamos por todos los denominadores juntos: 6, x y x + 5." },
+            ],
+            result: { say: "Desaparecen las fracciones." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu4-trabajo-3a",
+            question: "¿Cómo sale −7x − 30?",
+            steps: [
+              { say: "Quitamos paréntesis: 12x + 30 = x² + 5x." },
+              { say: "Pasamos todo a la derecha: x² − 7x − 30 = 0." },
+            ],
+            result: { say: "Discriminante 49 + 120 = 169." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu4-trabajo-4a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos lo que hacen en una hora: 1/10 + 1/15 = 3/30 + 2/30 = 1/6." },
+            ],
+            result: { say: "Juntas, 6 horas." },
           },
         ],
       },

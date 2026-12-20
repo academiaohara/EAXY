@@ -1,49 +1,130 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 
 /** Física y Química 2.º ESO · 03 Sustancias puras y mezclas · 4. Técnicas de separación de mezclas. */
 
-/** Reto: destilar alcohol (hierve a 78 °C) de una mezcla con agua (100 °C). */
+/** Tres instantes de una destilación simulada, a presión atmosférica. */
+const samples = [60, 85, 100];
 export const ALCOHOL = 78;
 export const WATER = 100;
 type State = { temp: number; checked: boolean };
 const INITIAL: State = { temp: 60, checked: false };
 const validate = (raw: unknown): State => {
   const s = (raw ?? {}) as Partial<State>;
-  const t = typeof s.temp === "number" && Number.isFinite(s.temp) ? Math.max(40, Math.min(120, Math.round(s.temp / 5) * 5)) : 60;
+  const t = typeof s.temp === "number" && Number.isFinite(s.temp)
+    ? s.temp < ALCOHOL ? 60 : s.temp < WATER ? 85 : 100
+    : INITIAL.temp;
   return { temp: t, checked: s.checked === true };
 };
 
 export function checkDistill(t: number) {
-  if (t >= ALCOHOL && t < WATER) return { ok: true, message: `Conseguido: a ${t} °C hierve el alcohol pero no el agua. El vapor de alcohol se enfría en el refrigerante y cae solo, separado.` };
-  if (t < ALCOHOL) return { ok: false, message: `A ${t} °C no hierve ninguno de los dos: el alcohol hierve a 78 °C.` };
-  return { ok: false, message: `A ${t} °C hierven los dos: el vapor que se recoge vuelve a ser una mezcla de alcohol y agua.` };
+  if (t >= ALCOHOL && t < WATER) return { ok: true, message: "Has elegido la primera fracción. El vapor es más rico en etanol que la mezcla inicial. Al enfriarse se condensa y todavía contiene agua." };
+  if (t < ALCOHOL) return { ok: false, message: `A ${t} °C, en este modelo no hierve ninguno de los dos líquidos puros y todavía no se ha recogido destilado.` };
+  return { ok: false, message: "A presión atmosférica, a 100 °C ya se han alcanzado las temperaturas a las que hierven los dos líquidos puros. En esta última fracción queda sobre todo agua. Compara con las primeras gotas." };
 }
 
-/** Montaje de destilación: matraz al fuego, refrigerante inclinado y vaso que recoge. */
-function Destilacion({ temp, collected }: { temp: number; collected: number }) {
+/** Montaje de destilación: matraz al fuego, refrigerante Liebig inclinado y vaso que recoge. */
+function Destilacion({ temp, collected, showLabels = false }: { temp: number; collected: number; showLabels?: boolean }) {
   const boilsA = temp >= ALCOHOL;
   const boilsW = temp >= WATER;
+  const distColor = boilsW ? C.point : C.secant;
+  const flameH = temp <= 40 ? 0 : Math.min(20, 8 + (temp - 40) * 0.16);
+  // Tubo interior de (125, 118) a (334, 200): vector (209, 82), normal unitaria (-0.365, 0.931)
+  const nx = -0.365,
+    ny = 0.931;
+  const p = (t: number, off: number) => `${(125 + 209 * t + nx * off).toFixed(1)},${(118 + 82 * t + ny * off).toFixed(1)}`;
+  const jacket = `M${p(0.14, -11)} L${p(0.86, -11)} L${p(0.86, 11)} L${p(0.14, 11)} Z`;
+  const inner = `M${p(0, -3.5)} L${p(1, -3.5)} L${p(1, 3.5)} L${p(0, 3.5)} Z`;
   return (
     <g>
-      <circle cx={120} cy={200} r={50} fill="#fffef7" stroke={C.ink} strokeWidth={2.2} />
-      <path d="M78,222 A50,50 0 0 0 162,222 Z" fill={`${C.curve}44`} />
-      {boilsA && [0, 1, 2].map((i) => <circle key={i} cx={100 + i * 20} cy={214 - i * 4} r={4} fill="#fffef7" stroke={C.curve} />)}
-      <rect x={112} y={110} width={16} height={46} fill="#fffef7" stroke={C.ink} strokeWidth={2} />
-      <line x1={128} y1={120} x2={330} y2={200} stroke={C.ink} strokeWidth={10} strokeLinecap="round" />
-      <line x1={128} y1={120} x2={330} y2={200} stroke={C.curve} strokeOpacity={0.35} strokeWidth={22} strokeLinecap="round" />
-      {boilsA && <line x1={150} y1={129} x2={150 + 170 * Math.min(1, collected / 30 + 0.3)} y2={129 + 67 * Math.min(1, collected / 30 + 0.3)} stroke={boilsW ? C.point : C.secant} strokeWidth={4} strokeDasharray="6 5" />}
-      <path d="M320,214 V280 H400 V214" fill="none" stroke={C.ink} strokeWidth={2} />
-      <rect x={321} y={280 - collected} width={78} height={collected} fill={boilsW ? `${C.point}55` : `${C.secant}55`} />
-      <rect x={70} y={262} width={100} height={10} rx={3} fill={temp > 40 ? C.derivative : C.muted} />
-      <text x={120} y={296} textAnchor="middle" fontSize={13} fill={C.ink}>
+      <defs>
+        <clipPath id="fq2-14-flask">
+          <circle cx={116} cy={194} r={45} />
+        </clipPath>
+      </defs>
+      {/* Matraz de fondo redondo */}
+      <circle cx={116} cy={194} r={46} fill="#fffef7" />
+      <g clipPath="url(#fq2-14-flask)">
+        <rect x={68} y={198} width={96} height={48} fill={`${C.curve}38`} />
+        <path d="M70,198 q23,-3 46,0 t46,0" fill="none" stroke={`${C.curve}88`} strokeWidth={1.4} />
+      </g>
+      <circle cx={116} cy={194} r={46} fill="none" stroke={C.ink} strokeWidth={2.2} />
+      <rect x={107} y={98} width={18} height={52} fill="#fffef7" stroke={C.ink} strokeWidth={2} />
+      <rect x={108} y={145} width={16} height={8} fill="#fffef7" />
+      <rect x={104} y={92} width={24} height={10} rx={3} fill="#475569" stroke={C.ink} strokeWidth={1.4} />
+      {boilsA && (
+        <>
+          {(boilsW
+            ? [
+                [96, 226, 3.5],
+                [112, 212, 4.5],
+                [128, 224, 3.5],
+                [136, 208, 4],
+                [104, 204, 3],
+              ]
+            : [
+                [100, 218, 3.5],
+                [118, 209, 4],
+                [132, 220, 3],
+              ]
+          ).map(([bx, by, br], i) => (
+            <circle key={i} cx={bx} cy={by} r={br} fill="#fffef7" stroke={C.curve} strokeWidth={1.2} />
+          ))}
+          <path d="M114,174 q-4,-12 0,-24 t0,-18" fill="none" stroke={distColor} strokeWidth={1.5} strokeDasharray="3 3" />
+        </>
+      )}
+      {/* Refrigerante Liebig: camisa exterior de agua fría + tubo interior de vapor */}
+      <path d={jacket} fill={`${C.curve}22`} stroke={C.curve} strokeWidth={1.6} strokeLinejoin="round" />
+      <line x1={171} y1={136} x2={176} y2={122} stroke={C.curve} strokeWidth={2.6} strokeLinecap="round" />
+      <line x1={288} y1={182} x2={283} y2={196} stroke={C.curve} strokeWidth={2.6} strokeLinecap="round" />
+      <path d={inner} fill="#fffef7" stroke={C.ink} strokeWidth={1.5} strokeLinejoin="round" />
+      {boilsA && (
+        <>
+          <line x1={140} y1={124} x2={326} y2={197} stroke={distColor} strokeWidth={2.4} strokeDasharray="5 5" />
+          <path d="M336,204 q4,5 0,9 q-4,-4 0,-9 Z" fill={distColor} />
+        </>
+      )}
+      {/* Vaso colector */}
+      {collected > 0 && <rect x={313} y={276 - collected} width={78} height={collected} fill={`${distColor}44`} />}
+      {collected > 0 && (
+        <path d={`M313,${276 - collected} q19.5,-2.5 39,0 t39,0`} fill="none" stroke={`${distColor}88`} strokeWidth={1.3} />
+      )}
+      <path d="M312,212 V276 H392 V212" fill="none" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" />
+      <text x={352} y={296} textAnchor="middle" fontSize={12} fill={collected > 0 ? distColor : C.muted}>
+        {collected === 0 ? "vacío" : boilsW ? "última fracción" : "primera fracción"}
+      </text>
+      {/* Mechero y llama */}
+      {flameH > 0 &&
+        [98, 116, 134].map((fx, i) => (
+          <path
+            key={i}
+            d={`M${fx - 5},266 Q${fx},${266 - flameH * 1.4} ${fx + 5},266 Z`}
+            fill={C.derivative}
+            fillOpacity={0.85}
+          />
+        ))}
+      <rect x={76} y={266} width={80} height={10} rx={3} fill="#475569" stroke={C.ink} strokeWidth={1.4} />
+      <text x={116} y={296} textAnchor="middle" fontSize={13} fill={C.ink}>
         {`${temp} °C`}
       </text>
+      {showLabels && (
+        <g>
+          <text x={60} y={198} textAnchor="end" fontSize={12} fill={C.muted}>
+            matraz
+          </text>
+          <text x={236} y={106} textAnchor="middle" fontSize={11} fill={C.muted}>
+            vapor que se enfría
+          </text>
+          <text x={242} y={122} textAnchor="middle" fontSize={12} fill={C.curve}>
+            refrigerante
+          </text>
+        </g>
+      )}
     </g>
   );
 }
@@ -81,19 +162,19 @@ export default function L14Separacion() {
       title: "Destila el alcohol",
       done: result?.ok === true,
       tutor: {
-        say: ["En el matraz hay agua con alcohol. Pon el fuego a una temperatura con la que solo se recoja alcohol."],
-        doubts: [{ id: "pista", label: "Dame una pista", message: "El alcohol hierve a 78 °C y el agua a 100 °C. Busca una temperatura entre las dos." }],
+        say: ["Compara tres momentos de la destilación. Elige cuándo recoger la fracción más rica en etanol."],
+        doubts: [{ id: "pista", label: "Dame una pista", message: "El etanol es más volátil que el agua. Las primeras gotas de destilado contienen una proporción mayor de etanol que las últimas." }],
       },
     },
   ];
 
   return (
-    <Notebook lessonId="fq2-14" title="Técnicas de separación de mezclas" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-14" title="Técnicas de separación de mezclas" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sólidos y líquidos que no se mezclan">Filtrar y decantar</PageHeading>
+              <PageHeading eyebrow="Explicar; sólidos y líquidos que no se mezclan">Filtrar y decantar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -105,25 +186,75 @@ export default function L14Separacion() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Embudo de filtración y embudo de decantación">
+                    <defs>
+                      <clipPath id="fq2-14-sep">
+                        <path d="M336,56 C300,66 290,104 316,154 L336,184 V224 H352 V184 L372,154 C398,104 388,66 352,56 Z" />
+                      </clipPath>
+                    </defs>
+                    {/* Izquierda: filtración */}
                     <g opacity={beat >= 0 ? 1 : 0.2}>
-                      <path d="M60,80 L180,80 L130,170 V210 H110 V170 Z" fill="#fffef7" stroke={C.ink} strokeWidth={2} />
-                      <path d="M80,92 L160,92 L125,150 H115 Z" fill={`${C.secant}88`} />
-                      <path d="M90,240 V290 H150 V240" fill="none" stroke={C.ink} strokeWidth={2} />
-                      <rect x={91} y={260} width={58} height={30} fill={`${C.curve}44`} />
-                      <text x={120} y={70} textAnchor="middle" fontSize={13} fill={C.secant}>
+                      <text x={116} y={62} textAnchor="middle" fontSize={12} fill={C.muted}>
+                        papel de filtro
+                      </text>
+                      <text x={116} y={78} textAnchor="middle" fontSize={13} fill={C.secant}>
                         arena retenida
                       </text>
+                      <path d="M58,92 L174,92 L124,166 V206 H108 V166 Z" fill="#fffef7" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" />
+                      <path d="M64,86 L168,86 L116,162 Z" fill="#fffdf4" stroke="#cbd5e1" strokeWidth={1.4} strokeLinejoin="round" />
+                      <path d="M84,116 L148,116 L120,158 H112 Z" fill="#d6a36b" />
+                      {[
+                        [96, 124, "#8c5a2b"],
+                        [112, 122, "#f5d5a7"],
+                        [130, 126, "#8c5a2b"],
+                        [104, 134, "#8c5a2b"],
+                        [122, 132, "#f5d5a7"],
+                        [136, 136, "#8c5a2b"],
+                        [110, 144, "#f5d5a7"],
+                        [124, 146, "#8c5a2b"],
+                        [116, 152, "#f5d5a7"],
+                      ].map(([sx, sy, sc], i) => (
+                        <circle key={i} cx={sx as number} cy={sy as number} r={1.5} fill={sc as string} />
+                      ))}
+                      <path d="M116,211 q3,4 0,7 q-3,-3 0,-7 Z" fill={C.curve} />
+                      <path d="M116,224 q3,4 0,7 q-3,-3 0,-7 Z" fill={C.curve} />
+                      <rect x={76} y={254} width={80} height={26} fill={`${C.curve}38`} />
+                      <path d="M76,254 q20,-2.5 40,0 t40,0" fill="none" stroke={`${C.curve}88`} strokeWidth={1.3} />
+                      <path d="M76,232 V280 H156 V232" fill="none" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" />
+                      <text x={164} y={270} textAnchor="start" fontSize={13} fill={C.curve}>
+                        agua
+                      </text>
+                      <text x={116} y={304} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
+                        filtración
+                      </text>
                     </g>
+                    {/* Derecha: embudo de decantación */}
                     <g opacity={beat >= 1 ? 1 : 0.2}>
-                      <path d="M300,60 Q360,40 420,60 L370,190 V230 H350 V190 Z" fill="#fffef7" stroke={C.ink} strokeWidth={2} />
-                      <path d="M312,90 H408 L386,140 H334 Z" fill={`${C.secant}66`} />
-                      <path d="M334,140 H386 L370,186 H350 Z" fill={`${C.curve}55`} />
-                      <rect x={344} y={200} width={32} height={8} fill={C.ink} />
-                      <text x={430} y={110} fontSize={13} fill={C.secant}>
+                      <rect x={338} y={32} width={12} height={10} rx={2} fill="#475569" stroke={C.ink} strokeWidth={1.3} />
+                      <rect x={336} y={42} width={16} height={14} fill="#fffef7" stroke={C.ink} strokeWidth={1.8} />
+                      <path d="M336,56 C300,66 290,104 316,154 L336,184 V224 H352 V184 L372,154 C398,104 388,66 352,56 Z" fill="#fffef7" />
+                      <g clipPath="url(#fq2-14-sep)">
+                        <rect x={288} y={86} width={112} height={48} fill="#e5a93c" fillOpacity={0.75} />
+                        <rect x={288} y={134} width={112} height={54} fill={`${C.curve}55`} />
+                        <line x1={288} y1={134} x2={400} y2={134} stroke={C.curve} strokeWidth={1.2} strokeOpacity={0.7} />
+                      </g>
+                      <path d="M336,56 C300,66 290,104 316,154 L336,184 V224 H352 V184 L372,154 C398,104 388,66 352,56 Z" fill="none" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" />
+                      <rect x={330} y={194} width={28} height={8} rx={2} fill="#475569" stroke={C.ink} strokeWidth={1.3} />
+                      <circle cx={362} cy={198} r={5} fill={C.ink} />
+                      <path d="M344,228 q3,4 0,7 q-3,-3 0,-7 Z" fill={C.curve} />
+                      <rect x={304} y={262} width={80} height={18} fill={`${C.curve}38`} />
+                      <path d="M304,262 q20,-2.5 40,0 t40,0" fill="none" stroke={`${C.curve}88`} strokeWidth={1.3} />
+                      <path d="M304,236 V280 H384 V236" fill="none" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" />
+                      <text x={398} y={114} textAnchor="start" fontSize={13} fill={C.secant}>
                         aceite
                       </text>
-                      <text x={392} y={170} fontSize={13} fill={C.curve}>
+                      <text x={386} y={162} textAnchor="start" fontSize={13} fill={C.curve}>
                         agua
+                      </text>
+                      <text x={376} y={202} textAnchor="start" fontSize={12} fill={C.muted}>
+                        llave
+                      </text>
+                      <text x={344} y={304} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
+                        decantación
                       </text>
                     </g>
                   </svg>
@@ -134,19 +265,56 @@ export default function L14Separacion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · separar con calor">Evaporar y destilar</PageHeading>
+              <PageHeading eyebrow="Explicar; separar con calor">Evaporar y destilar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
                     <p><strong>Evaporación y cristalización:</strong> para la sal disuelta en agua. El agua se evapora y la sal queda en forma de cristales.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
-                    <p><strong>Destilación:</strong> para líquidos mezclados con distinto punto de ebullición. Hierve antes el de punto más bajo; su vapor se enfría en el refrigerante y se recoge aparte.</p>
+                    <p><strong>Destilación:</strong> en una mezcla de agua y etanol, el vapor inicial suele ser más rico en etanol que el líquido. El refrigerante enfría el vapor y lo condensa. El destilado aún contiene agua.</p>
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Montaje de destilación">
-                    <Destilacion temp={beat >= 1 ? 85 : 40} collected={beat >= 1 ? 30 : 0} />
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label={beat === 0 ? "Evaporación y cristalización en cápsula" : "Montaje de destilación"}>
+                    {beat === 0 ? (
+                      <g>
+                        <text x={240} y={66} textAnchor="middle" fontSize={13} fill={C.curve}>
+                          agua que se evapora
+                        </text>
+                        {[196, 240, 284].map((vx, i) => (
+                          <g key={i}>
+                            <path d={`M${vx},142 q-7,-14 0,-28 t0,-24`} fill="none" stroke={C.curve} strokeWidth={1.8} strokeLinecap="round" />
+                            <path d={`M${vx - 4},95 l4,-8 l4,8`} fill="none" stroke={C.curve} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" />
+                          </g>
+                        ))}
+                        <path d="M148,154 Q240,214 332,154 Z" fill="#fffef7" stroke={C.ink} strokeWidth={2.2} strokeLinejoin="round" />
+                        <path d="M168,166 Q240,204 312,166 Z" fill={`${C.curve}30`} />
+                        {[
+                          [218, 178],
+                          [228, 176],
+                          [238, 179],
+                          [248, 177],
+                          [258, 178],
+                          [233, 173],
+                          [244, 173],
+                        ].map(([cx, cy], i) => (
+                          <rect key={i} x={cx} y={cy} width={5} height={5} fill="#ffffff" stroke="#64748b" strokeWidth={0.8} />
+                        ))}
+                        <text x={344} y={180} textAnchor="start" fontSize={13} fill={C.ink}>
+                          cristales de sal
+                        </text>
+                        {[210, 240, 270].map((fx, i) => (
+                          <path key={i} d={`M${fx - 6},238 Q${fx},212 ${fx + 6},238 Z`} fill={C.derivative} fillOpacity={0.85} />
+                        ))}
+                        <rect x={188} y={238} width={104} height={11} rx={4} fill="#475569" stroke={C.ink} strokeWidth={1.5} />
+                        <text x={240} y={294} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
+                          evaporación y cristalización
+                        </text>
+                      </g>
+                    ) : (
+                      <Destilacion temp={85} collected={30} showLabels />
+                    )}
                   </svg>
                 </div>
               </div>
@@ -155,7 +323,7 @@ export default function L14Separacion() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · casos especiales">Imán y cromatografía</PageHeading>
+              <PageHeading eyebrow="Explicar; casos especiales">Imán y cromatografía</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -168,19 +336,95 @@ export default function L14Separacion() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Imán con limaduras y tira de cromatografía">
+                    {/* Izquierda: imán en U boca abajo sobre mezcla de arena y limaduras */}
                     <g opacity={beat >= 0 ? 1 : 0.2}>
-                      <path d="M70,80 v60 a40,40 0 0 0 80,0 v-60 h-24 v60 a16,16 0 0 1 -32,0 v-60 z" fill={C.derivative} />
-                      {Array.from({ length: 10 }, (_, i) => (
-                        <line key={i} x1={78 + (i % 5) * 16} y1={196 + Math.floor(i / 5) * 8} x2={84 + (i % 5) * 16} y2={190 + Math.floor(i / 5) * 8} stroke={C.ink} strokeWidth={2} />
+                      <path
+                        d="M82,130 V96 A40,40 0 0 1 162,96 V130 H138 V96 A16,16 0 0 0 106,96 V130 Z"
+                        fill={C.derivative}
+                        stroke="#7c2d12"
+                        strokeWidth={1.5}
+                      />
+                      <rect x={82} y={130} width={24} height={18} fill="#cbd5e1" stroke={C.ink} strokeWidth={1.4} />
+                      <rect x={138} y={130} width={24} height={18} fill="#cbd5e1" stroke={C.ink} strokeWidth={1.4} />
+                      <text x={94} y={144} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                        N
+                      </text>
+                      <text x={150} y={144} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                        S
+                      </text>
+                      <path d="M94,154 Q88,186 96,216" fill="none" stroke={C.muted} strokeWidth={1.2} strokeDasharray="3 3" />
+                      <path d="M150,154 Q156,186 148,216" fill="none" stroke={C.muted} strokeWidth={1.2} strokeDasharray="3 3" />
+                      {/* Limaduras adheridas a los polos y subiendo */}
+                      {[
+                        [84, 152, 91, 148],
+                        [94, 154, 102, 150],
+                        [89, 162, 95, 156],
+                        [140, 152, 147, 148],
+                        [150, 155, 158, 149],
+                        [145, 163, 152, 157],
+                        [92, 178, 97, 171],
+                        [102, 194, 105, 186],
+                        [148, 179, 144, 172],
+                        [138, 196, 136, 188],
+                      ].map(([x1, y1, x2, y2], i) => (
+                        <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#1e293b" strokeWidth={2.2} strokeLinecap="round" />
                       ))}
-                      <ellipse cx={110} cy={260} rx={60} ry={14} fill={`${C.secant}66`} />
+                      {/* Montón de arena con granos */}
+                      <path d="M52,256 Q122,216 192,256 Z" fill="#e5c194" stroke="#b4834b" strokeWidth={1.3} strokeLinejoin="round" />
+                      {[
+                        [80, 248],
+                        [102, 242],
+                        [122, 238],
+                        [142, 244],
+                        [162, 249],
+                        [114, 249],
+                        [134, 248],
+                      ].map(([sx, sy], i) => (
+                        <circle key={i} cx={sx} cy={sy} r={1.6} fill="#8c5a2b" />
+                      ))}
+                      <text x={174} y={176} textAnchor="start" fontSize={13} fill={C.ink}>
+                        hierro
+                      </text>
+                      <text x={182} y={244} textAnchor="start" fontSize={13} fill={C.secant}>
+                        arena
+                      </text>
+                      <text x={122} y={294} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
+                        separación magnética
+                      </text>
                     </g>
+                    {/* Derecha: cromatografía en tira de papel */}
                     <g opacity={beat >= 1 ? 1 : 0.2}>
-                      <rect x={330} y={50} width={60} height={230} fill="#fffef7" stroke={C.ink} />
-                      <rect x={320} y={262} width={80} height={24} fill={`${C.curve}33`} />
-                      <circle cx={360} cy={110} r={8} fill={C.point} opacity={0.8} />
-                      <circle cx={360} cy={160} r={8} fill={C.curve} opacity={0.8} />
-                      <circle cx={360} cy={210} r={8} fill={C.secant} opacity={0.8} />
+                      <line x1={314} y1={48} x2={402} y2={48} stroke={C.ink} strokeWidth={2.2} strokeLinecap="round" />
+                      <rect x={304} y={236} width={108} height={30} fill={`${C.curve}30`} />
+                      <path d="M304,236 q27,-2.5 54,0 t54,0" fill="none" stroke={`${C.curve}88`} strokeWidth={1.3} />
+                      <rect x={330} y={48} width={56} height={208} fill="#fffdf4" stroke={C.ink} strokeWidth={1.6} />
+                      <rect x={331} y={236} width={54} height={20} fill={`${C.curve}22`} />
+                      <line x1={330} y1={224} x2={386} y2={224} stroke={C.muted} strokeWidth={1.2} strokeDasharray="3 3" />
+                      <line x1={330} y1={82} x2={386} y2={82} stroke={C.curve} strokeWidth={1.2} strokeDasharray="4 3" />
+                      <path d="M318,220 V90 m-4,6 l4,-6 l4,6" fill="none" stroke={C.curve} strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" />
+                      {[
+                        { cy: 196, fill: C.secant },
+                        { cy: 148, fill: C.curve },
+                        { cy: 104, fill: C.point },
+                      ].map(({ cy, fill }, i) => (
+                        <g key={i}>
+                          <ellipse cx={358} cy={cy} rx={15} ry={9} fill={fill} fillOpacity={0.28} />
+                          <ellipse cx={358} cy={cy} rx={9} ry={5.5} fill={fill} fillOpacity={0.85} />
+                        </g>
+                      ))}
+                      <path d="M304,184 V266 H412 V184" fill="none" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" />
+                      <text x={394} y={74} textAnchor="start" fontSize={12} fill={C.muted}>
+                        papel
+                      </text>
+                      <text x={394} y={152} textAnchor="start" fontSize={13} fill={C.point}>
+                        pigmentos
+                      </text>
+                      <text x={418} y={256} textAnchor="start" fontSize={13} fill={C.curve}>
+                        agua
+                      </text>
+                      <text x={358} y={294} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
+                        cromatografía
+                      </text>
                     </g>
                   </svg>
                 </div>
@@ -189,46 +433,40 @@ export default function L14Separacion() {
           );
         const solved = result?.ok === true;
         const collected = state.temp >= ALCOHOL ? 30 : 0;
-        const TY = (t: number) => 260 - (t - 40) * 2.4;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Destila el alcohol</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Destila el alcohol</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">El alcohol hierve a 78 °C y el agua a 100 °C. Ajusta el fuego para recoger solo alcohol.</p>
-                <p className="nb-caption">Arrastra el punto morado del termómetro: la temperatura cambia de 5 en 5 °C.</p>
-                <Formula tex={`T = ${state.temp}\\ ^{\\circ}\\text{C}`} />
+                <p className="nb-lead">Una mezcla de agua y etanol se destila en el laboratorio virtual. ¿Cuándo colocarías el vaso para recoger la fracción más rica en etanol?</p>
+                <p className="nb-caption">Pulsa un vaso para ver qué recoge en ese momento. A presión atmosférica, el etanol puro hierve a unos 78 °C y el agua pura a 100 °C.</p>
+                <div className="nb-controls" data-notebook-interactive role="group" aria-label="Momento de recogida">
+                  {samples.map((temp, i) => (
+                    <button key={temp} type="button" aria-pressed={state.temp === temp}
+                      style={{ borderBottom: `3px solid ${temp === state.temp ? C.curve : "transparent"}` }}
+                      onClick={() => setState({ temp, checked: false })}>
+                      <svg aria-hidden="true" width={86} height={72} viewBox="0 0 86 72" style={{ display: "block", margin: "auto" }}>
+                        {i > 0 && <path d="M20 24 H66 V46 H20 Z" fill={i === 1 ? `${C.secant}44` : `${C.point}44`} />}
+                        <path d="M16 5 L20 10 V46 H66 V5" fill="none" stroke={C.ink} strokeWidth={2} />
+                        <path d="M66 14 h-9 M66 23 h-6 M66 32 h-9 M66 41 h-6" stroke={C.ink} />
+                        <text x={43} y={65} fontSize={15} textAnchor="middle" fill={C.ink}>{temp} °C</text>
+                      </svg>
+                      {["Inicio", "Primeras gotas", "Final"][i]}
+                    </button>
+                  ))}
+                </div>
+                <p role="status" className="nb-caption">
+                  {state.temp < ALCOHOL ? "El vaso sigue vacío." : state.temp < WATER ? "Empieza a caer destilado. En el matraz aún hay ambos líquidos." : "Ya se ha retirado casi todo el etanol del matraz."}
+                </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: elegir la temperatura de destilación">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label={`Destilación a ${state.temp} °C. ${collected ? "El vaso recoge destilado." : "Vaso vacío."}`}>
                   <Destilacion temp={state.temp} collected={collected} />
-                  <rect x={436} y={TY(120) - 6} width={14} height={TY(40) - TY(120) + 12} rx={7} fill="#fffef7" stroke={C.ink} />
-                  <rect x={440} y={TY(state.temp)} width={6} height={TY(40) - TY(state.temp) + 6} fill={solved ? C.tangent : C.derivative} />
-                  {[ALCOHOL, WATER].map((t) => (
-                    <g key={t}>
-                      <line x1={426} x2={436} y1={TY(t)} y2={TY(t)} stroke={C.ink} />
-                      <text x={422} y={TY(t) + 4} textAnchor="end" fontSize={11} fill={C.muted}>
-                        {t}
-                      </text>
-                    </g>
-                  ))}
-                  <DraggablePoint
-                    x={443}
-                    y={TY(state.temp)}
-                    label={`Temperatura del fuego: ${state.temp} grados`}
-                    color={solved ? C.tangent : C.point}
-                    step={12}
-                    onMove={(_, my) => {
-                      const t = Math.max(40, Math.min(120, Math.round((40 + (260 - my) / 2.4) / 5) * 5));
-                      setState((s) => (s.temp === t ? s : { temp: t, checked: false }));
-                    }}
-                  />
+                  {solved && <path d="M398 239 l8 8 18 -22" stroke={C.tangent} strokeWidth={4} fill="none" strokeLinecap="round" />}
                 </svg>
               </div>
             </div>

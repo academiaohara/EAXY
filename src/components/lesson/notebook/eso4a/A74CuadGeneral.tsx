@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -178,7 +178,7 @@ export default function A74CuadGeneral() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explorar · forma general">La función y = ax² + bx + c</PageHeading>
+              <PageHeading eyebrow="Explorar; forma general">La función y = ax² + bx + c</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -229,7 +229,7 @@ export default function A74CuadGeneral() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Demostrar · pasos y simetría">El vértice y la tabla simétrica</PageHeading>
+              <PageHeading eyebrow="Demostrar; pasos y simetría">El vértice y la tabla simétrica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -296,7 +296,7 @@ export default function A74CuadGeneral() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · extremos y cortes">Máximos y vértices tangentes</PageHeading>
+              <PageHeading eyebrow="Comparar; extremos y cortes">Máximos y vértices tangentes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -348,7 +348,7 @@ export default function A74CuadGeneral() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Reto: traza y = x² − 6x + 6
             </PageHeading>
             <div className="nb-columns">
@@ -363,9 +363,7 @@ export default function A74CuadGeneral() {
                 </Note>
                 <Formula tex={texFromVertex(state.vx, state.vy, state.ry)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

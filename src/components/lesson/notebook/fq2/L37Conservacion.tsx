@@ -1,11 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { Formula, Note, PageHeading } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "./movimiento";
+import { hsub } from "../svg-sub";
+import { num } from "./movimiento";
+import { Arrow } from "./fuerzas";
 import { Ball, EnergyBar } from "./energia";
 
 /** Física y Química 2.º ESO · 08 La energía · 3. Conservación de la energía. */
@@ -37,26 +39,88 @@ export function checkRamp(h: number) {
 }
 
 /** Rampa recta de 10 m de alto; la bola se coloca a la altura h. */
-const rampX = (h: number) => 290 - 25 * h;
-const rampY = (h: number) => 250 - 18 * h;
+const rampX = (h: number) => 270 - 21 * h;
+const rampY = (h: number) => 242 - 16 * h;
 
 function Ramp({ h, color }: { h: number; color?: string }) {
+  const bx = rampX(h) + 6;
+  const by = rampY(h) - 10;
   return (
     <g>
-      <path d={`M${rampX(TOP)},${rampY(TOP)} L${rampX(0)},${rampY(0)} H40 z`} fill={`${C.muted}18`} stroke={C.ink} strokeWidth={1.6} />
-      <line x1={20} x2={310} y1={250} y2={250} stroke={C.ink} />
-      <Ball x={rampX(h) + 7} y={rampY(h) - 10} color={color ?? C.secant} />
+      {/* Escala vertical de alturas a la izquierda */}
+      <line x1={38} x2={38} y1={rampY(TOP)} y2={rampY(0)} stroke={C.muted} strokeWidth={1.3} />
+      {[0, 5, 10].map((m) => (
+        <g key={m}>
+          <line x1={34} x2={42} y1={rampY(m)} y2={rampY(m)} stroke={C.ink} />
+          <text x={30} y={rampY(m) + 4} textAnchor="end" fontSize={10.5} fill={C.muted}>
+            {`${m} m`}
+          </text>
+        </g>
+      ))}
+
+      {/* Rampa */}
+      <path d={`M${rampX(TOP)},${rampY(TOP)} L${rampX(0)},${rampY(0)} H${rampX(TOP)} z`} fill="#eef3f8" stroke={C.ink} strokeWidth={1.7} />
+      <line x1={26} x2={292} y1={242} y2={242} stroke={C.ink} strokeWidth={1.8} />
+
+      <path d="M66 104 V235 H238 Z" fill="#fff" stroke="#9eb8ca" strokeWidth={2} />
+      <path d="M66 235 L116 142 V235 L166 180 V235 L211 214 V235" stroke="#a9c7d9" strokeWidth={5} fill="none" strokeLinejoin="round" />
+      {Array.from({ length: 11 }, (_, i) => (
+        <path key={i} d={`M${rampX(i)} ${rampY(i)} l-3 4`} stroke={C.ink} strokeWidth={1.4} />
+      ))}
+      {/* Línea horizontal de cota hacia la escala */}
+      {h > 0 && <line x1={38} x2={bx} y1={rampY(h)} y2={rampY(h)} stroke={C.secant} strokeDasharray="4 3" strokeOpacity={0.75} />}
+
+      {/* Pastilla fija de altura arriba-izquierda (cero solape con la bola) */}
+      <rect x={46} y={14} width={96} height={26} rx={13} fill="#fffef7" stroke={C.secant} strokeWidth={1.4} />
+      <text x={94} y={32} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.secant}>
+        {`h = ${num(h)} m`}
+      </text>
+
+      <Ball x={bx} y={by} r={11} color={color ?? C.secant} />
+      {h === 0 ? (
+        <Arrow x1={bx + 14} y1={by} x2={bx + 34} y2={by} color={C.curve} width={2.2} />
+      ) : (
+        h < TOP && <Arrow x1={bx + 12} y1={by + 8} x2={bx + 32} y2={by + 23} color={C.curve} width={2.2} />
+      )}
     </g>
   );
 }
 
-function Bars({ h, heat = 0, color }: { h: number; heat?: number; color?: string }) {
+function Bars({ h, heat = 0, showHeatSlot = false, color }: { h: number; heat?: number; showHeatSlot?: boolean; color?: string }) {
   const s = split(h);
+  const ecVal = Math.max(0, s.ec - heat - (showHeatSlot && heat === 0 ? 46 : 0));
+  const threeCols = heat > 0 || showHeatSlot;
   return (
     <g>
-      <EnergyBar x={345} y={250} value={s.ep} max={196} label="Ep" color={C.secant} width={32} />
-      <EnergyBar x={395} y={250} value={s.ec - heat} max={196} label="Ec" color={color ?? C.curve} width={32} />
-      {heat > 0 && <EnergyBar x={445} y={250} value={heat} max={196} label="calor" color={C.derivative} width={32} />}
+      <line x1={308} x2={466} y1={86} y2={86} stroke={C.ink} strokeDasharray="4 3" strokeOpacity={0.45} />
+      <text x={387} y={54} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
+        {hsub("Total: E_m = 196 J")}
+      </text>
+
+      {threeCols ? (
+        <>
+          <EnergyBar x={328} y={242} value={s.ep} max={196} label="E_p" color={C.secant} height={156} width={34} />
+          <EnergyBar x={386} y={242} value={ecVal} max={196} label="E_c" color={color ?? C.curve} height={156} width={34} />
+          {heat > 0 ? (
+            <EnergyBar x={444} y={242} value={heat} max={196} label="calor" color={C.derivative} height={156} width={34} />
+          ) : (
+            <g>
+              <rect x={427} y={86} width={34} height={156} rx={4} fill="#fffef7" stroke={C.derivative} strokeDasharray="3 3" strokeOpacity={0.7} />
+              <text x={444} y={170} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.derivative}>
+                ?
+              </text>
+              <text x={444} y={260} textAnchor="middle" fontSize={12} fill={C.derivative}>
+                46 J ?
+              </text>
+            </g>
+          )}
+        </>
+      ) : (
+        <>
+          <EnergyBar x={346} y={242} value={s.ep} max={196} label="E_p" color={C.secant} height={156} width={44} />
+          <EnergyBar x={422} y={242} value={ecVal} max={196} label="E_c" color={color ?? C.curve} height={156} width={44} />
+        </>
+      )}
     </g>
   );
 }
@@ -93,12 +157,13 @@ export default function L37Conservacion() {
   ];
 
   return (
-    <Notebook lessonId="fq2-37" title="Conservación de la energía" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-37" title="Conservación de la energía" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
-        if (page === 0)
+        if (page === 0) {
+          const hBeat = [10, 5, 0][Math.min(beat, 2)];
           return (
             <>
-              <PageHeading eyebrow="Explicar · Ep + Ec constante">La energía mecánica se conserva</PageHeading>
+              <PageHeading eyebrow="Explicar; Ep + Ec constante">La energía mecánica se conserva</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -114,17 +179,21 @@ export default function L37Conservacion() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Bola bajando una rampa y barras de energía">
-                    <Ramp h={[10, 5, 0][Math.min(beat, 2)]} />
-                    <Bars h={[10, 5, 0][Math.min(beat, 2)]} />
+                    <Ramp h={hBeat} />
+                    <Bars h={hBeat} />
+                    <text x={240} y={292} textAnchor="middle" fontSize={13} fill={C.muted}>
+                      {hsub("Sin rozamiento: lo que baja E_p, sube E_c")}
+                    </text>
                   </svg>
                 </div>
               </div>
             </>
           );
+        }
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · energía que se disipa">Cuando hay rozamiento</PageHeading>
+              <PageHeading eyebrow="Explicar; energía que se disipa">Cuando hay rozamiento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -138,12 +207,10 @@ export default function L37Conservacion() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Bola abajo de la rampa con parte de la energía convertida en calor">
                     <Ramp h={0} />
-                    <Bars h={0} heat={beat >= 1 ? 46 : 0} />
-                    {beat === 0 && (
-                      <text x={445} y={150} textAnchor="middle" fontSize={22} fill={C.derivative}>
-                        ?
-                      </text>
-                    )}
+                    <Bars h={0} heat={beat >= 1 ? 46 : 0} showHeatSlot />
+                    <text x={240} y={292} textAnchor="middle" fontSize={13} fontWeight={600} fill={beat >= 1 ? C.derivative : C.muted}>
+                      {beat >= 1 ? hsub("150 J de E_c + 46 J de calor = 196 J") : "¿Dónde han ido los 46 J que faltan?"}
+                    </text>
                   </svg>
                 </div>
               </div>
@@ -152,23 +219,28 @@ export default function L37Conservacion() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Busca el punto de la rampa</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Busca el punto de la rampa</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Una bola de 2 kg baja sin rozamiento desde 10 m de altura. ¿En qué punto de la rampa tiene 147 J de energía cinética?</p>
-                <p className="nb-caption">Arrastra el punto de la escala de altura: la bola se coloca en la rampa y las barras muestran su energía.</p>
+                <p className="nb-caption">Arrastra la bola por la rampa y observa cómo se reparte la energía. Cada pulsación de una flecha cambia la altura medio metro.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: altura de la rampa donde la energía cinética vale 147 julios">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: altura de la rampa donde la energía cinética vale 147 julios">
                   <Ramp h={state.h} color={solved ? C.tangent : C.secant} />
                   <Bars h={state.h} color={solved ? C.tangent : C.curve} />
-                  <Scale x0={90} y={300} width={240} min={0} max={10} step={0.5} value={state.h} label="h" unit="m" color={C.secant} onChange={(h) => setState((s) => (s.h === h ? s : { h, checked: false }))} />
+                  <DraggablePoint x={rampX(state.h) + 6} y={rampY(state.h) - 10} step={15}
+                    color={solved ? C.tangent : C.secant} label={`Bola a ${num(state.h)} m de altura`}
+                    onMove={(x, y) => {
+                      // Proyecta el puntero sobre la pendiente y encaja cada medio metro.
+                      const height = ((276 - x) * 21 + (232 - y) * 16) / (21 ** 2 + 16 ** 2);
+                      const h = Math.max(0, Math.min(TOP, Math.round(height * 2) / 2));
+                      setState(s => s.h === h ? s : { h, checked: false });
+                    }} />
                 </svg>
               </div>
             </div>

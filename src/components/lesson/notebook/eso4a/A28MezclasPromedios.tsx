@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -190,7 +190,7 @@ export default function A28MezclasPromedios() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · media ponderada">Precio de una mezcla</PageHeading>
+              <PageHeading eyebrow="Explicar; media ponderada">Precio de una mezcla</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -280,7 +280,7 @@ export default function A28MezclasPromedios() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · proporciones y varios tipos">Proporciones y tres componentes</PageHeading>
+              <PageHeading eyebrow="Explicar; proporciones y varios tipos">Proporciones y tres componentes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -347,7 +347,7 @@ export default function A28MezclasPromedios() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · otros promedios ponderados">Ley y velocidad media</PageHeading>
+              <PageHeading eyebrow="Explicar; otros promedios ponderados">Ley y velocidad media</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -413,7 +413,7 @@ export default function A28MezclasPromedios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Café y velocidad media</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Café y velocidad media</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -422,12 +422,10 @@ export default function A28MezclasPromedios() {
                   2. Un coche va a <strong>90 km/h</strong> durante <strong>20 min</strong> y a <strong>120 km/h</strong> durante <strong>10 min</strong>. Sitúa su velocidad media.
                 </p>
                 <Note tone="blue">
-                  Café: <strong>{es(state.cafePrice, 2)} €/kg</strong> · Velocidad media: <strong>{es(state.avgSpeed)} km/h</strong>.
+                  Café: <strong>{es(state.cafePrice, 2)} €/kg</strong>; Velocidad media: <strong>{es(state.avgSpeed)} km/h</strong>.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

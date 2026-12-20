@@ -116,7 +116,7 @@ export const DUDAS_E3E_POTENCIAS: ExerciseDoubts[] = [
   {
     id: "e3e-potencias-cientifica",
     setId: "e3e-potencias",
-    index: 2,
+    index: 4,
     course: "3.º de ESO",
     sections: [
       {
@@ -186,7 +186,7 @@ export const DUDAS_E3E_POTENCIAS: ExerciseDoubts[] = [
   {
     id: "e3e-potencias-operar-cientifica",
     setId: "e3e-potencias",
-    index: 3,
+    index: 5,
     course: "3.º de ESO",
     sections: [
       {
@@ -239,7 +239,7 @@ export const DUDAS_E3E_POTENCIAS: ExerciseDoubts[] = [
   {
     id: "e3e-potencias-radicales",
     setId: "e3e-potencias",
-    index: 4,
+    index: 8,
     course: "3.º de ESO",
     sections: [
       {
@@ -305,7 +305,7 @@ export const DUDAS_E3E_POTENCIAS: ExerciseDoubts[] = [
   {
     id: "e3e-potencias-error",
     setId: "e3e-potencias",
-    index: 5,
+    index: 9,
     course: "3.º de ESO",
     sections: [
       {
@@ -363,6 +363,258 @@ export const DUDAS_E3E_POTENCIAS: ExerciseDoubts[] = [
               { say: "Multiplicamos por 100.", tex: String.raw`0{,}0005 \cdot 100 = 0{,}05` },
             ],
             result: { say: "Un 0,05 %: cinco centésimas de un 1 %." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-potencias-respirar",
+    setId: "e3e-potencias",
+    index: 2,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pot3-res-dia",
+            question: "¿Por qué por 60 y por 24?",
+            steps: [
+              { say: "Pasamos de minutos a horas multiplicando por 60, y de horas a días por 24." },
+            ],
+            result: { say: "En un día respiramos 21 600 veces." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pot3-res-bisiestos",
+            question: "¿Y los años bisiestos?",
+            steps: [
+              { say: "Contamos: en 80 años hay unos 20 bisiestos, 20 días más." },
+              { say: "Comparamos: 20 días frente a 29 200 es muy poco." },
+            ],
+            result: { say: "Como el resultado es aproximado, no cambia nada." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pot3-res-coma",
+            question: "¿Por qué 10 elevado a 8?",
+            steps: [
+              { say: "Ponemos la coma detrás de la primera cifra: 6,30720000." },
+              { say: "Contamos cuántos lugares la hemos movido: 8." },
+            ],
+            result: { say: "El exponente cuenta los lugares que se mueve la coma." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-potencias-estrellas",
+    setId: "e3e-potencias",
+    index: 3,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pot3-est-multiplicar",
+            question: "¿Por qué multiplicamos?",
+            steps: [
+              { say: "Sumamos las estrellas de todas las galaxias, que son iguales: eso es multiplicar." },
+            ],
+            result: { say: "Estrellas por galaxia · número de galaxias." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pot3-est-exponentes",
+            question: "¿Por qué se suman los exponentes?",
+            steps: [
+              { say: "Escribimos 10¹¹ como once dieces multiplicados y 10¹² como doce." },
+              { say: "Juntamos todos los dieces: 23." },
+            ],
+            result: { say: "Mismo número de base: se suman los exponentes." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pot3-est-forma",
+            question: "¿Cuándo hay que reajustar?",
+            steps: [
+              { say: "Miramos el número de delante: si pasa de 10, movemos la coma y cambiamos el exponente." },
+              { say: "Comprobamos que 1,32 ya está entre 1 y 10." },
+            ],
+            result: { say: "No hace falta reajustar." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-potencias-papel",
+    setId: "e3e-potencias",
+    index: 6,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pot3-pap-millones",
+            question: "¿Por qué 45 millones es 4,5 · 10⁷?",
+            steps: [
+              { say: "Escribimos 45 000 000 y ponemos la coma tras el 4: 4,5." },
+              { say: "Contamos los lugares que movemos la coma: 7." },
+            ],
+            result: { say: "45 millones = 4,5 · 10⁷." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pot3-pap-restar",
+            question: "¿Por qué se restan los exponentes?",
+            steps: [
+              { say: "Dividimos potencias de la misma base: restamos el exponente de abajo al de arriba." },
+              { say: "Dividimos 7,2 : 4,5 = 1,6." },
+            ],
+            result: { say: "Nos queda 1,6 · 10⁻¹." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pot3-pap-negativo",
+            question: "¿Qué significa el exponente −1?",
+            steps: [
+              { say: "Interpretamos 10⁻¹ como 1/10: movemos la coma un lugar a la izquierda." },
+            ],
+            result: { say: "1,6 · 10⁻¹ = 0,16 toneladas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-potencias-presupuesto",
+    setId: "e3e-potencias",
+    index: 7,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pot3-pre-misma",
+            question: "¿Por qué 1,3 · 10⁷ es 13 · 10⁶?",
+            steps: [
+              { say: "Multiplicamos 1,3 por 10 y quitamos un 10 a la potencia: el número no cambia." },
+            ],
+            result: { say: "Con el mismo 10⁶ arriba y abajo, se simplifica." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pot3-pre-indice",
+            question: "¿Qué es el índice de variación?",
+            steps: [
+              { say: "Dividimos el valor final entre el inicial: nos dice por cuánto se ha multiplicado." },
+            ],
+            result: { say: "Se ha multiplicado por 1,548." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pot3-pre-uno",
+            question: "¿Por qué restamos 1?",
+            steps: [
+              { say: "Separamos el 1, que es el presupuesto de antes, de lo que se añade." },
+              { say: "Leemos 0,548 como un 54,8 %." },
+            ],
+            result: { say: "La subida es lo que pasa del 100 %." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-potencias-virus",
+    setId: "e3e-potencias",
+    index: 10,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pot3-vir-ecuador",
+            question: "¿Por qué 2 pi por el radio?",
+            steps: [
+              { say: "Damos la vuelta a la Tierra por el ecuador: es una circunferencia." },
+              { say: "Usamos su longitud: 2 pi r." },
+            ],
+            result: { say: "El ecuador mide unos 40 000 km." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pot3-vir-unidad",
+            question: "¿Por qué 10 elevado a 6?",
+            steps: [
+              { say: "Contamos: 1 km son 1 000 m y 1 m son 1 000 mm." },
+              { say: "Multiplicamos 10³ · 10³ = 10⁶." },
+            ],
+            result: { say: "4 · 10⁴ km = 4 · 10¹⁰ mm." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pot3-vir-menos",
+            question: "¿Por qué 10 − (−4) da 14?",
+            steps: [
+              { say: "Restamos un número negativo: es lo mismo que sumarlo, 10 + 4." },
+            ],
+            result: { say: "Dividir entre algo muy pequeño da un número muy grande." },
+          },
+          {
+            id: "pot3-vir-ajuste",
+            question: "¿Por qué 0,8 · 10¹⁴ pasa a 8 · 10¹³?",
+            steps: [
+              { say: "Dejamos el número entre 1 y 10: multiplicamos 0,8 por 10 y quitamos un 10 a la potencia." },
+            ],
+            result: { say: "Así queda en notación científica correcta." },
           },
         ],
       },

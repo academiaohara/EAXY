@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -167,7 +167,7 @@ export default function T27EcuacionesDenominadores() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · común múltiplo">Quitar denominadores con el m.c.m.</PageHeading>
+              <PageHeading eyebrow="Explicar; común múltiplo">Quitar denominadores con el m.c.m.</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -235,7 +235,7 @@ export default function T27EcuacionesDenominadores() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · la raya agrupa al numerador">Paréntesis y signo menos delante</PageHeading>
+              <PageHeading eyebrow="Explicar; la raya agrupa al numerador">Paréntesis y signo menos delante</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -301,7 +301,7 @@ export default function T27EcuacionesDenominadores() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · error frecuente">Detecta el error típico</PageHeading>
+              <PageHeading eyebrow="Explicar; error frecuente">Detecta el error típico</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -362,7 +362,7 @@ export default function T27EcuacionesDenominadores() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Quita denominadores y resuelve</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Quita denominadores y resuelve</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -373,9 +373,7 @@ export default function T27EcuacionesDenominadores() {
                   Con m = {es(m)}: {eqDisplay}.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

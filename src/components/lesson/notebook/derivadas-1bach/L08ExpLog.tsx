@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve, Tag } from "../kit";
@@ -123,7 +123,7 @@ export default function L08ExpLog() {
             ea = exp(a);
           return (
             <>
-              <PageHeading eyebrow="Explorar · una función muy especial">
+              <PageHeading eyebrow="Explorar; una función muy especial">
                 eˣ es su propia derivada
               </PageHeading>
               <div className="nb-columns">
@@ -176,7 +176,7 @@ export default function L08ExpLog() {
           const b = state.b;
           return (
             <>
-              <PageHeading eyebrow="Explorar · el logaritmo">ln x: la pendiente es 1/x</PageHeading>
+              <PageHeading eyebrow="Explorar; el logaritmo">ln x: la pendiente es 1/x</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Mueve P por y = ln x.</p>
@@ -207,7 +207,7 @@ export default function L08ExpLog() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Método · tomar logaritmos">Derivación logarítmica</PageHeading>
+              <PageHeading eyebrow="Método; tomar logaritmos">Derivación logarítmica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">f(x) = xˣ, con x &gt; 0.</p>
@@ -248,7 +248,7 @@ export default function L08ExpLog() {
           er = exp(r);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               Una tangente a eˣ que pasa por el origen
             </PageHeading>
             <div className="nb-columns">
@@ -259,9 +259,7 @@ export default function L08ExpLog() {
                 </p>
                 <p className="nb-caption">P se mueve de 0,1 en 0,1.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

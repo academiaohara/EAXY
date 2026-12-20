@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { Round, Solid } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const EMBUDO_SRC = "/lesson/notebook/cuerpos-vol-3eso/embudo-conico.png";
 
 function EmbudoFallback({ x, y }: { x: number; y: number }) {
@@ -145,7 +146,7 @@ export default function T63VolumenPiramideCono() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · proporción 1 a 3">Un tercio del prisma o del cilindro</PageHeading>
+              <PageHeading eyebrow="Explicar; proporción 1 a 3">Un tercio del prisma o del cilindro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -194,7 +195,7 @@ export default function T63VolumenPiramideCono() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cortar por un plano paralelo">Troncos por semejanza y resta</PageHeading>
+              <PageHeading eyebrow="Explicar; cortar por un plano paralelo">Troncos por semejanza y resta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -265,7 +266,7 @@ export default function T63VolumenPiramideCono() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo resuelto">Ejemplo: tronco de cono</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo resuelto">Ejemplo: tronco de cono</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -311,7 +312,7 @@ export default function T63VolumenPiramideCono() {
                     </text>
                     {beat >= 2 && (
                       <text x={314} y={294} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                        V = 3 140 − 678,24 = 2 461,76 cm³
+                        {hsub("V = 3 140 − 678,24 = 2 461,76 cm³")}
                       </text>
                     )}
                   </svg>
@@ -331,7 +332,7 @@ export default function T63VolumenPiramideCono() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Tronco de pirámide y cono</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Tronco de pirámide y cono</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -345,9 +346,7 @@ export default function T63VolumenPiramideCono() {
                   Punta retirada: h = {state.puntaH} cm (lado de corte = {es(state.puntaH / 2, 2)} cm).
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -377,7 +376,7 @@ export default function T63VolumenPiramideCono() {
                     />
                     <line x1={PYR_CX - 66} y1={cutY} x2={PYR_CX + 66} y2={cutY} stroke={C.point} strokeWidth={1.6} strokeDasharray="4 3" />
                     <text x={PYR_CX} y={298} textAnchor="middle" fontSize={13} fill={C.point}>
-                      punta: {state.puntaH} cm · tronco: {12 - state.puntaH} cm
+                      punta: {state.puntaH} cm; tronco: {12 - state.puntaH} cm
                     </text>
                   </g>
                   <DraggablePoint
@@ -396,7 +395,7 @@ export default function T63VolumenPiramideCono() {
                   {/* Derecha: cilindro de 270 cm³ */}
                   <g pointerEvents="none">
                     <text x={358} y={32} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.secant}>
-                      Cilindro de 270 cm³
+                      {hsub("Cilindro de 270 cm³")}
                     </text>
                     <rect
                       x={314}
@@ -420,7 +419,7 @@ export default function T63VolumenPiramideCono() {
                     })}
                     <line x1={314} y1={levelY} x2={416} y2={levelY} stroke={C.secant} strokeWidth={2} />
                     <text x={358} y={298} textAnchor="middle" fontSize={13} fill={C.secant}>
-                      {state.coneVol} cm³
+                      {state.coneVol}{hsub(" cm³")}
                     </text>
                   </g>
                   <DraggablePoint

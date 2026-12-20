@@ -13,7 +13,11 @@ export type TestFigureId =
   | "par-deslizamiento"
   | "diagrama-capacidad"
   | "curvas-v"
-  | "rectas-paralelas";
+  | "rectas-paralelas"
+  | "circuito-vacio"
+  | "fasorial-vacio"
+  | "circuito-cortocircuito" | "circuito-carga" | "fasorial-ferranti" | "estrella-triangulo" | "nudo-triangulo"
+  | "dyn-neutro" | "triangulo-armonicos" | "dyn-desequilibrio" | "zigzag" | "zigzag-carga";
 
 export type TestStep = {
   say: string;
@@ -56,3 +60,7 @@ export const TEST_SCORING = { right: 0.5, wrong: -0.17, size: 20 } as const;
 
 export const testScore = (right: number, wrong: number) =>
   Math.round((right * TEST_SCORING.right + wrong * TEST_SCORING.wrong) * 100) / 100;
+
+/** Clave del test de un tema en el navegador (compartida entre el test y la lista de preguntas). */
+export const topicQuizId = (subjectSlug: string, topicSlug: string) =>
+  `uni-test:${subjectSlug}:${topicSlug}`;

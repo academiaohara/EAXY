@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import {
   CartesianPlane,
   DraggablePoint,
@@ -254,7 +254,7 @@ export default function A64FuncionRepaso() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · gráfica tiempo–distancia">
+              <PageHeading eyebrow="Explicar; gráfica tiempo–distancia">
                 La excursión del ciclista
               </PageHeading>
               <div className="nb-columns">
@@ -383,7 +383,7 @@ export default function A64FuncionRepaso() {
           const yVal = Math.round(parabolaFn(state.inspectX) * 100) / 100;
           return (
             <>
-              <PageHeading eyebrow="Explorar · fórmula frente a repetición">
+              <PageHeading eyebrow="Explorar; fórmula frente a repetición">
                 Tabla, gráfica y periodicidad
               </PageHeading>
               <div className="nb-columns">
@@ -481,7 +481,7 @@ export default function A64FuncionRepaso() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Sintetizar · ficha de análisis">
+              <PageHeading eyebrow="Sintetizar; ficha de análisis">
                 Repaso completo de características
               </PageHeading>
               <div className="nb-columns">
@@ -611,7 +611,7 @@ export default function A64FuncionRepaso() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Construye la ruta del ciclista
             </PageHeading>
             <div className="nb-columns">
@@ -630,12 +630,7 @@ export default function A64FuncionRepaso() {
                   <strong>15 km/h</strong> hasta el inicio.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button
-                    type="button"
-                    onClick={() => setState((s) => ({ ...s, checked: true }))}
-                  >
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

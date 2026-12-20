@@ -53,7 +53,7 @@ export function Pt163Producto() {
       check={(s) => checkFilaColumna(s.row, s.col)}
       theory={[
         {
-          eyebrow: "Explicar · fila por columna",
+          eyebrow: "Explicar; fila por columna",
           title: "Cada elemento es fila por columna",
           say: "Si A es m × n y B es n × p, el producto C = A · B es m × p. El elemento cᵢⱼ se obtiene multiplicando por parejas la fila i de A por la columna j de B y sumando.",
           doubt: ["¿Y si no coinciden las dimensiones?", "Si las columnas de A no son tantas como las filas de B, el producto no existe."],
@@ -65,7 +65,7 @@ export function Pt163Producto() {
           ),
         },
         {
-          eyebrow: "Explicar · dimensión",
+          eyebrow: "Explicar; dimensión",
           title: "Dimensión del producto",
           say: "Las dimensiones «interiores» tienen que coincidir y las «exteriores» dan la del resultado: (m × n) · (n × p) = m × p.",
           doubt: ["¿2 × 3 por 3 × 4?", "2 × 4."],
@@ -77,7 +77,7 @@ export function Pt163Producto() {
           ),
         },
         {
-          eyebrow: "Explicar · orden",
+          eyebrow: "Explicar; orden",
           title: "A · B y B · A",
           say: "Que exista A · B no implica que exista B · A. Aunque existan los dos, casi nunca coinciden: el producto de matrices no es conmutativo.",
           doubt: ["¿Aquí existe B · A?", "B es 3 × 2 y A es 2 × 3: B · A existe y es 3 × 3, distinta de A · B."],
@@ -132,7 +132,7 @@ export function Pt164Integral() {
       check={(s) => checkValorMedio(s.h)}
       theory={[
         {
-          eyebrow: "Explicar · definición",
+          eyebrow: "Explicar; definición",
           title: "La integral definida",
           say: "La integral definida de f entre a y b es el límite de las sumas de Riemann. Si f ≥ 0, es el área bajo la curva.",
           doubt: ["¿Y si f es negativa?", "La integral resta esa parte: no siempre es un área."],
@@ -149,7 +149,7 @@ export function Pt164Integral() {
           ),
         },
         {
-          eyebrow: "Explicar · teorema fundamental",
+          eyebrow: "Explicar; teorema fundamental",
           title: "Teorema fundamental del cálculo",
           say: "La función integral F(x) = ∫ₐˣ f(t) dt acumula el área desde a. El teorema fundamental dice que F′(x) = f(x): derivar e integrar son operaciones inversas.",
           doubt: ["¿F(x) = ∫₁ˣ (t² + 1) dt?", "F′(x) = x² + 1, así que F′(2) = 5."],
@@ -166,7 +166,7 @@ export function Pt164Integral() {
           ),
         },
         {
-          eyebrow: "Explicar · propiedades",
+          eyebrow: "Explicar; propiedades",
           title: "Aditividad y valor medio",
           say: "∫ₐᶜ f = ∫ₐᵇ f + ∫ᵦᶜ f. Y si f es continua, existe c con f(c)(b − a) = ∫ₐᵇ f: un rectángulo de altura f(c) con la misma área.",
           doubt: ["¿∫₀² f = 5 y ∫₂⁶ f = 3?", "∫₀⁶ f = 8."],

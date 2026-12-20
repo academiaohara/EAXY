@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const LATA_SRC = "/lesson/notebook/algebra-1-4esoa/lata-cilindro.png";
 
 function LataFallback({ x, y }: { x: number; y: number }) {
@@ -254,7 +255,7 @@ export default function A35Polinomios() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · lenguaje algebraico">Del enunciado al lenguaje algebraico</PageHeading>
+              <PageHeading eyebrow="Explicar; lenguaje algebraico">Del enunciado al lenguaje algebraico</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -303,7 +304,7 @@ export default function A35Polinomios() {
                           Cilindro (radio r, h = 4 m): 2 bases + lateral
                         </text>
                         <text x={274} y={270} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.ink}>
-                          A = 2πr² + 2πr · 4 = 2πr² + 8πr
+                          {hsub("A = 2πr² + 2πr · 4 = 2πr² + 8πr")}
                         </text>
                       </g>
                     )}
@@ -317,7 +318,7 @@ export default function A35Polinomios() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · reducir antes de clasificar">Forma reducida y grado</PageHeading>
+              <PageHeading eyebrow="Explicar; reducir antes de clasificar">Forma reducida y grado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -338,7 +339,7 @@ export default function A35Polinomios() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Anulación de los términos de grado 3 dejando grado 2">
                     <text x={52} y={42} fontSize={14} fill={C.muted}>
-                      Términos de grado 3 en 7x³ − 5x² + 3x³ − 2x − 10x³:
+                      {hsub("Términos de grado 3 en 7x³ − 5x² + 3x³ − 2x − 10x³:")}
                     </text>
                     {[
                       { x: 52, t: "+7x³", col: C.curve },
@@ -357,7 +358,7 @@ export default function A35Polinomios() {
                       <g>
                         <rect x={88} y={132} width={304} height={46} rx={9} fill={`${INK.red}14`} stroke={INK.red} strokeWidth={1.8} />
                         <text x={240} y={160} textAnchor="middle" fontSize={16} fontWeight={700} fill={INK.red}>
-                          (7 + 3 − 10)x³ = 0x³ → ¡desaparece!
+                          {hsub("(7 + 3 − 10)x³ = 0x³ → ¡desaparece!")}
                         </text>
                       </g>
                     )}
@@ -366,7 +367,7 @@ export default function A35Polinomios() {
                       <g>
                         <rect x={96} y={208} width={288} height={68} rx={10} fill={`${C.tangent}1c`} stroke={C.tangent} strokeWidth={2} />
                         <text x={240} y={238} textAnchor="middle" fontSize={19} fontWeight={700} fill={C.tangent}>
-                          Reducido: −5x² − 2x
+                          {hsub("Reducido: −5x² − 2x")}
                         </text>
                         <text x={240} y={262} textAnchor="middle" fontSize={14} fill={C.ink}>
                           Grado 2 (no 3) · término independiente 0
@@ -383,7 +384,7 @@ export default function A35Polinomios() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · polinomios con varias variables">Grado con dos letras</PageHeading>
+              <PageHeading eyebrow="Explicar; polinomios con varias variables">Grado con dos letras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -450,7 +451,7 @@ export default function A35Polinomios() {
                       <g>
                         <rect x={80} y={252} width={320} height={42} rx={8} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={240} y={278} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.tangent}>
-                          Mayor grado = 6 (término 3x³y³)
+                          {hsub("Mayor grado = 6 (término 3x³y³)")}
                         </text>
                       </g>
                     )}
@@ -474,20 +475,18 @@ export default function A35Polinomios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reduce y halla el grado</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reduce y halla el grado</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
                   Pulsa de dos en dos los términos <strong>semejantes</strong> para agruparlos (o anularlos si suman 0). Al terminar, pulsa el <strong>grado</strong> del polinomio reducido.
                 </p>
                 <Note tone="blue">
-                  Expresión actual: <strong>{exprText}</strong> · Grado elegido: <strong>{state.chosenDeg ?? "—"}</strong>
+                  Expresión actual: <strong>{exprText}</strong>; Grado elegido: <strong>{state.chosenDeg ?? "—"}</strong>
                 </Note>
                 {state.clashMsg && <Note tone="red">{state.clashMsg}</Note>}
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

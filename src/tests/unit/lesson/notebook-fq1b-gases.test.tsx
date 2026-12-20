@@ -1,3 +1,5 @@
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L21, { checkTank, pressureAt } from "@/components/lesson/notebook/fq1b/L21Leyes";
@@ -5,6 +7,7 @@ import L22, { checkPiston, pressure } from "@/components/lesson/notebook/fq1b/L2
 import L23, { checkMixture, fraction, partial } from "@/components/lesson/notebook/fq1b/L23Mezclas";
 import L24, { checkAcid, hclMoles } from "@/components/lesson/notebook/fq1b/L24Concentracion";
 import L25, { checkFreezing, freezingPoint } from "@/components/lesson/notebook/fq1b/L25Coligativas";
+import { TEMA6_FQ1B_READY_SRCS } from "@/components/lesson/notebook/fq1b/tema6-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -30,7 +33,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Física y Química 1.º Bachillerato · 06 Gases y disoluciones", () => {
+describe("Física y Química 1.º Bachillerato; 06 Gases y disoluciones", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("variables-leyes-gases-fb1")).toBe("fq1b-21");
     expect(notebookTopicForLesson("ecuacion-gases-ideales-fb1")).toBe("fq1b-22");
@@ -129,5 +132,42 @@ describe("Física y Química 1.º Bachillerato · 06 Gases y disoluciones", () =
     press(control(/^glucosa: /), "ArrowRight", 19);
     press(control(/^glucosa: /), "ArrowLeft");
     expect(check()).toBe("true");
+  });
+
+  it("sin cuadros de texto en la página de reto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("los PNG reutilizados existen en public y pesan menos de 150 KB", () => {
+    for (const src of Object.values(TEMA6_FQ1B_READY_SRCS)) {
+      const abs = join(process.cwd(), "public", src.replace(/^\//, ""));
+      const stat = statSync(abs);
+      expect(stat.isFile()).toBe(true);
+      expect(stat.size).toBeGreaterThan(0);
+      expect(stat.size).toBeLessThan(150 * 1024);
+    }
+  });
+
+  it("geometría SVG libre de NaN e Infinity en todas las hojas", () => {
+    const attrs = ["d", "x1", "y1", "x2", "y2", "points"] as const;
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of Array.from(container.querySelectorAll("svg *"))) {
+          for (const attr of attrs) {
+            const v = el.getAttribute(attr);
+            if (v !== null) expect(v).not.toMatch(/NaN|Infinity/);
+          }
+        }
+        cleanup();
+      }
+    }
   });
 });

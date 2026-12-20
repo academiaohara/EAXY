@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -66,7 +66,7 @@ export default function T52Resolucion() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · casos", "Explicar · área", "Explicar · ejemplo"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
+              <PageHeading eyebrow={["Explicar; casos", "Explicar; área", "Explicar; ejemplo"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 && (
@@ -127,16 +127,14 @@ export default function T52Resolucion() {
           y0 = 270;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Área 12</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Área 12</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   b = 6 y c = 8 son fijos. Mueve el vértice C (de grado en grado) hasta que el <strong>área</strong> del triángulo sea <strong>12</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

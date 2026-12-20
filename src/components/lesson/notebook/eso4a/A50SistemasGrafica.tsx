@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -135,7 +135,7 @@ export default function A50SistemasGrafica() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · interpretación gráfica">Soluciones comunes y punto de corte</PageHeading>
+              <PageHeading eyebrow="Explicar; interpretación gráfica">Soluciones comunes y punto de corte</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -189,7 +189,7 @@ export default function A50SistemasGrafica() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · paralelas y coincidentes">Sistemas incompatibles e indeterminados</PageHeading>
+              <PageHeading eyebrow="Explicar; paralelas y coincidentes">Sistemas incompatibles e indeterminados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Partimos de la recta <strong>2x + y = 5</strong> y la comparamos con otras dos:</p>
@@ -236,7 +236,7 @@ export default function A50SistemasGrafica() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres casos posibles">Clasificar comparando coeficientes</PageHeading>
+              <PageHeading eyebrow="Explicar; tres casos posibles">Clasificar comparando coeficientes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Compara si una ecuación es múltiplo de la otra:</p>
@@ -312,7 +312,7 @@ export default function A50SistemasGrafica() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">El punto de corte</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">El punto de corte</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -323,9 +323,7 @@ export default function A50SistemasGrafica() {
                   Posición actual: P({es(state.x)}, {es(state.y)})
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

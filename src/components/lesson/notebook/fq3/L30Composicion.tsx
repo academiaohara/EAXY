@@ -1,18 +1,20 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { plainRelation } from "../format";
 import { Arrow } from "../fq2/fuerzas";
+import { hsub } from "../svg-sub";
+import { CajaTaller, Dinamometro } from "./mecanica";
 
 /** Física y Química 3.º ESO · 07 Las fuerzas y sus efectos · 1. Composición de fuerzas y equilibrio. */
 
-/** Cuadrícula: cada cuadro de 30 px vale 10 N. Todas las fuerzas salen del punto O. */
-const CELL = 30;
-const O = { x: 240, y: 170 };
+/** Cuadrícula: cada cuadro de 21 px vale 10 N. Todas las fuerzas salen del punto O. */
+const CELL = 21;
+const O = { x: 218, y: 184 };
 const GX = (c: number) => O.x + c * CELL;
 const GY = (c: number) => O.y - c * CELL;
 
@@ -38,19 +40,19 @@ export function checkEquilibrium(cx: number, cy: number) {
   const [rx, ry] = sumWith(cx, cy);
   if (rx === 0 && ry === 0) return { ok: true, message: "Conseguido: tu fuerza mide √(30² + 40²) = 50 N y apunta justo al revés que la resultante de las otras dos. ΣF = 0." };
   if (cx === 3 && cy === 4) return { ok: false, message: "Has dibujado la resultante de las dos fuerzas. Para anularla, la tercera tiene que tener el mismo módulo y sentido contrario." };
-  return { ok: false, message: `Con tu fuerza, la resultante aún mide ${plainRelation(modulus(rx, ry), 1).replace(/^= /, "")} N: el cuerpo no está en equilibrio.` };
+  return { ok: false, message: `Con tu fuerza, la resultante aún mide ${plainRelation(modulus(rx, ry), 1).replace(/^=\s/, "")} N: el cuerpo no está en equilibrio.` };
 }
 
-function Grid() {
+function Grid({ extended = false }: { extended?: boolean }) {
   return (
     <g>
-      {Array.from({ length: 13 }, (_, i) => (
-        <line key={`v${i}`} x1={GX(i - 6)} x2={GX(i - 6)} y1={GY(4)} y2={GY(-4)} stroke={C.muted} strokeOpacity={0.18} />
+      {Array.from({ length: extended ? 16 : 13 }, (_, i) => (
+        <line key={`v${i}`} x1={GX(i - 6)} x2={GX(i - 6)} y1={GY(extended ? 8 : 4)} y2={GY(-4)} stroke={C.muted} strokeOpacity={i === 6 ? 0.38 : 0.18} />
       ))}
-      {Array.from({ length: 9 }, (_, i) => (
-        <line key={`h${i}`} x1={GX(-6)} x2={GX(6)} y1={GY(i - 4)} y2={GY(i - 4)} stroke={C.muted} strokeOpacity={0.18} />
+      {Array.from({ length: extended ? 13 : 9 }, (_, i) => (
+        <line key={`h${i}`} x1={GX(-6)} x2={GX(extended ? 9 : 6)} y1={GY(i - 4)} y2={GY(i - 4)} stroke={C.muted} strokeOpacity={i === 4 ? 0.38 : 0.18} />
       ))}
-      <circle cx={O.x} cy={O.y} r={6} fill={C.ink} />
+      <circle cx={O.x} cy={O.y} r={5.5} fill={C.ink} />
     </g>
   );
 }
@@ -89,12 +91,12 @@ export default function L30Composicion() {
   ];
 
   return (
-    <Notebook lessonId="fq3-30" title="Composición de fuerzas y equilibrio" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-30" title="Composición de fuerzas y equilibrio" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · una flecha">Las fuerzas son vectores</PageHeading>
+              <PageHeading eyebrow="Explicar; una flecha">Las fuerzas son vectores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -106,15 +108,27 @@ export default function L30Composicion() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Dos personas tiran de una caja y su resultante">
-                    <rect x={200} y={140} width={80} height={60} rx={4} fill={`${C.secant}22`} stroke={C.ink} strokeWidth={1.6} />
-                    <Arrow x1={240} y1={170} x2={360} y2={170} color={C.curve} label="30 N" />
+                    <rect x={80} y={16} width={360} height={28} rx={10} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                    <text x={260} y={34} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      módulo (longitud) · dirección (recta) · sentido (punta)
+                    </text>
+                    <g pointerEvents="none">
+                      <Dinamometro x={44} y={62} w={34} h={52} />
+                    </g>
+
+                    {/* Suelo y caja */}
+                    <line x1={32} y1={204} x2={448} y2={204} stroke={C.ink} strokeWidth={1.6} />
+                    <g pointerEvents="none">
+                      <CajaTaller x={106} y={176} w={72} h={56} />
+                    </g>
+
+                    <Arrow x1={144} y1={160} x2={264} y2={160} color={C.curve} label="F₁ = 30 N" labelSide="above" />
                     {beat >= 1 && (
                       <>
-                        <Arrow x1={240} y1={170} x2={320} y2={170} color={C.derivative} />
-                        <Arrow x1={240} y1={185} x2={440} y2={185} color={C.tangent} label="ΣF = 50 N" />
-                        <text x={340} y={150} fontSize={12} fill={C.derivative}>
-                          + 20 N
-                        </text>
+                        <Arrow x1={144} y1={180} x2={224} y2={180} color={C.derivative} label="F₂ = 20 N" labelSide="below" />
+                        <line x1={144} y1={208} x2={144} y2={252} stroke="#d9d0be" strokeWidth={1.2} strokeDasharray="3 3" />
+                        <line x1={344} y1={208} x2={344} y2={252} stroke="#d9d0be" strokeWidth={1.2} strokeDasharray="3 3" />
+                        <Arrow x1={144} y1={254} x2={344} y2={254} color={C.tangent} label="ΣF = 30 + 20 = 50 N" labelSide="above" />
                       </>
                     )}
                   </svg>
@@ -125,7 +139,7 @@ export default function L30Composicion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sumar flechas">Casos sencillos</PageHeading>
+              <PageHeading eyebrow="Explicar; sumar flechas">Casos sencillos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -145,28 +159,44 @@ export default function L30Composicion() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Resultante de dos fuerzas perpendiculares">
                     {beat < 2 ? (
                       <>
-                        <circle cx={120} cy={160} r={5} fill={C.ink} />
+                        <rect x={110} y={20} width={260} height={28} rx={10} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                        <text x={240} y={38} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink}>
+                          {beat === 0 ? "Mismo sentido → se suman" : "Sentidos opuestos → se restan"}
+                        </text>
                         {beat === 0 ? (
                           <>
-                            <Arrow x1={120} y1={150} x2={210} y2={150} color={C.curve} label="30 N" />
-                            <Arrow x1={120} y1={170} x2={240} y2={170} color={C.derivative} label="40 N" />
-                            <Arrow x1={120} y1={230} x2={330} y2={230} color={C.tangent} label="R = 70 N" />
+                            <circle cx={90} cy={150} r={5} fill={C.ink} />
+                            <Arrow x1={90} y1={134} x2={210} y2={134} color={C.curve} label="30 N" labelSide="above" />
+                            <Arrow x1={90} y1={166} x2={250} y2={166} color={C.derivative} label="40 N" labelSide="below" />
+                            <line x1={60} y1={202} x2={420} y2={202} stroke="#d9d0be" strokeDasharray="4 4" />
+                            <circle cx={90} cy={244} r={5} fill={C.tangent} />
+                            <Arrow x1={90} y1={244} x2={370} y2={244} color={C.tangent} label="R = 70 N" labelSide="above" />
                           </>
                         ) : (
                           <>
-                            <Arrow x1={240} y1={150} x2={440} y2={150} color={C.curve} label="500 N" />
-                            <Arrow x1={240} y1={170} x2={60} y2={170} color={C.derivative} label="450 N" />
-                            <Arrow x1={240} y1={230} x2={260} y2={230} color={C.tangent} label="R = 50 N" />
+                            <circle cx={240} cy={150} r={5} fill={C.ink} />
+                            <Arrow x1={240} y1={134} x2={430} y2={134} color={C.curve} label="500 N" labelSide="above" />
+                            <Arrow x1={240} y1={166} x2={70} y2={166} color={C.derivative} label="450 N" labelSide="below" />
+                            <line x1={60} y1={202} x2={420} y2={202} stroke="#d9d0be" strokeDasharray="4 4" />
+                            <circle cx={240} cy={244} r={5} fill={C.tangent} />
+                            <Arrow x1={240} y1={244} x2={275} y2={244} color={C.tangent} label="R = 50 N" labelSide="above" />
                           </>
                         )}
                       </>
                     ) : (
                       <>
+                        <g transform="translate(-22 -94) scale(1.2)">
                         <Grid />
+                        <path d={`M${O.x + 12},${O.y} V${O.y - 12} H${O.x}`} fill="none" stroke={C.muted} strokeWidth={1.2} />
                         <path d={`M${GX(3)},${GY(0)} V${GY(4)} H${GX(0)}`} stroke={C.muted} strokeDasharray="5 4" fill="none" />
-                        <Arrow x1={O.x} y1={O.y} x2={GX(3)} y2={GY(0)} color={C.curve} label="30 N" />
-                        <Arrow x1={O.x} y1={O.y} x2={GX(0)} y2={GY(4)} color={C.derivative} label="40 N" />
+                        <Arrow x1={O.x} y1={O.y} x2={GX(3)} y2={GY(0)} color={C.curve} label="30 N" labelSide="below" />
+                        <Arrow x1={O.x} y1={O.y} x2={GX(0)} y2={GY(4)} color={C.derivative} label="40 N" labelSide="left" />
                         <Arrow x1={O.x} y1={O.y} x2={GX(3)} y2={GY(4)} color={C.tangent} label="R = 50 N" />
+                        </g>
+                        <rect x={151} y={258} width={178} height={28} rx={9} fill="#fffef7" stroke={C.tangent} strokeWidth={1.2} />
+                        <text x={240} y={276} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.tangent}>
+                          {hsub("R = √(30² + 40²) = 50 N")}
+                        </text>
                       </>
                     )}
                   </svg>
@@ -174,34 +204,47 @@ export default function L30Composicion() {
               </div>
             </>
           );
+        const mUser = modulus(state.cx, state.cy);
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Equilibra las dos fuerzas</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Equilibra las dos fuerzas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Sobre un cuerpo tiran 30 N hacia la derecha y 40 N hacia arriba. Dibuja la tercera fuerza que lo deja en equilibrio.</p>
-                <p className="nb-caption">Cada cuadro vale 10 N. Arrastra la punta de la flecha sin rótulo; la resultante de las tres aparece en verde.</p>
+                <p className="nb-caption">Cada cuadro vale 10 N. Arrastra la punta de la flecha naranja hasta anular la resultante verde.</p>
                 <Note tone="blue">Equilibrio: ΣF = 0.</Note>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: tercera fuerza que equilibra 30 N y 40 N perpendiculares">
-                  <Grid />
-                  <Arrow x1={O.x} y1={O.y} x2={GX(F1[0])} y2={GY(F1[1])} color={C.curve} label="30 N" />
-                  <Arrow x1={O.x} y1={O.y} x2={GX(F2[0])} y2={GY(F2[1])} color={C.derivative} label="40 N" />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: tercera fuerza que equilibra 30 N y 40 N perpendiculares">
+                  <Grid extended />
+                  <path d={`M${O.x + 12},${O.y} V${O.y - 12} H${O.x}`} fill="none" stroke={C.muted} strokeWidth={1.2} />
+                  <rect x={24} y={14} width={120} height={24} rx={8} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.1} />
+                  <text x={84} y={30} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.muted}>
+                    1 cuadro = 10 N
+                  </text>
+
+                  <Arrow x1={O.x} y1={O.y} x2={GX(F1[0])} y2={GY(F1[1])} color={C.curve} label="30 N" labelSide="below" />
+                  <Arrow x1={O.x} y1={O.y} x2={GX(F2[0])} y2={GY(F2[1])} color={C.derivative} label="40 N" labelSide="left" />
                   <Arrow x1={O.x} y1={O.y} x2={GX(state.cx)} y2={GY(state.cy)} color={C.secant} />
-                  {rx === 0 && ry === 0 ? (
-                    <text x={GX(6)} y={GY(-4) + 24} textAnchor="end" fontSize={15} fill={C.tangent}>
-                      ΣF = 0
-                    </text>
-                  ) : (
-                    <Arrow x1={O.x} y1={O.y} x2={GX(rx)} y2={GY(ry)} color={C.tangent} width={2} label={`ΣF ${plainRelation(modulus(rx, ry), 1)} N`} />
+
+                  {!(rx === 0 && ry === 0) && (
+                    <Arrow x1={O.x} y1={O.y} x2={GX(rx)} y2={GY(ry)} color={C.tangent} width={2.8} />
                   )}
+
+                  <rect x={24} y={282} width={166} height={26} rx={9} fill="#fffef7" stroke={C.secant} strokeWidth={1.1} pointerEvents="none" />
+                  <text x={107} y={299} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.secant} pointerEvents="none">
+                    {`tu fuerza ${plainRelation(mUser, 1)} N`}
+                  </text>
+
+                  <rect x={294} y={282} width={162} height={26} rx={9} fill={rx === 0 && ry === 0 ? `${C.tangent}18` : "#fffef7"} stroke={C.tangent} strokeWidth={1.2} pointerEvents="none" />
+                  <text x={375} y={299} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.tangent} pointerEvents="none">
+                    {rx === 0 && ry === 0 ? "ΣF = 0 · ¡equilibrio!" : `ΣF ${plainRelation(modulus(rx, ry), 1)} N`}
+                  </text>
+
                   <DraggablePoint
                     x={GX(state.cx)}
                     y={GY(state.cy)}

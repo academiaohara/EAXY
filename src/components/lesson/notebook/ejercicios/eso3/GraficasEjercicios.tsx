@@ -35,6 +35,31 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\text{máximo } (0,\ 4) \qquad \text{mínimo } (3,\ -1)`,
   },
   {
+    title: "El viaje de Luis",
+    level: "basico",
+    lesson: 1,
+    statement: "Luis tarda hora y media en ir de su casa a una ciudad a 120 km. Está allí 2 horas y vuelve a casa en 2 horas. Dibuja la gráfica tiempo-distancia a su casa. Si va siempre a la misma velocidad en cada viaje, ¿a qué velocidad va a la ida? ¿Y a la vuelta?",
+    steps: [
+      { tex: String.raw`(0,\,0) \to (1{,}5;\ 120) \to (3{,}5;\ 120) \to (5{,}5;\ 0)`, say: "Dibujamos tres tramos: sube hasta 120 km, se queda plano 2 horas y baja hasta 0.", fig: { from: 0 } },
+      { tex: String.raw`v_{\text{ida}} = \frac{120}{1{,}5} = 80 \text{ km/h}`, say: "A la ida dividimos la distancia entre el tiempo." },
+      { tex: String.raw`v_{\text{vuelta}} = \frac{120}{2} = 60 \text{ km/h}`, say: "A la vuelta tarda más, así que va más despacio." },
+    ],
+    answer: "Ida a 80 km/h y vuelta a 60 km/h",
+  },
+  {
+    title: "Libras y kilos",
+    level: "basico",
+    lesson: 5,
+    statement: "Una libra equivale a 0,45 kg. Completa la tabla para 1, 2, 3 y 4 libras y escribe la expresión analítica de la función libras-kilos.",
+    steps: [
+      { tex: String.raw`1 \to 0{,}45 \quad 2 \to 0{,}9 \quad 3 \to 1{,}35 \quad 4 \to 1{,}8`, say: "Multiplicamos cada número de libras por 0,45." },
+      { tex: String.raw`y = 0{,}45\,x`, say: "Escribimos la regla: los kilos son 0,45 por las libras." },
+      { say: "Vemos que es una recta que pasa por el origen: 0 libras son 0 kilos." },
+    ],
+    answer: "y = 0,45x",
+    answerTex: String.raw`y = 0{,}45\,x`,
+  },
+  {
     title: "El aparcamiento",
     level: "medio",
     lesson: 3,
@@ -61,6 +86,31 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "A 14 m de altura",
   },
   {
+    title: "La plancha que se enfría",
+    level: "medio",
+    lesson: 4,
+    statement: "Desenchufamos una plancha a 120 °C. En los 2 primeros minutos baja a 60 °C y después se enfría más despacio hasta quedarse a la temperatura de la habitación, 20 °C, hacia los 10 minutos. ¿Cuántos grados baja cada minuto en cada tramo? ¿Qué tendencia tiene?",
+    steps: [
+      { say: "Dibujamos una bajada rápida hasta 60 °C y luego una curva que se aplana.", fig: { from: 0 } },
+      { tex: String.raw`\frac{120 - 60}{2} = 30 \ ^\circ\text{C/min}`, say: "En el primer tramo baja 60 grados en 2 minutos." },
+      { tex: String.raw`\frac{60 - 20}{8} = 5 \ ^\circ\text{C/min}`, say: "En el segundo baja 40 grados en 8 minutos, de media." },
+      { tex: String.raw`T \to 20 \ ^\circ\text{C}`, say: "Vemos que la curva se acerca a 20 °C y ya no baja más: esa es su tendencia.", fig: { from: 3 } },
+    ],
+    answer: "30 °C/min al principio, 5 °C/min de media después; tiende a 20 °C",
+  },
+  {
+    title: "El depósito que se llena y se vacía",
+    level: "medio",
+    lesson: 4,
+    statement: "Un grifo llena un depósito de 40 L a 10 L por minuto. Lleno, se queda así 1 minuto, se vacía en otro minuto y sigue vacío 2 minutos; después se repite todo. ¿Es periódica? ¿Cuál es su periodo? En el primer cuarto de hora, ¿cuándo está lleno?",
+    steps: [
+      { tex: String.raw`40 : 10 = 4 \text{ min}`, say: "Calculamos lo que tarda en llenarse." },
+      { tex: String.raw`4 + 1 + 1 + 2 = 8 \text{ min}`, say: "Sumamos las cuatro fases: cada 8 minutos se repite. Es periódica.", fig: { from: 1 } },
+      { tex: String.raw`[4,\ 5] \quad \text{y} \quad [12,\ 13]`, say: "Marcamos cuándo está lleno: del minuto 4 al 5, y 8 minutos después.", fig: { from: 2 } },
+    ],
+    answer: "Periódica de periodo 8 min; lleno de 4 a 5 min y de 12 a 13 min",
+  },
+  {
     title: "Expresión analítica",
     level: "reto",
     lesson: 5,
@@ -84,6 +134,19 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`x = 100 \to y = 0{,}12`, say: "Probamos con muchas personas: la gráfica se pega al eje horizontal." },
     ],
     answer: "y tiende a 0 cuando x crece",
+  },
+  {
+    title: "El perímetro del cráneo",
+    level: "reto",
+    lesson: 4,
+    statement: "Esta tabla da el perímetro del cráneo de un bebé en sus primeros meses: 0 meses, 35 cm; 3, 41; 9, 45; 15, 47; 21, 48; 27, 49; 33, 50. ¿Qué tendencia tiene? ¿Cuánto medirá, más o menos, a los 3 años?",
+    steps: [
+      { say: "Dibujamos los puntos de la tabla.", fig: { from: 0 } },
+      { tex: String.raw`+4,\ +2,\ +1,\ +1,\ +1`, say: "Calculamos lo que crece cada 6 meses: cada vez menos." },
+      { say: "Concluimos que crece cada vez más despacio y tiende a estabilizarse.", fig: { from: 2 } },
+      { tex: String.raw`36 \text{ meses} \to \text{unos } 50 \text{ cm}`, say: "Estimamos 3 años, 36 meses: apenas 3 meses después del último dato, casi no habrá crecido." },
+    ],
+    answer: "Crece cada vez más despacio; a los 3 años, unos 50 cm",
   },
 ];
 
@@ -206,7 +269,112 @@ function Hiperbola({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Dominio, Crecimiento, Parking, Noria, TablaRecta, Hiperbola];
+function Viaje({ beat }: { beat: number }) {
+  const k = useTween(beat >= 1 ? 1 : 0, beat, 1800);
+  const d = (t: number) => (t <= 1.5 ? 80 * t : t <= 3.5 ? 120 : Math.max(0, 120 - 60 * (t - 3.5)));
+  return (
+    <Ejes x0={0} x1={6} y0={0} y1={140} label="Distancia a casa (km)" sy={20}>
+      {(a) => (
+        <>
+          <Curve a={a} f={d} from={0} to={5.5} k={k} color={C.curve} />
+          <Show at={1} beat={beat}>
+            <Dot a={a} x={1.5} y={120} color={C.secant} label="llega" />
+            <Dot a={a} x={3.5} y={120} color={C.tangent} label="sale" />
+          </Show>
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+function Plancha({ beat }: { beat: number }) {
+  const k = useTween(beat >= 1 ? 1 : 0, beat, 1800);
+  const T = (t: number) => (t <= 2 ? 120 - 30 * t : 20 + 40 * Math.exp(-(t - 2) / 1.5));
+  return (
+    <Ejes x0={0} x1={12} y0={0} y1={130} label="Temperatura de la plancha (°C)" sx={2} sy={20}>
+      {(a) => (
+        <>
+          <Curve a={a} f={T} from={0} to={12} k={k} color={C.curve} />
+          <Show at={1} beat={beat}>
+            <Dot a={a} x={2} y={60} color={C.secant} label="60 °C" />
+          </Show>
+          <Show at={4} beat={beat}>
+            <Curve a={a} f={() => 20} from={0} to={12} color={C.derivative} dashed />
+          </Show>
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+function Llenado({ beat }: { beat: number }) {
+  const k = useTween(beat >= 2 ? 1 : 0, beat, 2000);
+  const v = (t: number) => {
+    const u = t % 8;
+    return u <= 4 ? 10 * u : u <= 5 ? 40 : u <= 6 ? 40 - 40 * (u - 5) : 0;
+  };
+  return (
+    <Ejes x0={0} x1={16} y0={0} y1={50} label="Agua en el depósito (L)" sx={2} sy={10}>
+      {(a) => (
+        <>
+          <Curve a={a} f={v} from={0} to={16} k={0.5 + 0.5 * k} color={C.curve} />
+          <Show at={3} beat={beat}>
+            <Curve a={a} f={() => 40} from={4} to={5} color={C.derivative} />
+            <Curve a={a} f={() => 40} from={12} to={13} color={C.derivative} />
+          </Show>
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+function Craneo({ beat }: { beat: number }) {
+  const k = useTween(beat >= 3 ? 1 : 0, beat, 1600);
+  const datos: [number, number][] = [
+    [0, 35],
+    [3, 41],
+    [9, 45],
+    [15, 47],
+    [21, 48],
+    [27, 49],
+    [33, 50],
+  ];
+  const n = Math.round(useTween(beat >= 1 ? datos.length : 0, beat, 1400));
+  const p = (t: number) => {
+    for (let i = 1; i < datos.length; i++) {
+      const [ta, pa] = datos[i - 1];
+      const [tb, pb] = datos[i];
+      if (t <= tb) return pa + ((pb - pa) * (t - ta)) / (tb - ta);
+    }
+    return 50 + (t - 33) / 6;
+  };
+  return (
+    <Ejes x0={0} x1={40} y0={30} y1={55} label="Perímetro del cráneo (cm)" sx={5} sy={5}>
+      {(a) => (
+        <>
+          <Curve a={a} f={p} from={0} to={36} k={k} color={C.curve} dashed />
+          {datos.slice(0, n).map(([t, v]) => (
+            <Dot key={t} a={a} x={t} y={v} color={C.secant} />
+          ))}
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+const FIGURES: (ExerciseFigure | null)[] = [
+  Dominio,
+  Crecimiento,
+  Viaje,
+  null,
+  Parking,
+  Noria,
+  Plancha,
+  Llenado,
+  TablaRecta,
+  Hiperbola,
+  Craneo,
+];
 
 export default function GraficasEjercicios() {
   return (

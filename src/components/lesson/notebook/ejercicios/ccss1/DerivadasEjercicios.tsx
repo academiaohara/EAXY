@@ -32,6 +32,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`f'(3) = 6`,
   },
   {
+    title: "Tangente a una parábola",
+    level: "basico",
+    lesson: 8,
+    statement: String.raw`Halla la recta tangente a $f(x) = x^2 - 4x + 5$ en $x = 3$.`,
+    steps: [
+      { tex: String.raw`f(3) = 9 - 12 + 5 = 2`, say: "Calculamos el punto de tangencia." },
+      { tex: String.raw`f'(x) = 2x - 4 \;\Rightarrow\; f'(3) = 2`, say: "La pendiente es la derivada en 3." },
+      { tex: String.raw`y - 2 = 2\,(x - 3) \;\Rightarrow\; y = 2x - 4`, say: "Escribimos la recta punto-pendiente." },
+    ],
+    answer: "y = 2x − 4",
+    answerTex: String.raw`y = 2x - 4`,
+  },
+  {
     title: "Velocidad y aceleración",
     level: "medio",
     lesson: 9,
@@ -57,6 +70,30 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\text{máx. } (-2,\ 16) \qquad \text{mín. } (2,\ -16)`,
   },
   {
+    title: "El ingreso marginal",
+    level: "medio",
+    lesson: 13,
+    statement: String.raw`Los ingresos por vender $q$ unidades son $I(q) = 50q - 0{,}5q^2$ €. Calcula el ingreso marginal para $q = 20$ y cuántas unidades dan el ingreso máximo.`,
+    steps: [
+      { tex: String.raw`I'(q) = 50 - q \;\Rightarrow\; I'(20) = 30 \text{ €}`, say: "El ingreso marginal es la derivada: lo que aporta, más o menos, la unidad siguiente." },
+      { tex: String.raw`I'(q) = 0 \;\Rightarrow\; q = 50`, say: "El máximo está donde la derivada se anula." },
+      { tex: String.raw`I(50) = 2\,500 - 1\,250 = 1\,250 \text{ €}`, say: "Calculamos el ingreso máximo." },
+    ],
+    answer: "30 € por unidad; máximo con 50 unidades (1 250 €)",
+  },
+  {
+    title: "El coste medio mínimo",
+    level: "medio",
+    lesson: 11,
+    statement: String.raw`Fabricar $q$ unidades cuesta $C(q) = q^2 + 4q + 100$ €. ¿Cuántas unidades hay que fabricar para que el coste por unidad sea mínimo?`,
+    steps: [
+      { tex: String.raw`\bar{C}(q) = \frac{C(q)}{q} = q + 4 + \frac{100}{q}`, say: "El coste medio es el total entre las unidades." },
+      { tex: String.raw`\bar{C}'(q) = 1 - \frac{100}{q^2} = 0 \;\Rightarrow\; q = 10`, say: "Derivamos e igualamos a cero; las unidades son positivas." },
+      { tex: String.raw`\bar{C}(10) = 10 + 4 + 10 = 24 \text{ €}`, say: "Calculamos el coste medio mínimo." },
+    ],
+    answer: "10 unidades, a 24 € cada una",
+  },
+  {
     title: "Coste marginal",
     level: "reto",
     lesson: 13,
@@ -80,6 +117,19 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`B(35) = -1\,225 + 2\,450 - 100 = 1\,125`, say: "Calculamos el beneficio en ese punto.", fig: { from: 0 } },
     ],
     answer: "35 unidades, con 1 125 € de beneficio",
+  },
+  {
+    title: "El precio que más recauda",
+    level: "reto",
+    lesson: 12,
+    statement: "Un teatro cobra 10 € y vende 400 entradas. Por cada euro que baja el precio, vende 50 entradas más. ¿Qué precio da la mayor recaudación?",
+    steps: [
+      { tex: String.raw`I(x) = (10 - x)(400 + 50x)`, say: "Llamamos x a los euros de rebaja: precio por entradas." },
+      { tex: String.raw`I(x) = 4\,000 + 100x - 50x^2`, say: "Desarrollamos." },
+      { tex: String.raw`I'(x) = 100 - 100x = 0 \;\Rightarrow\; x = 1`, say: "Derivamos e igualamos a cero." },
+      { tex: String.raw`9 \text{ €} \cdot 450 = 4\,050 \text{ €}`, say: "Precio de 9 € con 450 entradas." },
+    ],
+    answer: "A 9 € la entrada, con 4 050 € de recaudación",
   },
 ];
 
@@ -116,7 +166,18 @@ function Beneficio({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, null, null, Extremos, null, Beneficio];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  null,
+  null,
+  null,
+  Extremos,
+  null,
+  null,
+  null,
+  Beneficio,
+  null,
+];
 
 export default function DerivadasEjercicios() {
   return <ExerciseNotebook id="e1c-derivadas" title="Derivadas" level="1.º de Bachillerato CCSS" exercises={EXERCISES} figures={FIGURES} />;

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -145,7 +145,7 @@ export default function A49EcuacionesLinealesDos() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · pares ordenados (x, y)">Ecuación lineal ax + by = c</PageHeading>
+              <PageHeading eyebrow="Explicar; pares ordenados (x, y)">Ecuación lineal ax + by = c</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -236,7 +236,7 @@ export default function A49EcuacionesLinealesDos() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · tabla y representación">Infinitas soluciones, una recta</PageHeading>
+              <PageHeading eyebrow="Explicar; tabla y representación">Infinitas soluciones, una recta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -289,7 +289,7 @@ export default function A49EcuacionesLinealesDos() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · casos particulares">Rectas horizontales y verticales</PageHeading>
+              <PageHeading eyebrow="Explicar; casos particulares">Rectas horizontales y verticales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -352,7 +352,7 @@ export default function A49EcuacionesLinealesDos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Traza la recta 3x + y = 5</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Traza la recta 3x + y = 5</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -364,9 +364,7 @@ export default function A49EcuacionesLinealesDos() {
                   Posición actual: A({es(state.ax)}, {es(state.ay)}) · B({es(state.bx)}, {es(state.by)})
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

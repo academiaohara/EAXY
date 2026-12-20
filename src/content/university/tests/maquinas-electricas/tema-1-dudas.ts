@@ -15,7 +15,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
               tex: String.raw`u = N \cdot \frac{d\Phi}{dt}`,
             },
             {
-              say: "El flujo es senoidal: oscila entre +Φmáx y −Φmáx. Lo escribimos con la pulsación ω, que es 2 · π por la frecuencia:",
+              say: "El flujo es senoidal: oscila entre +Φ_máx y −Φ_máx. Lo escribimos con la pulsación ω, que es 2 · π por la frecuencia:",
               tex: String.raw`\Phi = \Phi_{\text{máx}} \cdot \operatorname{sen}(\omega t); \quad \omega = 2 \cdot \pi \cdot f`,
             },
             {
@@ -67,7 +67,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
           "¿Qué es cada letra de la fórmula?",
           [
             { say: "U es la tensión eficaz del devanado, en voltios; f, la frecuencia de la red, en hercios." },
-            { say: "N es el número de espiras de ese devanado, y Φmáx, el valor máximo del flujo en el núcleo, en webers." },
+            { say: "N es el número de espiras de ese devanado, y Φ_máx, el valor máximo del flujo en el núcleo, en webers." },
             { say: "Leemos la fórmula como una balanza: la tensión que pone la red se tiene que repartir entre frecuencia, espiras y flujo." },
           ],
           "Tensión = 4,44 · frecuencia · espiras · flujo máximo.",
@@ -189,7 +189,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
   ],
   "t1-conexion": [
     {
-      at: 1,
+      at: 7,
       doubts: [
         duda(
           "t1-conexion-90",
@@ -205,7 +205,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
       ],
     },
     {
-      at: 2,
+      at: 6,
       doubts: [
         duda(
           "t1-conexion-salto",
@@ -217,14 +217,14 @@ export const DUDAS_TEMA_1: TestDoubts = {
             },
             { say: "Un salto del flujo, de un valor a otro en un instante, sería una derivada infinita: haría falta una tensión infinita." },
             { say: "La red da una tensión finita, así que el flujo cambia de forma continua y empieza donde estaba, en el remanente." },
-            { say: "Desde ahí la tensión le impone la misma subida de 2 · Φmáx que en régimen. Por eso llega a Φr + 2 · Φmáx." },
+            { say: "Desde ahí la tensión le impone la misma subida de 2 · Φ_máx que en régimen. Por eso llega a Φ_r + 2 · Φ_máx." },
           ],
-          "El flujo arranca del remanente y no de −Φmáx: toda su senoide queda desplazada y el pico casi se duplica.",
+          "El flujo arranca del remanente y no de −Φ_máx: toda su senoide queda desplazada y el pico casi se duplica.",
         ),
       ],
     },
     {
-      at: 4,
+      at: 12,
       doubts: [
         duda(
           "t1-conexion-maximo",
@@ -258,7 +258,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
       ],
     },
     {
-      at: 3,
+      at: 4,
       doubts: [
         duda(
           "t1-vacio-componentes",
@@ -269,12 +269,12 @@ export const DUDAS_TEMA_1: TestDoubts = {
             { say: "La que va 90° por detrás no consume potencia activa: crea el flujo, por eso se llama magnetizante.", tex: String.raw`I_{Fe} = I_0 \cdot \cos\varphi_0; \quad I_\mu = I_0 \cdot \operatorname{sen}\varphi_0
                 I_0^2 = I_{Fe}^2 + I_\mu^2` },
           ],
-          "IFe paga el hierro e Iμ crea el flujo.",
+          "I_Fe paga el hierro e I_μ crea el flujo.",
         ),
       ],
     },
     {
-      at: 4,
+      at: 5,
       doubts: [
         duda(
           "t1-vacio-ramas",
@@ -284,7 +284,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
             { say: "La que consume potencia activa se dibuja como resistencia; la que va 90° por detrás, como reactancia." },
             { say: "Cada una se calcula con la ley de Ohm, tensión entre su corriente." },
           ],
-          "RFe representa las pérdidas en el hierro y Xμ la magnetización.",
+          "R_Fe representa las pérdidas en el hierro y X_μ la magnetización.",
         ),
       ],
     },
@@ -317,6 +317,22 @@ export const DUDAS_TEMA_1: TestDoubts = {
             { say: "Juntamos las dos cosas: si el flujo va con la tensión, las pérdidas en el hierro van con el cuadrado de la tensión.", tex: String.raw`\Phi \sim U \paso{Las pérdidas van con el cuadrado} P_{Fe} \sim U^2` },
           ],
           "Con tan poca tensión el hierro apenas pierde: lo medido es cobre.",
+        ),
+      ],
+    },
+  ],
+  "t1-cc-obtiene": [
+    {
+      at: 3,
+      doubts: [
+        duda(
+          "t1-cc-pitagoras",
+          "¿Por qué X_cc sale con Pitágoras?",
+          [
+            { say: "R_cc y X_cc están en serie: la caída en la reactancia va 90° por delante de la caída en la resistencia." },
+            { say: "La impedancia es la hipotenusa del triángulo que forman:", tex: String.raw`Z_{cc}^2 = R_{cc}^2 + X_{cc}^2` },
+          ],
+          "X_cc es el otro cateto: la raíz de Z_cc² − R_cc².",
         ),
       ],
     },
@@ -358,14 +374,14 @@ export const DUDAS_TEMA_1: TestDoubts = {
   ],
   "t1-ferranti": [
     {
-      at: 1,
+      at: 2,
       doubts: [
         duda(
           "t1-ferranti-kapp",
           "¿Qué es cada término de la fórmula de Kapp?",
           [
             { say: "c es el índice de carga: la corriente entre la nominal." },
-            { say: "εRcc es la parte de la tensión de cortocircuito debida a la resistencia y εXcc la debida a la reactancia de dispersión." },
+            { say: "ε_Rcc es la parte de la tensión de cortocircuito debida a la resistencia y ε_Xcc la debida a la reactancia de dispersión." },
             { say: "Cada una se multiplica por la parte de la corriente que la hace caer más: la resistencia con el coseno y la reactancia con el seno." },
           ],
           "Es la caída de tensión relativa: resistencia por coseno más reactancia por seno, todo por el índice de carga.",
@@ -373,7 +389,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
       ],
     },
     {
-      at: 2,
+      at: 3,
       doubts: [
         duda(
           "t1-ferranti-signo",
@@ -388,7 +404,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
       ],
     },
     {
-      at: 3,
+      at: 4,
       doubts: [
         duda(
           "t1-ferranti-negativa",
@@ -423,7 +439,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
       doubts: [
         duda(
           "t1-dispersion-base",
-          "¿Por qué la impedancia de cortocircuito es εcc · U1n / In?",
+          "¿Por qué la impedancia de cortocircuito es ε_cc · U_1n / I_n?",
           [
             { say: "Recordamos qué es la tensión de cortocircuito: la que hace circular la corriente nominal con el secundario en corto." },
             {
@@ -431,12 +447,12 @@ export const DUDAS_TEMA_1: TestDoubts = {
               tex: String.raw`U_{cc} = Z_{cc} \cdot I_n`,
             },
             {
-              say: "La tensión de cortocircuito es una fracción εcc de la nominal. Sustituimos y despejamos:",
-              tex: String.raw`\varepsilon_{cc} \cdot U_{1n} = Z_{cc} \cdot I_n \paso{Despejo Zcc} Z_{cc} = \frac{\varepsilon_{cc} \cdot U_{1n}}{I_n}`,
+              say: "La tensión de cortocircuito es una fracción ε_cc de la nominal. Sustituimos y despejamos:",
+              tex: String.raw`\varepsilon_{cc} \cdot U_{1n} = Z_{cc} \cdot I_n \paso{Despejo Z_cc} Z_{cc} = \frac{\varepsilon_{cc} \cdot U_{1n}}{I_n}`,
             },
             { say: "Con un 5 % de tensión de cortocircuito, la corriente de falta es 20 veces la nominal." },
           ],
-          "Cuanto menor es εcc, menor es Zcc y mayor la corriente de cortocircuito.",
+          "Cuanto menor es ε_cc, menor es Z_cc y mayor la corriente de cortocircuito.",
         ),
       ],
     },
@@ -485,7 +501,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
                 \eta = \frac{\cancel{c} \cdot S_n \cdot \cos\varphi}{\cancel{c} \cdot S_n \cdot \cos\varphi + \frac{P_0}{c} + c \cdot P_{cc}}` },
             { say: "Una fracción con numerador fijo es máxima cuando su denominador es mínimo." },
           ],
-          "Así el problema se reduce a minimizar P0/c + c · Pcc.",
+          "Así el problema se reduce a minimizar P_0/c + c · P_cc.",
         ),
       ],
     },
@@ -498,12 +514,12 @@ export const DUDAS_TEMA_1: TestDoubts = {
           [
             { say: "Buscamos el mínimo de una función de c. En un mínimo la pendiente es nula." },
             {
-              say: "Derivamos cada término: P0/c da −P0/c² y c · Pcc da Pcc.",
+              say: "Derivamos cada término: P_0/c da −P_0/c² y c · P_cc da P_cc.",
               tex: String.raw`\frac{d}{dc}\left(\frac{P_0}{c} + c \cdot P_{cc}\right) = -\frac{P_0}{c^2} + P_{cc}`,
             },
-            { say: "Igualamos a cero y despejamos c.", tex: String.raw`-\frac{P_0}{c^2} + P_{cc} = 0 \paso{Paso P0 al otro lado} c^2 = \frac{P_0}{P_{cc}} \paso{Saco la raíz} c = \sqrt{\frac{P_0}{P_{cc}}}` },
+            { say: "Igualamos a cero y despejamos c.", tex: String.raw`-\frac{P_0}{c^2} + P_{cc} = 0 \paso{Paso P_0 al otro lado} c^2 = \frac{P_0}{P_{cc}} \paso{Saco la raíz} c = \sqrt{\frac{P_0}{P_{cc}}}` },
           ],
-          "El índice de carga óptimo es la raíz de P0 entre Pcc.",
+          "El índice de carga óptimo es la raíz de P_0 entre P_cc.",
         ),
       ],
     },
@@ -514,8 +530,8 @@ export const DUDAS_TEMA_1: TestDoubts = {
           "t1-rend-iguales",
           "¿Por qué es justo cuando se igualan las pérdidas?",
           [
-            { say: "Elevamos al cuadrado el índice óptimo y lo multiplicamos por Pcc:", tex: String.raw`c_{opt}^2 \cdot P_{cc} = \frac{P_0}{P_{cc}} \cdot P_{cc} = P_0` },
-            { say: "c² · Pcc son las pérdidas en el cobre a ese índice de carga, y P0, las del hierro." },
+            { say: "Elevamos al cuadrado el índice óptimo y lo multiplicamos por P_cc:", tex: String.raw`c_{opt}^2 \cdot P_{cc} = \frac{P_0}{P_{cc}} \cdot P_{cc} = P_0` },
+            { say: "c² · P_cc son las pérdidas en el cobre a ese índice de carga, y P_0, las del hierro." },
           ],
           "Rendimiento máximo: pérdidas variables = pérdidas fijas.",
         ),
@@ -546,7 +562,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
           "¿Por qué c al cuadrado?",
           [
             { say: "La corriente con un índice de carga c es c veces la nominal." },
-            { say: "Las pérdidas en el cobre son R · I², así que van con c²; a plena carga valen Pcc.", tex: String.raw`I = c \cdot I_n \paso{En las pérdidas} P_{Cu} = R_{cc} \cdot c^2 \cdot I_n^2 = c^2 \cdot P_{cc}` },
+            { say: "Las pérdidas en el cobre son R · I², así que van con c²; a plena carga valen P_cc.", tex: String.raw`I = c \cdot I_n \paso{En las pérdidas} P_{Cu} = R_{cc} \cdot c^2 \cdot I_n^2 = c^2 \cdot P_{cc}` },
           ],
           "A media carga el cobre pierde un cuarto de lo nominal.",
         ),
@@ -579,7 +595,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
       doubts: [
         duda(
           "t1-reparto-caida",
-          "¿Por qué la caída de cada uno es c · εcc?",
+          "¿Por qué la caída de cada uno es c · ε_cc?",
           [
             { say: "A carga nominal, la caída interna es la tensión de cortocircuito, porque es la que hace falta para mover la nominal." },
             { say: "Con un índice de carga c la corriente es c veces la nominal, y la caída también.", tex: String.raw`\varepsilon = \frac{Z_{cc} \cdot I}{U_n} \paso{I es c veces la nominal} \varepsilon = c \cdot \frac{Z_{cc} \cdot I_n}{U_n} = c \cdot \varepsilon_{cc}` },
@@ -609,13 +625,13 @@ export const DUDAS_TEMA_1: TestDoubts = {
       doubts: [
         duda(
           "t1-pu-m2",
-          "¿Por qué la impedancia se pasa con m al cuadrado?",
+          "¿Por qué la impedancia se pasa con r_t al cuadrado?",
           [
-            { say: "Al pasar al otro lado, la tensión se multiplica por m y la corriente se divide por m." },
-            { say: "La impedancia es tensión entre corriente: queda multiplicada por m · m.", tex: String.raw`U^{\,\prime} = m \cdot U; \quad I^{\,\prime} = \frac{I}{m}
-                Z^{\,\prime} = \frac{U^{\,\prime}}{I^{\,\prime}} = \frac{m \cdot U}{I / m} = m^2 \cdot \frac{U}{I} = m^2 \cdot Z` },
+            { say: "Al pasar al otro lado, la tensión se multiplica por r_t y la corriente se divide por r_t." },
+            { say: "La impedancia es tensión entre corriente: queda multiplicada por r_t · r_t.", tex: String.raw`U^{\,\prime} = r_t \cdot U; \quad I^{\,\prime} = \frac{I}{r_t}
+                Z^{\,\prime} = \frac{U^{\,\prime}}{I^{\,\prime}} = \frac{r_t \cdot U}{I / r_t} = r_t^2 \cdot \frac{U}{I} = r_t^2 \cdot Z` },
           ],
-          "Las impedancias se refieren con m².",
+          "Las impedancias se refieren con r_t².",
         ),
       ],
     },
@@ -630,7 +646,23 @@ export const DUDAS_TEMA_1: TestDoubts = {
             { say: "Con ellas formamos una impedancia: la que consumiría la potencia nominal a la tensión nominal." },
             { say: "Dividir una impedancia entre ella la pasa a por unidad, un número sin unidades.", tex: String.raw`Z_b = \frac{U_n^2}{S_n}; \quad z = \frac{Z}{Z_b}` },
           ],
-          "Zb = Un²/Sn: la impedancia que sirve de unidad.",
+          "Z_b = U_n²/S_n: la impedancia que sirve de unidad.",
+        ),
+      ],
+    },
+  ],
+  "t1-pu-valor": [
+    {
+      at: 2,
+      doubts: [
+        duda(
+          "t1-pu-ucc",
+          "¿Qué es U_cc?",
+          [
+            { say: "Es la tensión que hay que aplicar al primario, con el secundario en cortocircuito, para que circule la corriente nominal." },
+            { say: "En ese ensayo solo limita la corriente la impedancia de cortocircuito, así que:", tex: String.raw`U_{cc} = Z_{cc} \cdot I_n` },
+          ],
+          "U_cc = Z_cc · I_n, y ε_cc es U_cc entre U_n.",
         ),
       ],
     },
@@ -686,10 +718,38 @@ export const DUDAS_TEMA_1: TestDoubts = {
       ],
     },
   ],
+  "t1-dy11-desfase": [
+    {
+      at: 2,
+      doubts: [
+        duda(
+          "t1-dy11-vuelta",
+          "¿Por qué podemos sumar una vuelta?",
+          [
+            { say: "Un fasor que gira 360° vuelve al mismo sitio." },
+            { say: "Sumar o restar vueltas enteras no cambia hacia dónde apunta:", tex: String.raw`-330^\circ + 360^\circ = 30^\circ` },
+          ],
+          "−330° y +30° señalan el mismo punto del reloj.",
+        ),
+      ],
+    },
+  ],
   "t1-paralelo-indice": [
     {
       at: 2,
       doubts: [
+        duda(
+          "t1-indice-que-es",
+          "¿Qué es el índice horario?",
+          [
+            { say: "Cada tensión alterna se dibuja como una flecha que gira. Comparamos la tensión de línea de alta, entre A y B, con la de baja, entre a y b." },
+            { say: "Al conectar un lado en triángulo y el otro en estrella, la flecha de baja sale girada respecto a la de alta. El giro es siempre un múltiplo de 30°." },
+            { say: "Lo contamos como en un reloj: la flecha de alta se pone en las 12 y la de baja hace de aguja. Cada hora son 30°.", tex: String.raw`\frac{360^\circ}{12} = 30^\circ` },
+            { say: "El índice horario es la hora que marca la baja cuando la alta marca las 12: en Yy0 marca las 12, en Dy5 las 5 y en Dy11 las 11.", tex: String.raw`\text{Dy5}: 5 \cdot 30^\circ = 150^\circ; \quad \text{Dy11}: 11 \cdot 30^\circ = 330^\circ` },
+            { say: "Con un transformador solo el giro no se nota. En paralelo se unen los bornes de baja, y sus dos flechas tienen que marcar la misma hora." },
+          ],
+          "La hora que marca la tensión de baja cuando la de alta marca las 12; cada hora, 30°.",
+        ),
         duda(
           "t1-indice-diferencia",
           "¿De dónde sale 2 · U · sen 15°?",
@@ -736,17 +796,17 @@ export const DUDAS_TEMA_1: TestDoubts = {
   ],
   "t1-zigzag": [
     {
-      at: 3,
+      at: 2,
       doubts: [
         duda(
-          "t1-zigzag-60",
-          "¿Por qué dos medias bobinas a 60° suman raíz de tres veces una?",
+          "t1-zigzag-columnas",
+          "¿Por qué repartir la carga entre dos columnas hace que se compense?",
           [
-            { say: "Sumamos dos fasores iguales con 60° entre ellos: la suma va por la bisectriz.", tex: String.raw`\vec U_{fase} = \vec U_{1/2} + \vec U_{1/2}^{\,\prime}` },
-            { say: "Cada uno aporta su proyección sobre la bisectriz, el coseno de 30°.", tex: String.raw`2 \cdot U_{1/2} \cdot \cos 30^\circ = \sqrt{3} \cdot U_{1/2}` },
-            { say: "Para la misma tensión necesitamos 2 entre raíz de tres veces más espiras que si sumaran en línea, un 15 % más." },
+            { say: "En cada columna, el flujo solo queda equilibrado si la fuerza magnetomotriz de baja tiene enfrente la de alta en esa misma columna." },
+            { say: "En estrella, una carga entre fase y neutro carga una sola columna. Si en alta esa columna no puede llevar la corriente que la compense, sobra fuerza magnetomotriz y aparece un flujo que deforma las tensiones." },
+            { say: "En zigzag, esa corriente pasa por media bobina de una columna y media de otra. En alta las dos columnas llevan corriente y compensan cada mitad." },
           ],
-          "El zigzag usa un 15 % más de cobre.",
+          "El zigzag reparte la carga de una fase entre dos columnas, y la alta las compensa a las dos.",
         ),
       ],
     },
@@ -767,7 +827,7 @@ export const DUDAS_TEMA_1: TestDoubts = {
       ],
     },
     {
-      at: 4,
+      at: 3,
       doubts: [
         duda(
           "t1-banco-dos-tercios",

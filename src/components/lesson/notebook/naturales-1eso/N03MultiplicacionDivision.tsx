@@ -1,9 +1,9 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { C, curvedArrow } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 
 const TOTAL = 38;
@@ -162,7 +162,7 @@ export default function N03MultiplicacionDivision() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · filas de fichas">Multiplicar es sumar repetido</PageHeading>
+              <PageHeading eyebrow="Explicar; filas de fichas">Multiplicar es sumar repetido</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una caja tiene 4 filas de 6 bombones.</p>
@@ -198,7 +198,7 @@ export default function N03MultiplicacionDivision() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · propiedad conmutativa">El orden de los factores</PageHeading>
+              <PageHeading eyebrow="Explicar; propiedad conmutativa">El orden de los factores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">4 filas de 6 o 6 filas de 4: ¿cuántas fichas hay?</p>
@@ -225,8 +225,15 @@ export default function N03MultiplicacionDivision() {
                         <text x={362} y={232} textAnchor="middle" fontSize={16} fill={C.muted}>
                           6 filas de 4
                         </text>
-                        <path d="M220,130 q40,-40 80,0" fill="none" stroke={C.muted} strokeWidth={2} strokeDasharray="4 4" />
-                        <path d="M300,130 l-9,-3 l3,9 z" fill={C.muted} />
+                        {(() => {
+                          const { arc, head } = curvedArrow(220, 130, 260, 90, 300, 130, { size: 9 });
+                          return (
+                            <>
+                              <path d={arc} fill="none" stroke={C.muted} strokeWidth={2} strokeDasharray="4 4" />
+                              <path d={head} fill={C.muted} />
+                            </>
+                          );
+                        })()}
                       </>
                     )}
                   </svg>
@@ -242,7 +249,7 @@ export default function N03MultiplicacionDivision() {
             h = 130;
           return (
             <>
-              <PageHeading eyebrow="Explicar · partir un rectángulo">La propiedad distributiva</PageHeading>
+              <PageHeading eyebrow="Explicar; partir un rectángulo">La propiedad distributiva</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un fontanero trabaja 4 h por la mañana y 3 h por la tarde, a 15 € la hora.</p>
@@ -303,7 +310,7 @@ export default function N03MultiplicacionDivision() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos preguntas, una cuenta">Dividir: repartir o agrupar</PageHeading>
+              <PageHeading eyebrow="Explicar; dos preguntas, una cuenta">Dividir: repartir o agrupar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Hay 24 bombones.</p>
@@ -342,7 +349,7 @@ export default function N03MultiplicacionDivision() {
         if (page === 4)
           return (
             <>
-              <PageHeading eyebrow="Explicar · división entera">Cuando sobra algo</PageHeading>
+              <PageHeading eyebrow="Explicar; división entera">Cuando sobra algo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">26 fichas en filas de 6.</p>
@@ -387,7 +394,7 @@ export default function N03MultiplicacionDivision() {
         const edge = y0 + rows * gap - gap / 2;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Llena las filas</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Llena las filas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -395,9 +402,7 @@ export default function N03MultiplicacionDivision() {
                 </p>
                 <p className="nb-caption">Arriba de L, las filas; a la derecha, las fichas sueltas.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -427,7 +432,7 @@ export default function N03MultiplicacionDivision() {
                     <circle key={`s${k}`} cx={280 + (k % 6) * 26} cy={y0 + Math.floor(k / 6) * 26} r={9} fill={C.secant} />
                   ))}
                   <text x={240} y={300} textAnchor="middle" fontSize={15} fill={C.muted}>
-                    {rows} filas · {Math.max(0, loose)} sueltas
+                    {rows} filas; {Math.max(0, loose)} sueltas
                   </text>
                   <DraggablePoint
                     x={x0 + ROW * gap + 14}

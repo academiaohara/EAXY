@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -87,7 +87,7 @@ export default function E22ProblemasFracciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · partes del total">Fracción de una cantidad</PageHeading>
+              <PageHeading eyebrow="Explicar; partes del total">Fracción de una cantidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Un quiosco recibe 225 revistas. Vende 1/3 por la mañana y 2/5 por la tarde.</p>
@@ -102,7 +102,7 @@ export default function E22ProblemasFracciones() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="225 revistas partidas en quinceavos">
                     <text x={240} y={104} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
-                      225 revistas · cada quinceavo, 15
+                      225 revistas; cada quinceavo, 15
                     </text>
                     <Strip
                       x={30}
@@ -123,7 +123,7 @@ export default function E22ProblemasFracciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · de la parte al todo">El total a partir de una parte</PageHeading>
+              <PageHeading eyebrow="Explicar; de la parte al todo">El total a partir de una parte</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Los delegados americanos son 3/8 del congreso, y son 120.</p>
@@ -155,7 +155,7 @@ export default function E22ProblemasFracciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · del resto, no del total">Una fracción del resto</PageHeading>
+              <PageHeading eyebrow="Explicar; del resto, no del total">Una fracción del resto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Ana gasta 1/2 de su dinero y después 1/3 de lo que le quedaba. Le sobran 20 €.</p>
@@ -187,15 +187,13 @@ export default function E22ProblemasFracciones() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: el embalse en verano</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: el embalse en verano</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El embalse está lleno. En julio pierde 3/7 de su contenido y en agosto, 3/4 de lo que le quedaba. Arrastra el nivel de cada depósito.</p>
                 <p className="nb-caption">Las rayas gruesas marcan séptimos.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

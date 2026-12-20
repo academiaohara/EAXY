@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -138,7 +138,7 @@ export default function A44SegundoGradoCompletas() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ax² + bx + c = 0 (a ≠ 0)">La fórmula general</PageHeading>
+              <PageHeading eyebrow="Explicar; ax² + bx + c = 0 (a ≠ 0)">La fórmula general</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -204,7 +204,7 @@ export default function A44SegundoGradoCompletas() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · Δ = b² − 4ac">El discriminante manda</PageHeading>
+              <PageHeading eyebrow="Explicar; Δ = b² − 4ac">El discriminante manda</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -273,7 +273,7 @@ export default function A44SegundoGradoCompletas() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuidado con los signos">Signos y raíces fraccionarias</PageHeading>
+              <PageHeading eyebrow="Explicar; cuidado con los signos">Signos y raíces fraccionarias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -334,7 +334,7 @@ export default function A44SegundoGradoCompletas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Una sola solución en x² − 6x + c = 0</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Una sola solución en x² − 6x + c = 0</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -345,9 +345,7 @@ export default function A44SegundoGradoCompletas() {
                   Ahora c = {es(state.c)}. Mira cuántas veces toca la parábola el eje X.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

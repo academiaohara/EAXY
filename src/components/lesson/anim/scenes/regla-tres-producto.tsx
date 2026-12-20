@@ -58,7 +58,7 @@ export function buildReglaTresProducto(params: Params): AnimBuild {
         <Fade show={beat >= 1} dx={14}>
           <Txt x={560} y={140} size={42}>
             <tspan fill={COL_L}>{numEs(a)}</tspan>
-            <tspan fill={MANIM.ink}>{" · "}</tspan>
+            <tspan fill={MANIM.ink}>{"; "}</tspan>
             <tspan fill={COL_R}>{numEs(b)}</tspan>
             <tspan fill={MANIM.ink}>{"  =  "}</tspan>
             <tspan fill={MANIM.yellow}>{numEs(prod)}</tspan>
@@ -68,7 +68,7 @@ export function buildReglaTresProducto(params: Params): AnimBuild {
         <Fade show={beat >= 2} dy={-8}>
           <Txt x={560} y={225} size={42}>
             <tspan fill={COL_L}>{numEs(c)}</tspan>
-            <tspan fill={MANIM.ink}>{" · "}</tspan>
+            <tspan fill={MANIM.ink}>{"; "}</tspan>
             <tspan fill={COL_R}>x</tspan>
             <tspan fill={MANIM.ink}>{"  =  "}</tspan>
             <tspan fill={MANIM.yellow}>{numEs(prod)}</tspan>

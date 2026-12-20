@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -48,14 +48,12 @@ export function FnLesson<S extends { checked: boolean }>({ id, title, initial, v
           );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">{reto.title.charAt(0).toUpperCase() + reto.title.slice(1)}</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">{reto.title.charAt(0).toUpperCase() + reto.title.slice(1)}</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">{reto.lead}</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -105,7 +103,7 @@ export function F67Dominio() {
       check={(s) => checkDominio(s.iv)}
       theory={[
         {
-          eyebrow: "Explicar · función",
+          eyebrow: "Explicar; función",
           title: "A cada x, un solo y",
           say: "Una función asigna a cada valor de x, como mucho, un único valor de y.",
           doubt: ["¿Una circunferencia es una función?", "No: para casi todos los x hay dos valores de y."],
@@ -113,7 +111,7 @@ export function F67Dominio() {
           draw: (beat) => <Graph label="Función y no función" fns={beat >= 1 ? [{ f: (x) => (Math.abs(x) <= 3 ? Math.sqrt(9 - x * x) : NaN) }, { f: (x) => (Math.abs(x) <= 3 ? -Math.sqrt(9 - x * x) : NaN) }] : [{ f: (x) => x * x - 3 }]} />,
         },
         {
-          eyebrow: "Explicar · dominio",
+          eyebrow: "Explicar; dominio",
           title: "Dominio: lo que no se puede hacer",
           say: "El dominio son los x para los que se puede calcular f(x). Se excluyen los que anulan un denominador o hacen negativo un radicando de índice par.",
           doubt: ["¿Y con logaritmos?", "Lo de dentro del logaritmo tiene que ser positivo."],
@@ -121,7 +119,7 @@ export function F67Dominio() {
           draw: (beat) => <Graph label="Gráfica de 1/(x² − 4)" fns={[{ f: safe((x) => 1 / (x * x - 4)) }]}>{(plot) => beat >= 1 && [-2, 2].map((v) => <line key={v} x1={plot.x(v)} x2={plot.x(v)} y1={plot.top} y2={plot.bottom} stroke={C.secant} strokeDasharray="5 4" pointerEvents="none" />)}</Graph>,
         },
         {
-          eyebrow: "Explicar · raíces",
+          eyebrow: "Explicar; raíces",
           title: "Dominio de una raíz",
           say: "Con raíz de índice par, el radicando tiene que ser mayor o igual que 0: se resuelve una inecuación.",
           doubt: ["¿Y la raíz cúbica?", "Existe para cualquier número: su dominio es ℝ."],
@@ -163,7 +161,7 @@ export function F68Simetrias() {
       check={(s) => checkImpar(s.left)}
       theory={[
         {
-          eyebrow: "Explicar · recorrido",
+          eyebrow: "Explicar; recorrido",
           title: "El recorrido",
           say: "El recorrido son los valores de y que alcanza la función: se leen en el eje vertical.",
           doubt: ["¿Cómo lo calculo?", "A menudo, dibujando la gráfica y mirando qué alturas toca."],
@@ -171,7 +169,7 @@ export function F68Simetrias() {
           draw: () => <Graph label="Gráfica de x² − 2" fns={[{ f: (x) => x * x - 2 }]} />,
         },
         {
-          eyebrow: "Explicar · simetrías",
+          eyebrow: "Explicar; simetrías",
           title: "Funciones pares e impares",
           say: "Par: f(−x) = f(x), simétrica respecto al eje Y. Impar: f(−x) = −f(x), simétrica respecto al origen.",
           doubt: ["¿Tiene que ser una de las dos?", "No: la mayoría no es ni par ni impar."],
@@ -179,7 +177,7 @@ export function F68Simetrias() {
           draw: (beat) => <Graph label="Función par e impar" fns={[{ f: [(x: number) => x * x - 2, (x: number) => (x * x * x) / 4, (x: number) => x * x + x - 2][Math.min(beat, 2)]! }]} />,
         },
         {
-          eyebrow: "Explicar · periodicidad",
+          eyebrow: "Explicar; periodicidad",
           title: "Funciones periódicas",
           say: "Una función es periódica de periodo T si se repite cada T unidades: f(x + T) = f(x).",
           doubt: ["¿Un ejemplo?", "sen x, con periodo 2π."],
@@ -246,7 +244,7 @@ export function F69Signo() {
       check={(s) => checkSigno(s.roots, s.signs)}
       theory={[
         {
-          eyebrow: "Explicar · cortes",
+          eyebrow: "Explicar; cortes",
           title: "Dónde corta a los ejes",
           say: "Corte con el eje Y: el punto (0, f(0)). Cortes con el eje X: las soluciones de f(x) = 0.",
           doubt: ["¿Cuántos cortes con el eje Y?", "Como mucho uno: si hubiera dos, x = 0 tendría dos imágenes."],
@@ -263,7 +261,7 @@ export function F69Signo() {
           ),
         },
         {
-          eyebrow: "Explicar · signo",
+          eyebrow: "Explicar; signo",
           title: "El signo entre cortes",
           say: "Entre dos cortes consecutivos con el eje X (y si la función es continua), el signo no cambia: basta probar un punto de cada tramo.",
           doubt: ["¿Y si toca sin cruzar?", "En una raíz doble la gráfica rebota: el signo no cambia."],
@@ -271,7 +269,7 @@ export function F69Signo() {
           draw: () => <Graph label="Signo por tramos" y0={-7} y1={5} fns={[{ f: (x) => (x - 1) * (x + 4) }]} />,
         },
         {
-          eyebrow: "Explicar · tabla",
+          eyebrow: "Explicar; tabla",
           title: "La tabla de signos",
           say: "Con los factores se hace una tabla: el signo del producto es el producto de los signos.",
           doubt: ["¿Para qué sirve?", "Para resolver inecuaciones y para dibujar la gráfica sin calcular muchos puntos."],
@@ -339,7 +337,7 @@ export function F70Racionales() {
       check={(s) => checkAsintotas(s.h, s.v)}
       theory={[
         {
-          eyebrow: "Explicar · hipérbola",
+          eyebrow: "Explicar; hipérbola",
           title: "y = k/x",
           say: "La función y = k/x es una hipérbola con asíntotas en los ejes. Si k > 0, sus ramas están en el primer y el tercer cuadrante.",
           doubt: ["¿Por qué no corta los ejes?", "x = 0 no está en el dominio, y k/x nunca vale 0."],
@@ -347,7 +345,7 @@ export function F70Racionales() {
           draw: (beat) => <Graph label="Gráfica de k/x" fns={[{ f: safe((x) => (beat >= 2 ? -2 : 2) / x) }]} />,
         },
         {
-          eyebrow: "Explicar · traslación",
+          eyebrow: "Explicar; traslación",
           title: "Trasladar: y = k/(x − h) + v",
           say: "Restar h a x desplaza la gráfica h unidades en horizontal; sumar v la sube v unidades. Las asíntotas pasan a x = h e y = v.",
           doubt: ["¿Por qué x − h va a la derecha?", "Porque el denominador se anula en x = h."],
@@ -364,7 +362,7 @@ export function F70Racionales() {
           ),
         },
         {
-          eyebrow: "Explicar · reconocer",
+          eyebrow: "Explicar; reconocer",
           title: "Reconocer la hipérbola en (ax + b)/(cx + d)",
           say: "Dividiendo se escribe (ax + b)/(cx + d) como v + k/(x − h): así se leen las asíntotas.",
           doubt: ["¿Un atajo?", "Vertical: donde se anula el denominador. Horizontal: a/c."],
@@ -413,7 +411,7 @@ export function F71Raiz() {
       check={(s) => checkRaizTraslada(s.x, s.y)}
       theory={[
         {
-          eyebrow: "Explicar · índice par",
+          eyebrow: "Explicar; índice par",
           title: "Raíz de índice par",
           say: "f(x) = √x solo existe para x ≥ 0. Crece cada vez más despacio.",
           doubt: ["¿Por qué crece despacio?", "Para subir de 2 a 3 hay que pasar de x = 4 a x = 9."],
@@ -421,7 +419,7 @@ export function F71Raiz() {
           draw: () => <Graph label="Gráfica de √x" fns={[{ f: (x) => (x >= 0 ? Math.sqrt(x) : NaN) }]} />,
         },
         {
-          eyebrow: "Explicar · índice impar",
+          eyebrow: "Explicar; índice impar",
           title: "Raíz de índice impar",
           say: "∛x existe para todo x, también para los negativos: ∛(−8) = −2.",
           doubt: ["¿Es impar?", "Sí: ∛(−x) = −∛x. Simétrica respecto al origen."],
@@ -429,7 +427,7 @@ export function F71Raiz() {
           draw: () => <Graph label="Gráfica de la raíz cúbica" fns={[{ f: (x) => Math.cbrt(x) }]} />,
         },
         {
-          eyebrow: "Explicar · traslación",
+          eyebrow: "Explicar; traslación",
           title: "Dominio con traslación",
           say: "√(x − h) + k es √x desplazada h a la derecha y k hacia arriba: empieza en (h, k).",
           doubt: ["¿Y √(x + 3)?", "x + 3 = x − (−3): empieza en x = −3."],
@@ -480,7 +478,7 @@ export function F72Exponencial() {
       check={(s) => checkBase(BASES[s.i]!)}
       theory={[
         {
-          eyebrow: "Explicar · exponencial",
+          eyebrow: "Explicar; exponencial",
           title: "La función exponencial y = aˣ",
           say: "Con a > 1 crece; con 0 < a < 1 decrece. Siempre pasa por (0, 1) y es positiva.",
           doubt: ["¿Por qué a ≠ 1?", "1ˣ = 1 siempre: sería una recta horizontal."],
@@ -488,7 +486,7 @@ export function F72Exponencial() {
           draw: (beat) => <Graph label="Exponenciales" y0={-1} y1={9} fns={[{ f: (x) => 2 ** x }, ...(beat >= 1 ? [{ f: (x: number) => 0.5 ** x, color: C.secant }] : [])]} />,
         },
         {
-          eyebrow: "Explicar · logaritmo",
+          eyebrow: "Explicar; logaritmo",
           title: "La función logarítmica y = logₐ x",
           say: "logₐ x es la inversa de aˣ: su gráfica es la reflejada respecto a y = x. Pasa por (1, 0).",
           doubt: ["¿Por qué solo x > 0?", "Porque aʸ siempre es positivo."],
@@ -496,7 +494,7 @@ export function F72Exponencial() {
           draw: () => <Graph label="2ˣ y log₂ x" y0={-5} y1={5} fns={[{ f: (x) => 2 ** x, color: C.muted }, { f: (x) => (x > 0.03 ? Math.log2(x) : NaN) }, { f: (x) => x, color: C.muted, dashed: true }]} />,
         },
         {
-          eyebrow: "Explicar · resumen",
+          eyebrow: "Explicar; resumen",
           title: "Dominio y recorrido",
           say: "aˣ: dominio ℝ, recorrido (0, +∞). logₐ x: dominio (0, +∞), recorrido ℝ. Se intercambian, como en toda inversa.",
           doubt: ["¿Y con traslaciones?", "Se mueven igual que cualquier gráfica: log₂(x − 1) empieza en x = 1."],

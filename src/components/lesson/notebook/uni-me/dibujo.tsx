@@ -3,9 +3,10 @@
 import type { ReactNode } from "react";
 import { C } from "../kit";
 
+import { hsub } from "../svg-sub";
 /** Piezas de dibujo del Tema 1 (Transformadores) de Máquinas Eléctricas. */
 
-export const LEVEL = "Máquinas Eléctricas · Tema 1";
+export const LEVEL = "Máquinas Eléctricas; Tema 1";
 
 /**
  * Redondea una coordenada a centésimas: las funciones trigonométricas pueden diferir en el último
@@ -52,7 +53,7 @@ export function Arrow({ x1, y1, x2, y2, color, width = 2.4, dashed = false, labe
       {len > 2 && <polygon points={`${q(x2)},${q(y2)} ${p(0.4)} ${p(-0.4)}`} fill={color} />}
       {label && (
         <text x={q((x1 + x2) / 2 + lx)} y={q((y1 + y2) / 2 + ly)} fontSize={13} fill={color} textAnchor="middle">
-          {label}
+          {hsub(label)}
         </text>
       )}
     </g>
@@ -65,12 +66,12 @@ export function Bar({ x, y, w, value, max, color, label, text }: { x: number; y:
   return (
     <g>
       <text x={x - 8} y={y + 12} textAnchor="end" fontSize={12} fill={C.ink}>
-        {label}
+        {hsub(label)}
       </text>
       <rect x={x} y={y} width={w} height={16} rx={4} fill="#f1efe6" stroke={C.muted} strokeWidth={1} />
       <rect x={x} y={y} width={fill} height={16} rx={4} fill={color} opacity={0.75} />
       <text x={x + w + 8} y={y + 12} fontSize={12} fill={color}>
-        {text}
+        {hsub(text)}
       </text>
     </g>
   );
@@ -96,7 +97,7 @@ export function Toggle({ x, y, w, label, on, color, onPress }: { x: number; y: n
     >
       <rect x={x} y={y} width={w} height={28} rx={6} fill={on ? `${color}22` : "#fffef7"} stroke={color} strokeWidth={on ? 2 : 1.2} />
       <text x={x + w / 2} y={y + 19} textAnchor="middle" fontSize={13} fill={color}>
-        {label}
+        {hsub(label)}
       </text>
     </g>
   );

@@ -88,7 +88,7 @@ export default function N40TecnicasEcuaciones() {
           const eq: Eq = beat === 0 ? { l: { x: 1, u: 3 }, r: { x: 0, u: 8 } } : { l: { x: 1, u: 0 }, r: { x: 0, u: 5 } };
           return (
             <>
-              <PageHeading eyebrow="Explicar · x + a = b">Lo que suma pasa restando</PageHeading>
+              <PageHeading eyebrow="Explicar; x + a = b">Lo que suma pasa restando</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -115,7 +115,7 @@ export default function N40TecnicasEcuaciones() {
           const eq: Eq = beat === 0 ? { l: { x: 3, u: 0 }, r: { x: 0, u: 12 } } : { l: { x: 1, u: 0 }, r: { x: 0, u: 4 } };
           return (
             <>
-              <PageHeading eyebrow="Explicar · a · x = b">Lo que multiplica pasa dividiendo</PageHeading>
+              <PageHeading eyebrow="Explicar; a; x = b">Lo que multiplica pasa dividiendo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -142,7 +142,7 @@ export default function N40TecnicasEcuaciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · x : a = b">Lo que divide pasa multiplicando</PageHeading>
+              <PageHeading eyebrow="Explicar; x : a = b">Lo que divide pasa multiplicando</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -177,7 +177,7 @@ export default function N40TecnicasEcuaciones() {
           );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Deja la x sola</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Deja la x sola</PageHeading>
             <BalanceReto start={START} state={state} setState={setState} ops={["cube", "divide"]} answer={4} />
           </>
         );

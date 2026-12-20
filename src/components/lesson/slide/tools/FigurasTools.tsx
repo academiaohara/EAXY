@@ -280,7 +280,7 @@ export function ParalelogramoExplorador({ block }: { block: ToolBlock }) {
           {name}
         </span>
         <span className="text-base text-[color:var(--stage-ink,#fff)]">
-          Ángulos: {p.ang}° y {180 - p.ang}° · Diagonales: {cm(diag1)} cm y {cm(diag2)} cm
+          Ángulos: {p.ang}° y {180 - p.ang}°; Diagonales: {cm(diag1)} cm y {cm(diag2)} cm
         </span>
       </Readout>
       <Svg h={300} testId="tool-paralelogramo">

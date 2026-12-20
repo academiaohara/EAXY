@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -110,7 +110,7 @@ export default function E12SumaRestaDecimales() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · coma bajo coma">Sumar en columna</PageHeading>
+              <PageHeading eyebrow="Explicar; coma bajo coma">Sumar en columna</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -131,7 +131,7 @@ export default function E12SumaRestaDecimales() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · los ceros que faltan">Restar en columna</PageHeading>
+              <PageHeading eyebrow="Explicar; los ceros que faltan">Restar en columna</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -158,14 +158,12 @@ export default function E12SumaRestaDecimales() {
         const x0 = 110;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Coma bajo coma</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Coma bajo coma</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra cada sumando por su punto para colocar las comas en la misma columna.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

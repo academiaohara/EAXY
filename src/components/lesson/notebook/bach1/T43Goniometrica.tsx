@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -70,7 +70,7 @@ export default function T43Goniometrica() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cualquier ángulo">La circunferencia goniométrica</PageHeading>
+              <PageHeading eyebrow="Explicar; cualquier ángulo">La circunferencia goniométrica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -97,7 +97,7 @@ export default function T43Goniometrica() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · signos">Signos por cuadrantes</PageHeading>
+              <PageHeading eyebrow="Explicar; signos">Signos por cuadrantes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -138,7 +138,7 @@ export default function T43Goniometrica() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo">Un ángulo del tercer cuadrante</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo">Un ángulo del tercer cuadrante</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">sen 225°</p>
@@ -166,16 +166,14 @@ export default function T43Goniometrica() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">sen α = −1/2, cos α &gt; 0</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">sen α = −1/2, cos α &gt; 0</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Gira P (de 15° en 15°) hasta un ángulo con <strong>seno −1/2</strong> y <strong>coseno positivo</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

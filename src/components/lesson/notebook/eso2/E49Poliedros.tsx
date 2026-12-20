@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -198,7 +198,7 @@ function EulerFigure({ beat }: { beat: number }) {
         {step.name}
       </text>
       <text x={240} y={308} textAnchor="middle" fontSize={14} fill={C.ink}>
-        C = {c.caras} · V = {c.vertices} · A = {c.aristas}
+        C = {c.caras}; V = {c.vertices}; A = {c.aristas}
       </text>
     </svg>
   );
@@ -318,7 +318,7 @@ export default function E49Poliedros() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · caras, aristas y vértices">Poliedros, prismas y pirámides</PageHeading>
+              <PageHeading eyebrow="Explicar; caras, aristas y vértices">Poliedros, prismas y pirámides</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -367,7 +367,7 @@ export default function E49Poliedros() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sólidos platónicos">Los cinco poliedros regulares</PageHeading>
+              <PageHeading eyebrow="Explicar; sólidos platónicos">Los cinco poliedros regulares</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -411,7 +411,7 @@ export default function E49Poliedros() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · relación entre C, V y A">Fórmula de Euler</PageHeading>
+              <PageHeading eyebrow="Explicar; relación entre C, V y A">Fórmula de Euler</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>En todo poliedro convexo, caras más vértices es igual a aristas más dos:</p>
@@ -447,7 +447,7 @@ export default function E49Poliedros() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">7 caras y 12 aristas</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">7 caras y 12 aristas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -486,9 +486,7 @@ export default function E49Poliedros() {
                   </button>
                 </div>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

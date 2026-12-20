@@ -40,7 +40,7 @@ const check = () => {
 const prog = (s: string) => s.split("") as Cmd[];
 const SOLUTION_46 = prog("LAARAAARALAALAA");
 
-describe("Tecnología 1.º ESO · 07 Pensamiento computacional", () => {
+describe("Tecnología 1.º ESO; 07 Pensamiento computacional", () => {
   it("las siete lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("algoritmos-concepto")).toBe("tec1-45");
     expect(notebookTopicForLesson("secuencias-instrucciones-robot")).toBe("tec1-46");
@@ -168,5 +168,60 @@ describe("Tecnología 1.º ESO · 07 Pensamiento computacional", () => {
     press(control(/^bloque 7: /), "Enter", 2);
     expect(control("bloque 7: girar a la izquierda")).toBeTruthy();
     expect(check()).toBe("true");
+  });
+
+  it("ninguna página de reto contiene campos textbox", () => {
+    for (const [id, Lesson] of WITH_RETO) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+    }
+  });
+
+  it("las exploraciones interactivas de L45, L47 y L49 responden y actualizan su estado", () => {
+    openAt("tec1-45", 1);
+    render(<L45 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const vagueBtn = screen.getByRole("button", { name: "Comparar instrucción precisa frente a instrucción vaga" });
+    expect(vagueBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(vagueBtn);
+    expect(vagueBtn.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("vago · ? g")).toBeTruthy();
+    cleanup();
+
+    openAt("tec1-47", 1);
+    render(<L47 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const passBtn = screen.getByRole("button", { name: "Probar con notas aprobadas o suspensas" });
+    expect(passBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(passBtn);
+    expect(passBtn.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("Notas: 8 y 6 (m = 7)")).toBeTruthy();
+    cleanup();
+
+    openAt("tec1-49", 0);
+    render(<L49 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const wallBtn = screen.getByRole("button", { name: "Simular muro delante o camino libre" });
+    expect(wallBtn.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(wallBtn);
+    expect(wallBtn.getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByText("camino elegido: no → avanzar")).toBeTruthy();
+  });
+
+  it("ningún path ni polygon del Tema 07 contiene NaN ni Infinity", () => {
+    for (const [id, Lesson, pages] of LESSONS) {
+      for (let page = 0; page < pages; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of container.querySelectorAll("path, polygon")) {
+          const d = el.getAttribute("d") ?? "";
+          const points = el.getAttribute("points") ?? "";
+          expect(`${d} ${points}`).not.toMatch(/NaN|Infinity/);
+        }
+        cleanup();
+      }
+    }
   });
 });

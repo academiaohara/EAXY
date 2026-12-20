@@ -1,4 +1,5 @@
 import { findConcepts, type LessonConcept } from "@/lib/lesson/concept-glossary";
+import { slideStepBlocks } from "@/lib/lesson/slide-layout";
 import {
   isQuizStep,
   type FeedbackStatus,
@@ -143,10 +144,12 @@ function helpTopics(step: LessonStep, feedback: FeedbackStatus | null): HelpTopi
     });
   }
 
-  if (step.type === "slide" && step.blocks.length > 0) {
+  // Bloques de la diapositiva en orden de lectura, también los de una diapositiva compuesta (`regions`).
+  const slideBlocks = step.type === "slide" ? slideStepBlocks(step) : [];
+  if (slideBlocks.length > 0) {
     const resumen: string[] = [];
     const formulas: string[] = [];
-    for (const block of step.blocks) {
+    for (const block of slideBlocks) {
       if (block.kind === "definition" || block.kind === "warning") resumen.push(block.text);
       else if (block.kind === "rule") {
         if (block.text) resumen.push(block.text);

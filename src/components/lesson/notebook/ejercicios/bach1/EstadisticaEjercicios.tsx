@@ -34,6 +34,18 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "Correlación positiva fuerte",
   },
   {
+    title: "Los hermanos de la clase",
+    level: "basico",
+    lesson: 7,
+    statement: "Preguntamos a 20 alumnos cuántos hermanos tienen: 5 tienen 0; 10 tienen 1; 4 tienen 2 y 1 tiene 3. Calcula la media y la desviación típica.",
+    steps: [
+      { tex: String.raw`\bar{x} = \frac{0 \cdot 5 + 1 \cdot 10 + 2 \cdot 4 + 3 \cdot 1}{20} = \frac{21}{20} = 1{,}05`, say: "Multiplicamos cada valor por su frecuencia." },
+      { tex: String.raw`\frac{\sum f_i x_i^2}{N} = \frac{0 + 10 + 16 + 9}{20} = 1{,}75`, say: "Calculamos la media de los cuadrados." },
+      { tex: String.raw`\sigma = \sqrt{1{,}75 - 1{,}05^2} = \sqrt{0{,}6475} \approx 0{,}80`, say: "La varianza es la media de los cuadrados menos el cuadrado de la media." },
+    ],
+    answer: "Media 1,05; desviación típica de unos 0,80",
+  },
+  {
     title: "Covarianza",
     level: "medio",
     lesson: 11,
@@ -50,7 +62,7 @@ const EXERCISES: ExerciseSpec[] = [
     title: "Coeficiente de correlación",
     level: "medio",
     lesson: 11,
-    statement: <p>Con los datos anteriores, calcula el coeficiente de correlación.</p>,
+    statement: <p>Con los datos de «Covarianza» (x: 1, 2, 3, 4; y: 2, 4, 5, 7), calcula el coeficiente de correlación.</p>,
     steps: [
       { tex: String.raw`\sigma_x = \sqrt{\tfrac{30}{4} - 2{,}5^2} = \sqrt{1{,}25} \approx 1{,}118`, say: "Calculamos la desviación típica de x." },
       { tex: String.raw`\sigma_y = \sqrt{\tfrac{94}{4} - 4{,}5^2} = \sqrt{3{,}25} \approx 1{,}803`, say: "Calculamos la desviación típica de y." },
@@ -60,10 +72,36 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`r \approx 0{,}992`,
   },
   {
+    title: "El precio del pan de molde",
+    level: "medio",
+    lesson: 12,
+    statement: "Una tienda anota el precio del pan de molde (€) y las unidades vendidas: (1, 50), (2, 44), (3, 40), (4, 34), (5, 32). Halla la recta de regresión de las ventas sobre el precio y estima las ventas a 3,50 €.",
+    steps: [
+      { tex: String.raw`\bar{x} = 3 \qquad \bar{y} = 40`, say: "Calculamos las medias." },
+      { tex: String.raw`\sigma_{xy} = \frac{(-2)(10) + (-1)(4) + 0 + (1)(-6) + (2)(-8)}{5} = -9{,}2`, say: "La covarianza es la media de los productos de las desviaciones." },
+      { tex: String.raw`\sigma_x^2 = \frac{4 + 1 + 0 + 1 + 4}{5} = 2 \;\Rightarrow\; m = \frac{-9{,}2}{2} = -4{,}6`, say: "La pendiente es la covarianza entre la varianza de x." },
+      { tex: String.raw`y - 40 = -4{,}6\,(x - 3) \;\Rightarrow\; y(3{,}5) = 37{,}7`, say: "La recta pasa por el punto de las medias; sustituimos x = 3,5." },
+    ],
+    answer: "y = 40 − 4,6(x − 3); unas 38 unidades a 3,50 €",
+  },
+  {
+    title: "¿Es buena la estimación?",
+    level: "medio",
+    lesson: 11,
+    statement: "Con los datos del pan de molde, (1, 50), (2, 44), (3, 40), (4, 34), (5, 32), cuya covarianza es −9,2, calcula el coeficiente de correlación.",
+    steps: [
+      { tex: String.raw`\sigma_x = \sqrt{2} \approx 1{,}414`, say: "Desviación típica de los precios." },
+      { tex: String.raw`\sigma_y = \sqrt{\frac{100 + 16 + 0 + 36 + 64}{5}} = \sqrt{43{,}2} \approx 6{,}573`, say: "Desviación típica de las ventas." },
+      { tex: String.raw`r = \frac{-9{,}2}{1{,}414 \cdot 6{,}573} \approx -0{,}99`, say: "Dividimos la covarianza entre el producto de desviaciones." },
+    ],
+    answer: "r ≈ −0,99: correlación negativa muy fuerte",
+    answerTex: String.raw`r \approx -0{,}99`,
+  },
+  {
     title: "Recta de regresión",
     level: "reto",
     lesson: 12,
-    statement: "Con los mismos datos, halla la recta de regresión de $y$ sobre $x$.",
+    statement: "Con los datos de «Covarianza» (x: 1, 2, 3, 4; y: 2, 4, 5, 7), halla la recta de regresión de $y$ sobre $x$.",
     steps: [
       { tex: String.raw`m = \frac{\sigma_{xy}}{\sigma_x^2} = \frac{2}{1{,}25} = 1{,}6`, say: "Calculamos la pendiente: covarianza entre varianza de x." },
       { tex: String.raw`y - 4{,}5 = 1{,}6\,(x - 2{,}5)`, say: "Escribimos la recta por el punto de las medias." },
@@ -160,7 +198,17 @@ function Estimar({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, Nube, null, null, Regresion, Estimar];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  Nube,
+  null,
+  null,
+  null,
+  null,
+  null,
+  Regresion,
+  Estimar,
+];
 
 export default function EstadisticaEjercicios() {
   return <ExerciseNotebook id="e1b-estadistica" title="Estadística" level="1.º de Bachillerato" exercises={EXERCISES} figures={FIGURES} />;

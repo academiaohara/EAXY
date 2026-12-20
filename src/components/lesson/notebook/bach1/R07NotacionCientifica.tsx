@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { SCI_DIGITS, checkCientifica, sciParts, sup } from "./reales";
 
+import { hsub } from "../svg-sub";
 export { checkCientifica };
 
 type State = { p: number; checked: boolean };
@@ -85,7 +86,7 @@ export default function R07NotacionCientifica() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la forma">Números muy grandes o muy pequeños</PageHeading>
+              <PageHeading eyebrow="Explicar; la forma">Números muy grandes o muy pequeños</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Distancia de la Tierra al Sol y masa de un electrón:</p>
@@ -102,7 +103,7 @@ export default function R07NotacionCientifica() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Mantisa y exponente">
                     <text x={240} y={160} textAnchor="middle" fontSize={44} fontWeight={700} fill={C.curve} fontFamily="Georgia, serif">
-                      1,5 · 10⁸
+                      {hsub("1,5 · 10⁸")}
                     </text>
                     {beat >= 2 && (
                       <>
@@ -123,7 +124,7 @@ export default function R07NotacionCientifica() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · mover la coma">El exponente mueve la coma</PageHeading>
+              <PageHeading eyebrow="Explicar; mover la coma">El exponente mueve la coma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">345 000 000</p>
@@ -157,7 +158,7 @@ export default function R07NotacionCientifica() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · operar">Producto y cociente</PageHeading>
+              <PageHeading eyebrow="Explicar; operar">Producto y cociente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -185,7 +186,7 @@ export default function R07NotacionCientifica() {
                       potencias de 10
                     </text>
                     <text x={355} y={160} textAnchor="middle" fontSize={22} fontWeight={700} fill={C.secant} fontFamily="Georgia, serif">
-                      10⁵ · 10⁻² = 10³
+                      {hsub("10⁵ · 10⁻² = 10³")}
                     </text>
                   </svg>
                 </div>
@@ -196,16 +197,14 @@ export default function R07NotacionCientifica() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">0,00000452</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">0,00000452</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra la <strong>coma</strong> entre las cifras de 0,00000452. El exponente cambia para que el número siga siendo el mismo. Déjalo en <strong>notación científica</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

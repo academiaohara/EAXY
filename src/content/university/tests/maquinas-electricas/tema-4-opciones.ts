@@ -17,7 +17,7 @@ export const OPCIONES_TEMA_4: Record<string, OptionWhy> = {
   "t4-subexcitado": [
     "La turbina limita la activa, sea cual sea la reactiva.",
     "Subexcitado el rotor lleva poca corriente: no se calienta.",
-    "Sí hay uno: con E0 pequeña la potencia máxima baja y el ángulo se acerca a 90°.",
+    "Sí hay uno: con E_0 pequeña la potencia máxima baja y el ángulo se acerca a 90°.",
     null,
   ],
   "t4-fp-nominal": [

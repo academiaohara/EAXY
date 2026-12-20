@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { regular } from "../naturales-1eso/geo";
 import { Solid } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const TIENDA_SRC = "/lesson/notebook/cuerpos-2eso/tienda-piramidal.png";
 
 function TiendaFallback({ x, y }: { x: number; y: number }) {
@@ -141,7 +142,7 @@ export default function E51Piramides() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · elementos y Pitágoras">Altura y dos apotemas</PageHeading>
+              <PageHeading eyebrow="Explicar; elementos y Pitágoras">Altura y dos apotemas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -205,7 +206,7 @@ export default function E51Piramides() {
           const base = regular(4, 240, 160, 62);
           return (
             <>
-              <PageHeading eyebrow="Explicar · una sola base">Superficie de una pirámide regular</PageHeading>
+              <PageHeading eyebrow="Explicar; una sola base">Superficie de una pirámide regular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -285,7 +286,7 @@ export default function E51Piramides() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo desarrollado">La pirámide de Keops</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo desarrollado">La pirámide de Keops</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -333,7 +334,7 @@ export default function E51Piramides() {
 
                     {beat >= 2 && (
                       <text x={240} y={42} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.ink}>
-                        4 · (230 · 186 / 2) = 85 560 m²
+                        {hsub("4 · (230 · 186 / 2) = 85 560 m²")}
                       </text>
                     )}
                   </svg>
@@ -363,7 +364,7 @@ export default function E51Piramides() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Pirámide de 360 cm²</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Pirámide de 360 cm²</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -373,9 +374,7 @@ export default function E51Piramides() {
                 </p>
                 <Note tone="blue">Cada paso mueve 1 cm en a′ (mitad del lado) o en la altura h.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -64,8 +64,15 @@
 }
 /* Rótulos de los dibujos con la misma letra que el resto de la pizarra. */
 .pz-board .nb-graph text {
-  font-family: var(--font-caveat), "Comic Sans MS", cursive;
+  /* «Hand Greek» (notebook.css): las letras griegas en la cursiva de las fórmulas, no en Arial. */
+  font-family: "Eaxy Subindices", "Hand Greek", var(--font-caveat), "Comic Sans MS", cursive;
   font-size-adjust: 0.62;
+}
+.pz-board .nb-graph tspan:is([baseline-shift="sub"], [baseline-shift="super"], [data-script]) {
+  font-size-adjust: 0.44;
+}
+.pz-board .nb-graph tspan[data-script="sub"][data-digits] {
+  font-size-adjust: none;
 }
 .pz-statement {
   flex: none;
@@ -88,9 +95,14 @@
 }
 .nb-reader .pz-statement-toggle {
   flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  height: 1.9em;
   min-height: 0;
-  padding: 0.2em 0.6em;
-  font-size: 0.72em;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 0.8em;
   border: 1px solid #d9dcec;
   background: #fff;
   color: var(--nb-muted);
@@ -158,6 +170,18 @@
   gap: 0.15em;
 }
 /* Todo a mano (Caveat), como en una libreta: el color separa las capas. */
+/* Apartado del enunciado (a, b, c…) que empieza en este paso de la resolución. */
+.pz-part {
+  font-family: var(--font-caveat), cursive;
+  color: #b34e49;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0.5em 0 0.15em !important;
+  border-bottom: 1.5px solid #b34e4933;
+  display: inline-block;
+}
+
 .pz-lead {
   font-family: var(--font-caveat), cursive;
   color: var(--pz-ink);
@@ -165,7 +189,8 @@
   font-weight: 600;
   line-height: 1.25;
   margin: 0 !important;
-  max-width: 62ch !important;
+  /* Ocupa todo el ancho de la pizarra: no se corta antes que las cuentas. */
+  max-width: none !important;
   animation: pz-fade 0.45s ease both;
 }
 .pz-lead-n {
@@ -183,6 +208,7 @@
 /* Aclaración: un símbolo a mano al final de la frase; la explicación sale en morado al pasar por encima o pulsarlo. */
 .pz-note {
   position: relative;
+  z-index: 1;
   display: inline-block;
   margin-left: 0.3em;
   vertical-align: -0.12em;
@@ -237,6 +263,23 @@
   white-space: normal;
   animation: pz-fade 0.15s ease both;
 }
+/* Sin sitio a la derecha (la ⓘ al final de una frase larga): debajo, creciendo hacia la izquierda. */
+.pz-note[data-below] .pz-note-tip {
+  top: calc(100% + 0.35em);
+  left: auto;
+  right: 0;
+  transform: none;
+}
+/* Globo abierto por encima de todo: la cuenta de su paso y los pasos siguientes (que se animan y forman su propia
+   capa) se pintaban encima y el globo parecía transparente. */
+.pz-note[data-open] {
+  z-index: 40;
+}
+.pz-step-chunk:has(.pz-note[data-open]),
+.pz-answer-row:has(.pz-note[data-open]) {
+  position: relative;
+  z-index: 40;
+}
 .pz-note-tip[hidden] {
   display: none;
 }
@@ -253,6 +296,25 @@
   flex-wrap: wrap;
   align-items: center;
   column-gap: 0.18em;
+}
+/* Una expresión completa (I₂cc ≈ 4 831 A): no se parte; si no cabe, baja entera a la línea siguiente. */
+.pz-math-clause {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  column-gap: 0.18em;
+  margin-right: 0.35em;
+  max-width: 100%;
+}
+.pz-math-clause:last-child {
+  margin-right: 0;
+}
+/* Flecha de paso (o signo) y la expresión que la sigue: bajan juntas de línea. */
+.pz-math-group {
+  display: flex;
+  align-items: center;
+  column-gap: 0.18em;
+  min-width: 0;
 }
 .pz-math .katex-display {
   margin: 0.15em 0;
@@ -277,6 +339,17 @@
   display: inline-flex;
   align-items: baseline;
 }
+/* Raíz en la prosa (√3): la misma de las cuentas, en línea con el texto y de su tamaño y color. */
+.pz-math.pz-math-inline {
+  display: inline;
+  font-size: 0.86em;
+  color: inherit;
+  animation: none;
+  white-space: nowrap;
+}
+.pz-math-inline .katex {
+  font-size: 1em;
+}
 .pz-hand-sup,
 .pz-hand-sub {
   font-size: 0.72em;
@@ -289,6 +362,16 @@
 }
 .pz-hand-sub {
   bottom: -0.22em;
+}
+.pz-hand-sub[data-digits] {
+  font-family: "Eaxy Indices", var(--font-caveat), cursive;
+  font-size: 0.55em;
+  margin-inline: 0.12em 0.08em;
+  bottom: -0.29em;
+}
+/* Griegas dibujadas dentro de un subíndice (X_μ, X_σ): del tamaño de las letras del subíndice, no del de la línea. */
+:is(.pz-hand-sub, .pz-hand-sup) .pz-hand-char {
+  font-size: 0.78em;
 }
 :is(.pz-math .katex, .pz-hand-char) svg.pz-glyph {
   display: inline-block;
@@ -322,6 +405,35 @@
   font-family: var(--font-caveat), "Comic Sans MS", cursive !important;
   font-style: normal;
   font-size-adjust: 0.5;
+}
+/* Subíndices y exponentes: Caveat agranda mucho las mayúsculas con `font-size-adjust`, así que
+   en la letra pequeña se ajusta más bajo para que ε_A, c_B… se lean como subíndices. */
+.pz-math .katex .msupsub :is(.mord, .mbin, .mrel, .mopen, .mclose, .mpunct, .mathnormal, .mathrm, .text, .textrm, .mtight) {
+  font-size-adjust: 0.36;
+}
+/* Exponentes (`R^2`, `x^2`, `e^{-t}`…): KaTeX los pone en el hueco de su letra, más baja y estrecha que la
+   manuscrita, y el exponente acababa pegado al hombro de la mayúscula y diminuto. Se aparta un poco a la
+   derecha y hacia arriba, y las cifras se agrandan algo. En KaTeX el exponente es la fila del `msupsub` sin
+   `margin-left` (el subíndice siempre lo lleva). */
+.pz-math .katex .msupsub > .vlist-t > .vlist-r > .vlist > span[style*="margin-right"]:not([style*="margin-left"]):not(:has([data-hand-glyph="prime"])) {
+  margin-left: 0.12em;
+  transform: translateY(-0.12em);
+}
+.pz-math .katex .msupsub > .vlist-t > .vlist-r > .vlist > span[style*="margin-right"]:not([style*="margin-left"]) :is(.mord, .mbin, .mopen, .mclose, .mathrm, .mtight) {
+  font-size-adjust: 0.42;
+}
+/* Tras una letra con acento (`\hat{y}^*`), el exponente se aparta algo más para no tocar el gorro. */
+.pz-math .katex .katex-accent + .msupsub > .vlist-t > .vlist-r > .vlist > span[style*="margin-right"]:not([style*="margin-left"]) {
+  margin-left: 0.35em;
+}
+/* Prima manuscrita (`R'_2`, `X'_2`, `U'_2`…): Caveat inclina hacia la derecha las mayúsculas,
+   así que se aparta ligeramente para que no se solape con el trazo de la letra. */
+.pz-math .katex .msupsub [data-hand-glyph="prime"] {
+  margin-left: 0.3em;
+  margin-right: 0.08em;
+}
+.pz-math .katex .msupsub [data-hand-glyph="prime"] + [data-hand-glyph="prime"] {
+  margin-left: 0;
 }
 /* Signos a la altura de la raya de fracción. */
 .pz-math .katex :is(.mbin, .mrel) {
@@ -375,8 +487,8 @@
   display: block;
   position: absolute;
   left: 0;
-  top: 0.08em;
-  height: calc(100% - 0.14em);
+  top: 0;
+  height: calc(100% - 0.06em);
   fill: none;
   stroke: currentColor;
   overflow: visible;
@@ -384,11 +496,19 @@
 .pz-math .katex .sqrt svg.pz-sqrt-bar {
   display: block;
   position: absolute;
-  top: 0.08em;
+  top: 0;
   height: 0.28em;
   fill: none;
   stroke: currentColor;
   overflow: visible;
+}
+/* Raíz sobre fracción: el numerador sube con Caveat (-0.12em en .mfrac), así que el techo de la raíz sube para no cortarlo. */
+.pz-math .katex .sqrt:has(.mfrac) > .vlist-t > .vlist-r > .vlist > span > .hide-tail > svg.pz-sqrt-hook {
+  top: -0.24em;
+  height: calc(100% + 0.18em);
+}
+.pz-math .katex .sqrt:has(.mfrac) > .vlist-t > .vlist-r > .vlist > span > .hide-tail > svg.pz-sqrt-bar {
+  top: -0.24em;
 }
 .pz-math .katex .sqrt :is(svg.pz-sqrt-hook, svg.pz-sqrt-bar) path {
   fill: none;
@@ -426,6 +546,13 @@
    flecha se centra sobre la letra y sube por encima de ella, sin tocarla. */
 .pz-math .katex .katex-accent .accent-body:has(> .katex-overlay) {
   left: 0 !important;
+}
+/* \hat, \bar, \tilde…: KaTeX coloca el acento con las medidas de su letra, más baja que la manuscrita, y el «^»
+   queda pegado a la Ŷ. Se sube para dejar aire entre el acento y la letra. */
+.pz-math .katex .katex-accent .accent-body:not(:has(> .katex-overlay)) {
+  /* Y un poco a la derecha: la letra manuscrita carga el trazo hacia la derecha y, centrado por cajas, el gorro
+     caía sobre el paréntesis de `(\hat{y}^*)`. */
+  transform: translate(0.1em, -0.28em);
 }
 .pz-math .katex .katex-overlay {
   overflow: visible;
@@ -843,15 +970,66 @@ span.pz-step {
   height: 100%;
   max-height: none;
 }
-/* Esquina para cambiar el tamaño. */
-.pz-win-grip {
+/* Bordes y esquinas para cambiar el tamaño: franjas invisibles que sobresalen un poco del borde. */
+.pz-win-edge {
   position: absolute;
+  z-index: 2;
+  touch-action: none;
+}
+.pz-win-edge[data-dir="n"],
+.pz-win-edge[data-dir="s"] {
+  left: 12px;
+  right: 12px;
+  height: 10px;
+  cursor: ns-resize;
+}
+.pz-win-edge[data-dir="n"] {
+  top: -5px;
+}
+.pz-win-edge[data-dir="s"] {
+  bottom: -5px;
+}
+.pz-win-edge[data-dir="e"],
+.pz-win-edge[data-dir="w"] {
+  top: 12px;
+  bottom: 12px;
+  width: 10px;
+  cursor: ew-resize;
+}
+.pz-win-edge[data-dir="e"] {
+  right: -5px;
+}
+.pz-win-edge[data-dir="w"] {
+  left: -5px;
+}
+.pz-win-edge[data-dir="ne"],
+.pz-win-edge[data-dir="nw"],
+.pz-win-edge[data-dir="sw"] {
+  width: 16px;
+  height: 16px;
+}
+.pz-win-edge[data-dir="ne"] {
+  top: -5px;
+  right: -5px;
+  cursor: nesw-resize;
+}
+.pz-win-edge[data-dir="nw"] {
+  top: -5px;
+  left: -5px;
+  cursor: nwse-resize;
+}
+.pz-win-edge[data-dir="sw"] {
+  bottom: -5px;
+  left: -5px;
+  cursor: nesw-resize;
+}
+/* La esquina inferior derecha se ve: rayitas de «estirar». */
+.pz-win-grip {
   right: 2px;
   bottom: 2px;
   width: 14px;
   height: 14px;
   cursor: nwse-resize;
-  touch-action: none;
   background: linear-gradient(135deg, transparent 50%, #c3c8dd 50%, #c3c8dd 60%, transparent 60%, transparent 72%, #c3c8dd 72%, #c3c8dd 82%, transparent 82%);
   border-radius: 0 0 8px 0;
 }
@@ -864,4 +1042,250 @@ span.pz-step {
 .pz-math .katex svg.pz-cancel path {
   stroke: currentColor;
   stroke-width: 2.2px;
+}
+
+/* Título del ejercicio con los botones de vista a su derecha. */
+.pz-head {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2em;
+}
+.pz-head > .nb-page-heading {
+  min-width: 0;
+}
+.nb-layouts.pz-layouts {
+  position: static;
+  flex: none;
+}
+.nb-layouts.pz-layouts .nb-layout-btn {
+  width: 42px;
+  height: 38px;
+}
+
+/* Vistas de la pizarra (exercise-layout.tsx). */
+.pz-board[data-layout="solo-resolucion"] > .pz-statement {
+  display: none;
+}
+.pz-board[data-layout="solo-enunciado"] > .pz-body {
+  display: none;
+}
+.pz-board[data-layout="solo-enunciado"] > .pz-statement {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-bottom: 0;
+  font-size: 1.2em;
+}
+/* Pantalla partida: el enunciado a la izquierda, con su propia barra, y la resolución a la derecha. */
+.pz-board[data-layout="partida"] {
+  flex-direction: row;
+  gap: 1.2em;
+}
+.pz-board[data-layout="partida"] > .pz-statement {
+  flex: 0 0 38%;
+  min-height: 0;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 0.2em 1.2em 0.6em 0.2em;
+  border-bottom: 0;
+  border-right: 2px dashed #d9dcec;
+}
+.pz-board[data-layout="partida"] > .pz-statement .pz-fig {
+  flex: none;
+  width: 100%;
+}
+.pz-board[data-layout="partida"] > .pz-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Tablas de datos del enunciado (statement-table.tsx). */
+.pz-data-table {
+  border-collapse: collapse;
+  margin: 0.35em 0 0.6em;
+  font-size: 0.92em;
+  font-variant-numeric: tabular-nums;
+}
+.pz-data-table caption {
+  caption-side: top;
+  text-align: left;
+  font-size: 0.86em;
+  color: #67788a;
+  padding-bottom: 0.2em;
+}
+.pz-data-table th,
+.pz-data-table td {
+  border: 1px solid #d5dae6;
+  padding: 0.18em 0.7em;
+  text-align: center;
+}
+.pz-data-table thead th {
+  background: #eef2f9;
+  font-weight: 600;
+}
+.pz-data-table tbody th {
+  text-align: left;
+  font-weight: 600;
+  background: #f7f8fb;
+}
+
+/* Paso con tabla (table-walk.tsx): las tablas grandes, el cálculo de la casilla al lado y el controlador debajo. */
+.pz-walk {
+  margin: 0.6em 0 0.2em 0.9em;
+  animation: pz-fade 0.45s ease both;
+}
+.pz-walk-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 1.2em;
+  align-items: start;
+}
+.pz-walk-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+}
+.pz-walk-tables[data-side] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 1em;
+}
+.pz-walk-tables[data-side] > .pz-walk-table {
+  width: auto;
+  flex: 1 1 auto;
+}
+.pz-walk-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.pz-walk-table caption {
+  caption-side: top;
+  text-align: left;
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.25em;
+  font-weight: 700;
+  color: var(--pz-ink);
+  padding-bottom: 0.1em;
+}
+.pz-walk-table th,
+.pz-walk-table td {
+  border: 1px solid #c9cfdd;
+  height: 1.9em;
+  text-align: center;
+  padding: 0 0.2em;
+}
+.pz-walk-table thead th {
+  background: #e3f1f1;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--pz-ink);
+}
+.pz-walk-table tbody th {
+  width: 2.8em;
+  font-size: 0.85em;
+  font-weight: 700;
+  color: var(--pz-ink);
+  background: #f7f8fb;
+}
+.pz-walk-table td {
+  color: var(--pz-ink);
+  transition: background-color 0.25s;
+}
+.pz-walk-table [data-lead] {
+  background: #fbf6e3;
+}
+/* Lo que se calcula va a mano, en azul, como las cuentas de la pizarra. */
+.pz-walk-table td[data-written] {
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--pz-blue);
+}
+.pz-walk-table td[data-state="src"] {
+  background: #fdf0c4;
+}
+.pz-walk-table td[data-state="cur"] {
+  background: #dbe7fb;
+  outline: 2px solid var(--pz-blue);
+  outline-offset: -2px;
+}
+/* Con varias tablas (la del paso anterior encima), el cálculo va junto a la última, la que se rellena. */
+.pz-walk-main > :last-child {
+  align-self: end;
+}
+.pz-walk-calc {
+  border: 1.5px solid #d9e2f3;
+  border-radius: 12px;
+  padding: 0.6em 0.9em 0.7em;
+  background: #fbfcff;
+  animation: pz-fade 0.35s ease both;
+}
+.pz-walk-label {
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.3em;
+  font-weight: 700;
+  color: var(--pz-ink);
+  margin: 0 0 0.3em !important;
+}
+.pz-walk-sym .pz-math {
+  opacity: 0.75;
+  font-size: 0.92em;
+}
+.pz-walk-num {
+  margin-top: 0.2em;
+}
+/* Las cuentas largas (partes-período, explosión de varios padres) tienen que caber en el recuadro. */
+.pz-walk-num .pz-math {
+  font-size: 0.82em;
+}
+.pz-walk-why {
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.2em;
+  color: var(--pz-say);
+  margin: 0.4em 0 0 !important;
+  line-height: 1.25;
+}
+.pz-walk-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 0.7em;
+  padding: 0.35em 0.7em;
+  background: #f1f4fa;
+  border-radius: 10px;
+}
+.nb-reader .pz-walk-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  min-height: 0;
+  width: 2.1em;
+  height: 2.1em;
+  border-radius: 8px;
+  border: 1px solid #c9cfdd;
+  background: #fff;
+  color: var(--pz-ink);
+  cursor: pointer;
+}
+.nb-reader .pz-walk-btn svg {
+  flex: none;
+}
+.nb-reader .pz-walk-btn:hover {
+  background: #e8eef9;
+}
+.pz-walk-range {
+  flex: 1;
+  accent-color: var(--pz-blue);
+}
+.pz-walk-count {
+  font-size: 0.85em;
+  color: #67788a;
+  min-width: 7.5em;
+  text-align: right;
 }

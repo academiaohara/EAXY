@@ -59,7 +59,7 @@ export function Ds124Discreta() {
       check={(s) => checkCaras(s.v)}
       theory={[
         {
-          eyebrow: "Explicar · variable",
+          eyebrow: "Explicar; variable",
           title: "De los resultados a los números",
           say: "Una variable aleatoria asigna un número a cada resultado del experimento. Es discreta si toma valores aislados.",
           doubt: ["¿Ejemplo?", "X = número de caras al lanzar 3 monedas: toma 0, 1, 2 o 3."],
@@ -71,7 +71,7 @@ export function Ds124Discreta() {
           ),
         },
         {
-          eyebrow: "Explicar · distribución",
+          eyebrow: "Explicar; distribución",
           title: "Distribución de probabilidad",
           say: "La distribución da P(X = xᵢ) para cada valor. Las probabilidades son ≥ 0 y suman 1.",
           doubt: ["¿P(X ≥ 2)?", "3/8 + 1/8 = 1/2."],
@@ -83,7 +83,7 @@ export function Ds124Discreta() {
           ),
         },
         {
-          eyebrow: "Explicar · completar",
+          eyebrow: "Explicar; completar",
           title: "Completar una distribución",
           say: "Si falta una probabilidad, se obtiene restando de 1 las demás.",
           doubt: ["¿0,2; 0,5; p?", "p = 1 − 0,7 = 0,3."],
@@ -129,7 +129,7 @@ export function Ds125Media() {
       check={(s) => checkJusto(s.i)}
       theory={[
         {
-          eyebrow: "Explicar · media",
+          eyebrow: "Explicar; media",
           title: "La media o esperanza",
           say: "La media μ = Σ xᵢ pᵢ es el valor medio a la larga: el punto de equilibrio de las barras.",
           doubt: ["¿Con 3 monedas?", "μ = 0 · 1/8 + 1 · 3/8 + 2 · 3/8 + 3 · 1/8 = 1,5."],
@@ -142,7 +142,7 @@ export function Ds125Media() {
           ),
         },
         {
-          eyebrow: "Explicar · varianza",
+          eyebrow: "Explicar; varianza",
           title: "Varianza y desviación",
           say: "La varianza mide la dispersión: σ² = Σ xᵢ² pᵢ − μ². La desviación típica es σ = √σ².",
           doubt: ["¿2 monedas?", "σ² = 0,5 + 1 − 1 = 0,5."],
@@ -154,7 +154,7 @@ export function Ds125Media() {
           ),
         },
         {
-          eyebrow: "Explicar · juego justo",
+          eyebrow: "Explicar; juego justo",
           title: "Juegos justos",
           say: "Un juego es justo si la ganancia media del jugador es 0: lo que paga por jugar es igual al premio esperado.",
           doubt: ["¿2 € por cara con 3 monedas?", "Premio medio: 2 · 1,5 = 3 €."],
@@ -221,7 +221,7 @@ export function Ds126Binomial() {
       check={(s) => checkForma(s.n, s.p)}
       theory={[
         {
-          eyebrow: "Explicar · binomial",
+          eyebrow: "Explicar; binomial",
           title: "Éxitos en n pruebas",
           say: "Si se repite n veces una prueba independiente con probabilidad de éxito p, el número de éxitos X sigue una binomial B(n, p).",
           doubt: ["¿Requisitos?", "Dos resultados, n fijo, p constante e independencia."],
@@ -233,7 +233,7 @@ export function Ds126Binomial() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Una probabilidad",
           say: "Si X ~ B(6; 0,3), P(X = 2) = C(6, 2) · 0,3² · 0,7⁴ ≈ 0,3241.",
           doubt: ["¿P(X = 0)?", "0,7⁶ ≈ 0,1176."],
@@ -245,7 +245,7 @@ export function Ds126Binomial() {
           ),
         },
         {
-          eyebrow: "Explicar · forma",
+          eyebrow: "Explicar; forma",
           title: "Cómo cambia la forma",
           say: "Con p = 0,5 la binomial es simétrica; con p pequeño se acumula a la izquierda, con p grande a la derecha.",
           doubt: ["¿Y al crecer n?", "Se ensancha y se parece cada vez más a una campana."],
@@ -293,7 +293,7 @@ export function Ds127Parametros() {
       check={(s) => checkParametros(s.n, s.p)}
       theory={[
         {
-          eyebrow: "Explicar · fórmulas",
+          eyebrow: "Explicar; fórmulas",
           title: "Fórmulas directas",
           say: "En una binomial no hace falta sumar: μ = np, σ² = np(1 − p) y σ = √(np(1 − p)).",
           doubt: ["¿B(50; 0,1)?", "μ = 5, σ² = 4,5, σ ≈ 2,12."],
@@ -305,7 +305,7 @@ export function Ds127Parametros() {
           ),
         },
         {
-          eyebrow: "Explicar · significado",
+          eyebrow: "Explicar; significado",
           title: "Qué significan",
           say: "μ = np es el número de éxitos que se espera. σ dice cuánto suelen alejarse los resultados de μ.",
           doubt: ["¿Cuándo es máxima la varianza?", "Con p = 0,5: p(1 − p) vale como mucho 1/4."],
@@ -317,7 +317,7 @@ export function Ds127Parametros() {
           ),
         },
         {
-          eyebrow: "Explicar · al revés",
+          eyebrow: "Explicar; al revés",
           title: "De los parámetros a n y p",
           say: "Si se conocen μ y σ², se despeja: 1 − p = σ²/μ, y luego n = μ/p.",
           doubt: ["¿μ = 5, σ² = 4,5?", "1 − p = 0,9, p = 0,1 y n = 50."],
@@ -370,7 +370,7 @@ export function Ds128Chebychev() {
       check={(s) => checkChebychev(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · cota",
+          eyebrow: "Explicar; cota",
           title: "Una cota para cualquier distribución",
           say: "Sea cual sea la distribución, la probabilidad de quedar a menos de k desviaciones de la media es al menos 1 − 1/k².",
           doubt: ["¿Para qué sirve?", "Para acotar probabilidades sin conocer la distribución, solo μ y σ."],
@@ -378,7 +378,7 @@ export function Ds128Chebychev() {
           draw: () => <Band k={2} ink={C.secant} />,
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Con k = 2",
           say: "Con μ = 50 y σ = 5, P(40 < X < 60) ≥ 1 − 1/4 = 0,75.",
           doubt: ["¿Y si la distribución es normal?", "La probabilidad real es mayor (≈ 0,95): Chebychev es una cota, no el valor."],
@@ -386,7 +386,7 @@ export function Ds128Chebychev() {
           draw: () => <Band k={2} ink={C.secant} />,
         },
         {
-          eyebrow: "Explicar · fuera",
+          eyebrow: "Explicar; fuera",
           title: "Lo que queda fuera",
           say: "Por el contrario, P(|X − μ| ≥ kσ) ≤ 1/k²: lejos de la media hay poca probabilidad.",
           doubt: ["¿k = 1?", "La cota da 0: no informa nada."],
@@ -448,7 +448,7 @@ export function Ds129Densidad() {
       check={(s) => checkDensidadCola(s.a)}
       theory={[
         {
-          eyebrow: "Explicar · área",
+          eyebrow: "Explicar; área",
           title: "El área es la probabilidad",
           say: "Una variable continua se describe con una función de densidad f ≥ 0 con área total 1. La probabilidad de un intervalo es el área bajo f en él.",
           doubt: ["¿f(x) = x/50 en [0, 10]?", "Es un triángulo de base 10 y altura 0,2: área 1."],
@@ -456,7 +456,7 @@ export function Ds129Densidad() {
           draw: () => <DensityPlot a={10} ink={C.secant} />,
         },
         {
-          eyebrow: "Explicar · intervalo",
+          eyebrow: "Explicar; intervalo",
           title: "Un intervalo",
           say: "P(5 ≤ X ≤ 10) es el área del trapecio bajo f entre 5 y 10: 1 − 0,25 = 0,75.",
           doubt: ["¿Por qué 0,25?", "El triángulo hasta 5 tiene área 5 · 0,1 / 2 = 0,25."],
@@ -464,7 +464,7 @@ export function Ds129Densidad() {
           draw: () => <DensityPlot a={5} ink={C.secant} />,
         },
         {
-          eyebrow: "Explicar · un punto",
+          eyebrow: "Explicar; un punto",
           title: "Un punto suelto",
           say: "En una variable continua P(X = a) = 0: un punto no tiene área. Por eso da igual < que ≤.",
           doubt: ["¿Entonces nunca sale 5?", "Sale, pero la probabilidad se mide en intervalos."],

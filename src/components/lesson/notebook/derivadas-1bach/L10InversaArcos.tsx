@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve, Tag } from "../kit";
 import { checkTangent, es, Feedback, num, TangentBuilder } from "./shared";
 
+import { hsub } from "../svg-sub";
 const exp = Math.exp;
 const ln = (x: number) => (x <= 0 ? NaN : Math.log(x));
 const sqrt = (x: number) => (x < 0 ? NaN : Math.sqrt(x));
@@ -102,7 +103,7 @@ export default function L10InversaArcos() {
             b = exp(a);
           return (
             <>
-              <PageHeading eyebrow="Explicar · reflejar una gráfica">
+              <PageHeading eyebrow="Explicar; reflejar una gráfica">
                 La tangente de la inversa
               </PageHeading>
               <div className="nb-columns">
@@ -159,7 +160,7 @@ export default function L10InversaArcos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Fórmula · y dos usos">La derivada de la inversa</PageHeading>
+              <PageHeading eyebrow="Fórmula; y dos usos">La derivada de la inversa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -188,7 +189,7 @@ export default function L10InversaArcos() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Reglas · funciones arco">Arco seno, arco coseno y arco tangente</PageHeading>
+              <PageHeading eyebrow="Reglas; funciones arco">Arco seno, arco coseno y arco tangente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -210,7 +211,7 @@ export default function L10InversaArcos() {
                         <Curve plot={plot} f={Math.atan} />
                         {beat >= 2 && <Curve plot={plot} f={(x) => 1 / (1 + x * x)} color={C.derivative} width={2.5} />}
                         <text x={plot.left + 8} y={plot.top + 16} fill={C.curve} fontSize={14}>arctan x</text>
-                        {beat >= 2 && <text x={plot.left + 8} y={plot.top + 34} fill={C.derivative} fontSize={14}>1/(1 + x²)</text>}
+                        {beat >= 2 && <text x={plot.left + 8} y={plot.top + 34} fill={C.derivative} fontSize={14}>{hsub("1/(1 + x²)")}</text>}
                       </>
                     )}
                   </CartesianPlane>
@@ -220,7 +221,7 @@ export default function L10InversaArcos() {
           );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               La tangente a √x en (4, 2)
             </PageHeading>
             <div className="nb-columns">
@@ -234,9 +235,7 @@ export default function L10InversaArcos() {
                   entre 4, es la pendiente. Se mueve de 0,05 en 0,05.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

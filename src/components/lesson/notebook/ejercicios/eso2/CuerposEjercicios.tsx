@@ -34,6 +34,19 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "El área es 41,52 cm²",
   },
   {
+    title: "Esqueletos de alambre",
+    level: "basico",
+    lesson: 5,
+    statement: "Queremos hacer con alambre el esqueleto de los cinco poliedros regulares, con aristas de 1 dm. ¿Cuánto alambre necesita cada uno?",
+    steps: [
+      { tex: String.raw`\text{aristas} = \frac{\text{caras} \cdot \text{lados de cada cara}}{2}`, say: "Contamos los lados de todas las caras; cada arista es lado de dos caras, así que dividimos entre 2." },
+      { tex: String.raw`\text{tetraedro: } \frac{4 \cdot 3}{2} = 6 \qquad \text{cubo: } \frac{6 \cdot 4}{2} = 12`, say: "Tetraedro: 4 triángulos. Cubo: 6 cuadrados." },
+      { tex: String.raw`\text{octaedro: } \frac{8 \cdot 3}{2} = 12 \qquad \text{dodecaedro: } \frac{12 \cdot 5}{2} = 30`, say: "Octaedro: 8 triángulos. Dodecaedro: 12 pentágonos." },
+      { tex: String.raw`\text{icosaedro: } \frac{20 \cdot 3}{2} = 30`, say: "Icosaedro: 20 triángulos. Cada arista mide 1 dm, así que los decímetros de alambre son las aristas." },
+    ],
+    answer: "6, 12, 12, 30 y 30 dm de alambre",
+  },
+  {
     title: "Área de un ortoedro",
     level: "medio",
     lesson: 6,
@@ -63,6 +76,38 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "El área total es 96 cm²",
   },
   {
+    title: "Forrar el cajón",
+    level: "medio",
+    lesson: 6,
+    statement: (
+      <p>
+        Queremos forrar un cajón de 0,6 m × 0,5 m × 0,4 m con chapa metálica a 18 €/m². Además, cubrimos todas las aristas
+        con un listón de madera a 23 € el metro. ¿Cuánto cuesta la chapa? ¿Y el listón?
+      </p>
+    ),
+    steps: [
+      { tex: String.raw`0{,}6 \cdot 0{,}5 + 0{,}6 \cdot 0{,}4 + 0{,}5 \cdot 0{,}4 = 0{,}3 + 0{,}24 + 0{,}2 = 0{,}74`, say: "Calculamos las tres caras distintas del ortoedro." },
+      { tex: String.raw`A = 2 \cdot 0{,}74 = 1{,}48 \text{ m}^2`, say: "Cada cara está repetida dos veces." },
+      { tex: String.raw`1{,}48 \cdot 18 = 26{,}64`, say: "Multiplicamos por el precio del metro cuadrado." },
+      { tex: String.raw`4 \cdot (0{,}6 + 0{,}5 + 0{,}4) = 6 \text{ m} \qquad 6 \cdot 23 = 138`, say: "Hay 4 aristas de cada medida. Multiplicamos los metros por el precio." },
+    ],
+    answer: "Chapa: 26,64 €; listón: 138 €",
+  },
+  {
+    title: "Prisma de base rombo",
+    level: "medio",
+    lesson: 6,
+    statement: "Un prisma recto mide 15 cm de altura y sus bases son rombos de diagonales 16 cm y 12 cm. Calcula su área total.",
+    steps: [
+      { tex: String.raw`l^2 = 8^2 + 6^2 = 100 \;\Rightarrow\; l = 10 \text{ cm}`, say: "Calculamos el lado del rombo con Pitágoras, usando las medias diagonales." },
+      { tex: String.raw`A_B = \frac{16 \cdot 12}{2} = 96 \text{ cm}^2`, say: "Calculamos el área de cada base: diagonal por diagonal entre 2." },
+      { tex: String.raw`A_L = 4 \cdot 10 \cdot 15 = 600 \text{ cm}^2`, say: "Las caras laterales son 4 rectángulos de 10 por 15." },
+      { tex: String.raw`A_T = 600 + 2 \cdot 96 = 792 \text{ cm}^2`, say: "Sumamos las caras laterales y las dos bases." },
+    ],
+    answer: "El área total es 792 cm²",
+    answerTex: String.raw`A_T = 792 \text{ cm}^2`,
+  },
+  {
     title: "Área de un cilindro",
     level: "reto",
     lesson: 8,
@@ -90,6 +135,34 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "El área total es 24π cm², unos 75,40 cm²",
     answerTex: String.raw`A_T = 24\pi \approx 75{,}40\ \text{cm}^2`,
+  },
+  {
+    title: "El tetraedro regular",
+    level: "reto",
+    lesson: 7,
+    statement: "Halla el área de un tetraedro regular de 10 cm de arista.",
+    steps: [
+      { say: "El tetraedro regular tiene 4 caras, todas triángulos equiláteros de 10 cm de lado." },
+      { tex: String.raw`h^2 = 10^2 - 5^2 = 75 \;\Rightarrow\; h \approx 8{,}66 \text{ cm}`, say: "Calculamos la altura de un triángulo: Pitágoras con el lado y medio lado." },
+      { tex: String.raw`A_{\text{cara}} = \frac{10 \cdot 8{,}66}{2} = 43{,}3 \text{ cm}^2`, say: "Calculamos el área de una cara." },
+      { tex: String.raw`A = 4 \cdot 43{,}3 = 173{,}2 \text{ cm}^2`, say: "Multiplicamos por las 4 caras." },
+    ],
+    answer: "Unos 173,2 cm²",
+    answerTex: String.raw`A \approx 173{,}2 \text{ cm}^2`,
+  },
+  {
+    title: "El casquete esférico",
+    level: "reto",
+    lesson: 10,
+    statement: "En una esfera de 10 dm de diámetro cortamos un casquete de 2 dm de altura. ¿Cuál es su superficie? ¿Y la de una zona esférica de 4 dm de altura?",
+    steps: [
+      { tex: String.raw`R = 10 : 2 = 5 \text{ dm}`, say: "Calculamos el radio: la mitad del diámetro." },
+      { tex: String.raw`A = 2\pi R\,h`, say: "La superficie de un casquete o de una zona es la de un cilindro de su misma altura que envuelve la esfera." },
+      { tex: String.raw`A_{\text{casquete}} = 2\pi \cdot 5 \cdot 2 = 20\pi \approx 62{,}83 \text{ dm}^2`, say: "Sustituimos h = 2 para el casquete." },
+      { tex: String.raw`A_{\text{zona}} = 2\pi \cdot 5 \cdot 4 = 40\pi \approx 125{,}66 \text{ dm}^2`, say: "Sustituimos h = 4 para la zona." },
+    ],
+    answer: "Casquete: unos 62,83 dm²; zona: unos 125,66 dm²",
+    answerTex: String.raw`20\pi \approx 62{,}83 \text{ dm}^2 \qquad 40\pi \approx 125{,}66 \text{ dm}^2`,
   },
 ];
 
@@ -239,7 +312,7 @@ function Cilindro({ beat }: { beat: number }) {
         <rect x={x0 + 120} y={y0} width={W} height={h} fill={`${C.curve}33`} stroke={C.curve} strokeWidth={2} />
         <circle cx={x0 + 170 + W} cy={y0 + 35} r={r} fill={`${C.tangent}33`} stroke={C.tangent} strokeWidth={2} />
         <circle cx={x0 + 170 + W} cy={y0 + h - 35} r={r} fill={`${C.tangent}33`} stroke={C.tangent} strokeWidth={2} />
-        <g aria-label="2π · 3">
+        <g aria-label="2π; 3">
           <text x={x0 + 120 + W / 2 - 14} y={y0 + h + 24} textAnchor="end" fontSize={16} fill={C.curve}>
             2
           </text>
@@ -283,7 +356,19 @@ function Cono({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Cubo, Hexagono, Caja, Piramide, Cilindro, Cono];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Cubo,
+  Hexagono,
+  null,
+  Caja,
+  Piramide,
+  null,
+  null,
+  Cilindro,
+  Cono,
+  null,
+  null,
+];
 
 export default function CuerposEjercicios() {
   return (

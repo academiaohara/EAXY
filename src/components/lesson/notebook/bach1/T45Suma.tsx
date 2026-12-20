@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -79,7 +79,7 @@ export default function T45Suma() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · seno", "Explicar · coseno", "Explicar · tangente"][page]}>{["Seno de una suma", "Coseno y resta", "Tangente de la suma"][page]}</PageHeading>
+              <PageHeading eyebrow={["Explicar; seno", "Explicar; coseno", "Explicar; tangente"][page]}>{["Seno de una suma", "Coseno y resta", "Tangente de la suma"][page]}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 && (
@@ -142,16 +142,14 @@ export default function T45Suma() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">75° con ángulos notables</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">75° con ángulos notables</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Mueve el punto de <strong>α</strong> y el punto final de <strong>α + β</strong> (de 15° en 15°) para construir <strong>75°</strong> como suma de dos ángulos notables.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

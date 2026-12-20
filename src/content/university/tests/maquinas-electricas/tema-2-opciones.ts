@@ -17,12 +17,12 @@ export const OPCIONES_TEMA_2: Record<string, OptionWhy> = {
   "t2-fasorial": [
     "La rama magnetizante en paralelo es del transformador. En la síncrona el campo lo pone el rotor.",
     "La corriente del inducido sale hacia la red pasando por la reactancia síncrona: va en serie, no en paralelo.",
-    "La resistencia del inducido es pequeña y muchas veces se desprecia. Faltan lo que manda: E0 y la reactancia síncrona.",
+    "La resistencia del inducido es pequeña y muchas veces se desprecia. Faltan lo que manda: E_0 y la reactancia síncrona.",
     null,
   ],
   "t2-cede-q": [
     null,
-    "No basta con comparar E0 y U: lo que cuenta es E0 · cos δ. Y si es menor que U, la máquina absorbe reactiva.",
+    "No basta con comparar E_0 y U: lo que cuenta es E_0 · cos δ. Y si es menor que U, la máquina absorbe reactiva.",
     "Pasar de 90° es perder el sincronismo. No tiene que ver con ceder reactiva.",
     "Subexcitado, el generador absorbe reactiva de la red.",
   ],
@@ -30,7 +30,7 @@ export const OPCIONES_TEMA_2: Record<string, OptionWhy> = {
     "La activa la da la turbina. Si no se toca la turbina, la activa no cambia.",
     "La frecuencia la impone la red de potencia infinita: el generador no la puede mover.",
     null,
-    "Al revés: con más excitación sube E0 y se cede más reactiva.",
+    "Al revés: con más excitación sube E_0 y se cede más reactiva.",
   ],
   "t2-mas-p": [
     "La excitación cambia la reactiva, no la activa.",
@@ -63,13 +63,13 @@ export const OPCIONES_TEMA_2: Record<string, OptionWhy> = {
     "A 30° hay mucho margen: la potencia sigue subiendo con el ángulo hasta 90°.",
   ],
   "t2-motor": [
-    "E0 por delante de U es funcionar como generador: la máquina entrega potencia.",
+    "E_0 por delante de U es funcionar como generador: la máquina entrega potencia.",
     "Con el ángulo en 0 la máquina no da ni toma potencia activa: está en vacío.",
     null,
-    "E0 la da la excitación del rotor: no se anula por funcionar como motor.",
+    "E_0 la da la excitación del rotor: no se anula por funcionar como motor.",
   ],
   "t2-subexcitar": [
-    "Al revés: baja E0 y con ella la potencia máxima, así que el margen se estrecha.",
+    "Al revés: baja E_0 y con ella la potencia máxima, así que el margen se estrecha.",
     "Subexcitado, el generador absorbe reactiva de la red.",
     "Cambian la reactiva y la potencia máxima, aunque la activa siga igual.",
     null,
@@ -110,9 +110,15 @@ export const OPCIONES_TEMA_2: Record<string, OptionWhy> = {
     "La excitación va por su propio devanado del rotor. El amortiguador no la lleva.",
     "La reactiva va por el inducido, en el estátor.",
   ],
+  "t2-amortiguador-cuando": [
+    "En régimen permanente equilibrado el campo gira con el rotor: en la jaula no se induce nada.",
+    null,
+    "La excitación cambia el flujo, no su velocidad: sobreexcitada, el campo sigue girando con el rotor.",
+    "En vacío y en sincronismo el campo también gira con el rotor: la jaula no trabaja.",
+  ],
   "t2-cortocircuito": [
     "La resistencia del inducido es pequeña. Lo que limita la corriente es la reactancia síncrona.",
-    "Se ensaya a la velocidad nominal. Además, la corriente de corto casi no depende de la velocidad: E0 y la reactancia crecen a la par.",
+    "Se ensaya a la velocidad nominal. Además, la corriente de corto casi no depende de la velocidad: E_0 y la reactancia crecen a la par.",
     "La excitación es continua.",
     null,
   ],
@@ -121,6 +127,12 @@ export const OPCIONES_TEMA_2: Record<string, OptionWhy> = {
     "La curva de potencia y ángulo es del funcionamiento en red. No sale de los ensayos que usa Potier.",
     "Las curvas en V relacionan la corriente del inducido con la excitación, a potencia fija. No son el triángulo de Potier.",
     null,
+  ],
+  "t2-potier-obtiene": [
+    "La síncrona no saturada sale de la curva de vacío y la de cortocircuito, en su zona recta.",
+    null,
+    "El ángulo de carga depende del punto de trabajo, no de un ensayo con carga inductiva pura.",
+    "Las pérdidas en el hierro se miden en vacío, con potencia, no salen de estas curvas.",
   ],
   "t2-tamano": [
     "Tiene más polos, pero es más grande: necesita más par para la misma potencia.",

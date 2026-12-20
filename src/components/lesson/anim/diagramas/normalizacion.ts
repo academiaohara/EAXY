@@ -99,7 +99,7 @@ const normalizacion = (): Diagrama => ({
         ...caja(20, 110, 180, 110, ["Definir", "evita la", "indeterminación"], "azul"),
         ...caja(210, 110, 180, 110, ["Tipificar", "soluciones tipo,", "grandes series"], "naranja"),
         ...caja(400, 110, 180, 110, ["Simplificar", "menos productos", "y operaciones"], "verde"),
-        txt([300, 275], "Intercambiabilidad · garantía · economía", TINTA, 19),
+        txt([300, 275], "Intercambiabilidad; garantía; economía", TINTA, 19),
       ],
     },
     {

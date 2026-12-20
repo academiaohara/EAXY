@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -71,7 +71,7 @@ export default function G20Factorizacion() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · factores">Descomponer en factores</PageHeading>
+              <PageHeading eyebrow="Explicar; factores">Descomponer en factores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x³ − 6x² + 11x − 6 tiene raíces 1, 2 y 3.</p>
@@ -105,7 +105,7 @@ export default function G20Factorizacion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · raíz doble">Raíces que se repiten</PageHeading>
+              <PageHeading eyebrow="Explicar; raíz doble">Raíces que se repiten</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x³ − 3x − 2</p>
@@ -132,7 +132,7 @@ export default function G20Factorizacion() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · atajos">Factor común e identidades</PageHeading>
+              <PageHeading eyebrow="Explicar; atajos">Factor común e identidades</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -164,7 +164,7 @@ export default function G20Factorizacion() {
         const prod = (x: number) => state.roots.reduce((acc, a) => acc * (x - a), 1);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Factoriza x³ − 4x² + 5x − 2</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Factoriza x³ − 4x² + 5x − 2</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -174,9 +174,7 @@ export default function G20Factorizacion() {
                   {state.roots.length ? state.roots.map(factor).join(" · ") : "—"}
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

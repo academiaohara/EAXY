@@ -167,7 +167,7 @@ export const DUDAS_E4E_ENTEROS: ExerciseDoubts[] = [
   {
     id: "e4e-enteros-recta",
     setId: "e4e-enteros",
-    index: 2,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -223,7 +223,7 @@ export const DUDAS_E4E_ENTEROS: ExerciseDoubts[] = [
   {
     id: "e4e-enteros-simplificar",
     setId: "e4e-enteros",
-    index: 3,
+    index: 5,
     course: "4.º de ESO",
     sections: [
       {
@@ -317,7 +317,7 @@ export const DUDAS_E4E_ENTEROS: ExerciseDoubts[] = [
   {
     id: "e4e-enteros-potencias",
     setId: "e4e-enteros",
-    index: 4,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -384,7 +384,7 @@ export const DUDAS_E4E_ENTEROS: ExerciseDoubts[] = [
   {
     id: "e4e-enteros-sueldo",
     setId: "e4e-enteros",
-    index: 5,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -459,6 +459,259 @@ export const DUDAS_E4E_ENTEROS: ExerciseDoubts[] = [
               { say: "Quitamos la comida, 2/5 de 800.", tex: String.raw`800 - 320 = 480` },
             ],
             result: { say: "Quedan 480 €, como dice el enunciado." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-enteros-congelador",
+    setId: "e4e-enteros",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ent4-congelador-1a",
+            question: "¿Por qué 18 − (−15)?",
+            steps: [
+              { say: "Medimos la distancia entre dos temperaturas restando la menor a la mayor." },
+              { say: "Restamos un negativo, que es sumar: 18 + 15 = 33." },
+            ],
+            result: { say: "Baja 33 grados." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ent4-congelador-2a",
+            question: "¿Por qué dividimos entre 3?",
+            steps: [
+              { say: "Agrupamos la bajada total en trozos de 3 grados, los que baja cada 2 minutos." },
+            ],
+            result: { say: "Hay 11 trozos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ent4-congelador-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Bajamos 3 grados 11 veces desde 18: 18 − 33 = −15." },
+            ],
+            result: { say: "Llega justo a −15 °C." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-enteros-arquimedes",
+    setId: "e4e-enteros",
+    index: 3,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ent4-arquimedes-1a",
+            question: "¿Por qué negativos?",
+            steps: [
+              { say: "Tomamos el año 0 como origen: lo que va antes lo contamos hacia la izquierda." },
+            ],
+            result: { say: "212 a. C. es −212." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ent4-arquimedes-2a",
+            question: "¿Por qué no sale negativo?",
+            steps: [
+              { say: "Restamos un número más pequeño, −287, a otro mayor, −212: el resultado es positivo." },
+              { say: "Comprobamos que −212 está más a la derecha en la recta." },
+            ],
+            result: { say: "Vivió 75 años." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-enteros-pelota",
+    setId: "e4e-enteros",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ent4-pelota-1a",
+            question: "¿Por qué conservamos 2/3?",
+            steps: [
+              { say: "Quitamos al bote entero, 1, la parte que pierde, 1/3." },
+            ],
+            result: { say: "Le quedan 2/3." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ent4-pelota-2a",
+            question: "¿Por qué una potencia?",
+            steps: [
+              { say: "Aplicamos el 2/3 sobre la altura del bote anterior, no sobre la inicial: repetimos la multiplicación." },
+            ],
+            result: { say: "Tres veces seguidas es elevar al cubo." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ent4-pelota-3a",
+            question: "¿Cómo se multiplica por 2,7?",
+            steps: [
+              { say: "Dividimos 2,7 entre 27: 0,1." },
+              { say: "Multiplicamos por 8: 0,8." },
+            ],
+            result: { say: "El tercer bote llega a 80 cm." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-enteros-poste",
+    setId: "e4e-enteros",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ent4-poste-1a",
+            question: "¿Por qué restamos de 1?",
+            steps: [
+              { say: "Tomamos el poste entero como 1 y le quitamos la parte blanca." },
+            ],
+            result: { say: "Quedan 3/4." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ent4-poste-2a",
+            question: "¿Por qué un tercio?",
+            steps: [
+              { say: "Repartimos el resto: si dos tercios son azules, nos queda un tercio rojo." },
+              { say: "Calculamos un tercio de tres cuartos multiplicando." },
+            ],
+            result: { say: "El rojo es 1/4 del poste." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ent4-poste-3a",
+            question: "¿Por qué por 4?",
+            steps: [
+              { say: "Sabemos lo que mide un cuarto: multiplicamos por 4 para tener los cuatro cuartos." },
+            ],
+            result: { say: "6 m." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ent4-poste-4a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos blanco, azul y rojo: 1,5 + 3 + 1,5 = 6." },
+            ],
+            result: { say: "Coincide con el poste." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-enteros-plazos",
+    setId: "e4e-enteros",
+    index: 10,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ent4-plazos-1a",
+            question: "¿Por qué 5/7?",
+            steps: [
+              { say: "Restamos al total lo que paga al principio." },
+            ],
+            result: { say: "Le quedan 5/7 por pagar." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ent4-plazos-2a",
+            question: "¿Por qué 2/5?",
+            steps: [
+              { say: "Restamos al resto los 3/5 que paga el segundo mes: queda 2/5 de ese resto." },
+              { say: "Multiplicamos porque es una fracción de otra fracción." },
+            ],
+            result: { say: "El último pago es 2/7 del precio." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ent4-plazos-3a",
+            question: "¿Cómo se pasa de 2/7 al total?",
+            steps: [
+              { say: "Dividimos entre el numerador para tener un séptimo y multiplicamos por el denominador." },
+            ],
+            result: { say: "840 €." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ent4-plazos-4a",
+            question: "¿De dónde sale 600?",
+            steps: [
+              { say: "Restamos al precio lo del primer pago: 840 − 240 = 600." },
+            ],
+            result: { say: "Los tres pagos suman 840 €." },
           },
         ],
       },

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -234,7 +234,7 @@ export default function A73CuadParabola() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explorar · parábola básica">La función y = x² y su simetría</PageHeading>
+              <PageHeading eyebrow="Explorar; parábola básica">La función y = x² y su simetría</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -266,7 +266,7 @@ export default function A73CuadParabola() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · traslación vertical">Traslaciones verticales: y = x² + c</PageHeading>
+              <PageHeading eyebrow="Comparar; traslación vertical">Traslaciones verticales: y = x² + c</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -321,7 +321,7 @@ export default function A73CuadParabola() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · abertura, signo y paréntesis">Estirar, invertir y desplazar</PageHeading>
+              <PageHeading eyebrow="Comparar; abertura, signo y paréntesis">Estirar, invertir y desplazar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -376,7 +376,7 @@ export default function A73CuadParabola() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Reto: construye y = x² − 4
             </PageHeading>
             <div className="nb-columns">
@@ -391,9 +391,7 @@ export default function A73CuadParabola() {
                 </Note>
                 <Formula tex={texShifted(state.vx, state.vy, aPreview)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

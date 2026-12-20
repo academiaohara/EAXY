@@ -72,7 +72,7 @@ export default async function AprenderPage() {
       <header className="flex items-end justify-between gap-6">
         <div>
           <p className="text-[0.72rem] font-bold uppercase tracking-[0.2em] text-indigo-brand">
-            Mi curso · {studyLevelLabel(profile.level)}
+            Mi curso; {studyLevelLabel(profile.level)}
           </p>
           <h1 className="mt-2 font-brand text-[2.6rem] font-medium leading-tight tracking-[-0.02em] text-ink">
             {firstName ? `Hola, ${firstName}` : "¿Qué estudiamos hoy?"}

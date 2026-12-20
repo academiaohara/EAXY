@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -154,7 +154,7 @@ export default function E47PoligonosRegulares() {
           const pent = regular(5, cx, cy, 112);
           return (
             <>
-              <PageHeading eyebrow="Explicar · lados, ángulos y circunferencia">Polígono regular y ángulo central</PageHeading>
+              <PageHeading eyebrow="Explicar; lados, ángulos y circunferencia">Polígono regular y ángulo central</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -220,7 +220,7 @@ export default function E47PoligonosRegulares() {
           const nums = beat >= 2;
           return (
             <>
-              <PageHeading eyebrow="Explicar · un triángulo rectángulo dentro">Apotema, radio y Pitágoras</PageHeading>
+              <PageHeading eyebrow="Explicar; un triángulo rectángulo dentro">Apotema, radio y Pitágoras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -284,7 +284,7 @@ export default function E47PoligonosRegulares() {
           const oLabel: Pt = [r2(cx + 22 * Math.cos(gap)), r2(cy + 22 * Math.sin(gap))];
           return (
             <>
-              <PageHeading eyebrow="Explorar · cambia el número de lados">Más lados, ángulo central menor</PageHeading>
+              <PageHeading eyebrow="Explorar; cambia el número de lados">Más lados, ángulo central menor</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -353,7 +353,7 @@ export default function E47PoligonosRegulares() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ángulo central de 45° y su apotema</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ángulo central de 45° y su apotema</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -377,9 +377,7 @@ export default function E47PoligonosRegulares() {
                   </button>
                 </div>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

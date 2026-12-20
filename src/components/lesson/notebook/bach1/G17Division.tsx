@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { D17, checkDivisionPrueba, evalPoly, polyText } from "./algebra";
 
+import { hsub } from "../svg-sub";
 export { checkDivisionPrueba };
 
 type State = { c0: number; c2: number; r: number; checked: boolean };
@@ -73,7 +74,7 @@ export default function G17Division() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · algoritmo">Dividir paso a paso</PageHeading>
+              <PageHeading eyebrow="Explicar; algoritmo">Dividir paso a paso</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(2x³ − 7x² − 11x + 13) : (2x + 3)</p>
@@ -91,13 +92,13 @@ export default function G17Division() {
                       cociente
                     </text>
                     <text x={60} y={130} fontSize={28} fontWeight={700} fill={C.point} fontFamily="Georgia, serif">
-                      {["x²", "x² − 5x", "x² − 5x + 2"][beat] ?? ""}
+                      {hsub(["x²", "x² − 5x", "x² − 5x + 2"][beat] ?? "")}
                     </text>
                     <text x={60} y={200} fontSize={15} fill={C.muted}>
                       resto
                     </text>
                     <text x={60} y={240} fontSize={28} fontWeight={700} fill={C.secant} fontFamily="Georgia, serif">
-                      {["−10x² − 11x + 13", "4x + 13", "7"][beat] ?? ""}
+                      {hsub(["−10x² − 11x + 13", "4x + 13", "7"][beat] ?? "")}
                     </text>
                   </svg>
                 </div>
@@ -108,7 +109,7 @@ export default function G17Division() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · comprobar">La prueba de la división</PageHeading>
+              <PageHeading eyebrow="Explicar; comprobar">La prueba de la división</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -138,7 +139,7 @@ export default function G17Division() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuándo parar">Grado del resto</PageHeading>
+              <PageHeading eyebrow="Explicar; cuándo parar">Grado del resto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -179,7 +180,7 @@ export default function G17Division() {
         const c = (x: number) => state.c0 + m * x;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La prueba en la gráfica</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La prueba en la gráfica</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -189,9 +190,7 @@ export default function G17Division() {
                   c(x) = {polyText([m, state.c0])}
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

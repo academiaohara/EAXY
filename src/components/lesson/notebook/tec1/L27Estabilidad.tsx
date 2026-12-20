@@ -1,13 +1,24 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
-import { Arrow } from "../fq2/fuerzas";
-import { Card } from "./piezas";
+import { num } from "../fq2/movimiento";
+import { useTween } from "../tween";
+import {
+  Badge,
+  CadBackdrop,
+  ForceArrow,
+  IsoBlock,
+  q,
+  TecDefs,
+  TechRail,
+  ToggleChip,
+  TPAL,
+  useTecId,
+} from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 04 Estructuras · 4. Estabilidad y resistencia. */
 
@@ -39,21 +50,17 @@ export function checkStability(base: number, ballast: number) {
   return { ok: false, message: "No vuelca, pero se puede conseguir con menos lastre." };
 }
 
-/** Dibujo del reto: 3 px por cm, gira sobre la esquina inferior derecha de la base. */
-const K = 3;
-const PIV = { x: 300, y: 236 };
+/** Dibujo del reto: 2,8 px por cm, pivote en la esquina inferior derecha de la base. */
+const K = 2.8;
+const PIV = { x: 296, y: 222 };
 
 export default function L27Estabilidad() {
+  const svgId = useTecId();
   const [state, setState] = useNotebookState("tec1-27", INITIAL, validate);
+  const [onEdge, setOnEdge] = useState(true);
+
   const result = state.checked ? checkStability(state.base, state.ballast) : null;
   const solved = result?.ok === true;
-  const h = cgHeight(state.ballast);
-  const half = (state.base / 2) * K;
-  const t = (TILT * Math.PI) / 180;
-  const lx = -half;
-  const ly = -h * K;
-  const cg = { x: PIV.x + lx * Math.cos(t) - ly * Math.sin(t), y: PIV.y + lx * Math.sin(t) + ly * Math.cos(t) };
-  const ok = stands(state.base, state.ballast);
 
   const pages: NotebookPage[] = [
     {
@@ -82,118 +89,290 @@ export default function L27Estabilidad() {
     },
   ];
 
+  const resetAll = () => {
+    setOnEdge(true);
+    setState(INITIAL);
+  };
+
   return (
-    <Notebook lessonId="tec1-27" title="Estabilidad y resistencia" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · tres condiciones">Resistente, rígida y estable</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Resistente: soporta las cargas sin romperse.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Rígida: se deforma poco. Una balda que se dobla mucho no sirve aunque no se rompa.</p>
-                  </Reveal>
-                  <Reveal at={2} beat={beat}>
-                    <p>Estable: no vuelca. Lo es mientras la vertical de su centro de gravedad caiga dentro de la base.</p>
-                    <Note tone="blue">Base ancha y centro de gravedad bajo: más estable.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Resistente, rígida y estable">
-                    <Card x={110} y={80} w={160} h={50} label="resistente" sub="no se rompe" color={C.curve} />
-                    <Card x={110} y={160} w={160} h={50} label="rígida" sub="se deforma poco" color={C.secant} active={beat >= 1} />
-                    <Card x={110} y={240} w={160} h={50} label="estable" sub="no vuelca" color={C.tangent} active={beat >= 2} />
-                    {beat >= 2 && (
-                      <g transform="rotate(15 380 270)">
-                        <rect x={330} y={262} width={50} height={8} fill={`${C.muted}66`} stroke={C.ink} />
-                        <rect x={350} y={150} width={10} height={112} fill={`${C.secant}55`} stroke={C.ink} />
-                      </g>
-                    )}
-                    {beat >= 2 && <circle cx={370} cy={209} r={5} fill={C.derivative} />}
-                    {beat >= 2 && <line x1={370} x2={370} y1={209} y2={282} stroke={C.tangent} strokeDasharray="4 3" />}
-                    {beat >= 2 && <line x1={300} x2={460} y1={283} y2={283} stroke={C.muted} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · rigidez de una viga">El listón de canto</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Un listón de 2 × 5 cm colocado plano, con los 5 cm en horizontal, se dobla mucho con un peso en el centro.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>El mismo listón de canto, con los 5 cm en vertical, se dobla unas seis veces menos. Mismo material, distinta colocación.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Listón plano muy doblado y listón de canto casi recto">
-                    <rect x={60} y={60} width={50} height={20} fill={`${C.secant}55`} stroke={C.ink} />
-                    <text x={85} y={100} textAnchor="middle" fontSize={11} fill={C.muted}>
-                      plano
-                    </text>
-                    <path d="M150,70 Q290,150 430,70" fill="none" stroke={C.secant} strokeWidth={8} />
-                    <Arrow x1={290} y1={60} x2={290} y2={104} color={C.ink} />
-                    {beat >= 1 && <rect x={75} y={170} width={20} height={50} fill={`${C.tangent}55`} stroke={C.ink} />}
-                    {beat >= 1 && (
-                      <text x={85} y={240} textAnchor="middle" fontSize={11} fill={C.muted}>
-                        de canto
-                      </text>
-                    )}
-                    {beat >= 1 && <path d="M150,200 Q290,214 430,200" fill="none" stroke={C.tangent} strokeWidth={14} />}
-                    {beat >= 1 && <Arrow x1={290} y1={160} x2={290} y2={196} color={C.ink} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Que no vuelque</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Un expositor de 60 cm y 2 kg tiene su centro de gravedad a 40 cm. Debe aguantar inclinado 20° sin volcar, con una base de 20 cm como mucho. Usa el menor lastre posible.</p>
-                <p className="nb-caption">Arrastra los puntos de las escalas. El lastre va pegado a la base.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: base y lastre de un expositor inclinado">
-                  <line x1={100} x2={440} y1={PIV.y} y2={PIV.y} stroke={C.muted} strokeWidth={2} />
-                  <g transform={`rotate(${TILT} ${PIV.x} ${PIV.y})`}>
-                    <rect x={PIV.x - 2 * half} y={PIV.y - 2 * K} width={2 * half} height={2 * K} fill={`${C.muted}88`} stroke={C.ink} />
-                    {state.ballast > 0 && <rect x={PIV.x - half - state.ballast * 6} y={PIV.y - 2 * K - 10} width={state.ballast * 12} height={10} fill={C.ink} />}
-                    <rect x={PIV.x - half - 2 * K} y={PIV.y - 60 * K} width={4 * K} height={58 * K} fill={`${C.secant}55`} stroke={C.ink} />
-                  </g>
-                  <circle cx={cg.x} cy={cg.y} r={6} fill={C.derivative} />
-                  <line x1={cg.x} x2={cg.x} y1={cg.y} y2={PIV.y + 14} stroke={ok ? C.tangent : C.derivative} strokeWidth={2} strokeDasharray="5 4" />
-                  <circle cx={PIV.x} cy={PIV.y} r={4} fill={C.ink} />
-                  <text x={PIV.x + 10} y={PIV.y + 18} fontSize={11} fill={C.muted}>
-                    borde de la base
-                  </text>
-                  <text x={460} y={24} textAnchor="end" fontSize={13} fill={solved ? C.tangent : C.ink}>
-                    {`centro de gravedad a ${num(h, 1)} cm`}
-                  </text>
-                  <Scale x0={150} y={276} width={200} min={10} max={20} step={5} value={state.base} label="base" unit="cm" color={C.point} onChange={(v) => setState((st) => (st.base === v ? st : { ...st, base: v, checked: false }))} />
-                  <Scale x0={150} y={306} width={200} min={0} max={4} step={0.5} value={state.ballast} label="lastre" unit="kg" color={C.curve} onChange={(v) => setState((st) => (st.ballast === v ? st : { ...st, ballast: v, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-27" title="Estabilidad y resistencia" level="Tecnología; 1.º ESO" pages={pages} onReset={resetAll}>
+      {(page, beat) => (
+        <L27Body
+          svgId={svgId}
+          page={page}
+          beat={beat}
+          state={state}
+          setState={setState}
+          result={result}
+          solved={solved}
+          onEdge={onEdge}
+          setOnEdge={setOnEdge}
+        />
+      )}
     </Notebook>
+  );
+}
+
+function L27Body({
+  svgId,
+  page,
+  beat,
+  state,
+  setState,
+  result,
+  solved,
+  onEdge,
+  setOnEdge,
+}: {
+  svgId: string;
+  page: number;
+  beat: number;
+  state: State;
+  setState: (updater: State | ((prev: State) => State)) => void;
+  result: { ok: boolean; message: string } | null;
+  solved: boolean;
+  onEdge: boolean;
+  setOnEdge: (v: boolean | ((p: boolean) => boolean)) => void;
+}) {
+  const bendAnim = useTween(onEdge && beat >= 1 ? 8 : 50, `${page}-${beat}-${onEdge}`);
+
+  if (page === 0) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; tres condiciones">Resistente, rígida y estable</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Resistente: soporta todas las cargas sin romperse.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Rígida: se deforma muy poco bajo la carga.</p>
+            </Reveal>
+            <Reveal at={2} beat={beat}>
+              <p>Estable: no vuelca. Lo es mientras la vertical del centro de gravedad caiga dentro de la base.</p>
+              <Note tone="blue">Base ancha y centro de gravedad bajo dan mayor estabilidad.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tres condiciones de una estructura: resistencia, rigidez y estabilidad">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Condiciones estructurales" />
+
+              {[
+                { label: "1. Resistente", sub: "no se rompe", c: TPAL.blueprint, y: 54 },
+                { label: "2. Rígida", sub: "se deforma poco", c: TPAL.warn, y: 128 },
+                { label: "3. Estable", sub: "no vuelca", c: TPAL.ok, y: 202 },
+              ].map((item, i) => (
+                <g key={item.label} opacity={i <= beat ? 1 : 0.35} pointerEvents="none">
+                  <rect x={28} y={item.y} width={180} height={58} rx={8} fill="#ffffff" stroke={item.c} strokeWidth={1.5} />
+                  <text x={44} y={item.y + 26} fontSize={12.5} fontWeight={700} fill={item.c}>
+                    {item.label}
+                  </text>
+                  <text x={44} y={item.y + 44} fontSize={10.5} fill={TPAL.muted}>
+                    {item.sub}
+                  </text>
+                </g>
+              ))}
+
+              {/* Esquema de estabilidad */}
+              {beat >= 2 && (
+                <g pointerEvents="none">
+                  <rect x={232} y={54} width={220} height={206} rx={8} fill="#ffffff" stroke={TPAL.ok} strokeWidth={1.3} />
+                  <line x1={256} x2={428} y1={228} y2={228} stroke={TPAL.stoneStroke} strokeWidth={2} />
+                  <g transform="rotate(14 358 228)">
+                    <rect x={306} y={216} width={52} height={12} fill={`url(#${svgId}-stone)`} stroke={TPAL.ink} />
+                    <rect x={326} y={108} width={12} height={108} fill={`url(#${svgId}-wood)`} stroke={TPAL.woodStroke} />
+                  </g>
+                  <circle cx={346} cy={170} r={5.5} fill={TPAL.warn} />
+                  <line x1={346} x2={346} y1={170} y2={228} stroke={TPAL.ok} strokeWidth={1.8} strokeDasharray="4 3" />
+                  <Badge x={342} y={78} text="Vertical dentro de la base ✓" tone="ok" w={174} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const showEdge = beat >= 1 && onEdge;
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; rigidez de una viga">El listón de canto</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Un listón de 2 × 5 cm colocado plano (los 5 cm en horizontal) flecha mucho con un peso en el centro.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>El mismo listón de canto (los 5 cm en vertical) es unas seis veces más rígido: misma madera, distinta orientación.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Ensayo interactivo de rigidez entre listón plano y listón de canto">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Orientación del perfil · gira el listón" />
+
+              {/* Sección transversal */}
+              <rect x={28} y={54} width={116} height={186} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={86} y={76} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.muted}>
+                SECCIÓN (2 × 5 cm)
+              </text>
+              <rect
+                x={showEdge ? 74 : 56}
+                y={showEdge ? 112 : 136}
+                width={showEdge ? 24 : 60}
+                height={showEdge ? 60 : 24}
+                rx={2}
+                fill={`url(#${svgId}-wood)`}
+                stroke={TPAL.woodStroke}
+                strokeWidth={1.8}
+              />
+              <Badge x={86} y={214} text={showEdge ? "De canto" : "Plano"} tone={showEdge ? "ok" : "warn"} w={86} />
+
+              {/* Viga en ensayo */}
+              <rect x={158} y={54} width={296} height={186} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <polygon points="180,152 188,140 196,152" fill={TPAL.stoneStroke} />
+              <polygon points="416,152 424,140 432,152" fill={TPAL.stoneStroke} />
+              <path
+                d={`M188,136 Q306,${q(136 + bendAnim)} 424,136`}
+                fill="none"
+                stroke={showEdge ? TPAL.ok : TPAL.warn}
+                strokeWidth={showEdge ? 14 : 7}
+                strokeLinecap="round"
+              />
+              <ForceArrow x1={306} y1={76} x2={306} y2={q(124 + bendAnim * 0.45)} label="carga" color={TPAL.ink} width={2.2} />
+              <Badge x={306} y={214} text={showEdge ? "6× más rígido (apenas flecta)" : "Flecta mucho"} tone={showEdge ? "ok" : "warn"} />
+
+              {beat >= 1 && (
+                <ToggleChip
+                  x={28}
+                  y={274}
+                  w={204}
+                  label={onEdge ? "Colocar plano (2 cm canto)" : "Colocar de canto (5 cm canto)"}
+                  active={onEdge}
+                  color={TPAL.ok}
+                  onClick={() => setOnEdge((v) => !v)}
+                />
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  const h = cgHeight(state.ballast);
+  const half = (state.base / 2) * K;
+  const t = (TILT * Math.PI) / 180;
+  const lx = -half;
+  const ly = -h * K;
+  const cg = {
+    x: q(PIV.x + lx * Math.cos(t) - ly * Math.sin(t)),
+    y: q(PIV.y + lx * Math.sin(t) + ly * Math.cos(t)),
+  };
+  const ok = stands(state.base, state.ballast);
+  const baseLeftX = q(PIV.x - 2 * half * Math.cos(t));
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Que no vuelque</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Un expositor de 60 cm y 2 kg tiene su centro de gravedad a 40 cm. Debe aguantar inclinado 20° sin volcar, con una base de 20 cm como mucho. Usa el menor lastre posible.</p>
+          <p className="nb-caption">Ajusta la anchura de la base y el lastre en los rieles.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Expositor inclinado 20 grados con centro de gravedad y plomada">
+            <TecDefs id={svgId} />
+            <CadBackdrop id={svgId} title="Estabilidad · vertical del centro de gravedad" />
+
+            {/* Suelo */}
+            <line x1={74} x2={440} y1={PIV.y} y2={PIV.y} stroke={TPAL.stoneStroke} strokeWidth={2} />
+
+            {/* Zona de apoyo segura */}
+            <line x1={baseLeftX} x2={PIV.x} y1={PIV.y} y2={PIV.y} stroke={ok ? TPAL.ok : TPAL.warn} strokeWidth={4} />
+
+            {/* Expositor inclinado 20° */}
+            <g transform={`rotate(${TILT} ${PIV.x} ${PIV.y})`} pointerEvents="none">
+              <IsoBlock
+                x={q(PIV.x - 2 * half)}
+                y={q(PIV.y - 2.2 * K)}
+                w={q(2 * half)}
+                h={q(2.2 * K)}
+                dx={4}
+                dy={-3}
+                frontFill={`url(#${svgId}-steel)`}
+                topFill={TPAL.steelLight}
+                sideFill={TPAL.steelDark}
+                stroke={TPAL.ink}
+              />
+              {state.ballast > 0 && (
+                <rect
+                  x={q(PIV.x - half - state.ballast * 5.5)}
+                  y={q(PIV.y - 2.2 * K - 10)}
+                  width={q(state.ballast * 11)}
+                  height={10}
+                  rx={2}
+                  fill={TPAL.ink}
+                />
+              )}
+              <rect
+                x={q(PIV.x - half - 2 * K)}
+                y={q(PIV.y - 60 * K)}
+                width={q(4 * K)}
+                height={q(57.8 * K)}
+                rx={2}
+                fill={`url(#${svgId}-wood)`}
+                stroke={TPAL.woodStroke}
+                strokeWidth={1.3}
+              />
+            </g>
+
+            {/* Plomada desde el centro de gravedad */}
+            <line x1={cg.x} x2={cg.x} y1={cg.y} y2={PIV.y + 12} stroke={ok ? TPAL.ok : TPAL.warn} strokeWidth={2.1} strokeDasharray="5 3" />
+            <circle cx={cg.x} cy={cg.y} r={6} fill={ok ? TPAL.ok : TPAL.warn} stroke="#ffffff" strokeWidth={1.5} />
+            <circle cx={PIV.x} cy={PIV.y} r={4} fill={TPAL.ink} />
+            <text x={PIV.x + 8} y={PIV.y + 15} fontSize={9.5} fontWeight={600} fill={TPAL.muted}>
+              pivote
+            </text>
+
+            <Badge x={456} y={48} text={`CDG a ${num(h, 1)} cm · ${ok ? "Estable ✓" : "Vuelca ✕"}`} tone={solved ? "ok" : ok ? "blue" : "warn"} anchor="end" />
+
+            <TechRail
+              x0={138}
+              y={264}
+              width={220}
+              min={10}
+              max={20}
+              step={5}
+              value={state.base}
+              label="base"
+              unit="cm"
+              color={TPAL.accent}
+              onChange={(v) => setState((st) => (st.base === v ? st : { ...st, base: v, checked: false }))}
+            />
+            <TechRail
+              x0={138}
+              y={296}
+              width={220}
+              min={0}
+              max={4}
+              step={0.5}
+              value={state.ballast}
+              label="lastre"
+              unit="kg"
+              color={TPAL.blueprint}
+              onChange={(v) => setState((st) => (st.ballast === v ? st : { ...st, ballast: v, checked: false }))}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
   );
 }

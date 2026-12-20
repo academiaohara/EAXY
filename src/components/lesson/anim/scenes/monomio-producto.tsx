@@ -67,7 +67,7 @@ export function buildMonomioProducto(params: { a?: number; b?: number; c?: numbe
           <Fade show={!expanded}>
             <Txt x={400} y={Y + 20} size={64} weight={800}>
               <tspan fill={MANIM.yellow}>({left})</tspan>
-              <tspan fill={MANIM.muted}> · </tspan>
+              <tspan fill={MANIM.muted}>; </tspan>
               <tspan fill={MANIM.blue}>({right})</tspan>
             </Txt>
           </Fade>

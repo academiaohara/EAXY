@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -104,7 +104,7 @@ export default function E02Criterios() {
         if (page === 0)
           return (
             <Page
-              eyebrow="Explicar · la última cifra"
+              eyebrow="Explicar; la última cifra"
               title="Cómo acaba: 2, 5 y 10"
               left={
                 <>
@@ -127,7 +127,7 @@ export default function E02Criterios() {
         if (page === 1)
           return (
             <Page
-              eyebrow="Explicar · sumar las cifras"
+              eyebrow="Explicar; sumar las cifras"
               title="Suma de cifras: 3 y 9"
               left={
                 <>
@@ -158,7 +158,7 @@ export default function E02Criterios() {
         if (page === 2)
           return (
             <Page
-              eyebrow="Explicar · las dos últimas"
+              eyebrow="Explicar; las dos últimas"
               title="Dos últimas cifras: 4"
               left={
                 <>
@@ -176,7 +176,7 @@ export default function E02Criterios() {
         if (page === 3)
           return (
             <Page
-              eyebrow="Explicar · dos criterios a la vez"
+              eyebrow="Explicar; dos criterios a la vez"
               title="Se combinan: 6 y 12"
               left={
                 <>
@@ -207,7 +207,7 @@ export default function E02Criterios() {
         if (page === 4)
           return (
             <Page
-              eyebrow="Explicar · cifras alternas"
+              eyebrow="Explicar; cifras alternas"
               title="Entre 11"
               left={
                 <>
@@ -239,15 +239,13 @@ export default function E02Criterios() {
         const cards: { d: string; key?: "a" | "b" }[] = [{ d: "2" }, { d: String(state.a), key: "a" }, { d: "3" }, { d: String(state.b), key: "b" }];
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: 2a3b entre 6 y entre 11</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: 2a3b entre 6 y entre 11</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Gira las cifras a y b para que el número sea divisible entre 6 y entre 11.</p>
                 <p className="nb-caption">Las flechas suben o bajan cada cifra.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

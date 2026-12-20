@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -199,7 +199,7 @@ export default function E24ProporcionalidadDirecta() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · igualdad de dos razones">Razón y proporción</PageHeading>
+              <PageHeading eyebrow="Explicar; igualdad de dos razones">Razón y proporción</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -276,7 +276,7 @@ export default function E24ProporcionalidadDirecta() {
           const rows = beat >= 1 ? [1, 2, 3, 4] : [1, 2];
           return (
             <>
-              <PageHeading eyebrow="Explicar · cociente constante">Constante de proporcionalidad</PageHeading>
+              <PageHeading eyebrow="Explicar; cociente constante">Constante de proporcionalidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -344,7 +344,7 @@ export default function E24ProporcionalidadDirecta() {
           if (beat >= 2) pairs.push({ n: 4, g: 80, color: C.tangent });
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos caminos">Reducción a la unidad y regla de tres</PageHeading>
+              <PageHeading eyebrow="Explicar; dos caminos">Reducción a la unidad y regla de tres</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Tres chocolatinas pesan 60 g. ¿Cuánto pesan cuatro? En la <strong>recta doble</strong>, cada número de chocolatinas queda encima de su peso.</p>
@@ -440,16 +440,14 @@ export default function E24ProporcionalidadDirecta() {
         const markColor = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Repostaje de gasolina</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Repostaje de gasolina</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
                   Por <strong>18 litros</strong> de gasolina se pagan <strong>27 €</strong>. Arrastra las dos marcas sobre la escala de euros para indicar cuánto cuestan <strong>6 litros</strong> y <strong>30 litros</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -37,7 +37,7 @@ export function Rf85Cortes() {
       check={(s) => checkCortes(s.xs)}
       theory={[
         {
-          eyebrow: "Explicar · dominio",
+          eyebrow: "Explicar; dominio",
           title: "Dónde existe la función",
           say: "Se excluyen los valores que anulan un denominador, los que dejan negativo el radicando de una raíz par y los que no dejan positivo el argumento de un logaritmo.",
           doubt: ["¿ln(x² − 1)?", "x² − 1 > 0: x < −1 o x > 1."],
@@ -54,7 +54,7 @@ export function Rf85Cortes() {
           ),
         },
         {
-          eyebrow: "Explicar · cortes",
+          eyebrow: "Explicar; cortes",
           title: "Puntos de corte",
           say: "Con el eje Y: (0, f(0)), si 0 está en el dominio. Con el eje X: las soluciones de f(x) = 0.",
           doubt: ["¿(x − 1)/(x + 2)?", "Eje Y: (0, −1/2). Eje X: (1, 0)."],
@@ -71,7 +71,7 @@ export function Rf85Cortes() {
           ),
         },
         {
-          eyebrow: "Explicar · signo",
+          eyebrow: "Explicar; signo",
           title: "El signo por intervalos",
           say: "Los ceros y las discontinuidades parten la recta en intervalos; en cada uno, f tiene signo constante. Basta probar un valor de cada uno.",
           doubt: ["¿Por qué constante?", "Una función continua no cambia de signo sin pasar por 0 (Bolzano)."],
@@ -125,7 +125,7 @@ export function Rf86Simetrias() {
       check={(s) => checkImpar(s.p)}
       theory={[
         {
-          eyebrow: "Explicar · par",
+          eyebrow: "Explicar; par",
           title: "Funciones pares",
           say: "f es par si f(−x) = f(x): su gráfica es simétrica respecto del eje Y.",
           doubt: ["¿Ejemplos?", "x², cos x, |x|, x⁴ − 2x²."],
@@ -133,7 +133,7 @@ export function Rf86Simetrias() {
           draw: () => <Graph label="x² − 2" y0={-3} y1={6} fns={[{ f: (x) => x * x - 2 }]} />,
         },
         {
-          eyebrow: "Explicar · impar",
+          eyebrow: "Explicar; impar",
           title: "Funciones impares",
           say: "f es impar si f(−x) = −f(x): su gráfica es simétrica respecto del origen. Si es par o impar, basta estudiarla para x ≥ 0.",
           doubt: ["¿x² + x?", "Ni par ni impar: f(−x) = x² − x."],
@@ -141,7 +141,7 @@ export function Rf86Simetrias() {
           draw: () => <Graph label="x/(x² + 1)" x0={-6} x1={6} y0={-1} y1={1} fns={[{ f: (x) => x / (x * x + 1) }]} />,
         },
         {
-          eyebrow: "Explicar · periodo",
+          eyebrow: "Explicar; periodo",
           title: "Periodicidad",
           say: "f es periódica de periodo T si f(x + T) = f(x) para todo x: basta estudiarla en un intervalo de longitud T.",
           doubt: ["¿sen x?", "Periodo 2π."],
@@ -193,7 +193,7 @@ export function Rf87Asintotas() {
       check={(s) => checkOblicua2(s.y1, s.y2)}
       theory={[
         {
-          eyebrow: "Explicar · tres clases",
+          eyebrow: "Explicar; tres clases",
           title: "Verticales, horizontales y oblicuas",
           say: "Verticales: donde algún lateral es ±∞. Horizontales: lím x→±∞ f(x) = k finito. Oblicuas y = mx + n: m = lím f(x)/x y n = lím (f(x) − mx).",
           doubt: ["¿Puede haber horizontal y oblicua a la vez?", "En el mismo lado, no."],
@@ -210,7 +210,7 @@ export function Rf87Asintotas() {
           ),
         },
         {
-          eyebrow: "Explicar · racionales",
+          eyebrow: "Explicar; racionales",
           title: "En funciones racionales",
           say: "Horizontal si grado P ≤ grado Q. Oblicua si grado P = grado Q + 1: sale dividiendo. Si no, rama parabólica.",
           doubt: ["¿(x² + x + 1)/(x − 1)?", "Dividiendo: x + 2 + 3/(x − 1). Oblicua y = x + 2."],
@@ -218,7 +218,7 @@ export function Rf87Asintotas() {
           draw: () => <Graph label="x³/(x² + 1)" y0={-5} y1={5} fns={[{ f: safe((x) => x ** 3 / (x * x + 1)) }, { f: (x) => x, color: C.secant, dashed: true }]} />,
         },
         {
-          eyebrow: "Explicar · hueco",
+          eyebrow: "Explicar; hueco",
           title: "¿Asíntota o hueco?",
           say: "Si x = a anula numerador y denominador, puede ser un hueco y no una asíntota: hay que calcular el límite.",
           doubt: ["¿(x² − 1)/(x − 1) en 1?", "Límite 2: hueco, no asíntota."],
@@ -273,7 +273,7 @@ export function Rf88Extremos() {
       check={(s) => checkExtremos(s.max, s.min)}
       theory={[
         {
-          eyebrow: "Explicar · signo de f′",
+          eyebrow: "Explicar; signo de f′",
           title: "Crece o decrece",
           say: "Donde f′ > 0, f crece; donde f′ < 0, decrece. Los puntos críticos (f′ = 0) separan los intervalos.",
           doubt: ["¿2x³ − 9x² + 12x + 1?", "f′ = 6(x − 1)(x − 2): crece, decrece entre 1 y 2, crece."],
@@ -281,7 +281,7 @@ export function Rf88Extremos() {
           draw: () => <Graph label="f′ = 6x² − 18x + 12" x0={-1} x1={4} y0={-3} y1={12} fns={[{ f: d88, color: C.secant }]} />,
         },
         {
-          eyebrow: "Explicar · extremos",
+          eyebrow: "Explicar; extremos",
           title: "Máximos y mínimos relativos",
           say: "Si f′ pasa de + a −, hay un máximo relativo; de − a +, un mínimo. Si no cambia de signo, no hay extremo.",
           doubt: ["¿Valores?", "f(1) = 6 (máximo) y f(2) = 5 (mínimo)."],
@@ -298,7 +298,7 @@ export function Rf88Extremos() {
           ),
         },
         {
-          eyebrow: "Explicar · sin extremo",
+          eyebrow: "Explicar; sin extremo",
           title: "Punto crítico sin extremo",
           say: "f′(a) = 0 no basta: x³ tiene f′(0) = 0 y no tiene extremo, porque f′ = 3x² no cambia de signo.",
           doubt: ["¿Qué es entonces?", "Un punto de inflexión con tangente horizontal."],
@@ -357,7 +357,7 @@ export function Rf89Curvatura() {
       check={(s) => checkInflexiones(s.xs)}
       theory={[
         {
-          eyebrow: "Explicar · signo de f″",
+          eyebrow: "Explicar; signo de f″",
           title: "Cóncava o convexa",
           say: "Donde f″ > 0, f es convexa (∪); donde f″ < 0, cóncava (∩).",
           doubt: ["¿Cómo recordarlo?", "f″ > 0: la pendiente aumenta, la curva se abre hacia arriba."],
@@ -365,7 +365,7 @@ export function Rf89Curvatura() {
           draw: () => <Graph label="Convexa y cóncava" x0={-2} x1={2} y0={-3} y1={3} fns={[{ f: (x) => x ** 3 - x }]} />,
         },
         {
-          eyebrow: "Explicar · inflexión",
+          eyebrow: "Explicar; inflexión",
           title: "Puntos de inflexión",
           say: "Un punto de inflexión es donde cambia la curvatura: f″ se anula y cambia de signo.",
           doubt: ["¿2x³ − 9x² + 12x + 1?", "f″ = 12x − 18 = 0 en x = 3/2: inflexión en (3/2; 5,5)."],
@@ -377,7 +377,7 @@ export function Rf89Curvatura() {
           ),
         },
         {
-          eyebrow: "Explicar · cuántas",
+          eyebrow: "Explicar; cuántas",
           title: "Contar inflexiones",
           say: "x⁴ − 6x² tiene f″ = 12x² − 12, que se anula en ±1 y cambia de signo en los dos: dos inflexiones.",
           doubt: ["¿Y x⁴?", "f″ = 12x² se anula en 0 pero no cambia de signo: no hay inflexión."],
@@ -431,7 +431,7 @@ export function Rf90Esquema() {
       check={(s) => checkEsquema(s.ps)}
       theory={[
         {
-          eyebrow: "Explicar · pasos",
+          eyebrow: "Explicar; pasos",
           title: "Seis pasos ordenados",
           say: "1) Dominio. 2) Simetrías y periodo. 3) Cortes y signo. 4) Asíntotas. 5) Monotonía y extremos (f′). 6) Curvatura e inflexiones (f″). Al final, se dibuja.",
           doubt: ["¿Por qué el dominio primero?", "Dice dónde buscar asíntotas verticales y dónde tiene sentido todo lo demás."],
@@ -439,7 +439,7 @@ export function Rf90Esquema() {
           draw: () => <Graph label="x³ − 3x² + 2" x0={-2} x1={4} y0={-4} y1={4} fns={[{ f: f90 }]} />,
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un estudio completo",
           say: "f(x) = x³ − 3x² + 2: dominio ℝ, sin simetría, sin asíntotas. f′ = 3x(x − 2), f″ = 6x − 6.",
           doubt: ["¿Puntos clave?", "Máximo (0, 2), mínimo (2, −2), inflexión (1, 0)."],
@@ -451,7 +451,7 @@ export function Rf90Esquema() {
           ),
         },
         {
-          eyebrow: "Explicar · simetría",
+          eyebrow: "Explicar; simetría",
           title: "Aprovechar la simetría",
           say: "Si la función es par o impar, se estudia para x ≥ 0 y el resto se completa por simetría.",
           doubt: ["¿x⁴ − 2x²?", "Par, con mínimos en ±1: f(−1) = f(1) = −1."],

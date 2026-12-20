@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -228,7 +228,7 @@ export default function A09FraccionADecimal() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · división indicada">Una fracción es una división indicada</PageHeading>
+              <PageHeading eyebrow="Explicar; división indicada">Una fracción es una división indicada</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -296,7 +296,7 @@ export default function A09FraccionADecimal() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ciclo de restos">Por qué siempre acaba o se repite</PageHeading>
+              <PageHeading eyebrow="Explicar; ciclo de restos">Por qué siempre acaba o se repite</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -380,7 +380,7 @@ export default function A09FraccionADecimal() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · factores del denominador">¿Cuándo es exacto sin dividir?</PageHeading>
+              <PageHeading eyebrow="Explicar; factores del denominador">¿Cuándo es exacto sin dividir?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -468,7 +468,7 @@ export default function A09FraccionADecimal() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Simplifica y sitúa en la recta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Simplifica y sitúa en la recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -479,9 +479,7 @@ export default function A09FraccionADecimal() {
                 </p>
                 <Note tone="blue">Cada marca de la recta inferior avanza 0,025.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

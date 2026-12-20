@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -153,7 +153,7 @@ export default function T38Continuidad() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · trazo y cortes">Continua, salto y hueco</PageHeading>
+              <PageHeading eyebrow="Explicar; trazo y cortes">Continua, salto y hueco</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -208,7 +208,7 @@ export default function T38Continuidad() {
           const pts = [1, 2, 3, 4, 5, 6];
           return (
             <>
-              <PageHeading eyebrow="Explicar · variable discreta">Cuándo no se unen los puntos</PageHeading>
+              <PageHeading eyebrow="Explicar; variable discreta">Cuándo no se unen los puntos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -269,7 +269,7 @@ export default function T38Continuidad() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · función escalonada">Funciones a saltos y tarifas</PageHeading>
+              <PageHeading eyebrow="Explicar; función escalonada">Funciones a saltos y tarifas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -334,7 +334,7 @@ export default function T38Continuidad() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Elimina un hueco y un salto</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Elimina un hueco y un salto</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>Manipula los tres elementos de la gráfica para lograr:</p>
@@ -348,9 +348,7 @@ export default function T38Continuidad() {
                   tramo.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

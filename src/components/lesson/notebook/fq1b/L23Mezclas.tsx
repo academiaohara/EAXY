@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Rail } from "../fq2/atomo";
 import { plainRelation } from "../format";
+import { GloboHelioSketch } from "./tema6-sketches";
 
 /** Física y Química 1.º Bachillerato · 06 Gases y disoluciones · 3. Mezclas de gases y presiones parciales. */
 
@@ -36,17 +38,17 @@ export function checkMixture(n2: number, o2: number) {
 }
 
 /** Posiciones fijas de las moléculas dentro del matraz. */
-const GRID = Array.from({ length: 12 }, (_, i) => ({ x: 96 + (i % 4) * 50, y: 88 + Math.floor(i / 4) * 42 }));
+const GRID = Array.from({ length: 12 }, (_, i) => ({ x: 64 + (i % 4) * 48, y: 66 + Math.floor(i / 4) * 38 }));
 /** Orden de llenado repartido, para que pocas moléculas no se amontonen en una esquina. */
 const SPOTS = [0, 10, 5, 3, 8, 1, 11, 6, 2, 9, 4, 7].map((k) => GRID[k]);
 
 function Molecule({ x, y, color, label }: { x: number; y: number; color: string; label: string }) {
   return (
     <g>
-      <circle cx={x - 7} cy={y} r={9} fill={`${color}55`} stroke={color} />
-      <circle cx={x + 7} cy={y} r={9} fill={`${color}55`} stroke={color} />
-      <text x={x} y={y + 4} textAnchor="middle" fontSize={9} fill={C.ink}>
-        {label}
+      <circle cx={x - 7} cy={y} r={9} fill={`${color}55`} stroke={color} strokeWidth={1.4} />
+      <circle cx={x + 7} cy={y} r={9} fill={`${color}55`} stroke={color} strokeWidth={1.4} />
+      <text x={x} y={y + 4} textAnchor="middle" fontSize={9} fontWeight={700} fill={C.ink}>
+        {hsub(label)}
       </text>
     </g>
   );
@@ -59,6 +61,8 @@ export default function L23Mezclas() {
   const set = (key: "n2" | "o2") => (v: number) => setState((s) => (s[key] === v ? s : { ...s, [key]: v, checked: false }));
   const total = state.n2 + state.o2;
   const molecules = [...Array.from({ length: state.n2 }, () => "N₂"), ...Array.from({ length: state.o2 }, () => "O₂")];
+  const o2Ok = partial(state.o2) === 1;
+  const xOk = total > 0 && state.n2 * 5 === total * 3;
 
   const pages: NotebookPage[] = [
     {
@@ -88,12 +92,12 @@ export default function L23Mezclas() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-23" title="Mezclas de gases y presiones parciales" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-23" title="Mezclas de gases y presiones parciales" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · presiones que se suman">Ley de Dalton</PageHeading>
+              <PageHeading eyebrow="Explicar; presiones que se suman">Ley de Dalton</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -105,33 +109,40 @@ export default function L23Mezclas() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Las presiones parciales de dos gases se suman">
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <rect x={32} y={24} width={214} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={139} y={39} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      Presiones parciales aditivas
+                    </text>
+
                     {[
-                      { x: 40, p: 1, label: "solo A", c: C.curve },
-                      { x: 180, p: 0.5, label: "solo B", c: C.derivative },
+                      { x: 56, p: 1, label: "solo A", c: C.curve },
+                      { x: 196, p: 0.5, label: "solo B", c: C.derivative },
                     ].map((b) => (
                       <g key={b.label}>
-                        <rect x={b.x} y={220 - b.p * 120} width={80} height={b.p * 120} fill={`${b.c}55`} stroke={b.c} />
-                        <text x={b.x + 40} y={244} textAnchor="middle" fontSize={13} fill={C.ink}>
+                        <rect x={b.x} y={232 - b.p * 124} width={82} height={b.p * 124} rx={4} fill={`${b.c}55`} stroke={b.c} strokeWidth={1.6} />
+                        <text x={b.x + 41} y={256} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink}>
                           {b.label}
                         </text>
-                        <text x={b.x + 40} y={212 - b.p * 120} textAnchor="middle" fontSize={12} fill={C.muted}>
+                        <text x={b.x + 41} y={222 - b.p * 124} textAnchor="middle" fontSize={12} fontWeight={700} fill={b.c}>
                           {`${String(b.p).replace(".", ",")} atm`}
                         </text>
                       </g>
                     ))}
                     {beat >= 1 && (
                       <g>
-                        <rect x={330} y={100} width={80} height={120} fill={`${C.curve}55`} stroke={C.curve} />
-                        <rect x={330} y={40} width={80} height={60} fill={`${C.derivative}55`} stroke={C.derivative} />
-                        <text x={370} y={244} textAnchor="middle" fontSize={13} fill={C.ink}>
+                        <rect x={338} y={108} width={82} height={124} rx={4} fill={`${C.curve}55`} stroke={C.curve} strokeWidth={1.6} />
+                        <rect x={338} y={46} width={82} height={62} rx={4} fill={`${C.derivative}55`} stroke={C.derivative} strokeWidth={1.6} />
+                        <text x={379} y={256} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.ink}>
                           mezcla
                         </text>
-                        <text x={370} y={30} textAnchor="middle" fontSize={12} fill={C.muted}>
+                        <rect x={342} y={18} width={74} height={22} rx={8} fill="#fffef7" stroke={C.tangent} />
+                        <text x={379} y={33} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.tangent}>
                           1,5 atm
                         </text>
                       </g>
                     )}
-                    <line x1={30} x2={430} y1={220} y2={220} stroke={C.muted} />
+                    <line x1={40} x2={440} y1={232} y2={232} stroke={C.muted} strokeWidth={1.5} />
                   </svg>
                 </div>
               </div>
@@ -140,7 +151,7 @@ export default function L23Mezclas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · X = n / n total">Fracción molar</PageHeading>
+              <PageHeading eyebrow="Explicar; X = n / n total">Fracción molar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -154,28 +165,34 @@ export default function L23Mezclas() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Composición del aire en fracción molar">
-                    <rect x={40} y={130} width={400 * 0.78} height={50} fill={`${C.curve}55`} stroke={C.curve} />
-                    <rect x={40 + 400 * 0.78} y={130} width={400 * 0.21} height={50} fill={`${C.derivative}55`} stroke={C.derivative} />
-                    <rect x={40 + 400 * 0.99} y={130} width={4} height={50} fill={C.muted} />
-                    <text x={40 + 200 * 0.78} y={161} textAnchor="middle" fontSize={14} fill={C.ink}>
-                      N₂
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <GloboHelioSketch x={418} y={50} w={44} />
+                    <rect x={36} y={76} width={344} height={24} rx={10} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={208} y={92} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.muted}>
+                      aire seco, 1 atm (el 1 % restante es sobre todo argón)
                     </text>
-                    <text x={40 + 400 * 0.78 + 42} y={161} textAnchor="middle" fontSize={14} fill={C.ink}>
-                      O₂
+
+                    <rect x={44} y={128} width={392 * 0.78} height={54} fill={`${C.curve}55`} stroke={C.curve} strokeWidth={1.5} />
+                    <rect x={44 + 392 * 0.78} y={128} width={392 * 0.21} height={54} fill={`${C.derivative}55`} stroke={C.derivative} strokeWidth={1.5} />
+                    <rect x={44 + 392 * 0.99} y={128} width={4} height={54} fill={C.muted} />
+                    <text x={44 + 196 * 0.78} y={161} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
+                      {hsub("N₂ (78 %)")}
+                    </text>
+                    <text x={44 + 392 * 0.78 + 41} y={161} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.ink}>
+                      {hsub("O₂")}
                     </text>
                     {beat >= 1 && (
                       <g>
-                        <text x={40 + 200 * 0.78} y={210} textAnchor="middle" fontSize={13} fill={C.curve}>
+                        <rect x={118} y={206} width={156} height={28} rx={9} fill="#fffef7" stroke={C.curve} />
+                        <text x={196} y={224} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.curve}>
                           ≈ 0,78 atm
                         </text>
-                        <text x={40 + 400 * 0.78 + 42} y={210} textAnchor="middle" fontSize={13} fill={C.derivative}>
+                        <rect x={324} y={206} width={116} height={28} rx={9} fill="#fffef7" stroke={C.derivative} />
+                        <text x={382} y={224} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.derivative}>
                           ≈ 0,21 atm
                         </text>
                       </g>
                     )}
-                    <text x={240} y={110} textAnchor="middle" fontSize={12} fill={C.muted}>
-                      aire seco, 1 atm (el 1 % restante es sobre todo argón)
-                    </text>
                   </svg>
                 </div>
               </div>
@@ -183,40 +200,50 @@ export default function L23Mezclas() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Prepara la mezcla</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Prepara la mezcla</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">En un recipiente de 49,2 L a 27 °C se mezclan N₂ y O₂. Prepara la mezcla en la que el O₂ ejerce 1 atm y la fracción molar del N₂ es 0,6.</p>
                 <p className="nb-caption">Arrastra el punto de cada carril para añadir moles. En este recipiente, 1 mol aporta 0,082 · 300 / 49,2 = 0,5 atm.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: moles de nitrógeno y de oxígeno en la mezcla">
-                  <rect x={60} y={54} width={220} height={150} rx={20} fill="#fffef7" stroke={solved ? C.tangent : C.ink} strokeWidth={2} />
+                  <rect x={14} y={10} width={248} height={200} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.3} />
+                  <rect x={30} y={34} width={216} height={134} rx={18} fill="#fffef7" stroke={solved ? C.tangent : C.ink} strokeWidth={1.8} />
                   {molecules.map((m, i) => (
                     <Molecule key={i} x={SPOTS[i].x} y={SPOTS[i].y} color={m === "N₂" ? C.curve : C.derivative} label={m} />
                   ))}
-                  <text x={380} y={70} textAnchor="middle" fontSize={13} fill={C.curve}>
-                    {`P(N₂) = ${String(partial(state.n2)).replace(".", ",")} atm`}
+                  <text x={138} y={194} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.muted}>
+                    {`recipiente: 49,2 L · 300 K · ${total} mol`}
                   </text>
-                  <text x={380} y={92} textAnchor="middle" fontSize={12} fill={C.muted}>
-                    {`X(N₂) ${plainRelation(fraction(state.n2, total), 2)}`}
+
+                  <rect x={270} y={10} width={196} height={200} rx={12} fill="#faf6ec" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.5} />
+                  <rect x={282} y={22} width={172} height={58} rx={9} fill={xOk ? `${C.tangent}18` : "#fffef7"} stroke={xOk ? C.tangent : "#d9d0be"} />
+                  <text x={368} y={44} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.curve}>
+                    {hsub(`P(N₂) = ${String(partial(state.n2)).replace(".", ",")} atm`)}
                   </text>
-                  <text x={380} y={126} textAnchor="middle" fontSize={13} fill={C.derivative}>
-                    {`P(O₂) = ${String(partial(state.o2)).replace(".", ",")} atm`}
+                  <text x={368} y={66} textAnchor="middle" fontSize={12} fontWeight={600} fill={xOk ? C.tangent : C.muted}>
+                    {hsub(`X(N₂) ${plainRelation(fraction(state.n2, total), 2)}`)}
                   </text>
-                  <text x={380} y={148} textAnchor="middle" fontSize={12} fill={C.muted}>
-                    {`X(O₂) ${plainRelation(fraction(state.o2, total), 2)}`}
+
+                  <rect x={282} y={88} width={172} height={58} rx={9} fill={o2Ok ? `${C.tangent}18` : "#fffef7"} stroke={o2Ok ? C.tangent : "#d9d0be"} />
+                  <text x={368} y={110} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.derivative}>
+                    {hsub(`P(O₂) = ${String(partial(state.o2)).replace(".", ",")} atm`)}
                   </text>
-                  <text x={380} y={186} textAnchor="middle" fontSize={14} fill={solved ? C.tangent : C.ink}>
+                  <text x={368} y={132} textAnchor="middle" fontSize={12} fontWeight={600} fill={o2Ok ? C.tangent : C.muted}>
+                    {hsub(`X(O₂) ${plainRelation(fraction(state.o2, total), 2)}`)}
+                  </text>
+
+                  <rect x={282} y={156} width={172} height={42} rx={9} fill="#fffef7" stroke={solved ? C.tangent : "#d9d0be"} />
+                  <text x={368} y={182} textAnchor="middle" fontSize={14} fontWeight={700} fill={solved ? C.tangent : C.ink}>
                     {`P total = ${String(partial(total)).replace(".", ",")} atm`}
                   </text>
-                  <Rail x0={150} y={240} width={180} value={state.n2} max={MAX_MOL} label="moles de N₂" color={C.curve} onChange={set("n2")} />
+
+                  <Rail x0={150} y={242} width={180} value={state.n2} max={MAX_MOL} label="moles de N₂" color={C.curve} onChange={set("n2")} />
                   <Rail x0={150} y={288} width={180} value={state.o2} max={MAX_MOL} label="moles de O₂" color={C.derivative} onChange={set("o2")} />
                 </svg>
               </div>

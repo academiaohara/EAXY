@@ -13,7 +13,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("3.º ESO · 10 Cuerpos geométricos (volúmenes y coordenadas)", () => {
+describe("3.º ESO; 10 Cuerpos geométricos (volúmenes y coordenadas)", () => {
   it("las cuatro últimas lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("volumen-prisma-cilindro-3eso")).toBe("n3e-62");
     expect(notebookTopicForLesson("volumen-piramide-cono-3eso")).toBe("n3e-63");

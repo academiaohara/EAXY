@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const MIN_K = 1;
 const MAX_K = 12;
 const BASE_Y = 236;
@@ -143,7 +144,7 @@ export default function A38FactorComun() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · proceso inverso">Deshacer la propiedad distributiva</PageHeading>
+              <PageHeading eyebrow="Explicar; proceso inverso">Deshacer la propiedad distributiva</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -195,7 +196,7 @@ export default function A38FactorComun() {
                       <g>
                         <path d="M96,196 V208 H436 V196" fill="none" stroke={C.tangent} strokeWidth={2} />
                         <text x={266} y={238} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.tangent}>
-                          3x · (2x³ − 3x² + 4x − 1)
+                          {hsub("3x · (2x³ − 3x² + 4x − 1)")}
                         </text>
                       </g>
                     )}
@@ -215,7 +216,7 @@ export default function A38FactorComun() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · m.c.d. y menor potencia">Cómo se encuentra el factor común</PageHeading>
+              <PageHeading eyebrow="Explicar; m.c.d. y menor potencia">Cómo se encuentra el factor común</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -239,7 +240,7 @@ export default function A38FactorComun() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Descomposición de 2x⁴ − 2x³ + 2x² destacando el factor común 2x²">
                     <text x={40} y={36} fontSize={13} fill={C.muted}>
-                      Fichas de cada término en 2x⁴ − 2x³ + 2x²:
+                      {hsub("Fichas de cada término en 2x⁴ − 2x³ + 2x²:")}
                     </text>
 
                     {[
@@ -283,7 +284,7 @@ export default function A38FactorComun() {
 
                     {beat >= 1 && (
                       <text x={240} y={214} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.tangent}>
-                        Común a los tres: 2 · x · x = 2x² → 2x²(x² − x + 1)
+                        {hsub("Común a los tres: 2 · x · x = 2x² → 2x²(x² − x + 1)")}
                       </text>
                     )}
 
@@ -291,10 +292,10 @@ export default function A38FactorComun() {
                       <g>
                         <rect x={48} y={234} width={384} height={54} rx={9} fill={`${INK.red}12`} stroke={INK.red} strokeWidth={1.6} />
                         <text x={240} y={257} textAnchor="middle" fontSize={13} fontWeight={600} fill={INK.red}>
-                          No se saca la mayor potencia (x⁴ no divide a 2x³ ni a 2x²).
+                          {hsub("No se saca la mayor potencia (x⁴ no divide a 2x³ ni a 2x²).")}
                         </text>
                         <text x={240} y={276} textAnchor="middle" fontSize={13} fill={C.ink}>
-                          En 410x⁵ − 620x³ + 130x: m.c.d. = 10, menor potencia x¹ → 10x(...)
+                          {hsub("En 410x⁵ − 620x³ + 130x: m.c.d. = 10, menor potencia x¹ → 10x(...)")}
                         </text>
                       </g>
                     )}
@@ -308,7 +309,7 @@ export default function A38FactorComun() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · casos límite">El 1 que queda y cuándo no hay factor</PageHeading>
+              <PageHeading eyebrow="Explicar; casos límite">El 1 que queda y cuándo no hay factor</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -331,7 +332,7 @@ export default function A38FactorComun() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Comparación entre polinomio sin factor común y conservación del término −1">
                     <rect x={36} y={40} width={408} height={74} rx={10} fill="#f8fafc" stroke={C.curve} strokeWidth={1.6} />
                     <text x={240} y={66} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.curve}>
-                      x² + 3x + 5
+                      {hsub("x² + 3x + 5")}
                     </text>
                     <text x={240} y={92} textAnchor="middle" fontSize={13} fill={C.muted}>
                       m.c.d.(1, 3, 5) = 1 y el 5 no tiene x → no se puede factorizar así
@@ -341,10 +342,10 @@ export default function A38FactorComun() {
                       <g>
                         <rect x={36} y={136} width={408} height={74} rx={10} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={240} y={162} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.tangent}>
-                          2x⁶ + 4x³ − 2x = 2x(x⁵ + 2x² − 1)
+                          {hsub("2x⁶ + 4x³ − 2x = 2x(x⁵ + 2x² − 1)")}
                         </text>
                         <text x={240} y={188} textAnchor="middle" fontSize={13} fill={C.ink}>
-                          −2x : (2x) = −1 · Cada término aporta su lugar en el paréntesis
+                          −2x : (2x) = −1; Cada término aporta su lugar en el paréntesis
                         </text>
                       </g>
                     )}
@@ -353,10 +354,10 @@ export default function A38FactorComun() {
                       <g>
                         <rect x={36} y={230} width={408} height={62} rx={10} fill={`${INK.red}12`} stroke={INK.red} strokeWidth={1.6} />
                         <text x={240} y={256} textAnchor="middle" fontSize={14} fontWeight={600} fill={INK.red}>
-                          Evita 2x(x⁵ + 2x²) [se perdió el −1] o 2x³(x³ + 2 − x⁻²)
+                          {hsub("Evita 2x(x⁵ + 2x²) [se perdió el −1] o 2x³(x³ + 2 − x⁻²)")}
                         </text>
                         <text x={240} y={277} textAnchor="middle" fontSize={13} fill={C.muted}>
-                          Además, 2(x⁶ + 2x³ − x) está incompleto: falta sacar la x común
+                          {hsub("Además, 2(x⁶ + 2x³ − x) está incompleto: falta sacar la x común")}
                         </text>
                       </g>
                     )}
@@ -379,7 +380,7 @@ export default function A38FactorComun() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Factoriza 12x⁴ − 18x³ + 6x²
             </PageHeading>
             <div className="nb-columns">
@@ -392,9 +393,7 @@ export default function A38FactorComun() {
                   {dividesAll ? `${factorTxt}(${q1} ${q2} + ${q3})` : "no divide exactamente a los tres términos"}
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

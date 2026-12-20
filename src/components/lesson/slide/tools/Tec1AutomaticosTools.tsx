@@ -729,7 +729,7 @@ export function RobotCuadriculaExplorador({ block }: { block: ToolBlock }) {
         </text>
       </Svg>
       <p className="font-mono text-sm text-[color:var(--stage-ink,#fff)]" data-testid="robot-programa">
-        {prog.length ? prog.map((c) => ({ A: "A", A3: "A×3", I: "I", D: "D" })[c]).join(" · ") : "(programa vacío)"}
+        {prog.length ? prog.map((c) => ({ A: "A", A3: "A×3", I: "I", D: "D" })[c]).join("; ") : "(programa vacío)"}
       </p>
       <Readout>
         <Stat color={MANIM.blue} label="Órdenes del programa">

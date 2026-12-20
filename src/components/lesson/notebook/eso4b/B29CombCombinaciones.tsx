@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { Feedback } from "../derivadas-1bach/shared";
 import { Tap, toggle } from "../eso4a/probabilidad-dibujo";
 import { checkMezclas } from "./comb";
 
+import { hsub } from "../svg-sub";
 export { checkMezclas };
 
 const PAINTS = ["#e74c3c", "#3498db", "#f1c40f", "#2ecc71"];
@@ -86,7 +87,7 @@ export default function B29CombCombinaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · combinaciones">Elegir sin importar el orden</PageHeading>
+              <PageHeading eyebrow="Explicar; combinaciones">Elegir sin importar el orden</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">De 6 elementos se toman 4 sin importar el orden.</p>
@@ -105,7 +106,7 @@ export default function B29CombCombinaciones() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Variaciones agrupadas en combinaciones">
                     <rect x={40} y={60} width={180} height={200} rx={10} fill={`${C.point}12`} stroke={C.point} />
                     <text x={130} y={50} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.point}>
-                      V₆,₄ = 360
+                      {hsub("V₆,₄ = 360")}
                     </text>
                     {Array.from({ length: 15 }, (_, g) =>
                       Array.from({ length: 24 }, (_, k) => (
@@ -119,7 +120,7 @@ export default function B29CombCombinaciones() {
                         </text>
                         <rect x={300} y={60} width={150} height={200} rx={10} fill={`${C.tangent}12`} stroke={C.tangent} />
                         <text x={375} y={50} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.tangent}>
-                          C₆,₄ = 15
+                          {hsub("C₆,₄ = 15")}
                         </text>
                         {Array.from({ length: 15 }, (_, g) => (
                           <circle key={g} cx={325 + (g % 3) * 50} cy={82 + Math.floor(g / 3) * 38} r={12} fill={PAINTS[g % 4]} opacity={0.7} />
@@ -135,7 +136,7 @@ export default function B29CombCombinaciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos ejemplos">Mezclas y exámenes</PageHeading>
+              <PageHeading eyebrow="Explicar; dos ejemplos">Mezclas y exámenes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Mezclas de 3 colores a partes iguales con 8 tarros:</p>
@@ -172,7 +173,7 @@ export default function B29CombCombinaciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · geometría">Planos por tres puntos</PageHeading>
+              <PageHeading eyebrow="Explicar; geometría">Planos por tres puntos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">6 puntos del espacio, sin tres alineados ni cuatro en un plano.</p>
@@ -212,16 +213,14 @@ export default function B29CombCombinaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Mezclas de dos colores</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Mezclas de dos colores</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Hay 4 botes. En cada fila, toca <strong>2 botes</strong> para hacer una mezcla. Consigue <strong>6 mezclas distintas</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { IsoCube } from "./shared";
 
+import { hsub } from "../svg-sub";
 type State = { side: number; checked: boolean };
 const INITIAL: State = { side: 2, checked: false };
 const validate = (raw: unknown): State => {
@@ -115,7 +116,7 @@ export default function N05Potencias() {
           const rows = beat === 0 ? 2 : 5;
           return (
             <>
-              <PageHeading eyebrow="Explicar · factores iguales">Base y exponente</PageHeading>
+              <PageHeading eyebrow="Explicar; factores iguales">Base y exponente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex={String.raw`2^5 = \underbrace{2\cdot2\cdot2\cdot2\cdot2}_{5\ \text{factores}} = 32`} />
@@ -139,7 +140,7 @@ export default function N05Potencias() {
                       return (
                         <g key={r}>
                           <text x={18} y={44 + r * 46} fontSize={16} fill={C.muted}>
-                            {`2${["¹", "²", "³", "⁴", "⁵"][r]}`}
+                            {hsub(`2${["¹", "²", "³", "⁴", "⁵"][r]}`)}
                           </text>
                           {Array.from({ length: count }, (_, k) => (
                             <rect key={k} x={60 + k * 11.5} y={28 + r * 46} width={9} height={22} rx={1.5} fill={C.curve} />
@@ -173,7 +174,7 @@ export default function N05Potencias() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · exponentes 2 y 3">Cuadrado y cubo</PageHeading>
+              <PageHeading eyebrow="Explicar; exponentes 2 y 3">Cuadrado y cubo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Con base 3:</p>
@@ -196,14 +197,14 @@ export default function N05Potencias() {
                         <rect key={k} x={40 + (k % 3) * 42} y={110 + Math.floor(k / 3) * 42} width={42} height={42} fill="#1d5bbf22" stroke={C.curve} />
                       ))}
                       <text x={103} y={268} textAnchor="middle" fontSize={17} fontWeight={600} fill={C.curve}>
-                        3² = 9
+                        {hsub("3² = 9")}
                       </text>
                     </g>
                     {beat >= 1 && (
                       <g>
                         <IsoCube x={270} y={130} n={3} u={40} color={C.secant} />
                         <text x={360} y={268} textAnchor="middle" fontSize={17} fontWeight={600} fill={C.secant}>
-                          3³ = 27
+                          {hsub("3³ = 27")}
                         </text>
                       </g>
                     )}
@@ -217,7 +218,7 @@ export default function N05Potencias() {
           const shown = beat === 0 ? 2 : beat === 1 ? 4 : 5;
           return (
             <>
-              <PageHeading eyebrow="Explicar · paso a paso">Calcular una potencia</PageHeading>
+              <PageHeading eyebrow="Explicar; paso a paso">Calcular una potencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">3⁴: cuatro factores 3.</p>
@@ -267,7 +268,7 @@ export default function N05Potencias() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Una caja de 64 cubitos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Una caja de 64 cubitos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -276,9 +277,7 @@ export default function N05Potencias() {
                 </p>
                 <p className="nb-caption">La arista cambia de 1 cm en 1 cm.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

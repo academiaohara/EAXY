@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -65,7 +65,7 @@ export default function S31Sucesiones() {
         if (page <= 1)
           return (
             <>
-              <PageHeading eyebrow={page === 0 ? "Explicar · qué es" : "Explicar · cómo se da"}>{page === 0 ? "Una lista ordenada de números" : "Tres formas de darla"}</PageHeading>
+              <PageHeading eyebrow={page === 0 ? "Explicar; qué es" : "Explicar; cómo se da"}>{page === 0 ? "Una lista ordenada de números" : "Tres formas de darla"}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 ? (
@@ -111,7 +111,7 @@ export default function S31Sucesiones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · recurrencia">Una recurrencia</PageHeading>
+              <PageHeading eyebrow="Explicar; recurrencia">Una recurrencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -143,7 +143,7 @@ export default function S31Sucesiones() {
         const ink = solved ? C.tangent : C.secant;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El término general</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El término general</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -153,9 +153,7 @@ export default function S31Sucesiones() {
                   aₙ = {es(m)}n {state.b < 0 ? "−" : "+"} {es(Math.abs(state.b))}
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

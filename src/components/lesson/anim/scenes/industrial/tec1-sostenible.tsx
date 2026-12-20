@@ -130,7 +130,7 @@ export function buildEconomiaLinealCircular(): AnimBuild {
           <path d="M 490 160 C 490 70 300 70 300 160" fill="none" stroke={MANIM.green} strokeWidth={4} />
           <Arrow x1={303} y1={140} x2={300} y2={160} color={MANIM.green} width={4} />
           <Txt x={395} y={78} size={16} color={MANIM.green}>
-            reutilizar · reparar
+            reutilizar; reparar
           </Txt>
           <path d="M 680 225 C 680 340 110 340 110 225" fill="none" stroke={MANIM.blue} strokeWidth={4} />
           <Arrow x1={110} y1={245} x2={110} y2={226} color={MANIM.blue} width={4} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -67,7 +67,7 @@ export default function G23SegundoGrado() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fórmula">La fórmula y el discriminante</PageHeading>
+              <PageHeading eyebrow="Explicar; fórmula">La fórmula y el discriminante</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -105,7 +105,7 @@ export default function G23SegundoGrado() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo">Un ejemplo completo</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo">Un ejemplo completo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">2x² − x − 3 = 0</p>
@@ -134,7 +134,7 @@ export default function G23SegundoGrado() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · atajos">Ecuaciones incompletas</PageHeading>
+              <PageHeading eyebrow="Explicar; atajos">Ecuaciones incompletas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -166,7 +166,7 @@ export default function G23SegundoGrado() {
         const d = 16 - 4 * state.c;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Una única solución</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Una única solución</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -174,9 +174,7 @@ export default function G23SegundoGrado() {
                 </p>
                 <p>Δ = 16 − 4c = {es(d)}</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

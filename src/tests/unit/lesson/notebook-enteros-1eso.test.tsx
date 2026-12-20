@@ -12,7 +12,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("1.º ESO · Números enteros", () => {
+describe("1.º ESO; Números enteros", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("numeros-enteros")).toBe("n1e-12");
     expect(notebookTopicForLesson("suma-resta-enteros")).toBe("n1e-13");

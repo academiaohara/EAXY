@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -104,7 +104,7 @@ export default function N27FraccionesEquivalentes() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fracciones equivalentes">Misma porción, distinta escritura</PageHeading>
+              <PageHeading eyebrow="Explicar; fracciones equivalentes">Misma porción, distinta escritura</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -143,7 +143,7 @@ export default function N27FraccionesEquivalentes() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar los dos términos">Propiedad fundamental</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar los dos términos">Propiedad fundamental</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -181,7 +181,7 @@ export default function N27FraccionesEquivalentes() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · hasta la irreducible">Simplificar</PageHeading>
+              <PageHeading eyebrow="Explicar; hasta la irreducible">Simplificar</PageHeading>
               <div className="nb-columns">
                 <div>
                   {[
@@ -222,7 +222,7 @@ export default function N27FraccionesEquivalentes() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">3/5 con denominador 15</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">3/5 con denominador 15</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -238,9 +238,7 @@ export default function N27FraccionesEquivalentes() {
                   </button>
                 </div>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

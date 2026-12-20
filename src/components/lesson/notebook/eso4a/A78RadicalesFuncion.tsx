@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -165,7 +165,7 @@ export default function A78RadicalesFuncion() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · definición y dominio">y = √x, media parábola</PageHeading>
+              <PageHeading eyebrow="Explicar; definición y dominio">y = √x, media parábola</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -229,7 +229,7 @@ export default function A78RadicalesFuncion() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · traslaciones y signo interior">Desplazamientos y reflexión</PageHeading>
+              <PageHeading eyebrow="Explicar; traslaciones y signo interior">Desplazamientos y reflexión</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -293,7 +293,7 @@ export default function A78RadicalesFuncion() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · y = √(x + 1)">Elegir valores exactos para tabular</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; y = √(x + 1)">Elegir valores exactos para tabular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -303,7 +303,7 @@ export default function A78RadicalesFuncion() {
                   <Formula tex="x + 1 \in \{0,\; 1,\; 4,\; 9,\; 16\}" />
                   <Reveal at={1} beat={beat}>
                     <Note tone="blue">
-                      <strong>x = −1 → 0</strong> · <strong>x = 0 → 1</strong> · <strong>x = 3 → 2</strong> ·{" "}
+                      <strong>x = −1 → 0</strong>; <strong>x = 0 → 1</strong>; <strong>x = 3 → 2</strong> ·{" "}
                       <strong>x = 8 → 3</strong>.
                     </Note>
                   </Reveal>
@@ -355,7 +355,7 @@ export default function A78RadicalesFuncion() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Reto: construye y = √(x + 1) + 1
             </PageHeading>
             <div className="nb-columns">
@@ -370,9 +370,7 @@ export default function A78RadicalesFuncion() {
                 </Note>
                 <Formula tex={texShiftedRadical(coef, state.h, state.k)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

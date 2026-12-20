@@ -31,40 +31,41 @@ export async function AppShell({ children }: AppShellProps) {
 
   return (
     <div
-      className="campus-motion flex min-h-dvh flex-col bg-app-glow [&:has([data-testid=interactive-lesson-layout])]:[--app-chrome-h:0px] [&:has([data-testid=interactive-lesson-layout])_[data-app-chrome]]:hidden"
+      className="campus-motion bg-paper-wash flex min-h-dvh flex-col [&:has([data-testid=interactive-lesson-layout])]:[--app-chrome-h:0px] [&:has([data-testid=interactive-lesson-layout])_[data-app-chrome]]:hidden"
       style={{ "--app-chrome-h": appChromeHeight } as React.CSSProperties}
     >
       <div className="sticky top-0 z-30" data-app-chrome>
-        <header className="border-b border-border/80 bg-white/80 backdrop-blur-xl">
+        <header className="bg-night-bar relative isolate border-b border-white/[0.06] text-white">
+          <div className="ohara-stars pointer-events-none absolute inset-0 -z-10 opacity-40" aria-hidden />
           <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center gap-4 px-6 lg:px-8">
-            <BrandLogo className="justify-self-start" />
+            <BrandLogo className="justify-self-start" tone="dark" />
 
-            <AppNav />
+            <AppNav tone="dark" />
 
             <div className="flex items-center justify-self-end gap-2 sm:gap-3">
-              <SearchCommand />
+              <SearchCommand tone="dark" />
               {user ? (
                 <>
                   <Link
                     href="/perfil"
                     data-testid="app-profile-link"
                     aria-label="Tu perfil y progreso"
-                    className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 outline-none transition-colors hover:bg-cobalt-tint focus-visible:ring-2 focus-visible:ring-cobalt/40 lg:pr-3"
+                    className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 outline-none transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/50 lg:pr-3"
                   >
                     <span
-                      className="flex size-8 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-white shadow-sm ring-2 ring-white"
+                      className="flex size-8 items-center justify-center rounded-full bg-brand-gradient text-xs font-bold text-white shadow-sm ring-2 ring-white/20"
                       aria-hidden
                     >
                       {initials(user.displayName)}
                     </span>
-                      <span className="hidden text-sm font-medium text-ink xl:block">{user.displayName}</span>
+                      <span className="hidden text-sm font-medium text-white/85 xl:block">{user.displayName}</span>
                   </Link>
                   <form action={signOut}>
                     <Button
                       type="submit"
                       variant="ghost"
                       size="sm"
-                      className="text-ink-muted"
+                      className="text-white/75 hover:bg-white/10 hover:text-white"
                       aria-label="Cerrar sesión"
                     >
                       <LogOutIcon aria-hidden />
@@ -79,13 +80,14 @@ export async function AppShell({ children }: AppShellProps) {
                     data-testid="app-profile-link"
                     aria-label="Mi progreso"
                     title="Mi progreso"
-                    className="flex size-8 items-center justify-center rounded-full text-ink-muted outline-none transition-colors hover:bg-cobalt-tint hover:text-indigo-brand focus-visible:ring-2 focus-visible:ring-cobalt/40"
+                    className="flex size-8 items-center justify-center rounded-full text-white/70 outline-none transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/50"
                   >
                     <UserRoundIcon className="size-[18px]" aria-hidden />
                   </Link>
                   <Button
                     variant="ghost"
                     size="sm"
+                    className="text-white/75 hover:bg-white/10 hover:text-white"
                     nativeButton={false}
                     render={<Link href="/login" />}
                   >

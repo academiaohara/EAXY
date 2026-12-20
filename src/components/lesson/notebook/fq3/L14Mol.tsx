@@ -1,14 +1,17 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { arrowHeadPath, C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
+import { num } from "../fq2/movimiento";
+import { Piece } from "../fq2/atomo";
 import { Beaker } from "../fq2/energia";
 import { AtomBall, pow10 } from "./ciencia";
 import { scientific } from "./L02Notacion";
+import { BalanzaPesas, GotaAgua } from "./materiales";
+import { hsub } from "../svg-sub";
 
 /** Física y Química 3.º ESO · 03 Elementos y compuestos químicos · 5. Fórmulas, masa molecular y mol. */
 
@@ -79,12 +82,12 @@ export default function L14Mol() {
   ];
 
   return (
-    <Notebook lessonId="fq3-14" title="Fórmulas, masa molecular y mol" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-14" title="Fórmulas, masa molecular y mol" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · subíndices y masas">Leer una fórmula</PageHeading>
+              <PageHeading eyebrow="Explicar; subíndices y masas">Leer una fórmula</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -97,25 +100,48 @@ export default function L14Mol() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Fórmula de la glucosa y molécula de agua">
-                    <text x={240} y={80} textAnchor="middle" fontSize={40} fill={C.ink}>
-                      C₆H₁₂O₆
-                    </text>
-                    <text x={240} y={115} textAnchor="middle" fontSize={14} fill={C.muted}>
-                      6 + 12 + 6 = 24 átomos
-                    </text>
+                    {/* Tarjeta glucosa */}
+                    <g pointerEvents="none">
+                      <rect x={22} y={14} width={436} height={102} rx={11} fill="#fffef7" stroke="#264e8238" strokeWidth={1.3} />
+                      <text x={144} y={72} textAnchor="middle" fontSize={36} fontWeight={700} fill={C.ink}>
+                        {hsub("C₆H₁₂O₆")}
+                      </text>
+                      {[
+                        { y: 24, txt: "6 C", col: C.ink },
+                        { y: 52, txt: "12 H", col: C.muted },
+                        { y: 80, txt: "6 O", col: C.derivative },
+                      ].map((b) => (
+                        <g key={b.txt}>
+                          <rect x={274} y={b.y} width={66} height={24} rx={12} fill={`${b.col}16`} stroke={b.col} strokeOpacity={0.45} />
+                          <text x={307} y={b.y + 16} textAnchor="middle" fontSize={12} fontWeight={700} fill={b.col}>
+                            {b.txt}
+                          </text>
+                        </g>
+                      ))}
+                      <text x={398} y={69} textAnchor="middle" fontSize={13.5} fontWeight={600} fill={C.curve}>
+                        = 24 átomos
+                      </text>
+                    </g>
+
+                    {/* Tarjeta H2O */}
                     {beat >= 1 && (
-                      <g>
-                        <AtomBall x={240} y={200} el="O" r={26} />
-                        <AtomBall x={200} y={235} el="H" r={17} />
-                        <AtomBall x={280} y={235} el="H" r={17} />
-                        <text x={150} y={205} textAnchor="end" fontSize={14} fill={C.derivative}>
+                      <g pointerEvents="none">
+                        <rect x={22} y={130} width={436} height={174} rx={11} fill="#fffef7" stroke={C.tangent} strokeOpacity={0.4} strokeWidth={1.3} />
+                        <line x1={174} y1={178} x2={136} y2={216} stroke={C.ink} strokeWidth={2.6} />
+                        <line x1={174} y1={178} x2={212} y2={216} stroke={C.ink} strokeWidth={2.6} />
+                        <AtomBall x={174} y={178} el="O" r={23} />
+                        <AtomBall x={136} y={216} el="H" r={16} />
+                        <AtomBall x={212} y={216} el="H" r={16} />
+                        <text x={134} y={182} textAnchor="end" fontSize={13} fontWeight={600} fill={C.derivative}>
                           16 u
                         </text>
-                        <text x={330} y={240} fontSize={14} fill={C.muted}>
+                        <text x={242} y={220} fontSize={13} fontWeight={600} fill={C.muted}>
                           1 u + 1 u
                         </text>
-                        <text x={240} y={292} textAnchor="middle" fontSize={16} fill={C.ink}>
-                          H₂O · 18 u
+                        <BalanzaPesas x={402} y={194} w={58} h={50} />
+                        <rect x={92} y={258} width={296} height={32} rx={16} fill={`${C.tangent}18`} stroke={C.tangent} strokeOpacity={0.5} />
+                        <text x={240} y={279} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.tangent}>
+                          {hsub("M(H₂O) = 2 · 1 + 16 = 18 u")}
                         </text>
                       </g>
                     )}
@@ -127,7 +153,7 @@ export default function L14Mol() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar por montones">El mol</PageHeading>
+              <PageHeading eyebrow="Explicar; contar por montones">El mol</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -140,17 +166,39 @@ export default function L14Mol() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Un mol de agua pesa 18 gramos">
-                    <Beaker x={150} y={230} fill={0.3} color={C.curve} label="18 g de agua" />
-                    <text x={150} y={90} textAnchor="middle" fontSize={15} fill={C.ink}>
-                      1 mol
-                    </text>
+                    <g pointerEvents="none">
+                      <rect x={22} y={14} width={436} height={36} rx={18} fill={`${C.curve}12`} stroke={C.curve} strokeOpacity={0.35} />
+                      <text x={240} y={37} textAnchor="middle" fontSize={13.5} fontWeight={600} fill={C.curve}>
+                        {hsub("1 mol = 6,022 · 10²³ partículas")}
+                      </text>
+
+                      <rect x={92} y={74} width={88} height={28} rx={14} fill={`${C.curve}1a`} stroke={C.curve} strokeOpacity={0.5} />
+                      <text x={136} y={93} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.curve}>
+                        1 mol
+                      </text>
+                      <Beaker x={136} y={244} fill={0.32} color={C.curve} label="18 g de H₂O" />
+                      <text x={136} y={288} textAnchor="middle" fontSize={12} fill={C.muted}>
+                        {hsub("6,022 · 10²³ moléculas")}
+                      </text>
+                    </g>
+
                     {beat >= 1 && (
-                      <>
-                        <Beaker x={330} y={230} fill={0.6} color={C.curve} label="36 g de agua" />
-                        <text x={330} y={90} textAnchor="middle" fontSize={15} fill={C.tangent}>
+                      <g pointerEvents="none">
+                        <line x1={212} y1={194} x2={264} y2={194} stroke={C.tangent} strokeWidth={1.8} />
+                        <path d={arrowHeadPath(212, 194, 268, 194, 7)} fill={C.tangent} />
+                        <text x={240} y={184} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.tangent}>
+                          × 2
+                        </text>
+
+                        <rect x={300} y={74} width={88} height={28} rx={14} fill={`${C.tangent}1a`} stroke={C.tangent} strokeOpacity={0.5} />
+                        <text x={344} y={93} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.tangent}>
                           2 mol
                         </text>
-                      </>
+                        <Beaker x={344} y={244} fill={0.64} color={C.curve} label="36 g de H₂O" />
+                        <text x={344} y={288} textAnchor="middle" fontSize={12} fill={C.muted}>
+                          {hsub("1,20 · 10²⁴ moléculas")}
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -159,32 +207,76 @@ export default function L14Mol() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Pesa 1,5 mol de agua</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Pesa 1,5 mol de agua</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El agua tiene una masa molar de 18 g/mol. Echa en el vaso 1,5 mol de agua.</p>
-                <p className="nb-caption">Arrastra el punto de la escala de masa. La balanza marca los gramos; debajo, los moles y las moléculas.</p>
+                <p className="nb-caption">Elige una dosis para verterla en el vaso. Si te pasas, vacíalo y combina otras dosis.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: masa de agua para tener 1,5 moles">
-                  <Beaker x={180} y={170} fill={state.m / 80} color={C.curve} label="" />
-                  <rect x={100} y={175} width={160} height={36} rx={6} fill="#fffef7" stroke={C.ink} strokeWidth={1.6} />
-                  <text x={180} y={199} textAnchor="middle" fontSize={16} fill={C.ink}>
-                    {`${state.m} g`}
-                  </text>
-                  <text x={360} y={120} textAnchor="middle" fontSize={18} fill={solved ? C.tangent : C.ink}>
-                    {`n = ${num(n)} mol`}
-                  </text>
-                  <text x={360} y={150} textAnchor="middle" fontSize={13} fill={C.muted}>
-                    {state.m > 0 ? `≈ ${molecules(n)} moléculas` : "sin moléculas"}
-                  </text>
-                  <Scale x0={110} y={280} width={240} min={0} max={72} step={9} value={state.m} label="m" unit="g" color={C.curve} onChange={(m) => setState((s) => (s.m === m ? s : { m, checked: false }))} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: masa de agua para tener 1,5 moles">
+                  <g pointerEvents="none">
+                    <GotaAgua x={70} y={92} w={28} h={36} opacity={0.85} />
+                    <Beaker x={166} y={168} fill={state.m / 80} color={C.curve} label="" />
+                    <rect x={106} y={168} width={120} height={6} rx={3} fill={C.muted} />
+                    <rect x={86} y={174} width={160} height={44} rx={8} fill="#fffef7" stroke={C.ink} strokeWidth={1.6} />
+                    <rect x={122} y={182} width={88} height={28} rx={4} fill={`${C.curve}12`} stroke={C.curve} strokeOpacity={0.35} />
+                    <text x={166} y={202} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.ink}>
+                      {`${state.m} g`}
+                    </text>
+
+                    {/* Tarjeta lectura en moles */}
+                    <rect
+                      x={272}
+                      y={28}
+                      width={188}
+                      height={190}
+                      rx={11}
+                      fill={solved ? `${C.tangent}10` : "#fffef7"}
+                      stroke={solved ? C.tangent : "#264e8238"}
+                      strokeWidth={1.4}
+                    />
+                    <text x={366} y={54} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.muted}>
+                      Agua · M = 18 g/mol
+                    </text>
+                    <rect x={294} y={68} width={144} height={38} rx={19} fill={`${solved ? C.tangent : C.curve}16`} />
+                    <text x={366} y={93} textAnchor="middle" fontSize={19} fontWeight={700} fill={solved ? C.tangent : C.ink}>
+                      {`n = ${num(n)} mol`}
+                    </text>
+                    <text x={366} y={134} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.muted}>
+                      {hsub(state.m > 0 ? `≈ ${molecules(n)} moléculas` : "sin moléculas")}
+                    </text>
+                    <rect x={296} y={162} width={140} height={12} rx={6} fill="#e3e5f3" />
+                    <rect x={296} y={162} width={Math.min(140, (n / 4) * 140)} height={12} rx={6} fill={solved ? C.tangent : C.curve} />
+                    <text x={296} y={190} fontSize={10.5} fill={C.muted}>
+                      0
+                    </text>
+                    <text x={436} y={190} textAnchor="end" fontSize={10.5} fill={C.muted}>
+                      4 mol
+                    </text>
+                  </g>
+                  {[9, 18, 36, 0].map((dose, i) => {
+                    const disabled = dose ? state.m + dose > 72 : !state.m;
+                    const color = dose ? C.curve : C.derivative;
+                    return (
+                      <Piece key={dose} label={dose ? `Verter ${dose} g` : "Vaciar vaso"} disabled={disabled}
+                        act={() => setState({ m: dose ? state.m + dose : 0, checked: false })}>
+                        <g transform={`translate(${18 + 113*i} 238)`} opacity={disabled ? 0.38 : 1}>
+                          <rect width={104} height={64} rx={12} fill="#fffef7" stroke={color} strokeWidth={1.5} />
+                          {dose ? <>
+                            <rect x={16} y={14} width={18} height={34} rx={6} fill="#e1f4ff" stroke={color} strokeWidth={1.6} />
+                            <rect x={18} y={46-dose*0.7} width={14} height={dose*0.7} rx={3} fill="#58b9e8" />
+                            <path d="M13 14h24 M24 48v6h2v-6 M16 24h6 M16 31h6 M16 38h6" stroke={color} strokeWidth={2} />
+                          </> : <path d="M12 25l14-10 14 20-14 10z M11 28v12m5-9v14" fill="none" stroke={color} strokeWidth={2} />}
+                          <text x={69} y={37} textAnchor="middle" fill={color} fontSize={15} fontWeight={700}>{dose ? `${dose} g` : "Vaciar"}</text>
+                        </g>
+                      </Piece>
+                    );
+                  })}
                 </svg>
               </div>
             </div>

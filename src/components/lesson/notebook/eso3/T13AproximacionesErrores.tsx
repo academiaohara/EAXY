@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { dec } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 const CALIBRE_SRC = "/lesson/notebook/potencias-raices-3eso/calibre.png";
 
 function CalibreFallback({ x, y }: { x: number; y: number }) {
@@ -139,7 +140,7 @@ export default function T13AproximacionesErrores() {
           const xRound = (v: number) => 60 + ((v - 2.31) / 0.01) * 360;
           return (
             <>
-              <PageHeading eyebrow="Explicar · precisión y cifras">Cifras significativas y redondeo</PageHeading>
+              <PageHeading eyebrow="Explicar; precisión y cifras">Cifras significativas y redondeo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -211,7 +212,7 @@ export default function T13AproximacionesErrores() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · comparar tamaños">Error absoluto y error relativo</PageHeading>
+              <PageHeading eyebrow="Explicar; comparar tamaños">Error absoluto y error relativo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -235,23 +236,23 @@ export default function T13AproximacionesErrores() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Comparación del error relativo entre pesar una ballena y pesar un pavo">
                     <text x={44} y={52} fontSize={13} fill={C.muted}>
-                      Ballena: 37 t (E_a ≤ 0,5 t)
+                      {hsub("Ballena: 37 t (E_a ≤ 0,5 t)")}
                     </text>
                     <rect x={44} y={64} width={360} height={30} rx={6} fill={`${C.curve}22`} stroke={C.curve} strokeWidth={1.6} />
                     <rect x={44} y={64} width={6} height={30} rx={2} fill={C.tangent} />
                     <text x={44} y={114} fontSize={14} fontWeight={600} fill={C.tangent}>
-                      E_r ≤ 0,5 / 37 ≈ 1,4 % (muy precisa)
+                      {hsub("E_r ≤ 0,5 / 37 ≈ 1,4 % (muy precisa)")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <text x={44} y={168} fontSize={13} fill={C.muted}>
-                          Pavo: 3 kg (E_a ≤ 0,5 kg)
+                          {hsub("Pavo: 3 kg (E_a ≤ 0,5 kg)")}
                         </text>
                         <rect x={44} y={180} width={360} height={30} rx={6} fill={`${C.secant}22`} stroke={C.secant} strokeWidth={1.6} />
                         <rect x={44} y={180} width={60} height={30} rx={4} fill={`${INK.red}66`} stroke={INK.red} strokeWidth={1.4} />
                         <text x={44} y={230} fontSize={14} fontWeight={600} fill={INK.red}>
-                          E_r ≤ 0,5 / 3 ≈ 16,7 % (error grande)
+                          {hsub("E_r ≤ 0,5 / 3 ≈ 16,7 % (error grande)")}
                         </text>
                       </g>
                     )}
@@ -271,7 +272,7 @@ export default function T13AproximacionesErrores() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · garantía de precisión">Cota del error al redondear</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; garantía de precisión">Cota del error al redondear</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -314,7 +315,7 @@ export default function T13AproximacionesErrores() {
                     )}
                     {beat >= 2 && (
                       <text x={240} y={248} textAnchor="middle" fontSize={14} fill={C.curve}>
-                        E_a = 13 € ≤ cota 50 € → E_r ≈ 0,1 %
+                        {hsub("E_a = 13 € ≤ cota 50 € → E_r ≈ 0,1 %")}
                       </text>
                     )}
                   </svg>
@@ -332,7 +333,7 @@ export default function T13AproximacionesErrores() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Redondeo y error absoluto</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Redondeo y error absoluto</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -340,9 +341,7 @@ export default function T13AproximacionesErrores() {
                 </p>
                 <Note tone="blue">Arriba el salto es de 0,1 cm; abajo cada marca vale 0,01 cm.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -399,7 +398,7 @@ export default function T13AproximacionesErrores() {
 
                   {/* Escala inferior: error absoluto */}
                   <text x={LEFT} y={208} fontSize={13} fill={C.muted} pointerEvents="none">
-                    2. Error absoluto E_a = |real − aprox.| (cm)
+                    {hsub("2. Error absoluto E_a = |real − aprox.| (cm)")}
                   </text>
                   <line x1={LEFT} y1={248} x2={RIGHT} y2={248} stroke={C.ink} strokeWidth={1.6} pointerEvents="none" />
                   <rect x={LEFT} y={241} width={Math.max(0, errPx - LEFT)} height={14} rx={7} fill={`${colE}33`} stroke={colE} strokeWidth={1.4} pointerEvents="none" />
@@ -419,7 +418,7 @@ export default function T13AproximacionesErrores() {
                     );
                   })}
                   <text x={errPx} y={230} textAnchor="middle" fontSize={13} fontWeight={600} fill={colE} pointerEvents="none">
-                    E_a = {dec(state.ea, 2)}
+                    {hsub("E_a = ")}{dec(state.ea, 2)}
                   </text>
                   <DraggablePoint
                     x={errPx}

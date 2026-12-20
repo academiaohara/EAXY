@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -79,7 +79,7 @@ export default function B23CombQueEs() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar sin listar">Contar agrupaciones</PageHeading>
+              <PageHeading eyebrow="Explicar; contar sin listar">Contar agrupaciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Irene tiene 3 camisetas y 2 pantalones.</p>
@@ -119,7 +119,7 @@ export default function B23CombQueEs() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la regla">El principio de multiplicación</PageHeading>
+              <PageHeading eyebrow="Explicar; la regla">El principio de multiplicación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Ahora Irene elige pantalón, camiseta y gorra: 4, 6 y 3 opciones.</p>
@@ -164,7 +164,7 @@ export default function B23CombQueEs() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un ejemplo">Pasos independientes</PageHeading>
+              <PageHeading eyebrow="Explicar; un ejemplo">Pasos independientes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Lanzamos un dado y sacamos una carta de una baraja de 40.</p>
@@ -202,16 +202,14 @@ export default function B23CombQueEs() {
         const cy = Y0 - state.rows * CELL;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Dado y moneda</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Dado y moneda</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra la <strong>esquina</strong> de la tabla hasta que tenga una casilla por cada resultado de lanzar <strong>un dado y una moneda</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

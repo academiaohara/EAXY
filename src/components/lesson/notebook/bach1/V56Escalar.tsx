@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -69,7 +69,7 @@ export default function V56Escalar() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · definición", "Explicar · signo", "Explicar · ángulo"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
+              <PageHeading eyebrow={["Explicar; definición", "Explicar; signo", "Explicar; ángulo"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">u = (2, 3), v = (−1, 4)</p>
@@ -127,16 +127,14 @@ export default function V56Escalar() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">u · v = 10</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">u · v = 10</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   u = (2, 1). Arrastra <strong>v</strong> (coordenadas enteras) hasta que <strong>u · v = 10</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -203,7 +201,7 @@ export function V57Bases() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · unitario", "Explicar · perpendicular", "Explicar · bases"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
+              <PageHeading eyebrow={["Explicar; unitario", "Explicar; perpendicular", "Explicar; bases"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 && (
@@ -272,16 +270,14 @@ export function V57Bases() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Una base ortogonal</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Una base ortogonal</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   u = (2, 1). Arrastra <strong>v</strong> hasta que sea <strong>perpendicular</strong> a u y tenga el <strong>mismo módulo</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

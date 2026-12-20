@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 type State = { h: number; k: number; checked: boolean };
 const INITIAL: State = { h: 0, k: -1, checked: false };
 
@@ -137,7 +138,7 @@ export default function T29EcuacionesIncompletas() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · b = 0">Sin término en x: ax² + c = 0</PageHeading>
+              <PageHeading eyebrow="Explicar; b = 0">Sin término en x: ax² + c = 0</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -168,7 +169,7 @@ export default function T29EcuacionesIncompletas() {
                           <>
                             <Curve plot={plot} f={(x) => x * x + 2} color={INK.red} dashed />
                             <text x={plot.x(0)} y={plot.y(3)} textAnchor="middle" fontSize={12} fontWeight={600} fill={INK.red}>
-                              x² + 2 = 0 (sin cortes)
+                              {hsub("x² + 2 = 0 (sin cortes)")}
                             </text>
                           </>
                         )}
@@ -184,7 +185,7 @@ export default function T29EcuacionesIncompletas() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · c = 0">Sin término independiente: ax² + bx = 0</PageHeading>
+              <PageHeading eyebrow="Explicar; c = 0">Sin término independiente: ax² + bx = 0</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -205,13 +206,13 @@ export default function T29EcuacionesIncompletas() {
                         <Curve plot={plot} f={(x) => x * x + 2 * x} color={C.curve} />
                         <circle cx={plot.x(0)} cy={plot.y(0)} r={6} fill={C.tangent} />
                         <text x={plot.x(0) + 8} y={plot.y(0) - 10} fontSize={13} fontWeight={700} fill={C.tangent}>
-                          x₁ = 0
+                          {hsub("x₁ = 0")}
                         </text>
                         {beat >= 1 && (
                           <>
                             <circle cx={plot.x(-2)} cy={plot.y(0)} r={6} fill={C.point} />
                             <text x={plot.x(-2) - 8} y={plot.y(0) - 10} textAnchor="end" fontSize={13} fontWeight={700} fill={C.point}>
-                              x₂ = −2
+                              {hsub("x₂ = −2")}
                             </text>
                           </>
                         )}
@@ -227,7 +228,7 @@ export default function T29EcuacionesIncompletas() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · significado geométrico">Áreas en ecuaciones incompletas</PageHeading>
+              <PageHeading eyebrow="Explicar; significado geométrico">Áreas en ecuaciones incompletas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -246,7 +247,7 @@ export default function T29EcuacionesIncompletas() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Interpretación por áreas de x² = 9 y 3x(x − 4) = 0">
                     <text x={115} y={48} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>
-                      x² = 9
+                      {hsub("x² = 9")}
                     </text>
                     <rect x={64} y={64} width={102} height={102} fill={`${C.curve}22`} stroke={C.curve} strokeWidth={2} />
                     {[1, 2].map((k) => (
@@ -262,7 +263,7 @@ export default function T29EcuacionesIncompletas() {
                     {beat >= 1 && (
                       <g>
                         <text x={342} y={48} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.point}>
-                          3x² − 12x = 3x(x − 4)
+                          {hsub("3x² − 12x = 3x(x − 4)")}
                         </text>
                         <rect x={256} y={64} width={172} height={102} fill={`${C.point}1e`} stroke={C.point} strokeWidth={2} />
                         <line x1={372} y1={64} x2={372} y2={166} stroke={C.tangent} strokeWidth={2} strokeDasharray="4 3" />
@@ -297,7 +298,7 @@ export default function T29EcuacionesIncompletas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye y = x² − 4x</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye y = x² − 4x</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -307,9 +308,7 @@ export default function T29EcuacionesIncompletas() {
                   Vértice V({es(state.h)}, {es(state.k)}) → ecuación actual: {eqText}.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

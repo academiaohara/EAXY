@@ -10,7 +10,7 @@ import { notebookKey } from "@/components/lesson/notebook/state";
 beforeEach(() => localStorage.clear());
 afterEach(cleanup);
 
-describe("1.º ESO · Números decimales", () => {
+describe("1.º ESO; Números decimales", () => {
   it("las tres lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("ordenes-unidades-decimales")).toBe("n1e-16");
     expect(notebookTopicForLesson("operaciones-numeros-decimales")).toBe("n1e-17");

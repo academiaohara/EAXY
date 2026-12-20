@@ -16,6 +16,14 @@ Formato declarativo para **teoría nueva**: título + bloques de texto con forma
 - Tipos: `SlideStep`, `SlideBlock`, `SlideAnimId` en `src/lib/lesson/types.ts`.
 - Siempre se puede **Continuar**: la animación ayuda, no bloquea.
 - Colocación: con `visual`, texto | visual en dos columnas (`arrange: "split"`, por defecto). `visual-top` pone la visual ancha arriba; `text-top` pone los bloques de texto en dos columnas arriba y la visual a todo el ancho debajo (animaciones con expresiones largas); `stack` todo en una columna.
+- Colocación por defecto de la lección: `stage: { theme, slideArrange: "text-top" }` se aplica a las diapositivas con `visual` que no dicen su propio `arrange`.
+- **Diapositiva compuesta (`regions`)**, para cuando `blocks` + `visual` se queda corto: una secuencia de regiones en orden de lectura, de arriba abajo. Se escribe con `composedSlide` y `region` (`src/lib/lesson/slide-layout.ts`):
+  - `region.stack(...bloques)`: uno debajo de otro, con ancho de lectura cómodo (texto, reglas, avisos).
+  - `region.full(...bloques)`: a todo el ancho (fórmulas largas, figuras, animaciones, herramientas, mesa).
+  - `region.columns([{ width: "narrow", blocks }, { width: "wide", blocks }], "center"?)`: dos o tres columnas con anchos `narrow`, `equal` (por defecto) o `wide`. Van lado a lado desde 1024 px; por debajo se apilan en el mismo orden en que se escriben.
+  - Cada bloque se pinta igual que en la diapositiva clásica (`SlideBlockView`). No hay posiciones libres ni anchos a medida.
+  - Precedencia: `regions` del paso > `arrange` del paso > `stage.slideArrange` de la lección > automática (`split` con visual, `stack` sin ella).
+  - Ejemplo vivo: `/preview/diapositiva` (`src/components/lesson/slide/SlideCompositionPreview.tsx`).
 - Pensada para el tema `board` (pizarra oscura, paleta Manim).
 
 ## Criterio de redacción

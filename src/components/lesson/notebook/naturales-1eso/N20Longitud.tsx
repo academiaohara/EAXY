@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -102,7 +102,7 @@ export default function N20Longitud() {
           const comma = beat === 0 ? 5 : 3;
           return (
             <>
-              <PageHeading eyebrow="Explicar · la tabla de longitud">Cambiar de unidad es mover la coma</PageHeading>
+              <PageHeading eyebrow="Explicar; la tabla de longitud">Cambiar de unidad es mover la coma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un listón mide 243 cm. ¿Cuántos metros son?</p>
@@ -134,7 +134,7 @@ export default function N20Longitud() {
           const digits: (string | null)[] = [null, null, null, "2", "5", "3", null];
           return (
             <>
-              <PageHeading eyebrow="Explicar · una sola unidad">Juntar: de compleja a incompleja</PageHeading>
+              <PageHeading eyebrow="Explicar; una sola unidad">Juntar: de compleja a incompleja</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">2 m 5 dm 3 cm</p>
@@ -163,7 +163,7 @@ export default function N20Longitud() {
           const digits: (string | null)[] = ["3", "0", "7", "5", null, null, null];
           return (
             <>
-              <PageHeading eyebrow="Explicar · leer columna a columna">Separar: de incompleja a compleja</PageHeading>
+              <PageHeading eyebrow="Explicar; leer columna a columna">Separar: de incompleja a compleja</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">3,075 km</p>
@@ -188,7 +188,7 @@ export default function N20Longitud() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El campo en centímetros</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El campo en centímetros</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -196,9 +196,7 @@ export default function N20Longitud() {
                   centímetros.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

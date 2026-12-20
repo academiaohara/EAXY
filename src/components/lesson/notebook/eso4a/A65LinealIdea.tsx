@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -238,7 +238,7 @@ export default function A65LinealIdea() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · variaciones proporcionales">Un muelle que se alarga</PageHeading>
+              <PageHeading eyebrow="Explicar; variaciones proporcionales">Un muelle que se alarga</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -271,7 +271,7 @@ export default function A65LinealIdea() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ritmo constante">Mismo avance, misma subida</PageHeading>
+              <PageHeading eyebrow="Explicar; ritmo constante">Mismo avance, misma subida</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -351,7 +351,7 @@ export default function A65LinealIdea() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · modelo real frente a recta">Dominio y recorrido del problema</PageHeading>
+              <PageHeading eyebrow="Comparar; modelo real frente a recta">Dominio y recorrido del problema</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -454,7 +454,7 @@ export default function A65LinealIdea() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Reto: muelle hasta 120 cm
             </PageHeading>
             <div className="nb-columns">
@@ -472,9 +472,7 @@ export default function A65LinealIdea() {
                 </Note>
                 <Formula tex={texSpringLine(state.y0, state.y6)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

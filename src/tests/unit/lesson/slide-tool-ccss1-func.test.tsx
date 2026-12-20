@@ -9,13 +9,13 @@ describe("herramientas de funciones (CCSS I)", () => {
     show("interpolacion-explorador", [6.4, 6]);
     expect(screen.getByTestId("tool-int-lineal")).toHaveTextContent("64,4 %");
     expect(screen.getByTestId("tool-int-cuad")).toHaveTextContent("64,51 %");
-    expect(screen.getByTestId("tool-int-tipo")).toHaveTextContent("Recta: interpolación · parábola: interpolación");
+    expect(screen.getByTestId("tool-int-tipo")).toHaveTextContent("Recta: interpolación; parábola: interpolación");
     expect(screen.getByTestId("tool-int-ecuaciones")).toHaveTextContent("y = 3,5·x + 42");
   });
   it("interpolacion-explorador: extrapolaciones y valores raros", () => {
     show("interpolacion-explorador", [7.3, 6]);
     expect(screen.getByTestId("tool-int-lineal")).toHaveTextContent("67,55 %");
-    expect(screen.getByTestId("tool-int-tipo")).toHaveTextContent("Recta: extrapolación · parábola: interpolación");
+    expect(screen.getByTestId("tool-int-tipo")).toHaveTextContent("Recta: extrapolación; parábola: interpolación");
     const b = show("interpolacion-explorador", [Number.NaN, 99]);
     expect(screen.getAllByTestId("tool-int-grafica").length).toBeGreaterThan(0);
     b.unmount();

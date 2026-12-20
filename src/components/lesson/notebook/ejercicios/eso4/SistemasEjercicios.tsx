@@ -34,6 +34,18 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`x = 5,\ y = 2`,
   },
   {
+    title: "Suma 20 y el doble",
+    level: "basico",
+    lesson: 7,
+    statement: "Dos números suman 20. Si al mayor le sumamos 1, obtenemos el doble del menor. ¿Qué números son?",
+    steps: [
+      { tex: String.raw`\begin{cases} x + y = 20 \\ x + 1 = 2y \end{cases}`, say: "Llamamos x al mayor e y al menor." },
+      { tex: String.raw`x = 2y - 1 \;\Rightarrow\; 2y - 1 + y = 20`, say: "Despejamos x en la segunda y sustituimos." },
+      { tex: String.raw`3y = 21 \;\Rightarrow\; y = 7 \qquad x = 13`, say: "Despejamos y y calculamos x." },
+    ],
+    answer: "13 y 7",
+  },
+  {
     title: "Reducción",
     level: "medio",
     lesson: 5,
@@ -58,6 +70,54 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "(3, 4) y (4, 3)",
     answerTex: String.raw`(3,\ 4) \qquad (4,\ 3)`,
+  },
+  {
+    title: "Camisa y jersey rebajados",
+    level: "medio",
+    lesson: 7,
+    statement: "Una camisa y un jersey costaban juntos 90 €. Con un 20 % de rebaja en la camisa y un 10 % en el jersey, ahora cuestan 76 €. ¿Cuánto costaba cada uno?",
+    steps: [
+      { tex: String.raw`\begin{cases} x + y = 90 \\ 0{,}80x + 0{,}90y = 76 \end{cases}`, say: "Llamamos x a la camisa e y al jersey; con rebaja pagamos el 80 % y el 90 %." },
+      { tex: String.raw`0{,}80x + 0{,}90\,(90 - x) = 76`, say: "Sustituimos y = 90 − x." },
+      { tex: String.raw`81 - 0{,}10x = 76 \;\Rightarrow\; x = 50 \qquad y = 40`, say: "Despejamos y calculamos el jersey." },
+    ],
+    answer: "La camisa costaba 50 € y el jersey, 40 €",
+  },
+  {
+    title: "Vender perdiendo dinero",
+    level: "medio",
+    lesson: 8,
+    statement: "Alguien compra una moto y una bici por 2 000 €. Tiempo después las vende por 1 760 €: en la moto pierde un 10 % y en la bici, un 15 %. ¿Cuánto le costó cada una?",
+    steps: [
+      { tex: String.raw`\begin{cases} x + y = 2\,000 \\ 0{,}90x + 0{,}85y = 1\,760 \end{cases}`, say: "Llamamos x a la moto e y a la bici; al venderlas recupera el 90 % y el 85 %." },
+      { tex: String.raw`0{,}90x + 0{,}85\,(2\,000 - x) = 1\,760`, say: "Sustituimos y." },
+      { tex: String.raw`1\,700 + 0{,}05x = 1\,760 \;\Rightarrow\; x = 1\,200 \qquad y = 800`, say: "Despejamos." },
+    ],
+    answer: "La moto le costó 1 200 € y la bici, 800 €",
+  },
+  {
+    title: "La mezcla de la cafetería",
+    level: "medio",
+    lesson: 7,
+    statement: "Una cafetería quiere 30 kg de mezcla de dos cafés de 5 €/kg y 8 €/kg que salga a 6 €/kg. ¿Cuántos kilos pone de cada uno?",
+    steps: [
+      { tex: String.raw`\begin{cases} x + y = 30 \\ 5x + 8y = 6 \cdot 30 \end{cases}`, say: "Contamos kilos en una ecuación y euros en la otra." },
+      { tex: String.raw`5x + 8\,(30 - x) = 180 \;\Rightarrow\; 240 - 3x = 180`, say: "Sustituimos y = 30 − x." },
+      { tex: String.raw`x = 20 \qquad y = 10`, say: "Despejamos." },
+    ],
+    answer: "20 kg del de 5 €/kg y 10 kg del de 8 €/kg",
+  },
+  {
+    title: "Seis veces la edad del hijo",
+    level: "medio",
+    lesson: 7,
+    statement: "Un padre tiene seis veces la edad de su hijo. Dentro de 12 años tendrá el triple. ¿Qué edad tiene cada uno?",
+    steps: [
+      { tex: String.raw`\begin{cases} x = 6y \\ x + 12 = 3\,(y + 12) \end{cases}`, say: "Llamamos x al padre e y al hijo; dentro de 12 años los dos suman 12." },
+      { tex: String.raw`6y + 12 = 3y + 36`, say: "Sustituimos x = 6y." },
+      { tex: String.raw`3y = 24 \;\Rightarrow\; y = 8 \qquad x = 48`, say: "Despejamos." },
+    ],
+    answer: "El hijo tiene 8 años y el padre, 48",
   },
   {
     title: "Perímetro y diagonal",
@@ -86,6 +146,30 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`p = 40 - 15 = 25`, say: "Comprobamos: hace 5 años, 20 y 5; dentro de 5, 30 y 15." },
     ],
     answer: "El padre tiene 25 años y el hijo, 10",
+  },
+  {
+    title: "Dos coches de frente",
+    level: "reto",
+    lesson: 7,
+    statement: "Dos ciudades están a 360 km. A la vez salen un coche de A hacia B a 100 km/h y otro de B hacia A a 80 km/h. ¿Cuándo se cruzan? ¿A qué distancia de A?",
+    steps: [
+      { tex: String.raw`\begin{cases} x = 100\,t \\ 360 - x = 80\,t \end{cases}`, say: "Llamamos x a la distancia desde A al punto de encuentro y t al tiempo, el mismo para los dos." },
+      { tex: String.raw`360 = 180\,t \;\Rightarrow\; t = 2 \text{ h}`, say: "Sumamos las dos ecuaciones: x se va." },
+      { tex: String.raw`x = 100 \cdot 2 = 200 \text{ km}`, say: "Sustituimos t." },
+    ],
+    answer: "Se cruzan a las 2 horas, a 200 km de A",
+  },
+  {
+    title: "Área 60 y perímetro 34",
+    level: "reto",
+    lesson: 6,
+    statement: "Un rectángulo tiene 60 m² de área y 34 m de perímetro. ¿Cuánto miden sus lados?",
+    steps: [
+      { tex: String.raw`\begin{cases} x + y = 17 \\ x\,y = 60 \end{cases}`, say: "Escribimos el semiperímetro y el área: es un sistema no lineal." },
+      { tex: String.raw`x\,(17 - x) = 60 \;\Rightarrow\; x^2 - 17x + 60 = 0`, say: "Sustituimos y = 17 − x." },
+      { tex: String.raw`x = \frac{17 \pm 7}{2} \;\Rightarrow\; x = 12 \ \text{o}\ x = 5`, say: "Resolvemos la ecuación de segundo grado." },
+    ],
+    answer: "Los lados miden 12 m y 5 m",
   },
 ];
 
@@ -154,9 +238,16 @@ function Rectangulo({ beat }: { beat: number }) {
 const FIGURES: (ExerciseFigure | null)[] = [
   rectas([(x) => (11 - x) / 3, (x) => 2 * x - 1], [-1, 6, -1, 6], [2, 3]),
   rectas([(x) => (x - 1) / 2, (x) => 7 - x], [0, 8, -1, 6], [5, 2]),
+  null,
   rectas([(x) => (7 - 3 * x) / 2, (x) => (5 * x - 37) / 3], [-1, 8, -8, 6], [5, -4], 1),
   NoLineal,
+  null,
+  null,
+  null,
+  null,
   Rectangulo,
+  null,
+  null,
   null,
 ];
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -393,7 +393,7 @@ export default function E46Cuadrilateros() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · una diagonal, dos triángulos">Cuatro ángulos que suman 360°</PageHeading>
+              <PageHeading eyebrow="Explicar; una diagonal, dos triángulos">Cuatro ángulos que suman 360°</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -423,7 +423,7 @@ export default function E46Cuadrilateros() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos pares de lados paralelos">Paralelogramos</PageHeading>
+              <PageHeading eyebrow="Explicar; dos pares de lados paralelos">Paralelogramos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -455,7 +455,7 @@ export default function E46Cuadrilateros() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · un par de lados paralelos o ninguno">Trapecios y trapezoides</PageHeading>
+              <PageHeading eyebrow="Explicar; un par de lados paralelos o ninguno">Trapecios y trapezoides</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -491,7 +491,7 @@ export default function E46Cuadrilateros() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Un rombo de diagonales 6 y 8</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Un rombo de diagonales 6 y 8</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -500,9 +500,7 @@ export default function E46Cuadrilateros() {
                 </p>
                 <p className="nb-caption">B y D saltan de cuadrícula en cuadrícula; cada casilla mide 1.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

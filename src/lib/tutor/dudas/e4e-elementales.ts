@@ -198,7 +198,7 @@ export const DUDAS_E4E_ELEMENTALES: ExerciseDoubts[] = [
   {
     id: "e4e-elementales-bacterias",
     setId: "e4e-elementales",
-    index: 2,
+    index: 3,
     course: "4.º de ESO",
     sections: [
       {
@@ -287,7 +287,7 @@ export const DUDAS_E4E_ELEMENTALES: ExerciseDoubts[] = [
   {
     id: "e4e-elementales-traslacion",
     setId: "e4e-elementales",
-    index: 3,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -377,7 +377,7 @@ export const DUDAS_E4E_ELEMENTALES: ExerciseDoubts[] = [
   {
     id: "e4e-elementales-lanzamiento",
     setId: "e4e-elementales",
-    index: 4,
+    index: 6,
     course: "4.º de ESO",
     sections: [
       {
@@ -467,7 +467,7 @@ export const DUDAS_E4E_ELEMENTALES: ExerciseDoubts[] = [
   {
     id: "e4e-elementales-coche",
     setId: "e4e-elementales",
-    index: 5,
+    index: 7,
     course: "4.º de ESO",
     sections: [
       {
@@ -546,6 +546,161 @@ export const DUDAS_E4E_ELEMENTALES: ExerciseDoubts[] = [
               { say: "Calculamos a los 20 años.", tex: String.raw`20\,000 \cdot 0{,}85^{20} \approx 775` },
             ],
             result: { say: "No: se acerca a 0 cada vez más despacio, pero nunca llega." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-elementales-alquiler",
+    setId: "e4e-elementales",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ele4-alquiler-1a",
+            question: "¿Por qué 1,04?",
+            steps: [
+              { say: "Sumamos al 100 % del alquiler un 4 %: el 104 %." },
+            ],
+            result: { say: "Subir un 4 % es multiplicar por 1,04." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ele4-alquiler-2a",
+            question: "¿Por qué no sumo 5 veces 24 €?",
+            steps: [
+              { say: "Calculamos cada subida sobre el alquiler ya subido, así que cada año sube algo más que el anterior." },
+            ],
+            result: { say: "Con sumas saldrían 720 €, menos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ele4-alquiler-3a",
+            question: "¿Por qué exponencial?",
+            steps: [
+              { say: "Vemos que la variable está en el exponente: multiplicamos x veces por lo mismo." },
+            ],
+            result: { say: "Crece cada vez más deprisa." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-elementales-sobres",
+    setId: "e4e-elementales",
+    index: 5,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ele4-sobres-1a",
+            question: "¿Por qué es tan caro con 10?",
+            steps: [
+              { say: "Repartimos 500 € de gastos fijos entre solo 10 sobres: 50 € cada uno." },
+            ],
+            result: { say: "Más el 0,20 € de cada sobre." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ele4-sobres-2a",
+            question: "¿Cómo sale 20 500?",
+            steps: [
+              { say: "Calculamos el numerador: 0,2 · 100 000 + 500 = 20 500." },
+            ],
+            result: { say: "Es ya el coste total." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ele4-sobres-3a",
+            question: "¿Qué es la asíntota?",
+            steps: [
+              { say: "Pensamos en 500 entre un número enorme: casi 0." },
+              { say: "Nos queda que y se acerca a 0,2 sin llegar." },
+            ],
+            result: { say: "Asíntota horizontal y = 0,2." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-elementales-furgoneta",
+    setId: "e4e-elementales",
+    index: 8,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ele4-furgoneta-1a",
+            question: "¿Por qué 0,88?",
+            steps: [
+              { say: "Restamos al 100 % el 12 % que pierde: queda el 88 %." },
+            ],
+            result: { say: "Decrece: la base es menor que 1." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ele4-furgoneta-2a",
+            question: "¿Cómo calculo 0,88⁴?",
+            steps: [
+              { say: "Usamos la tecla de potencia de la calculadora: 0,5997…" },
+            ],
+            result: { say: "Por 20 000: unos 11 994 €." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ele4-furgoneta-3a",
+            question: "¿Por qué comparamos con 0,5?",
+            steps: [
+              { say: "Buscamos la mitad del precio: el factor por el que multiplicamos tiene que valer 0,5." },
+            ],
+            result: { say: "Pasa de 0,53 a 0,46." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ele4-furgoneta-4a",
+            question: "¿Por qué el sexto año?",
+            steps: [
+              { say: "Comprobamos que tras 5 años aún vale el 53 % y tras 6, ya el 46 %." },
+            ],
+            result: { say: "Lo cruza durante el sexto." },
           },
         ],
       },

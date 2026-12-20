@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -180,7 +180,7 @@ export default function A27RepartosProporcionales() {
           const unitW = totalW / 8;
           return (
             <>
-              <PageHeading eyebrow="Explicar · partes del total">Repartir en partes iguales a los valores</PageHeading>
+              <PageHeading eyebrow="Explicar; partes del total">Repartir en partes iguales a los valores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -276,7 +276,7 @@ export default function A27RepartosProporcionales() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · fracciones invariantes">Solo importa la proporción</PageHeading>
+              <PageHeading eyebrow="Explicar; fracciones invariantes">Solo importa la proporción</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -341,7 +341,7 @@ export default function A27RepartosProporcionales() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · gastos compartidos">Repartir según el tiempo o la cantidad</PageHeading>
+              <PageHeading eyebrow="Explicar; gastos compartidos">Repartir según el tiempo o la cantidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -428,7 +428,7 @@ export default function A27RepartosProporcionales() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Alquiler de la motosierra</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Alquiler de la motosierra</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -436,12 +436,10 @@ export default function A27RepartosProporcionales() {
                 </p>
                 <p>Arrastra los dos divisores sobre la barra del total hasta que cada tramo muestre lo que paga cada vecino.</p>
                 <Note tone="blue">
-                  Juan: <strong>{es(juan)} €</strong> · Pedro: <strong>{es(pedro)} €</strong> · Rufino: <strong>{es(rufino)} €</strong> (suma: 264 €).
+                  Juan: <strong>{es(juan)} €</strong>; Pedro: <strong>{es(pedro)} €</strong>; Rufino: <strong>{es(rufino)} €</strong> (suma: 264 €).
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -458,7 +456,7 @@ export default function A27RepartosProporcionales() {
                     Total del alquiler: 264 € (12 días)
                   </text>
                   <text x={86} y={66} fontSize={13} fill={C.muted} pointerEvents="none">
-                    Juan: 2 días · Pedro: 3 días · Rufino: 7 días
+                    Juan: 2 días; Pedro: 3 días; Rufino: 7 días
                   </text>
 
                   {/* Regla graduada */}

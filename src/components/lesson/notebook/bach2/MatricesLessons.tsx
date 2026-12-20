@@ -82,7 +82,7 @@ export function M01Concepto() {
       check={(s) => checkIndices(s.sel)}
       theory={[
         {
-          eyebrow: "Explicar · tabla",
+          eyebrow: "Explicar; tabla",
           title: "Ordenar datos en una tabla",
           say: "Una matriz de orden m × n son números dispuestos en m filas y n columnas. Se nombra con mayúscula y sus elementos con minúscula y dos subíndices.",
           doubt: ["¿Qué orden tiene la de los juguetes?", "2 × 3: dos semanas (filas) y tres tipos (columnas)."],
@@ -103,7 +103,7 @@ export function M01Concepto() {
           ),
         },
         {
-          eyebrow: "Explicar · elementos",
+          eyebrow: "Explicar; elementos",
           title: "El elemento aᵢⱼ",
           say: "aᵢⱼ es el elemento de la fila i y la columna j. Siempre va primero la fila.",
           doubt: ["¿Y si me lío?", "«Fila antes que columna», como en las coordenadas de una tabla: primero bajas, luego vas a la derecha."],
@@ -116,7 +116,7 @@ export function M01Concepto() {
           ),
         },
         {
-          eyebrow: "Explicar · igualdad",
+          eyebrow: "Explicar; igualdad",
           title: "Cuándo dos matrices son iguales",
           say: "A = B si tienen la misma dimensión y coinciden elemento a elemento. Cada igualdad de matrices son tantas ecuaciones como elementos.",
           doubt: ["¿Y si tienen distinta dimensión?", "Nunca son iguales, aunque se parezcan."],
@@ -170,7 +170,7 @@ export function M02Tipos() {
       check={(s) => checkTriangular(s.zeros)}
       theory={[
         {
-          eyebrow: "Explicar · forma",
+          eyebrow: "Explicar; forma",
           title: "Fila, columna, cuadrada",
           say: "Una matriz fila tiene una sola fila; una columna, una sola columna. Es cuadrada si tiene tantas filas como columnas.",
           doubt: ["¿Qué es la diagonal principal?", "En una cuadrada, los aᵢᵢ: de arriba a la izquierda a abajo a la derecha."],
@@ -182,7 +182,7 @@ export function M02Tipos() {
           ),
         },
         {
-          eyebrow: "Explicar · ceros",
+          eyebrow: "Explicar; ceros",
           title: "Triangular, diagonal, escalar, identidad",
           say: "Triangular superior: ceros debajo de la diagonal. Diagonal: ceros fuera de ella. Escalar: diagonal con todos iguales. Identidad: escalar con unos.",
           doubt: ["¿Cada tipo contiene al siguiente?", "Sí: la identidad es escalar, la escalar es diagonal y la diagonal es triangular."],
@@ -194,7 +194,7 @@ export function M02Tipos() {
           ),
         },
         {
-          eyebrow: "Explicar · contar",
+          eyebrow: "Explicar; contar",
           title: "¿Cuántos ceros?",
           say: "Debajo de la diagonal de una cuadrada de orden n hay 1 + 2 + … + (n − 1) posiciones.",
           doubt: ["¿Y en orden 4?", "1 + 2 + 3 = 6 ceros; quedan 16 − 6 = 10 elementos."],
@@ -247,7 +247,7 @@ export function M03Suma() {
       check={(s) => checkEscalar(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · suma",
+          eyebrow: "Explicar; suma",
           title: "Suma elemento a elemento",
           say: "Dos matrices de la misma dimensión se suman sumando los elementos que ocupan la misma posición.",
           doubt: ["¿Qué propiedades tiene?", "Las de la suma de números: asociativa, conmutativa, neutro O y opuesta −A."],
@@ -263,7 +263,7 @@ export function M03Suma() {
           ),
         },
         {
-          eyebrow: "Explicar · escalar",
+          eyebrow: "Explicar; escalar",
           title: "Producto por un número",
           say: "Un número k multiplica a todos los elementos de la matriz.",
           doubt: ["¿Qué propiedades cumple?", "k(A + B) = kA + kB, (k + l)A = kA + lA, k(lA) = (kl)A y 1 · A = A."],
@@ -278,7 +278,7 @@ export function M03Suma() {
           ),
         },
         {
-          eyebrow: "Explicar · combinar",
+          eyebrow: "Explicar; combinar",
           title: "Combinaciones lineales",
           say: "Con suma y producto por números se forman expresiones como 2A + B − 5C: se calcula posición a posición.",
           doubt: ["¿Por qué posición a posición?", "Cada posición es independiente: en cada una se hace la misma cuenta con números."],
@@ -348,7 +348,7 @@ export function M05Propiedades() {
       check={(s) => checkConmuta(s.a, s.d)}
       theory={[
         {
-          eyebrow: "Explicar · propiedades",
+          eyebrow: "Explicar; propiedades",
           title: "Lo que sí cumple y lo que no",
           say: "El producto de matrices es asociativo y distributivo y tiene neutro I. Pero en general AB ≠ BA.",
           doubt: ["¿Y AB = O?", "No obliga a que A o B sean nulas: el producto de matrices tiene divisores de cero."],
@@ -363,7 +363,7 @@ export function M05Propiedades() {
           ),
         },
         {
-          eyebrow: "Explicar · dimensiones",
+          eyebrow: "Explicar; dimensiones",
           title: "AB y BA pueden ni parecerse",
           say: "Si A es 3 × 2 y B es 2 × 3, AB es 3 × 3 y BA es 2 × 2: ni siquiera tienen la misma dimensión.",
           doubt: ["¿Cuándo se pueden multiplicar?", "Si las columnas de la primera coinciden con las filas de la segunda."],
@@ -376,7 +376,7 @@ export function M05Propiedades() {
           ),
         },
         {
-          eyebrow: "Explicar · conmutar",
+          eyebrow: "Explicar; conmutar",
           title: "Matrices que sí conmutan",
           say: "Hay parejas que conmutan: por ejemplo, cualquier matriz con la identidad, o con un múltiplo de ella, kI.",
           doubt: ["¿Por qué kI?", "Multiplicar por kI es multiplicar por el número k, y eso conmuta con todo."],
@@ -457,7 +457,7 @@ export function M06Potencias() {
       check={(s) => checkPotencia(s.n)}
       theory={[
         {
-          eyebrow: "Explicar · patrón",
+          eyebrow: "Explicar; patrón",
           title: "Calcular Aⁿ: buscar el patrón",
           say: "Aⁿ es A multiplicada por sí misma n veces. Para n grande se calculan A², A³… hasta ver un patrón.",
           doubt: ["¿Y si se repite?", "Si Aᵏ = I, las potencias se repiten de k en k."],
@@ -474,7 +474,7 @@ export function M06Potencias() {
           ),
         },
         {
-          eyebrow: "Explicar · fórmulas",
+          eyebrow: "Explicar; fórmulas",
           title: "Tres fórmulas útiles",
           say: "Hay potencias con forma conocida: la cizalla suma n en una casilla, la matriz de unos se multiplica por 2 y las diagonales elevan cada elemento.",
           doubt: ["¿Cómo se demuestran?", "Calculando las primeras y comprobando que el patrón se mantiene (inducción)."],
@@ -491,7 +491,7 @@ export function M06Potencias() {
           ),
         },
         {
-          eyebrow: "Explicar · ciclos",
+          eyebrow: "Explicar; ciclos",
           title: "Potencias que se repiten",
           say: "Si A⁴ = I, para calcular A⁵⁰ se divide 50 entre 4: A⁵⁰ = (A⁴)¹² · A² = A².",
           doubt: ["¿Y A⁹⁷?", "97 = 4 · 24 + 1: A⁹⁷ = A."],

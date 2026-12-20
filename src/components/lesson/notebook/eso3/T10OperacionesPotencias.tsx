@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { PrimeChips } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 export type PowerChip = { b: number; gone: boolean };
 export type PowerSimplifyState = {
   num: PowerChip[];
@@ -215,7 +216,7 @@ export default function T10OperacionesPotencias() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · misma base">Potencias de la misma base</PageHeading>
+              <PageHeading eyebrow="Explicar; misma base">Potencias de la misma base</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -240,7 +241,7 @@ export default function T10OperacionesPotencias() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Producto, cociente y potencia de una potencia con fichas">
                     <text x={88} y={32} fontSize={13} fill={C.muted}>
-                      2³ · 2²: se juntan 3 + 2 factores
+                      {hsub("2³ · 2²: se juntan 3 + 2 factores")}
                     </text>
                     <PrimeChips x={88} y={62} primes={[2, 2, 2]} r={14} />
                     <text x={200} y={67} fontSize={18} fill={C.ink}>
@@ -248,19 +249,19 @@ export default function T10OperacionesPotencias() {
                     </text>
                     <PrimeChips x={214} y={62} primes={[2, 2]} r={14} />
                     <text x={296} y={67} fontSize={15} fill={C.curve}>
-                      = 2⁵
+                      {hsub("= 2⁵")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <text x={88} y={116} fontSize={13} fill={C.muted}>
-                          3⁵ : 3²: cada 3 de abajo tacha uno de arriba
+                          {hsub("3⁵ : 3²: cada 3 de abajo tacha uno de arriba")}
                         </text>
                         <PrimeChips x={88} y={142} primes={[3, 3, 3, 3, 3]} dim={[0, 1]} r={14} />
                         <line x1={88} y1={164} x2={266} y2={164} stroke={C.ink} strokeWidth={1.6} />
                         <PrimeChips x={88} y={186} primes={[3, 3]} dim={[0, 1]} r={14} />
                         <text x={286} y={169} fontSize={15} fill={C.secant}>
-                          = 3³
+                          {hsub("= 3³")}
                         </text>
                       </g>
                     )}
@@ -268,7 +269,7 @@ export default function T10OperacionesPotencias() {
                     {beat >= 2 && (
                       <g>
                         <text x={44} y={236} fontSize={13} fill={C.muted}>
-                          (2⁴)³: 3 grupos de 4 doses = 2¹²
+                          {hsub("(2⁴)³: 3 grupos de 4 doses = 2¹²")}
                         </text>
                         {[0, 1, 2].map((g) => (
                           <g key={g}>
@@ -297,7 +298,7 @@ export default function T10OperacionesPotencias() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · agrupar bases">Potencias con el mismo exponente</PageHeading>
+              <PageHeading eyebrow="Explicar; agrupar bases">Potencias con el mismo exponente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -316,7 +317,7 @@ export default function T10OperacionesPotencias() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Agrupación de 2 y 5 en decenas y contraste con la suma al cuadrado">
                     <text x={36} y={36} fontSize={13} fill={C.muted}>
-                      5 parejas de (2 · 5) forman 10⁵
+                      {hsub("5 parejas de (2 · 5) forman 10⁵")}
                     </text>
                     {[0, 1, 2, 3, 4].map((g) => (
                       <g key={g}>
@@ -325,7 +326,7 @@ export default function T10OperacionesPotencias() {
                       </g>
                     ))}
                     <text x={240} y={114} textAnchor="middle" fontSize={14} fill={C.tangent}>
-                      2⁵ · 5⁵ = (2 · 5)⁵ = 10⁵ = 100 000
+                      {hsub("2⁵ · 5⁵ = (2 · 5)⁵ = 10⁵ = 100 000")}
                     </text>
 
                     {beat >= 1 && (
@@ -334,7 +335,7 @@ export default function T10OperacionesPotencias() {
                           Con suma no vale:
                         </text>
                         <text x={36} y={172} fontSize={14} fill={INK.red}>
-                          (2 + 3)² ≠ 2² + 3²
+                          {hsub("(2 + 3)² ≠ 2² + 3²")}
                         </text>
                         <g transform="translate(250, 158)">
                           <text x={30} y={-8} textAnchor="middle" fontSize={13} fill={C.ink}>
@@ -354,10 +355,10 @@ export default function T10OperacionesPotencias() {
                           <rect x={60} y={0} width={90} height={60} fill={`${INK.red}33`} stroke={INK.red} strokeWidth={1.5} strokeDasharray="4 3" />
                           <rect x={0} y={60} width={60} height={90} fill={`${INK.red}33`} stroke={INK.red} strokeWidth={1.5} strokeDasharray="4 3" />
                           <text x={30} y={35} textAnchor="middle" fontSize={14} fill={C.curve}>
-                            2² = 4
+                            {hsub("2² = 4")}
                           </text>
                           <text x={105} y={110} textAnchor="middle" fontSize={14} fill={C.secant}>
-                            3² = 9
+                            {hsub("3² = 9")}
                           </text>
                           <text x={105} y={35} textAnchor="middle" fontSize={13} fill={INK.red}>
                             2·3
@@ -378,7 +379,7 @@ export default function T10OperacionesPotencias() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · descomponer bases">Reducir a factores primos</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; descomponer bases">Reducir a factores primos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -424,7 +425,7 @@ export default function T10OperacionesPotencias() {
                         />
                         {beat >= 2 && (
                           <text x={240} y={276} textAnchor="middle" fontSize={17} fontWeight={600} fill={C.tangent}>
-                            Quedan 2 · 2 · 2 = 2³ = 8
+                            {hsub("Quedan 2 · 2 · 2 = 2³ = 8")}
                           </text>
                         )}
                       </>
@@ -481,7 +482,7 @@ export default function T10OperacionesPotencias() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Simplifica la fracción</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Simplifica la fracción</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Descompón las fichas compuestas y tacha factores iguales arriba y abajo hasta dejar el resultado irreducible:</p>
@@ -490,9 +491,7 @@ export default function T10OperacionesPotencias() {
                   Pulsa una ficha con borde discontinuo (10, 6 o 15) para partirla en primos. Pulsa un primo de arriba y otro igual de abajo para tacharlos.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -511,7 +510,7 @@ export default function T10OperacionesPotencias() {
                   </g>
                   {solved && (
                     <text x={240} y={146} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.tangent} pointerEvents="none">
-                      = 2² = 4
+                      {hsub("= 2² = 4")}
                     </text>
                   )}
                 </svg>

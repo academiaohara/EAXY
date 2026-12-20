@@ -16,7 +16,7 @@ const valueOf = (track: Track) =>
 /**
  * Valor numérico que se desliza hasta `target` cuando cambia `key` (el paso de
  * la explicación). Si `target` cambia sin que cambie `key` —el alumno arrastra
- * un punto—, sigue al valor al instante. Con «reducir movimiento» o «Ver todo», salta.
+ * un punto—, sigue al valor al instante. Con «reducir movimiento» o al saltar al final de la pista, salta.
  */
 export function useTween(target: number, key: unknown, ms = 700): number {
   const reduced = useReducedMotion();

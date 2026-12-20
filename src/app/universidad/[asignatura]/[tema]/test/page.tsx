@@ -4,10 +4,11 @@ import { NotebookCourseProvider } from "@/components/lesson/notebook/course";
 import { TopicQuiz, type QuizItem } from "@/components/university/test-quiz";
 import { UNIVERSITY_SUBJECTS, universityHref, universitySubject } from "@/content/university/catalog";
 import { universityTopicTest } from "@/content/university/tests";
+import { topicQuizId } from "@/content/university/tests/types";
 
 type Props = {
   params: Promise<{ asignatura: string; tema: string }>;
-  searchParams: Promise<{ pregunta?: string | string[] }>;
+  searchParams: Promise<{ pregunta?: string | string[]; resumen?: string | string[] }>;
 };
 
 const find = (asignatura: string, tema: string) => {
@@ -36,8 +37,15 @@ export default async function UniversityTopicTestPage({ params, searchParams }: 
   const found = find(asignatura, tema);
   if (!found) notFound();
   const { subject, topic, questions } = found;
-  const pregunta = (await searchParams).pregunta;
-  const start = Math.max(0, Number(Array.isArray(pregunta) ? pregunta[0] : pregunta) - 1 || 0);
+  const query = await searchParams;
+  const resumen = Array.isArray(query.resumen) ? query.resumen[0] : query.resumen;
+  const pregunta = Array.isArray(query.pregunta) ? query.pregunta[0] : query.pregunta;
+  const start =
+    resumen === "1" || resumen === "true"
+      ? questions.length
+      : pregunta !== undefined
+        ? Math.max(0, Number(pregunta) - 1 || 0)
+        : undefined;
 
   const items: QuizItem[] = questions.map((question) => {
     return {
@@ -56,10 +64,10 @@ export default async function UniversityTopicTestPage({ params, searchParams }: 
       value={{
         backHref: `${universityHref(subject.slug)}?tema=${topic.slug}&modo=practica`,
         backLabel: subject.title,
-        kicker: `${subject.title} · Tema ${topic.number}. ${topic.title}`,
+        kicker: `${subject.title}; Tema ${topic.number}. ${topic.title}`,
       }}
     >
-      <TopicQuiz id={`uni-test:${subject.slug}:${topic.slug}`} title={`Test · ${topic.title}`} items={items} start={start} />
+      <TopicQuiz id={topicQuizId(subject.slug, topic.slug)} title={`Test; ${topic.title}`} items={items} start={start} />
     </NotebookCourseProvider>
   );
 }

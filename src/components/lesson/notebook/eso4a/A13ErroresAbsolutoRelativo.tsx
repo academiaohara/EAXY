@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { nat, natTex } from "../naturales-1eso/shared";
 import { plainRelation } from "../format";
 
+import { hsub } from "../svg-sub";
 const CINTA_SRC = "/lesson/notebook/decimales-2-4esoa/cinta-agrimensor.png";
 
 function CintaAgrimensorFallback({ x, y }: { x: number; y: number }) {
@@ -149,7 +150,7 @@ export default function A13ErroresAbsolutoRelativo() {
           const xP0 = (v: number) => 60 + ((v - 175000) / 10000) * 360;
           return (
             <>
-              <PageHeading eyebrow="Explicar · distancia al valor real">Error absoluto: cuánto nos equivocamos</PageHeading>
+              <PageHeading eyebrow="Explicar; distancia al valor real">Error absoluto: cuánto nos equivocamos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -201,7 +202,7 @@ export default function A13ErroresAbsolutoRelativo() {
                           {nat(183594)}
                         </text>
                         <text x={(xP0(180000) + xP0(183594)) / 2} y={146} textAnchor="middle" fontSize={12} fontWeight={600} fill={INK.red}>
-                          E_a = {nat(3594)}
+                          {hsub("E_a = ")}{nat(3594)}
                         </text>
                       </g>
                     )}
@@ -215,7 +216,7 @@ export default function A13ErroresAbsolutoRelativo() {
                           {nat(185000)}
                         </text>
                         <text x={240} y={256} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                          Sin conocer el valor real, sabemos que E_a &lt; {nat(5000)}
+                          {hsub("Sin conocer el valor real, sabemos que E_a < ")}{nat(5000)}
                         </text>
                       </g>
                     )}
@@ -230,7 +231,7 @@ export default function A13ErroresAbsolutoRelativo() {
           const digits = ["8", "1", "3", "9", "4"];
           return (
             <>
-              <PageHeading eyebrow="Explicar · primera cifra suprimida">La cota del error al redondear</PageHeading>
+              <PageHeading eyebrow="Explicar; primera cifra suprimida">La cota del error al redondear</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -288,7 +289,7 @@ export default function A13ErroresAbsolutoRelativo() {
                       <g>
                         <rect x={70} y={240} width={340} height={46} rx={8} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.5} />
                         <text x={240} y={268} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                          Intervalo de redondeo: [{nat(80500)}, {nat(81500)}) → E_a &lt; 500
+                          Intervalo de redondeo: [{nat(80500)}, {nat(81500)}{hsub(") → E_a < 500")}
                         </text>
                       </g>
                     )}
@@ -302,7 +303,7 @@ export default function A13ErroresAbsolutoRelativo() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · comparar mediciones">Error relativo: el peso del error</PageHeading>
+              <PageHeading eyebrow="Explicar; comparar mediciones">Error relativo: el peso del error</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -326,23 +327,23 @@ export default function A13ErroresAbsolutoRelativo() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Comparación del error relativo entre 126 km, 13 m y 1 cifra significativa">
                     <text x={44} y={48} fontSize={13} fill={C.muted}>
-                      Distancia entre ciudades: 126 km (E_a &lt; 0,5 km)
+                      {hsub("Distancia entre ciudades: 126 km (E_a < 0,5 km)")}
                     </text>
                     <rect x={44} y={58} width={360} height={26} rx={6} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.5} />
                     <rect x={44} y={58} width={4} height={26} rx={2} fill={C.tangent} />
                     <text x={44} y={104} fontSize={13} fontWeight={600} fill={C.tangent}>
-                      E_r &lt; 0,5 / 126 {plainRelation(0.5 / 126, 3)} (0,4 %) · muy precisa
+                      {hsub("E_r < 0,5 / 126 ")}{plainRelation(0.5 / 126, 3)} (0,4 %) · muy precisa
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <text x={44} y={148} fontSize={13} fill={C.muted}>
-                          Anchura de un arroyo: 13 m (E_a &lt; 0,5 m)
+                          {hsub("Anchura de un arroyo: 13 m (E_a < 0,5 m)")}
                         </text>
                         <rect x={44} y={158} width={360} height={26} rx={6} fill={`${C.secant}18`} stroke={C.secant} strokeWidth={1.5} />
                         <rect x={44} y={158} width={16} height={26} rx={3} fill={`${C.secant}66`} stroke={C.secant} strokeWidth={1.3} />
                         <text x={44} y={204} fontSize={13} fontWeight={600} fill={C.secant}>
-                          E_r &lt; 0,5 / 13 {plainRelation(0.5 / 13, 3)} (3,8 %) · menos precisa
+                          {hsub("E_r < 0,5 / 13 ")}{plainRelation(0.5 / 13, 3)} (3,8 %) · menos precisa
                         </text>
                       </g>
                     )}
@@ -375,7 +376,7 @@ export default function A13ErroresAbsolutoRelativo() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Acota el error absoluto y relativo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Acota el error absoluto y relativo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -386,9 +387,7 @@ export default function A13ErroresAbsolutoRelativo() {
                 </p>
                 <Formula tex={`E_a < ${natTex(state.cotaEa)} \\qquad E_r < ${es(state.cotaEr, 2).replace(",", "{,}")}\\;(${es(state.cotaEr * 100, 0)}\\,\\%)`} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -402,7 +401,7 @@ export default function A13ErroresAbsolutoRelativo() {
                     fallback={<CintaAgrimensorFallback x={60} y={32} />}
                   />
                   <text x={92} y={36} fontSize={13} fontWeight={600} fill={C.ink} pointerEvents="none">
-                    1. Cota absoluta E_a alrededor de {nat(APPROX)}
+                    {hsub("1. Cota absoluta E_a alrededor de ")}{nat(APPROX)}
                   </text>
 
                   <rect
@@ -447,7 +446,7 @@ export default function A13ErroresAbsolutoRelativo() {
                   />
 
                   <text x={LEFT} y={208} fontSize={13} fontWeight={600} fill={C.ink} pointerEvents="none">
-                    2. Cota del error relativo E_r &lt; cota E_a / aproximación
+                    {hsub("2. Cota del error relativo E_r < cota E_a / aproximación")}
                   </text>
                   <line x1={LEFT} y1={248} x2={RIGHT} y2={248} stroke={C.ink} strokeWidth={1.6} pointerEvents="none" />
                   <rect
@@ -477,7 +476,7 @@ export default function A13ErroresAbsolutoRelativo() {
                     );
                   })}
                   <text x={handleErPx} y={230} textAnchor="middle" fontSize={12} fontWeight={600} fill={colEr} pointerEvents="none">
-                    E_r &lt; {es(state.cotaEr, 2)}
+                    {hsub("E_r < ")}{es(state.cotaEr, 2)}
                   </text>
                   <DraggablePoint
                     x={handleErPx}

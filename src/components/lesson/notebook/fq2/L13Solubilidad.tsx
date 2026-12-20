@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -34,7 +34,7 @@ export const MIN_TEMP = (() => {
 
 export function checkHeat(T: number) {
   const s = solubility(T);
-  if (T === MIN_TEMP) return { ok: true, message: `Conseguido: a ${T} °C caben unos ${decimalNumber(s, 0).plain} g, y ya se disuelven los 50 g. Más frío, sobraría sal.` };
+  if (T === MIN_TEMP) return { ok: true, message: `Conseguido: a ${T} °C se disuelven hasta unos ${decimalNumber(s, 0).plain} g, así que ya se disuelven los 50 g. A 30 °C solo se disuelven 46 g y sobraría sal.` };
   if (s < SALT) return { ok: false, message: `A ${T} °C solo se disuelven unos ${decimalNumber(s, 0).plain} g: quedan ${decimalNumber(SALT - s, 0).plain} g en el fondo.` };
   return { ok: false, message: `A ${T} °C se disuelve todo, pero has calentado de más: con menos temperatura también bastaría.` };
 }
@@ -111,25 +111,89 @@ export default function L13Solubilidad() {
   ];
 
   return (
-    <Notebook lessonId="fq2-13" title="Solubilidad y saturación" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-13" title="Solubilidad y saturación" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0) {
-          const vaso = (x: number, extra: number, label: string, k: number) => (
-            <g opacity={beat >= k ? 1 : 0.2}>
-              <rect x={x} y={130} width={110} height={120} fill={`${C.curve}33`} />
-              <path d={`M${x},90 V250 H${x + 110} V90`} fill="none" stroke={C.ink} strokeWidth={2} />
-              {Array.from({ length: 14 }, (_, i) => (
-                <rect key={i} x={x + 8 + ((i * 31) % 94)} y={244 - ((i * 47) % 104)} width={4} height={4} fill={C.secant} />
-              ))}
-              {extra > 0 && <path d={`M${x + 20},248 q35,-${extra} 70,0 z`} fill={C.secant} />}
-              <text x={x + 55} y={278} textAnchor="middle" fontSize={13} fill={C.ink}>
-                {label}
-              </text>
-            </g>
-          );
+          const vessels: {
+            x: number;
+            title: string;
+            sub: string;
+            tag: string;
+            tagColor: string;
+            waterFill: string;
+            crystals: [number, number][];
+            precipitate: boolean;
+            subColor?: string;
+          }[] = [
+            {
+              x: 24,
+              title: "insaturada",
+              sub: "admite más",
+              tag: "poco soluto",
+              tagColor: C.curve,
+              waterFill: `${C.curve}22`,
+              crystals: [
+                [24, 152],
+                [74, 144],
+                [48, 178],
+                [84, 198],
+                [30, 214],
+              ],
+              precipitate: false,
+            },
+            {
+              x: 185,
+              title: "saturada",
+              sub: "no cabe más",
+              tag: "justo el máximo",
+              tagColor: C.tangent,
+              waterFill: `${C.curve}38`,
+              crystals: [
+                [18, 138],
+                [46, 134],
+                [74, 140],
+                [92, 152],
+                [28, 162],
+                [58, 158],
+                [84, 174],
+                [18, 186],
+                [46, 182],
+                [70, 196],
+                [92, 202],
+                [26, 212],
+                [54, 210],
+                [80, 220],
+                [38, 226],
+              ],
+              precipitate: false,
+            },
+            {
+              x: 346,
+              title: "precipita",
+              sub: "el exceso cae al fondo",
+              tag: "pasa del máximo",
+              tagColor: C.derivative,
+              waterFill: `${C.curve}38`,
+              crystals: [
+                [20, 136],
+                [50, 134],
+                [82, 142],
+                [34, 156],
+                [66, 154],
+                [92, 168],
+                [22, 178],
+                [54, 176],
+                [78, 190],
+                [36, 198],
+                [66, 198],
+              ],
+              precipitate: true,
+              subColor: C.derivative,
+            },
+          ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuánto cabe">Insaturada, saturada o sobresaturada</PageHeading>
+              <PageHeading eyebrow="Explicar; cuánto cabe">Insaturada, saturada o sobresaturada</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -139,14 +203,49 @@ export default function L13Solubilidad() {
                     <p><strong>Saturada:</strong> tiene justo el máximo. Lo que se añada se queda en el fondo.</p>
                   </Reveal>
                   <Reveal at={2} beat={beat}>
-                    <p><strong>Sobresaturada:</strong> tiene más del máximo, por ejemplo al enfriar una saturada con cuidado. Es inestable y el exceso acaba precipitando.</p>
+                    <p><strong>Sobresaturada:</strong> tiene más del máximo, por ejemplo al enfriar una saturada con cuidado. Es inestable y el exceso acaba precipitando. Cuando ya hay cristales en el fondo y se alcanza el equilibrio, el líquido que queda está saturado.</p>
                   </Reveal>
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tres vasos: insaturada, saturada y con sal en el fondo">
-                    {vaso(20, 0, "insaturada", 0)}
-                    {vaso(185, 0, "saturada", 1)}
-                    {vaso(350, 16, "precipita", 2)}
+                    <text x={240} y={34} textAnchor="middle" fontSize={14} fill={C.muted}>
+                      En 100 g de agua a la misma temperatura
+                    </text>
+                    {vessels.map((v, k) => (
+                      <g key={v.title} opacity={beat >= k ? 1 : 0.2}>
+                        <text x={v.x + 55} y={72} textAnchor="middle" fontSize={12} fill={v.tagColor}>
+                          {v.tag}
+                        </text>
+                        <rect x={v.x} y={122} width={110} height={116} fill={v.waterFill} />
+                        <path d={`M${v.x},122 q27.5,-3 55,0 t55,0`} fill="none" stroke={`${C.curve}88`} strokeWidth={1.4} />
+                        {v.crystals.map(([dx, cy], i) => (
+                          <rect key={i} x={v.x + dx} y={cy} width={4} height={4} fill="#ffffff" stroke="#64748b" strokeWidth={0.7} />
+                        ))}
+                        {v.precipitate && (
+                          <g>
+                            <line x1={v.x + 42} y1={198} x2={v.x + 42} y2={214} stroke={C.muted} strokeWidth={1.2} strokeDasharray="3 3" />
+                            <line x1={v.x + 68} y1={198} x2={v.x + 68} y2={214} stroke={C.muted} strokeWidth={1.2} strokeDasharray="3 3" />
+                            <path d={`M${v.x + 16},237 Q${v.x + 55},204 ${v.x + 94},237 Z`} fill="#f8fafc" stroke="#94a3b8" strokeWidth={1.3} strokeLinejoin="round" />
+                            {[
+                              [28, 231],
+                              [42, 224],
+                              [55, 220],
+                              [68, 225],
+                              [80, 231],
+                            ].map(([dx, cy], i) => (
+                              <rect key={i} x={v.x + dx} y={cy} width={3.5} height={3.5} fill="#ffffff" stroke="#94a3b8" strokeWidth={0.7} />
+                            ))}
+                          </g>
+                        )}
+                        <path d={`M${v.x},84 V238 H${v.x + 110} V84`} fill="none" stroke={C.ink} strokeWidth={2} strokeLinejoin="round" />
+                        <text x={v.x + 55} y={264} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
+                          {v.title}
+                        </text>
+                        <text x={v.x + 55} y={282} textAnchor="middle" fontSize={12} fill={v.subColor ?? C.muted}>
+                          {v.sub}
+                        </text>
+                      </g>
+                    ))}
                   </svg>
                 </div>
               </div>
@@ -156,7 +255,7 @@ export default function L13Solubilidad() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · solubilidad y temperatura">La curva de solubilidad</PageHeading>
+              <PageHeading eyebrow="Explicar; solubilidad y temperatura">La curva de solubilidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -185,7 +284,7 @@ export default function L13Solubilidad() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · proporcional al agua">Con otra cantidad de agua</PageHeading>
+              <PageHeading eyebrow="Explicar; proporcional al agua">Con otra cantidad de agua</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -218,29 +317,57 @@ export default function L13Solubilidad() {
           );
         const solved = result?.ok === true;
         const s = solubility(state.temp);
+        const residue = Math.max(0, SALT - s);
+        const grains = Math.round(residue);
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Calienta lo justo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Calienta lo justo</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">En 100 g de agua hay 50 g de nitrato de potasio. ¿A qué temperatura mínima se disuelve todo?</p>
-                <p className="nb-caption">Arrastra el punto morado a lo largo de la curva: la temperatura cambia de 5 en 5 °C.</p>
-                <Formula tex={`T = ${state.temp}\\ ^{\\circ}\\text{C} \\qquad \\text{caben} \\approx ${decimalNumber(s, 0).tex}\\ \\text{g}`} />
+                <p className="nb-lead">Hay 50 g de nitrato de potasio en 100 g de agua. Busca la primera temperatura de la escala de 5 en 5 °C a la que desaparece el último cristal.</p>
+                <p className="nb-caption">Mueve el punto sobre la curva. Compara el vaso con el del paso anterior.</p>
+                <svg className="nb-graph" viewBox="0 0 480 136" role="img" aria-label={`A ${state.temp} °C quedan unos ${grains} gramos sin disolver`}>
+                  {[Math.max(0, state.temp - 5), state.temp].map((t, i) => {
+                    const left = Math.round(Math.max(0, SALT - solubility(t)));
+                    if (i === 0 && state.temp === 0) return null;
+                    return (
+                      <g key={i} transform={`translate(${i * 238 + 14} 4)`}>
+                        <path d="M7 34 H101 V112 H7 Z" fill={`${C.curve}22`} />
+                        <path d="M7 34 H101" stroke={C.curve} />
+                        <path d="M2 14 L7 20 V112 H101 V20 L106 14" stroke={C.ink} fill="none" strokeWidth={2} />
+                        {Array.from({ length: left }, (_, j) => (
+                          <rect key={j} x={12 + j % 10 * 8.6} y={104 - Math.floor(j / 10) * 7} width={6} height={6} rx={1} stroke={C.muted} fill="#fff" />
+                        ))}
+                        <text x={114} y={39} fontSize={19} fill={i ? C.curve : C.muted}>{t} °C</text>
+                        <text x={114} y={67} fontSize={15} fill={left ? C.ink : C.tangent}>{left ? `≈ ${left} g` : "Sin sólido"}</text>
+                        <text x={114} y={87} fontSize={14} fill={C.muted}>en el fondo</text>
+                      </g>
+                    );
+                  })}
+                </svg>
+                <Formula tex={`T = ${state.temp}\\ ^{\\circ}\\text{C},\\quad \\text{solubilidad} \\approx ${decimalNumber(s, 0).tex}\\ \\text{g}`} />
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((v) => ({ ...v, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((v) => ({ ...v, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: elegir la temperatura en la curva de solubilidad">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: elegir la temperatura en la curva de solubilidad">
                   <Axes>
                     <line x1={X(0)} x2={X(80)} y1={Y(SALT)} y2={Y(SALT)} stroke={C.curve} strokeDasharray="6 4" />
                     <text x={X(80)} y={Y(SALT) - 6} textAnchor="end" fontSize={12} fill={C.curve}>
-                      50 g
+                      50 g (tu sal)
                     </text>
+                    <line x1={X(0)} x2={X(state.temp)} y1={Y(s)} y2={Y(s)} stroke={solved ? C.tangent : C.point} strokeDasharray="4 3" />
                     <line x1={X(state.temp)} x2={X(state.temp)} y1={Y(0)} y2={Y(s)} stroke={solved ? C.tangent : C.point} strokeDasharray="4 3" />
+                    <text x={84} y={84} fontSize={13} fontWeight={600} fill={solved ? C.tangent : C.ink}>
+                      {`A ${state.temp} °C se disuelven hasta ≈ ${decimalNumber(s, 0).plain} g`}
+                    </text>
+                    <text x={84} y={102} fontSize={12} fill={s < SALT ? C.derivative : C.tangent}>
+                      {s < SALT
+                        ? `faltan por disolver ≈ ${decimalNumber(SALT - s, 0).plain} g (en el fondo)`
+                        : "≥ 50 g → se disuelve toda la sal"}
+                    </text>
                     <DraggablePoint
                       x={X(state.temp)}
                       y={Y(s)}

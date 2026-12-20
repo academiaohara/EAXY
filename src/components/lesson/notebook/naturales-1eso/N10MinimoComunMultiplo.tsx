@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -106,7 +106,7 @@ export default function N10MinimoComunMultiplo() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · múltiplos comunes">Cuándo vuelven a coincidir</PageHeading>
+              <PageHeading eyebrow="Explicar; múltiplos comunes">Cuándo vuelven a coincidir</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Dos autobuses salen a la vez: uno cada 4 min y otro cada 6 min.</p>
@@ -152,7 +152,7 @@ export default function N10MinimoComunMultiplo() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el mayor exponente">Con factores primos</PageHeading>
+              <PageHeading eyebrow="Explicar; el mayor exponente">Con factores primos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">m.c.m.(12, 18)</p>
@@ -189,7 +189,7 @@ export default function N10MinimoComunMultiplo() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · atajos">Dos casos sin cuentas</PageHeading>
+              <PageHeading eyebrow="Explicar; atajos">Dos casos sin cuentas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -232,7 +232,7 @@ export default function N10MinimoComunMultiplo() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Dos faros</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Dos faros</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -241,9 +241,7 @@ export default function N10MinimoComunMultiplo() {
                 </p>
                 <p className="nb-caption">Al mover T aparecen los destellos que ya han ocurrido.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

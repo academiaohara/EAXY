@@ -183,7 +183,7 @@ export function ParticulasIsotoposFb1Explorador({ block }: { block: ToolBlock })
       </Svg>
       <Readout>
         <Stat color={MANIM.yellow} label="Especie">{`${nombreElemento(s.Z)}-${A}${s.q === 0 ? "" : s.q > 0 ? ` (catión ${s.q}+)` : ` (anión ${Math.abs(s.q)}−)`}`}</Stat>
-        <Stat color={MANIM.red} label="Protones · neutrones · electrones">{`${p.p} · ${p.n} · ${p.e}`}</Stat>
+        <Stat color={MANIM.red} label="Protones; neutrones; electrones">{`${p.p}; ${p.n}; ${p.e}`}</Stat>
         <Stat color={MANIM.purple} label="Carga neta">{`${s.q > 0 ? "+" : ""}${s.q} (${s.q === 0 ? "átomo neutro" : "ion"})`}</Stat>
         <Stat color={MANIM.green} label="Isótopos">{`mismo Z (${s.Z}), distinto A: cambia solo el nº de neutrones`}</Stat>
       </Readout>
@@ -319,8 +319,8 @@ export function NumerosCuanticosFb1Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={v.ok ? MANIM.green : MANIM.red} label="Validez">{v.motivo}</Stat>
         <Stat color={MANIM.blue} label="Subnivel">{s.l <= s.n - 1 ? nombreSubnivel(s.n, s.l) : "—"}</Stat>
-        <Stat color={MANIM.orange} label="Orbitales del subnivel · electrones máx.">{`${orbitales} orbitales · ${capacidad(s.l)} e⁻`}</Stat>
-        <Stat color={MANIM.purple} label="Capa n: orbitales · electrones máx.">{`${s.n * s.n} orbitales · ${2 * s.n * s.n} e⁻`}</Stat>
+        <Stat color={MANIM.orange} label="Orbitales del subnivel; electrones máx.">{`${orbitales} orbitales; ${capacidad(s.l)} e⁻`}</Stat>
+        <Stat color={MANIM.purple} label="Capa n: orbitales; electrones máx.">{`${s.n * s.n} orbitales; ${2 * s.n * s.n} e⁻`}</Stat>
       </Readout>
       <Note>En el modelo <b>mecanocuántico</b> cada electrón se describe con 4 <b>números cuánticos</b>: <b>n</b> (1, 2, 3…): tamaño y energía del nivel; <b>l</b> (0 … n−1): <b>forma</b> del orbital (0 = s esférico, 1 = p lobular, 2 = d, 3 = f); <b>m_l</b> (−l … +l): <b>orientación</b> en el espacio (hay 2l+1 orbitales por subnivel); <b>m_s</b> (±½): <b>espín</b>. Un <b>orbital</b> (n, l, m_l) es la región donde es más probable encontrar al electrón y cabe un máximo de <b>2 electrones</b> con espines opuestos (<b>principio de exclusión de Pauli</b>: no hay dos electrones con los cuatro números iguales). Cada capa n tiene n² orbitales y admite 2n² electrones.</Note>
     </Frame>
@@ -375,8 +375,8 @@ export function ConfiguracionFb1Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.yellow} label={`Configuración de ${nombreElemento(s.Z)}${s.q === 0 ? "" : s.q > 0 ? ` (${s.q}+)` : ` (${Math.abs(s.q)}−)`}`}>{valido ? textoConfig(cfg) : "no válida"}</Stat>
         <Stat color={MANIM.blue} label="Notación abreviada">{valido ? configAbreviada(s.Z, s.q) : "—"}</Stat>
-        <Stat color={MANIM.orange} label="Electrones desapareados · magnetismo">{valido ? `${des} · ${des > 0 ? "paramagnético" : "diamagnético"}` : "—"}</Stat>
-        <Stat color={MANIM.green} label="Números cuánticos del último electrón">{ult ? `(${ult.n}, ${ult.l}, ${ult.ml}, ${ult.ms > 0 ? "+½" : "−½"}) · ${ult.sub}` : "—"}</Stat>
+        <Stat color={MANIM.orange} label="Electrones desapareados; magnetismo">{valido ? `${des}; ${des > 0 ? "paramagnético" : "diamagnético"}` : "—"}</Stat>
+        <Stat color={MANIM.green} label="Números cuánticos del último electrón">{ult ? `(${ult.n}, ${ult.l}, ${ult.ml}, ${ult.ms > 0 ? "+½" : "−½"}); ${ult.sub}` : "—"}</Stat>
         <Stat color={MANIM.purple} label="Electrones de la capa más externa (n máx.)">{valido ? `${cfg.filter((x) => x.n === capa).reduce((a, x) => a + x.e, 0)}` : "—"}</Stat>
       </Readout>
       <Note>La <b>configuración electrónica</b> reparte los electrones en orbitales siguiendo tres reglas: <b>principio de construcción (Aufbau)</b>: se llenan primero los de menor energía (1s, 2s, 2p, 3s, 3p, <b>4s</b>, 3d, 4p, 5s, 4d, 5p… regla de Madelung, n + l creciente); <b>exclusión de Pauli</b>: máx. 2 electrones por orbital, de espín opuesto; y <b>regla de Hund</b>: en orbitales de igual energía se coloca un electrón en cada uno con espines paralelos antes de aparearlos. Hay <b>excepciones</b> por la estabilidad de subniveles llenos o semillenos (Cr, Cu, Mo, Ag…). Los <b>cationes</b> pierden primero los electrones de la capa más externa (el 4s antes que el 3d). Con electrones desapareados el átomo es <b>paramagnético</b>; sin ellos, <b>diamagnético</b>.</Note>

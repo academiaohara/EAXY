@@ -306,7 +306,7 @@ export function CapitalesSistemaExplorador({ block }: { block: ToolBlock }) {
       <div className="flex flex-col gap-2 text-[color:var(--stage-ink,#fff)]" data-testid="tool-readout">
         <MathRenderer text={`$\\begin{cases} x + y = ${thou(v.total)} \\\\ ${num(v.r1 / 100)}x ${v.r2 < 0 ? "-" : "+"} ${num(Math.abs(v.r2) / 100)}y = ${thou(v.g)} \\end{cases}$`} className="text-xl" />
         <p className="text-lg font-semibold" style={{ color: r && r.ok ? MANIM.green : MANIM.red }} data-testid="tool-capitales">
-          {!r ? "Con el mismo tipo en las dos partes no se puede repartir" : r.ok ? `x = ${eur(r.x)} · y = ${eur(r.y)}` : "Sin sentido: una de las partes saldría negativa"}
+          {!r ? "Con el mismo tipo en las dos partes no se puede repartir" : r.ok ? `x = ${eur(r.x)}; y = ${eur(r.y)}` : "Sin sentido: una de las partes saldría negativa"}
         </p>
         {share !== null ? (
           <svg viewBox="0 0 420 36" className="w-full" aria-hidden>

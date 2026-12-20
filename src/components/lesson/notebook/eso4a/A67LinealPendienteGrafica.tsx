@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -178,7 +178,7 @@ export default function A67LinealPendienteGrafica() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · significado de m">Cuánto sube cuando avanzas uno</PageHeading>
+              <PageHeading eyebrow="Explicar; significado de m">Cuánto sube cuando avanzas uno</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -193,7 +193,7 @@ export default function A67LinealPendienteGrafica() {
                   </Reveal>
                   <Reveal at={2} beat={beat}>
                     <Note tone="purple">
-                      <strong>m &gt; 0</strong>: sube · <strong>m = 0</strong>: horizontal ·{" "}
+                      <strong>m &gt; 0</strong>: sube; <strong>m = 0</strong>: horizontal ·{" "}
                       <strong>m &lt; 0</strong>: baja. Cuanto mayor es |m|, más inclinada está.
                     </Note>
                   </Reveal>
@@ -251,7 +251,7 @@ export default function A67LinealPendienteGrafica() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · lectura sobre la gráfica">Leer un escalón en la cuadrícula</PageHeading>
+              <PageHeading eyebrow="Explicar; lectura sobre la gráfica">Leer un escalón en la cuadrícula</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -316,7 +316,7 @@ export default function A67LinealPendienteGrafica() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · signo de Δy">Pendiente positiva y negativa</PageHeading>
+              <PageHeading eyebrow="Comparar; signo de Δy">Pendiente positiva y negativa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Compara dos rectas leídas entre puntos exactos:</p>
@@ -389,7 +389,7 @@ export default function A67LinealPendienteGrafica() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Reto: pendiente −2/3
             </PageHeading>
             <div className="nb-columns">
@@ -406,9 +406,7 @@ export default function A67LinealPendienteGrafica() {
                 </Note>
                 <Formula tex={texSlopeRatio(state.ax, state.ay, state.bx, state.by)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

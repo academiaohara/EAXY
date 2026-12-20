@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { Notebook } from "@/components/lesson/notebook/notebook";
 import { NotebookCourseProvider } from "@/components/lesson/notebook/course";
@@ -34,8 +34,10 @@ beforeEach(() => localStorage.clear());
 afterEach(cleanup);
 
 describe("cuaderno dentro del curso", () => {
-  it("vuelve al tema y marca la lección empezada y, con el reto conseguido, completada", () => {
+  it("vuelve al tema y marca la lección empezada y, con el reto conseguido, completada", async () => {
     const view = render(<Lesson done={false} />);
+    // La hoja «Explora» (un solo paso) cuenta como vista entera tras un momento abierta.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 400)));
     expect(screen.getByRole("link", { name: /Derivadas/ })).toHaveAttribute(
       "href",
       "/aprender/curso/c/tema/t",

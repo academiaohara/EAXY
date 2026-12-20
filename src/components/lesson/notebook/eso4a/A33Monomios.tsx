@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const CAJA_ORTOEDRO_SRC = "/lesson/notebook/algebra-1-4esoa/caja-ortoedro.png";
 
 function CajaOrtoedroFallback({ x, y }: { x: number; y: number }) {
@@ -177,7 +178,7 @@ export default function A33Monomios() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · partes y grado">Un monomio: un número por letras</PageHeading>
+              <PageHeading eyebrow="Explicar; partes y grado">Un monomio: un número por letras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -207,10 +208,10 @@ export default function A33Monomios() {
 
                     <rect x={206} y={36} width={178} height={60} rx={10} fill={`${C.curve}1e`} stroke={C.curve} strokeWidth={2} />
                     <text x={295} y={76} textAnchor="middle" fontSize={30} fontWeight={700} fill={C.curve}>
-                      x²y
+                      {hsub("x²y")}
                     </text>
                     <text x={295} y={116} textAnchor="middle" fontSize={14} fill={C.curve}>
-                      parte literal (x² · y¹)
+                      {hsub("parte literal (x² · y¹)")}
                     </text>
 
                     {beat >= 1 && (
@@ -221,7 +222,7 @@ export default function A33Monomios() {
                         </text>
                         <rect x={262} y={140} width={158} height={46} rx={8} fill={`${C.muted}16`} stroke={C.muted} strokeWidth={1.6} />
                         <text x={341} y={168} textAnchor="middle" fontSize={15} fill={C.ink}>
-                          5 = 5x⁰ → grado 0
+                          {hsub("5 = 5x⁰ → grado 0")}
                         </text>
                       </g>
                     )}
@@ -231,10 +232,10 @@ export default function A33Monomios() {
                         <rect x={60} y={208} width={360} height={82} rx={10} fill={`${C.tangent}12`} stroke={C.tangent} strokeWidth={1.7} />
                         <Sketch src={CAJA_ORTOEDRO_SRC} x={118} y={250} w={54} h={50} fallback={<CajaOrtoedroFallback x={118} y={250} />} />
                         <text x={274} y={242} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.tangent}>
-                          Ortoedro de base x · x y altura y
+                          Ortoedro de base x; x y altura y
                         </text>
                         <text x={274} y={268} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.ink}>
-                          V = x²y (grado 3)
+                          {hsub("V = x²y (grado 3)")}
                         </text>
                       </g>
                     )}
@@ -248,7 +249,7 @@ export default function A33Monomios() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · idéntica parte literal">Monomios semejantes</PageHeading>
+              <PageHeading eyebrow="Explicar; idéntica parte literal">Monomios semejantes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -270,13 +271,13 @@ export default function A33Monomios() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Comparación de monomios semejantes y no semejantes a 5x²">
                     <rect x={165} y={32} width={150} height={48} rx={10} fill={`${C.curve}20`} stroke={C.curve} strokeWidth={2.2} />
                     <text x={240} y={62} textAnchor="middle" fontSize={20} fontWeight={700} fill={C.curve}>
-                      Referencia: 5x²
+                      {hsub("Referencia: 5x²")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <text x={60} y={114} fontSize={14} fontWeight={600} fill={C.tangent}>
-                          Semejantes (parte literal x²):
+                          {hsub("Semejantes (parte literal x²):")}
                         </text>
                         {[
                           { label: "7x²", x: 60 },
@@ -326,7 +327,7 @@ export default function A33Monomios() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sustituir y operar">Valor numérico</PageHeading>
+              <PageHeading eyebrow="Explicar; sustituir y operar">Valor numérico</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -347,7 +348,7 @@ export default function A33Monomios() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Evaluación de xy² para x = 3 e y = −2 y aviso sobre paréntesis">
                     <rect x={64} y={36} width={352} height={46} rx={9} fill={`${C.curve}18`} stroke={C.curve} strokeWidth={1.8} />
                     <text x={240} y={65} textAnchor="middle" fontSize={18} fontWeight={600} fill={C.curve}>
-                      Monomio: xy²  con  x = 3,  y = −2
+                      {hsub("Monomio: xy²  con  x = 3,  y = −2")}
                     </text>
 
                     {beat >= 1 && (
@@ -357,7 +358,7 @@ export default function A33Monomios() {
                           1.º potencia
                         </text>
                         <text x={145} y={149} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.point}>
-                          (−2)² = +4
+                          {hsub("(−2)² = +4")}
                         </text>
 
                         <rect x={254} y={104} width={162} height={54} rx={8} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.6} />
@@ -374,7 +375,7 @@ export default function A33Monomios() {
                       <g>
                         <rect x={64} y={190} width={162} height={78} rx={9} fill={`${C.tangent}16`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={145} y={220} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.tangent}>
-                          (−2)² = 4
+                          {hsub("(−2)² = 4")}
                         </text>
                         <text x={145} y={248} textAnchor="middle" fontSize={13} fill={C.tangent}>
                           (−2) · (−2) = +4
@@ -382,7 +383,7 @@ export default function A33Monomios() {
 
                         <rect x={254} y={190} width={162} height={78} rx={9} fill={`${INK.red}14`} stroke={INK.red} strokeWidth={1.8} />
                         <text x={335} y={220} textAnchor="middle" fontSize={18} fontWeight={700} fill={INK.red}>
-                          −2² = −4
+                          {hsub("−2² = −4")}
                         </text>
                         <text x={335} y={248} textAnchor="middle" fontSize={13} fill={INK.red}>
                           ¡sin paréntesis falla!
@@ -453,19 +454,17 @@ export default function A33Monomios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye un monomio</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye un monomio</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
                   Arrastra los tres controles para construir un monomio <strong>M = k · xᵃ · yᵇ</strong> que sea <strong>semejante a −3x²y</strong> y tenga valor numérico <strong>−20</strong> en <strong>x = 2, y = −1</strong>.
                 </p>
                 <Note tone="blue">
-                  M = <strong>{expr}</strong> · grado {state.k === 0 ? "—" : state.a + state.b} · M(2, −1) = <strong>{es(val)}</strong>
+                  M = <strong>{expr}</strong>; grado {state.k === 0 ? "—" : state.a + state.b}; M(2, −1) = <strong>{es(val)}</strong>
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -486,7 +485,7 @@ export default function A33Monomios() {
                       M = {expr}
                     </text>
                     <text x={240} y={76} textAnchor="middle" fontSize={14} fill={isLike ? C.tangent : INK.red}>
-                      {isLike ? "semejante a −3x²y" : "aún no es semejante a −3x²y"} · M(2, −1) = {es(val)}
+                      {hsub(isLike ? "semejante a −3x²y" : "aún no es semejante a −3x²y")}; M(2, −1) = {es(val)}
                     </text>
                   </g>
 

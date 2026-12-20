@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, WorkedSteps } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -75,7 +75,7 @@ export default function E13MultDivDecimales() {
             y0 = 60;
           return (
             <>
-              <PageHeading eyebrow="Explicar · un rectángulo">Multiplicar decimales</PageHeading>
+              <PageHeading eyebrow="Explicar; un rectángulo">Multiplicar decimales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -125,7 +125,7 @@ export default function E13MultDivDecimales() {
           const cx = (i: number) => tx + i * cw + cw / 2;
           return (
             <>
-              <PageHeading eyebrow="Explicar · mover la coma">Por 10, 100, 1 000</PageHeading>
+              <PageHeading eyebrow="Explicar; mover la coma">Por 10, 100, 1 000</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -179,7 +179,7 @@ export default function E13MultDivDecimales() {
             x0 = 30;
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuántas veces cabe">Dividir entre un decimal</PageHeading>
+              <PageHeading eyebrow="Explicar; cuántas veces cabe">Dividir entre un decimal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -218,7 +218,7 @@ export default function E13MultDivDecimales() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el divisor sin coma">Divisor decimal, paso a paso</PageHeading>
+              <PageHeading eyebrow="Explicar; el divisor sin coma">Divisor decimal, paso a paso</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>12 : 0,75. El divisor tiene dos cifras decimales.</p>
@@ -270,15 +270,13 @@ export default function E13MultDivDecimales() {
         );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Quitar la coma del divisor</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Quitar la coma del divisor</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">7,5 : 0,25. Mueve las comas para que el divisor quede sin decimales y el cociente no cambie.</p>
                 <p className="nb-caption">Cada salto a la derecha multiplica por 10.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

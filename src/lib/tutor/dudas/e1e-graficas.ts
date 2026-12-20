@@ -155,7 +155,7 @@ export const DUDAS_E1E_GRAFICAS: ExerciseDoubts[] = [
   {
     id: "e1e-graficas-vela",
     setId: "e1e-graficas",
-    index: 2,
+    index: 3,
     course: "1.º de ESO",
     sections: [
       {
@@ -244,7 +244,7 @@ export const DUDAS_E1E_GRAFICAS: ExerciseDoubts[] = [
   {
     id: "e1e-graficas-temperatura",
     setId: "e1e-graficas",
-    index: 3,
+    index: 4,
     course: "1.º de ESO",
     sections: [
       {
@@ -323,7 +323,7 @@ export const DUDAS_E1E_GRAFICAS: ExerciseDoubts[] = [
   {
     id: "e1e-graficas-frecuencias",
     setId: "e1e-graficas",
-    index: 4,
+    index: 7,
     course: "1.º de ESO",
     sections: [
       {
@@ -402,7 +402,7 @@ export const DUDAS_E1E_GRAFICAS: ExerciseDoubts[] = [
   {
     id: "e1e-graficas-media-moda",
     setId: "e1e-graficas",
-    index: 5,
+    index: 8,
     course: "1.º de ESO",
     sections: [
       {
@@ -481,6 +481,260 @@ export const DUDAS_E1E_GRAFICAS: ExerciseDoubts[] = [
               { say: "Nos piden el valor que se repite, no las veces." },
             ],
             result: { say: "La moda es el valor, 1, no su frecuencia, 8." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 2 · Los cuadrantes. */
+  {
+    id: "e1e-graficas-cuadrantes",
+    setId: "e1e-graficas",
+    index: 2,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "gra1b-cuadrantes-1",
+            question: "¿Qué número va primero?",
+            steps: [{ say: "Movemos primero en horizontal con la primera coordenada y después en vertical con la segunda." }],
+            result: { say: "P en el primer cuadrante." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "gra1b-cuadrantes-2",
+            question: "¿Qué significa negativo?",
+            steps: [{ say: "Movemos a la izquierda si la primera es negativa." }],
+            result: { say: "Q en el segundo." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "gra1b-cuadrantes-3",
+            question: "¿Y si las dos son negativas?",
+            steps: [{ say: "Vamos a la izquierda y hacia abajo." }],
+            result: { say: "R en el tercero." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "gra1b-cuadrantes-4",
+            question: "¿Cómo se numeran?",
+            steps: [{ say: "Contamos los cuadrantes empezando arriba a la derecha y girando al revés que las agujas del reloj." }],
+            result: { say: "S en el cuarto." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 5 · El taxi. */
+  {
+    id: "e1e-graficas-taxi",
+    setId: "e1e-graficas",
+    index: 5,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "gra1b-taxi-1",
+            question: "¿Por qué 3 € con 0 km?",
+            steps: [{ say: "Pagamos la bajada de bandera solo por subir al taxi." }],
+            result: { say: "Empieza en 3 €." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "gra1b-taxi-2",
+            question: "¿Por qué en línea recta?",
+            steps: [{ say: "Comprobamos que cada kilómetro suma siempre lo mismo, 2 €." }],
+            result: { say: "Puntos alineados." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "gra1b-taxi-3",
+            question: "¿Cómo sale 11?",
+            steps: [{ say: "Sumamos la bajada y cuatro kilómetros: 3 + 8." }],
+            result: { say: "11 €." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "gra1b-taxi-4",
+            question: "¿Por qué restamos 3?",
+            steps: [{ say: "Quitamos primero la bajada, que se paga siempre, y repartimos lo que queda." }],
+            result: { say: "3 km." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 6 · Paseo en bici. */
+  {
+    id: "e1e-graficas-bici",
+    setId: "e1e-graficas",
+    index: 6,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "gra1b-bici-1",
+            question: "¿Qué mide la altura?",
+            steps: [{ say: "Leemos el eje vertical: es la distancia a casa." }],
+            result: { say: "20 km." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "gra1b-bici-2",
+            question: "¿Por qué horizontal es parada?",
+            steps: [{ say: "Comprobamos que pasa el tiempo pero la distancia no cambia." }],
+            result: { say: "1 hora." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "gra1b-bici-3",
+            question: "¿Por qué baja la gráfica?",
+            steps: [{ say: "Vemos que la distancia a casa disminuye: está volviendo." }],
+            result: { say: "2 horas." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 9 · Notas del examen. */
+  {
+    id: "e1e-graficas-notas",
+    setId: "e1e-graficas",
+    index: 9,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "gra1b-notas-1",
+            question: "¿Para qué ordenar?",
+            steps: [{ say: "Ordenamos para encontrar los del medio y ver qué se repite." }],
+            result: { say: "Del 4 al 9." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "gra1b-notas-2",
+            question: "¿Por qué entre 10?",
+            steps: [{ say: "Repartimos el total de puntos entre los 10 alumnos." }],
+            result: { say: "6,3." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "gra1b-notas-3",
+            question: "¿Qué es la moda?",
+            steps: [{ say: "Buscamos el dato que más se repite." }],
+            result: { say: "El 6, tres veces." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "gra1b-notas-4",
+            question: "¿Por qué dos centrales?",
+            steps: [{ say: "Contamos 10 datos: no hay uno en medio, sino dos, el quinto y el sexto." }],
+            result: { say: "Mediana 6." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 10 · El cuarto vértice. */
+  {
+    id: "e1e-graficas-rectangulo",
+    setId: "e1e-graficas",
+    index: 10,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "gra1b-rectangulo-1",
+            question: "¿Cómo los marco?",
+            steps: [{ say: "Contamos desde el origen: primero en horizontal y después en vertical." }],
+            result: { say: "A, B y C en el plano." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "gra1b-rectangulo-2",
+            question: "¿Por qué −3 y −1?",
+            steps: [{ say: "Copiamos la x de A y la y de C, porque los lados son horizontales y verticales." }],
+            result: { say: "D(−3, −1)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "gra1b-rectangulo-3",
+            question: "¿Por qué restar −3?",
+            steps: [{ say: "Contamos los cuadraditos de −3 a 3: tres hasta el 0 y tres más." }],
+            result: { say: "Base 6 y altura 3." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "gra1b-rectangulo-4",
+            question: "¿Por qué multiplicar?",
+            steps: [{ say: "Contamos 3 filas de 6 cuadraditos." }],
+            result: { say: "18 cuadraditos." },
           },
         ],
       },

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -152,7 +152,7 @@ export default function A30CalculosPorcentajes() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar por p/100">El tanto por ciento de una cantidad</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar por p/100">El tanto por ciento de una cantidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -212,7 +212,7 @@ export default function A30CalculosPorcentajes() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · parte sobre el total">Qué porcentaje es una parte y el resto</PageHeading>
+              <PageHeading eyebrow="Explicar; parte sobre el total">Qué porcentaje es una parte y el resto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -285,7 +285,7 @@ export default function A30CalculosPorcentajes() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · proceso inverso">Al revés: del porcentaje al total</PageHeading>
+              <PageHeading eyebrow="Explicar; proceso inverso">Al revés: del porcentaje al total</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -348,7 +348,7 @@ export default function A30CalculosPorcentajes() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Aforo y congreso</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Aforo y congreso</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -362,9 +362,7 @@ export default function A30CalculosPorcentajes() {
                   Asiáticos marcados: {state.asian} personas.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -422,7 +420,7 @@ export default function A30CalculosPorcentajes() {
                     2. Asiáticos en el congreso: {state.asian} personas
                   </text>
                   <text x={LEFT} y={190} fontSize={12} fill={C.muted} pointerEvents="none">
-                    Europeos 34 % (51) · Africanos 18 % · Americanos 32 %
+                    Europeos 34 % (51); Africanos 18 %; Americanos 32 %
                   </text>
                   <rect x={LEFT} y={214} width={RIGHT - LEFT} height={28} rx={4} fill="#ffffff" stroke={C.ink} strokeWidth={1.4} pointerEvents="none" />
                   <rect

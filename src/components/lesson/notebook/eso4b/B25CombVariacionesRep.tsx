@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -91,7 +91,7 @@ export default function B25CombVariacionesRep() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tiras con repetición">Un modelo general</PageHeading>
+              <PageHeading eyebrow="Explicar; tiras con repetición">Un modelo general</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Banderas de 3 franjas con 7 colores, que se pueden repetir.</p>
@@ -131,7 +131,7 @@ export default function B25CombVariacionesRep() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un ejemplo">Números con cifras impares</PageHeading>
+              <PageHeading eyebrow="Explicar; un ejemplo">Números con cifras impares</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">¿Cuántos números de 4 cifras se forman solo con cifras impares?</p>
@@ -169,7 +169,7 @@ export default function B25CombVariacionesRep() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · más casos">Bytes y dados</PageHeading>
+              <PageHeading eyebrow="Explicar; más casos">Bytes y dados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Dos casos del mismo modelo:</p>
@@ -201,16 +201,14 @@ export default function B25CombVariacionesRep() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Ocho banderas</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Ocho banderas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Toca las franjas para pintarlas de <strong>rojo o azul</strong> hasta que las <strong>8 banderas sean distintas</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

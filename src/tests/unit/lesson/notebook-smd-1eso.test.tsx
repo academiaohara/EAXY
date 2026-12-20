@@ -14,7 +14,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("1.º ESO · Sistema métrico decimal", () => {
+describe("1.º ESO; Sistema métrico decimal", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("sistema-metrico-magnitudes")).toBe("n1e-19");
     expect(notebookTopicForLesson("sistema-metrico-longitud")).toBe("n1e-20");

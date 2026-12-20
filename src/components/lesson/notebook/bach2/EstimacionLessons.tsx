@@ -46,7 +46,7 @@ export function Es136Muestra() {
       check={(s) => checkMuestra(s.sel.map(Number))}
       theory={[
         {
-          eyebrow: "Explicar · conceptos",
+          eyebrow: "Explicar; conceptos",
           title: "Estudiar una parte para conocer el todo",
           say: "La población es el conjunto de todos los individuos que se estudian; la muestra, un subconjunto de tamaño n. Los parámetros (μ, p) describen la población; los estadísticos (x̄, p̂), la muestra.",
           doubt: ["¿Qué hace la inferencia?", "Estima parámetros a partir de estadísticos, siempre con una probabilidad, nunca con certeza."],
@@ -58,7 +58,7 @@ export function Es136Muestra() {
           ),
         },
         {
-          eyebrow: "Explicar · por qué",
+          eyebrow: "Explicar; por qué",
           title: "¿Por qué no estudiar a todos?",
           say: "A veces es caro o lento, y otras el estudio destruye lo que mide: para medir la duración de unas bombillas hay que fundirlas.",
           doubt: ["¿Y un censo?", "Estudia a toda la población: posible cuando es pequeña o muy importante."],
@@ -70,7 +70,7 @@ export function Es136Muestra() {
           ),
         },
         {
-          eyebrow: "Explicar · variación",
+          eyebrow: "Explicar; variación",
           title: "Cada muestra, un resultado",
           say: "Dos muestras distintas dan, en general, estadísticos distintos. Esa variación es la que estudia la inferencia.",
           doubt: ["¿Entonces no sirve?", "Sí: se sabe cuánto suele variar, y eso permite dar márgenes de error."],
@@ -149,7 +149,7 @@ export function Es137Muestreo() {
       check={(s) => checkEstratos(s.a, s.b, s.c)}
       theory={[
         {
-          eyebrow: "Explicar · aleatorio",
+          eyebrow: "Explicar; aleatorio",
           title: "Que todos tengan la misma oportunidad",
           say: "Un muestreo es aleatorio si se elige al azar y todos pueden entrar. Si no, la muestra puede ser sesgada: errores sistemáticos.",
           doubt: ["¿Un sesgo típico?", "Preguntar solo a los que salen de una tienda: no representan a todos."],
@@ -161,7 +161,7 @@ export function Es137Muestreo() {
           ),
         },
         {
-          eyebrow: "Explicar · tipos",
+          eyebrow: "Explicar; tipos",
           title: "Cuatro tipos",
           say: "Simple: sorteo entre todos. Sistemático: uno de cada k desde un inicio al azar. Estratificado: se divide en grupos y se sortea en cada uno. Por conglomerados: se sortean grupos enteros.",
           doubt: ["¿Estratificado o conglomerados?", "Estratos: se toma algo de cada grupo. Conglomerados: se toman grupos enteros."],
@@ -173,7 +173,7 @@ export function Es137Muestreo() {
           ),
         },
         {
-          eyebrow: "Explicar · afijación",
+          eyebrow: "Explicar; afijación",
           title: "Reparto proporcional",
           say: "En la afijación proporcional, cada estrato aporta a la muestra la misma fracción de sus individuos.",
           doubt: ["¿Muestra de 10 entre 60, 30 y 10?", "1/10 de cada uno: 6, 3 y 1."],
@@ -244,7 +244,7 @@ export function Es138Tamano() {
       check={(s) => checkTercio(100 * s.n)}
       theory={[
         {
-          eyebrow: "Explicar · representativa",
+          eyebrow: "Explicar; representativa",
           title: "Aleatoria y de tamaño suficiente",
           say: "Una muestra es representativa si está elegida al azar y es suficientemente grande. Cinco amigos no representan a los jóvenes de una ciudad.",
           doubt: ["¿Y una muestra enorme pero sesgada?", "Sigue sin servir: el tamaño no arregla el sesgo."],
@@ -252,7 +252,7 @@ export function Es138Tamano() {
           draw: () => <Svg label="Error con n = 100"><ErrorBars n={100} ink={C.secant} /></Svg>,
         },
         {
-          eyebrow: "Explicar · √n",
+          eyebrow: "Explicar; √n",
           title: "El error baja con √n",
           say: "Con p̂ = 0,5 al 95 %, E = 1,96 · √(0,25/n). Con n = 100, E ≈ 0,098; con n = 400, E = 0,049: la mitad.",
           doubt: ["¿Por qué no se divide entre 4?", "Porque n está dentro de la raíz."],
@@ -260,7 +260,7 @@ export function Es138Tamano() {
           draw: () => <Svg label="Error con n = 400"><ErrorBars n={400} ink={C.secant} /></Svg>,
         },
         {
-          eyebrow: "Explicar · coste",
+          eyebrow: "Explicar; coste",
           title: "¿Más es siempre mejor?",
           say: "Más muestra da menos error, pero cuesta más, y la mejora es cada vez menor. Hay que buscar un equilibrio.",
           doubt: ["¿Cuánto cuesta reducir el error a la mitad?", "Cuatro veces más muestra."],
@@ -301,7 +301,7 @@ export function Es139TCL() {
       check={(s) => checkTCL(N139[s.n]!)}
       theory={[
         {
-          eyebrow: "Explicar · teorema",
+          eyebrow: "Explicar; teorema",
           title: "El teorema",
           say: "Si la población tiene media μ y desviación σ, la media x̄ de muestras de tamaño n tiene media μ y desviación σ/√n, y para n grande es aproximadamente normal.",
           doubt: ["¿Cuándo es grande?", "Se suele pedir n ≥ 30. Si la población ya es normal, vale para cualquier n."],
@@ -314,7 +314,7 @@ export function Es139TCL() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Desviación de la media",
           say: "Con μ = 10, σ = 20 y n = 100, x̄ ≈ N(10; 2): σ/√n = 20/10 = 2.",
           doubt: ["¿σ = 6 y n = 36?", "6/6 = 1."],
@@ -326,7 +326,7 @@ export function Es139TCL() {
           ),
         },
         {
-          eyebrow: "Explicar · la mitad",
+          eyebrow: "Explicar; la mitad",
           title: "Reducir a la mitad",
           say: "Para reducir a la mitad la desviación de x̄ hay que multiplicar n por 4.",
           doubt: ["¿Y a la tercera parte?", "Por 9."],
@@ -375,7 +375,7 @@ export function Es140MediaMuestral() {
       check={(s) => checkMediaMuestral(s.h)}
       theory={[
         {
-          eyebrow: "Explicar · tipificar",
+          eyebrow: "Explicar; tipificar",
           title: "Probabilidades de x̄",
           say: "Como x̄ ≈ N(μ, σ/√n), sus probabilidades se calculan tipificando con σ/√n.",
           doubt: ["¿μ = 10, σ = 20, n = 100?", "x̄ ≈ N(10; 2): P(8 < x̄ < 12) = P(−1 < z < 1) = 0,6826."],
@@ -387,7 +387,7 @@ export function Es140MediaMuestral() {
           ),
         },
         {
-          eyebrow: "Explicar · cola",
+          eyebrow: "Explicar; cola",
           title: "Una cola",
           say: "μ = 4, σ = 1,5 y n = 64: σ/√n = 0,1875. P(x̄ < 3,5): z = −0,5/0,1875 ≈ −2,67, y P ≈ 0,0038.",
           doubt: ["¿Y P(x̄ > 4,5)?", "Por simetría, también ≈ 0,0038."],
@@ -399,7 +399,7 @@ export function Es140MediaMuestral() {
           ),
         },
         {
-          eyebrow: "Explicar · simetría",
+          eyebrow: "Explicar; simetría",
           title: "Intervalos centrados",
           say: "Un intervalo centrado en μ de semiancho k · σ/√n tiene la probabilidad de la regla 68-95-99,7.",
           doubt: ["¿μ ± 1 desviación?", "68,26 %."],
@@ -443,7 +443,7 @@ export function Es141Proporcion() {
       check={(s) => checkProporcionMuestral(100 * s.n)}
       theory={[
         {
-          eyebrow: "Explicar · proporción",
+          eyebrow: "Explicar; proporción",
           title: "Una proporción también es una media",
           say: "Si la proporción en la población es p, la proporción p̂ de muestras de tamaño n (con np ≥ 5 y nq ≥ 5) es aproximadamente normal.",
           doubt: ["¿Por qué normal?", "p̂ es la media de muchos ceros y unos: se aplica el teorema central del límite."],
@@ -455,7 +455,7 @@ export function Es141Proporcion() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un ejemplo",
           say: "p = 0,2 y n = 100: √(0,2 · 0,8/100) = 0,04. P(0,16 < p̂ < 0,24) = P(−1 < z < 1) = 0,6826.",
           doubt: ["¿P(p̂ < 0,28)?", "z = 2: 0,9772."],
@@ -467,7 +467,7 @@ export function Es141Proporcion() {
           ),
         },
         {
-          eyebrow: "Explicar · tamaño",
+          eyebrow: "Explicar; tamaño",
           title: "Más muestra, menos dispersión",
           say: "Al crecer n, la campana de p̂ se estrecha: las muestras grandes dan proporciones más parecidas a p.",
           doubt: ["¿Para la mitad de σ?", "Cuatro veces n."],

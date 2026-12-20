@@ -211,7 +211,7 @@ export function PerpendicularPlanoDt1Explorador({ block }: { block: ToolBlock })
       <Readout>
         <Stat color={MANIM.green} label="Distancia del punto al plano">{f2(distancia)} cm</Stat>
         <Stat color={MANIM.red} label="Pie de la perpendicular F (x; e; z)">({f1(pie[0])}; {f1(pie[1])}; {f1(pie[2])})</Stat>
-        <Stat color={MANIM.muted} label="Proyecciones de la normal">r ⟂ α₁ · r′ ⟂ α₂</Stat>
+        <Stat color={MANIM.muted} label="Proyecciones de la normal">r ⟂ α₁; r′ ⟂ α₂</Stat>
       </Readout>
       <Note>Una <b>recta es perpendicular a un plano</b> si sus proyecciones son <b>perpendiculares a las trazas homónimas</b>: r ⟂ α₁ y r′ ⟂ α₂ (el ángulo recto se conserva en la proyección porque un lado es paralelo al plano de proyección). Un <b>plano es perpendicular a otro</b> si contiene una recta perpendicular al segundo. La <b>distancia de un punto a un plano</b> es la longitud del segmento hasta el <b>pie F</b> de la perpendicular; se halla cortando la recta con el plano y obteniendo la verdadera magnitud del segmento aF.</Note>
     </Frame>

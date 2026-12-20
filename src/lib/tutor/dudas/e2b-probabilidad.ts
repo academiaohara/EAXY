@@ -187,7 +187,7 @@ export const DUDAS_E2B_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e2b-probabilidad-binomio",
     setId: "e2b-probabilidad",
-    index: 2,
+    index: 3,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -271,7 +271,7 @@ export const DUDAS_E2B_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e2b-probabilidad-contingencia",
     setId: "e2b-probabilidad",
-    index: 3,
+    index: 4,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -353,7 +353,7 @@ export const DUDAS_E2B_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e2b-probabilidad-bayes",
     setId: "e2b-probabilidad",
-    index: 4,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -421,7 +421,7 @@ export const DUDAS_E2B_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e2b-probabilidad-comite",
     setId: "e2b-probabilidad",
-    index: 5,
+    index: 8,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -497,6 +497,168 @@ export const DUDAS_E2B_PROBABILIDAD: ExerciseDoubts[] = [
             question: "¿Y que el comité sea solo de hombres?",
             steps: [{ say: "Contamos comités de 3 hombres entre 5.", tex: String.raw`\frac{\binom{5}{3}}{84} = \frac{10}{84} = \frac{5}{42}` }],
             result: { say: "La probabilidad es 5/42." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-probabilidad-parejas",
+    setId: "e2b-probabilidad",
+    index: 2,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pbb2-parejas-1a",
+            question: "¿Por qué combinaciones?",
+            steps: [
+              { say: "Comprobamos que elegir a Ana y luego a Luis es lo mismo que al revés." },
+            ],
+            result: { say: "91 casos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pbb2-parejas-2a",
+            question: "¿Hay otra forma?",
+            steps: [
+              { say: "Elegimos a la primera persona: cualquiera vale; la segunda tiene que ser su pareja, 1 de 13." },
+            ],
+            result: { say: "1/13." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-probabilidad-newton",
+    setId: "e2b-probabilidad",
+    index: 5,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pbb2-newton-1a",
+            question: "¿Qué es el término general?",
+            steps: [
+              { say: "Recordamos que cada término elige k veces el primer sumando y el resto el segundo." },
+            ],
+            result: { say: "Con número combinatorio delante." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pbb2-newton-2a",
+            question: "¿Por qué (−1)²?",
+            steps: [
+              { say: "Contamos las veces que elegimos −1: 5 − 3 = 2, un número par." },
+            ],
+            result: { say: "Signo positivo." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pbb2-newton-3a",
+            question: "¿Cómo sale 10?",
+            steps: [
+              { say: "Calculamos 5 sobre 3: 5 · 4 · 3 entre 3 · 2 · 1." },
+            ],
+            result: { say: "10 · 8 = 80." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-probabilidad-trasvase",
+    setId: "e2b-probabilidad",
+    index: 6,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pbb2-trasvase-1a",
+            question: "¿Por qué empezar por A?",
+            steps: [
+              { say: "Seguimos el orden del experimento: primero pasa una bola." },
+            ],
+            result: { say: "Dos ramas." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pbb2-trasvase-2a",
+            question: "¿Por qué 6?",
+            steps: [
+              { say: "Sumamos la bola que llega a las 5 que había." },
+            ],
+            result: { say: "3/6 o 2/6." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pbb2-trasvase-3a",
+            question: "¿Por qué sumar?",
+            steps: [
+              { say: "Juntamos los dos caminos que acaban en blanca, que no pueden pasar a la vez." },
+            ],
+            result: { say: "9/30 + 4/30." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-probabilidad-bayes-trasvase",
+    setId: "e2b-probabilidad",
+    index: 9,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pbb2-bayes-trasvase-1a",
+            question: "¿Por qué Bayes?",
+            steps: [
+              { say: "Vemos que conocemos el resultado final y preguntamos por la causa." },
+            ],
+            result: { say: "Probabilidad a posteriori." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pbb2-bayes-trasvase-2a",
+            question: "¿Tiene sentido 9/13?",
+            steps: [
+              { say: "Comparamos con 3/5 de antes: saber que salió blanca hace más probable que pasara una blanca." },
+            ],
+            result: { say: "Sube del 60 % al 69 %." },
           },
         ],
       },

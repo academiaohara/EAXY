@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Scale } from "../fq2/movimiento";
 import { plainRelation } from "../format";
+import { BalanzaPesasSketch, GloboHelioSketch, JeringaEmboloSketch } from "./tema6-sketches";
 
 /** Física y Química 1.º Bachillerato · 06 Gases y disoluciones · 2. Ecuación de los gases ideales. */
 
@@ -37,14 +39,15 @@ export function checkPiston(v: number) {
   return { ok: false, message: `Con ${String(v).replace(".", ",")} L, P = 12,3 / ${String(v).replace(".", ",")} ${plainRelation(p, 2)} atm. ${p > TARGET_P ? "Demasiada presión: deja más sitio al gas." : "Poca presión: comprime el gas."}` };
 }
 
-const PX = 300 / V_MAX;
+const PX = 240 / V_MAX;
 
 export default function L22GasIdeal() {
   const [state, setState] = useNotebookState("fq1b-22", INITIAL, validate);
   const result = state.checked ? checkPiston(state.v) : null;
   const solved = result?.ok === true;
   const p = pressure(state.v);
-  const pistonX = 80 + state.v * PX;
+  const pistonX = 48 + state.v * PX;
+  const exactV = state.v === TARGET_V;
 
   const pages: NotebookPage[] = [
     {
@@ -74,12 +77,12 @@ export default function L22GasIdeal() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-22" title="Ecuación de los gases ideales" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-22" title="Ecuación de los gases ideales" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la ecuación de estado">PV = nRT</PageHeading>
+              <PageHeading eyebrow="Explicar; la ecuación de estado">PV = nRT</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -93,22 +96,30 @@ export default function L22GasIdeal() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Un mol de cualquier gas ocupa 22,4 litros en condiciones normales">
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <GloboHelioSketch x={64} y={48} w={42} />
+                    <BalanzaPesasSketch x={416} y={48} w={44} />
+                    <rect x={122} y={28} width={236} height={24} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={240} y={44} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      1 mol de gas · 0 °C y 1 atm
+                    </text>
+
                     {["H₂ · 2 g", "O₂ · 32 g", "CO₂ · 44 g"].map((g, i) => (
                       <g key={g}>
-                        <rect x={40 + i * 145} y={90} width={110} height={110} rx={8} fill={`${C.curve}22`} stroke={C.curve} />
-                        <text x={95 + i * 145} y={150} textAnchor="middle" fontSize={14} fill={C.ink}>
-                          {g}
+                        <rect x={40 + i * 144} y={90} width={112} height={116} rx={10} fill="#fffef7" stroke={C.curve} strokeWidth={1.6} />
+                        <text x={96 + i * 144} y={154} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
+                          {hsub(g)}
                         </text>
                         {beat >= 1 && (
-                          <text x={95 + i * 145} y={225} textAnchor="middle" fontSize={13} fill={C.derivative}>
-                            ≈ 22,4 L
-                          </text>
+                          <g>
+                            <rect x={50 + i * 144} y={222} width={92} height={26} rx={8} fill={`${C.derivative}18`} stroke={C.derivative} />
+                            <text x={96 + i * 144} y={239} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.derivative}>
+                              ≈ 22,4 L
+                            </text>
+                          </g>
                         )}
                       </g>
                     ))}
-                    <text x={240} y={70} textAnchor="middle" fontSize={13} fill={C.muted}>
-                      1 mol de cada gas, 0 °C y 1 atm
-                    </text>
                   </svg>
                 </div>
               </div>
@@ -117,7 +128,7 @@ export default function L22GasIdeal() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · n = m / M">Masa y densidad de un gas</PageHeading>
+              <PageHeading eyebrow="Explicar; n = m / M">Masa y densidad de un gas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Oxígeno en un recipiente de 5 L, a 2 atm y 27 °C (300 K).</p>
@@ -130,27 +141,34 @@ export default function L22GasIdeal() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Masa y densidad del oxígeno en un recipiente de 5 litros">
-                    <rect x={40} y={80} width={140} height={150} rx={10} fill={`${C.curve}22`} stroke={C.curve} />
-                    <text x={110} y={160} textAnchor="middle" fontSize={16} fill={C.ink}>
-                      O₂ · 5 L
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <rect x={36} y={76} width={132} height={156} rx={12} fill="#fffef7" stroke={C.curve} strokeWidth={1.6} />
+                    <text x={102} y={152} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.ink}>
+                      {hsub("O₂ · 5 L")}
                     </text>
-                    <text x={110} y={250} textAnchor="middle" fontSize={12} fill={C.muted}>
+                    <text x={102} y={254} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.muted}>
                       2 atm · 300 K
                     </text>
+
                     {beat >= 1 && (
                       <g>
-                        <text x={210} y={120} fontSize={14} fill={C.ink}>
+                        <rect x={190} y={82} width={250} height={42} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                        <text x={315} y={108} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink}>
                           n = 2 · 5 / (0,082 · 300) ≈ 0,407 mol
                         </text>
-                        <text x={210} y={150} fontSize={14} fill={C.ink}>
+                        <rect x={190} y={136} width={250} height={42} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                        <text x={315} y={162} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink}>
                           m ≈ 0,407 · 32 ≈ 13,0 g
                         </text>
                       </g>
                     )}
                     {beat >= 2 && (
-                      <text x={210} y={200} fontSize={14} fill={C.derivative}>
-                        d = 2 · 32 / (0,082 · 300) ≈ 2,60 g/L
-                      </text>
+                      <g>
+                        <rect x={190} y={190} width={250} height={44} rx={9} fill="#fffef7" stroke={C.derivative} strokeWidth={1.5} />
+                        <text x={315} y={217} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={C.derivative}>
+                          d = 2 · 32 / (0,082 · 300) ≈ 2,60 g/L
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -159,34 +177,68 @@ export default function L22GasIdeal() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ajusta el émbolo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ajusta el émbolo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Un cilindro con émbolo contiene 0,5 mol de gas a 27 °C. ¿Qué volumen debe dejarle el émbolo para que la presión sea 1,23 atm? (R = 0,082 atm·L/(mol·K))</p>
                 <p className="nb-caption">Arrastra el punto de la escala de volumen: el émbolo se mueve y la barra de presión cambia. La raya discontinua marca 1,23 atm.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: volumen del cilindro para que la presión sea 1,23 atmósferas">
-                  <path d="M80,50 L400,50 M80,150 L400,150 M80,50 L80,150" stroke={C.ink} strokeWidth={2} fill="none" />
-                  <rect x={81} y={51} width={pistonX - 81} height={98} fill={`${solved ? C.tangent : C.curve}33`} />
-                  <rect x={pistonX} y={46} width={10} height={108} fill={C.ink} />
-                  <line x1={pistonX + 10} x2={pistonX + 50} y1={100} y2={100} stroke={C.ink} strokeWidth={4} />
-                  <text x={240} y={186} textAnchor="end" fontSize={13} fill={C.ink}>
+                  <rect x={14} y={10} width={452} height={152} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.3} />
+                  <JeringaEmboloSketch x={428} y={40} w={38} />
+                  <path d="M48,46 L340,46 M48,140 L340,140 M48,46 L48,140" stroke={C.ink} strokeWidth={2.2} fill="none" />
+                  <rect x={49} y={47} width={pistonX - 49} height={92} fill={`${solved ? C.tangent : C.curve}2c`} />
+                  {Array.from({ length: 6 }, (_, i) => {
+                    const span = Math.max(8, pistonX - 58);
+                    return <circle key={i} cx={54 + ((i + 0.5) / 6) * span} cy={70 + (i % 3) * 24} r={3.5} fill={solved ? C.tangent : C.curve} />;
+                  })}
+                  <rect x={pistonX} y={42} width={10} height={100} rx={2} fill={C.ink} />
+                  <line x1={pistonX + 10} x2={342} y1={93} y2={93} stroke={C.ink} strokeWidth={4} />
+                  <rect x={354} y={76} width={96} height={34} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                  <text x={402} y={98} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.ink}>
+                    {`V = ${String(state.v).replace(".", ",")} L`}
+                  </text>
+
+                  <rect x={14} y={170} width={452} height={82} rx={12} fill="#faf6ec" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.5} />
+                  <text x={96} y={199} textAnchor="end" fontSize={12.5} fontWeight={600} fill={C.ink}>
                     presión
                   </text>
-                  <rect x={250} y={174} width={180} height={18} fill="#fffef7" stroke={C.muted} />
-                  <rect x={250} y={174} width={Math.min(6.5, p) * (180 / 6.5)} height={18} fill={`${solved ? C.tangent : C.derivative}66`} />
-                  <line x1={250 + TARGET_P * (180 / 6.5)} x2={250 + TARGET_P * (180 / 6.5)} y1={166} y2={200} stroke={C.ink} strokeDasharray="3 3" strokeWidth={1.5} />
-                  <text x={340} y={222} textAnchor="middle" fontSize={14} fill={solved ? C.tangent : C.derivative}>
+                  <rect x={106} y={184} width={220} height={22} rx={5} fill="#fffef7" stroke="#d9d0be" />
+                  <rect x={106} y={184} width={Math.min(6.5, p) * (220 / 6.5)} height={22} rx={5} fill={`${solved ? C.tangent : C.derivative}66`} />
+                  <line x1={106 + TARGET_P * (220 / 6.5)} x2={106 + TARGET_P * (220 / 6.5)} y1={176} y2={212} stroke={C.ink} strokeDasharray="3 3" strokeWidth={1.6} />
+
+                  <rect x={338} y={180} width={114} height={28} rx={8} fill="#fffef7" stroke="#d9d0be" />
+                  <text x={395} y={199} textAnchor="middle" fontSize={13} fontWeight={700} fill={solved ? C.tangent : C.derivative}>
                     {`P ${plainRelation(p, 2)} atm`}
                   </text>
-                  <Scale x0={150} y={280} width={224} min={V_MIN} max={V_MAX} step={V_STEP} value={state.v} label="volumen" unit="L" color={C.point} onChange={(v) => setState((s) => { const r = Math.round(v * 2) / 2; return s.v === r ? s : { v: r, checked: false }; })} />
+
+                  <text x={240} y={236} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={exactV ? C.tangent : C.muted}>
+                    {exactV ? "1,23 atm exactos ✓" : p > TARGET_P ? "demasiada presión: abre el émbolo" : "poca presión: comprime el gas"}
+                  </text>
+
+                  <Scale
+                    x0={150}
+                    y={288}
+                    width={224}
+                    min={V_MIN}
+                    max={V_MAX}
+                    step={V_STEP}
+                    value={state.v}
+                    label="volumen"
+                    unit="L"
+                    color={C.point}
+                    onChange={(v) =>
+                      setState((s) => {
+                        const r = Math.round(v * 2) / 2;
+                        return s.v === r ? s : { v: r, checked: false };
+                      })
+                    }
+                  />
                 </svg>
               </div>
             </div>

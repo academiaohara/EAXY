@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -201,7 +201,7 @@ export default function E27AumentosDisminuciones() {
           const PIECE = 56;
           return (
             <>
-              <PageHeading eyebrow="Explicar · sumar al 100 %">Aumento porcentual</PageHeading>
+              <PageHeading eyebrow="Explicar; sumar al 100 %">Aumento porcentual</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Un billete de avión costaba 460 € y sube un 20 %. Partimos el precio en cinco trozos del 20 %:</p>
@@ -254,7 +254,7 @@ export default function E27AumentosDisminuciones() {
           const PIECE = 18;
           return (
             <>
-              <PageHeading eyebrow="Explicar · restar al 100 %">Disminución porcentual</PageHeading>
+              <PageHeading eyebrow="Explicar; restar al 100 %">Disminución porcentual</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Un televisor de 900 € se rebaja un 15 %. Partimos el precio en veinte trocitos del 5 %:</p>
@@ -311,7 +311,7 @@ export default function E27AumentosDisminuciones() {
           const px = (e: number) => X0 + e * 2;
           return (
             <>
-              <PageHeading eyebrow="Explicar · dividir entre el factor">Deshacer una subida</PageHeading>
+              <PageHeading eyebrow="Explicar; dividir entre el factor">Deshacer una subida</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Tras subir un 25 %, un abrigo cuesta 150 €. Ese precio es el 125 % del inicial:</p>
@@ -391,7 +391,7 @@ export default function E27AumentosDisminuciones() {
         const cx = xPrice(state.coatBefore);
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Dos precios en tienda</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Dos precios en tienda</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -401,9 +401,7 @@ export default function E27AumentosDisminuciones() {
                   2. Un abrigo cuesta <strong>150 €</strong> tras subir un <strong>25 %</strong>. Corta su barra para separar el precio <strong>inicial</strong> de la subida.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

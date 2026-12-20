@@ -129,7 +129,7 @@ export const DUDAS_E2E_ALGEBRA: ExerciseDoubts[] = [
   {
     id: "e2e-algebra-sumar",
     setId: "e2e-algebra",
-    index: 2,
+    index: 4,
     course: "2.º de ESO",
     sections: [
       {
@@ -187,7 +187,7 @@ export const DUDAS_E2E_ALGEBRA: ExerciseDoubts[] = [
   {
     id: "e2e-algebra-multiplicar",
     setId: "e2e-algebra",
-    index: 3,
+    index: 5,
     course: "2.º de ESO",
     sections: [
       {
@@ -256,7 +256,7 @@ export const DUDAS_E2E_ALGEBRA: ExerciseDoubts[] = [
   {
     id: "e2e-algebra-valor",
     setId: "e2e-algebra",
-    index: 4,
+    index: 8,
     course: "2.º de ESO",
     sections: [
       {
@@ -308,7 +308,7 @@ export const DUDAS_E2E_ALGEBRA: ExerciseDoubts[] = [
   {
     id: "e2e-algebra-factor",
     setId: "e2e-algebra",
-    index: 5,
+    index: 9,
     course: "2.º de ESO",
     sections: [
       {
@@ -369,6 +369,321 @@ export const DUDAS_E2E_ALGEBRA: ExerciseDoubts[] = [
               { say: "Multiplicamos 3x por cada término del paréntesis.", tex: String.raw`3x \cdot 2x^2 = 6x^3 \qquad 3x \cdot (-3x) = -9x^2 \qquad 3x \cdot 1 = 3x` },
             ],
             result: { say: "Vuelve a salir la expresión de partida." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-algebra-granja",
+    setId: "e2e-algebra",
+    index: 2,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "alg2-gra-letras",
+            question: "¿Por qué se usan letras?",
+            steps: [
+              { say: "No sabemos cuántos animales hay: usamos una letra para cada cantidad." },
+              { say: "Así escribimos una expresión que sirve para cualquier granja." },
+            ],
+            result: { say: "Cada letra es un número que no conocemos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "alg2-gra-4c",
+            question: "¿Por qué 4C?",
+            steps: [
+              { say: "Contamos las patas de C caballos: 4 por cada uno, C veces." },
+              { say: "Lo escribimos 4C, sin el signo de multiplicar." },
+            ],
+            result: { say: "4C son las patas de los caballos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "alg2-gra-comun",
+            question: "¿Son iguales 4C + 4V y 4(C + V)?",
+            steps: [
+              { say: "Quitamos el paréntesis multiplicando el 4 por cada sumando y nos vuelve a salir 4C + 4V." },
+            ],
+            result: { say: "Son la misma expresión: una con factor común y otra sin él." },
+          },
+          {
+            id: "alg2-gra-probar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Probamos con 2 caballos, 1 vaca y 3 gallinas: 4 · 3 + 2 · 3 = 18 patas." },
+              { say: "Contamos a mano: 8 + 4 + 6 = 18." },
+            ],
+            result: { say: "La fórmula da lo mismo que contar." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-algebra-parentesis",
+    setId: "e2e-algebra",
+    index: 3,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "alg2-par-signo",
+            question: "¿Por qué −1 se convierte en +1?",
+            steps: [
+              { say: "Restamos todo el paréntesis: restamos 2x y restamos −1." },
+              { say: "Recordamos que restar un número negativo es sumarlo." },
+            ],
+            result: { say: "Un menos delante del paréntesis cambia todos los signos de dentro." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "alg2-par-semejantes",
+            question: "¿Por qué junto solo los que llevan x?",
+            steps: [
+              { say: "Sumamos monomios semejantes: misma parte literal." },
+              { say: "Un número suelto y un término con x no los podemos juntar." },
+            ],
+            result: { say: "Las x con las x, los números con los números." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "alg2-par-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Damos un valor, por ejemplo x = 1, a la expresión de partida: 4 − 1 + 5 − 2 = 6." },
+              { say: "Lo hacemos en la reducida: 3 + 3 = 6." },
+            ],
+            result: { say: "Dan lo mismo: la reducción está bien." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-algebra-estanque",
+    setId: "e2e-algebra",
+    index: 6,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "alg2-est-menos",
+            question: "¿Por qué es menos 4m y no más?",
+            steps: [
+              { say: "La bomba saca agua: el estanque pierde, así que restamos." },
+              { say: "Si fuera un grifo que echa agua, sumaríamos: 4 500 + 4m." },
+            ],
+            result: { say: "Sacar agua es restar." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "alg2-est-valor",
+            question: "¿Qué es el valor numérico?",
+            steps: [
+              { say: "Cambiamos la letra por un número y hacemos las cuentas." },
+              { say: "Hacemos primero la multiplicación, 4 · 60 = 240, y luego la resta." },
+            ],
+            result: { say: "Para m = 60, C vale 4 260." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "alg2-est-cero",
+            question: "¿Por qué igualamos a 4 500?",
+            steps: [
+              { say: "Buscamos cuándo C = 0: 4 500 − 4m = 0." },
+              { say: "Pasamos 4m al otro lado y nos queda 4m = 4 500." },
+            ],
+            result: { say: "Se vacía cuando lo que ha salido es todo lo que había." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "alg2-est-horas",
+            question: "¿Cómo paso 1 125 minutos a horas?",
+            steps: [
+              { say: "Dividimos entre 60: el cociente son horas y el resto, minutos.", tex: String.raw`1\,125 = 60 \cdot 18 + 45` },
+            ],
+            result: { say: "18 horas y 45 minutos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-algebra-factura",
+    setId: "e2e-algebra",
+    index: 7,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "alg2-fac-lectura",
+            question: "¿Por qué se resta la lectura anterior?",
+            steps: [
+              { say: "Vemos que el contador acumula todo lo gastado desde siempre." },
+              { say: "Restamos la lectura del mes pasado y nos queda solo lo de este mes." },
+            ],
+            result: { say: "Gasto del mes = lectura actual − lectura anterior." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "alg2-fac-121",
+            question: "¿Por qué por 1,21?",
+            steps: [
+              { say: "Sumamos al precio su 21 %: el 100 % más el 21 % es el 121 %." },
+              { say: "Escribimos 121 % como 1,21." },
+            ],
+            result: { say: "Multiplicar por 1,21 añade el 21 % de un golpe." },
+          },
+          {
+            id: "alg2-fac-corchete",
+            question: "¿Hace falta el corchete?",
+            steps: [
+              { say: "Aplicamos el IVA a todo, a lo fijo y a lo gastado." },
+              { say: "Sin corchete, el 1,21 solo nos multiplicaría una parte." },
+            ],
+            result: { say: "El corchete hace que el IVA afecte a la suma entera." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "alg2-fac-30",
+            question: "¿De dónde sale 30?",
+            steps: [
+              { say: "Multiplicamos los 150 kWh por los 0,20 € que cuesta cada uno." },
+            ],
+            result: { say: "La energía gastada cuesta 30 €." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "alg2-fac-cuenta",
+            question: "¿Cómo sale 47,19?",
+            steps: [
+              { say: "Multiplicamos 39 por 1,21 por partes: 39 + 39 · 0,21." },
+              { say: "Calculamos 39 · 0,21 = 8,19 y sumamos: 39 + 8,19 = 47,19." },
+            ],
+            result: { say: "La factura es de 47,19 €." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-algebra-diagonales",
+    setId: "e2e-algebra",
+    index: 10,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "alg2-dia-menos3",
+            question: "¿Por qué menos 3?",
+            steps: [
+              { say: "Contamos los vértices a los que no podemos ir: el mismo y los dos de al lado." },
+              { say: "Hacia los vecinos lo que trazamos es un lado, no una diagonal." },
+            ],
+            result: { say: "De cada vértice salen n − 3 diagonales." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "alg2-dia-por-n",
+            question: "¿Por qué multiplicamos por n?",
+            steps: [
+              { say: "Repetimos lo mismo en cada uno de los n vértices." },
+            ],
+            result: { say: "En total trazamos n(n − 3) diagonales, contando repetidas." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "alg2-dia-entre2",
+            question: "¿Por qué se cuentan dos veces?",
+            steps: [
+              { say: "Trazamos la diagonal de A a C desde A, y otra vez desde C." },
+              { say: "Es la misma diagonal: por eso dividimos entre 2." },
+            ],
+            result: { say: "Cada diagonal tiene dos extremos." },
+          },
+          {
+            id: "alg2-dia-hexagono",
+            question: "¿Funciona con el hexágono del dibujo?",
+            steps: [
+              { say: "Sustituimos n = 6.", tex: String.raw`\frac{6 \cdot 3}{2} = 9` },
+              { say: "Contamos en el dibujo: salen 9 diagonales." },
+            ],
+            result: { say: "La fórmula y el dibujo coinciden." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "alg2-dia-17",
+            question: "¿De dónde sale el 17?",
+            steps: [
+              { say: "Restamos 3 a los 20 lados: 20 − 3 = 17." },
+              { say: "Multiplicamos y dividimos: 340 : 2 = 170." },
+            ],
+            result: { say: "El polígono de 20 lados tiene 170 diagonales." },
           },
         ],
       },

@@ -82,6 +82,23 @@ import { PROBABILIDAD4_EJERCICIOS } from "@/components/lesson/notebook/ejercicio
 import { REALES4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/eso4/RealesEjercicios";
 import { SEMEJANZA4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/eso4/SemejanzaEjercicios";
 import { SISTEMAS4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/eso4/SistemasEjercicios";
+import { EXERCISES as TRANSFORMADORES_ME_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-me/TransformadoresEjercicios";
+import { EXERCISES as GENERADORESI_ME_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-me/GeneradoresIEjercicios";
+import { EXERCISES as MOTORESI_ME_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-me/MotoresIEjercicios";
+import { EXERCISES as GENERADORESII_ME_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-me/GeneradoresIIEjercicios";
+import { EXERCISES as MOTORESII_ME_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-me/MotoresIIEjercicios";
+import { EXERCISES as PCP1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-pcp/PrevisionEjercicios";
+import { EXERCISES as PCP2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-pcp/AgregadoEjercicios";
+import { EXERCISES as PCP3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-pcp/MpsEjercicios";
+import { EXERCISES as PCP4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-pcp/MrpEjercicios";
+import { EXERCISES as PCP5_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-pcp/CapacidadEjercicios";
+import { EXERCISES as PCP6_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-pcp/SecuenciacionEjercicios";
+import { EXERCISES as PCP7_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-pcp/ModelosLinealesEjercicios";
+import { EXERCISES as PCP8_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-pcp/HojaEjercicios";
+import { EXERCISES as CAL1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-calc/FuncionesEjercicios";
+import { EXERCISES as CAL2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-calc/IntegralEjercicios";
+import { EXERCISES as CAL3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-calc/SeriesEjercicios";
+import { EXERCISES as CAL4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-calc/VariasVariablesEjercicios";
 import { COMBINATORIA4B_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/eso4b/CombinatoriaEjercicios";
 import { ECUACIONES4B_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/eso4b/EcuacionesEjercicios";
 import { POLINOMIOS4B_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/eso4b/PolinomiosEjercicios";
@@ -133,6 +150,23 @@ export const EXERCISE_SETS: Record<string, ExerciseSpec[]> = {
   "e4e-reales": REALES4_EJERCICIOS,
   "e4e-semejanza": SEMEJANZA4_EJERCICIOS,
   "e4e-sistemas": SISTEMAS4_EJERCICIOS,
+  "me1-ejercicios": TRANSFORMADORES_ME_EJERCICIOS,
+  "me2-ejercicios": GENERADORESI_ME_EJERCICIOS,
+  "me3-ejercicios": MOTORESI_ME_EJERCICIOS,
+  "me4-ejercicios": GENERADORESII_ME_EJERCICIOS,
+  "me5-ejercicios": MOTORESII_ME_EJERCICIOS,
+  "pcp1-ejercicios": PCP1_EJERCICIOS,
+  "pcp2-ejercicios": PCP2_EJERCICIOS,
+  "pcp3-ejercicios": PCP3_EJERCICIOS,
+  "pcp4-ejercicios": PCP4_EJERCICIOS,
+  "pcp5-ejercicios": PCP5_EJERCICIOS,
+  "pcp6-ejercicios": PCP6_EJERCICIOS,
+  "pcp7-ejercicios": PCP7_EJERCICIOS,
+  "pcp8-ejercicios": PCP8_EJERCICIOS,
+  "cal1-ejercicios": CAL1_EJERCICIOS,
+  "cal2-ejercicios": CAL2_EJERCICIOS,
+  "cal3-ejercicios": CAL3_EJERCICIOS,
+  "cal4-ejercicios": CAL4_EJERCICIOS,
   "e4b-combinatoria": COMBINATORIA4B_EJERCICIOS,
   "e4b-ecuaciones": ECUACIONES4B_EJERCICIOS,
   "e4b-polinomios": POLINOMIOS4B_EJERCICIOS,
@@ -241,7 +275,7 @@ export function TutorDoubts({ doubtsId }: { doubtsId?: string }) {
             >
               {EXERCISE_DOUBTS.map((entry) => (
                 <option key={entry.id} value={entry.id}>
-                  {entry.course} · {entry.index + 1}. {exerciseFor(entry)?.title ?? entry.id}
+                  {entry.course}; {entry.index + 1}. {exerciseFor(entry)?.title ?? entry.id}
                 </option>
               ))}
             </select>
@@ -250,7 +284,7 @@ export function TutorDoubts({ doubtsId }: { doubtsId?: string }) {
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
           <p className="text-xs font-medium text-ink-muted">
-            {doubts.course} · Ejercicio {doubts.index + 1}
+            {doubts.course}; Ejercicio {doubts.index + 1}
           </p>
           <p className="font-medium text-ink">{exercise.title}</p>
           {typeof exercise.statement === "string" && (

@@ -24,6 +24,7 @@ export function Ejes({
   y0,
   y1,
   label,
+  interactive = false,
   step = 1,
   sx = 1,
   sy = 1,
@@ -34,6 +35,7 @@ export function Ejes({
   y0: number;
   y1: number;
   label: string;
+  interactive?: boolean;
   step?: number;
   sx?: number;
   sy?: number;
@@ -50,7 +52,7 @@ export function Ejes({
   const nx = Math.round((x1 - x0) / sx),
     ny = Math.round((y1 - y0) / sy);
   return (
-    <svg className="nb-graph" viewBox={`0 0 480 ${T + H + 26}`} role="img" aria-label={label}>
+    <svg className="nb-graph" viewBox={`0 0 480 ${T + H + 26}`} role={interactive ? "group" : "img"} aria-label={label}>
       {Array.from({ length: nx + 1 }, (_, i) => (
         <line key={`v${i}`} x1={X(x0 + i * sx)} x2={X(x0 + i * sx)} y1={Y(y0)} y2={Y(y1)} stroke={C.muted} strokeOpacity={0.2} />
       ))}

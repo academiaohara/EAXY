@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -65,7 +65,7 @@ export default function S40ExpLn() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · eˣ", "Explicar · ln x", "Explicar · valores"][page]}>{["La función exponencial eˣ", "El logaritmo neperiano", "Valores y propiedades"][page]}</PageHeading>
+              <PageHeading eyebrow={["Explicar; eˣ", "Explicar; ln x", "Explicar; valores"][page]}>{["La función exponencial eˣ", "El logaritmo neperiano", "Valores y propiedades"][page]}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 && (
@@ -128,7 +128,7 @@ export default function S40ExpLn() {
         const ink = C.tangent;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El reflejo de (1, e)</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El reflejo de (1, e)</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -138,9 +138,7 @@ export default function S40ExpLn() {
                   Punto verde: ({es(state.x, 1)}; {es(state.y, 1)})
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

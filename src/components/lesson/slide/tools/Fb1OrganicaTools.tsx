@@ -218,9 +218,9 @@ export function RamificadosFb1Explorador({ block }: { block: ToolBlock }) {
       </Svg>
       <Readout>
         <Stat color={r?.ok ? MANIM.green : MANIM.red} label="Nombre IUPAC">{r?.ok ? r.nombre : (r?.motivo ?? "—")}</Stat>
-        <Stat color={MANIM.yellow} label="Fórmula molecular · carbonos totales">{r?.ok ? `${r.formula} · ${r.carbonos} C` : "—"}</Stat>
+        <Stat color={MANIM.yellow} label="Fórmula molecular; carbonos totales">{r?.ok ? `${r.formula}; ${r.carbonos} C` : "—"}</Stat>
         <Stat color={MANIM.blue} label="Fórmula semidesarrollada">{r?.ok ? r.semi : "—"}</Stat>
-        <Stat color={MANIM.orange} label="Localizadores (numerando por el lado correcto)">{r?.ok ? `${tipo === "alcano" ? "" : `enlace múltiple: ${r.locInsat}`}${st.tam > 0 ? `${tipo === "alcano" ? "" : " · "}ramificación: ${r.locSub}` : ""}` || "ninguno" : "—"}</Stat>
+        <Stat color={MANIM.orange} label="Localizadores (numerando por el lado correcto)">{r?.ok ? `${tipo === "alcano" ? "" : `enlace múltiple: ${r.locInsat}`}${st.tam > 0 ? `${tipo === "alcano" ? "" : "; "}ramificación: ${r.locSub}` : ""}` || "ninguno" : "—"}</Stat>
       </Readout>
       <Note>Reglas IUPAC para hidrocarburos: <b>1)</b> la <b>cadena principal</b> es la más larga (que contenga los enlaces dobles o triples); <b>2)</b> se <b>numera</b> por el extremo que dé el <b>localizador más bajo</b> primero al <b>enlace múltiple</b> y después a las <b>ramificaciones</b>; <b>3)</b> los <b>radicales</b> (metil, etil, propil…) se nombran delante, <b>con su localizador</b>, en orden alfabético; <b>4)</b> el nombre termina en <b>-ano</b>, <b>-eno</b> o <b>-ino</b>, con el localizador del enlace múltiple delante (but-1-eno). Ejemplos: <i>2-metilbutano</i>, <i>3-metilpent-1-eno</i>. Los <b>alcanos</b> tienen fórmula CₙH₂ₙ₊₂; los <b>alquenos</b>, CₙH₂ₙ; los <b>alquinos</b>, CₙH₂ₙ₋₂. En la fórmula de <b>esqueleto</b> cada vértice es un C y se omiten los H. Solo se admite una ramificación (metilo o etilo).</Note>
     </Frame>
@@ -255,7 +255,7 @@ export function GruposFb1Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.green} label="Nombre IUPAC">{c && !c.error ? c.nombre : (c?.error ?? "—")}</Stat>
         {c?.alt && <Stat color={MANIM.blue} label="Otro nombre">{c.alt}</Stat>}
-        <Stat color={MANIM.orange} label="Grupo funcional · terminación">{`${fam.grupo} · ${fam.sufijo}`}</Stat>
+        <Stat color={MANIM.orange} label="Grupo funcional; terminación">{`${fam.grupo}; ${fam.sufijo}`}</Stat>
         <Stat color={MANIM.purple} label="Prioridad al nombrar (1 = máxima)">{`${fam.prioridad} de ${FAMILIAS_O.length}`}</Stat>
       </Readout>
       <Note>Un <b>grupo funcional</b> determina las propiedades de la familia. <b>Orden de prioridad</b> para elegir el sufijo cuando hay varios: <b>ácido &gt; éster &gt; amida &gt; nitrilo &gt; aldehído &gt; cetona &gt; alcohol &gt; amina</b> (éteres y halogenuros solo como sustituyentes: <i>metoxi-</i>, <i>cloro-</i>). <b>Alcoholes</b> R–OH (-ol); <b>éteres</b> R–O–R&apos; (alcoxi-); <b>aldehídos</b> R–CHO (-al, siempre en el extremo: carbono 1); <b>cetonas</b> R–CO–R&apos; (-ona); <b>ácidos</b> R–COOH (ácido -oico, el C del grupo es el 1); <b>ésteres</b> R–COO–R&apos; (-oato de alquilo); <b>aminas</b> R–NH₂ (-amina); <b>amidas</b> R–CONH₂ (-amida); <b>nitrilos</b> R–C≡N (-nitrilo); <b>halogenuros</b> R–X. Se muestran cadenas lineales.</Note>
@@ -341,7 +341,7 @@ export function ReaccionesOrganicasFb1Explorador({ block }: { block: ToolBlock }
         <>
           <Titulo f={comb ? comb.ecuacion : "—"} sub={comb ? `M = ${comb.M} g/mol` : undefined} id="combustion-organica" />
           <Readout>
-            <Stat color={MANIM.orange} label="Energía liberada">{comb ? `${f0(comb.kJmol)} kJ/mol · ${f1(comb.kJg)} kJ/g` : "—"}</Stat>
+            <Stat color={MANIM.orange} label="Energía liberada">{comb ? `${f0(comb.kJmol)} kJ/mol; ${f1(comb.kJg)} kJ/g` : "—"}</Stat>
             <Stat color={MANIM.red} label="CO₂ emitido por mol quemado">{comb ? `${f0(comb.gCO2porMol)} g (${s.c} mol)` : "—"}</Stat>
             <Stat color={MANIM.purple} label="CO₂ emitido por cada megajulio de energía">{comb ? `${f1(comb.gCO2porMJ)} g/MJ` : "—"}</Stat>
           </Readout>

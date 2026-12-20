@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve } from "../kit";
@@ -113,7 +113,7 @@ export default function L09Trigonometricas() {
           const p = state.p;
           return (
             <>
-              <PageHeading eyebrow="Explorar · la pendiente del seno">
+              <PageHeading eyebrow="Explorar; la pendiente del seno">
                 La derivada del seno es el coseno
               </PageHeading>
               <div className="nb-columns">
@@ -156,7 +156,7 @@ export default function L09Trigonometricas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Reglas · coseno y tangente">Coseno y tangente</PageHeading>
+              <PageHeading eyebrow="Reglas; coseno y tangente">Coseno y tangente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -188,7 +188,7 @@ export default function L09Trigonometricas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Ampliar · con exponenciales">Funciones hiperbólicas</PageHeading>
+              <PageHeading eyebrow="Ampliar; con exponenciales">Funciones hiperbólicas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -219,7 +219,7 @@ export default function L09Trigonometricas() {
           );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               Dibuja la derivada de sen x
             </PageHeading>
             <div className="nb-columns">
@@ -230,9 +230,7 @@ export default function L09Trigonometricas() {
                 </p>
                 <p className="nb-caption">Se mueven de 0,5 en 0,5.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

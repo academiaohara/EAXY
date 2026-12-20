@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const PILA_LIBROS_SRC = "/lesson/notebook/algebra-1-4esoa/pila-libros.png";
 
 function PilaLibrosFallback({ x, y }: { x: number; y: number }) {
@@ -198,7 +199,7 @@ export default function A36SumaRestaPolinomios() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · columnas con huecos">Sumar: agrupar los semejantes</PageHeading>
+              <PageHeading eyebrow="Explicar; columnas con huecos">Sumar: agrupar los semejantes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -280,7 +281,7 @@ export default function A36SumaRestaPolinomios() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sumar el opuesto">Restar: cambiar todos los signos</PageHeading>
+              <PageHeading eyebrow="Explicar; sumar el opuesto">Restar: cambiar todos los signos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -331,7 +332,7 @@ export default function A36SumaRestaPolinomios() {
                       <g>
                         <rect x={54} y={222} width={376} height={64} rx={10} fill={`${INK.red}14`} stroke={INK.red} strokeWidth={1.8} />
                         <text x={242} y={250} textAnchor="middle" fontSize={16} fontWeight={700} fill={INK.red}>
-                          (2x² + x − 3) − (x² − 2x + 1) = x² + 3x − 4
+                          {hsub("(2x² + x − 3) − (x² − 2x + 1) = x² + 3x − 4")}
                         </text>
                         <text x={242} y={272} textAnchor="middle" fontSize={13} fill={C.muted}>
                           −(−2x) = +2x  y  −(+1) = −1
@@ -348,7 +349,7 @@ export default function A36SumaRestaPolinomios() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · anulación de grado y prueba">Bajada de grado y comprobación</PageHeading>
+              <PageHeading eyebrow="Explicar; anulación de grado y prueba">Bajada de grado y comprobación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -368,14 +369,14 @@ export default function A36SumaRestaPolinomios() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Anulación del término en x³ al restar y comprobación en x = 1">
                     <rect x={54} y={38} width={372} height={54} rx={9} fill={`${C.curve}16`} stroke={C.curve} strokeWidth={1.7} />
                     <text x={240} y={71} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.curve}>
-                      P = 3x³ + 5x² − 2x + 1   |   Q = 3x³ + 4x² − 5
+                      {hsub("P = 3x³ + 5x² − 2x + 1   |   Q = 3x³ + 4x² − 5")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <rect x={54} y={118} width={166} height={58} rx={9} fill={`${INK.red}14`} stroke={INK.red} strokeWidth={1.8} />
                         <text x={137} y={145} textAnchor="middle" fontSize={16} fontWeight={700} fill={INK.red}>
-                          3x³ − 3x³ = 0
+                          {hsub("3x³ − 3x³ = 0")}
                         </text>
                         <text x={137} y={165} textAnchor="middle" fontSize={12} fill={C.muted}>
                           el grado baja de 3 a 2
@@ -383,7 +384,7 @@ export default function A36SumaRestaPolinomios() {
 
                         <rect x={236} y={118} width={190} height={58} rx={9} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={331} y={145} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.tangent}>
-                          x² − 2x + 6
+                          {hsub("x² − 2x + 6")}
                         </text>
                         <text x={331} y={165} textAnchor="middle" fontSize={12} fill={C.tangent}>
                           resultado de grado 2
@@ -413,7 +414,7 @@ export default function A36SumaRestaPolinomios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Resta P − Q en columnas</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Resta P − Q en columnas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -423,9 +424,7 @@ export default function A36SumaRestaPolinomios() {
                   Tu resultado: <strong>{resText}</strong>
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, PointOnCurve, Tag } from "../kit";
@@ -161,7 +161,7 @@ export default function A60FuncionContinuidad() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · idea intuitiva y causas">Continua: sin saltos ni huecos</PageHeading>
+              <PageHeading eyebrow="Explicar; idea intuitiva y causas">Continua: sin saltos ni huecos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -213,7 +213,7 @@ export default function A60FuncionContinuidad() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · fenómenos cotidianos">¿Continua o discontinua en la vida real?</PageHeading>
+              <PageHeading eyebrow="Comparar; fenómenos cotidianos">¿Continua o discontinua en la vida real?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -238,7 +238,7 @@ export default function A60FuncionContinuidad() {
                       <line x1={42} y1={56} x2={42} y2={224} stroke="#cbd5e1" strokeWidth={1.3} />
                       <path d="M46,184 Q120,76 204,132" fill="none" stroke={C.tangent} strokeWidth={2.8} />
                       <text x={125} y={50} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.tangent}>
-                        Temperatura · Pelota · Barra
+                        Temperatura; Pelota; Barra
                       </text>
                       <text x={125} y={248} textAnchor="middle" fontSize={13} fill={C.tangent}>
                         Continua (trazo único)
@@ -257,7 +257,7 @@ export default function A60FuncionContinuidad() {
                           <circle cx={384} cy={142} r={4} fill={INK.red} />
                           <circle cx={384} cy={102} r={4} fill="#ffffff" stroke={INK.red} strokeWidth={2} />
                           <text x={355} y={50} textAnchor="middle" fontSize={13} fontWeight={700} fill={INK.red}>
-                            Envíos · Parking · Alumnos
+                            Envíos; Parking; Alumnos
                           </text>
                           <text x={355} y={248} textAnchor="middle" fontSize={13} fill={INK.red}>
                             Discontinua (saltos o puntos)
@@ -284,7 +284,7 @@ export default function A60FuncionContinuidad() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explorar · comparar modelos">Tres tarifas de aparcamiento</PageHeading>
+              <PageHeading eyebrow="Explorar; comparar modelos">Tres tarifas de aparcamiento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -298,8 +298,8 @@ export default function A60FuncionContinuidad() {
                   </Reveal>
                   <Reveal at={2} beat={beat}>
                     <Note tone="purple">
-                      En <strong>t = {es(state.tPark, 2)} h</strong>: Mod. 1 = <strong>{es(p1)} €</strong> · Mod. 2 ={" "}
-                      <strong>{es(p2, 2)} €</strong> · Mod. 3 = <strong>{es(p3, 2)} €</strong>.
+                      En <strong>t = {es(state.tPark, 2)} h</strong>: Mod. 1 = <strong>{es(p1)} €</strong>; Mod. 2 ={" "}
+                      <strong>{es(p2, 2)} €</strong>; Mod. 3 = <strong>{es(p3, 2)} €</strong>.
                     </Note>
                   </Reveal>
                 </div>
@@ -359,7 +359,7 @@ export default function A60FuncionContinuidad() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Repara el hueco y diseña un salto</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Repara el hueco y diseña un salto</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>Manipula los tres elementos en la gráfica para cumplir:</p>
@@ -371,9 +371,7 @@ export default function A60FuncionContinuidad() {
                   3. En <strong>x = 5</strong>: provoca un <strong>salto ascendente de 2 unidades</strong> en el tercer tramo.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -179,7 +179,7 @@ export const DUDAS_E4E_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e4e-estadistica-desviacion",
     setId: "e4e-estadistica",
-    index: 2,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -266,7 +266,7 @@ export const DUDAS_E4E_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e4e-estadistica-comparar",
     setId: "e4e-estadistica",
-    index: 3,
+    index: 5,
     course: "4.º de ESO",
     sections: [
       {
@@ -335,7 +335,7 @@ export const DUDAS_E4E_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e4e-estadistica-agrupados",
     setId: "e4e-estadistica",
-    index: 4,
+    index: 7,
     course: "4.º de ESO",
     sections: [
       {
@@ -404,7 +404,7 @@ export const DUDAS_E4E_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e4e-estadistica-nota-falta",
     setId: "e4e-estadistica",
-    index: 5,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -468,6 +468,134 @@ export const DUDAS_E4E_ESTADISTICA: ExerciseDoubts[] = [
             question: "¿Y si quisiera media 7?",
             steps: [{ say: "Repetimos con 7.", tex: String.raw`6 \cdot 7 - 30 = 42 - 30 = 12` }],
             result: { say: "Haría falta un 12: imposible sobre 10." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-estadistica-ponderada",
+    setId: "e4e-estadistica",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "est4-ponderada-1a",
+            question: "¿Por qué no hacemos la media normal?",
+            steps: [
+              { say: "Comprobamos que cada parte cuenta distinto: el examen pesa seis veces más que la actitud." },
+            ],
+            result: { say: "Media ponderada." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "est4-ponderada-2a",
+            question: "¿Por qué no dividimos al final?",
+            steps: [
+              { say: "Sumamos los pesos: 0,6 + 0,3 + 0,1 = 1, así que dividir entre 1 no cambia nada." },
+            ],
+            result: { say: "La nota es 7,2." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-estadistica-caja",
+    setId: "e4e-estadistica",
+    index: 3,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "est4-caja-1a",
+            question: "¿Por qué el sexto?",
+            steps: [
+              { say: "Dejamos 5 datos por debajo y 5 por encima: el del medio es el sexto." },
+            ],
+            result: { say: "Me = 6." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "est4-caja-2a",
+            question: "¿Cómo encuentro Q1?",
+            steps: [
+              { say: "Buscamos el dato que deja una cuarta parte por debajo: 11 : 4 = 2,75, así que tomamos el tercero." },
+            ],
+            result: { say: "Q1 = 4; Q3 es el noveno, 8." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "est4-caja-3a",
+            question: "¿Qué dice la caja?",
+            steps: [
+              { say: "Leemos la caja: la mitad central de las notas está entre 4 y 8." },
+            ],
+            result: { say: "Rango intercuartílico 4." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-estadistica-cv",
+    setId: "e4e-estadistica",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "est4-cv-1a",
+            question: "¿Por qué no comparo 8 y 5?",
+            steps: [
+              { say: "Comprobamos que están en unidades distintas, centímetros y kilos: no se pueden comparar." },
+            ],
+            result: { say: "El CV no tiene unidades." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "est4-cv-2a",
+            question: "¿Qué significa un 10 %?",
+            steps: [
+              { say: "Interpretamos: los pesos se separan de la media, de forma típica, un 10 % de ella." },
+            ],
+            result: { say: "5 kg sobre 50 kg." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "est4-cv-3a",
+            question: "¿Y si las medias fueran iguales?",
+            steps: [
+              { say: "Comparamos entonces directamente las desviaciones, porque el cociente da el mismo orden." },
+            ],
+            result: { say: "Aquí no lo son." },
           },
         ],
       },

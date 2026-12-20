@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { HandText } from "./hand-math";
 import type { ExerciseNote } from "./ExerciseSheet";
 
@@ -12,9 +12,20 @@ export function StepNote({ note }: { note: ExerciseNote }) {
   const [pinned, setPinned] = useState(false);
   const [hover, setHover] = useState(false);
   const wrap = useRef<HTMLSpanElement>(null);
+  const tip = useRef<HTMLSpanElement>(null);
   const tipId = useId();
   const question = typeof note !== "string";
   const open = pinned || hover;
+
+  // El globo va a la derecha de la ⓘ; si ahí no cabe dentro de la pizarra, baja bajo la frase.
+  // Se mide sobre el DOM antes de pintar, así el globo nunca llega a verse cortado.
+  useLayoutEffect(() => {
+    const box = wrap.current;
+    if (!open || !box || !tip.current) return;
+    box.removeAttribute("data-below");
+    const frame = box.closest(".pz-scroll, .pz-board") ?? document.documentElement;
+    if (tip.current.getBoundingClientRect().right > frame.getBoundingClientRect().right - 6) box.setAttribute("data-below", "true");
+  }, [open]);
 
   useEffect(() => {
     if (!pinned) return;
@@ -51,7 +62,7 @@ export function StepNote({ note }: { note: ExerciseNote }) {
       >
         <HandMark />
       </button>
-      <span id={tipId} role="tooltip" className="pz-note-tip" hidden={!open}>
+      <span ref={tip} id={tipId} role="tooltip" className="pz-note-tip" hidden={!open}>
         {question ? (
           <>
             <span className="pz-note-q"><HandText text={note.q} /></span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -151,7 +151,7 @@ export default function E36ProblemasEcuaciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · método de resolución">Los cuatro pasos</PageHeading>
+              <PageHeading eyebrow="Explicar; método de resolución">Los cuatro pasos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -226,7 +226,7 @@ export default function E36ProblemasEcuaciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · partes de un total">Problemas con fracciones</PageHeading>
+              <PageHeading eyebrow="Explicar; partes de un total">Problemas con fracciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -283,7 +283,7 @@ export default function E36ProblemasEcuaciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · un dibujo con los lados rotulados">El perímetro de la finca</PageHeading>
+              <PageHeading eyebrow="Explicar; un dibujo con los lados rotulados">El perímetro de la finca</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -339,7 +339,7 @@ export default function E36ProblemasEcuaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">La parcela de 80 m</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">La parcela de 80 m</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -349,9 +349,7 @@ export default function E36ProblemasEcuaciones() {
                   Llama x al ancho. Las líneas de puntos marcan cuántas veces cabe el ancho en el largo.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

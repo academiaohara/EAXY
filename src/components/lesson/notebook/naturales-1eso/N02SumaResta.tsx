@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -143,7 +143,7 @@ export default function N02SumaResta() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la suma como salto">Sumar es avanzar</PageHeading>
+              <PageHeading eyebrow="Explicar; la suma como salto">Sumar es avanzar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Sumar es juntar, añadir. En la recta, es avanzar hacia la derecha.</p>
@@ -177,7 +177,7 @@ export default function N02SumaResta() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la resta como distancia">Restar es medir la diferencia</PageHeading>
+              <PageHeading eyebrow="Explicar; la resta como distancia">Restar es medir la diferencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Ahorras 693 € y quieres algo que cuesta 828 €. ¿Cuánto te falta?</p>
@@ -212,7 +212,7 @@ export default function N02SumaResta() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · conmutativa y asociativa">El orden de los sumandos</PageHeading>
+              <PageHeading eyebrow="Explicar; conmutativa y asociativa">El orden de los sumandos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Calculamos 27 + 45 + 13 de dos formas.</p>
@@ -260,7 +260,7 @@ export default function N02SumaResta() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · qué se calcula primero">El paréntesis manda</PageHeading>
+              <PageHeading eyebrow="Explicar; qué se calcula primero">El paréntesis manda</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Los mismos números, dos resultados distintos.</p>
@@ -304,7 +304,7 @@ export default function N02SumaResta() {
         if (page === 4)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cálculo mental">Compensar</PageHeading>
+              <PageHeading eyebrow="Explicar; cálculo mental">Compensar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">398 + 145 cuesta de cabeza. 400 + 143, no.</p>
@@ -344,7 +344,7 @@ export default function N02SumaResta() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Calcula de cabeza</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Calcula de cabeza</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -352,9 +352,7 @@ export default function N02SumaResta() {
                   un número redondo.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
                 {solved && <Formula tex="397 + 286 = 400 + 283 = 683" />}

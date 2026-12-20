@@ -85,7 +85,7 @@ export function Dt13Concepto() {
       check={(s) => checkDet5(s.v)}
       theory={[
         {
-          eyebrow: "Explicar · orden 2",
+          eyebrow: "Explicar; orden 2",
           title: "Un número asociado a una matriz cuadrada",
           say: "El determinante de orden 2 es el producto de la diagonal principal menos el de la secundaria. Con las columnas como flechas, mide el área del paralelogramo que forman, con signo.",
           doubt: ["¿Por qué con signo?", "Si la segunda columna queda girando en sentido horario desde la primera, el área cuenta en negativo."],
@@ -97,7 +97,7 @@ export function Dt13Concepto() {
           ),
         },
         {
-          eyebrow: "Explicar · cero",
+          eyebrow: "Explicar; cero",
           title: "¿Cuándo vale cero?",
           say: "Si las columnas son proporcionales, el paralelogramo se aplasta y el determinante es 0.",
           doubt: ["¿Ejemplo?", "|2 4; 3 6| = 12 − 12 = 0: la segunda columna es el doble de la primera."],
@@ -109,7 +109,7 @@ export function Dt13Concepto() {
           ),
         },
         {
-          eyebrow: "Explicar · Sarrus",
+          eyebrow: "Explicar; Sarrus",
           title: "Orden 3: la regla de Sarrus",
           say: "En orden 3 se suman los productos de la diagonal principal y sus dos paralelas, y se restan los de la secundaria y sus paralelas.",
           doubt: ["¿Vale para orden 4?", "No: Sarrus solo sirve para orden 3. Para más, se desarrolla por adjuntos."],
@@ -156,7 +156,7 @@ export function Dt14Propiedades1() {
       check={(s) => checkFactor(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · traspuesta",
+          eyebrow: "Explicar; traspuesta",
           title: "|A| = |Aᵗ|",
           say: "El determinante no cambia al trasponer. Por eso todo lo que se dice de filas vale también para columnas.",
           doubt: ["¿Qué es una línea?", "Una fila o una columna: las propiedades valen para las dos."],
@@ -170,7 +170,7 @@ export function Dt14Propiedades1() {
           ),
         },
         {
-          eyebrow: "Explicar · factor común",
+          eyebrow: "Explicar; factor común",
           title: "Multiplicar una línea",
           say: "Si una línea se multiplica por k, el determinante queda multiplicado por k. Al revés: un factor común de una línea se puede sacar fuera.",
           doubt: ["¿Y si multiplico toda la matriz?", "Cada línea saca su k: |kA| = kⁿ|A|."],
@@ -182,7 +182,7 @@ export function Dt14Propiedades1() {
           ),
         },
         {
-          eyebrow: "Explicar · suma",
+          eyebrow: "Explicar; suma",
           title: "Una línea que es una suma",
           say: "Si una línea es suma de dos, el determinante se reparte en dos determinantes con las demás líneas iguales.",
           doubt: ["¿Entonces |A + B| = |A| + |B|?", "No: eso partiría todas las líneas a la vez. Solo se puede partir una."],
@@ -232,7 +232,7 @@ export function Dt15Propiedades2() {
       check={(s) => checkCizalla(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · permutar",
+          eyebrow: "Explicar; permutar",
           title: "Permutar dos líneas",
           say: "Si se intercambian dos líneas paralelas, el determinante cambia de signo: el paralelogramo es el mismo, pero recorrido al revés.",
           doubt: ["¿Y si dos líneas son iguales?", "Al permutarlas no cambia nada, pero debería cambiar de signo: solo puede valer 0."],
@@ -244,7 +244,7 @@ export function Dt15Propiedades2() {
           ),
         },
         {
-          eyebrow: "Explicar · dependientes",
+          eyebrow: "Explicar; dependientes",
           title: "Líneas dependientes",
           say: "Si una línea es combinación de las demás (proporcional, o suma de otras), el determinante es 0.",
           doubt: ["¿Cómo se ve?", "El paralelogramo (o el paralelepípedo) queda aplastado."],
@@ -256,7 +256,7 @@ export function Dt15Propiedades2() {
           ),
         },
         {
-          eyebrow: "Explicar · hacer ceros",
+          eyebrow: "Explicar; hacer ceros",
           title: "Sumar un múltiplo de otra línea",
           say: "Si a una línea se le suma un múltiplo de otra, el determinante no cambia: el paralelogramo se inclina pero conserva base y altura.",
           doubt: ["¿Para qué sirve?", "Para hacer ceros sin cambiar el valor: es la herramienta de trabajo."],
@@ -308,7 +308,7 @@ export function Dt16Producto() {
       check={(s) => checkEscalarDet(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · producto",
+          eyebrow: "Explicar; producto",
           title: "El determinante respeta el producto",
           say: "|A · B| = |A| · |B|: aplicar dos transformaciones multiplica las áreas.",
           doubt: ["¿Y la suma?", "No: en general |A + B| ≠ |A| + |B|."],
@@ -320,7 +320,7 @@ export function Dt16Producto() {
           ),
         },
         {
-          eyebrow: "Explicar · kA",
+          eyebrow: "Explicar; kA",
           title: "|kA| = kⁿ |A|",
           say: "Multiplicar la matriz por k multiplica cada una de sus n líneas por k: el determinante sale multiplicado por kⁿ.",
           doubt: ["¿Por qué no k?", "Porque k multiplica todas las líneas, no solo una."],
@@ -332,7 +332,7 @@ export function Dt16Producto() {
           ),
         },
         {
-          eyebrow: "Explicar · inversa",
+          eyebrow: "Explicar; inversa",
           title: "Determinante de la inversa",
           say: "Como A · A⁻¹ = I y |I| = 1, |A| · |A⁻¹| = 1. Una matriz solo puede tener inversa si |A| ≠ 0.",
           doubt: ["¿Y si |A| = 0?", "A aplasta el plano: no se puede deshacer. No hay inversa."],
@@ -416,7 +416,7 @@ export function Dt17Adjuntos() {
       check={(s) => checkAdjunto(s.row, s.col, s.sign)}
       theory={[
         {
-          eyebrow: "Explicar · menor",
+          eyebrow: "Explicar; menor",
           title: "Tachar una fila y una columna",
           say: "El menor complementario αᵢⱼ es el determinante que queda al tachar la fila i y la columna j.",
           doubt: ["¿De qué orden es?", "Uno menos que la matriz: en una 3 × 3, de orden 2."],
@@ -429,7 +429,7 @@ export function Dt17Adjuntos() {
           ),
         },
         {
-          eyebrow: "Explicar · adjunto",
+          eyebrow: "Explicar; adjunto",
           title: "El adjunto: menor con signo",
           say: "El adjunto Aᵢⱼ = (−1)ⁱ⁺ʲ αᵢⱼ. El signo sigue un tablero de ajedrez que empieza con + arriba a la izquierda.",
           doubt: ["¿Cómo recuerdo el signo?", "Tablero: + − + / − + − / + − +."],
@@ -441,7 +441,7 @@ export function Dt17Adjuntos() {
           ),
         },
         {
-          eyebrow: "Explicar · cálculo",
+          eyebrow: "Explicar; cálculo",
           title: "Calcular un adjunto",
           say: "Se tacha, se calcula el menor de orden 2 y se le pone el signo del tablero.",
           doubt: ["¿Y si me equivoco de signo?", "Comprueba la paridad de i + j: par, +; impar, −."],
@@ -521,7 +521,7 @@ export function Dt18Desarrollo() {
       check={(s) => checkLinea(s.line)}
       theory={[
         {
-          eyebrow: "Explicar · desarrollo",
+          eyebrow: "Explicar; desarrollo",
           title: "Sumar elemento por adjunto",
           say: "El determinante es la suma de los elementos de una línea multiplicados por sus adjuntos. Reduce el orden en uno.",
           doubt: ["¿Cualquier línea vale?", "Sí: todas dan el mismo resultado. Conviene la que tiene más ceros."],
@@ -533,7 +533,7 @@ export function Dt18Desarrollo() {
           ),
         },
         {
-          eyebrow: "Explicar · ceros",
+          eyebrow: "Explicar; ceros",
           title: "La línea con más ceros",
           say: "Desarrollando por la segunda columna de (1 0 2; 3 0 1; 2 4 5) solo sobrevive un término.",
           doubt: ["¿Y el signo?", "a₃₂ está en la posición (3, 2): 3 + 2 = 5, impar, signo −."],
@@ -545,7 +545,7 @@ export function Dt18Desarrollo() {
           ),
         },
         {
-          eyebrow: "Explicar · hacer ceros",
+          eyebrow: "Explicar; hacer ceros",
           title: "Crear ceros y desarrollar",
           say: "Si ninguna línea tiene ceros, se crean sumando a una fila un múltiplo de otra (no cambia el determinante) y luego se desarrolla.",
           doubt: ["¿Qué línea elijo para hacer ceros?", "La que tenga un 1 o números sencillos: se usa como pivote."],

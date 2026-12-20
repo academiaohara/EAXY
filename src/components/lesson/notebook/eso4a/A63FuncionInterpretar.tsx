@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import {
   CartesianPlane,
   DraggablePoint,
@@ -271,7 +271,7 @@ export default function A63FuncionInterpretar() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · guion de análisis">
+              <PageHeading eyebrow="Explicar; guion de análisis">
                 Leer una gráfica como un informe
               </PageHeading>
               <div className="nb-columns">
@@ -368,7 +368,7 @@ export default function A63FuncionInterpretar() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · ritmo y pendiente">
+              <PageHeading eyebrow="Comparar; ritmo y pendiente">
                 Tres nadadores en 30 minutos
               </PageHeading>
               <div className="nb-columns">
@@ -475,7 +475,7 @@ export default function A63FuncionInterpretar() {
           const rel = plainRelation(val, 2);
           return (
             <>
-              <PageHeading eyebrow="Explorar · depreciación del 20 % anual">
+              <PageHeading eyebrow="Explorar; depreciación del 20 % anual">
                 Un coche que pierde valor
               </PageHeading>
               <div className="nb-columns">
@@ -597,7 +597,7 @@ export default function A63FuncionInterpretar() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Construye la gráfica del nadador B
             </PageHeading>
             <div className="nb-columns">
@@ -612,12 +612,7 @@ export default function A63FuncionInterpretar() {
                   <strong>50 m/min</strong> durante los 30 minutos.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button
-                    type="button"
-                    onClick={() => setState((s) => ({ ...s, checked: true }))}
-                  >
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

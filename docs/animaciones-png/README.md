@@ -65,7 +65,13 @@ filas con estado `pendiente`, guarda el archivo en la ruta exacta y cambia el es
   detalle fino que desaparezca al reducir.
 - Las piezas de una misma escena comparten paleta, grosor de contorno y punto de vista.
 
-### Estilo cuaderno (para archivos `libreta-*.md`)
+### Física y Química
+
+En `fq2`, `fq3`, `fq4`, `fq1b`, `fis2b` y `qui2b` usar ilustración científica digital en teoría, animaciones y retos. Tomar como referencia las escenas de [2.º ESO](../../src/components/lesson/notebook/fq2/) y los colores de [kit.tsx](../../src/components/lesson/notebook/kit.tsx). Usar contornos regulares, formas claras, rellenos lisos y transparencias para mostrar el interior. Mantener el mismo objeto, proporciones y código de color al pasar de la explicación al reto.
+
+Preferir SVG para esquemas, aparatos y piezas variables. Si un objeto requiere PNG, conservar el mismo acabado y fondo transparente. Integrar con `Sketch` y reserva vectorial. Evitar textura de papel, rayado, trazo de lápiz y el procesado de tinta. Esta pauta prevalece sobre encargos antiguos de la asignatura que mencionen garabatos. Revisar la imagen real antes de reutilizarla.
+
+### Estilo cuaderno de Matemáticas
 
 A diferencia de las escenas de diapositivas sobre hoja amarilla (`#fdf3ae`), las libretas de Matemáticas simulan el cuaderno de clase del alumno sobre hoja blanca (`#ffffff`):
 

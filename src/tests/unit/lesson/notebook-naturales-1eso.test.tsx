@@ -14,7 +14,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("1.º ESO · Números naturales", () => {
+describe("1.º ESO; Números naturales", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("sistemas-numeracion-naturales")).toBe("n1e-01");
     expect(notebookTopicForLesson("suma-resta-naturales")).toBe("n1e-02");

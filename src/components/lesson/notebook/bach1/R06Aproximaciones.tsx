@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -101,7 +101,7 @@ export default function R06Aproximaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · error absoluto">Error absoluto</PageHeading>
+              <PageHeading eyebrow="Explicar; error absoluto">Error absoluto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">√2 = 1,41421… aproximado por 1,41.</p>
@@ -142,7 +142,7 @@ export default function R06Aproximaciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · media unidad">Cota del error al redondear</PageHeading>
+              <PageHeading eyebrow="Explicar; media unidad">Cota del error al redondear</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una medida redondeada a unidades: 417.</p>
@@ -186,7 +186,7 @@ export default function R06Aproximaciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · comparar errores">Error relativo</PageHeading>
+              <PageHeading eyebrow="Explicar; comparar errores">Error relativo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Dos medidas con error absoluto de 1 cm:</p>
@@ -219,16 +219,14 @@ export default function R06Aproximaciones() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Lo que se redondea a 3,14</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Lo que se redondea a 3,14</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   La recta está ampliada: cada marca pequeña es media centésima. Arrastra los extremos hasta abarcar los números que, redondeados a centésimas, dan <strong>3,14</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

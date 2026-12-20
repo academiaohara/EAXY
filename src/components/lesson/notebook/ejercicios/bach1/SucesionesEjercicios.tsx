@@ -34,6 +34,18 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`a_{10} = 1\,536 \qquad S_{10} = 3\,069`,
   },
   {
+    title: "Múltiplos de 35",
+    level: "basico",
+    lesson: 2,
+    statement: "Calcula la suma de los múltiplos de 35 comprendidos entre 1 000 y 2 000.",
+    steps: [
+      { tex: String.raw`a_1 = 35 \cdot 29 = 1\,015 \qquad a_n = 35 \cdot 57 = 1\,995`, say: "Buscamos el primer y el último múltiplo dentro del intervalo." },
+      { tex: String.raw`n = 57 - 29 + 1 = 29`, say: "Contamos los términos." },
+      { tex: String.raw`S = \frac{(1\,015 + 1\,995) \cdot 29}{2} = 43\,645`, say: "Aplicamos la suma de una progresión aritmética." },
+    ],
+    answer: "43 645",
+  },
+  {
     title: "Suma de infinitos términos",
     level: "medio",
     lesson: 5,
@@ -56,6 +68,41 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "El límite es 3",
     answerTex: String.raw`\lim_{n \to \infty} \frac{3n^2 + 1}{n^2 - 2} = 3`,
+  },
+  {
+    title: "La cuerda en tres trozos",
+    level: "medio",
+    lesson: 3,
+    statement: "Cortamos una cuerda de 260 m en tres trozos cuyas longitudes están en progresión geométrica. El más corto mide 20 m. ¿Cuánto miden los otros?",
+    steps: [
+      { tex: String.raw`20 + 20r + 20r^2 = 260`, say: "Los trozos son 20, 20r y 20r²." },
+      { tex: String.raw`r^2 + r - 12 = 0 \;\Rightarrow\; r = 3`, say: "Dividimos entre 20 y resolvemos; la razón negativa no da longitudes." },
+      { tex: String.raw`20,\ 60,\ 180 \text{ m}`, say: "Calculamos los trozos." },
+    ],
+    answer: "60 m y 180 m",
+  },
+  {
+    title: "Cuadrados encajados",
+    level: "medio",
+    lesson: 5,
+    statement: "En un cuadrado de 2 m de lado unimos los puntos medios de sus lados y sale otro cuadrado; repetimos sin fin. ¿Cuánto suman las áreas de todos los cuadrados?",
+    steps: [
+      { tex: String.raw`4,\ 2,\ 1,\ \frac{1}{2},\ \ldots`, say: "Cada cuadrado tiene la mitad de área que el anterior: progresión geométrica de razón 1/2." },
+      { tex: String.raw`S = \frac{a_1}{1 - r} = \frac{4}{1 - \frac{1}{2}} = 8 \text{ m}^2`, say: "La razón está entre −1 y 1: la suma infinita existe." },
+    ],
+    answer: "8 m²",
+  },
+  {
+    title: "El coche que pierde valor",
+    level: "medio",
+    lesson: 6,
+    statement: "Un coche cuesta 20 000 € y pierde un 15 % de su valor cada año. ¿Cuánto vale a los 4 años?",
+    steps: [
+      { tex: String.raw`1 - 0{,}15 = 0{,}85`, say: "Cada año conserva el 85 % del valor: progresión geométrica de razón 0,85." },
+      { tex: String.raw`20\,000 \cdot 0{,}85^4`, say: "Multiplicamos cuatro veces por 0,85." },
+      { tex: String.raw`= 20\,000 \cdot 0{,}5220 = 10\,440 \text{ €}`, say: "Calculamos con la calculadora." },
+    ],
+    answer: "Unos 10 440 €",
   },
   {
     title: "El número e",
@@ -82,6 +129,18 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Unos 1 648,72 €",
     answerTex: String.raw`C \approx 1\,648{,}72\ \text{€}`,
+  },
+  {
+    title: "¿Cuántos años al 4 %?",
+    level: "reto",
+    lesson: 10,
+    statement: "Ingresamos 15 000 € al 4 % de interés compuesto anual. ¿Cuántos años tienen que pasar para tener al menos 20 000 €?",
+    steps: [
+      { tex: String.raw`15\,000 \cdot 1{,}04^n = 20\,000 \;\Rightarrow\; 1{,}04^n = \frac{4}{3}`, say: "Planteamos el capital final y dividimos." },
+      { tex: String.raw`n = \frac{\log (4/3)}{\log 1{,}04} = \frac{0{,}1249}{0{,}0170} = 7{,}33`, say: "Tomamos logaritmos para bajar el exponente." },
+      { tex: String.raw`n = 8 \text{ años}`, say: "Como el interés se cobra al final de cada año, pasamos al entero siguiente." },
+    ],
+    answer: "8 años",
   },
 ];
 
@@ -191,7 +250,19 @@ function NumeroE({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Convergente, null, Mitades, Limite, NumeroE, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Convergente,
+  null,
+  null,
+  Mitades,
+  Limite,
+  null,
+  null,
+  null,
+  NumeroE,
+  null,
+  null,
+];
 
 export default function SucesionesEjercicios() {
   return <ExerciseNotebook id="e1b-sucesiones" title="Sucesiones" level="1.º de Bachillerato" exercises={EXERCISES} figures={FIGURES} />;

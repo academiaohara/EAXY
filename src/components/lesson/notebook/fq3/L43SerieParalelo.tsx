@@ -1,14 +1,15 @@
 "use client";
 
 import type { KeyboardEvent } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { plainRelation } from "../format";
-import { Scale } from "../fq2/movimiento";
-import { Lamp, Resistor, Wire } from "./circuito";
+import { Bandeja } from "./electricidad";
+import { hsub } from "../svg-sub";
+import { Battery, Lamp, Resistor, Wire } from "./circuito";
 
 /** Física y Química 3.º ESO · 09 Electricidad · 4. Circuitos en serie y en paralelo. */
 
@@ -41,6 +42,8 @@ function Pair({ r2, mode, color }: { r2: number; mode: Mode; color: string }) {
   return mode === "serie" ? (
     <g>
       <Wire points={[[60, 150], [420, 150]]} color={color} />
+      <circle cx={60} cy={150} r={4} fill={color} />
+      <circle cx={420} cy={150} r={4} fill={color} />
       <Resistor x={170} y={150} label={`${R1} Ω`} color={color} />
       <Resistor x={310} y={150} label={`${r2} Ω`} color={color} />
     </g>
@@ -48,6 +51,9 @@ function Pair({ r2, mode, color }: { r2: number; mode: Mode; color: string }) {
     <g>
       <Wire points={[[60, 150], [140, 150], [140, 100], [340, 100], [340, 150], [420, 150]]} color={color} />
       <Wire points={[[140, 150], [140, 200], [340, 200], [340, 150]]} color={color} />
+      {[60, 140, 340, 420].map((cx) => (
+        <circle key={cx} cx={cx} cy={150} r={4} fill={color} />
+      ))}
       <Resistor x={240} y={100} label={`${R1} Ω`} color={color} />
       <Resistor x={240} y={200} label={`${r2} Ω`} color={color} />
     </g>
@@ -89,12 +95,12 @@ export default function L43SerieParalelo() {
   ];
 
   return (
-    <Notebook lessonId="fq3-43" title="Circuitos en serie y en paralelo" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-43" title="Circuitos en serie y en paralelo" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un solo camino">En serie</PageHeading>
+              <PageHeading eyebrow="Explicar; un solo camino">En serie</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -107,13 +113,20 @@ export default function L43SerieParalelo() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Dos bombillas en serie">
-                    <Wire points={[[60, 150], [420, 150]]} />
-                    <Lamp x={180} y={150} glow={0.5} label="I" />
-                    <Lamp x={300} y={150} glow={0.5} label="I" />
+                    <Wire points={[[78, 134], [78, 80], [402, 80], [402, 214], [78, 214], [78, 174]]} />
+                    <Battery x={78} y={154} label="V" />
+                    <Lamp x={196} y={80} glow={0.5} label="V₁" />
+                    <Lamp x={320} y={80} glow={0.5} label="V₂" />
+                    <text x={240} y={204} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.secant}>
+                      misma corriente I por todo el circuito
+                    </text>
                     {beat >= 1 && (
-                      <text x={240} y={240} textAnchor="middle" fontSize={13} fill={C.ink}>
-                        un solo camino: la misma corriente
-                      </text>
+                      <>
+                        <rect x={68} y={252} width={344} height={32} rx={9} fill="#fffef7" stroke={C.ink} strokeWidth={1.2} />
+                        <text x={240} y={272} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink}>
+                          {hsub("Un solo camino · V = V₁ + V₂ · R = R₁ + R₂")}
+                        </text>
+                      </>
                     )}
                   </svg>
                 </div>
@@ -123,7 +136,7 @@ export default function L43SerieParalelo() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · varios caminos">En paralelo</PageHeading>
+              <PageHeading eyebrow="Explicar; varios caminos">En paralelo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -136,14 +149,26 @@ export default function L43SerieParalelo() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Dos bombillas en paralelo">
-                    <Wire points={[[60, 160], [140, 160], [140, 100], [340, 100], [340, 160], [420, 160]]} />
-                    <Wire points={[[140, 160], [140, 220], [340, 220], [340, 160]]} />
-                    <Lamp x={240} y={100} glow={1} />
-                    <Lamp x={240} y={220} glow={1} />
+                    <Wire points={[[78, 140], [78, 120], [130, 120], [130, 160], [156, 160], [156, 94], [386, 94], [386, 160], [412, 160], [412, 246], [78, 246], [78, 180]]} />
+                    <Wire points={[[156, 160], [156, 206], [386, 206], [386, 160]]} />
+                    <circle cx={156} cy={160} r={4} fill={C.ink} />
+                    <circle cx={386} cy={160} r={4} fill={C.ink} />
+                    <Battery x={78} y={160} label="V" />
+                    <Lamp x={270} y={94} glow={1} />
+                    <Lamp x={270} y={206} glow={1} />
+                    <text x={200} y={84} fontSize={12.5} fontWeight={600} fill={C.curve}>
+                      {hsub("I₁")}
+                    </text>
+                    <text x={200} y={196} fontSize={12.5} fontWeight={600} fill={C.curve}>
+                      {hsub("I₂")}
+                    </text>
                     {beat >= 1 && (
-                      <text x={240} y={290} textAnchor="middle" fontSize={13} fill={C.ink}>
-                        dos caminos: la corriente se reparte
-                      </text>
+                      <>
+                        <rect x={68} y={268} width={344} height={32} rx={9} fill="#fffef7" stroke={C.curve} strokeWidth={1.2} />
+                        <text x={240} y={288} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.curve}>
+                          {hsub("Dos caminos · misma V · I = I₁ + I₂")}
+                        </text>
+                      </>
                     )}
                   </svg>
                 </div>
@@ -152,20 +177,18 @@ export default function L43SerieParalelo() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Consigue 8 Ω</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Consigue 8 Ω</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Tienes una resistencia de 10 Ω. Elige otra y cómo conectarlas para que el conjunto equivalga a 8 Ω.</p>
-                <p className="nb-caption">Pulsa el conmutador para pasar de serie a paralelo, y arrastra el punto de la escala para elegir la segunda resistencia.</p>
+                <p className="nb-caption">Cambia la conexión con el conmutador y elige la segunda resistencia en la bandeja. La primera se mantiene en 10 Ω.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: resistencia equivalente de 8 ohmios">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: resistencia equivalente de 8 ohmios">
                   <Pair r2={state.r2} mode={state.mode} color={solved ? C.tangent : C.ink} />
                   <g
                     role="button"
@@ -180,15 +203,16 @@ export default function L43SerieParalelo() {
                       }
                     }}
                   >
-                    <rect x={170} y={18} width={140} height={30} rx={15} fill="#efe6d2" stroke="#b9a988" />
-                    <text x={240} y={38} textAnchor="middle" fontSize={14} fill={C.ink}>
+                    <rect x={160} y={16} width={160} height={32} rx={16} fill="#efe6d2" stroke="#b9a988" strokeWidth={1.4} />
+                    <text x={240} y={37} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
                       {`en ${state.mode} ⇄`}
                     </text>
                   </g>
-                  <text x={240} y={250} textAnchor="middle" fontSize={16} fill={solved ? C.tangent : C.ink}>
-                    {`R ${plainRelation(R, 2)} Ω`}
+                  <rect x={126} y={226} width={228} height={32} rx={10} fill="#fffef7" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.2} />
+                  <text x={240} y={247} textAnchor="middle" fontSize={15} fontWeight={700} fill={solved ? C.tangent : C.ink}>
+                    {`R ${plainRelation(R, 2)} Ω · meta: 8 Ω`}
                   </text>
-                  <Scale x0={110} y={290} width={240} min={10} max={60} step={10} value={state.r2} label="R₂" unit="Ω" color={C.ink} onChange={(r2) => setState((s) => (s.r2 === r2 ? s : { ...s, r2, checked: false }))} />
+                  <Bandeja value={state.r2} choose={r2 => setState({...state,r2,checked:false})} />
                 </svg>
               </div>
             </div>

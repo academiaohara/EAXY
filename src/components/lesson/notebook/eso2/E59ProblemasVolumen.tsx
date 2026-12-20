@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 type State = { liters: number; checked: boolean };
 const INITIAL: State = { liters: 2, checked: false };
 
@@ -170,7 +171,7 @@ export default function E59ProblemasVolumen() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · método en tres pasos">Cómo plantear un problema</PageHeading>
+              <PageHeading eyebrow="Explicar; método en tres pasos">Cómo plantear un problema</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Un depósito mide 10 m × 9 m × 5 m. ¿Cuántas botellas de 0,75 l se llenan con él?</p>
@@ -205,10 +206,10 @@ export default function E59ProblemasVolumen() {
                         <rect x={70} y={230} width={15} height={15} fill={`${C.secant}88`} stroke={C.secant} strokeWidth={1.4} />
                         <polygon points="70,230 75.3,224.7 90.3,224.7 85,230" fill={`${C.secant}aa`} stroke={C.secant} strokeWidth={1.2} />
                         <text x={70} y={292} fontSize={13} fill={C.secant}>
-                          ■ 1 m³ = 1 000 l
+                          {hsub("■ 1 m³ = 1 000 l")}
                         </text>
                         <text x={169} y={104} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.curve}>
-                          450 m³ = 450 000 l
+                          {hsub("450 m³ = 450 000 l")}
                         </text>
                       </g>
                     )}
@@ -239,7 +240,7 @@ export default function E59ProblemasVolumen() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · volumen que queda libre">Bolas en una caja</PageHeading>
+              <PageHeading eyebrow="Explicar; volumen que queda libre">Bolas en una caja</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -288,7 +289,7 @@ export default function E59ProblemasVolumen() {
                       )}
                       {beat >= 2 && (
                         <text x={225} y={306} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                          aceite: 4 075 cm³
+                          {hsub("aceite: 4 075 cm³")}
                         </text>
                       )}
                     </g>
@@ -303,7 +304,7 @@ export default function E59ProblemasVolumen() {
           const level = beat >= 1 ? 140 : 160;
           return (
             <>
-              <PageHeading eyebrow="Explicar · lo sumergido desplaza su volumen">Desplazamiento y densidad</PageHeading>
+              <PageHeading eyebrow="Explicar; lo sumergido desplaza su volumen">Desplazamiento y densidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -352,7 +353,7 @@ export default function E59ProblemasVolumen() {
                       </text>
                       {beat >= 2 && (
                         <text x={225} y={306} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                          piedra: 1 000 cm³ · 2,5 g/cm³ = 2,5 kg
+                          {hsub("piedra: 1 000 cm³ · 2,5 g/cm³ = 2,5 kg")}
                         </text>
                       )}
                     </g>
@@ -370,7 +371,7 @@ export default function E59ProblemasVolumen() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Llena la pecera</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Llena la pecera</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -379,9 +380,7 @@ export default function E59ProblemasVolumen() {
                 </p>
                 <p>Arrastra el nivel de la jarra hasta el agua justa para llenar la pecera hasta el borde. Al comprobar, la jarra se vacía en la pecera.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -231,7 +231,7 @@ export const DUDAS_E2B_MATRICES: ExerciseDoubts[] = [
   {
     id: "e2b-matrices-potencias",
     setId: "e2b-matrices",
-    index: 2,
+    index: 3,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -334,7 +334,7 @@ export const DUDAS_E2B_MATRICES: ExerciseDoubts[] = [
   {
     id: "e2b-matrices-inversa",
     setId: "e2b-matrices",
-    index: 3,
+    index: 4,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -452,7 +452,7 @@ export const DUDAS_E2B_MATRICES: ExerciseDoubts[] = [
   {
     id: "e2b-matrices-ecuacion",
     setId: "e2b-matrices",
-    index: 4,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -502,7 +502,7 @@ export const DUDAS_E2B_MATRICES: ExerciseDoubts[] = [
         doubts: [
           {
             id: "matrices-ec-inversa-anterior",
-            question: "¿Por qué podemos usar la inversa del ejercicio anterior?",
+            question: "¿Por qué podemos usar la inversa de «Matriz inversa»?",
             steps: [
               { say: "Comparamos las matrices: la A de aquí es la misma que la del ejercicio de la inversa.", tex: String.raw`A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}` },
               { say: "Aprovechamos su inversa, ya comprobada.", tex: String.raw`A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}` },
@@ -555,7 +555,7 @@ export const DUDAS_E2B_MATRICES: ExerciseDoubts[] = [
   {
     id: "e2b-matrices-rango",
     setId: "e2b-matrices",
-    index: 5,
+    index: 8,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -653,6 +653,207 @@ export const DUDAS_E2B_MATRICES: ExerciseDoubts[] = [
               { say: "Contamos las filas que no son todo ceros: quedan dos." },
             ],
             result: { say: "Sí: escalonamos y contamos las filas no nulas, y también sale 2." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-matrices-potencia-50",
+    setId: "e2b-matrices",
+    index: 2,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "mab2-potencia-50-1a",
+            question: "¿Cómo sale A²?",
+            steps: [
+              { say: "Multiplicamos filas por columnas: la primera fila (0, 1) por la primera columna (0, −1) da −1." },
+            ],
+            result: { say: "A² = −I." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "mab2-potencia-50-2a",
+            question: "¿Por qué se repite?",
+            steps: [
+              { say: "Comprobamos que A elevado a 4 es I: a partir de ahí, multiplicar por esa potencia no cambia nada." },
+            ],
+            result: { say: "Ciclo de 4." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "mab2-potencia-50-3a",
+            question: "¿Por qué la potencia 48?",
+            steps: [
+              { say: "Buscamos el mayor múltiplo de 4 que cabe en 50: 48, y queda A²." },
+            ],
+            result: { say: "−I." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-matrices-conmutan",
+    setId: "e2b-matrices",
+    index: 5,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "mab2-conmutan-1a",
+            question: "¿Qué es conmutar?",
+            steps: [
+              { say: "Pedimos que AX = XA: el orden no importa." },
+            ],
+            result: { say: "En general no pasa." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "mab2-conmutan-2a",
+            question: "¿Por qué dos productos?",
+            steps: [
+              { say: "Calculamos los dos porque el producto de matrices no es conmutativo." },
+            ],
+            result: { say: "AX y XA." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "mab2-conmutan-3a",
+            question: "¿Por qué c = 0?",
+            steps: [
+              { say: "Restamos a a los dos lados de a + c = a." },
+            ],
+            result: { say: "Y de b + d = a + b, d = a." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "mab2-conmutan-4a",
+            question: "¿Cuántas hay?",
+            steps: [
+              { say: "Contamos los números libres: a y b pueden ser cualquiera." },
+            ],
+            result: { say: "Infinitas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-matrices-sistema-matricial",
+    setId: "e2b-matrices",
+    index: 6,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "mab2-sistema-matricial-1a",
+            question: "¿Se puede sumar ecuaciones?",
+            steps: [
+              { say: "Sumamos matrices igual que números: elemento a elemento." },
+            ],
+            result: { say: "Reducción, como con números." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "mab2-sistema-matricial-2a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Restamos X − Y y nos da (1 −1; 0 2)." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-matrices-gauss-jordan",
+    setId: "e2b-matrices",
+    index: 9,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "mab2-gauss-jordan-1a",
+            question: "¿Por qué la identidad?",
+            steps: [
+              { say: "Aplicamos a la identidad las mismas operaciones que convierten A en I: eso es multiplicar por la inversa." },
+            ],
+            result: { say: "Matriz ampliada." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "mab2-gauss-jordan-2a",
+            question: "¿Por qué F₃ − F₁?",
+            steps: [
+              { say: "Restamos la primera fila para que el 1 de abajo se haga 0." },
+            ],
+            result: { say: "Tercera fila (0 0 1 | −1 0 1)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "mab2-gauss-jordan-3a",
+            question: "¿Por qué ahora F₁ − F₃?",
+            steps: [
+              { say: "Usamos la tercera fila nueva para quitar el 1 de arriba a la derecha." },
+            ],
+            result: { say: "Primera fila (1 0 0 | 2 0 −1)." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "mab2-gauss-jordan-4a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Multiplicamos A por la inversa: la primera fila (1, 0, 1) por la primera columna (2, 0, −1) da 1." },
+            ],
+            result: { say: "Sale la identidad." },
           },
         ],
       },

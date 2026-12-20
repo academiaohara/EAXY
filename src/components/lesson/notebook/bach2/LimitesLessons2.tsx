@@ -26,7 +26,7 @@ export function Lm79UnoInf() {
       check={(s) => checkUnoInf(s.a)}
       theory={[
         {
-          eyebrow: "Explicar · el número e",
+          eyebrow: "Explicar; el número e",
           title: "El número e como límite",
           say: "(1 + 1/n)ⁿ es de la forma 1^∞, pero no tiende a 1: tiende al número e ≈ 2,71828.",
           doubt: ["¿Por qué no da 1?", "La base se acerca a 1, pero el exponente crece a la vez: ninguno de los dos gana."],
@@ -38,7 +38,7 @@ export function Lm79UnoInf() {
           ),
         },
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "El caso general",
           say: "Si f → 1 y g → ∞, el límite de fᵍ es e elevado al límite de g · (f − 1).",
           doubt: ["¿(1 + 3/x)^(2x)?", "g · (f − 1) = 2x · 3/x = 6: e⁶."],
@@ -50,7 +50,7 @@ export function Lm79UnoInf() {
           ),
         },
         {
-          eyebrow: "Explicar · cociente",
+          eyebrow: "Explicar; cociente",
           title: "Con un cociente",
           say: "((x + 1)/(x − 1))ˣ: la base tiende a 1. Se calcula x · ((x + 1)/(x − 1) − 1) = 2x/(x − 1) → 2.",
           doubt: ["¿Y con x²?", "((x² + 1)/(x² − 1))^(x²): x² · 2/(x² − 1) → 2, también e²."],
@@ -103,7 +103,7 @@ export function Lm80Otras() {
     <FnLesson<SO>
       id="n2b-80"
       level={LEVEL}
-      title="Otras indeterminaciones: 0 · ∞ y potencias"
+      title="Otras indeterminaciones: 0; ∞ y potencias"
       initial={{ picks: [], checked: false }}
       validate={(raw) => {
         const r = (raw ?? {}) as Partial<SO>;
@@ -113,7 +113,7 @@ export function Lm80Otras() {
       check={(s) => checkOrden(s.picks)}
       theory={[
         {
-          eyebrow: "Explicar · 0 · ∞",
+          eyebrow: "Explicar; 0; ∞",
           title: "Convertir en cociente",
           say: "Un producto 0 · ∞ se transforma en un cociente 0/0 o ∞/∞, o se multiplica por el conjugado.",
           doubt: ["¿x(√(x² + 1) − x)?", "Con el conjugado queda x/(√(x² + 1) + x) → 1/2."],
@@ -125,7 +125,7 @@ export function Lm80Otras() {
           ),
         },
         {
-          eyebrow: "Explicar · potencias",
+          eyebrow: "Explicar; potencias",
           title: "0⁰ e ∞⁰: logaritmos",
           say: "Las potencias indeterminadas se resuelven escribiendo fᵍ = e^(g · ln f) y calculando el límite del exponente.",
           doubt: ["¿x^(1/x)?", "e^(ln x / x) y ln x / x → 0: el límite es e⁰ = 1."],
@@ -137,7 +137,7 @@ export function Lm80Otras() {
           ),
         },
         {
-          eyebrow: "Explicar · órdenes",
+          eyebrow: "Explicar; órdenes",
           title: "Órdenes de infinito",
           say: "Cuando x → +∞: los logaritmos crecen más despacio que cualquier potencia, y las potencias más despacio que cualquier exponencial de base mayor que 1.",
           doubt: ["¿ln x / x?", "Tiende a 0: x gana."],
@@ -204,7 +204,7 @@ export function Lm81Continuidad() {
       check={(s) => checkDefinir(s.v)}
       theory={[
         {
-          eyebrow: "Explicar · condiciones",
+          eyebrow: "Explicar; condiciones",
           title: "Tres condiciones",
           say: "f es continua en a si existe f(a), existe el límite en a y los dos coinciden.",
           doubt: ["¿Y si solo coincide por un lado?", "Es continua por ese lado: continuidad lateral."],
@@ -216,7 +216,7 @@ export function Lm81Continuidad() {
           ),
         },
         {
-          eyebrow: "Explicar · intervalo",
+          eyebrow: "Explicar; intervalo",
           title: "Continua en un intervalo",
           say: "Es continua en (a, b) si lo es en todos sus puntos; en [a, b], además, por la derecha en a y por la izquierda en b.",
           doubt: ["¿1/x?", "Continua en todo su dominio, ℝ − {0}, pero no en 0."],
@@ -224,7 +224,7 @@ export function Lm81Continuidad() {
           draw: () => <Graph label="1/x" y0={-5} y1={5} fns={[{ f: safe((x) => 1 / x) }]} />,
         },
         {
-          eyebrow: "Explicar · definir",
+          eyebrow: "Explicar; definir",
           title: "Rellenar un hueco",
           say: "Si el límite existe y f(a) no, se puede definir f(a) igual al límite para que sea continua.",
           doubt: ["¿(x² − 1)/(x − 1)?", "El límite en 1 es 2: con f(1) = 2 queda continua."],
@@ -272,7 +272,7 @@ export function Lm82Discontinuidades() {
       check={(s) => checkSalto(s.v)}
       theory={[
         {
-          eyebrow: "Explicar · evitable",
+          eyebrow: "Explicar; evitable",
           title: "Evitable",
           say: "El límite existe pero no coincide con f(a), o f(a) no existe. Se arregla redefiniendo un solo punto.",
           doubt: ["¿(x² − 1)/(x − 1) en 1?", "Evitable: el límite es 2 y f(1) no existe."],
@@ -284,7 +284,7 @@ export function Lm82Discontinuidades() {
           ),
         },
         {
-          eyebrow: "Explicar · salto",
+          eyebrow: "Explicar; salto",
           title: "Salto finito y salto infinito",
           say: "Salto finito: los laterales existen y son distintos. Salto infinito: algún lateral es ±∞ (hay asíntota vertical).",
           doubt: ["¿Cómo se mide el salto?", "Lateral derecho menos lateral izquierdo."],
@@ -301,7 +301,7 @@ export function Lm82Discontinuidades() {
             ),
         },
         {
-          eyebrow: "Explicar · esencial",
+          eyebrow: "Explicar; esencial",
           title: "Esencial",
           say: "Algún lateral no existe: la función oscila sin acercarse a nada, como sen(1/x) cerca de 0.",
           doubt: ["¿Es lo mismo que salto infinito?", "No: en el salto infinito el lateral es ±∞; aquí no existe."],
@@ -346,7 +346,7 @@ export function Lm83Bolzano() {
       check={(s) => checkBolzano(s.n)}
       theory={[
         {
-          eyebrow: "Explicar · Bolzano",
+          eyebrow: "Explicar; Bolzano",
           title: "Cambio de signo",
           say: "Si f es continua en [a, b] y f(a) y f(b) tienen signos distintos, existe c en (a, b) con f(c) = 0.",
           doubt: ["¿Para qué sirve?", "Para demostrar que una ecuación tiene solución y localizarla."],
@@ -363,7 +363,7 @@ export function Lm83Bolzano() {
           ),
         },
         {
-          eyebrow: "Explicar · bisección",
+          eyebrow: "Explicar; bisección",
           title: "Localizar la raíz",
           say: "Partiendo el intervalo por la mitad y quedándose con la mitad donde hay cambio de signo, la raíz queda cada vez más acotada.",
           doubt: ["¿f(1,5)?", "3,375 + 1,5 − 3 = 1,875 > 0: la raíz está en (1; 1,5)."],
@@ -381,7 +381,7 @@ export function Lm83Bolzano() {
           ),
         },
         {
-          eyebrow: "Explicar · Darboux y Weierstrass",
+          eyebrow: "Explicar; Darboux y Weierstrass",
           title: "Valores intermedios y extremos",
           say: "Darboux: una función continua en [a, b] toma todos los valores entre f(a) y f(b). Weierstrass: alcanza un máximo y un mínimo absolutos en [a, b].",
           doubt: ["¿Por qué cerrado?", "1/x en [−1, 1] cambia de signo y no tiene raíz: no es continua en 0."],
@@ -428,7 +428,7 @@ export function Lm84Problemas() {
       check={(s) => checkParametroK(s.v)}
       theory={[
         {
-          eyebrow: "Explicar · parámetros",
+          eyebrow: "Explicar; parámetros",
           title: "Parámetros que dan continuidad",
           say: "Para que una función a trozos sea continua en el empalme se igualan los dos laterales (y el valor): sale una ecuación para el parámetro.",
           doubt: ["¿Y si hay dos parámetros?", "Hacen falta dos condiciones: por ejemplo, dos empalmes."],
@@ -436,7 +436,7 @@ export function Lm84Problemas() {
           draw: () => <Graph label="Trozos que empalman" x0={-2} x1={4} y0={-2} y1={8} fns={[{ f: (x) => (x < 1 ? x * x + 1 : NaN) }, { f: (x) => (x >= 1 ? 3 * x - 1 : NaN), color: C.secant }]} />,
         },
         {
-          eyebrow: "Explicar · límite notable",
+          eyebrow: "Explicar; límite notable",
           title: "sen x / x",
           say: "Cerca de 0, sen x ≈ x: lím x→0 sen x / x = 1. De ahí, sen(3x)/x = 3 · sen(3x)/(3x) → 3.",
           doubt: ["¿Por qué sen x ≈ x?", "En radianes, el arco y el seno casi coinciden para ángulos pequeños."],
@@ -448,7 +448,7 @@ export function Lm84Problemas() {
           ),
         },
         {
-          eyebrow: "Explicar · técnica",
+          eyebrow: "Explicar; técnica",
           title: "Elegir la técnica",
           say: "Primero se sustituye. Si sale una indeterminación, se elige la herramienta: factorizar (0/0 con polinomios), conjugado (raíces), mayor potencia (∞/∞) o el número e (1^∞).",
           doubt: ["¿(x² − 5x + 6)/(x − 2)?", "0/0 con polinomios: factorizar. (x − 2)(x − 3)/(x − 2) → −1."],

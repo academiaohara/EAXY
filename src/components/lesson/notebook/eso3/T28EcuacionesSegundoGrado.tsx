@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const PELOTA_SRC = "/lesson/notebook/ecuaciones-3eso/pelota.png";
 
 function PelotaFallback({ x, y, r = 13 }: { x: number; y: number; r?: number }) {
@@ -141,7 +142,7 @@ export default function T28EcuacionesSegundoGrado() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ax² + bx + c = 0">La fórmula general</PageHeading>
+              <PageHeading eyebrow="Explicar; ax² + bx + c = 0">La fórmula general</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -196,7 +197,7 @@ export default function T28EcuacionesSegundoGrado() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · Δ = b² − 4ac">El discriminante y los cortes</PageHeading>
+              <PageHeading eyebrow="Explicar; Δ = b² − 4ac">El discriminante y los cortes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -247,7 +248,7 @@ export default function T28EcuacionesSegundoGrado() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · interpretación geométrica">Completar el cuadrado con áreas</PageHeading>
+              <PageHeading eyebrow="Explicar; interpretación geométrica">Completar el cuadrado con áreas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -269,7 +270,7 @@ export default function T28EcuacionesSegundoGrado() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Completar el cuadrado de x² + 4x = 12">
                     <rect x={92} y={54} width={112} height={112} fill={`${C.curve}26`} stroke={C.curve} strokeWidth={2} />
                     <text x={148} y={114} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.curve}>
-                      x²
+                      {hsub("x²")}
                     </text>
                     <text x={148} y={44} textAnchor="middle" fontSize={14} fill={C.curve}>
                       x
@@ -323,11 +324,11 @@ export default function T28EcuacionesSegundoGrado() {
                     )}
 
                     <text x={240} y={272} textAnchor="middle" fontSize={16} fontWeight={700} fill={beat >= 2 ? C.tangent : C.ink}>
-                      {beat === 0
+                      {hsub(beat === 0
                         ? "Área sombreada = 12"
                         : beat === 1
                           ? "Añadimos la esquina 2 × 2 = 4"
-                          : "Cuadrado completo: (x + 2)² = 16 → x = 2"}
+                          : "Cuadrado completo: (x + 2)² = 16 → x = 2")}
                     </text>
                   </svg>
                 </div>
@@ -343,7 +344,7 @@ export default function T28EcuacionesSegundoGrado() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Raíces de x² − 4x − 5 = 0</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Raíces de x² − 4x − 5 = 0</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -354,9 +355,7 @@ export default function T28EcuacionesSegundoGrado() {
                   R₁ en x = {es(state.r1)} → y = {es(y1)} · R₂ en x = {es(state.r2)} → y = {es(y2)}.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -379,10 +378,10 @@ export default function T28EcuacionesSegundoGrado() {
                         <line x1={plot.x(state.r2)} y1={plot.y(0)} x2={plot.x(state.r2)} y2={plot.y(y2)} stroke={col2} strokeWidth={2} strokeDasharray="4 3" />
                         <circle cx={plot.x(state.r2)} cy={plot.y(y2)} r={4.5} fill={col2} />
                         <text x={plot.x(state.r1)} y={plot.y(0) - 14} textAnchor="middle" fontSize={13} fontWeight={600} fill={col1}>
-                          R₁ ({es(state.r1)})
+                          {hsub("R₁ (")}{es(state.r1)})
                         </text>
                         <text x={plot.x(state.r2)} y={plot.y(0) - 14} textAnchor="middle" fontSize={13} fontWeight={600} fill={col2}>
-                          R₂ ({es(state.r2)})
+                          {hsub("R₂ (")}{es(state.r2)})
                         </text>
                       </g>
                       <DraggablePoint

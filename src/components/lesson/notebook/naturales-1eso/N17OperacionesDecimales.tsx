@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -176,7 +176,7 @@ export default function N17OperacionesDecimales() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · columnas">Sumar: coma bajo coma</PageHeading>
+              <PageHeading eyebrow="Explicar; columnas">Sumar: coma bajo coma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Juan pone 4,35 €; María, 3,1 €; Carla, 6,22 €; y Sergio, 5,3 €.</p>
@@ -203,7 +203,7 @@ export default function N17OperacionesDecimales() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ceros que hacen falta">Restar y estimar</PageHeading>
+              <PageHeading eyebrow="Explicar; ceros que hacen falta">Restar y estimar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">18,6 − 7,45</p>
@@ -227,7 +227,7 @@ export default function N17OperacionesDecimales() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · área de un rectángulo">Multiplicar: décimas por décimas</PageHeading>
+              <PageHeading eyebrow="Explicar; área de un rectángulo">Multiplicar: décimas por décimas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una baldosa de 0,4 m por 0,3 m. ¿Qué área tiene?</p>
@@ -270,7 +270,7 @@ export default function N17OperacionesDecimales() {
           const value = ["2,45", "24,5", "245"][shift];
           return (
             <>
-              <PageHeading eyebrow="Explicar · desplazar la coma">Por 10, 100, 1 000</PageHeading>
+              <PageHeading eyebrow="Explicar; desplazar la coma">Por 10, 100, 1 000</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -322,7 +322,7 @@ export default function N17OperacionesDecimales() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Un rectángulo de 0,24</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Un rectángulo de 0,24</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -330,9 +330,7 @@ export default function N17OperacionesDecimales() {
                 </p>
                 <p className="nb-caption">Los lados cambian de 0,1 en 0,1.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

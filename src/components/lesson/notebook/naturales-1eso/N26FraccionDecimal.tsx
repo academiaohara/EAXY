@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -104,7 +104,7 @@ export default function N26FraccionDecimal() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · numerador entre denominador">Una fracción es una división</PageHeading>
+              <PageHeading eyebrow="Explicar; numerador entre denominador">Una fracción es una división</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">¿Qué decimal es 2/5?</p>
@@ -142,7 +142,7 @@ export default function N26FraccionDecimal() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · decimales periódicos">Cuando la división no termina</PageHeading>
+              <PageHeading eyebrow="Explicar; decimales periódicos">Cuando la división no termina</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -178,7 +178,7 @@ export default function N26FraccionDecimal() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Aplicar · el dinero">Fracciones de euro</PageHeading>
+              <PageHeading eyebrow="Aplicar; el dinero">Fracciones de euro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -228,15 +228,13 @@ export default function N26FraccionDecimal() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Fracciones en la recta</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Fracciones en la recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Lleva P a 2/5 y Q a 3/4.</p>
                 <p className="nb-caption">Las marcas van de 0,05 en 0,05.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -455,7 +455,7 @@ export function RockwellExplorador({ block }: { block: ToolBlock }) {
       onReset={() => setS(init)}
       controls={
         <>
-          <Choice label="Escala" value={s.esc} onChange={(esc) => setS((p) => ({ ...p, esc }))} items={[{ value: "hrc" as const, label: "HRC · cono de diamante (duros)" }, { value: "hrb" as const, label: "HRB · bola (blandos)" }]} />
+          <Choice label="Escala" value={s.esc} onChange={(esc) => setS((p) => ({ ...p, esc }))} items={[{ value: "hrc" as const, label: "HRC; cono de diamante (duros)" }, { value: "hrb" as const, label: "HRB; bola (blandos)" }]} />
           <Slider label="Deformación permanente, e" value={s.e} min={5} max={100} step={1} unit=" uds." color={MANIM.green} onChange={(e) => setS((p) => ({ ...p, e }))} />
         </>
       }

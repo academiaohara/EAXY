@@ -211,7 +211,7 @@ export function AjusteFb1Explorador({ block }: { block: ToolBlock }) {
       <Titulo f={`${txt(e.reactivos, coefs.slice(0, e.reactivos.length))} → ${txt(e.productos, coefs.slice(e.reactivos.length))}`} sub={ok ? "¡Ajustada! Mismos átomos a ambos lados" : "Aún no está ajustada"} id="ajuste" />
       <Readout>
         {els.map((el) => (
-          <Stat key={el} color={(r[el] ?? 0) === (p[el] ?? 0) ? MANIM.green : MANIM.red} label={`Átomos de ${el}: reactivos · productos`}>{`${r[el] ?? 0} · ${p[el] ?? 0} ${(r[el] ?? 0) === (p[el] ?? 0) ? "✓" : "✗"}`}</Stat>
+          <Stat key={el} color={(r[el] ?? 0) === (p[el] ?? 0) ? MANIM.green : MANIM.red} label={`Átomos de ${el}: reactivos; productos`}>{`${r[el] ?? 0}; ${p[el] ?? 0} ${(r[el] ?? 0) === (p[el] ?? 0) ? "✓" : "✗"}`}</Stat>
         ))}
         <Stat color={ok ? MANIM.green : MANIM.orange} label="Estado">{ok ? "ajustada (¿son los coeficientes mínimos?)" : "sigue ajustando"}</Stat>
       </Readout>
@@ -248,7 +248,7 @@ export function LimitanteFb1Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.red} label="Reactivo limitante (se agota)">{bonita(l.limitante)}</Stat>
         {l.sobran.map((x) => (
-          <Stat key={x.f} color={x.mol < 1e-9 ? MANIM.muted : MANIM.blue} label={`Sobra de ${bonita(x.f)}`}>{x.mol < 1e-9 ? "nada (se agota)" : `${fin(x.mol, f3)} mol · ${fin(x.masa, f1)} g`}</Stat>
+          <Stat key={x.f} color={x.mol < 1e-9 ? MANIM.muted : MANIM.blue} label={`Sobra de ${bonita(x.f)}`}>{x.mol < 1e-9 ? "nada (se agota)" : `${fin(x.mol, f3)} mol; ${fin(x.masa, f1)} g`}</Stat>
         ))}
         {l.productos.map((x) => (
           <Stat key={x.f} color={MANIM.green} label={`Producto ${bonita(x.f)}: teórico → real (${s.p} %)`}>{`${fin(x.masa, f2)} g → ${fin(masaReal(x.masa, s.p), f2)} g`}</Stat>
@@ -288,9 +288,9 @@ export function PhFb1Explorador({ block }: { block: ToolBlock }) {
         <text x={480} y={72} textAnchor="end" fill={MANIM.muted} fontSize={11}>14 · básico</text>
       </Svg>
       <Readout>
-        <Stat color={MANIM.yellow} label={`${bonita(esp.f)} (${esp.nombre}) · ${esp.tipo}`}>{`C = ${cient(C)} mol/L`}</Stat>
-        <Stat color={MANIM.red} label="pH · pOH">{`${fin(r.ph, f2)} · ${fin(r.poh, f2)}`}</Stat>
-        <Stat color={MANIM.blue} label="[H⁺] · [OH⁻] (mol/L)">{`${cient(r.h)} · ${cient(r.oh)}`}</Stat>
+        <Stat color={MANIM.yellow} label={`${bonita(esp.f)} (${esp.nombre}); ${esp.tipo}`}>{`C = ${cient(C)} mol/L`}</Stat>
+        <Stat color={MANIM.red} label="pH; pOH">{`${fin(r.ph, f2)}; ${fin(r.poh, f2)}`}</Stat>
+        <Stat color={MANIM.blue} label="[H⁺]; [OH⁻] (mol/L)">{`${cient(r.h)}; ${cient(r.oh)}`}</Stat>
         <Stat color={MANIM.green} label="Grado de ionización α">{Number.isFinite(r.alpha) ? `${fin(r.alpha, f2)} %` : "—"}</Stat>
         <Stat color={MANIM.purple} label="Carácter">{r.ph < 6.95 ? "ácida" : r.ph > 7.05 ? "básica" : "neutra"}</Stat>
       </Readout>
@@ -370,11 +370,11 @@ export function RedoxPilaFb1Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         {p ? (
           <>
-            <Stat color={MANIM.red} label={`Ánodo (−): oxidación · se oxida el ${p.anodo.nombre}`}>{p.oxidacion}</Stat>
-            <Stat color={MANIM.blue} label={`Cátodo (+): reducción · se reduce el ion ${p.catodo.nombre}`}>{p.reduccion}</Stat>
+            <Stat color={MANIM.red} label={`Ánodo (−): oxidación; se oxida el ${p.anodo.nombre}`}>{p.oxidacion}</Stat>
+            <Stat color={MANIM.blue} label={`Cátodo (+): reducción; se reduce el ion ${p.catodo.nombre}`}>{p.reduccion}</Stat>
             <Stat color={MANIM.yellow} label="Fuerza electromotriz E°">{`${fmtEs(p.fem, 2)} V`}</Stat>
             <Stat color={MANIM.green} label="Electrones intercambiados">{`${p.ne}`}</Stat>
-            <Stat color={MANIM.purple} label="Agente reductor · agente oxidante">{`${p.anodo.s} · ${p.catodo.s}${sup(p.catodo.n)}`}</Stat>
+            <Stat color={MANIM.purple} label="Agente reductor; agente oxidante">{`${p.anodo.s}; ${p.catodo.s}${sup(p.catodo.n)}`}</Stat>
           </>
         ) : <Stat color={MANIM.muted} label="Resultado">elige dos metales diferentes</Stat>}
       </Readout>

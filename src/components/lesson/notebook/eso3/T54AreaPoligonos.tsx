@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { plainRelation } from "../format";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { board, Dot, GridLines, regular } from "../naturales-1eso/geo";
 
+import { hsub } from "../svg-sub";
 const U = 30;
 const OX = 60;
 const OY = 290;
@@ -139,7 +140,7 @@ export default function T54AreaPoligonos() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · triangular o partir en piezas">Polígonos irregulares</PageHeading>
+              <PageHeading eyebrow="Explicar; triangular o partir en piezas">Polígonos irregulares</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -171,13 +172,13 @@ export default function T54AreaPoligonos() {
                         <line x1={84} y1={240} x2={404} y2={160} stroke={C.point} strokeWidth={2} strokeDasharray="5 4" />
                         <line x1={84} y1={240} x2={292} y2={62} stroke={C.point} strokeWidth={2} strokeDasharray="5 4" />
                         <text x={256} y={222} fontSize={15} fontWeight={600} fill={C.curve}>
-                          A₁
+                          {hsub("A₁")}
                         </text>
                         <text x={242} y={148} fontSize={15} fontWeight={600} fill={C.point}>
-                          A₂
+                          {hsub("A₂")}
                         </text>
                         <text x={156} y={120} fontSize={15} fontWeight={600} fill={C.tangent}>
-                          A₃
+                          {hsub("A₃")}
                         </text>
                       </g>
                     )}
@@ -199,7 +200,7 @@ export default function T54AreaPoligonos() {
           const midY = (hex[0]![1] + hex[1]![1]) / 2;
           return (
             <>
-              <PageHeading eyebrow="Explicar · n triángulos iguales">Polígono regular</PageHeading>
+              <PageHeading eyebrow="Explicar; n triángulos iguales">Polígono regular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -262,7 +263,7 @@ export default function T54AreaPoligonos() {
           const midY = (pent[2]![1] + pent[3]![1]) / 2;
           return (
             <>
-              <PageHeading eyebrow="Explicar · pentágono y figuras compuestas">Pentágono y compuestos</PageHeading>
+              <PageHeading eyebrow="Explicar; pentágono y figuras compuestas">Pentágono y compuestos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -301,13 +302,13 @@ export default function T54AreaPoligonos() {
                         <rect x={282} y={145} width={132} height={84} fill={`${C.point}1e`} stroke={C.point} strokeWidth={2} />
                         <polygon points="282,145 414,145 348,76" fill={`${C.secant}24`} stroke={C.secant} strokeWidth={2} />
                         <text x={348} y={194} textAnchor="middle" fontSize={14} fill={C.point}>
-                          A₁ = b · h
+                          {hsub("A₁ = b · h")}
                         </text>
                         <text x={348} y={128} textAnchor="middle" fontSize={13} fill={C.secant}>
-                          A₂
+                          {hsub("A₂")}
                         </text>
                         <text x={348} y={258} textAnchor="middle" fontSize={13} fill={C.muted}>
-                          A = A₁ + A₂
+                          {hsub("A = A₁ + A₂")}
                         </text>
                       </g>
                     )}
@@ -329,7 +330,7 @@ export default function T54AreaPoligonos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Polígono compuesto de 24 u²</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Polígono compuesto de 24 u²</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -340,9 +341,7 @@ export default function T54AreaPoligonos() {
                   Actual: rectángulo {es(aRect)} u² + tejado {es(aTri)} u² = {es(total)} u² · lado tejado {plainRelation(roof, 2)} u
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

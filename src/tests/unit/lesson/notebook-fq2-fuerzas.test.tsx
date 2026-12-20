@@ -13,7 +13,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("Física y Química 2.º ESO · 07 Las fuerzas", () => {
+describe("Física y Química 2.º ESO; 07 Las fuerzas", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     const slugs = ["concepto-fuerza-vectores", "peso-masa-gravedad", "fuerza-elastica-hooke", "rozamiento", "resultante-equilibrio"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq2`)).toBe(`fq2-${30 + i}`));
@@ -33,7 +33,7 @@ describe("Física y Química 2.º ESO · 07 Las fuerzas", () => {
     expect(checkForce(3, 4).ok).toBe(true);
     expect(checkForce(4, 3).message).toMatch(/40 N/);
     expect(checkForce(3, -1).message).toMatch(/arriba/);
-    expect(checkForce(3, 5).message).toMatch(/≈ 58,3 N/);
+    expect(checkForce(3, 5).message).toMatch(/≈\s58,3 N/);
     expect(checkBackpack(10).ok).toBe(true);
     expect(checkBackpack(10).message).toMatch(/98 N/);
     expect(checkBackpack(16).message).toMatch(/25,6 N/);
@@ -81,7 +81,9 @@ describe("Física y Química 2.º ESO · 07 Las fuerzas", () => {
       openAt(id, 2);
       render(<Lesson />);
       fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
-      expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
+      const feedback = screen.getAllByRole("status").filter(el => el.hasAttribute("data-correct"));
+      expect(feedback).toHaveLength(1);
+      expect(feedback[0]).toHaveAttribute("data-correct", "false");
       cleanup();
       localStorage.clear();
     }

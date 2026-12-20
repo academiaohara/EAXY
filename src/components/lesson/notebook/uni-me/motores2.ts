@@ -11,7 +11,7 @@ import { es, type Check } from "./transformador";
 
 const EPS = 1e-9;
 
-export const LEVEL5 = "Máquinas Eléctricas · Tema 5";
+export const LEVEL5 = "Máquinas Eléctricas; Tema 5";
 
 /** Retraso del rotor (r/min) con par nominal y flujo nominal. */
 export const SLIP_N = 75;

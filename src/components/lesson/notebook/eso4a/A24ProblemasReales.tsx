@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { plainRelation } from "../format";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const ESCUADRA_SRC = "/lesson/notebook/reales-2-4esoa/escuadra-carpintero.png";
 const ARO_SRC = "/lesson/notebook/reales-2-4esoa/aro-rueda.png";
 
@@ -184,7 +185,7 @@ export default function A24ProblemasReales() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · medir y clasificar">Geometría: ¿racional o irracional?</PageHeading>
+              <PageHeading eyebrow="Explicar; medir y clasificar">Geometría: ¿racional o irracional?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -250,7 +251,7 @@ export default function A24ProblemasReales() {
                           fallback={<AroFallback x={116} y={266} />}
                         />
                         <text x={156} y={262} fontSize={13} fontWeight={600} fill={C.curve}>
-                          Círculo radio 2: A = 4π cm² (irracional)
+                          {hsub("Círculo radio 2: A = 4π cm² (irracional)")}
                         </text>
                         <text x={156} y={282} fontSize={13} fill={C.tangent}>
                           Triángulo 25 y 24: cateto = 7 cm (racional)
@@ -267,7 +268,7 @@ export default function A24ProblemasReales() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · exponente único">Reducir a una sola potencia</PageHeading>
+              <PageHeading eyebrow="Explicar; exponente único">Reducir a una sola potencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -293,7 +294,7 @@ export default function A24ProblemasReales() {
 
                     <rect x={48} y={66} width={160} height={46} rx={8} fill={`${C.curve}24`} stroke={C.curve} strokeWidth={1.8} />
                     <text x={128} y={94} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.curve}>
-                      5¹ (exp. 1)
+                      {hsub("5¹ (exp. 1)")}
                     </text>
 
                     <text x={224} y={95} textAnchor="middle" fontSize={18} fill={C.ink}>
@@ -322,7 +323,7 @@ export default function A24ProblemasReales() {
                           En cociente (restar exponentes):
                         </text>
                         <text x={48} y={276} fontSize={15} fontWeight={600} fill={C.secant}>
-                          a² / ⁴√(a³) = a^(2 − 3/4) = a^(5/4)
+                          {hsub("a² / ⁴√(a³) = a^(2 − 3/4) = a^(5/4)")}
                         </text>
                       </g>
                     )}
@@ -336,7 +337,7 @@ export default function A24ProblemasReales() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · orden de operaciones">Operaciones combinadas con radicales</PageHeading>
+              <PageHeading eyebrow="Explicar; orden de operaciones">Operaciones combinadas con radicales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -408,7 +409,7 @@ export default function A24ProblemasReales() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Cateto racional y exponente</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Cateto racional y exponente</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -421,9 +422,7 @@ export default function A24ProblemasReales() {
                   Cateto actual: c = {es(state.c)} cm (hipotenusa {plainRelation(hNow, 2)} cm). Exponente: k = {es(state.k)}.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

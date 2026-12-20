@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -90,7 +90,7 @@ export default function E19MultFracciones() {
             y0 = 30;
           return (
             <>
-              <PageHeading eyebrow="Explicar · columnas por filas">El producto como área</PageHeading>
+              <PageHeading eyebrow="Explicar; columnas por filas">El producto como área</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -141,7 +141,7 @@ export default function E19MultFracciones() {
             bh = 50;
           return (
             <>
-              <PageHeading eyebrow="Explicar · «de» es multiplicar">Una parte de una parte</PageHeading>
+              <PageHeading eyebrow="Explicar; «de» es multiplicar">Una parte de una parte</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -190,7 +190,7 @@ export default function E19MultFracciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · factores">Tachar antes de multiplicar</PageHeading>
+              <PageHeading eyebrow="Explicar; factores">Tachar antes de multiplicar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -247,15 +247,13 @@ export default function E19MultFracciones() {
         const xs = [90, 138, 300, 348];
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: tachar factores</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: tachar factores</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Simplifica antes de multiplicar: tacha cada factor de arriba con uno igual de abajo.</p>
                 <Formula tex="\dfrac{14}{15} \cdot \dfrac{25}{21} = \dfrac{2 \cdot 7}{3 \cdot 5} \cdot \dfrac{5 \cdot 5}{3 \cdot 7}" />
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

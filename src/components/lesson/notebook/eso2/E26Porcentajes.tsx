@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -150,7 +150,7 @@ export default function E26Porcentajes() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · partes de cada 100">Por cada cien</PageHeading>
+              <PageHeading eyebrow="Explicar; partes de cada 100">Por cada cien</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -209,7 +209,7 @@ export default function E26Porcentajes() {
           const tints = ["#93c5fd", "#93c5fd", "#93c5fd", "#fca5a5", "#ffffff"];
           return (
             <>
-              <PageHeading eyebrow="Explicar · fracción equivalente a /100">Cuando el total no es 100</PageHeading>
+              <PageHeading eyebrow="Explicar; fracción equivalente a /100">Cuando el total no es 100</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Hay 5 pelotas: 3 azules, 1 roja y 1 blanca. Las azules son 3 de cada 5:</p>
@@ -266,7 +266,7 @@ export default function E26Porcentajes() {
           const label = beat === 0 ? "10 % = 26" : beat === 1 ? "20 % = 52" : "15 % = 26 + 13 = 39";
           return (
             <>
-              <PageHeading eyebrow="Explicar · partir del 10 %">Porcentaje de una cantidad</PageHeading>
+              <PageHeading eyebrow="Explicar; partir del 10 %">Porcentaje de una cantidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -316,7 +316,7 @@ export default function E26Porcentajes() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">El autobús escolar</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">El autobús escolar</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -324,9 +324,7 @@ export default function E26Porcentajes() {
                 </p>
                 <p>Arrastra el separador para colorear a los que van en autobús.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -121,7 +121,7 @@ export default function N16OrdenesDecimales() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · décimas y centésimas">Dividir en diez, y otra vez en diez</PageHeading>
+              <PageHeading eyebrow="Explicar; décimas y centésimas">Dividir en diez, y otra vez en diez</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">El cuadrado grande es la unidad.</p>
@@ -151,7 +151,7 @@ export default function N16OrdenesDecimales() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el valor de cada posición">Leer y comparar</PageHeading>
+              <PageHeading eyebrow="Explicar; el valor de cada posición">Leer y comparar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -202,7 +202,7 @@ export default function N16OrdenesDecimales() {
                     )}
                     {beat === 0 && (
                       <text x={240} y={250} textAnchor="middle" fontSize={14} fill={C.muted}>
-                        U: unidades · d: décimas · c: centésimas · m: milésimas
+                        U: unidades; d: décimas; c: centésimas; m: milésimas
                       </text>
                     )}
                   </svg>
@@ -217,7 +217,7 @@ export default function N16OrdenesDecimales() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · zoom en la recta">Entre dos decimales hay otro</PageHeading>
+              <PageHeading eyebrow="Explicar; zoom en la recta">Entre dos decimales hay otro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -253,7 +253,7 @@ export default function N16OrdenesDecimales() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la centésima más cercana">Redondear decimales</PageHeading>
+              <PageHeading eyebrow="Explicar; la centésima más cercana">Redondear decimales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Siete amigos pagan 30 €. La calculadora da 4,2857… € a cada uno.</p>
@@ -298,7 +298,7 @@ export default function N16OrdenesDecimales() {
         const hy = cells === 0 ? y0 : y0 + (((cells - 1) % 10) + 1) * u;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Entre 0,4 y 0,45</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Entre 0,4 y 0,45</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -306,9 +306,7 @@ export default function N16OrdenesDecimales() {
                 </p>
                 <p className="nb-caption">Se sombrea columna a columna, de arriba abajo: cada casilla es 0,01.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

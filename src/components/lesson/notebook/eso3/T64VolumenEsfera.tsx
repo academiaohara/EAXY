@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { Round } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const MIN_R = 2;
 const MAX_R = 8;
 
@@ -137,7 +138,7 @@ export default function T64VolumenEsfera() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · proporción 1 : 2 : 3">Dos tercios del cilindro envolvente</PageHeading>
+              <PageHeading eyebrow="Explicar; proporción 1 : 2 : 3">Dos tercios del cilindro envolvente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -194,7 +195,7 @@ export default function T64VolumenEsfera() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · Cavalieri y cálculo">Secciones y ejemplos de esfera</PageHeading>
+              <PageHeading eyebrow="Explicar; Cavalieri y cálculo">Secciones y ejemplos de esfera</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -246,7 +247,7 @@ export default function T64VolumenEsfera() {
 
                     {beat >= 2 && (
                       <text x={240} y={298} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                        R = 3 cm → 113,04 cm³ · R = 6 cm → 904,32 cm³ (×8)
+                        {hsub("R = 3 cm → 113,04 cm³ · R = 6 cm → 904,32 cm³ (×8)")}
                       </text>
                     )}
                   </svg>
@@ -259,7 +260,7 @@ export default function T64VolumenEsfera() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · porción entre dos planos">Zona esférica entre dos planos</PageHeading>
+              <PageHeading eyebrow="Explicar; porción entre dos planos">Zona esférica entre dos planos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -300,7 +301,7 @@ export default function T64VolumenEsfera() {
                       5 cm
                     </text>
                     <text x={230} y={298} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.tangent}>
-                      R = 20 cm, h = 10 cm → V ≈ 9 158,34 cm³
+                      {hsub("R = 20 cm, h = 10 cm → V ≈ 9 158,34 cm³")}
                     </text>
                   </svg>
                 </div>
@@ -315,7 +316,7 @@ export default function T64VolumenEsfera() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Esfera de 904,32 cm³</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Esfera de 904,32 cm³</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -329,9 +330,7 @@ export default function T64VolumenEsfera() {
                   Radio actual: R = {state.r} cm (diámetro = {2 * state.r} cm).
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -364,7 +363,7 @@ export default function T64VolumenEsfera() {
                   {/* Cilindro de 90 cm³ a la derecha */}
                   <g pointerEvents="none">
                     <text x={BAR_X + BAR_W / 2} y={34} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.secant}>
-                      Cilindro de 90 cm³
+                      {hsub("Cilindro de 90 cm³")}
                     </text>
                     <rect
                       x={BAR_X}
@@ -389,7 +388,7 @@ export default function T64VolumenEsfera() {
                     })}
                     <line x1={BAR_X} y1={levelY} x2={BAR_X + BAR_W + 16} y2={levelY} stroke={C.secant} strokeWidth={2} />
                     <text x={BAR_X + BAR_W / 2} y={294} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.secant}>
-                      Esfera = {state.cylPart} cm³
+                      Esfera = {state.cylPart}{hsub(" cm³")}
                     </text>
                   </g>
                   <DraggablePoint

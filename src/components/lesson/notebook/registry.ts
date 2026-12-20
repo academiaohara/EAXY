@@ -160,6 +160,26 @@ export const LESSON_NOTEBOOKS = [
   "fq1b-41", "fq1b-42", "fq1b-43", "fq1b-44", "fq1b-45",
   "fq1b-46", "fq1b-47", "fq1b-48", "fq1b-49", "fq1b-50",
   "fq1b-51", "fq1b-52", "fq1b-53", "fq1b-54",
+  // Física 2.º Bachillerato (carpeta fis2b/), escrita directamente en libreta.
+  "fis2b-01", "fis2b-02", "fis2b-03", "fis2b-04", "fis2b-05", "fis2b-06",
+  "fis2b-07", "fis2b-08", "fis2b-09", "fis2b-10", "fis2b-11",
+  "fis2b-12", "fis2b-13", "fis2b-14", "fis2b-15", "fis2b-16",
+  "fis2b-17", "fis2b-18", "fis2b-19", "fis2b-20", "fis2b-21",
+  "fis2b-22", "fis2b-23", "fis2b-24", "fis2b-25", "fis2b-26", "fis2b-27",
+  "fis2b-28", "fis2b-29", "fis2b-30", "fis2b-31",
+  "fis2b-32", "fis2b-33", "fis2b-34", "fis2b-35", "fis2b-36", "fis2b-37",
+  "fis2b-38", "fis2b-39", "fis2b-40", "fis2b-41",
+  "fis2b-42", "fis2b-43", "fis2b-44", "fis2b-45", "fis2b-46",
+  "fis2b-47", "fis2b-48", "fis2b-49", "fis2b-50", "fis2b-51", "fis2b-52",
+  "qui2b-01", "qui2b-02", "qui2b-03", "qui2b-04",
+  "qui2b-05", "qui2b-06", "qui2b-07", "qui2b-08",
+  "qui2b-09", "qui2b-10", "qui2b-11", "qui2b-12", "qui2b-13", "qui2b-14",
+  "qui2b-15", "qui2b-16", "qui2b-17", "qui2b-18", "qui2b-19",
+  "qui2b-20", "qui2b-21", "qui2b-22", "qui2b-23",
+  "qui2b-24", "qui2b-25", "qui2b-26", "qui2b-27", "qui2b-28",
+  "qui2b-29", "qui2b-30", "qui2b-31", "qui2b-32", "qui2b-33",
+  "qui2b-34", "qui2b-35", "qui2b-36", "qui2b-37", "qui2b-38",
+  "qui2b-39", "qui2b-40", "qui2b-41",
   "tec1-01", "tec1-02", "tec1-03", "tec1-04", "tec1-05", "tec1-06", "tec1-07",
   "tec1-08", "tec1-09", "tec1-10", "tec1-11", "tec1-12", "tec1-13", "tec1-14",
   "tec1-15", "tec1-16", "tec1-17", "tec1-18", "tec1-19", "tec1-20", "tec1-21", "tec1-22", "tec1-23",
@@ -170,6 +190,7 @@ export const LESSON_NOTEBOOKS = [
   "tec1-52", "tec1-53", "tec1-54", "tec1-55", "tec1-56", "tec1-57", "tec1-58",
   "tec1-59", "tec1-60", "tec1-61", "tec1-62", "tec1-63", "tec1-64", "tec1-65",
   "tec1-66", "tec1-67", "tec1-68", "tec1-69", "tec1-70",
+  "tec2-01", "tec2-02", "tec2-03", "tec2-04", "tec2-05", "tec2-06",
   // University · Máquinas Eléctricas · Tema 1 Transformadores (carpeta uni-me/).
   "me1-01", "me1-02", "me1-03", "me1-04", "me1-05", "me1-06", "me1-07", "me1-08", "me1-09", "me1-10",
   // University · Máquinas Eléctricas · Tema 2 Generadores I (carpeta uni-me/).
@@ -180,6 +201,27 @@ export const LESSON_NOTEBOOKS = [
   "me4-01", "me4-02", "me4-03", "me4-04", "me4-05", "me4-06",
   // University · Máquinas Eléctricas · Tema 5 Motores II (carpeta uni-me/).
   "me5-01", "me5-02", "me5-03", "me5-04", "me5-05", "me5-06", "me5-07",
+  // University · Planificación y Control de la Producción · Tema 7 Modelos lineales (carpeta uni-pcp/).
+  "pcp1-01", "pcp1-02", "pcp1-03", "pcp1-04", "pcp1-05", "pcp1-06", "pcp1-07",
+  "pcp2-01", "pcp2-02", "pcp2-03", "pcp2-04", "pcp2-05", "pcp2-06", "pcp2-07",
+  "pcp3-01", "pcp3-02", "pcp3-03", "pcp3-04", "pcp3-05",
+  "pcp4-01", "pcp4-02", "pcp4-03", "pcp4-04",
+  "pcp5-01", "pcp5-02", "pcp5-03", "pcp5-04", "pcp5-05",
+  "pcp6-01", "pcp6-02", "pcp6-03", "pcp6-04", "pcp6-05", "pcp6-06", "pcp6-07", "pcp6-08",
+  "pcp7-01", "pcp7-02", "pcp7-03", "pcp7-04", "pcp7-05", "pcp7-06", "pcp7-07", "pcp7-08", "pcp7-09",
+  "pcp8-01", "pcp8-02", "pcp8-03", "pcp8-04", "pcp8-05", "pcp8-06",
+  // University · Cálculo · Tema 1 Funciones de una variable (carpeta uni-calc/).
+  "cal1-01", "cal1-02", "cal1-03", "cal1-04", "cal1-05", "cal1-06",
+  "cal1-07", "cal1-08", "cal1-09", "cal1-10", "cal1-11", "cal1-12",
+  // University · Cálculo · Tema 2 La integral (carpeta uni-calc/, N01…N11).
+  "cal2-01", "cal2-02", "cal2-03", "cal2-04", "cal2-05", "cal2-06",
+  "cal2-07", "cal2-08", "cal2-09", "cal2-10", "cal2-11",
+  // University · Cálculo · Tema 3 Sucesiones y series (carpeta uni-calc/, S01…S09).
+  "cal3-01", "cal3-02", "cal3-03", "cal3-04", "cal3-05",
+  "cal3-06", "cal3-07", "cal3-08", "cal3-09",
+  // University · Cálculo · Tema 4 Funciones de varias variables (carpeta uni-calc/, V01…V10).
+  "cal4-01", "cal4-02", "cal4-03", "cal4-04", "cal4-05",
+  "cal4-06", "cal4-07", "cal4-08", "cal4-09", "cal4-10",
 ] as const;
 export type LessonNotebookId = (typeof LESSON_NOTEBOOKS)[number];
 export type NotebookKey = NotebookTopicId | LessonNotebookId;
@@ -1446,6 +1488,118 @@ export const NOTEBOOK_LESSONS: Record<string, NotebookKey> = {
   "gravitacion-universal-campo-fb1": "fq1b-52",
   "satelites-orbitas-fb1": "fq1b-53",
   "energia-gravitatoria-fb1": "fq1b-54",
+  // Física 2.º Bachillerato · 1 Campo gravitatorio.
+  "campo-varias-masas-f2b": "fis2b-01",
+  "potencial-energia-potencial-f2b": "fis2b-02",
+  "relacion-campo-potencial-f2b": "fis2b-03",
+  "momento-angular-kepler-f2b": "fis2b-04",
+  "energia-satelites-cambio-orbita-f2b": "fis2b-05",
+  "velocidad-escape-astrofisica-f2b": "fis2b-06",
+  // Física 2.º Bachillerato · 2 Campo eléctrico.
+  "ley-coulomb-campo-electrico-f2b": "fis2b-07",
+  "lineas-flujo-gauss-f2b": "fis2b-08",
+  "potencial-electrico-f2b": "fis2b-09",
+  "trabajo-energia-cargas-f2b": "fis2b-10",
+  "cargas-campos-uniformes-f2b": "fis2b-11",
+  // Física 2.º Bachillerato · 3 Campo magnético.
+  "fuerza-lorentz-espectrometro-f2b": "fis2b-12",
+  "selector-velocidades-ciclotron-f2b": "fis2b-13",
+  "fuerza-sobre-conductor-f2b": "fis2b-14",
+  "campo-hilo-espira-solenoide-f2b": "fis2b-15",
+  "fuerza-entre-corrientes-f2b": "fis2b-16",
+  // Física 2.º Bachillerato · 4 Inducción electromagnética.
+  "flujo-magnetico-f2b": "fis2b-17",
+  "faraday-lenz-f2b": "fis2b-18",
+  "varilla-movil-f2b": "fis2b-19",
+  "generador-alterna-f2b": "fis2b-20",
+  "transformador-transporte-f2b": "fis2b-21",
+  // Física 2.º Bachillerato · 5 Movimiento ondulatorio.
+  "movimiento-armonico-simple-f2b": "fis2b-22",
+  "energia-oscilador-f2b": "fis2b-23",
+  "pendulo-simple-f2b": "fis2b-24",
+  "ecuacion-onda-f2b": "fis2b-25",
+  "interferencia-difraccion-f2b": "fis2b-26",
+  "ondas-estacionarias-f2b": "fis2b-27",
+  // Física 2.º Bachillerato · 6 El sonido.
+  "intensidad-nivel-sonoro-f2b": "fis2b-28",
+  "tono-timbre-f2b": "fis2b-29",
+  "efecto-doppler-f2b": "fis2b-30",
+  "aplicaciones-contaminacion-acustica-f2b": "fis2b-31",
+  // Física 2.º Bachillerato · 7 Óptica.
+  "naturaleza-luz-espectro-f2b": "fis2b-32",
+  "reflexion-refraccion-f2b": "fis2b-33",
+  "dispersion-interferencia-polarizacion-f2b": "fis2b-34",
+  "espejos-esfericos-f2b": "fis2b-35",
+  "lentes-delgadas-f2b": "fis2b-36",
+  "ojo-instrumentos-opticos-f2b": "fis2b-37",
+  // Física 2.º Bachillerato · 8 Relatividad.
+  "postulados-relatividad-f2b": "fis2b-38",
+  "dilatacion-tiempo-f2b": "fis2b-39",
+  "contraccion-longitudes-f2b": "fis2b-40",
+  "masa-energia-f2b": "fis2b-41",
+  // Física 2.º Bachillerato · 9 Física cuántica.
+  "radiacion-termica-f2b": "fis2b-42",
+  "efecto-fotoelectrico-f2b": "fis2b-43",
+  "dualidad-onda-particula-f2b": "fis2b-44",
+  "principio-incertidumbre-f2b": "fis2b-45",
+  "modelo-cuantico-atomo-f2b": "fis2b-46",
+  // Física 2.º Bachillerato · 10 Física nuclear y de partículas.
+  "nucleo-energia-enlace-f2b": "fis2b-47",
+  "radiactividad-f2b": "fis2b-48",
+  "ley-desintegracion-f2b": "fis2b-49",
+  "fision-fusion-f2b": "fis2b-50",
+  "modelo-estandar-f2b": "fis2b-51",
+  "aplicaciones-proteccion-radiologica-f2b": "fis2b-52",
+  // Química 2.º Bachillerato · 1 Estructura atómica.
+  "espectros-series-q2b": "qui2b-01",
+  "numeros-cuanticos-orbitales-q2b": "qui2b-02",
+  "pauli-hund-aufbau-q2b": "qui2b-03",
+  "configuracion-iones-q2b": "qui2b-04",
+  // Química 2.º Bachillerato · 2 Sistema periódico.
+  "carga-efectiva-radio-q2b": "qui2b-05",
+  "energias-ionizacion-q2b": "qui2b-06",
+  "afinidad-electronegatividad-q2b": "qui2b-07",
+  "caracter-metalico-q2b": "qui2b-08",
+  // Química 2.º Bachillerato · 3 Enlace químico.
+  "born-haber-q2b": "qui2b-09",
+  "rpecv-q2b": "qui2b-10",
+  "polaridad-moleculas-q2b": "qui2b-11",
+  "hibridacion-q2b": "qui2b-12",
+  "fuerzas-intermoleculares-q2b": "qui2b-13",
+  "enlace-metalico-q2b": "qui2b-14",
+  // Química 2.º Bachillerato · 4 Termodinámica química.
+  "entalpia-calorimetria-q2b": "qui2b-15",
+  "ley-hess-q2b": "qui2b-16",
+  "entalpias-enlace-q2b": "qui2b-17",
+  "entropia-q2b": "qui2b-18",
+  "energia-gibbs-q2b": "qui2b-19",
+  // Química 2.º Bachillerato · 5 Cinética química.
+  "velocidad-reaccion-q2b": "qui2b-20",
+  "orden-reaccion-q2b": "qui2b-21",
+  "arrhenius-q2b": "qui2b-22",
+  "catalizadores-mecanismos-q2b": "qui2b-23",
+  // Química 2.º Bachillerato · 6 Equilibrio químico.
+  "constante-equilibrio-q2b": "qui2b-24",
+  "kp-kc-q2b": "qui2b-25",
+  "grado-disociacion-q2b": "qui2b-26",
+  "le-chatelier-q2b": "qui2b-27",
+  "solubilidad-ks-q2b": "qui2b-28",
+  // Química 2.º Bachillerato · 7 Ácidos y bases.
+  "bronsted-lowry-q2b": "qui2b-29",
+  "acidos-debiles-ka-q2b": "qui2b-30",
+  "hidrolisis-sales-q2b": "qui2b-31",
+  "reguladoras-indicadores-q2b": "qui2b-32",
+  "curvas-valoracion-q2b": "qui2b-33",
+  // Química 2.º Bachillerato · 8 Reacciones redox.
+  "numero-oxidacion-q2b": "qui2b-34",
+  "ajuste-ion-electron-q2b": "qui2b-35",
+  "pilas-potenciales-q2b": "qui2b-36",
+  "electrolisis-faraday-q2b": "qui2b-37",
+  "corrosion-proteccion-q2b": "qui2b-38",
+  // Química 2.º Bachillerato · 9 Química orgánica.
+  "isomeria-espacial-q2b": "qui2b-39",
+  "reacciones-organicas-q2b": "qui2b-40",
+  "polimeros-q2b": "qui2b-41",
   // Tecnología 1.º ESO · 01 La tecnología y el proceso tecnológico.
   "que-es-tecnologia-necesidades": "tec1-01",
   "historia-tecnologia-evolucion": "tec1-02",
@@ -1526,6 +1680,13 @@ export const NOTEBOOK_LESSONS: Record<string, NotebookKey> = {
   "cad-3d-extrusion": "tec1-68",
   "documentacion-multimedia-difusion": "tec1-69",
   "aplicaciones-inteligencia-artificial": "tec1-70",
+  // Tecnología 2.º ESO · 01 Proyecto tecnológico.
+  "necesidades-requisitos-2eso": "tec2-01",
+  "generacion-ideas-scamper-2eso": "tec2-02",
+  "seleccion-ideas-matriz-2eso": "tec2-03",
+  "planificacion-gantt-presupuesto-2eso": "tec2-04",
+  "prototipo-pruebas-mejoras-2eso": "tec2-05",
+  "memoria-presentacion-equipo-2eso": "tec2-06",
 };
 
 export function notebookTopicForLesson(slug: string): NotebookKey | null {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -167,7 +167,7 @@ export default function A79ExponencialFuncion() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · definición y recorrido">y = aˣ: la x en el exponente</PageHeading>
+              <PageHeading eyebrow="Explicar; definición y recorrido">y = aˣ: la x en el exponente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -242,7 +242,7 @@ export default function A79ExponencialFuncion() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · crecimiento frente a decrecimiento">Base mayor o menor que 1</PageHeading>
+              <PageHeading eyebrow="Comparar; crecimiento frente a decrecimiento">Base mayor o menor que 1</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -301,7 +301,7 @@ export default function A79ExponencialFuncion() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · leer la base">Identificar la base y calcular valores</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; leer la base">Identificar la base y calcular valores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -362,7 +362,7 @@ export default function A79ExponencialFuncion() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Reto: construye y = 2ˣ
             </PageHeading>
             <div className="nb-columns">
@@ -377,9 +377,7 @@ export default function A79ExponencialFuncion() {
                 </Note>
                 <Formula tex={`y = ${tx(state.y0, 2)} \\cdot (${tx(base, 2)})^x`} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

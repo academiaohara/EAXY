@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -67,7 +67,7 @@ export default function G19Raices() {
         if (page <= 1)
           return (
             <>
-              <PageHeading eyebrow={page === 0 ? "Explicar · raíz" : "Explicar · candidatos"}>{page === 0 ? "¿Qué es una raíz?" : "Dónde buscar las raíces enteras"}</PageHeading>
+              <PageHeading eyebrow={page === 0 ? "Explicar; raíz" : "Explicar; candidatos"}>{page === 0 ? "¿Qué es una raíz?" : "Dónde buscar las raíces enteras"}</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">P(x) = x³ − 6x² + 11x − 6</p>
@@ -121,7 +121,7 @@ export default function G19Raices() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · comprobar">Probar con Ruffini</PageHeading>
+              <PageHeading eyebrow="Explicar; comprobar">Probar con Ruffini</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -146,16 +146,14 @@ export default function G19Raices() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Las raíces de P</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Las raíces de P</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   P(x) = {polyText(P19)}. Toca un candidato para probarlo con Ruffini (y marcarlo o desmarcarlo). Deja marcadas <strong>solo las raíces</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -83,7 +83,7 @@ export default function B30CombProblemas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos preguntas">Cómo elegir el modelo</PageHeading>
+              <PageHeading eyebrow="Explicar; dos preguntas">Cómo elegir el modelo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Antes de calcular, pregunta:</p>
@@ -152,7 +152,7 @@ export default function B30CombProblemas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · con repetición">Polos en la heladería</PageHeading>
+              <PageHeading eyebrow="Explicar; con repetición">Polos en la heladería</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Tres chicos compran un polo cada uno entre 6 clases; pueden coincidir.</p>
@@ -185,7 +185,7 @@ export default function B30CombProblemas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sin orden">Entradas iguales</PageHeading>
+              <PageHeading eyebrow="Explicar; sin orden">Entradas iguales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">3 entradas iguales entre 6 amigos, como mucho una por persona.</p>
@@ -220,16 +220,14 @@ export default function B30CombProblemas() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Tres regalos distintos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Tres regalos distintos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Se reparten <strong>bicicleta, patines y chándal</strong> entre 6 personas, y a nadie le puede tocar más de uno. En cada columna, toca para <strong>tachar</strong> a quien ya no puede recibir ese regalo, suponiendo dados los anteriores.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

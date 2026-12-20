@@ -571,7 +571,7 @@ export function DiagramaFlujoExplorador({ block }: { block: ToolBlock }) {
       </div>
       <Readout>
         <Stat color={MANIM.blue} label="Variables">
-          {Object.entries(est.v).map(([k, v]) => `${k} = ${v}`).join(" · ") || "—"}
+          {Object.entries(est.v).map(([k, v]) => `${k} = ${v}`).join("; ") || "—"}
         </Stat>
         <Stat color={MANIM.green} label="Salida">
           {est.out.join(" | ") || "(aún nada)"}

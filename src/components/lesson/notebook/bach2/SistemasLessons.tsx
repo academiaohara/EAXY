@@ -56,7 +56,7 @@ export function Sx25Clasificacion() {
       check={(s) => checkIncompatible(s.p, s.q)}
       theory={[
         {
-          eyebrow: "Explicar · sistema",
+          eyebrow: "Explicar; sistema",
           title: "Ecuaciones como rectas y planos",
           say: "Una ecuación lineal con dos incógnitas es una recta; con tres, un plano. Resolver el sistema es buscar los puntos comunes.",
           doubt: ["¿Qué es una solución?", "Valores de las incógnitas que cumplen todas las ecuaciones a la vez."],
@@ -68,7 +68,7 @@ export function Sx25Clasificacion() {
           ),
         },
         {
-          eyebrow: "Explicar · tipos",
+          eyebrow: "Explicar; tipos",
           title: "Determinado, indeterminado o incompatible",
           say: "Compatible determinado: una solución. Compatible indeterminado: infinitas. Incompatible: ninguna. Un sistema lineal nunca tiene exactamente dos.",
           doubt: ["¿Por qué nunca dos?", "Si dos puntos cumplen las ecuaciones, también toda la recta que los une."],
@@ -78,7 +78,7 @@ export function Sx25Clasificacion() {
           ),
         },
         {
-          eyebrow: "Explicar · planos",
+          eyebrow: "Explicar; planos",
           title: "Con tres incógnitas",
           say: "Con tres incógnitas cada ecuación es un plano. Tres planos pueden cortarse en un punto, en una recta, o no tener ningún punto común.",
           doubt: ["¿Y si dos planos son paralelos?", "Entonces ya no hay ningún punto común a los tres: incompatible."],
@@ -134,7 +134,7 @@ export function Sx26Matricial() {
       check={(s) => checkAmpliada(s.place)}
       theory={[
         {
-          eyebrow: "Explicar · AX = B",
+          eyebrow: "Explicar; AX = B",
           title: "Un sistema es un producto de matrices",
           say: "Todo sistema lineal se escribe A · X = B: matriz de coeficientes, columna de incógnitas y columna de términos independientes.",
           doubt: ["¿Qué dimensión tiene A?", "m × n: una fila por ecuación y una columna por incógnita."],
@@ -149,7 +149,7 @@ export function Sx26Matricial() {
           ),
         },
         {
-          eyebrow: "Explicar · ampliada",
+          eyebrow: "Explicar; ampliada",
           title: "La matriz ampliada",
           say: "A* = (A | B) añade la columna de términos independientes. Contiene toda la información del sistema.",
           doubt: ["¿Para qué sirve?", "Para aplicar Gauss y para comparar rangos (Rouché)."],
@@ -161,7 +161,7 @@ export function Sx26Matricial() {
           ),
         },
         {
-          eyebrow: "Explicar · equivalentes",
+          eyebrow: "Explicar; equivalentes",
           title: "Equivalentes y homogéneos",
           say: "Dos sistemas son equivalentes si tienen las mismas soluciones. Un sistema es homogéneo si todos los términos independientes son 0: siempre tiene la solución (0, 0, 0).",
           doubt: ["¿Cómo se obtiene uno equivalente?", "Con las operaciones de Gauss: intercambiar, multiplicar por un número no nulo, sumar un múltiplo de otra ecuación."],
@@ -238,7 +238,7 @@ export function Sx27Gauss() {
       check={(s) => checkGaussEc(s.ids)}
       theory={[
         {
-          eyebrow: "Explicar · escalonar",
+          eyebrow: "Explicar; escalonar",
           title: "Escalonar el sistema",
           say: "Con la 1.ª ecuación se elimina x de las demás; con la 2.ª, y de la 3.ª. Queda un sistema escalonado que se resuelve de abajo arriba.",
           doubt: ["¿Qué operaciones valen?", "Las que dan sistemas equivalentes: intercambiar, multiplicar por un número no nulo y sumar un múltiplo de otra."],
@@ -250,7 +250,7 @@ export function Sx27Gauss() {
           ),
         },
         {
-          eyebrow: "Explicar · sobra una",
+          eyebrow: "Explicar; sobra una",
           title: "Cuando una ecuación desaparece",
           say: "Si una ecuación es combinación de las otras, al eliminar queda 0 = 0: sobra y el sistema es compatible indeterminado.",
           doubt: ["¿Y si queda 0 = 5?", "Entonces es incompatible: ninguna solución."],
@@ -262,7 +262,7 @@ export function Sx27Gauss() {
           ),
         },
         {
-          eyebrow: "Explicar · imposible",
+          eyebrow: "Explicar; imposible",
           title: "Cuando sale una contradicción",
           say: "Si al eliminar aparece 0 = k con k ≠ 0, ninguna terna cumple el sistema: es incompatible.",
           doubt: ["¿Se ve en la gráfica?", "Los tres planos no tienen ningún punto común."],
@@ -310,7 +310,7 @@ export function Sx28GaussAmpliada() {
       check={(s) => checkGaussAmp(s.ids)}
       theory={[
         {
-          eyebrow: "Explicar · solo números",
+          eyebrow: "Explicar; solo números",
           title: "El mismo método, solo con números",
           say: "En vez de escribir las ecuaciones, se trabaja con la matriz ampliada y operaciones por filas.",
           doubt: ["¿Cambia algo?", "Nada: cada fila es una ecuación; solo se ahorra escribir las letras."],
@@ -322,7 +322,7 @@ export function Sx28GaussAmpliada() {
           ),
         },
         {
-          eyebrow: "Explicar · leer",
+          eyebrow: "Explicar; leer",
           title: "Cómo se lee la escalonada",
           say: "Última fila (0 0 c | d) con c ≠ 0: S.C.D. Fila (0 0 0 | 0): sobra, S.C.I. Fila (0 0 0 | d) con d ≠ 0: incompatible.",
           doubt: ["¿Cuántos parámetros?", "Número de incógnitas menos número de filas no nulas."],
@@ -334,7 +334,7 @@ export function Sx28GaussAmpliada() {
           ),
         },
         {
-          eyebrow: "Explicar · rangos",
+          eyebrow: "Explicar; rangos",
           title: "Filas no nulas y rango",
           say: "El número de filas no nulas de A escalonada es rg(A); el de la ampliada, rg(A*). Esa es la idea del teorema de Rouché.",
           doubt: ["¿Y si difieren?", "rg(A) < rg(A*): hay una fila 0 = d. Incompatible."],
@@ -384,7 +384,7 @@ export function Sx29Inversa() {
       check={(s) => checkPuntoSolucion(s.x, s.y)}
       theory={[
         {
-          eyebrow: "Explicar · X = A⁻¹B",
+          eyebrow: "Explicar; X = A⁻¹B",
           title: "Si A es regular",
           say: "Si A es cuadrada y |A| ≠ 0, el sistema A·X = B tiene una única solución: X = A⁻¹·B.",
           doubt: ["¿Y si |A| = 0?", "No hay inversa: el sistema puede ser indeterminado o incompatible."],
@@ -396,7 +396,7 @@ export function Sx29Inversa() {
           ),
         },
         {
-          eyebrow: "Explicar · multiplicar",
+          eyebrow: "Explicar; multiplicar",
           title: "Multiplicar A⁻¹ por B",
           say: "Fila de A⁻¹ por columna B: x = 1 · 4 − 1 · 3 = 1, y = −1 · 4 + 2 · 3 = 2.",
           doubt: ["¿Por qué por la izquierda?", "Porque A está a la izquierda de X en A·X = B."],
@@ -411,7 +411,7 @@ export function Sx29Inversa() {
           ),
         },
         {
-          eyebrow: "Explicar · orden 3",
+          eyebrow: "Explicar; orden 3",
           title: "Con tres incógnitas",
           say: "Igual: se comprueba |A| ≠ 0, se calcula A⁻¹ (adjuntos o Gauss-Jordan) y se multiplica por B.",
           doubt: ["¿Merece la pena?", "Si hay que resolver varios sistemas con la misma A, sí: la inversa se calcula una vez."],
@@ -463,7 +463,7 @@ export function Sx30Rouche() {
       check={(s) => checkRouche(s.k, s.m)}
       theory={[
         {
-          eyebrow: "Explicar · teorema",
+          eyebrow: "Explicar; teorema",
           title: "Los rangos deciden",
           say: "Compatible si rg(A) = rg(A*). Determinado si además ese rango es el número de incógnitas; indeterminado si es menor. Incompatible si rg(A) ≠ rg(A*).",
           doubt: ["¿Cuántos parámetros en el S.C.I.?", "n − rg(A)."],
@@ -473,7 +473,7 @@ export function Sx30Rouche() {
           ),
         },
         {
-          eyebrow: "Explicar · por qué",
+          eyebrow: "Explicar; por qué",
           title: "Por qué funciona",
           say: "Si añadir la columna B sube el rango, B no es combinación de las columnas de A: ninguna combinación de x, y, z la produce.",
           doubt: ["¿Y si no sube?", "B sí es combinación: hay solución. Si además las columnas de A son independientes, es única."],
@@ -486,7 +486,7 @@ export function Sx30Rouche() {
           ),
         },
         {
-          eyebrow: "Explicar · aplicar",
+          eyebrow: "Explicar; aplicar",
           title: "Aplicar el teorema",
           say: "Se calcula rg(A) y rg(A*) y se comparan entre sí y con el número de incógnitas.",
           doubt: ["¿Cómo calculo los rangos?", "Por Gauss o por menores, como en Determinantes."],

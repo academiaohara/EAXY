@@ -58,6 +58,32 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\text{máx. } (-1,\ 4) \quad \text{mín. } (1,\ 0) \quad \text{P. I. } (0,\ 2)`,
   },
   {
+    title: "El mínimo de x · ln x",
+    level: "medio",
+    lesson: 4,
+    statement: String.raw`Estudia el crecimiento de $f(x) = x \ln x$ y halla su extremo.`,
+    steps: [
+      { tex: String.raw`\text{Dom} f = (0,\ +\infty)`, say: "El logaritmo solo existe para x positiva." },
+      { tex: String.raw`f'(x) = \ln x + 1 = 0 \;\Rightarrow\; x = \frac{1}{e}`, say: "Derivamos con la regla del producto e igualamos a cero." },
+      { tex: String.raw`f' < 0 \text{ en } \left(0,\ \frac{1}{e}\right) \qquad f' > 0 \text{ en } \left(\frac{1}{e},\ +\infty\right)`, say: "Estudiamos el signo a cada lado." },
+      { tex: String.raw`\text{mín. } \left(\frac{1}{e},\ -\frac{1}{e}\right)`, say: "Pasa de decrecer a crecer: es un mínimo." },
+    ],
+    answer: "Decrece en (0, 1/e), crece después; mínimo en (1/e, −1/e)",
+    answerTex: String.raw`\text{mín. } \left(\frac{1}{e},\ -\frac{1}{e}\right)`,
+  },
+  {
+    title: "Puntos de inflexión",
+    level: "medio",
+    lesson: 5,
+    statement: String.raw`Halla los puntos de inflexión de $f(x) = x^4 - 6x^2$ y su curvatura.`,
+    steps: [
+      { tex: String.raw`f''(x) = 12x^2 - 12 = 0 \;\Rightarrow\; x = \pm 1`, say: "Derivamos dos veces e igualamos a cero." },
+      { tex: String.raw`f'' > 0 \text{ si } |x| > 1 \qquad f'' < 0 \text{ si } |x| < 1`, say: "Miramos el signo de la segunda derivada." },
+      { tex: String.raw`(-1,\ -5) \qquad (1,\ -5)`, say: "Cambia la curvatura: son puntos de inflexión." },
+    ],
+    answer: "Inflexión en (−1, −5) y (1, −5); cóncava hacia abajo entre ellos",
+  },
+  {
     title: "Representar una racional",
     level: "reto",
     lesson: 8,
@@ -82,6 +108,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Máximo (1, 1/e), inflexión en x = 2, asíntota y = 0 a la derecha",
     answerTex: String.raw`\text{máx. } (1,\ e^{-1}) \qquad \text{P. I. } (2,\ 2e^{-2})`,
+  },
+  {
+    title: "Asíntotas con una exponencial",
+    level: "reto",
+    lesson: 3,
+    statement: String.raw`Halla las asíntotas de $f(x) = \frac{e^x}{x - 1}$.`,
+    steps: [
+      { tex: String.raw`x = 1`, say: "El denominador se anula y el numerador no: asíntota vertical." },
+      { tex: String.raw`\lim_{x \to -\infty} \frac{e^x}{x - 1} = 0 \;\Rightarrow\; y = 0`, say: "Por la izquierda, la exponencial se hace pequeña: asíntota horizontal." },
+      { tex: String.raw`\lim_{x \to +\infty} \frac{e^x}{x - 1} = +\infty \qquad \lim_{x \to +\infty} \frac{f(x)}{x} = +\infty`, say: "Por la derecha crece más que cualquier recta: no hay horizontal ni oblicua." },
+    ],
+    answer: "Vertical x = 1 y horizontal y = 0 solo hacia −∞",
+    answerTex: String.raw`x = 1 \qquad y = 0 \ (x \to -\infty)`,
   },
 ];
 
@@ -174,7 +213,17 @@ function Exponencial({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Signo, null, Oblicua, Polinomica, Racional, Exponencial];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Signo,
+  null,
+  Oblicua,
+  Polinomica,
+  null,
+  null,
+  Racional,
+  Exponencial,
+  null,
+];
 
 export default function RepresentacionEjercicios() {
   return (

@@ -323,7 +323,7 @@ export function EntrenadorFb1Explorador({ block }: { block: ToolBlock }) {
         </>
       }
     >
-      <Formula f={modo === "formula" ? it.stock : it.f} sub={`${it.fam} · ${modo === "formula" ? "¿cuál es su fórmula?" : "¿cuál es su nombre (Stock/tradicional)?"}`} id="entrenador-fb1" />
+      <Formula f={modo === "formula" ? it.stock : it.f} sub={`${it.fam}; ${modo === "formula" ? "¿cuál es su fórmula?" : "¿cuál es su nombre (Stock/tradicional)?"}`} id="entrenador-fb1" />
       <Readout>
         <Stat color={!elegido ? MANIM.muted : elegido.ok ? MANIM.green : MANIM.red} label="Tu respuesta">{!elegido ? "elige una opción" : elegido.ok ? "¡Correcto!" : `Incorrecto: la respuesta es ${modo === "formula" ? it.f : it.stock}`}</Stat>
         <Stat color={MANIM.yellow} label="Fórmula">{it.f}</Stat>

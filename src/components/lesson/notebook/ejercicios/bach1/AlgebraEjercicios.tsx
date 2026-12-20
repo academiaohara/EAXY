@@ -33,6 +33,18 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`x \in \{-2,\ -1,\ 1,\ 2\}`,
   },
   {
+    title: "El valor de m",
+    level: "basico",
+    lesson: 3,
+    statement: String.raw`Halla $m$ para que $P(x) = x^3 + mx^2 - 5x + 6$ sea divisible por $x - 1$.`,
+    steps: [
+      { tex: String.raw`P(1) = 1 + m - 5 + 6 = m + 2`, say: "Por el teorema del resto, el resto de dividir entre x − 1 es P(1)." },
+      { tex: String.raw`m + 2 = 0 \;\Rightarrow\; m = -2`, say: "Pedimos resto cero." },
+    ],
+    answer: "m = −2",
+    answerTex: String.raw`m = -2`,
+  },
+  {
     title: "Inecuación de segundo grado",
     level: "medio",
     statement: String.raw`Resuelve: $$x^2 - 4x + 3 \ge 0$$`,
@@ -57,6 +69,30 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`(x,\ y,\ z) = (1,\ 2,\ 3)`,
   },
   {
+    title: "Tres lados consecutivos",
+    level: "medio",
+    lesson: 8,
+    statement: "Los lados de un triángulo rectángulo son tres números enteros consecutivos. ¿Cuánto miden?",
+    steps: [
+      { tex: String.raw`x^2 + (x + 1)^2 = (x + 2)^2`, say: "Llamamos x al cateto menor y aplicamos Pitágoras: la hipotenusa es el mayor." },
+      { tex: String.raw`x^2 - 2x - 3 = 0`, say: "Desarrollamos y simplificamos." },
+      { tex: String.raw`x = 3 \quad (x = -1 \text{ no vale})`, say: "Resolvemos; una longitud no puede ser negativa." },
+    ],
+    answer: "3, 4 y 5",
+  },
+  {
+    title: "Los partidos ganados",
+    level: "medio",
+    lesson: 14,
+    statement: "En una liga de baloncesto de 10 equipos a doble vuelta, ganar da 2 puntos y perder, 1 (no hay empates). Un equipo termina con 30 puntos. ¿Cuántos partidos ganó?",
+    steps: [
+      { tex: String.raw`2 \cdot 9 = 18 \text{ partidos}`, say: "Cada equipo juega dos veces contra cada uno de los otros 9." },
+      { tex: String.raw`\begin{cases} g + p = 18 \\ 2g + p = 30 \end{cases}`, say: "Contamos partidos y puntos." },
+      { tex: String.raw`g = 12 \qquad p = 6`, say: "Restamos la primera a la segunda." },
+    ],
+    answer: "Ganó 12 partidos",
+  },
+  {
     title: "Discutir un sistema",
     level: "reto",
     statement: String.raw`Discute según $k$ el sistema: $$\begin{cases} x + y = 2 \\ 2x + 2y = k \end{cases}$$`,
@@ -78,6 +114,30 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`(0,\ 0) \quad (4,\ 0) \quad (0,\ 4)`, say: "Leemos la región: el triángulo con estos vértices, bordes incluidos." },
     ],
     answer: "El triángulo de vértices (0, 0), (4, 0) y (0, 4)",
+  },
+  {
+    title: "Las edades de la familia",
+    level: "reto",
+    lesson: 14,
+    statement: "En una familia de cuatro personas, si sumamos sus edades de tres en tres obtenemos 69, 72, 97 y 101 años. ¿Qué edad tiene cada una?",
+    steps: [
+      { say: "Cada edad aparece en tres de las cuatro sumas: si las sumamos todas, contamos cada edad tres veces." },
+      { tex: String.raw`3S = 69 + 72 + 97 + 101 = 339 \;\Rightarrow\; S = 113`, say: "Hallamos la suma de las cuatro edades." },
+      { tex: String.raw`113 - 69 = 44 \quad 113 - 72 = 41 \quad 113 - 97 = 16 \quad 113 - 101 = 12`, say: "Cada suma de tres deja fuera a una persona: la restamos del total." },
+    ],
+    answer: "44, 41, 16 y 12 años",
+  },
+  {
+    title: "El número de tres cifras",
+    level: "reto",
+    lesson: 12,
+    statement: "Las cifras de un número de tres cifras suman 15. Si le restamos el número que resulta al invertir sus cifras, obtenemos 396, y la cifra de las decenas es la media de las otras dos. ¿Qué número es?",
+    steps: [
+      { tex: String.raw`a + b + c = 15 \qquad 99\,(a - c) = 396 \qquad 2b = a + c`, say: "Con el número 100a + 10b + c, la resta da 99a − 99c." },
+      { tex: String.raw`a - c = 4 \qquad 3b = 15 \;\Rightarrow\; b = 5`, say: "Simplificamos la segunda y sustituimos a + c = 2b en la primera." },
+      { tex: String.raw`a + c = 10,\ a - c = 4 \;\Rightarrow\; a = 7,\ c = 3`, say: "Sumamos y restamos las dos ecuaciones." },
+    ],
+    answer: "753",
   },
 ];
 
@@ -137,7 +197,19 @@ function Region({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Cubica, null, Signo, null, null, Region];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Cubica,
+  null,
+  null,
+  Signo,
+  null,
+  null,
+  null,
+  null,
+  Region,
+  null,
+  null,
+];
 
 export default function AlgebraEjercicios() {
   return <ExerciseNotebook id="e1b-algebra" title="Álgebra" level="1.º de Bachillerato" exercises={EXERCISES} figures={FIGURES} />;

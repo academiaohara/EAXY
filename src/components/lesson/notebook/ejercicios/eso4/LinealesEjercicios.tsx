@@ -33,6 +33,18 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`m = 3`,
   },
   {
+    title: "El coche teledirigido",
+    level: "basico",
+    lesson: 6,
+    statement: "Un coche teledirigido está a 5 m de Manuela y se aleja de ella a 2 m/s. Escribe su distancia a Manuela según el tiempo. ¿A qué distancia está al cabo de un minuto? ¿Cuánto ha recorrido?",
+    steps: [
+      { tex: String.raw`d = 5 + 2t`, say: "Empieza a 5 m y cada segundo suma 2 m." },
+      { tex: String.raw`t = 60 \;\Rightarrow\; d = 5 + 120 = 125 \text{ m}`, say: "Un minuto son 60 segundos: sustituimos." },
+      { tex: String.raw`125 - 5 = 120 \text{ m}`, say: "Lo recorrido no cuenta los 5 m iniciales." },
+    ],
+    answer: "d = 5 + 2t; a 125 m; ha recorrido 120 m",
+  },
+  {
     title: "Ecuación punto-pendiente",
     level: "medio",
     lesson: 5,
@@ -56,6 +68,30 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "y = 25x + 30; 3 horas cuestan 105 €",
     answerTex: String.raw`y = 25x + 30 \qquad y(3) = 105`,
+  },
+  {
+    title: "La temperatura al subir la montaña",
+    level: "medio",
+    lesson: 6,
+    statement: "Al subir una montaña medimos: a 0 m, 12 °C; a 400 m, 10 °C; a 800 m, 8 °C. Si sigue igual, escribe la temperatura según la altura. ¿A partir de qué altura baja de 0 °C?",
+    steps: [
+      { tex: String.raw`m = \frac{10 - 12}{400 - 0} = -\frac{1}{200}`, say: "Calculamos la pendiente con dos puntos de la tabla: baja medio grado cada 100 m." },
+      { tex: String.raw`T = 12 - \frac{x}{200}`, say: "La ordenada en el origen es la temperatura a 0 m." },
+      { tex: String.raw`12 - \frac{x}{200} < 0 \;\Rightarrow\; x > 2\,400 \text{ m}`, say: "Pedimos que la temperatura sea negativa y despejamos." },
+    ],
+    answer: "T = 12 − x/200; por encima de 2 400 m",
+  },
+  {
+    title: "Dos compañías de teléfono",
+    level: "medio",
+    lesson: 6,
+    statement: "La compañía A cobra 0,40 € por llamada más 0,15 € por minuto. La B cobra 0,20 € por minuto. ¿A partir de qué duración sale más barata A?",
+    steps: [
+      { tex: String.raw`y_A = 0{,}40 + 0{,}15\,t \qquad y_B = 0{,}20\,t`, say: "Escribimos lo que cuesta una llamada de t minutos en cada una." },
+      { tex: String.raw`0{,}40 + 0{,}15\,t = 0{,}20\,t \;\Rightarrow\; t = 8`, say: "Igualamos para saber cuándo cuestan lo mismo." },
+      { say: "Pasados 8 minutos, la recta de A queda por debajo: A es más barata.", fig: { from: 0 } },
+    ],
+    answer: "Para llamadas de más de 8 minutos",
   },
   {
     title: "Una tarifa a trozos",
@@ -193,7 +229,34 @@ function Triangulo({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Tipos, DosPuntos, PuntoPendiente, Fontanero, Agua, Triangulo];
+function Companias({ beat }: { beat: number }) {
+  const k = useTween(beat >= 3 ? 1 : 0, beat, 1600);
+  return (
+    <Ejes x0={0} x1={16} y0={0} y1={3.5} label="Precio de la llamada (€)" sx={2} sy={0.5} step={1}>
+      {(a) => (
+        <>
+          <Curve a={a} f={(t) => 0.4 + 0.15 * t} from={0} to={16} k={k} color={C.curve} />
+          <Curve a={a} f={(t) => 0.2 * t} from={0} to={16} k={k} color={C.tangent} />
+          <Show at={3} beat={beat}>
+            <Dot a={a} x={8} y={1.6} color={C.derivative} />
+          </Show>
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+const FIGURES: (ExerciseFigure | null)[] = [
+  Tipos,
+  DosPuntos,
+  null,
+  PuntoPendiente,
+  Fontanero,
+  null,
+  Companias,
+  Agua,
+  Triangulo,
+];
 
 export default function LinealesEjercicios() {
   return (

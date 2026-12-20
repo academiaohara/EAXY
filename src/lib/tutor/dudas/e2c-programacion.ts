@@ -199,11 +199,11 @@ export const DUDAS_E2C_PROGRAMACION: ExerciseDoubts[] = [
     ],
   },
 
-  /* 2 · Maximizar F = 2x + 3y en la región anterior → 15 en (0, 5). */
+  /* 2 · Maximizar F = 2x + 3y en la región x + y ≤ 5, x ≤ 3 → 15 en (0, 5). */
   {
     id: "e2c-programacion-vertices",
     setId: "e2c-programacion",
-    index: 2,
+    index: 3,
     course: "2.º de Bachillerato CCSS",
     sections: [
       {
@@ -297,7 +297,7 @@ export const DUDAS_E2C_PROGRAMACION: ExerciseDoubts[] = [
   {
     id: "e2c-programacion-nivel",
     setId: "e2c-programacion",
-    index: 3,
+    index: 4,
     course: "2.º de Bachillerato CCSS",
     sections: [
       {
@@ -382,7 +382,7 @@ export const DUDAS_E2C_PROGRAMACION: ExerciseDoubts[] = [
   {
     id: "e2c-programacion-mesas",
     setId: "e2c-programacion",
-    index: 4,
+    index: 7,
     course: "2.º de Bachillerato CCSS",
     sections: [
       {
@@ -497,7 +497,7 @@ export const DUDAS_E2C_PROGRAMACION: ExerciseDoubts[] = [
   {
     id: "e2c-programacion-dieta",
     setId: "e2c-programacion",
-    index: 5,
+    index: 8,
     course: "2.º de Bachillerato CCSS",
     sections: [
       {
@@ -578,6 +578,194 @@ export const DUDAS_E2C_PROGRAMACION: ExerciseDoubts[] = [
               { say: "Sustituimos en las restricciones.", tex: String.raw`0 + 4 = 4 \geq 4 \qquad 0 + 3 \cdot 4 = 12 \geq 6` },
             ],
             result: { say: "Cumple las dos: es un punto válido con coste 8." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2c-programacion-punto-region",
+    setId: "e2c-programacion",
+    index: 2,
+    course: "2.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "plc2-punto-region-1a",
+            question: "¿Tienen que cumplirse todas?",
+            steps: [
+              { say: "Recordamos que la región es la parte común de todos los semiplanos." },
+            ],
+            result: { say: "Todas a la vez." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "plc2-punto-region-2a",
+            question: "¿Basta con que falle una?",
+            steps: [
+              { say: "Comprobamos que si falla una, el punto queda fuera de ese semiplano." },
+            ],
+            result: { say: "(1, 4) está fuera." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2c-programacion-produccion",
+    setId: "e2c-programacion",
+    index: 5,
+    course: "2.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "plc2-produccion-1a",
+            question: "¿Qué son x e y?",
+            steps: [
+              { say: "Llamamos x a las piezas A e y a las B." },
+            ],
+            result: { say: "Las restricciones son las horas." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "plc2-produccion-2a",
+            question: "¿Cómo salen (30, 20)?",
+            steps: [
+              { say: "Despejamos y = 80 − 2x y sustituimos: x + 160 − 4x = 70." },
+            ],
+            result: { say: "x = 30, y = 20." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "plc2-produccion-3a",
+            question: "¿Por qué en los vértices?",
+            steps: [
+              { say: "Usamos el teorema fundamental: si hay óptimo, está en un vértice de la región." },
+            ],
+            result: { say: "2 200 € en (30, 20)." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2c-programacion-infinitas",
+    setId: "e2c-programacion",
+    index: 6,
+    course: "2.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "plc2-infinitas-1a",
+            question: "¿Cómo sale (3, 2)?",
+            steps: [
+              { say: "Cortamos x = 3 con x + y = 5." },
+            ],
+            result: { say: "y = 2." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "plc2-infinitas-2a",
+            question: "¿Por qué empata?",
+            steps: [
+              { say: "Comparamos: z = 2(x + y), y en ese lado x + y vale siempre 5." },
+            ],
+            result: { say: "La recta de nivel es paralela al lado." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "plc2-infinitas-3a",
+            question: "¿Cuántas soluciones hay?",
+            steps: [
+              { say: "Contamos los puntos del segmento: infinitos." },
+            ],
+            result: { say: "Solución múltiple." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2c-programacion-transporte",
+    setId: "e2c-programacion",
+    index: 9,
+    course: "2.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "plc2-transporte-1a",
+            question: "¿Por qué 20 + x?",
+            steps: [
+              { say: "Restamos lo que A ya lleva a la tienda 2: 60 − (40 − x)." },
+            ],
+            result: { say: "Todo depende de x." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "plc2-transporte-2a",
+            question: "¿Cómo sale 360 − 4x?",
+            steps: [
+              { say: "Sumamos los números: 200 + 120 + 40, y las x: 3 − 5 − 4 + 2 = −4." },
+            ],
+            result: { say: "360 − 4x." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "plc2-transporte-3a",
+            question: "¿Por qué hasta 30?",
+            steps: [
+              { say: "Comprobamos que B → 1 es 30 − x, que no puede ser negativo." },
+            ],
+            result: { say: "x entre 0 y 30." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "plc2-transporte-4a",
+            question: "¿Tiene sentido?",
+            steps: [
+              { say: "Vemos que B → 2 es la ruta más barata: conviene usarla al máximo." },
+            ],
+            result: { say: "240 €." },
           },
         ],
       },

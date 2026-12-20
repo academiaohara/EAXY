@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -171,7 +171,7 @@ export default function A04NumerosRacionales() {
           const sx = (v: number) => 42 + (v / 5) * 396;
           return (
             <>
-              <PageHeading eyebrow="Explicar · el conjunto ℚ">El conjunto ℚ y los números mixtos</PageHeading>
+              <PageHeading eyebrow="Explicar; el conjunto ℚ">El conjunto ℚ y los números mixtos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -261,7 +261,7 @@ export default function A04NumerosRacionales() {
           const sx = (v: number) => 46 + ((v + 5) / 10) * 388;
           return (
             <>
-              <PageHeading eyebrow="Explicar · simetría y signo del mixto">Racionales negativos en la recta</PageHeading>
+              <PageHeading eyebrow="Explicar; simetría y signo del mixto">Racionales negativos en la recta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -337,7 +337,7 @@ export default function A04NumerosRacionales() {
           const zx = (v: number) => 60 + ((v - 0.25) / 0.25) * 360;
           return (
             <>
-              <PageHeading eyebrow="Explicar · densidad y comparación">Densidad y comparación de fracciones</PageHeading>
+              <PageHeading eyebrow="Explicar; densidad y comparación">Densidad y comparación de fracciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -407,7 +407,7 @@ export default function A04NumerosRacionales() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Sitúa racionales y su punto medio</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Sitúa racionales y su punto medio</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -417,9 +417,7 @@ export default function A04NumerosRacionales() {
                   Sitúa <strong>A = −7/5</strong>, <strong>B = 13/5</strong> y su <strong>punto medio M = (A + B) / 2</strong>.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

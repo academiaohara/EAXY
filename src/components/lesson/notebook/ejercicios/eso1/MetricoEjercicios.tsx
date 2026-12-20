@@ -1,10 +1,11 @@
 "use client";
 
-import { C } from "../../kit";
+import { C, curvedArrow } from "../../kit";
 import { useTween } from "../../tween";
 import { UnitTable } from "../../naturales-1eso/shared";
 import { ExerciseNotebook, Show, type ExerciseFigure, type ExerciseSpec } from "../ExerciseSheet";
 
+import { hsub } from "../../svg-sub";
 /** 1.º ESO · 06 El sistema métrico decimal: ejercicios resueltos en pizarra. */
 const EXERCISES: ExerciseSpec[] = [
   {
@@ -83,12 +84,13 @@ const EXERCISES: ExerciseSpec[] = [
 
 /** La coma salta tres columnas a la derecha en la tabla de longitud. */
 function Km({ beat }: { beat: number }) {
+  const { arc, head } = curvedArrow(150, 170, 260, 210, 370, 170, { size: 10 });
   return (
     <svg className="nb-graph" viewBox="0 0 480 240" role="img" aria-label="3,5 km en la tabla de longitud">
       <UnitTable units={["km", "hm", "dam", "m"]} digits={["3", "5", null, null]} comma={beat >= 2 ? 3 : 0} y={40} lit={beat >= 2 ? [3] : [0]} />
       <Show at={2} beat={beat}>
-        <path d="M150,170 q110,40 220,0" fill="none" stroke={C.derivative} strokeWidth={2} />
-        <path d="M370,170 l-11,-1 l6,9 z" fill={C.derivative} />
+        <path d={arc} fill="none" stroke={C.derivative} strokeWidth={2} />
+        <path d={head} fill={C.derivative} />
         <text x={260} y={215} textAnchor="middle" fontSize={18} fill={C.derivative}>
           · 1 000
         </text>
@@ -99,12 +101,13 @@ function Km({ beat }: { beat: number }) {
 
 /** La coma salta tres columnas a la izquierda en la tabla de masa. */
 function Kg({ beat }: { beat: number }) {
+  const { arc, head } = curvedArrow(370, 170, 260, 210, 150, 170, { size: 10 });
   return (
     <svg className="nb-graph" viewBox="0 0 480 240" role="img" aria-label="2 450 g en la tabla de masa">
       <UnitTable units={["kg", "hg", "dag", "g"]} digits={["2", "4", "5", "0"]} comma={beat >= 2 ? 0 : 3} y={40} lit={beat >= 2 ? [0] : [3]} />
       <Show at={2} beat={beat}>
-        <path d="M370,170 q-110,40 -220,0" fill="none" stroke={C.derivative} strokeWidth={2} />
-        <path d="M150,170 l11,-1 l-6,9 z" fill={C.derivative} />
+        <path d={arc} fill="none" stroke={C.derivative} strokeWidth={2} />
+        <path d={head} fill={C.derivative} />
         <text x={260} y={215} textAnchor="middle" fontSize={18} fill={C.derivative}>
           : 1 000
         </text>
@@ -157,7 +160,7 @@ function Superficie({ beat }: { beat: number }) {
         </g>
       ))}
       <text x={x + s / 2} y={y + s + 28} textAnchor="middle" fontSize={17} fill={C.curve}>
-        1 m² = 100 dm²
+        {hsub("1 m² = 100 dm²")}
       </text>
       <Show at={1} beat={beat}>
         <rect x={x} y={y} width={s / 10} height={s / 10} fill={`${C.secant}88`} />
@@ -170,7 +173,7 @@ function Superficie({ beat }: { beat: number }) {
           </g>
         ))}
         <text x={385} y={y + 198} textAnchor="middle" fontSize={17} fill={C.secant}>
-          1 dm² = 100 cm²
+          {hsub("1 dm² = 100 cm²")}
         </text>
       </Show>
     </svg>

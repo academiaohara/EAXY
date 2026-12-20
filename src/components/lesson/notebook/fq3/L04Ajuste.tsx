@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { arrowHeadPath, C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Curve, Dot, Ejes } from "../ejercicios/ejes";
+import { Curve, Dot, Ejes, type Axes } from "../ejercicios/ejes";
 import { num } from "../fq2/movimiento";
+import { Regla } from "./instrumentos";
+import { hsub } from "../svg-sub";
 
 /** Física y Química 3.º ESO · 01 El trabajo científico · 4. Gráficas, ajuste e informe. */
 
@@ -42,6 +44,21 @@ export function checkFit(k: number) {
   return { ok: false, message: `Con pendiente ${num(k)} s²/m quedan ${s.above} puntos por encima y ${s.below} por debajo. Busca la recta que deja los puntos más cerca.` };
 }
 
+function AxisHeaders({ a }: { a: Axes }) {
+  return (
+    <g pointerEvents="none">
+      <path d={arrowHeadPath(a.X(1.14), a.Y(0), a.X(1.2), a.Y(0), 6.5)} fill={C.ink} />
+      <path d={arrowHeadPath(a.X(0), a.Y(4.75), a.X(0), a.Y(5), 6.5)} fill={C.ink} />
+      <text x={a.X(1.2) - 4} y={a.Y(0) - 9} textAnchor="end" fontSize={12} fontWeight={600} fill={C.ink}>
+        L (m)
+      </text>
+      <text x={a.X(0) + 10} y={a.Y(5) + 14} fontSize={12} fontWeight={600} fill={C.ink}>
+        {hsub("T² (s²)")}
+      </text>
+    </g>
+  );
+}
+
 export default function L04Ajuste() {
   const [state, setState] = useNotebookState("fq3-04", INITIAL, validate);
   const result = state.checked ? checkFit(state.k) : null;
@@ -75,12 +92,12 @@ export default function L04Ajuste() {
   ];
 
   return (
-    <Notebook lessonId="fq3-04" title="Gráficas, ajuste e informe" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-04" title="Gráficas, ajuste e informe" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ordenar los datos">De la tabla a la gráfica</PageHeading>
+              <PageHeading eyebrow="Explicar; ordenar los datos">De la tabla a la gráfica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -112,13 +129,20 @@ export default function L04Ajuste() {
                   <Ejes x0={0} x1={1.2} y0={0} y1={5} sx={0.2} sy={1} label="Medidas del péndulo: T² frente a L">
                     {(a) => (
                       <>
-                        <text x={a.X(1.2) - 4} y={a.Y(0) - 8} textAnchor="end" fontSize={12} fill={C.muted}>
-                          L (m)
-                        </text>
-                        <text x={a.X(0) + 8} y={a.Y(5) + 14} fontSize={12} fill={C.muted}>
-                          T² (s²)
-                        </text>
-                        {beat >= 1 && DATA.map(([L, t2]) => <Dot key={L} a={a} x={L} y={t2} />)}
+                        <AxisHeaders a={a} />
+                        <Regla x={a.X(1)} y={a.Y(0.85)} w={62} h={46} opacity={0.85} />
+                        {beat >= 1 && (
+                          <g pointerEvents="none">
+                            <line x1={a.X(0.6)} y1={a.Y(0)} x2={a.X(0.6)} y2={a.Y(2.45)} stroke={C.curve} strokeOpacity={0.5} strokeDasharray="4 4" strokeWidth={1.4} />
+                            <line x1={a.X(0)} y1={a.Y(2.45)} x2={a.X(0.6)} y2={a.Y(2.45)} stroke={C.curve} strokeOpacity={0.5} strokeDasharray="4 4" strokeWidth={1.4} />
+                            <text x={a.X(0.6) + 10} y={a.Y(2.45) + 14} fontSize={12} fontWeight={600} fill={C.curve}>
+                              (0,6 ; 2,45)
+                            </text>
+                            {DATA.map(([L, t2]) => (
+                              <Dot key={L} a={a} x={L} y={t2} />
+                            ))}
+                          </g>
+                        )}
                       </>
                     )}
                   </Ejes>
@@ -129,7 +153,7 @@ export default function L04Ajuste() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · no se unen los puntos">La recta que mejor se ajusta</PageHeading>
+              <PageHeading eyebrow="Explicar; no se unen los puntos">La recta que mejor se ajusta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -145,16 +169,48 @@ export default function L04Ajuste() {
                   <Ejes x0={0} x1={1.2} y0={0} y1={5} sx={0.2} sy={1} label="Puntos unidos frente a recta de ajuste">
                     {(a) => (
                       <>
-                        {beat === 0 && <path d={DATA.map(([L, t2], i) => `${i ? "L" : "M"}${a.X(L)},${a.Y(t2)}`).join(" ")} fill="none" stroke={C.derivative} strokeDasharray="5 4" strokeWidth={1.6} />}
-                        {beat >= 1 && <Curve a={a} f={(L) => 3 * L} from={0} to={1.2} color={C.muted} dashed />}
+                        <AxisHeaders a={a} />
+                        {beat === 0 && (
+                          <g pointerEvents="none">
+                            <path d={DATA.map(([L, t2], i) => `${i ? "L" : "M"}${a.X(L)},${a.Y(t2)}`).join(" ")} fill="none" stroke={C.derivative} strokeDasharray="5 4" strokeWidth={1.8} />
+                            <rect x={a.X(0.42)} y={a.Y(1.0)} width={218} height={32} rx={16} fill={`${C.derivative}14`} stroke={C.derivative} strokeOpacity={0.5} />
+                            <text x={a.X(0.42) + 109} y={a.Y(1.0) + 20} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.derivative}>
+                              ✗ unir puntos copia el error
+                            </text>
+                          </g>
+                        )}
+                        {beat >= 1 && (
+                          <g pointerEvents="none">
+                            <Regla x={a.X(1.02)} y={a.Y(0.75)} w={54} h={40} opacity={0.85} />
+                            <Curve a={a} f={(L) => 3 * L} from={0} to={1.2} color={C.muted} dashed />
+                            <text x={a.X(1.18)} y={a.Y(3.55) + 18} textAnchor="end" fontSize={11.5} fill={C.muted}>
+                              todos por encima: mal ajuste
+                            </text>
+
+                            <Curve a={a} f={(L) => 4 * L} from={0} to={1.2} color={C.curve} />
+                            {DATA.map(([L, t2]) => (
+                              <line key={`r${L}`} x1={a.X(L)} y1={a.Y(t2)} x2={a.X(L)} y2={a.Y(4 * L)} stroke={C.derivative} strokeOpacity={0.55} strokeWidth={1.5} />
+                            ))}
+
+                            {/* Triángulo de pendiente */}
+                            <path
+                              d={`M${a.X(0.4)},${a.Y(1.6)} H${a.X(0.8)} V${a.Y(3.2)}`}
+                              fill="none"
+                              stroke={C.tangent}
+                              strokeDasharray="4 3"
+                              strokeWidth={1.6}
+                            />
+                            <text x={(a.X(0.4) + a.X(0.8)) / 2} y={a.Y(1.6) + 15} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.tangent}>
+                              ΔL
+                            </text>
+                            <text x={a.X(0.8) + 8} y={(a.Y(1.6) + a.Y(3.2)) / 2 + 4} fontSize={11.5} fontWeight={600} fill={C.tangent}>
+                              {hsub("Δ(T²)")}
+                            </text>
+                          </g>
+                        )}
                         {DATA.map(([L, t2]) => (
                           <Dot key={L} a={a} x={L} y={t2} />
                         ))}
-                        {beat >= 1 && (
-                          <text x={a.X(1.18)} y={a.Y(3.6) + 18} textAnchor="end" fontSize={12} fill={C.muted}>
-                            todos por encima: mal ajuste
-                          </text>
-                        )}
                       </>
                     )}
                   </Ejes>
@@ -164,43 +220,74 @@ export default function L04Ajuste() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ajusta la recta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ajusta la recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Estas son las medidas de un péndulo. Traza la recta que pasa por el origen y mejor se ajusta a los puntos.</p>
-                <p className="nb-caption">Arrastra arriba o abajo el punto de la recta en L = 1 m.</p>
+                <p className="nb-caption">Mueve el punto azul. Acorta los segmentos verticales y procura que queden medidas a ambos lados de la recta.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <Ejes x0={0} x1={1.2} y0={0} y1={5} sx={0.2} sy={1} label="Reto: recta de ajuste de las medidas del péndulo">
-                  {(a) => (
-                    <>
-                      <Curve a={a} f={(L) => state.k * L} from={0} to={Math.min(1.2, 5 / state.k)} color={solved ? C.tangent : C.curve} />
-                      {DATA.map(([L, t2]) => (
-                        <Dot key={L} a={a} x={L} y={t2} color={C.derivative} />
-                      ))}
-                      <text x={a.X(0) + 8} y={a.Y(5) + 14} fontSize={13} fill={solved ? C.tangent : C.curve}>
-                        {`T² = ${num(state.k)} · L`}
-                      </text>
-                      <DraggablePoint
-                        x={a.X(1)}
-                        y={a.Y(state.k)}
-                        label={`Recta: pendiente ${num(state.k)} s²/m`}
-                        color={C.curve}
-                        step={a.Y(0) - a.Y(0.25)}
-                        onMove={(_, py) => {
-                          const per = a.Y(0) - a.Y(1);
-                          const k = Math.max(2, Math.min(5, Math.round(((a.Y(0) - py) / per) * 4) / 4));
-                          setState((s) => (s.k === k ? s : { k, checked: false }));
-                        }}
-                      />
-                    </>
-                  )}
+                <Ejes x0={0} x1={1.2} y0={0} y1={5} sx={0.2} sy={1} interactive label="Reto: recta de ajuste de las medidas del péndulo">
+                  {(a) => {
+                    const col = solved ? C.tangent : C.curve;
+                    const count = sides(state.k);
+                    return (
+                      <>
+                        <AxisHeaders a={a} />
+                        <g transform="translate(282 213)" pointerEvents="none">
+                          <rect width={152} height={52} rx={9} fill="white" stroke="#bccfdf" />
+                          {[count.above, count.below].map((n, i) => (
+                            <g key={i} transform={`translate(12 ${16 + i*21})`}>
+                              <text y={4} fontSize={12} fill={C.ink}>{i ? "Debajo" : "Encima"}</text>
+                              {DATA.map(([L], j) => <circle key={L} cx={60+j*13} r={4.5}
+                                fill={j < n ? (i ? C.point : C.derivative) : "#e2e9f2"} />)}
+                              <text x={130} y={4} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.ink}>{n}</text>
+                            </g>
+                          ))}
+                        </g>
+                        <line x1={a.X(1)} y1={a.Y(2)} x2={a.X(1)} y2={a.Y(5)} stroke={C.muted} strokeOpacity={0.3} strokeDasharray="3 4" pointerEvents="none" />
+                        {DATA.map(([L, t2]) => (
+                          <line
+                            key={`res${L}`}
+                            x1={a.X(L)}
+                            y1={a.Y(t2)}
+                            x2={a.X(L)}
+                            y2={a.Y(state.k * L)}
+                            stroke={t2 > state.k * L ? C.derivative : C.point}
+                            strokeOpacity={0.8}
+                            strokeWidth={2.2}
+                            pointerEvents="none"
+                          />
+                        ))}
+                        <Curve a={a} f={(L) => state.k * L} from={0} to={Math.min(1.2, 5 / state.k)} color={col} />
+                        {DATA.map(([L, t2]) => (
+                          <Dot key={L} a={a} x={L} y={t2} color={t2 > state.k * L ? C.derivative : C.point} />
+                        ))}
+                        <g pointerEvents="none">
+                          <rect x={a.X(0.06)} y={a.Y(4.45)} width={126} height={28} rx={14} fill={`${col}18`} stroke={col} strokeOpacity={0.5} />
+                          <text x={a.X(0.06) + 63} y={a.Y(4.45) + 18} textAnchor="middle" fontSize={13} fontWeight={600} fill={col}>
+                            {hsub(`T² = ${num(state.k)} · L`)}
+                          </text>
+                        </g>
+                        <DraggablePoint
+                          x={a.X(1)}
+                          y={a.Y(state.k)}
+                          label={`Recta: pendiente ${num(state.k)} s²/m`}
+                          color={C.curve}
+                          step={a.Y(0) - a.Y(0.25)}
+                          onMove={(_, py) => {
+                            const per = a.Y(0) - a.Y(1);
+                            const k = Math.max(2, Math.min(5, Math.round(((a.Y(0) - py) / per) * 4) / 4));
+                            setState((s) => (s.k === k ? s : { k, checked: false }));
+                          }}
+                        />
+                      </>
+                    );
+                  }}
                 </Ejes>
               </div>
             </div>

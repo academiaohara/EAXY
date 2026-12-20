@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
 import { Arrow } from "../fq2/fuerzas";
+import { hsub } from "../svg-sub";
+import { Patinador } from "./fuerzas";
 
 /** Física y Química 3.º ESO · 07 Las fuerzas y sus efectos · 2. Primera y tercera ley de Newton. */
 
@@ -32,20 +34,18 @@ export const accel = (force: number, mass: number) => force / mass;
 
 export function checkReaction(reaction: number) {
   if (reaction === -ACTION)
-    return { ok: true, message: `Conseguido: B empuja a A con 150 N hacia la izquierda. Con la misma fuerza, A acelera 150 / 50 = ${num(accel(ACTION, MASS_A))} m/s² y B, 150 / 75 = ${num(accel(ACTION, MASS_B))} m/s².` };
+    return { ok: true, message: `Conseguido: B empuja a A con 150 N hacia la izquierda. Con la misma fuerza, A acelera ${num(accel(ACTION, MASS_A))} m/s² hacia la izquierda y B, ${num(accel(ACTION, MASS_B))} m/s² hacia la derecha.` };
   if (reaction === 0) return { ok: false, message: "B también empuja a A: toda fuerza tiene su pareja, la reacción." };
   if (reaction === ACTION) return { ok: false, message: "El módulo es el bueno, pero la reacción tiene sentido contrario a la acción." };
   if (reaction === -100) return { ok: false, message: "La reacción no depende de la masa: vale lo mismo que la acción aunque B pese más." };
   return { ok: false, message: `Tu flecha mide ${Math.abs(reaction)} N${reaction > 0 ? " hacia la derecha" : ""}. Acción y reacción tienen el mismo módulo y sentidos contrarios.` };
 }
 
-function Skater({ x, label }: { x: number; label: string }) {
+function Skater({ x, label, accent = C.curve }: { x: number; label: string; accent?: string }) {
   return (
     <g>
-      <circle cx={x} cy={Y - 62} r={14} fill="#fffef7" stroke={C.ink} strokeWidth={1.6} />
-      <path d={`M${x},${Y - 48} V${Y + 10} M${x - 22},${Y - 30} H${x + 22} M${x},${Y + 10} L${x - 14},${Y + 50} M${x},${Y + 10} L${x + 14},${Y + 50}`} stroke={C.ink} strokeWidth={2} fill="none" />
-      <path d={`M${x - 26},${Y + 56} H${x + 26}`} stroke={C.ink} strokeWidth={3} />
-      <text x={x} y={Y + 80} textAnchor="middle" fontSize={13} fill={C.muted}>
+      <Patinador x={x} y={Y} color={accent} flip={x===BX} />
+      <text x={x} y={Y + 78} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink}>
         {label}
       </text>
     </g>
@@ -85,12 +85,13 @@ export default function L31Newton() {
   ];
 
   return (
-    <Notebook lessonId="fq3-31" title="Primera y tercera ley de Newton" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-31" title="Primera y tercera ley de Newton" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
-        if (page === 0)
+        if (page === 0) {
+          const busX = beat >= 1 ? 138 : 88;
           return (
             <>
-              <PageHeading eyebrow="Explicar · seguir como estaba">Primera ley: la inercia</PageHeading>
+              <PageHeading eyebrow="Explicar; seguir como estaba">Primera ley: la inercia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -103,20 +104,45 @@ export default function L31Newton() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Un pasajero sigue hacia delante cuando el autobús frena">
-                    <line x1={30} x2={450} y1={250} y2={250} stroke={C.ink} strokeWidth={1.6} />
-                    <rect x={beat >= 1 ? 140 : 90} y={110} width={260} height={120} rx={14} fill={`${C.curve}18`} stroke={C.ink} strokeWidth={1.6} />
-                    <circle cx={(beat >= 1 ? 140 : 90) + 70} cy={250} r={18} fill="#fffef7" stroke={C.ink} strokeWidth={1.6} />
-                    <circle cx={(beat >= 1 ? 140 : 90) + 200} cy={250} r={18} fill="#fffef7" stroke={C.ink} strokeWidth={1.6} />
-                    <g transform={`rotate(${beat >= 1 ? 22 : 0} ${(beat >= 1 ? 140 : 90) + 130} 215)`}>
-                      <circle cx={(beat >= 1 ? 140 : 90) + 130} cy={150} r={12} fill="#fffef7" stroke={C.ink} strokeWidth={1.6} />
-                      <path d={`M${(beat >= 1 ? 140 : 90) + 130},162 V215`} stroke={C.ink} strokeWidth={2} />
+                    <rect x={68} y={20} width={344} height={28} rx={10} fill="#fffef7" stroke={beat >= 1 ? C.derivative : C.curve} strokeWidth={1.2} />
+                    <text x={240} y={38} textAnchor="middle" fontSize={12} fontWeight={600} fill={beat >= 1 ? C.derivative : C.curve}>
+                      {beat >= 1 ? "El autobús frena · el pasajero sigue por inercia" : "v constante · ΣF = 0"}
+                    </text>
+
+                    {/* Calzada */}
+                    <rect x={28} y={265} width={424} height={14} rx={3} fill={`${C.muted}20`} />
+                    <line x1={28} x2={452} y1={265} y2={265} stroke={C.ink} strokeWidth={1.6} />
+
+                    {/* Autobús en sección */}
+                    <rect x={busX} y={114} width={260} height={118} rx={14} fill="#c9e6f4" stroke={C.ink} strokeWidth={1.7} />
+                    <rect x={busX + 16} y={128} width={60} height={44} rx={6} fill="#fffef7" stroke="#d9d0be" />
+                    <rect x={busX + 186} y={128} width={58} height={44} rx={6} fill="#fffef7" stroke="#d9d0be" />
+                    <line x1={busX + 20} y1={124} x2={busX + 240} y2={124} stroke={C.muted} strokeWidth={1.8} />
+                    <circle cx={busX + 68} cy={246} r={18} fill="#35516c" stroke={C.ink} strokeWidth={1.8} />
+                    <circle cx={busX + 68} cy={246} r={8} fill="#b9d1df" />
+                    <circle cx={busX + 200} cy={246} r={18} fill="#35516c" stroke={C.ink} strokeWidth={1.8} />
+                    <circle cx={busX + 200} cy={246} r={8} fill="#b9d1df" />
+
+                    {/* Pasajero */}
+                    <path d={`M${busX+20} 219h220`} stroke="#638aa6" strokeWidth={3} />
+                    <g transform={`rotate(${beat >= 1 ? 22 : 0} ${busX + 130} 218)`}>
+                      <g transform={`translate(${busX+130} 218)`} stroke={C.ink} strokeWidth={1.6} strokeLinejoin="round">
+                        <path d="M-9 -32H9L13 0H4L0 -20L-5 0H-14Z" fill="#365775" />
+                        <path d="M-10 -52H8L12 -28H-12Z" fill="#f3a43e" />
+                        <path d="M5 -48L16 -38L22 -52" strokeWidth={6} fill="none" strokeLinecap="round" />
+                        <circle cy={-63} r={11} fill="#ebb184" />
+                        <path d="M-11 -62Q-10 -82 10 -70L12 -67H-4L-8 -60Z" fill={C.ink} />
+                      </g>
                     </g>
+
                     {beat === 0 ? (
-                      <Arrow x1={200} y1={80} x2={300} y2={80} color={C.curve} label="v constante" />
+                      <Arrow x1={186} y1={84} x2={298} y2={84} color={C.curve} label="v constante" labelSide="above" />
                     ) : (
                       <>
-                        <Arrow x1={330} y1={80} x2={260} y2={80} color={C.derivative} label="frena" />
-                        <Arrow x1={300} y1={130} x2={360} y2={130} color={C.secant} label="el pasajero sigue" />
+                        <rect x={busX - 3} y={194} width={7} height={18} rx={2} fill={C.derivative} />
+                        <line x1={busX + 36} y1={250} x2={busX + 52} y2={250} stroke={C.derivative} strokeWidth={2.4} strokeLinecap="round" />
+                        <Arrow x1={336} y1={84} x2={256} y2={84} color={C.derivative} label="frena" labelSide="above" />
+                        <Arrow x1={313} y1={150} x2={378} y2={150} color={C.secant} label="sigue" labelSide="above" />
                       </>
                     )}
                   </svg>
@@ -124,10 +150,11 @@ export default function L31Newton() {
               </div>
             </>
           );
+        }
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fuerzas a pares">Tercera ley: acción y reacción</PageHeading>
+              <PageHeading eyebrow="Explicar; fuerzas a pares">Tercera ley: acción y reacción</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -141,10 +168,19 @@ export default function L31Newton() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Dos patinadores que se empujan">
-                    <Skater x={AX} label="A" />
-                    <Skater x={BX} label="B" />
-                    <Arrow x1={BX} y1={Y - 30} x2={BX + ACTION * PXN} y2={Y - 30} color={C.curve} label="150 N" />
-                    {beat >= 1 && <Arrow x1={AX} y1={Y - 30} x2={AX - ACTION * PXN} y2={Y - 30} color={C.derivative} label="150 N" />}
+                    <line x1={34} x2={446} y1={Y + 58} y2={Y + 58} stroke={`${C.curve}66`} strokeWidth={2} />
+                    <Skater x={AX} label="A" accent={C.derivative} />
+                    <Skater x={BX} label="B" accent={C.curve} />
+                    <Arrow x1={BX} y1={Y - 34} x2={BX + ACTION * PXN} y2={Y - 34} color={C.curve} label="Sobre B: 150 N" labelSide="above" />
+                    {beat >= 1 && (
+                      <>
+                        <Arrow x1={AX} y1={Y - 34} x2={AX - ACTION * PXN} y2={Y - 34} color={C.derivative} label="Sobre A: 150 N" labelSide="above" />
+                        <rect x={82} y={266} width={316} height={28} rx={9} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                        <text x={240} y={284} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.ink}>
+                          Actúan en cuerpos distintos → no se anulan
+                        </text>
+                      </>
+                    )}
                   </svg>
                 </div>
               </div>
@@ -152,29 +188,37 @@ export default function L31Newton() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Dibuja la reacción</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Dibuja la reacción</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El patinador A (50 kg) empuja al B (75 kg) con 150 N hacia la derecha. Dibuja sobre A la fuerza que le hace B.</p>
                 <p className="nb-caption">Arrastra la punta de la flecha que sale de A, hacia un lado o hacia el otro.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: fuerza que B ejerce sobre A">
-                  <Skater x={AX} label="A · 50 kg" />
-                  <Skater x={BX} label="B · 75 kg" />
-                  <Arrow x1={BX} y1={Y - 30} x2={BX + ACTION * PXN} y2={Y - 30} color={C.curve} label="150 N" />
-                  <Arrow x1={AX} y1={Y - 10} x2={AX + state.reaction * PXN} y2={Y - 10} color={solved ? C.tangent : C.secant} label={state.reaction === 0 ? undefined : `${Math.abs(state.reaction)} N`} />
-                  {solved && (
-                    <text x={240} y={40} textAnchor="middle" fontSize={14} fill={C.tangent}>
-                      {`a(A) = ${num(accel(ACTION, MASS_A))} m/s² · a(B) =${num(accel(ACTION, MASS_B))} m/s²`}
-                    </text>
-                  )}
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: fuerza que B ejerce sobre A">
+                  <rect x={76} y={20} width={328} height={30} rx={10} fill={solved ? `${C.tangent}18` : "#fffef7"} stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.2} />
+                  <text x={240} y={40} textAnchor="middle" fontSize={13} fontWeight={600} fill={solved ? C.tangent : C.ink}>
+                    {solved
+                      ? hsub(`a(A) = −${num(accel(ACTION, MASS_A))} m/s² · a(B) = ${num(accel(ACTION, MASS_B))} m/s²`)
+                      : `Sobre A: ${Math.abs(state.reaction)} N${state.reaction === 0 ? " (sin flecha)" : state.reaction > 0 ? " → derecha" : " ← izquierda"}`}
+                  </text>
+
+                  <line x1={34} x2={446} y1={Y + 58} y2={Y + 58} stroke={`${C.curve}66`} strokeWidth={2} />
+                  {/* Marcas guía cada 50 N alrededor de A */}
+                  <line x1={AX - 150 * PXN} x2={AX + 150 * PXN} y1={Y - 10} y2={Y - 10} stroke="#d9d0be" strokeWidth={1.2} strokeDasharray="3 3" />
+                  {[-150, -100, -50, 50, 100, 150].map((f) => (
+                    <line key={f} x1={AX + f * PXN} x2={AX + f * PXN} y1={Y - 14} y2={Y - 6} stroke={C.muted} strokeWidth={1} strokeOpacity={0.55} />
+                  ))}
+
+                  <Skater x={AX} label="A · 50 kg" accent={C.secant} />
+                  <Skater x={BX} label="B · 75 kg" accent={C.curve} />
+                  <Arrow x1={BX} y1={Y - 34} x2={BX + ACTION * PXN} y2={Y - 34} color={C.curve} label="150 N" labelSide="above" />
+                  <Arrow x1={AX} y1={Y - 10} x2={AX + state.reaction * PXN} y2={Y - 10} color={solved ? C.tangent : C.secant} label={state.reaction === 0 ? undefined : `${Math.abs(state.reaction)} N`} labelSide="above" />
+
                   <DraggablePoint
                     x={AX + state.reaction * PXN}
                     y={Y - 10}

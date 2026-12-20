@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -64,7 +64,7 @@ export default function T47Identidades() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · idea", "Explicar · fórmulas", "Explicar · identidades"][page]}>{["De suma a producto", "Las cuatro fórmulas", "Demostrar una identidad"][page]}</PageHeading>
+              <PageHeading eyebrow={["Explicar; idea", "Explicar; fórmulas", "Explicar; identidades"][page]}>{["De suma a producto", "Las cuatro fórmulas", "Demostrar una identidad"][page]}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 && (
@@ -130,16 +130,14 @@ export default function T47Identidades() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">sen 75° + sen 15°</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">sen 75° + sen 15°</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Los radios naranjas marcan 75° y 15°. Coloca (de 15° en 15°) la <strong>semisuma</strong> y la <strong>semidiferencia</strong> para escribir sen 75° + sen 15° como producto.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

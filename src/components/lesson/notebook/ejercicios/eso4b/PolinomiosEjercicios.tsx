@@ -34,6 +34,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`C(x) = x^2 - 2x - 3 \qquad R = 0`,
   },
   {
+    title: "Dos identidades en una resta",
+    level: "basico",
+    lesson: 8,
+    statement: String.raw`Simplifica: $$(2x - 3)^2 - (2x + 3)(2x - 3)$$`,
+    steps: [
+      { tex: String.raw`(2x - 3)^2 = 4x^2 - 12x + 9`, say: "Cuadrado de una diferencia." },
+      { tex: String.raw`(2x + 3)(2x - 3) = 4x^2 - 9`, say: "Suma por diferencia: diferencia de cuadrados." },
+      { tex: String.raw`4x^2 - 12x + 9 - 4x^2 + 9 = -12x + 18`, say: "Restamos el segundo entero: cambian sus dos signos." },
+    ],
+    answer: "−12x + 18",
+    answerTex: String.raw`-12x + 18`,
+  },
+  {
     title: "Teorema del resto",
     level: "medio",
     lesson: 6,
@@ -60,6 +73,45 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`x^3 - 4x^2 + x + 6 = (x - 2)(x - 3)(x + 1)`,
   },
   {
+    title: "El valor de k",
+    level: "medio",
+    lesson: 6,
+    statement: String.raw`Halla $k$ para que $P(x) = x^3 - 2x^2 + kx + 6$ sea divisible por $x - 3$.`,
+    steps: [
+      { tex: String.raw`P(3) = 0`, say: "Por el teorema del resto, es divisible si el valor en 3 da cero." },
+      { tex: String.raw`27 - 18 + 3k + 6 = 0`, say: "Sustituimos x = 3." },
+      { tex: String.raw`15 + 3k = 0 \;\Rightarrow\; k = -5`, say: "Despejamos k." },
+    ],
+    answer: "k = −5",
+    answerTex: String.raw`k = -5`,
+  },
+  {
+    title: "Factorizar un polinomio bicuadrado",
+    level: "medio",
+    lesson: 9,
+    statement: String.raw`Factoriza: $$x^4 - 5x^2 + 4$$`,
+    steps: [
+      { tex: String.raw`z = x^2: \quad z^2 - 5z + 4 = (z - 1)(z - 4)`, say: "Cambiamos x² por z: sale un trinomio de segundo grado con raíces 1 y 4." },
+      { tex: String.raw`(x^2 - 1)(x^2 - 4)`, say: "Deshacemos el cambio." },
+      { tex: String.raw`(x - 1)(x + 1)(x - 2)(x + 2)`, say: "Cada factor es una diferencia de cuadrados." },
+    ],
+    answer: "(x − 1)(x + 1)(x − 2)(x + 2)",
+    answerTex: String.raw`(x - 1)(x + 1)(x - 2)(x + 2)`,
+  },
+  {
+    title: "Multiplicar y simplificar",
+    level: "medio",
+    lesson: 12,
+    statement: String.raw`Opera y simplifica: $$\frac{x^2 - 9}{x + 1} \cdot \frac{x^2 + x}{x - 3}$$`,
+    steps: [
+      { tex: String.raw`x^2 - 9 = (x - 3)(x + 3) \qquad x^2 + x = x\,(x + 1)`, say: "Factorizamos los numeradores." },
+      { tex: String.raw`\frac{(x - 3)(x + 3) \cdot x\,(x + 1)}{(x + 1)(x - 3)}`, say: "Multiplicamos numeradores y denominadores." },
+      { tex: String.raw`x\,(x + 3)`, say: "Simplificamos los factores repetidos arriba y abajo." },
+    ],
+    answer: "x(x + 3)",
+    answerTex: String.raw`x\,(x + 3)`,
+  },
+  {
     title: "Simplificar una fracción algebraica",
     level: "reto",
     lesson: 10,
@@ -84,6 +136,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "(5x − 1)/(x² − 1)",
     answerTex: String.raw`\frac{5x - 1}{x^2 - 1}`,
+  },
+  {
+    title: "La caja de cartón",
+    level: "reto",
+    lesson: 13,
+    statement: String.raw`De una lámina cuadrada de cartón de 20 cm de lado cortamos un cuadrado de lado $x$ en cada esquina y doblamos para hacer una caja sin tapa. Escribe su volumen como un polinomio.`,
+    steps: [
+      { tex: String.raw`\text{base: } (20 - 2x) \times (20 - 2x) \qquad \text{altura: } x`, say: "Al cortar dos esquinas de cada lado, la base pierde 2x; la altura es lo que doblamos." },
+      { tex: String.raw`V = x\,(20 - 2x)^2`, say: "El volumen es base por altura." },
+      { tex: String.raw`V = x\,(400 - 80x + 4x^2) = 4x^3 - 80x^2 + 400x`, say: "Desarrollamos el cuadrado y multiplicamos por x." },
+    ],
+    answer: "V = 4x³ − 80x² + 400x",
+    answerTex: String.raw`V = 4x^3 - 80x^2 + 400x`,
   },
 ];
 
@@ -146,7 +211,19 @@ function Raices({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, Ruffini, null, Raices, null, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  Ruffini,
+  null,
+  null,
+  Raices,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+];
 
 export default function PolinomiosEjercicios() {
   return (

@@ -32,6 +32,30 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "El otro cateto mide 12 cm",
   },
   {
+    title: "El lado del rombo",
+    level: "basico",
+    lesson: 2,
+    statement: "Las diagonales de un rombo miden 1 dm y 2,4 dm. ¿Cuánto mide su lado?",
+    steps: [
+      { tex: String.raw`1 : 2 = 0{,}5 \qquad 2{,}4 : 2 = 1{,}2`, say: "Las diagonales se cortan por la mitad y forman cuatro triángulos rectángulos." },
+      { tex: String.raw`l^2 = 0{,}5^2 + 1{,}2^2 = 0{,}25 + 1{,}44 = 1{,}69`, say: "El lado es la hipotenusa y las medias diagonales, los catetos." },
+      { tex: String.raw`l = \sqrt{1{,}69} = 1{,}3`, say: "Hacemos la raíz cuadrada." },
+    ],
+    answer: "El lado mide 1,3 dm",
+  },
+  {
+    title: "Distancia en el mapa",
+    level: "basico",
+    lesson: 3,
+    statement: "En un mapa a escala 1 : 9 000 000, la distancia entre dos ciudades es de 26 cm. ¿Cuántos kilómetros hay en realidad?",
+    steps: [
+      { say: "La escala dice que cada centímetro del mapa son 9 000 000 cm reales." },
+      { tex: String.raw`26 \cdot 9\,000\,000 = 234\,000\,000 \text{ cm}`, say: "Multiplicamos la medida del mapa por la escala." },
+      { tex: String.raw`234\,000\,000 \text{ cm} = 2\,340 \text{ km}`, say: "Pasamos a kilómetros: un kilómetro son 100 000 cm." },
+    ],
+    answer: "Hay 2 340 km",
+  },
+  {
     title: "¿Es rectángulo?",
     level: "medio",
     lesson: 1,
@@ -60,6 +84,44 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`h = \sqrt{23{,}04} = 4{,}8`, say: "Hacemos la raíz, que es exacta: 4,8 · 4,8 = 23,04.", fig: { from: 0 } },
     ],
     answer: "Llega a 4,8 m de altura",
+  },
+  {
+    title: "Perímetro desde la diagonal",
+    level: "medio",
+    lesson: 2,
+    statement: "La diagonal de un rectángulo mide 5,8 cm y uno de sus lados, 4 cm. ¿Cuál es su perímetro?",
+    steps: [
+      { tex: String.raw`b^2 + 4^2 = 5{,}8^2`, say: "La diagonal parte el rectángulo en dos triángulos rectángulos: ella es la hipotenusa." },
+      { tex: String.raw`b^2 = 33{,}64 - 16 = 17{,}64`, say: "Despejamos el cateto que falta." },
+      { tex: String.raw`b = \sqrt{17{,}64} = 4{,}2`, say: "Hacemos la raíz cuadrada." },
+      { tex: String.raw`P = 2 \cdot 4 + 2 \cdot 4{,}2 = 16{,}4`, say: "Sumamos los cuatro lados." },
+    ],
+    answer: "El perímetro es 16,4 cm",
+  },
+  {
+    title: "Altura del trapecio rectángulo",
+    level: "medio",
+    lesson: 2,
+    statement: "Los lados paralelos de un trapecio rectángulo miden 13 dm y 19 dm, y el lado oblicuo mide 10 dm. Calcula la altura.",
+    steps: [
+      { tex: String.raw`19 - 13 = 6`, say: "Bajamos la altura desde el final de la base pequeña: queda un triángulo rectángulo con base 6." },
+      { tex: String.raw`h^2 + 6^2 = 10^2`, say: "El lado oblicuo es la hipotenusa." },
+      { tex: String.raw`h^2 = 100 - 36 = 64 \;\Rightarrow\; h = 8`, say: "Despejamos y hacemos la raíz." },
+    ],
+    answer: "La altura mide 8 dm",
+  },
+  {
+    title: "El poste que se cae",
+    level: "medio",
+    lesson: 2,
+    datos: true,
+    statement: "Un poste de 14,5 m se cae sobre un edificio que está a 10 m de su base. ¿A qué altura golpea el edificio?",
+    steps: [
+      { say: "El poste caído, el suelo y la pared forman un triángulo rectángulo: el poste es la hipotenusa.", fig: { from: 0 } },
+      { tex: String.raw`h^2 = 14{,}5^2 - 10^2 = 210{,}25 - 100 = 110{,}25`, say: "Buscamos un cateto: restamos los cuadrados." },
+      { tex: String.raw`h = \sqrt{110{,}25} = 10{,}5`, say: "Hacemos la raíz cuadrada.", fig: { from: 1 } },
+    ],
+    answer: "Golpea a 10,5 m de altura",
   },
   {
     title: "La sombra del árbol",
@@ -94,6 +156,18 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`150 : 24 = 6{,}25 = 2{,}5^2`, say: "Comparamos: el área se multiplica por 2,5 al cuadrado, no por 2,5." },
     ],
     answer: "Lados de 10 cm y 15 cm; el área es 6,25 veces mayor",
+  },
+  {
+    title: "Las estatuas de la Libertad",
+    level: "reto",
+    lesson: 3,
+    statement: "En París hay una réplica a escala 1 : 4 de la Estatua de la Libertad que mide 11,5 m. ¿Cuánto mide la de Nueva York? En otro pueblo hay una de 1,2 m: ¿a qué escala está, aproximadamente?",
+    steps: [
+      { tex: String.raw`11{,}5 \cdot 4 = 46 \text{ m}`, say: "La original es 4 veces mayor que la réplica de París." },
+      { tex: String.raw`46 : 1{,}2 \approx 38`, say: "Calculamos cuántas veces cabe la pequeña en la original." },
+      { tex: String.raw`1 : 38`, say: "Lo escribimos como escala: 1 de la réplica son unos 38 de la real." },
+    ],
+    answer: "Mide 46 m; la pequeña está a escala 1 : 38, más o menos",
   },
 ];
 
@@ -262,7 +336,47 @@ function Ampliar({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Cuadrados, Cateto, null, Escalera, Sombras, Ampliar];
+/** El poste caído apoyado en la pared: triángulo rectángulo con hipotenusa 14,5 m. */
+function Poste({ beat }: { beat: number }) {
+  const t = useTween(beat >= 1 ? 1 : 0, beat, 1200);
+  const k = 16,
+    x0 = 90,
+    y0 = 280;
+  const ang = (Math.PI / 2) * (1 - t) + Math.atan2(10.5, 10) * t;
+  const tipX = x0 + 14.5 * k * Math.cos(ang),
+    tipY = y0 - 14.5 * k * Math.sin(ang);
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Poste caído sobre la pared de un edificio">
+      <line x1={40} y1={y0} x2={460} y2={y0} stroke={C.ink} strokeWidth={2} />
+      <rect x={x0 + 10 * k} y={40} width={90} height={y0 - 40} fill={`${C.muted}22`} stroke={C.ink} strokeWidth={2} />
+      <line x1={x0} y1={y0} x2={tipX} y2={tipY} stroke={C.secant} strokeWidth={5} strokeLinecap="round" />
+      <text x={x0 + 5 * k} y={y0 + 22} textAnchor="middle" fontSize={15} fill={C.ink}>10 m</text>
+      <text x={x0 + 4 * k} y={y0 - 6 * k} textAnchor="end" fontSize={15} fill={C.secant}>14,5 m</text>
+      <Show at={1} beat={beat}>
+        <rect x={x0 + 10 * k - 12} y={y0 - 12} width={12} height={12} fill="none" stroke={C.ink} />
+      </Show>
+      <Show at={3} beat={beat}>
+        <line x1={x0 + 10 * k - 4} y1={y0} x2={x0 + 10 * k - 4} y2={y0 - 10.5 * k} stroke={C.tangent} strokeWidth={3} />
+        <text x={x0 + 10 * k + 10} y={y0 - 5 * k} fontSize={16} fontWeight={600} fill={C.tangent}>10,5 m</text>
+      </Show>
+    </svg>
+  );
+}
+
+const FIGURES: (ExerciseFigure | null)[] = [
+  Cuadrados,
+  Cateto,
+  null,
+  null,
+  null,
+  Escalera,
+  null,
+  null,
+  Poste,
+  Sombras,
+  Ampliar,
+  null,
+];
 
 export default function PitagorasEjercicios() {
   return (

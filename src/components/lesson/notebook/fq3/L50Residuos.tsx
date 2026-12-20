@@ -1,10 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { DraggablePoint, Note, PageHeading } from "../primitives";
+import { Paper, Material, Reuse, restoreMask, countSelected } from "./sociedad";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
+import { Arrow } from "../fq2/fuerzas";
 
 /** Física y Química 3.º ESO · 10 Química y sociedad · 5. Residuos, reciclaje y sostenibilidad. */
 
@@ -12,12 +14,13 @@ import { Feedback } from "../derivadas-1bach/shared";
 export const PAPER = 70;
 export const RECYCLED = 28;
 
-type State = { pct: number; checked: boolean };
-const INITIAL: State = { pct: 70, checked: false };
+type State = { mask: number; pct: number; checked: boolean };
+const INITIAL: State = { mask: 0, pct: 0, checked: false };
 const validate = (raw: unknown): State => {
   const s = (raw ?? {}) as Partial<State>;
   const ok = typeof s.pct === "number" && Number.isInteger(s.pct / 5) && s.pct >= 0 && s.pct <= 100;
-  return { pct: ok ? (s.pct as number) : 70, checked: s.checked === true };
+  const pct = ok ? s.pct as number : 0;
+  return { mask: restoreMask(s.mask, pct / 5, 20), pct, checked: s.checked === true };
 };
 
 /** kg reciclados si se recicla el pct % de 70 kg. */
@@ -29,14 +32,13 @@ export function checkRecycling(pct: number) {
   return { ok: false, message: `Un ${pct} % de 70 kg son ${String(kg).replace(".", ",")} kg; se reciclan 28 kg. ${kg > RECYCLED ? "Es menos porcentaje." : "Es más porcentaje."}` };
 }
 
-const BIN: [string, string, string][] = [
-  ["amarillo", "#e2b93b", "envases, latas, briks"],
-  ["azul", "#3d6fb7", "papel y cartón"],
-  ["verde", "#3c9d5b", "vidrio"],
-  ["marrón", "#8a5a3c", "restos orgánicos"],
+const BIN: [string, string, string, string][] = [
+  ["amarillo", "#e2b93b", "envases, latas", "briks"],
+  ["azul", "#3d6fb7", "papel", "y cartón"],
+  ["verde", "#3c9d5b", "vidrio", "(botellas)"],
+  ["marrón", "#8a5a3c", "restos", "orgánicos"],
 ];
 
-const BX = (pct: number) => 60 + pct * 3.6;
 
 export default function L50Residuos() {
   const [state, setState] = useNotebookState("fq3-50", INITIAL, validate);
@@ -56,7 +58,7 @@ export default function L50Residuos() {
       title: "Contenedores y materias primas",
       beats: 2,
       tutor: {
-        say: ["Cada residuo tiene su contenedor; lo que no cabe en ninguno va al punto limpio."],
+        say: ["Cada residuo tiene su contenedor; algunos requieren un punto limpio."],
         doubts: [{ id: "aluminio", label: "¿Cuánto se ahorra reciclando?", message: "Mucho: una lata de aluminio reciclado necesita un 95 % menos de energía que una nueva." }],
       },
     },
@@ -64,19 +66,19 @@ export default function L50Residuos() {
       title: "Marca lo que se recicla",
       done: solved,
       tutor: {
-        say: ["Una persona tira al año 70 kg de papel y cartón y recicla 28 kg. Marca en la barra qué porcentaje es."],
+        say: ["Una persona tira al año 70 kg de papel y cartón y recicla 28 kg. Separa los paquetes reciclados y averigua qué porcentaje representan."],
         doubts: [{ id: "pista", label: "Dame una pista", message: "Porcentaje = parte / total · 100 = 28 / 70 · 100." }],
       },
     },
   ];
 
   return (
-    <Notebook lessonId="fq3-50" title="Residuos, reciclaje y sostenibilidad" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-50" title="Residuos, reciclaje y sostenibilidad" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · reducir, reutilizar, reciclar">Residuos y las tres R</PageHeading>
+              <PageHeading eyebrow="Explicar; reducir, reutilizar, reciclar">Residuos y las tres R</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -92,14 +94,27 @@ export default function L50Residuos() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Las tres R">
-                    {["reducir", "reutilizar", "reciclar"].map((r, i) => (
-                      <g key={r} opacity={beat >= i ? 1 : 0.15}>
-                        <circle cx={120 + i * 120} cy={150} r={48} fill={`${C.tangent}${i === 0 ? "55" : i === 1 ? "38" : "22"}`} stroke={C.tangent} strokeWidth={2} />
-                        <text x={120 + i * 120} y={155} textAnchor="middle" fontSize={14} fill={C.ink}>
-                          {r}
+                    <text x={240} y={44} textAnchor="middle" fill={C.tangent} fontSize={18} fontWeight={700}>Las tres R en orden de prioridad</text>
+                    {[
+                      { label: "1. reducir", cx: 96, r: 52, alpha: "48" },
+                      { label: "2. reutilizar", cx: 242, r: 44, alpha: "30" },
+                      { label: "3. reciclar", cx: 382, r: 38, alpha: "1a" },
+                    ].map((item, i) => (
+                      <g key={item.label} opacity={beat >= i ? 1 : 0.15}>
+                        {i > 0 && <Arrow x1={i === 1 ? 154 : 292} y1={154} x2={i === 1 ? 190 : 336} y2={154} color={C.tangent} width={2.2} />}
+                        <circle cx={item.cx} cy={154} r={item.r} fill={`${C.tangent}${item.alpha}`} stroke={C.tangent} strokeWidth={2} />
+                        <g transform={`translate(${item.cx} 154)`}><Reuse index={i} /></g>
+                        <text x={item.cx} y={230} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.ink}>
+                          {item.label}
                         </text>
                       </g>
                     ))}
+                    <g opacity={beat >= 2 ? 1 : 0.15}>
+                      <rect x={44} y={252} width={392} height={32} rx={9} fill="#fffef7" stroke={C.tangent} strokeWidth={1.2} />
+                      <text x={240} y={272} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.tangent}>
+                        Economía circular: priorizar reducir antes que reciclar
+                      </text>
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -108,7 +123,7 @@ export default function L50Residuos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cada cosa en su sitio">Contenedores y materias primas</PageHeading>
+              <PageHeading eyebrow="Explicar; cada cosa en su sitio">Contenedores y materias primas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -121,66 +136,62 @@ export default function L50Residuos() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Contenedores de reciclaje">
-                    {BIN.map(([name, color, what], i) => (
-                      <g key={name}>
-                        <rect x={30 + i * 110} y={110} width={90} height={110} rx={8} fill={`${color}cc`} stroke={C.ink} />
-                        <rect x={26 + i * 110} y={100} width={98} height={14} rx={4} fill={color} stroke={C.ink} />
-                        <text x={75 + i * 110} y={245} textAnchor="middle" fontSize={12} fill={C.ink}>
-                          {name}
-                        </text>
-                        {beat >= 1 && (
-                          <text x={75 + i * 110} y={265} textAnchor="middle" fontSize={10} fill={C.muted}>
-                            {what}
+                    {BIN.map(([name, color, line1, line2], i) => {
+                      const x = 28 + i * 110;
+                      const cx = x + 44;
+                      return (
+                        <g key={name}>
+                          <rect x={x + 28} y={62} width={32} height={8} rx={3} fill={color} stroke={C.ink} strokeWidth={1.2} />
+                          <rect x={x - 4} y={70} width={96} height={14} rx={4} fill={color} stroke={C.ink} strokeWidth={1.4} />
+                          <rect x={x} y={84} width={88} height={106} rx={8} fill={`${color}cc`} stroke={C.ink} strokeWidth={1.4} />
+                          <rect x={cx - 18} y={110} width={36} height={36} rx={8} fill="#fffef7" fillOpacity={0.9} />
+                          <g transform={`translate(${cx} 128)`}><Material index={i} /></g>
+                          <text x={cx} y={212} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.ink}>
+                            {name}
                           </text>
-                        )}
-                      </g>
-                    ))}
+                          {beat >= 1 && (
+                            <>
+                              <text x={cx} y={230} textAnchor="middle" fontSize={11} fill={C.muted}>
+                                {line1}
+                              </text>
+                              <text x={cx} y={244} textAnchor="middle" fontSize={11} fill={C.muted}>
+                                {line2}
+                              </text>
+                            </>
+                          )}
+                        </g>
+                      );
+                    })}
+                    <g opacity={beat >= 1 ? 1 : 0.15}>
+                      <rect x={40} y={266} width={400} height={30} rx={9} fill="#fffef7" stroke={C.curve} strokeWidth={1.2} />
+                      <text x={240} y={285} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.curve}>
+                        Punto limpio: pilas, aceites, pinturas y aparatos eléctricos
+                      </text>
+                    </g>
                   </svg>
                 </div>
               </div>
             </>
           );
+        const kg = recycledKg(state.pct);
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Marca lo que se recicla</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Marca lo que se recicla</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Una persona tira al año 70 kg de papel y cartón, y recicla 28 kg. ¿Qué porcentaje recicla?</p>
-                <p className="nb-caption">Arrastra la separación de la barra: la parte azul va al contenedor de papel; la gris, al vertedero.</p>
+                <p className="nb-caption">Selecciona los paquetes que van al contenedor azul. Pulsa de nuevo para sacarlos.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: porcentaje de papel reciclado">
-                  <rect x={BX(0)} y={120} width={BX(state.pct) - BX(0)} height={40} fill={solved ? `${C.tangent}aa` : "#3d6fb7aa"} />
-                  <rect x={BX(state.pct)} y={120} width={BX(100) - BX(state.pct)} height={40} fill={`${C.muted}55`} />
-                  <rect x={BX(0)} y={120} width={360} height={40} fill="none" stroke={C.ink} />
-                  {[0, 25, 50, 75, 100].map((p) => (
-                    <text key={p} x={BX(p)} y={180} textAnchor="middle" fontSize={11} fill={C.muted}>
-                      {`${p} %`}
-                    </text>
-                  ))}
-                  <text x={BX(state.pct / 2)} y={105} textAnchor="middle" fontSize={13} fill={solved ? C.tangent : "#3d6fb7"}>
-                    {`${state.pct} %`}
-                  </text>
-                  <text x={240} y={230} textAnchor="middle" fontSize={14} fill={solved ? C.tangent : C.ink}>
-                    papel y cartón del año: 70 kg
-                  </text>
-                  <DraggablePoint
-                    x={BX(state.pct)}
-                    y={140}
-                    label={`Reciclado: ${state.pct} %`}
-                    color={C.point}
-                    step={18}
-                    onMove={(mx) => {
-                      const pct = Math.max(0, Math.min(100, Math.round((mx - BX(0)) / 18) * 5));
-                      setState((s) => (s.pct === pct ? s : { pct, checked: false }));
-                    }}
-                  />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: porcentaje de papel reciclado" data-notebook-interactive>
+                  <Paper mask={state.mask} pct={state.pct} kg={kg} toggle={(i) => setState((s) => {
+                    const mask = s.mask ^ (1 << i);
+                    return { mask, pct: countSelected(mask) * 5, checked: false };
+                  })} />
                 </svg>
               </div>
             </div>

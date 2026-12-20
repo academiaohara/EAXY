@@ -13,7 +13,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("2.º ESO · 08 Teorema de Pitágoras y semejanza", () => {
+describe("2.º ESO; 08 Teorema de Pitágoras y semejanza", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("teorema-pitagoras-2eso")).toBe("n2e-41");
     expect(notebookTopicForLesson("aplicaciones-pitagoras-2eso")).toBe("n2e-42");

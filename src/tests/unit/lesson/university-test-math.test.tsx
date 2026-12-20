@@ -2,8 +2,14 @@ import { describe, expect, it } from "vitest";
 import { renderHandKatex, splitHandMath } from "@/components/lesson/notebook/ejercicios/hand-math";
 import katex from "katex";
 import { MAQUINAS_ELECTRICAS_DUDAS, MAQUINAS_ELECTRICAS_OPCIONES, MAQUINAS_ELECTRICAS_TEST } from "@/content/university/tests/maquinas-electricas";
+import { CALCULO_DUDAS, CALCULO_OPCIONES, CALCULO_TEST } from "@/content/university/tests/calculo";
 
-const QUESTIONS = Object.values(MAQUINAS_ELECTRICAS_TEST).flat();
+/** Cada asignatura con su test, sus dudas y sus «¿por qué no?», por tema. */
+const SUBJECTS = [
+  { test: MAQUINAS_ELECTRICAS_TEST, dudas: MAQUINAS_ELECTRICAS_DUDAS, opciones: MAQUINAS_ELECTRICAS_OPCIONES },
+  { test: CALCULO_TEST, dudas: CALCULO_DUDAS, opciones: CALCULO_OPCIONES },
+];
+const QUESTIONS = SUBJECTS.flatMap((s) => Object.values(s.test).flat());
 const DOUBTS = QUESTIONS.flatMap((q) => (q.doubts ?? []).flatMap((section) => section.doubts.map((doubt) => ({ q, at: section.at, doubt }))));
 
 /** Todo lo que se escribe a mano en la pizarra: pasos de la explicación y de cada duda, con su id. */
@@ -24,7 +30,7 @@ function isCaveatChar(ch: string): boolean {
   return " ​¡¿ÁÉÍÓÚÜÑáéíóúüñ°·×÷ªº«»ıˊ…€−".includes(ch);
 }
 
-describe("University · fórmulas del test", () => {
+describe("University; fórmulas del test", () => {
   it("frases, dudas y flechas de paso solo usan letras que se escriben a mano", () => {
     // HandText dibuja a mano estas griegas, signos y subíndices; las flechas de paso, solo letras de Caveat.
     const handText = (ch: string) => isCaveatChar(ch) || "ΦφδεημλωΔσπαθΩ√≈≤≥→⇒′₀₁₂₃₄₅₆₇₈₉²³".includes(ch);
@@ -37,12 +43,28 @@ describe("University · fórmulas del test", () => {
     expect(bad).toEqual([]);
   });
 
+  it("las variables con subíndice en la prosa llevan `_` (R_Fe, X_μ, Φ_máx), para que se escriban como subíndice", () => {
+    // Letra o griega, con prima opcional, pegada a un subíndice típico. Las palabras corrientes que encajan se saltan.
+    const SUB = "máx|mín|Fe|cc|Rcc|Xcc|cu|Cu|mi|a|μ|σ|0|1|2|3|1n|2n|n|r|s|d|q|m|e|f|L|N|i|ab|bc|ca|2s|20|0n";
+    const VARIABLE = new RegExp(`(?<![\\p{L}\\p{N}′'_])[A-ZΦεωσηδλφθ][′']?(?:${SUB})(?![\\p{L}\\p{N}′'])`, "gu");
+    const WORDS = new Set(["En", "Un", "Es", "Ese", "Ir", "Ya", "Le", "Se", "Si", "Mi", "Ni", "La", "De", "Da", "Va", "ωs"]);
+    const prose = [
+      ...TEXTS.map(({ id, say }) => ({ id, text: say })),
+      ...TEXTS.flatMap(({ id, tex }) => [...(tex ?? "").matchAll(/\\paso\{([^}]*)\}/g)].map((m) => ({ id, text: m[1]! }))),
+    ];
+    const bad: string[] = [];
+    for (const { id, text } of prose)
+      for (const m of text.replace(/\$[^$]*\$/g, "").matchAll(VARIABLE)) if (!WORDS.has(m[0])) bad.push(`${id}: «${m[0]}» en «${text}»`);
+    expect(bad).toEqual([]);
+  });
+
   it("cada pregunta tiene sus «¿por qué?», en pasos que existen y con ids únicos", () => {
     const bad: string[] = [];
-    for (const [tema, doubts] of Object.entries(MAQUINAS_ELECTRICAS_DUDAS)) {
-      const ids = new Set(MAQUINAS_ELECTRICAS_TEST[tema]!.map((q) => q.id));
-      for (const key of Object.keys(doubts)) if (!ids.has(key)) bad.push(`${tema}: dudas de una pregunta que no existe (${key})`);
-    }
+    for (const { test, dudas } of SUBJECTS)
+      for (const [tema, doubts] of Object.entries(dudas)) {
+        const ids = new Set(test[tema]!.map((q) => q.id));
+        for (const key of Object.keys(doubts)) if (!ids.has(key)) bad.push(`${tema}: dudas de una pregunta que no existe (${key})`);
+      }
     for (const q of QUESTIONS) if (!q.doubts?.some((section) => section.doubts.length > 0)) bad.push(`${q.id}: sin dudas`);
     const seen = new Set<string>();
     for (const { q, at, doubt } of DOUBTS) {
@@ -58,10 +80,11 @@ describe("University · fórmulas del test", () => {
 
   it("cada opción que no vale tiene su «¿por qué no?», y la correcta no", () => {
     const bad: string[] = [];
-    for (const [tema, why] of Object.entries(MAQUINAS_ELECTRICAS_OPCIONES)) {
-      const ids = new Set(MAQUINAS_ELECTRICAS_TEST[tema]!.map((q) => q.id));
-      for (const key of Object.keys(why)) if (!ids.has(key)) bad.push(`${tema}: opciones de una pregunta que no existe (${key})`);
-    }
+    for (const { test, opciones } of SUBJECTS)
+      for (const [tema, why] of Object.entries(opciones)) {
+        const ids = new Set(test[tema]!.map((q) => q.id));
+        for (const key of Object.keys(why)) if (!ids.has(key)) bad.push(`${tema}: opciones de una pregunta que no existe (${key})`);
+      }
     for (const q of QUESTIONS) {
       if (!q.optionWhy) {
         bad.push(`${q.id}: sin «¿por qué no?»`);
@@ -72,6 +95,13 @@ describe("University · fórmulas del test", () => {
         if (k !== q.answer && !why?.trim()) bad.push(`${q.id}: falta el «¿por qué no?» de la opción ${k}`);
       });
     }
+    expect(bad).toEqual([]);
+  });
+
+  it("la explicación no añade un paso final que solo repita cuál es la respuesta correcta", () => {
+    const bad = QUESTIONS.filter((q) =>
+      q.steps.some((step) => /^Por eso, la respuesta correcta es\b/i.test(step.say)),
+    ).map((q) => q.id);
     expect(bad).toEqual([]);
   });
 

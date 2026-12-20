@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, PointOnCurve, Tag } from "../kit";
@@ -180,7 +180,7 @@ export default function A58FuncionFormas() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuatro representaciones">Cuatro formas de dar una función</PageHeading>
+              <PageHeading eyebrow="Explicar; cuatro representaciones">Cuatro formas de dar una función</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -289,7 +289,7 @@ export default function A58FuncionFormas() {
           const vVal = 0.2 * state.tBall;
           return (
             <>
-              <PageHeading eyebrow="Explorar · calcular con fórmulas">Por una fórmula: bola en plano inclinado</PageHeading>
+              <PageHeading eyebrow="Explorar; calcular con fórmulas">Por una fórmula: bola en plano inclinado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -356,7 +356,7 @@ export default function A58FuncionFormas() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explorar · leer e interpolar una tabla">Por una tabla por tramos: el impuesto</PageHeading>
+              <PageHeading eyebrow="Explorar; leer e interpolar una tabla">Por una tabla por tramos: el impuesto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -420,7 +420,7 @@ export default function A58FuncionFormas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Del enunciado a la gráfica</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Del enunciado a la gráfica</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>Traduce este enunciado por tramos arrastrando los cuatro puntos hasta su altura:</p>
@@ -430,9 +430,7 @@ export default function A58FuncionFormas() {
                   <br />• De 6 a 10 km: suma <strong>0,50 €</strong> por cada km extra.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

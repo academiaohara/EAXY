@@ -1,3 +1,5 @@
+import { existsSync, statSync } from "node:fs";
+import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L31, { checkEthene, otherAngle } from "@/components/lesson/notebook/fq1b/L31Carbono";
@@ -5,6 +7,7 @@ import L32, { checkHydrocarbon, hydrocarbonName } from "@/components/lesson/note
 import L33, { checkKetone, oxyName } from "@/components/lesson/notebook/fq1b/L33Oxigenadas";
 import L34, { checkAmine, derivativeName } from "@/components/lesson/notebook/fq1b/L34Nitrogenadas";
 import L35, { checkIsomer } from "@/components/lesson/notebook/fq1b/L35Isomeria";
+import { TEMA8_FQ1B_READY_SRCS } from "@/components/lesson/notebook/fq1b/tema8-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -30,7 +33,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Física y Química 1.º Bachillerato · 08 Química orgánica", () => {
+describe("Física y Química 1.º Bachillerato; 08 Química orgánica", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("carbono-cadenas-fb1")).toBe("fq1b-31");
     expect(notebookTopicForLesson("hidrocarburos-nomenclatura-fb1")).toBe("fq1b-32");
@@ -97,6 +100,46 @@ describe("Física y Química 1.º Bachillerato · 08 Química orgánica", () => 
       expect(check()).toBe("false");
       cleanup();
       localStorage.clear();
+    }
+  });
+
+  it("ninguna hoja de práctica tiene campos de texto para responder", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("las imágenes PNG reutilizadas existen en public/ y pesan menos de 150 KB", () => {
+    for (const src of Object.values(TEMA8_FQ1B_READY_SRCS)) {
+      const file = path.join(process.cwd(), "public", src.replace(/^\//, ""));
+      expect(existsSync(file)).toBe(true);
+      expect(statSync(file).size).toBeLessThan(150 * 1024);
+    }
+  });
+
+  it("los gráficos SVG no contienen NaN ni Infinity en ningún paso", () => {
+    const geomAttrs = ["d", "x1", "y1", "x2", "y2", "points", "cx", "cy", "r", "width", "height"];
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (let k = 0; k < 6; k += 1) {
+          for (const el of container.querySelectorAll("svg *")) {
+            for (const attr of geomAttrs) {
+              const val = el.getAttribute(attr);
+              if (val !== null) expect(val).not.toMatch(/NaN|Infinity/);
+            }
+          }
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
     }
   });
 

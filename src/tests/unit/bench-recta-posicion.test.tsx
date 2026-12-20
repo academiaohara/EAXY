@@ -31,7 +31,7 @@ function montar(a: number) {
   return { onCheck, svg, arrastrar, aviso };
 }
 
-describe("práctica · posiciones de la recta", () => {
+describe("práctica; posiciones de la recta", () => {
   it("el tema tiene un ejercicio separado por cada posición", () => {
     const ejercicios = diedricoPracticas
       .flatMap((g) => g.steps)

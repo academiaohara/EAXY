@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -96,7 +96,7 @@ export default function S36Aplicaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · periódicos">Decimales periódicos como suma infinita</PageHeading>
+              <PageHeading eyebrow="Explicar; periódicos">Decimales periódicos como suma infinita</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">2,373737…</p>
@@ -129,7 +129,7 @@ export default function S36Aplicaciones() {
         if (page === 1 || page === 2)
           return (
             <>
-              <PageHeading eyebrow={page === 1 ? "Explicar · interés compuesto" : "Explicar · fórmula"}>{page === 1 ? "Capitalización compuesta" : "Capital tras n años"}</PageHeading>
+              <PageHeading eyebrow={page === 1 ? "Explicar; interés compuesto" : "Explicar; fórmula"}>{page === 1 ? "Capitalización compuesta" : "Capital tras n años"}</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">1500 € al 4 % anual.</p>
@@ -171,16 +171,14 @@ export default function S36Aplicaciones() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">De 1000 € a 1331 €</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">De 1000 € a 1331 €</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Mueve el <strong>tipo de interés</strong> hasta que, a interés compuesto, 1000 € se conviertan en <strong>1331 €</strong> en 3 años.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

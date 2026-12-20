@@ -151,11 +151,11 @@ export function VectoresCinFb1Explorador({ block }: { block: ToolBlock }) {
         <text x={500} y={156} textAnchor="end" fill={MANIM.muted} fontSize={11}>verde: v · rojo: a · línea blanca: r</text>
       </Svg>
       <Readout>
-        <Stat color={MANIM.ink} label="Posición r(t) · |r|">{`(${f1(cero(r[0]))}, ${f1(cero(r[1]))}) m · ${f1(mod(r))} m`}</Stat>
-        <Stat color={MANIM.green} label="Velocidad v(t) · rapidez · ángulo">{`(${f1(cero(v[0]))}, ${f1(cero(v[1]))}) m/s · ${f1(mod(v))} m/s · ${f1(angulo(v))}°`}</Stat>
-        <Stat color={MANIM.red} label="Aceleración a · |a|">{`(${f1(a[0])}, ${f1(a[1])}) m/s² · ${f2(intr.am)} m/s²`}</Stat>
+        <Stat color={MANIM.ink} label="Posición r(t); |r|">{`(${f1(cero(r[0]))}, ${f1(cero(r[1]))}) m; ${f1(mod(r))} m`}</Stat>
+        <Stat color={MANIM.green} label="Velocidad v(t); rapidez; ángulo">{`(${f1(cero(v[0]))}, ${f1(cero(v[1]))}) m/s; ${f1(mod(v))} m/s; ${f1(angulo(v))}°`}</Stat>
+        <Stat color={MANIM.red} label="Aceleración a; |a|">{`(${f1(a[0])}, ${f1(a[1])}) m/s²; ${f2(intr.am)} m/s²`}</Stat>
         <Stat color={MANIM.orange} label="Componente tangencial aₜ">{`${fin(cero(intr.at), f2)} m/s² (${intr.at > 0.005 ? "aumenta la rapidez" : intr.at < -0.005 ? "disminuye la rapidez" : "rapidez constante"})`}</Stat>
-        <Stat color={MANIM.blue} label="Componente normal aₙ · radio de curvatura">{`${fin(cero(intr.an), f2)} m/s² · R = ${intr.R === Infinity ? "∞ (trayectoria recta)" : `${fin(intr.R, f1)} m`}`}</Stat>
+        <Stat color={MANIM.blue} label="Componente normal aₙ; radio de curvatura">{`${fin(cero(intr.an), f2)} m/s² · R = ${intr.R === Infinity ? "∞ (trayectoria recta)" : `${fin(intr.R, f1)} m`}`}</Stat>
       </Readout>
       <Note>El <b>vector de posición r</b> localiza el móvil respecto al origen del <b>sistema de referencia</b>. La <b>velocidad</b> es la derivada de la posición, <b>v = dr/dt</b>, y es siempre <b>tangente a la trayectoria</b>; la <b>aceleración</b> es la derivada de la velocidad, <b>a = dv/dt</b>. Con aceleración constante: <b>r = r₀ + v₀·t + ½·a·t²</b> y <b>v = v₀ + a·t</b> (vectoriales: se aplican a cada componente). La <b>velocidad media</b> es Δr/Δt; la <b>instantánea</b>, el límite cuando Δt → 0. La aceleración se descompone en <b>tangencial aₜ</b> (cambia el <b>módulo</b> de v; vale dv/dt) y <b>normal aₙ</b> (cambia su <b>dirección</b>; vale v²/R, con R el radio de curvatura). Si a ∥ v, la trayectoria es recta; si a ⟂ v, el movimiento es circular uniforme.</Note>
     </Frame>
@@ -211,7 +211,7 @@ export function GraficasMruaFb1Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.green} label={`Posición x a los ${f1(s.t)} s`}>{`${f1(x1d(s.x0, s.v0, s.a, s.t))} m`}</Stat>
         <Stat color={MANIM.blue} label="Velocidad v">{`${f1(v1d(s.v0, s.a, s.t))} m/s`}</Stat>
-        <Stat color={MANIM.purple} label="Desplazamiento · distancia recorrida">{`${f1(x1d(s.x0, s.v0, s.a, s.t) - s.x0)} m · ${f1(distanciaRecorrida(s.x0, s.v0, s.a, s.t))} m`}</Stat>
+        <Stat color={MANIM.purple} label="Desplazamiento; distancia recorrida">{`${f1(x1d(s.x0, s.v0, s.a, s.t) - s.x0)} m; ${f1(distanciaRecorrida(s.x0, s.v0, s.a, s.t))} m`}</Stat>
         <Stat color={MANIM.orange} label="Se detiene (v = 0) en">{Number.isFinite(tp) ? `t = ${f2(tp)} s, en x = ${f1(x1d(s.x0, s.v0, s.a, tp))} m (luego da marcha atrás)` : "no se detiene en t > 0"}</Stat>
         <Stat color={MANIM.red} label="v final desde v² = v₀² + 2·a·Δx">{`${fin(velocidadSinTiempo(s.v0, s.a, x1d(s.x0, s.v0, s.a, s.t) - s.x0), f1)} m/s (módulo)`}</Stat>
       </Readout>
@@ -257,13 +257,13 @@ export function ParabolicoFb1Explorador({ block }: { block: ToolBlock }) {
         <Flecha a={[X(p[0]), Y(p[1])]} b={[X(p[0]) + r.vx * 2, Y(p[1])]} color={MANIM.green} width={2} />
         <Flecha a={[X(p[0]), Y(p[1])]} b={[X(p[0]), Y(p[1]) - vy * 2]} color={MANIM.red} width={2} />
         <Dot p={[X(p[0]), Y(p[1])]} r={6} color={MANIM.orange} />
-        <text x={500} y={160} textAnchor="end" fill={MANIM.muted} fontSize={11}>verde: vₓ (constante) · rojo: v_y</text>
+        <text x={500} y={160} textAnchor="end" fill={MANIM.muted} fontSize={11}>verde: vₓ (constante); rojo: v_y</text>
       </Svg>
       <Readout>
-        <Stat color={MANIM.blue} label="Componentes iniciales vₓ · v_y">{`${f1(r.vx)} · ${f1(r.vy)} m/s`}</Stat>
-        <Stat color={MANIM.green} label="Tiempo de vuelo · alcance">{`${fin(r.tVuelo, f2)} s · ${fin(r.alcance, f1)} m`}</Stat>
+        <Stat color={MANIM.blue} label="Componentes iniciales vₓ; v_y">{`${f1(r.vx)}; ${f1(r.vy)} m/s`}</Stat>
+        <Stat color={MANIM.green} label="Tiempo de vuelo; alcance">{`${fin(r.tVuelo, f2)} s; ${fin(r.alcance, f1)} m`}</Stat>
         <Stat color={MANIM.orange} label="Altura máxima">{`${f1(r.hMax)} m${r.tSubida > 0 ? ` (a los ${f2(r.tSubida)} s)` : ""}`}</Stat>
-        <Stat color={MANIM.red} label="Velocidad al llegar al suelo">{`${fin(r.vImpacto, f1)} m/s · ${fin(r.anguloImpacto, f1)}°`}</Stat>
+        <Stat color={MANIM.red} label="Velocidad al llegar al suelo">{`${fin(r.vImpacto, f1)} m/s; ${fin(r.anguloImpacto, f1)}°`}</Stat>
         <Stat color={MANIM.purple} label={`En t = ${f1(tt)} s`}>{`x = ${f1(p[0])} m · y = ${f1(p[1])} m · v_y = ${f1(vy)} m/s`}</Stat>
       </Readout>
       <Note>El <b>principio de superposición</b> (Galileo) dice que un movimiento compuesto se puede estudiar como suma de movimientos <b>independientes</b>. En el <b>tiro oblicuo</b> (sin rozamiento): en horizontal, <b>MRU</b> con <b>vₓ = v₀·cos θ</b> (x = vₓ·t); en vertical, <b>MRUA</b> con a = −g: <b>v_y = v₀·sen θ − g·t</b>, <b>y = h₀ + v₀·sen θ·t − ½·g·t²</b>. La trayectoria es una <b>parábola</b>. Con h₀ = 0: tiempo de vuelo <b>2·v₀·sen θ/g</b>, altura máxima <b>v₀²·sen²θ/(2g)</b> y alcance <b>v₀²·sen 2θ/g</b>, <b>máximo a 45°</b> (y el mismo para θ y 90° − θ). En el <b>tiro horizontal</b> (θ = 0): el tiempo de caída solo depende de la altura. Se desprecia el aire; g = 9,8 m/s².</Note>
@@ -313,9 +313,9 @@ export function CircularFb1Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.orange} label="Velocidad angular ω(t)">{`${f2(c.w)} rad/s (${f1(radsARpm(c.w))} rpm)`}</Stat>
         <Stat color={MANIM.green} label="Rapidez v = ω·R">{`${f2(c.v)} m/s`}</Stat>
-        <Stat color={MANIM.blue} label="Ángulo recorrido · vueltas">{`${f2(c.phi)} rad · ${f2(c.vueltas)} vueltas`}</Stat>
-        <Stat color={MANIM.red} label="aₜ = α·R · aₙ = ω²·R · a total">{`${f2(c.at)} · ${f2(c.an)} · ${f2(c.a)} m/s²`}</Stat>
-        <Stat color={MANIM.purple} label="Periodo · frecuencia (si ω fuese constante)">{c.T === Infinity ? "—" : `${f2(c.T)} s · ${f2(c.f)} Hz`}</Stat>
+        <Stat color={MANIM.blue} label="Ángulo recorrido; vueltas">{`${f2(c.phi)} rad; ${f2(c.vueltas)} vueltas`}</Stat>
+        <Stat color={MANIM.red} label="aₜ = α·R · aₙ = ω²·R · a total">{`${f2(c.at)}; ${f2(c.an)}; ${f2(c.a)} m/s²`}</Stat>
+        <Stat color={MANIM.purple} label="Periodo; frecuencia (si ω fuese constante)">{c.T === Infinity ? "—" : `${f2(c.T)} s; ${f2(c.f)} Hz`}</Stat>
       </Readout>
       <Note>En un <b>movimiento circular</b> se usan magnitudes <b>angulares</b>: <b>posición angular φ</b> (rad), <b>velocidad angular ω = dφ/dt</b> (rad/s) y <b>aceleración angular α = dω/dt</b> (rad/s²). Se relacionan con las lineales por el radio: <b>s = φ·R</b>, <b>v = ω·R</b>, <b>aₜ = α·R</b>. La aceleración normal o centrípeta es <b>aₙ = v²/R = ω²·R</b>. <b>MCU</b> (α = 0): <b>φ = φ₀ + ω·t</b>, <b>T = 2π/ω</b>, <b>f = 1/T</b> y aₜ = 0. <b>MCUA</b> (α constante): <b>ω = ω₀ + α·t</b> y <b>φ = φ₀ + ω₀·t + ½·α·t²</b>, con las mismas fórmulas que el MRUA sustituyendo x, v, a por φ, ω, α. 1 vuelta = 2π rad = 360°; 1 rpm = 2π/60 rad/s. La aceleración total es a = √(aₜ² + aₙ²).</Note>
     </Frame>
@@ -358,10 +358,10 @@ export function BarcaRioFb1Explorador({ block }: { block: ToolBlock }) {
         <Flecha a={[x0, yBot]} b={[x0 + s.vb * 9 * Math.cos((s.proa * Math.PI) / 180), yBot - s.vb * 9 * Math.sin((s.proa * Math.PI) / 180)]} color={MANIM.green} width={3} />
         <Dot p={[x0, yBot]} r={6} color={MANIM.green} />
         <Dot p={[xf, yTop]} r={6} color={MANIM.red} />
-        <text x={500} y={146} textAnchor="end" fill={MANIM.muted} fontSize={11}>verde: proa (v barca) · naranja: corriente · amarillo: trayectoria real</text>
+        <text x={500} y={146} textAnchor="end" fill={MANIM.muted} fontSize={11}>verde: proa (v barca); naranja: corriente; amarillo: trayectoria real</text>
       </Svg>
       <Readout>
-        <Stat color={MANIM.yellow} label="Velocidad resultante (a lo largo, perpendicular · módulo)">{`(${f2(r.vx)}, ${f2(r.vy)}) m/s · ${f2(r.v)} m/s`}</Stat>
+        <Stat color={MANIM.yellow} label="Velocidad resultante (a lo largo, perpendicular; módulo)">{`(${f2(r.vx)}, ${f2(r.vy)}) m/s; ${f2(r.v)} m/s`}</Stat>
         <Stat color={MANIM.green} label="Tiempo de travesía = anchura / v_perpendicular">{`${fin(r.t, f1)} s`}</Stat>
         <Stat color={MANIM.red} label="Deriva (desplazamiento aguas abajo)">{`${fin(r.deriva, f1)} m`}</Stat>
         <Stat color={MANIM.purple} label="Para llegar justo enfrente: proa a">{Number.isFinite(rect) ? `${f1(rect)}° (contra corriente), tardando ${f1(s.ancho / (s.vb * Math.sin((rect * Math.PI) / 180)))} s` : "imposible: la corriente es mayor que la velocidad de la barca"}</Stat>

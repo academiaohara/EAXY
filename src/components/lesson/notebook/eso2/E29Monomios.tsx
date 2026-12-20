@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 /** Fichas de álgebra: cuadrado x² (lado TX), tira x (TX por TU). */
 const TX = 50;
 const TU = 16;
@@ -270,7 +271,7 @@ export default function E29Monomios() {
           const chipX = (i: number) => 64 + i * 92;
           return (
             <>
-              <PageHeading eyebrow="Explicar · coeficiente, letras y grado">Partes y grado de un monomio</PageHeading>
+              <PageHeading eyebrow="Explicar; coeficiente, letras y grado">Partes y grado de un monomio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -321,7 +322,7 @@ export default function E29Monomios() {
                         </text>
                         <path d={`M${chipX(1)},186 v8 h${chipX(3) + 60 - chipX(1)} v-8`} fill="none" stroke={C.curve} strokeWidth={2} />
                         <text x={(chipX(1) + chipX(3) + 60) / 2} y={216} textAnchor="middle" fontSize={15} fill={C.curve}>
-                          parte literal: x²y
+                          {hsub("parte literal: x²y")}
                         </text>
                       </g>
                     )}
@@ -351,7 +352,7 @@ export default function E29Monomios() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · misma parte literal">Monomios semejantes</PageHeading>
+              <PageHeading eyebrow="Explicar; misma parte literal">Monomios semejantes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -396,7 +397,7 @@ export default function E29Monomios() {
                         </text>
                         <Tiles x0={128} y0={120} x={3} />
                         <text x={65} y={190} textAnchor="middle" fontSize={14} fill={C.point}>
-                          x²
+                          {hsub("x²")}
                         </text>
                         <text x={159} y={190} textAnchor="middle" fontSize={14} fill={C.curve}>
                           3x
@@ -448,7 +449,7 @@ export default function E29Monomios() {
           );
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar y dividir">Producto y cociente</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar y dividir">Producto y cociente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Al multiplicar dos monomios, todos sus factores quedan en una sola fila:</p>
@@ -490,10 +491,10 @@ export default function E29Monomios() {
                         </text>
                         <path d="M140,152 v6 h204 v-6" fill="none" stroke={C.curve} strokeWidth={1.6} />
                         <text x={242} y={176} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.curve}>
-                          x⁵
+                          {hsub("x⁵")}
                         </text>
                         <text x={364} y={134} fontSize={19} fontWeight={700} fill={C.tangent}>
-                          = 6x⁵
+                          {hsub("= 6x⁵")}
                         </text>
                       </g>
                     )}
@@ -526,7 +527,7 @@ export default function E29Monomios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Simplifica (12x³y²) : (4xy)</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Simplifica (12x³y²) : (4xy)</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -534,16 +535,14 @@ export default function E29Monomios() {
                 </p>
                 <p>Un número que no aparece abajo puede descomponerse: púlsalo para partirlo en factores.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: fichas de factores de 12x³y² entre 4xy">
                   <text x={240} y={58} textAnchor="middle" fontSize={13} fill={C.muted} pointerEvents="none">
-                    numerador: 12x³y²
+                    {hsub("numerador: 12x³y²")}
                   </text>
 
                   {/* Fichas del numerador */}
@@ -639,7 +638,7 @@ export default function E29Monomios() {
                   </text>
                   {solved && (
                     <text x={240} y={286} textAnchor="middle" fontSize={20} fontWeight={700} fill={C.tangent} pointerEvents="none">
-                      = 3x²y
+                      {hsub("= 3x²y")}
                     </text>
                   )}
                 </svg>

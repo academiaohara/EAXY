@@ -34,7 +34,7 @@ export function Q122Racionales() {
       check={(s) => checkRacional(s.x)}
       theory={[
         {
-          eyebrow: "Explicar · método",
+          eyebrow: "Explicar; método",
           title: "Quitar denominadores con el m.c.m.",
           say: "La incógnita está en algún denominador. Se multiplican los dos miembros por el m.c.m. de los denominadores y queda una ecuación sin fracciones.",
           doubt: ["¿Qué valores no pueden ser solución?", "Los que anulan algún denominador."],
@@ -46,7 +46,7 @@ export function Q122Racionales() {
           ),
         },
         {
-          eyebrow: "Explicar · comprobar",
+          eyebrow: "Explicar; comprobar",
           title: "Una solución que sobra",
           say: "Al quitar denominadores pueden aparecer soluciones que anulan un denominador. Hay que comprobarlas en la ecuación original.",
           doubt: ["¿Por qué aparecen?", "Porque al multiplicar por algo que vale 0 se pierde la información de que ese valor estaba prohibido."],
@@ -63,7 +63,7 @@ export function Q122Racionales() {
           ),
         },
         {
-          eyebrow: "Explicar · sin solución",
+          eyebrow: "Explicar; sin solución",
           title: "Cuando no hay solución",
           say: "Si al operar sale una igualdad imposible, como 1 = 0, ningún valor cumple la ecuación: las dos gráficas no se cortan.",
           doubt: ["¿Y si sale 0 = 0?", "Entonces la cumplen todos los valores permitidos."],
@@ -109,7 +109,7 @@ export function Q123Radicales() {
       check={(s) => checkRadical(s.x)}
       theory={[
         {
-          eyebrow: "Explicar · método",
+          eyebrow: "Explicar; método",
           title: "Aislar el radical y elevar al cuadrado",
           say: "Se deja la raíz sola en un miembro y se elevan los dos al cuadrado. Al final se comprueba cada solución.",
           doubt: ["¿Y si hay dos raíces?", "Se aísla una, se eleva, y si queda otra se repite."],
@@ -121,7 +121,7 @@ export function Q123Radicales() {
           ),
         },
         {
-          eyebrow: "Explicar · soluciones falsas",
+          eyebrow: "Explicar; soluciones falsas",
           title: "Por qué hay que comprobar",
           say: "Al elevar al cuadrado, √A = B y −√A = B dan la misma ecuación. Las soluciones de la segunda se cuelan: son falsas.",
           doubt: ["¿Cómo se ve en la gráfica?", "La solución falsa es un corte con la rama negativa, −√A, que no forma parte de la ecuación."],
@@ -133,7 +133,7 @@ export function Q123Radicales() {
           ),
         },
         {
-          eyebrow: "Explicar · dos radicales",
+          eyebrow: "Explicar; dos radicales",
           title: "Elevar dos veces",
           say: "Con dos raíces, tras el primer cuadrado sigue quedando una: se aísla y se eleva otra vez. Cuidado con el doble producto.",
           doubt: ["¿Qué doble producto?", "(a + √b)² = a² + 2a√b + b: no se puede olvidar el término del medio."],
@@ -177,7 +177,7 @@ export function Q124Exponenciales() {
       check={(s) => checkExponencial(s.x)}
       theory={[
         {
-          eyebrow: "Explicar · igualar bases",
+          eyebrow: "Explicar; igualar bases",
           title: "Ecuaciones exponenciales",
           say: "La incógnita está en un exponente. Si los dos miembros se escriben como potencias de la misma base, se igualan los exponentes.",
           doubt: ["¿Y si no se puede?", "Se toman logaritmos: x = log b / log a."],
@@ -189,7 +189,7 @@ export function Q124Exponenciales() {
           ),
         },
         {
-          eyebrow: "Explicar · cambio de variable",
+          eyebrow: "Explicar; cambio de variable",
           title: "Varias potencias de la misma base",
           say: "Si aparecen 2ˣ⁺² y 2ˣ, se escribe 2ˣ⁺² = 4 · 2ˣ y se cambia t = 2ˣ: queda una ecuación algebraica.",
           doubt: ["¿Y si sale t negativo?", "Se descarta: 2ˣ es siempre positivo."],
@@ -197,7 +197,7 @@ export function Q124Exponenciales() {
           draw: () => <Graph label="Cuatro elevado a x menos tres por dos elevado a x menos cuatro" y0={-6} y1={10} x0={-3} x1={4} fns={[{ f: (x) => 4 ** x - 3 * 2 ** x - 4 }]} />,
         },
         {
-          eyebrow: "Explicar · logaritmos",
+          eyebrow: "Explicar; logaritmos",
           title: "Ecuaciones logarítmicas",
           say: "Con las propiedades se llega a log A = log B y entonces A = B. Al final se comprueba que los argumentos son positivos.",
           doubt: ["¿Por qué positivos?", "El logaritmo solo existe para números mayores que 0."],
@@ -244,7 +244,7 @@ export function Q125Sistemas() {
       check={(s) => checkCortes(s.xs)}
       theory={[
         {
-          eyebrow: "Explicar · sustitución",
+          eyebrow: "Explicar; sustitución",
           title: "Sustitución en un sistema no lineal",
           say: "Si una ecuación no es de primer grado, el sistema es no lineal. Se despeja una incógnita en la ecuación más sencilla y se sustituye.",
           doubt: ["¿Cuántas soluciones puede tener?", "Varias: cada punto de corte de las dos gráficas."],
@@ -256,7 +256,7 @@ export function Q125Sistemas() {
           ),
         },
         {
-          eyebrow: "Explicar · número de soluciones",
+          eyebrow: "Explicar; número de soluciones",
           title: "Dos, una o ninguna",
           say: "Una recta y una circunferencia pueden cortarse en dos puntos, ser tangentes (uno) o no tocarse (ninguno).",
           doubt: ["¿Cómo se nota al resolver?", "La ecuación de segundo grado tiene dos raíces, una doble o ninguna real."],
@@ -266,7 +266,7 @@ export function Q125Sistemas() {
           ),
         },
         {
-          eyebrow: "Explicar · hipérbola",
+          eyebrow: "Explicar; hipérbola",
           title: "Con una hipérbola",
           say: "xy = 6 es una hipérbola. Con x + y = 5, al sustituir queda x² − 5x + 6 = 0.",
           doubt: ["¿Por qué dos soluciones simétricas?", "El sistema no cambia al intercambiar x e y."],
@@ -320,7 +320,7 @@ export function Q126ParteEntera() {
       check={(s) => checkEscalera(s.h)}
       theory={[
         {
-          eyebrow: "Explicar · definición",
+          eyebrow: "Explicar; definición",
           title: "Parte entera de un número",
           say: "La parte entera de x, [x], es el mayor entero que no supera a x.",
           doubt: ["¿[−2,7] es −2?", "No: −2 es mayor que −2,7. El mayor entero que no lo supera es −3."],
@@ -348,7 +348,7 @@ export function Q126ParteEntera() {
           ),
         },
         {
-          eyebrow: "Explicar · escalera",
+          eyebrow: "Explicar; escalera",
           title: "Una función escalonada",
           say: "En cada intervalo [k, k + 1) la función vale k. La gráfica es una escalera con el extremo izquierdo cerrado y el derecho abierto.",
           doubt: ["¿Es continua?", "En cada entero da un salto: no es continua en ningún entero."],
@@ -360,7 +360,7 @@ export function Q126ParteEntera() {
           ),
         },
         {
-          eyebrow: "Explicar · tarifas",
+          eyebrow: "Explicar; tarifas",
           title: "Por hora o fracción",
           say: "Una tarifa «por hora o fracción» redondea hacia arriba: es el techo, ⌈x⌉. Si x no es entero, ⌈x⌉ = [x] + 1.",
           doubt: ["¿Y 3 horas justas?", "Se pagan 3: si x es entero, ⌈x⌉ = x."],
@@ -421,7 +421,7 @@ export function Q127Interpolacion() {
       check={(s) => checkInterpola(s.y0, s.y6)}
       theory={[
         {
-          eyebrow: "Explicar · lineal",
+          eyebrow: "Explicar; lineal",
           title: "Unir dos puntos con una recta",
           say: "Con dos datos se traza la recta que los une y se usa para estimar otros valores. Interpolar es estimar dentro del intervalo; extrapolar, fuera.",
           doubt: ["¿Cuál es más fiable?", "Interpolar: fuera de los datos nadie garantiza que la tendencia siga."],
@@ -438,7 +438,7 @@ export function Q127Interpolacion() {
           ),
         },
         {
-          eyebrow: "Explicar · cuadrática",
+          eyebrow: "Explicar; cuadrática",
           title: "Una parábola por tres puntos",
           say: "Con tres datos se puede ajustar una parábola y = ax² + bx + c: se resuelve un sistema de tres ecuaciones.",
           doubt: ["¿Por qué una parábola?", "Si los datos se curvan, una recta se queda corta."],
@@ -450,7 +450,7 @@ export function Q127Interpolacion() {
           ),
         },
         {
-          eyebrow: "Explicar · diferencias",
+          eyebrow: "Explicar; diferencias",
           title: "Diferencias sucesivas",
           say: "Con x en progresión aritmética se restan valores consecutivos de y. Si las diferencias de orden n son constantes, los datos son de un polinomio de grado n.",
           doubt: ["¿Y si las primeras ya son iguales?", "Entonces es una recta."],
@@ -517,7 +517,7 @@ export function Q128Cuadratica() {
       check={(s) => checkCuadratica(s.h, s.k)}
       theory={[
         {
-          eyebrow: "Explicar · R²",
+          eyebrow: "Explicar; R²",
           title: "Coeficiente de determinación",
           say: "R² es la parte de la variabilidad de Y que explica el modelo. Para la recta de regresión, R² = r².",
           doubt: ["¿r = 0,75 es mucho?", "R² = 0,5625: la recta solo explica un 56 % de la variabilidad."],
@@ -529,7 +529,7 @@ export function Q128Cuadratica() {
           ),
         },
         {
-          eyebrow: "Explicar · predicción",
+          eyebrow: "Explicar; predicción",
           title: "Predecir con la recta",
           say: "Con R² cerca de 1, la recta explica casi todo y las predicciones dentro del rango de datos son fiables.",
           doubt: ["¿Y fuera del rango?", "Sigue siendo una extrapolación: menos fiable aunque R² sea alto."],
@@ -541,7 +541,7 @@ export function Q128Cuadratica() {
           ),
         },
         {
-          eyebrow: "Explicar · parábola",
+          eyebrow: "Explicar; parábola",
           title: "Cuando la nube se curva",
           say: "Si los puntos bajan y luego suben, una recta no sirve. La regresión cuadrática ajusta una parábola por mínimos cuadrados.",
           doubt: ["¿Entonces la parábola es siempre mejor?", "Ajusta igual o mejor a los datos, pero fuera de ellos puede disparatar."],

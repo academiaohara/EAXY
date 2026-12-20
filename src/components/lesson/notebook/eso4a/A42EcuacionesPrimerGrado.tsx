@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -162,7 +162,7 @@ export default function A42EcuacionesPrimerGrado() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · transformaciones equivalentes">Equilibrio y forma ax + b = 0</PageHeading>
+              <PageHeading eyebrow="Explicar; transformaciones equivalentes">Equilibrio y forma ax + b = 0</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -217,7 +217,7 @@ export default function A42EcuacionesPrimerGrado() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · paréntesis y denominadores">Los seis pasos con denominadores</PageHeading>
+              <PageHeading eyebrow="Explicar; paréntesis y denominadores">Los seis pasos con denominadores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -284,7 +284,7 @@ export default function A42EcuacionesPrimerGrado() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres casos de ax + b = cx + d">Una, ninguna o infinitas soluciones</PageHeading>
+              <PageHeading eyebrow="Explicar; tres casos de ax + b = cx + d">Una, ninguna o infinitas soluciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -348,7 +348,7 @@ export default function A42EcuacionesPrimerGrado() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Quita denominadores y resuelve</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Quita denominadores y resuelve</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -359,9 +359,7 @@ export default function A42EcuacionesPrimerGrado() {
                   Con m = {es(m)}: {eqDisplay}.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

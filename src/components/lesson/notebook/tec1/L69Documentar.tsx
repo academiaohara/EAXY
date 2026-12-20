@@ -1,12 +1,11 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { useState } from "react";
+import { Feedback } from "../derivadas-1bach/shared";
+import { CheckButton, Notebook, Reveal, type NotebookPage } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
-import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "../fq2/movimiento";
-import { Card } from "./piezas";
+import { Badge, CadBackdrop, ForceArrow, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { SvgButton } from "./robot";
 
 /** Tecnología 1.º ESO · 10 Comunicación y difusión de ideas · 4. Documentar y difundir un proyecto con herramientas digitales. */
@@ -45,20 +44,317 @@ export function checkSlide(size: number, text: number, ink: number) {
   return { ok: true, message: `Conseguido: ${words} palabras en negro a ${size} pt. Caben ${cap}, y se lee desde el fondo.` };
 }
 
-export default function L69Documentar() {
-  const [state, setState] = useNotebookState("tec1-69", INITIAL, validate);
-  const result = state.checked ? checkSlide(state.size, state.text, state.ink) : null;
-  const solved = result?.ok === true;
+function DocsScene({ beat }: { beat: number }) {
+  const id = useTecId();
+
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Partes de la documentación de un proyecto">
+      <TecDefs id={id} />
+      <CadBackdrop id={id} title="Documentación del proyecto" />
+
+      {/* 1. Memoria técnica */}
+      <g>
+        <rect x={28} y={38} width={196} height={114} rx={8} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+        <Badge x={94} y={54} text="MEMORIA TÉCNICA" tone="blue" w={116} />
+        <rect x={42} y={70} width={52} height={64} rx={4} fill={TPAL.blueprintSoft} stroke={TPAL.blueprint} strokeWidth={1.1} />
+        <rect x={48} y={78} width={22} height={18} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={0.9} />
+        <line x1={48} x2={86} y1={104} y2={104} stroke={TPAL.blueprint} strokeWidth={1.2} />
+        <line x1={48} x2={82} y1={112} y2={112} stroke={TPAL.muted} strokeWidth={1.1} />
+        <line x1={48} x2={78} y1={120} y2={120} stroke={TPAL.muted} strokeWidth={1.1} />
+        <text x={106} y={90} fontSize={11.5} fontWeight={700} fill={TPAL.ink}>
+          planos y cálculo
+        </text>
+        <text x={106} y={108} fontSize={10.5} fill={TPAL.muted}>
+          materiales, pasos
+        </text>
+        <text x={106} y={123} fontSize={10.5} fill={TPAL.muted}>
+          y presupuesto
+        </text>
+      </g>
+
+      {/* 2. Presentación */}
+      <g>
+        <rect x={256} y={38} width={196} height={114} rx={8} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.3} />
+        <Badge x={318} y={54} text="PRESENTACIÓN" tone="accent" w={106} />
+        <rect x={270} y={70} width={72} height={50} rx={4} fill={TPAL.accentSoft} stroke={TPAL.accent} strokeWidth={1.1} />
+        <rect x={278} y={84} width={12} height={26} fill={TPAL.accent} fillOpacity={0.7} />
+        <rect x={294} y={78} width={12} height={32} fill={TPAL.blueprint} fillOpacity={0.7} />
+        <rect x={310} y={92} width={12} height={18} fill={TPAL.ok} fillOpacity={0.7} />
+        <text x={352} y={92} fontSize={11.5} fontWeight={700} fill={TPAL.ink}>
+          exposición
+        </text>
+        <text x={352} y={110} fontSize={10.5} fill={TPAL.muted}>
+          ideas clave para
+        </text>
+        <text x={352} y={125} fontSize={10.5} fill={TPAL.muted}>
+          el público
+        </text>
+      </g>
+
+      {beat >= 1 && (
+        <>
+          <ForceArrow x1={226} y1={95} x2={252} y2={95} color={TPAL.muted} width={1.8} />
+          <ForceArrow x1={126} y1={154} x2={126} y2={176} color={TPAL.muted} width={1.8} />
+          <ForceArrow x1={354} y1={154} x2={354} y2={176} color={TPAL.muted} width={1.8} />
+
+          {/* 3. Vídeo y fotos */}
+          <g>
+            <rect x={28} y={180} width={196} height={116} rx={8} fill="#ffffff" stroke={TPAL.warn} strokeWidth={1.3} />
+            <Badge x={88} y={196} text="VÍDEO Y FOTOS" tone="warn" w={104} />
+            <rect x={42} y={214} width={168} height={36} rx={5} fill={TPAL.panel} stroke={TPAL.panelBorder} strokeWidth={1} />
+            {[0, 1, 2].map((k) => (
+              <rect key={k} x={48 + k * 54} y={220} width={48} height={24} rx={3} fill={TPAL.warnSoft} stroke={TPAL.warn} strokeWidth={1} />
+            ))}
+            <polygon points="122,226 122,238 132,232" fill={TPAL.warn} />
+            <text x={126} y={272} textAnchor="middle" fontSize={11} fontWeight={600} fill={TPAL.ink}>
+              muestra el montaje real
+            </text>
+          </g>
+
+          {/* 4. Blog o web */}
+          <g>
+            <rect x={256} y={180} width={196} height={116} rx={8} fill="#ffffff" stroke={TPAL.ok} strokeWidth={1.3} />
+            <Badge x={312} y={196} text="BLOG O WEB" tone="ok" w={96} />
+            <rect x={270} y={214} width={168} height={46} rx={5} fill="#ffffff" stroke={TPAL.ok} strokeWidth={1.1} />
+            <rect x={270} y={214} width={168} height={12} rx={3} fill={TPAL.okSoft} />
+            <circle cx={278} cy={220} r={2} fill={TPAL.warn} />
+            <circle cx={285} cy={220} r={2} fill={TPAL.copperMid} />
+            <circle cx={292} cy={220} r={2} fill={TPAL.ok} />
+            <line x1={280} x2={380} y1={236} y2={236} stroke={TPAL.ink} strokeWidth={1.4} />
+            <line x1={280} x2={420} y1={246} y2={246} stroke={TPAL.muted} strokeWidth={1.1} />
+            <text x={354} y={278} textAnchor="middle" fontSize={11} fontWeight={600} fill={TPAL.ink}>
+              publicar y compartir
+            </text>
+          </g>
+        </>
+      )}
+    </svg>
+  );
+}
+
+function ToolsScene({ beat }: { beat: number }) {
+  const id = useTecId();
+  const t = useLiveClock(beat >= 1, 1);
+  const pulse = (t * 0.65) % 1;
+  const px = q(220 + pulse * 46);
+
+  const apps = [
+    { name: "textos", sub: "memoria", y: 40, color: TPAL.blueprint },
+    { name: "hoja de cálculo", sub: "presupuesto", y: 106, color: TPAL.ok },
+    { name: "presentación", sub: "exponer", y: 172, color: TPAL.accent },
+    { name: "editor de vídeo", sub: "el proceso", y: 238, color: TPAL.warn },
+  ] as const;
+
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Herramientas para crear y para publicar">
+      <TecDefs id={id} />
+      <CadBackdrop id={id} title="Flujo digital · crear y colaborar" />
+
+      {apps.map((a, idx) => (
+        <g key={a.name}>
+          <rect x={26} y={a.y} width={190} height={54} rx={8} fill="#ffffff" stroke={a.color} strokeWidth={1.3} />
+          <rect x={36} y={a.y + 11} width={30} height={32} rx={5} fill={`${a.color}1c`} stroke={a.color} strokeWidth={1.1} />
+          {idx === 0 && (
+            <>
+              <line x1={42} x2={60} y1={a.y + 21} y2={a.y + 21} stroke={a.color} strokeWidth={1.4} />
+              <line x1={42} x2={56} y1={a.y + 29} y2={a.y + 29} stroke={a.color} strokeWidth={1.4} />
+            </>
+          )}
+          {idx === 1 && (
+            <>
+              <line x1={41} x2={61} y1={a.y + 27} y2={a.y + 27} stroke={a.color} strokeWidth={1} />
+              <line x1={51} x2={51} y1={a.y + 16} y2={a.y + 38} stroke={a.color} strokeWidth={1} />
+            </>
+          )}
+          {idx === 2 && <rect x={42} y={a.y + 20} width={18} height={14} rx={2} fill={a.color} fillOpacity={0.5} />}
+          {idx === 3 && <polygon points={`46,${a.y + 20} 46,${a.y + 34} 58,${a.y + 27}`} fill={a.color} />}
+          <text x={76} y={a.y + 24} fontSize={12} fontWeight={700} fill={a.color}>
+            {a.name}
+          </text>
+          <text x={76} y={a.y + 40} fontSize={10.5} fill={TPAL.muted}>
+            {a.sub}
+          </text>
+        </g>
+      ))}
+
+      {beat >= 1 && (
+        <g>
+          {/* Enlaces animados hacia la nube y el blog */}
+          <line x1={218} y1={104} x2={268} y2={104} stroke={TPAL.ok} strokeWidth={1.6} strokeDasharray="4 3" />
+          <line x1={218} y1={226} x2={268} y2={226} stroke={TPAL.blueprint} strokeWidth={1.6} strokeDasharray="4 3" />
+          <circle cx={px} cy={104} r={4} fill={TPAL.ok} />
+          <circle cx={px} cy={226} r={4} fill={TPAL.blueprint} />
+
+          {/* Nube compartida */}
+          <rect x={270} y={56} width={182} height={96} rx={8} fill="#ffffff" stroke={TPAL.ok} strokeWidth={1.5} />
+          <Badge x={346} y={76} text="NUBE COMPARTIDA" tone="ok" w={128} />
+          <text x={361} y={102} textAnchor="middle" fontSize={11} fontWeight={600} fill={TPAL.ink}>
+            trabajo colaborativo
+          </text>
+          <Badge x={318} y={128} text="edición" tone="blue" w={68} />
+          <Badge x={400} y={128} text="lectura" tone="neutral" w={68} />
+
+          {/* Blog del proyecto */}
+          <rect x={270} y={178} width={182} height={96} rx={8} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.5} />
+          <Badge x={346} y={198} text="BLOG DEL PROYECTO" tone="blue" w={132} />
+          <text x={361} y={228} textAnchor="middle" fontSize={11} fontWeight={600} fill={TPAL.ink}>
+            publicar para el aula
+          </text>
+          <Badge x={361} y={252} text="enlace público" tone="ok" w={106} />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function AccessibilityScene({ beat }: { beat: number }) {
+  const id = useTecId();
+  const [screenReader, setScreenReader] = useState(false);
+
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Contraste bajo frente a contraste alto y accesibilidad">
+      <TecDefs id={id} />
+      <CadBackdrop id={id} title="Accesibilidad · diseño inclusivo" />
+
+      {/* Comparativa de contraste */}
+      <g>
+        <rect x={26} y={36} width={206} height={84} rx={8} fill="#ffffff" stroke={TPAL.warn} strokeWidth={1.3} />
+        <Badge x={80} y={52} text="1,6:1 ✗" tone="warn" w={66} />
+        <text x={129} y={88} textAnchor="middle" fontSize={16} fontWeight={700} fill="#cfcfcf">
+          contraste bajo
+        </text>
+        <text x={129} y={108} textAnchor="middle" fontSize={9.5} fill={TPAL.muted}>
+          ilegible con proyector
+        </text>
+      </g>
+
+      <g>
+        <rect x={248} y={36} width={206} height={84} rx={8} fill="#ffffff" stroke={TPAL.ok} strokeWidth={1.4} />
+        <Badge x={302} y={52} text="16,5:1 ✓" tone="ok" w={72} />
+        <text x={351} y={88} textAnchor="middle" fontSize={18} fontWeight={700} fill="#1f1f1f">
+          contraste alto
+        </text>
+        <text x={351} y={108} textAnchor="middle" fontSize={9.5} fill={TPAL.ok}>
+          lectura cómoda para todos
+        </text>
+      </g>
+
+      {beat >= 1 && (
+        <g>
+          {/* Toggle lector de pantalla */}
+          <ToggleChip
+            x={132}
+            y={132}
+            w={216}
+            h={24}
+            label={screenReader ? "Ocultar etiquetas del lector" : "Simular lector de pantalla"}
+            active={screenReader}
+            color={TPAL.blueprint}
+            ariaLabel="Simular lector de pantalla"
+            onClick={() => setScreenReader((v) => !v)}
+          />
+
+          {/* 3 tarjetas */}
+          <rect x={26} y={168} width={136} height={116} rx={8} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+          <Badge x={94} y={186} text="texto alternativo" tone="blue" w={116} />
+          <rect x={54} y={204} width={80} height={42} rx={4} fill={TPAL.blueprintSoft} stroke={TPAL.blueprint} strokeWidth={1} />
+          <polygon points="62,240 82,220 96,232 108,218 126,240" fill={TPAL.blueprint} fillOpacity={0.35} />
+          <text x={94} y={266} textAnchor="middle" fontSize={10} fill={TPAL.muted}>
+            describe imágenes
+          </text>
+          {screenReader && <Badge x={94} y={226} text='alt="grúa 2D"' tone="accent" w={88} />}
+
+          <rect x={172} y={168} width={136} height={116} rx={8} fill="#ffffff" stroke={TPAL.ok} strokeWidth={1.3} />
+          <Badge x={240} y={186} text="subtítulos" tone="ok" w={92} />
+          <rect x={200} y={204} width={80} height={42} rx={4} fill="#1e293b" />
+          <rect x={210} y={232} width={60} height={8} rx={2} fill="#ffffff" />
+          <text x={240} y={266} textAnchor="middle" fontSize={10} fill={TPAL.muted}>
+            para vídeos y audio
+          </text>
+          {screenReader && <Badge x={240} y={226} text="[CC] activado" tone="ok" w={88} />}
+
+          <rect x={318} y={168} width={136} height={116} rx={8} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.3} />
+          <Badge x={386} y={186} text="estructura real" tone="accent" w={108} />
+          <line x1={340} x2={412} y1={212} y2={212} stroke={TPAL.accent} strokeWidth={2.6} />
+          <circle cx={344} cy={228} r={2.2} fill={TPAL.ink} />
+          <line x1={352} x2={424} y1={228} y2={228} stroke={TPAL.muted} strokeWidth={1.4} />
+          <circle cx={344} cy={240} r={2.2} fill={TPAL.ink} />
+          <line x1={352} x2={416} y1={240} y2={240} stroke={TPAL.muted} strokeWidth={1.4} />
+          <text x={386} y={266} textAnchor="middle" fontSize={10} fill={TPAL.muted}>
+            títulos y listas
+          </text>
+          {screenReader && <Badge x={386} y={226} text="<h1> y <ul>" tone="blue" w={84} />}
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function SlideChallengeScene({
+  state,
+  solved,
+  onSet,
+}: {
+  state: State;
+  solved: boolean;
+  onSet: (patch: Partial<State>) => void;
+}) {
+  const id = useTecId();
   const words = TEXTS[state.text].words;
+  const cap = capacity(state.size);
   const per = perLine(state.size);
   const fit = lines(state.size);
   const need = Math.ceil(words / per);
   const shownLines = Math.min(need, fit);
   const overflow = Math.max(0, words - per * fit);
-  const set = (patch: Partial<State>) => setState((s) => ({ ...s, ...patch, checked: false }));
-  /** La diapositiva se dibuja a escala 1 pt = 1 px, con la caja de texto en (90, 40). */
+  /** La diapositiva se dibuja a escala 1 pt = 1 px, con la caja de texto centrada en (90, 52). */
   const SX = 90;
-  const SY = 40;
+  const SY = 52;
+
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: tamaño, cantidad y color del texto de una diapositiva">
+      <TecDefs id={id} />
+      <CadBackdrop id={id} title="Proyector de aula · legibilidad" />
+
+      <Badge x={312} y={22} text={`${words}/${cap} pal.`} tone={words <= cap ? "ok" : "warn"} w={86} />
+      <Badge x={408} y={22} text={`${state.size} pt`} tone={state.size >= MIN_SIZE ? "ok" : "warn"} w={66} />
+
+      {/* Pantalla de proyección */}
+      <rect x={SX - 14} y={SY - 20} width={BOX.w + 28} height={BOX.h + 28} rx={6} fill="#ffffff" stroke={solved ? TPAL.ok : TPAL.ink} strokeWidth={solved ? 2.2 : 1.4} />
+      <text x={SX} y={SY - 4} fontSize={12} fill={TPAL.ink} fontWeight={700}>
+        Nuestro proyecto: la grúa
+      </text>
+      <line x1={SX - 14} x2={SX + BOX.w + 14} y1={SY + 2} y2={SY + 2} stroke={TPAL.panelBorder} strokeWidth={0.9} />
+
+      {Array.from({ length: shownLines }, (_, line) => {
+        const count = line === shownLines - 1 && need <= fit ? words - per * line : per;
+        return Array.from({ length: count }, (_, k) => (
+          <rect
+            key={`${line}-${k}`}
+            x={q(SX + k * state.size * 1.25)}
+            y={q(SY + 10 + line * state.size * 1.2)}
+            width={q(state.size * 1.25 - state.size * 0.3)}
+            height={q(state.size * 0.55)}
+            rx={2}
+            fill={INKS[state.ink].color}
+          />
+        ));
+      })}
+
+      {overflow > 0 && <Badge x={SX + BOX.w - 58} y={SY + BOX.h + 4} text={`+${overflow} palabras no caben`} tone="warn" w={154} />}
+
+      <SvgButton x={36} y={236} w={196} h={28} label={`texto: ${TEXTS[state.text].name}`} aria={`texto: ${TEXTS[state.text].name}`} onPress={() => onSet({ text: (state.text + 1) % 2 })} color={TPAL.accent} />
+      <SvgButton x={248} y={236} w={196} h={28} label={`color: ${INKS[state.ink].name}`} aria={`color: ${INKS[state.ink].name}`} onPress={() => onSet({ ink: (state.ink + 1) % 3 })} color={TPAL.copperMid} />
+      <TechRail x0={130} y={294} width={250} min={12} max={40} step={4} value={state.size} label="letra" unit="pt" color={TPAL.blueprint} onChange={(size) => size !== state.size && onSet({ size })} />
+    </svg>
+  );
+}
+
+export default function L69Documentar() {
+  const [state, setState] = useNotebookState("tec1-69", INITIAL, validate);
+  const result = state.checked ? checkSlide(state.size, state.text, state.ink) : null;
+  const solved = result?.ok === true;
+  const set = (patch: Partial<State>) => setState((s) => ({ ...s, ...patch, checked: false }));
 
   const pages: NotebookPage[] = [
     {
@@ -96,12 +392,12 @@ export default function L69Documentar() {
   ];
 
   return (
-    <Notebook lessonId="tec1-69" title="Documentar y difundir un proyecto con herramientas digitales" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="tec1-69" title="Documentar y difundir un proyecto con herramientas digitales" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · memoria, presentación y publicación">La documentación de un proyecto</PageHeading>
+              <PageHeading eyebrow="Explicar; memoria, presentación y publicación">La documentación de un proyecto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -112,12 +408,7 @@ export default function L69Documentar() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Partes de la documentación de un proyecto">
-                    <Card x={130} y={90} w={190} h={56} label="memoria técnica" sub="planos, presupuesto" color={C.curve} />
-                    <Card x={350} y={90} w={190} h={56} label="presentación" sub="para un público" color={C.secant} />
-                    {beat >= 1 && <Card x={130} y={210} w={190} h={56} label="vídeo y fotos" sub="el proceso" color={C.point} />}
-                    {beat >= 1 && <Card x={350} y={210} w={190} h={56} label="blog o web" sub="publicar" color={C.tangent} />}
-                  </svg>
+                  <DocsScene beat={beat} />
                 </div>
               </div>
             </>
@@ -125,7 +416,7 @@ export default function L69Documentar() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · crear, publicar y colaborar">Herramientas digitales</PageHeading>
+              <PageHeading eyebrow="Explicar; crear, publicar y colaborar">Herramientas digitales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -136,18 +427,7 @@ export default function L69Documentar() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Herramientas para crear y para publicar">
-                    {[
-                      ["textos", "memoria"],
-                      ["hoja de cálculo", "presupuesto"],
-                      ["presentación", "exponer"],
-                      ["editor de vídeo", "el proceso"],
-                    ].map(([t, s], k) => (
-                      <Card key={t} x={130} y={50 + k * 66} w={190} h={52} label={t} sub={s} color={C.curve} />
-                    ))}
-                    {beat >= 1 && <Card x={350} y={110} w={190} h={56} label="nube compartida" sub="edición o lectura" color={C.tangent} />}
-                    {beat >= 1 && <Card x={350} y={200} w={190} h={56} label="blog del proyecto" sub="publicar" color={C.tangent} />}
-                  </svg>
+                  <ToolsScene beat={beat} />
                 </div>
               </div>
             </>
@@ -155,7 +435,7 @@ export default function L69Documentar() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · que lo pueda usar cualquiera">Documentos accesibles</PageHeading>
+              <PageHeading eyebrow="Explicar; que lo pueda usar cualquiera">Documentos accesibles</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -167,66 +447,25 @@ export default function L69Documentar() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Contraste bajo frente a contraste alto, y otras medidas de accesibilidad">
-                    <rect x={30} y={30} width={190} height={90} rx={6} fill="#ffffff" stroke={C.muted} />
-                    <text x={125} y={84} textAnchor="middle" fontSize={16} fill="#cfcfcf">
-                      contraste bajo
-                    </text>
-                    <rect x={260} y={30} width={190} height={90} rx={6} fill="#ffffff" stroke={C.muted} />
-                    <text x={355} y={84} textAnchor="middle" fontSize={20} fill="#1f1f1f">
-                      contraste alto
-                    </text>
-                    {beat >= 1 && <Card x={130} y={200} w={190} h={56} label="texto alternativo" sub="en las imágenes" color={C.tangent} />}
-                    {beat >= 1 && <Card x={350} y={200} w={190} h={56} label="subtítulos" sub="en los vídeos" color={C.tangent} />}
-                    {beat >= 1 && <Card x={240} y={280} w={300} h={40} label="títulos y listas reales" color={C.tangent} />}
-                  </svg>
+                  <AccessibilityScene beat={beat} />
                 </div>
               </div>
             </>
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Una diapositiva que se lea</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Una diapositiva que se lea</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La diapositiva se proyecta en el aula. Haz que se lea desde la última fila, con al menos 28 pt, y que el texto no se salga.</p>
                 <p className="nb-caption">Mueve el tamaño de letra y pulsa los botones para cambiar el texto y su color. Cada barra es una palabra.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: tamaño, cantidad y color del texto de una diapositiva">
-                  <rect x={SX - 14} y={SY - 26} width={BOX.w + 28} height={BOX.h + 40} rx={4} fill="#ffffff" stroke={solved ? C.tangent : C.ink} strokeWidth={solved ? 2 : 1} />
-                  <text x={SX} y={SY - 8} fontSize={12} fill={C.ink} fontWeight={600}>
-                    Nuestro proyecto: la grúa
-                  </text>
-                  {Array.from({ length: shownLines }, (_, line) => {
-                    const count = line === shownLines - 1 && need <= fit ? words - per * line : per;
-                    return Array.from({ length: count }, (_, k) => (
-                      <rect
-                        key={`${line}-${k}`}
-                        x={SX + k * state.size * 1.25}
-                        y={SY + 6 + line * state.size * 1.2}
-                        width={state.size * 1.25 - state.size * 0.3}
-                        height={state.size * 0.55}
-                        rx={2}
-                        fill={INKS[state.ink].color}
-                      />
-                    ));
-                  })}
-                  {overflow > 0 && (
-                    <text x={SX + BOX.w} y={SY + BOX.h + 30} textAnchor="end" fontSize={12} fill={C.derivative}>
-                      {`+${overflow} palabras no caben`}
-                    </text>
-                  )}
-                  <SvgButton x={40} y={238} w={190} h={28} label={`texto: ${TEXTS[state.text].name}`} aria={`texto: ${TEXTS[state.text].name}`} onPress={() => set({ text: (state.text + 1) % 2 })} color={C.secant} />
-                  <SvgButton x={250} y={238} w={190} h={28} label={`color: ${INKS[state.ink].name}`} aria={`color: ${INKS[state.ink].name}`} onPress={() => set({ ink: (state.ink + 1) % 3 })} color={C.point} />
-                  <Scale x0={130} y={298} width={260} min={12} max={40} step={4} value={state.size} label="letra" unit="pt" color={C.curve} onChange={(size) => size !== state.size && set({ size })} />
-                </svg>
+                <SlideChallengeScene state={state} solved={solved} onSet={set} />
               </div>
             </div>
           </>

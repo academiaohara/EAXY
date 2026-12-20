@@ -1,9 +1,12 @@
+import { statSync } from "node:fs";
+import { join } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L13, { checkChromium, sumDichromate } from "@/components/lesson/notebook/fq1b/L13Oxidacion";
 import L14, { acidFormula, checkPerchloric, chlorineAcid, chlorineOx } from "@/components/lesson/notebook/fq1b/L14Oxoacidos";
 import L15, { checkBicarbonate } from "@/components/lesson/notebook/fq1b/L15Oxisales";
 import L16, { checkSystematic } from "@/components/lesson/notebook/fq1b/L16Nomenclaturas";
+import { TEMA4_FQ1B_READY_SRCS } from "@/components/lesson/notebook/fq1b/tema4-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -28,7 +31,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Física y Química 1.º Bachillerato · 04 Formulación inorgánica", () => {
+describe("Física y Química 1.º Bachillerato; 04 Formulación inorgánica", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("numeros-oxidacion-binarios-fb1")).toBe("fq1b-13");
     expect(notebookTopicForLesson("hidroxidos-oxoacidos-fb1")).toBe("fq1b-14");
@@ -89,15 +92,14 @@ describe("Física y Química 1.º Bachillerato · 04 Formulación inorgánica", 
   it("el cromo y el ácido perclórico se resuelven con el teclado", () => {
     openAt("fq1b-13", 2);
     render(<L13 />);
-    press(control(/^cromo: /), "ArrowRight", 7);
-    press(control(/^cromo: /), "ArrowLeft");
+    press(control(/^Asignar .6 a ambos cromos/), "Enter");
     expect(check()).toBe("true");
     cleanup();
 
     openAt("fq1b-14", 2);
     render(<L14 />);
-    press(control(/^oxígenos: /), "ArrowRight", 4);
-    press(control(/^oxígenos: /), "ArrowLeft");
+    press(control(/^Añadir oxígeno/), "Enter", 4);
+    press(control(/^Retirar oxígeno 5/), "Enter");
     expect(check()).toBe("true");
   });
 
@@ -106,7 +108,8 @@ describe("Física y Química 1.º Bachillerato · 04 Formulación inorgánica", 
     render(<L15 />);
     press(control(/^catión: /), "Enter");
     press(control(/^anión: /), "Enter");
-    press(control(/(ion|iones) HCO₃/), "Enter");
+    press(control(/(ion|iones) HCO₃/), "Enter", 2);
+    press(control(/^Retirar anión/), "Enter");
     expect(check()).toBe("true");
     cleanup();
 
@@ -117,5 +120,42 @@ describe("Física y Química 1.º Bachillerato · 04 Formulación inorgánica", 
     press(control(/(ion|iones) Fe³⁺/), "Enter");
     for (let k = 0; k < 2; k += 1) press(control(/(ion|iones) SO₄²⁻/), "Enter");
     expect(check()).toBe("true");
+  });
+
+  it("sin cuadros de texto en la página de reto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("los PNG reutilizados existen en public y pesan menos de 150 KB", () => {
+    for (const src of Object.values(TEMA4_FQ1B_READY_SRCS)) {
+      const abs = join(process.cwd(), "public", src.replace(/^\//, ""));
+      const stat = statSync(abs);
+      expect(stat.isFile()).toBe(true);
+      expect(stat.size).toBeGreaterThan(0);
+      expect(stat.size).toBeLessThan(150 * 1024);
+    }
+  });
+
+  it("geometría SVG libre de NaN e Infinity en todas las hojas", () => {
+    const attrs = ["d", "x1", "y1", "x2", "y2", "points"] as const;
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of Array.from(container.querySelectorAll("svg *"))) {
+          for (const attr of attrs) {
+            const v = el.getAttribute(attr);
+            if (v !== null) expect(v).not.toMatch(/NaN|Infinity/);
+          }
+        }
+        cleanup();
+      }
+    }
   });
 });

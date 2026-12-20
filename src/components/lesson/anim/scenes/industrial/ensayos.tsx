@@ -652,7 +652,7 @@ export function buildFatigaCiclos(): AnimBuild {
             zona rugosa, de grano grueso
           </Txt>
           <Txt x={400} y={72} size={18} color={MANIM.blue}>
-            azul: grieta que avanza · rojo: sección que aguanta
+            azul: grieta que avanza; rojo: sección que aguanta
           </Txt>
         </Fade>
         <Fade show={beat === 3}>

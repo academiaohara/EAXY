@@ -1,12 +1,14 @@
 "use client";
 
 import type { KeyboardEvent } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
+import { Arrow } from "../fq2/fuerzas";
 import { Battery, Lamp, Meter, Wire } from "./circuito";
+import { PilaPetaca } from "./electricidad";
 
 /** Física y Química 3.º ESO · 09 Electricidad · 2. Corriente eléctrica, intensidad y tensión. */
 
@@ -36,7 +38,7 @@ export function checkMeters(amp: Place, volt: Place) {
 /** Circuito: pila a la izquierda, bombilla a la derecha; los aparatos se colocan según `amp` y `volt`. */
 function Circuit({ amp, volt, interactive, onAmp, onVolt, done }: { amp: Place; volt: Place; interactive: boolean; onAmp?: () => void; onVolt?: () => void; done?: boolean }) {
   const ok = amp === "serie" && volt === "paralelo";
-  const lit = volt === "paralelo" && amp === "serie";
+
   const press = (fn?: () => void) =>
     interactive && fn
       ? {
@@ -55,39 +57,53 @@ function Circuit({ amp, volt, interactive, onAmp, onVolt, done }: { amp: Place; 
   const wire = done ? C.tangent : C.ink;
   return (
     <g>
-      <Wire points={[[90, 150], [90, 60], [380, 60], [380, 130]]} color={wire} />
-      <Wire points={[[90, 190], [90, 260], [380, 260], [380, 186]]} color={wire} />
+      <Wire points={[[90, 150], [90, 60], [380, 60], [380, 145]]} color={wire} />
+      <Wire points={[[90, 190], [90, 252], [380, 252], [380, 171]]} color={wire} />
+      {ok && <path d="M90 150V60H380V145M380 171V252H90V190" stroke="#38b69a" strokeLinecap="round"
+        strokeWidth={4} strokeDasharray="3 24" fill="none" pointerEvents="none">
+        <animate attributeName="stroke-dashoffset" from="0" to="-27" dur="1.1s" repeatCount="indefinite" />
+      </path>}
       <Battery x={90} y={170} label="4,5 V" />
-      <Lamp x={380} y={158} glow={lit ? 1 : 0} />
+      <Lamp x={380} y={158} glow={ok ? 1 : 0} />
       {/* Amperímetro: en serie, sobre el cable de arriba; en paralelo, puenteando la bombilla por la derecha. */}
-      <g {...press(onAmp)} aria-label={interactive ? `Amperímetro en ${amp}. Pulsa para cambiarlo de sitio` : undefined}>
+      <g>
         {amp === "serie" ? (
           <Meter x={235} y={60} letter="A" reading={ok ? "0,3 A" : undefined} />
         ) : (
           <>
             <Wire points={[[380, 80], [440, 80], [440, 143]]} color={C.derivative} />
-            <Wire points={[[440, 173], [440, 240], [380, 240]]} color={C.derivative} />
+            <Wire points={[[440, 173], [440, 232], [380, 232]]} color={C.derivative} />
+            <circle cx={380} cy={80} r={3.5} fill={C.derivative} />
+            <circle cx={380} cy={232} r={3.5} fill={C.derivative} />
             <Meter x={440} y={158} letter="A" color={C.derivative} />
           </>
         )}
       </g>
       {/* Voltímetro: en paralelo, entre los extremos de la bombilla; en serie, en el cable de abajo. */}
-      <g {...press(onVolt)} aria-label={interactive ? `Voltímetro en ${volt}. Pulsa para cambiarlo de sitio` : undefined}>
+      <g>
         {volt === "paralelo" ? (
           <>
             <Wire points={[[380, 100], [295, 100], [295, 143]]} color={C.curve} />
-            <Wire points={[[295, 173], [295, 220], [380, 220]]} color={C.curve} />
+            <Wire points={[[295, 173], [295, 214], [380, 214]]} color={C.curve} />
+            <circle cx={380} cy={100} r={3.5} fill={C.curve} />
+            <circle cx={380} cy={214} r={3.5} fill={C.curve} />
             <Meter x={295} y={158} letter="V" color={C.curve} />
             {ok && (
-              <text x={275} y={163} textAnchor="end" fontSize={12} fill={C.curve}>
+              <text x={273} y={163} textAnchor="end" fontSize={12.5} fontWeight={600} fill={C.curve}>
                 4,5 V
               </text>
             )}
           </>
         ) : (
-          <Meter x={235} y={260} letter="V" color={C.derivative} />
+          <Meter x={235} y={252} letter="V" color={C.derivative} />
         )}
       </g>
+      {interactive && <>
+        <circle {...press(onAmp)} aria-label={`Amperímetro en ${amp}. Pulsa para cambiarlo de sitio`}
+          cx={amp==="serie"?235:440} cy={amp==="serie"?60:158} r={23} fill="transparent" pointerEvents="all" />
+        <circle {...press(onVolt)} aria-label={`Voltímetro en ${volt}. Pulsa para cambiarlo de sitio`}
+          cx={volt==="serie"?235:295} cy={volt==="serie"?252:158} r={23} fill="transparent" pointerEvents="all" />
+      </>}
     </g>
   );
 }
@@ -126,12 +142,13 @@ export default function L41Corriente() {
   ];
 
   return (
-    <Notebook lessonId="fq3-41" title="Corriente eléctrica, intensidad y tensión" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-41" title="Corriente eléctrica, intensidad y tensión" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
-        if (page === 0)
+        if (page === 0) {
+          const closed = beat >= 1;
           return (
             <>
-              <PageHeading eyebrow="Explicar · un camino cerrado">Corriente y circuito</PageHeading>
+              <PageHeading eyebrow="Explicar; un camino cerrado">Corriente y circuito</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -143,19 +160,35 @@ export default function L41Corriente() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Circuito con una pila y una bombilla">
-                    <Wire points={[[90, 150], [90, 60], [380, 60], [380, 130]]} />
-                    <Wire points={[[90, 190], [90, 260], [beat >= 1 ? 380 : 230, beat >= 1 ? 260 : 248], ...(beat >= 1 ? ([[380, 186]] as [number, number][]) : [])]} />
-                    <Battery x={90} y={170} label="4,5 V" />
-                    <Lamp x={380} y={158} glow={beat >= 1 ? 1 : 0} label={beat >= 1 ? "circuito cerrado" : "circuito abierto"} />
+                    <g pointerEvents="none">
+                      <PilaPetaca x={42} y={54} w={34} h={46} />
+                    </g>
+                    <Wire points={[[100, 146], [100, 62], [380, 62], [380, 143]]} />
+                    <Wire points={[[100, 186], [100, 246], [210, 246]]} />
+                    <Wire points={[[270, 246], [380, 246], [380, 169]]} />
+                    {/* Interruptor */}
+                    <circle cx={210} cy={246} r={4} fill="#fffef7" stroke={C.ink} strokeWidth={1.6} />
+                    <circle cx={270} cy={246} r={4} fill="#fffef7" stroke={C.ink} strokeWidth={1.6} />
+                    <line x1={214} y1={246} x2={closed ? 266 : 258} y2={closed ? 246 : 224} stroke={closed ? C.tangent : C.derivative} strokeWidth={2.5} strokeLinecap="round" />
+
+                    {closed && <Arrow x1={206} y1={46} x2={278} y2={46} color={C.secant} label="I" labelSide="above" width={2.4} />}
+                    <Battery x={100} y={166} label="4,5 V" />
+                    <Lamp x={380} y={156} glow={closed ? 1 : 0} />
+
+                    <rect x={92} y={274} width={296} height={28} rx={9} fill={closed ? `${C.tangent}16` : "#fffef7"} stroke={closed ? C.tangent : C.derivative} strokeWidth={1.1} />
+                    <text x={240} y={292} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={closed ? C.tangent : C.derivative}>
+                      {closed ? "Interruptor cerrado → la bombilla luce" : "Interruptor abierto → no hay corriente"}
+                    </text>
                   </svg>
                 </div>
               </div>
             </>
           );
+        }
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · amperios y voltios">Intensidad y tensión</PageHeading>
+              <PageHeading eyebrow="Explicar; amperios y voltios">Intensidad y tensión</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -169,18 +202,38 @@ export default function L41Corriente() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Amperímetro y voltímetro">
-                    <Meter x={160} y={150} letter="A" />
-                    <text x={160} y={200} textAnchor="middle" fontSize={13} fill={C.ink}>
-                      amperímetro
+                    {/* Tarjeta amperímetro */}
+                    <rect x={28} y={40} width={198} height={240} rx={12} fill="#fffef7" stroke={C.point} strokeWidth={1.5} />
+                    <text x={127} y={70} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.point}>
+                      Amperímetro
                     </text>
-                    {beat >= 1 && (
-                      <>
-                        <Meter x={320} y={150} letter="V" color={C.curve} />
-                        <text x={320} y={200} textAnchor="middle" fontSize={13} fill={C.ink}>
-                          voltímetro
-                        </text>
-                      </>
-                    )}
+                    <line x1={62} x2={192} y1={132} y2={132} stroke={C.ink} strokeWidth={2} />
+                    <Meter x={127} y={132} letter="A" />
+                    <text x={127} y={184} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink}>
+                      mide I = Q / t (A)
+                    </text>
+                    <rect x={54} y={216} width={146} height={28} rx={9} fill={`${C.point}16`} />
+                    <text x={127} y={234} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.point}>
+                      se conecta en serie
+                    </text>
+
+                    {/* Tarjeta voltímetro */}
+                    <g opacity={beat >= 1 ? 1 : 0.15}>
+                      <rect x={254} y={40} width={198} height={240} rx={12} fill="#fffef7" stroke={C.curve} strokeWidth={1.5} />
+                      <text x={353} y={70} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.curve}>
+                        Voltímetro
+                      </text>
+                      <Wire points={[[288, 152], [418, 152]]} />
+                      <Wire points={[[314, 152], [314, 114], [392, 114], [392, 152]]} color={C.curve} />
+                      <Meter x={353} y={114} letter="V" color={C.curve} />
+                      <text x={353} y={184} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink}>
+                        mide V = E / Q (V)
+                      </text>
+                      <rect x={280} y={216} width={146} height={28} rx={9} fill={`${C.curve}16`} />
+                      <text x={353} y={234} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.curve}>
+                        se conecta en paralelo
+                      </text>
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -188,20 +241,18 @@ export default function L41Corriente() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Conecta los aparatos de medida</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Conecta los aparatos de medida</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Quieres medir la intensidad que pasa por la bombilla y la tensión entre sus extremos. ¿Dónde va cada aparato: en serie o en paralelo con la bombilla?</p>
-                <p className="nb-caption">Pulsa un aparato para cambiarlo de sitio.</p>
+                <p className="nb-caption">Pulsa A o V para cambiar la conexión. Cuando se encienda la bombilla, sigue los puntos verdes para ver el sentido convencional de la corriente.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: colocar el amperímetro y el voltímetro">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: colocar el amperímetro y el voltímetro">
                   <Circuit
                     amp={state.amp}
                     volt={state.volt}
@@ -210,6 +261,10 @@ export default function L41Corriente() {
                     onAmp={() => setState((s) => ({ ...s, amp: flip(s.amp), checked: false }))}
                     onVolt={() => setState((s) => ({ ...s, volt: flip(s.volt), checked: false }))}
                   />
+                  <rect x={44} y={280} width={392} height={28} rx={9} fill="#fffef7" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.2} pointerEvents="none" />
+                  <text x={240} y={298} textAnchor="middle" fontSize={12} fontWeight={600} fill={solved ? C.tangent : C.muted} pointerEvents="none">
+                    {`Amperímetro: ${state.amp} · Voltímetro: ${state.volt} (pulsa A o V)`}
+                  </text>
                 </svg>
               </div>
             </div>

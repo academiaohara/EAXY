@@ -22,6 +22,11 @@ export type LessonStageTheme = "paper" | "board";
 
 export type LessonStageConfig = {
   theme: LessonStageTheme;
+  /**
+   * Colocación por defecto de las diapositivas de la lección que tienen `visual` y no dicen su propio `arrange`.
+   * Precedencia completa en `resolveSlideComposition` (`src/lib/lesson/slide-layout.ts`).
+   */
+  slideArrange?: SlideArrange;
 };
 
 export type StageModuleId =
@@ -2256,24 +2261,63 @@ export type SlideToolId =
   /* industrial-tool-end */;
 
 /**
- * Diapositiva declarativa: título + bloques de texto con forma propia + un elemento
- * visual (animación o figura). Es el formato por defecto para teoría nueva.
+ * Colocación clásica de una diapositiva con `blocks` + `visual`. `split` (por defecto con visual): texto | visual.
+ * `visual-left`: visual | texto. `visual-top`: visual ancho arriba y texto debajo. `text-top`: los bloques de texto
+ * en dos columnas arriba y la visual a todo el ancho debajo (para animaciones anchas). `stack`: todo en una columna.
  */
-export type SlideStep = LessonStepBase &
+export type SlideArrange = "split" | "visual-left" | "visual-top" | "text-top" | "stack";
+
+/** Ancho relativo de una columna dentro de una región `columns`: estrecha, normal o ancha. */
+export type SlideColumnWidth = "narrow" | "equal" | "wide";
+
+/** Una columna de una región `columns`: sus bloques van de arriba abajo. */
+export type SlideColumn = { width?: SlideColumnWidth; blocks: SlideBlock[] };
+
+/**
+ * Región de una diapositiva compuesta. Las regiones se leen en el orden en que se escriben, de arriba abajo.
+ * - `stack`: bloques uno debajo de otro con ancho de lectura cómodo (texto, reglas, ejemplos…).
+ * - `full`: bloques a todo el ancho del escenario (fórmulas largas, dibujos, animaciones, herramientas, mesa).
+ * - `columns`: dos o tres columnas con anchos predefinidos; si no caben, se apilan en el mismo orden.
+ */
+export type SlideRegion =
+  | { kind: "stack"; blocks: SlideBlock[] }
+  | { kind: "full"; blocks: SlideBlock[] }
+  | {
+      kind: "columns";
+      columns: [SlideColumn, SlideColumn] | [SlideColumn, SlideColumn, SlideColumn];
+      /** Alineación vertical de las columnas cuando van lado a lado (por defecto `start`). */
+      align?: "start" | "center";
+    };
+
+type SlideStepFields = LessonStepBase &
   StageStepFields & {
     type: "slide";
-    /** Columna de texto (de arriba abajo). */
-    blocks: SlideBlock[];
-    /** Elemento visual principal; en pantallas anchas va al lado del texto. */
-    visual?: Extract<SlideBlock, { kind: "anim" | "figure" | "tool" | "bench" }>;
-    /**
-     * `split` (por defecto con visual): texto | visual. `visual-top`: visual ancho
-     * arriba y texto debajo en columnas. `text-top`: los bloques de texto en dos
-     * columnas arriba y la visual a todo el ancho debajo (para animaciones anchas).
-     * `stack`: todo en una columna.
-     */
-    arrange?: "split" | "visual-left" | "visual-top" | "text-top" | "stack";
   };
+
+/**
+ * Diapositiva declarativa. Dos formas de escribirla:
+ * - Clásica: `blocks` (columna de texto) + `visual` opcional + `arrange` opcional.
+ * - Compuesta: `regions`, una secuencia ordenada de regiones (`SlideRegion`); `blocks` va vacío y no lleva
+ *   `visual` ni `arrange`. El helper `composedSlide` de `src/lib/lesson/slide-layout.ts` la escribe así.
+ */
+export type SlideStep = SlideStepFields &
+  (
+    | {
+        /** Columna de texto (de arriba abajo). */
+        blocks: SlideBlock[];
+        /** Elemento visual principal; en pantallas anchas va al lado del texto. */
+        visual?: Extract<SlideBlock, { kind: "anim" | "figure" | "tool" | "bench" }>;
+        arrange?: SlideArrange;
+        regions?: undefined;
+      }
+    | {
+        blocks: [];
+        visual?: undefined;
+        arrange?: undefined;
+        /** Regiones de la diapositiva, en orden de lectura. */
+        regions: SlideRegion[];
+      }
+  );
 
 export type StoryboardHighlight = {
   text: string;

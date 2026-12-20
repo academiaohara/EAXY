@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -162,7 +162,7 @@ export default function A11PeriodicosMixtos() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · de mixto a puro">Periódicos mixtos: dos multiplicaciones</PageHeading>
+              <PageHeading eyebrow="Explicar; de mixto a puro">Periódicos mixtos: dos multiplicaciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -234,7 +234,7 @@ export default function A11PeriodicosMixtos() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · nueves y ceros">El atajo para mixtos</PageHeading>
+              <PageHeading eyebrow="Explicar; nueves y ceros">El atajo para mixtos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -316,7 +316,7 @@ export default function A11PeriodicosMixtos() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · racionales frente a no racionales">Racionales: los que admiten fracción</PageHeading>
+              <PageHeading eyebrow="Explicar; racionales frente a no racionales">Racionales: los que admiten fracción</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -486,7 +486,7 @@ export default function A11PeriodicosMixtos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Fracciones generatrices de periódicos mixtos</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Fracciones generatrices de periódicos mixtos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -499,9 +499,7 @@ export default function A11PeriodicosMixtos() {
                   2. Con un cero delante del periodo: <strong>0,08333…</strong>
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

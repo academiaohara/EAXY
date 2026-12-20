@@ -127,7 +127,7 @@ export const DUDAS_E2E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e2e-ecuaciones-parentesis",
     setId: "e2e-ecuaciones",
-    index: 2,
+    index: 4,
     course: "2.º de ESO",
     sections: [
       {
@@ -208,7 +208,7 @@ export const DUDAS_E2E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e2e-ecuaciones-denominadores",
     setId: "e2e-ecuaciones",
-    index: 3,
+    index: 5,
     course: "2.º de ESO",
     sections: [
       {
@@ -274,7 +274,7 @@ export const DUDAS_E2E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e2e-ecuaciones-edad",
     setId: "e2e-ecuaciones",
-    index: 4,
+    index: 9,
     course: "2.º de ESO",
     sections: [
       {
@@ -334,7 +334,7 @@ export const DUDAS_E2E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e2e-ecuaciones-fracciones",
     setId: "e2e-ecuaciones",
-    index: 5,
+    index: 10,
     course: "2.º de ESO",
     sections: [
       {
@@ -405,6 +405,339 @@ export const DUDAS_E2E_ECUACIONES: ExerciseDoubts[] = [
             question: "¿De dónde salen 16/4 y 18/6?",
             steps: [{ say: "Sustituimos x = 17 en cada numerador.", tex: String.raw`17 - 1 = 16 \qquad 17 + 1 = 18` }],
             result: { say: "4 − 3 = 1: se cumple." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-ecuaciones-consecutivos",
+    setId: "e2e-ecuaciones",
+    index: 2,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu2-con-medio",
+            question: "¿Por qué x es el de en medio?",
+            steps: [
+              { say: "Elegimos el del medio para que los otros dos queden simétricos: uno menos y uno más." },
+              { say: "También podemos llamar x al primero: x, x + 1, x + 2." },
+            ],
+            result: { say: "Cualquier elección vale; esta deja la cuenta más corta." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu2-con-ecuacion",
+            question: "¿Cómo paso del enunciado a la ecuación?",
+            steps: [
+              { say: "Traducimos «la suma» por el signo más y «es» por el igual." },
+            ],
+            result: { say: "La ecuación dice lo mismo que el enunciado." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu2-con-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos los tres: 46 + 47 + 48 = 141." },
+            ],
+            result: { say: "Cumplen el enunciado." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-ecuaciones-rebaja",
+    setId: "e2e-ecuaciones",
+    index: 3,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu2-reb-no-sumar",
+            question: "¿Por qué no sumo el 15 % a 68?",
+            steps: [
+              { say: "Calculamos el 15 % sobre el precio de antes, no sobre los 68 €." },
+              { say: "Sumamos 15 % de 68 y nos sale 78,20 €, que no es correcto." },
+            ],
+            result: { say: "La rebaja se calcula sobre el precio que buscamos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu2-reb-085",
+            question: "¿De dónde sale 0,85?",
+            steps: [
+              { say: "Sacamos x factor común: x por (1 − 0,15)." },
+              { say: "Restamos: 1 − 0,15 = 0,85." },
+            ],
+            result: { say: "Pagamos el 85 % del precio inicial." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu2-reb-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos el 15 % de 80: son 12 €." },
+              { say: "Restamos: 80 − 12 = 68." },
+            ],
+            result: { say: "Coincide con lo que hemos pagado." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-ecuaciones-hermanos",
+    setId: "e2e-ecuaciones",
+    index: 6,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu2-her-teresa",
+            question: "¿Por qué x es Teresa y no Antonio?",
+            steps: [
+              { say: "Vemos que el enunciado compara a los otros dos con Teresa." },
+              { say: "Si x es Teresa, escribimos las otras edades directamente." },
+            ],
+            result: { say: "Elegimos x para que lo demás salga sin cuentas." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu2-her-menos7",
+            question: "¿Por qué Antonio es x − 7?",
+            steps: [
+              { say: "Leemos que Teresa tiene 7 más que Antonio: Antonio tiene 7 menos que Teresa." },
+            ],
+            result: { say: "Antonio: x − 7." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu2-her-menos5",
+            question: "¿De dónde sale el −5?",
+            steps: [
+              { say: "Juntamos los números sueltos: −7 + 2 = −5." },
+              { say: "Juntamos las x: x + x + x = 3x." },
+            ],
+            result: { say: "La ecuación queda 3x − 5 = 37." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu2-her-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos: 7 + 14 + 16 = 37." },
+              { say: "Comprobamos las diferencias: 14 − 7 = 7 y 16 − 14 = 2." },
+            ],
+            result: { say: "Cumple todo lo que dice el enunciado." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-ecuaciones-huerta",
+    setId: "e2e-ecuaciones",
+    index: 7,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu2-hue-igual",
+            question: "¿Por qué se iguala a x?",
+            steps: [
+              { say: "Sumamos todas las partes y nos da la huerta entera." },
+              { say: "La huerta entera la hemos llamado x." },
+            ],
+            result: { say: "Las partes suman el todo." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu2-hue-por6",
+            question: "¿Por qué 150 se convierte en 900?",
+            steps: [
+              { say: "Multiplicamos todos los términos por 6, también los que no tienen denominador." },
+              { say: "Calculamos 150 · 6 = 900 y x · 6 = 6x." },
+            ],
+            result: { say: "Al quitar denominadores, todo se multiplica por el mismo número." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu2-hue-sexto",
+            question: "¿Hay otra forma de verlo?",
+            steps: [
+              { say: "Sumamos las fracciones: 1/2 + 1/3 = 5/6 de la huerta." },
+              { say: "Nos queda 1/6 para patatas: 150 m²." },
+              { say: "Multiplicamos por 6: 900 m²." },
+            ],
+            result: { say: "Sale igual: un sexto son 150 m²." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-ecuaciones-ciclistas",
+    setId: "e2e-ecuaciones",
+    index: 8,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu2-cic-mismo",
+            question: "¿Por qué los dos con la misma x?",
+            steps: [
+              { say: "Vemos que salen a la vez y se encuentran a la vez: los dos pedalean el mismo tiempo." },
+            ],
+            result: { say: "El tiempo es común; las distancias, no." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu2-cic-suma",
+            question: "¿Por qué se suman las distancias?",
+            steps: [
+              { say: "Dibujamos el camino: uno avanza desde A y el otro desde B." },
+              { say: "Al encontrarse, vemos que entre los dos han cubierto todo el camino." },
+            ],
+            result: { say: "Distancia de uno + distancia del otro = 50 km." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu2-cic-40",
+            question: "¿Qué significa el 40?",
+            steps: [
+              { say: "Sumamos las velocidades: cada hora se acercan 24 + 16 = 40 km." },
+            ],
+            result: { say: "Es la velocidad a la que se acercan uno al otro." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu2-cic-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos lo que hace cada uno en 1,25 h: 24 · 1,25 = 30 km y 16 · 1,25 = 20 km." },
+              { say: "Sumamos: 30 + 20 = 50 km." },
+            ],
+            result: { say: "Se encuentran a 30 km de A." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-ecuaciones-motorista",
+    setId: "e2e-ecuaciones",
+    index: 11,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu2-mot-ventaja",
+            question: "¿Por qué calculamos la ventaja?",
+            steps: [
+              { say: "Medimos el tiempo desde que sale el motorista." },
+              { say: "Tenemos en cuenta que el ciclista ya lleva hora y media pedaleando." },
+            ],
+            result: { say: "El ciclista empieza con 30 km de ventaja." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu2-mot-ecuacion",
+            question: "¿Por qué 30 + 20x?",
+            steps: [
+              { say: "Sumamos lo que el ciclista ya llevaba y lo que hace mientras el motorista lo persigue." },
+              { say: "Para el motorista, que sale del pueblo, escribimos 50x." },
+            ],
+            result: { say: "Se alcanzan cuando los dos están a la misma distancia del pueblo." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu2-mot-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos dónde está el motorista tras 1 hora: a 50 km." },
+              { say: "Calculamos el ciclista: 2,5 horas a 20 km/h, también 50 km." },
+            ],
+            result: { say: "Los dos están a 50 km: lo ha alcanzado." },
+          },
+          {
+            id: "ecu2-mot-diferencia",
+            question: "¿Hay un truco más rápido?",
+            steps: [
+              { say: "Restamos velocidades: cada hora el motorista le recorta 50 − 20 = 30 km." },
+              { say: "Dividimos la ventaja entre lo que recorta: 30 : 30 = 1 hora." },
+            ],
+            result: { say: "Es la misma cuenta que la ecuación." },
           },
         ],
       },

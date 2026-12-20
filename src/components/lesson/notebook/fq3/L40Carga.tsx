@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,9 @@ import { Feedback } from "../derivadas-1bach/shared";
 import { plainRelation } from "../format";
 import { num } from "../fq2/movimiento";
 import { Arrow } from "../fq2/fuerzas";
+import { hsub } from "../svg-sub";
+import { Atomo } from "./instrumentos";
+import { GloboHelio } from "./materiales";
 
 /** Física y Química 3.º ESO · 09 Electricidad · 1. Carga eléctrica y electrización. */
 
@@ -38,16 +41,18 @@ function Charge({ x, y, sign, r = 18 }: { x: number; y: number; sign: "+" | "−
   const color = sign === "+" ? C.derivative : C.curve;
   return (
     <g>
-      <circle cx={x} cy={y} r={r} fill={`${color}44`} stroke={color} strokeWidth={2} />
-      <text x={x} y={y + 6} textAnchor="middle" fontSize={18} fill={color}>
+      <circle cx={x} cy={y} r={r} fill="#fffef7" />
+      <circle cx={x} cy={y} r={r} fill={`${color}36`} stroke={color} strokeWidth={2} />
+      <circle cx={x - r * 0.3} cy={y - r * 0.32} r={Math.max(2.2, r * 0.18)} fill="#fffef7" fillOpacity={0.8} />
+      <text x={x} y={y + 6} textAnchor="middle" fontSize={18} fontWeight={700} fill={color}>
         {sign}
       </text>
     </g>
   );
 }
 
-const X0 = 90;
-const PXM = 100;
+const X0 = 120;
+const PXM = 84;
 
 export default function L40Carga() {
   const [state, setState] = useNotebookState("fq3-40", INITIAL, validate);
@@ -55,7 +60,8 @@ export default function L40Carga() {
   const solved = result?.ok === true;
   const r = state.r2 / 2;
   const f = coulombAt(r);
-  const len = Math.min(80, f * 8);
+  const unit = f > F1 ? 2.8 : 10;
+  const len = f * unit;
   const x2 = X0 + r * PXM;
 
   const pages: NotebookPage[] = [
@@ -86,12 +92,12 @@ export default function L40Carga() {
   ];
 
   return (
-    <Notebook lessonId="fq3-40" title="Carga eléctrica y electrización" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-40" title="Carga eléctrica y electrización" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · protones y electrones">La carga eléctrica</PageHeading>
+              <PageHeading eyebrow="Explicar; protones y electrones">La carga eléctrica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -104,18 +110,30 @@ export default function L40Carga() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cargas que se repelen y cargas que se atraen">
-                    <Charge x={160} y={100} sign="+" />
-                    <Charge x={320} y={100} sign="+" />
-                    <Arrow x1={140} y1={100} x2={80} y2={100} color={C.derivative} />
-                    <Arrow x1={340} y1={100} x2={400} y2={100} color={C.derivative} />
-                    {beat >= 1 && (
-                      <>
-                        <Charge x={160} y={220} sign="+" />
-                        <Charge x={320} y={220} sign="−" />
-                        <Arrow x1={180} y1={220} x2={240} y2={220} color={C.tangent} />
-                        <Arrow x1={300} y1={220} x2={250} y2={220} color={C.tangent} />
-                      </>
-                    )}
+                    {/* Tarjeta 1: Repulsión */}
+                    <rect x={28} y={22} width={424} height={124} rx={12} fill="#fffef7" stroke={C.derivative} strokeWidth={1.3} />
+                    <g pointerEvents="none">
+                      <Atomo x={60} y={54} w={36} h={36} />
+                    </g>
+                    <text x={240} y={48} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.derivative}>
+                      Mismo signo → se repelen
+                    </text>
+                    <Charge x={176} y={96} sign="+" />
+                    <Charge x={304} y={96} sign="+" />
+                    <Arrow x1={154} y1={96} x2={88} y2={96} color={C.derivative} />
+                    <Arrow x1={326} y1={96} x2={392} y2={96} color={C.derivative} />
+
+                    {/* Tarjeta 2: Atracción */}
+                    <g opacity={beat >= 1 ? 1 : 0.15}>
+                      <rect x={28} y={166} width={424} height={124} rx={12} fill="#fffef7" stroke={C.tangent} strokeWidth={1.3} />
+                      <text x={240} y={194} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.tangent}>
+                        Signo contrario → se atraen
+                      </text>
+                      <Charge x={146} y={240} sign="+" />
+                      <Charge x={334} y={240} sign="−" />
+                      <Arrow x1={168} y1={240} x2={230} y2={240} color={C.tangent} />
+                      <Arrow x1={312} y1={240} x2={250} y2={240} color={C.tangent} />
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -124,7 +142,7 @@ export default function L40Carga() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · pasar electrones">Electrizar un cuerpo</PageHeading>
+              <PageHeading eyebrow="Explicar; pasar electrones">Electrizar un cuerpo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -140,29 +158,49 @@ export default function L40Carga() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Globo frotado que queda con carga negativa">
-                    <ellipse cx={160} cy={140} rx={50} ry={62} fill={`${C.curve}33`} stroke={C.curve} strokeWidth={2} />
-                    <path d="M160,202 q-6,20 4,40" fill="none" stroke={C.ink} />
-                    {beat >= 0 &&
-                      [
-                        [140, 120],
-                        [170, 110],
-                        [150, 160],
-                        [180, 150],
-                      ].map(([x, y], i) => (
-                        <text key={i} x={x} y={y} fontSize={16} fill={C.curve}>
-                          −
-                        </text>
-                      ))}
+                    <g pointerEvents="none">
+                      <GloboHelio x={46} y={48} w={32} h={42} />
+                    </g>
+                    <ellipse cx={154} cy={136} rx={50} ry={62} fill={`${C.curve}2e`} stroke={C.curve} strokeWidth={2} />
+                    <path d="M154,198 q-6,20 4,38" fill="none" stroke={C.ink} strokeWidth={1.4} />
+                    {[
+                      [134, 118],
+                      [168, 108],
+                      [144, 158],
+                      [174, 148],
+                    ].map(([x, y], i) => (
+                      <text key={i} x={x} y={y} fontSize={17} fontWeight={700} fill={C.curve}>
+                        −
+                      </text>
+                    ))}
+                    <text x={154} y={256} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.curve}>
+                      frotamiento (−)
+                    </text>
+
                     {beat >= 1 && (
                       <g>
-                        <rect x={300} y={60} width={24} height={200} fill={`${C.muted}33`} stroke={C.ink} />
-                        {[90, 130, 170].map((y) => (
-                          <text key={y} x={306} y={y} fontSize={16} fill={C.derivative}>
-                            +
-                          </text>
+                        <rect x={306} y={54} width={44} height={192} rx={6} fill={`${C.muted}26`} stroke={C.ink} strokeWidth={1.4} />
+                        {[86, 128, 170, 212].map((y) => (
+                          <g key={y}>
+                            <text x={315} y={y} fontSize={16} fontWeight={700} fill={C.derivative}>
+                              +
+                            </text>
+                            <text x={335} y={y} fontSize={16} fontWeight={700} fill={C.curve}>
+                              −
+                            </text>
+                          </g>
                         ))}
-                        <Arrow x1={215} y1={140} x2={292} y2={140} color={C.tangent} label="se atraen" />
+                        <Arrow x1={212} y1={136} x2={296} y2={136} color={C.tangent} label="inducción: se atraen" labelSide="above" />
                       </g>
+                    )}
+
+                    {beat >= 2 && (
+                      <>
+                        <rect x={44} y={272} width={392} height={30} rx={9} fill="#fffef7" stroke={C.ink} strokeWidth={1.1} />
+                        <text x={240} y={291} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.ink}>
+                          {hsub("Ley de Coulomb: ×2 distancia ⇒ ÷4 fuerza (F ∝ 1/r²)")}
+                        </text>
+                      </>
                     )}
                   </svg>
                 </div>
@@ -171,39 +209,56 @@ export default function L40Carga() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Separa las cargas</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Separa las cargas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Dos cargas positivas se repelen con una fuerza de 8 N cuando están a 1 m. ¿A qué distancia hay que ponerlas para que se repelan con 2 N?</p>
-                <p className="nb-caption">Arrastra la segunda carga por la regla. Las flechas crecen con la fuerza.</p>
+                <p className="nb-caption">Arrastra la carga con el aro violeta. Compara las flechas de repulsión con la referencia de 8 N, dibujada a la misma escala.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: distancia para que la fuerza entre cargas sea 2 newtons">
-                  <line x1={X0} x2={X0 + 3 * PXM} y1={230} y2={230} stroke={C.ink} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: distancia para que la fuerza entre cargas sea 2 newtons">
+                  <rect x={76} y={16} width={328} height={50} rx={11} fill="#fffef7" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.3} />
+                  <text x={240} y={38} textAnchor="middle" fontSize={15} fontWeight={700} fill={solved ? C.tangent : C.ink}>
+                    {`F ${plainRelation(f, 2)} N · distancia r = ${num(r)} m`}
+                  </text>
+                  <text x={240} y={56} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.tangent}>
+                    meta: F = 2 N
+                  </text>
+
+                  {/* Cota de distancia entre cargas */}
+                  <line x1={X0} x2={x2} y1={108} y2={108} stroke={C.muted} strokeWidth={1.3} strokeDasharray="4 3" />
+                  <line x1={X0} x2={X0} y1={103} y2={113} stroke={C.muted} strokeWidth={1.3} />
+                  <line x1={x2} x2={x2} y1={103} y2={113} stroke={C.muted} strokeWidth={1.3} />
+                  <text x={(X0 + x2) / 2} y={100} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.muted}>
+                    {`r = ${num(r)} m`}
+                  </text>
+
+                  <rect x={110} y={273} width={260} height={38} rx={10} fill="#eef5fb" />
+                  <text x={130} y={297} fill={C.ink} fontSize={14}>Referencia · 8 N</text>
+                  <Arrow x1={256} y1={292} x2={256+F1*unit} y2={292} color={C.muted} />
+                  {/* Regla graduada */}
+                  <line x1={X0} x2={X0 + 3 * PXM} y1={232} y2={232} stroke={C.ink} strokeWidth={1.6} />
                   {[0, 0.5, 1, 1.5, 2, 2.5, 3].map((m) => (
                     <g key={m}>
-                      <line x1={X0 + m * PXM} x2={X0 + m * PXM} y1={224} y2={236} stroke={C.ink} />
-                      <text x={X0 + m * PXM} y={254} textAnchor="middle" fontSize={11} fill={C.muted}>
+                      <line x1={X0 + m * PXM} x2={X0 + m * PXM} y1={226} y2={238} stroke={C.ink} strokeWidth={1.2} />
+                      <text x={X0 + m * PXM} y={256} textAnchor="middle" fontSize={11} fill={C.muted}>
                         {`${num(m)} m`}
                       </text>
                     </g>
                   ))}
+
                   <Charge x={X0} y={150} sign="+" />
-                  <Charge x={x2} y={150} sign="+" />
+
                   <Arrow x1={X0 - 20} y1={150} x2={X0 - 20 - len} y2={150} color={solved ? C.tangent : C.derivative} />
                   <Arrow x1={x2 + 20} y1={150} x2={x2 + 20 + len} y2={150} color={solved ? C.tangent : C.derivative} />
-                  <text x={240} y={70} textAnchor="middle" fontSize={15} fill={solved ? C.tangent : C.ink}>
-                    {`F ${plainRelation(f, 2)} N`}
-                  </text>
+
                   <DraggablePoint
                     x={x2}
-                    y={200}
+                    y={150}
                     label={`Segunda carga a ${num(r)} m`}
                     color={C.point}
                     step={PXM / 2}
@@ -212,6 +267,11 @@ export default function L40Carga() {
                       setState((s) => (s.r2 === r2 ? s : { r2, checked: false }));
                     }}
                   />
+                  <g pointerEvents="none">
+                    <path d={`M${x2} 176V226`} stroke={C.point} strokeDasharray="4 4" />
+                    <circle cx={x2} cy={150} r={20} fill="white" stroke={C.point} strokeWidth={2} />
+                    <Charge x={x2} y={150} sign="+" />
+                  </g>
                 </svg>
               </div>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -66,7 +66,7 @@ export default function V60Distancia() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · ángulo", "Explicar · distancia", "Explicar · fórmula"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
+              <PageHeading eyebrow={["Explicar; ángulo", "Explicar; distancia", "Explicar; fórmula"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 && (
@@ -145,16 +145,14 @@ export default function V60Distancia() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El punto más cercano</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El punto más cercano</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Desliza <strong>H</strong> por la recta x + y = 1 hasta el punto <strong>más cercano</strong> a P(3, 2).
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -363,7 +363,7 @@ export default function E44TeoremaTales() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · triángulos rectángulos semejantes">
+              <PageHeading eyebrow="Explicar; triángulos rectángulos semejantes">
                 Triángulos en posición de Tales
               </PageHeading>
               <div className="nb-columns">
@@ -392,7 +392,7 @@ export default function E44TeoremaTales() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · rayos paralelos">
+              <PageHeading eyebrow="Explicar; rayos paralelos">
                 Altura de un árbol con su sombra
               </PageHeading>
               <div className="nb-columns">
@@ -419,7 +419,7 @@ export default function E44TeoremaTales() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · regla vertical">
+              <PageHeading eyebrow="Ejemplo desarrollado; regla vertical">
                 Medir sin sombra: la regla visual
               </PageHeading>
               <div className="nb-columns">
@@ -462,7 +462,7 @@ export default function E44TeoremaTales() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               La altura del árbol
             </PageHeading>
             <div className="nb-columns">
@@ -475,9 +475,7 @@ export default function E44TeoremaTales() {
                   Calcula h y lee la altura en la regla de la derecha. Cada paso mueve la copa 0,5 m.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

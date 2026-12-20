@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const CALCULADORA_SRC = "/lesson/notebook/ecuaciones-3eso/calculadora.png";
 
 function CalculadoraFallback({ x, y }: { x: number; y: number }) {
@@ -154,7 +155,7 @@ export default function T25EcuacionesSoluciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos tipos de igualdad">Identidad o ecuación</PageHeading>
+              <PageHeading eyebrow="Explicar; dos tipos de igualdad">Identidad o ecuación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -232,7 +233,7 @@ export default function T25EcuacionesSoluciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sustituir en los dos miembros">Solución de una ecuación</PageHeading>
+              <PageHeading eyebrow="Explicar; sustituir en los dos miembros">Solución de una ecuación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -256,7 +257,7 @@ export default function T25EcuacionesSoluciones() {
                       1.º miembro (x = 2)
                     </text>
                     <text x={126} y={96} textAnchor="middle" fontSize={17} fontWeight={700} fill={INK.red}>
-                      2 · 2² − 10 = −2
+                      {hsub("2 · 2² − 10 = −2")}
                     </text>
 
                     <text x={240} y={90} textAnchor="middle" fontSize={24} fontWeight={700} fill={INK.red}>
@@ -275,7 +276,7 @@ export default function T25EcuacionesSoluciones() {
                       <g>
                         <rect x={36} y={176} width={180} height={82} rx={8} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={126} y={200} textAnchor="middle" fontSize={13} fill={C.muted}>
-                          x² − 5x + 6 en x = 2
+                          {hsub("x² − 5x + 6 en x = 2")}
                         </text>
                         <text x={126} y={230} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.tangent}>
                           4 − 10 + 6 = 0
@@ -310,7 +311,7 @@ export default function T25EcuacionesSoluciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · acotar y afinar">Resolver por tanteo</PageHeading>
+              <PageHeading eyebrow="Explicar; acotar y afinar">Resolver por tanteo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -337,11 +338,11 @@ export default function T25EcuacionesSoluciones() {
                     <line x1={68} y1={92} x2={368} y2={92} stroke={C.ink} strokeWidth={2} />
                     <circle cx={100} cy={92} r={5} fill={C.curve} />
                     <text x={100} y={76} textAnchor="middle" fontSize={13} fill={C.curve}>
-                      3⁶ = 729
+                      {hsub("3⁶ = 729")}
                     </text>
                     <circle cx={340} cy={92} r={5} fill={C.curve} />
                     <text x={340} y={76} textAnchor="middle" fontSize={13} fill={C.curve}>
-                      4⁶ = 4 096
+                      {hsub("4⁶ = 4 096")}
                     </text>
                     <rect x={148} y={84} width={48} height={16} rx={4} fill={`${C.point}33`} stroke={C.point} strokeWidth={1.6} />
 
@@ -355,11 +356,11 @@ export default function T25EcuacionesSoluciones() {
                         <line x1={76} y1={192} x2={404} y2={192} stroke={C.ink} strokeWidth={2} />
                         <circle cx={116} cy={192} r={5} fill={C.point} />
                         <text x={116} y={176} textAnchor="middle" fontSize={13} fill={C.point}>
-                          3,2⁶ ≈ 1 073,7
+                          {hsub("3,2⁶ ≈ 1 073,7")}
                         </text>
                         <circle cx={364} cy={192} r={5} fill={C.point} />
                         <text x={364} y={176} textAnchor="middle" fontSize={13} fill={C.point}>
-                          3,3⁶ ≈ 1 291,5
+                          {hsub("3,3⁶ ≈ 1 291,5")}
                         </text>
                       </g>
                     )}
@@ -368,7 +369,7 @@ export default function T25EcuacionesSoluciones() {
                       <g>
                         <circle cx={260} cy={192} r={6.5} fill={C.tangent} />
                         <text x={260} y={232} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.tangent}>
-                          x ≈ 3,26 → 3,26⁶ ≈ 1 200
+                          {hsub("x ≈ 3,26 → 3,26⁶ ≈ 1 200")}
                         </text>
                       </g>
                     )}
@@ -386,7 +387,7 @@ export default function T25EcuacionesSoluciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Soluciones de x² − 5x + 6 = 0</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Soluciones de x² − 5x + 6 = 0</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -397,9 +398,7 @@ export default function T25EcuacionesSoluciones() {
                   A en x = {es(state.x1)} → valor {es(y1)} · B en x = {es(state.x2)} → valor {es(y2)}.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

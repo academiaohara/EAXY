@@ -15,7 +15,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("2.º ESO · 11 Funciones", () => {
+describe("2.º ESO; 11 Funciones", () => {
   it("las seis lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("concepto-funcion-2eso")).toBe("n2e-60");
     expect(notebookTopicForLesson("crecimiento-extremos-2eso")).toBe("n2e-61");

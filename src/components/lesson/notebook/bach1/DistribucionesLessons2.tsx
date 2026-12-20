@@ -61,7 +61,7 @@ export function N136Densidad() {
       check={(s) => checkDensidad(s.h)}
       theory={[
         {
-          eyebrow: "Explicar · continua",
+          eyebrow: "Explicar; continua",
           title: "Cuando los valores forman un continuo",
           say: "La estatura o un tiempo de espera pueden tomar cualquier valor de un intervalo. Se describen con una función de densidad: la probabilidad es un área.",
           doubt: ["¿Qué condiciones cumple?", "f(x) ≥ 0 y el área total bajo la curva vale 1."],
@@ -73,7 +73,7 @@ export function N136Densidad() {
           ),
         },
         {
-          eyebrow: "Explicar · uniforme",
+          eyebrow: "Explicar; uniforme",
           title: "El autobús que no llega",
           say: "Si la espera es igual de probable en todo [0, 10], la densidad es constante: 0,1. Una probabilidad es el área de un rectángulo.",
           doubt: ["¿Por qué 0,1?", "Base 10 por altura h tiene que dar 1."],
@@ -93,7 +93,7 @@ export function N136Densidad() {
           ),
         },
         {
-          eyebrow: "Explicar · un punto",
+          eyebrow: "Explicar; un punto",
           title: "Un punto no tiene área",
           say: "En una variable continua, P(X = a) = 0: un segmento no tiene área. Por eso da igual poner ≤ o <.",
           doubt: ["¿Entonces no puede pasar?", "Puede pasar; su probabilidad es 0 porque hay infinitos valores posibles."],
@@ -134,7 +134,7 @@ export function N136Densidad() {
                 <T key={t} x={UX136(t)} y={268} size={11} color={C.muted}>{t}</T>
               ))}
               <rect x={UX136(0)} y={UY136(s.h / 20)} width={UX136(4) - UX136(0)} height={250 - UY136(s.h / 20)} fill={`${ink}33`} stroke={ink} strokeWidth={2} />
-              <T x={240} y={30} bold color={ink}>{`h = ${es(s.h / 20)} · área = 4 · ${es(s.h / 20)} = ${es((4 * s.h) / 20)}`}</T>
+              <T x={240} y={30} bold color={ink}>{`h = ${es(s.h / 20)}; área = 4 · ${es(s.h / 20)} = ${es((4 * s.h) / 20)}`}</T>
             </g>
             <DraggablePoint x={UX136(2)} y={UY136(s.h / 20)} label="Altura de la densidad" color={ink} step={20} onMove={(_, my) => set((q) => ({ ...q, h: clamp((250 - my) / 20, q.h, 1, 10) }))} />
           </Svg>
@@ -159,7 +159,7 @@ export function N137Normal() {
       check={(s) => checkCampana(s.mu, s.s2)}
       theory={[
         {
-          eyebrow: "Explicar · campana",
+          eyebrow: "Explicar; campana",
           title: "La campana de Gauss",
           say: "X ~ N(μ, σ) tiene densidad en forma de campana: simétrica respecto de μ, con los puntos de inflexión en μ ± σ.",
           doubt: ["¿Media, mediana y moda?", "Coinciden las tres en μ."],
@@ -179,7 +179,7 @@ export function N137Normal() {
           ),
         },
         {
-          eyebrow: "Explicar · parámetros",
+          eyebrow: "Explicar; parámetros",
           title: "Efecto de μ y σ",
           say: "μ desplaza la campana; σ la ensancha. Como el área es siempre 1, una campana más ancha es también más baja.",
           doubt: ["¿Y si σ es pequeña?", "Los valores se concentran cerca de μ: campana estrecha y alta."],
@@ -193,7 +193,7 @@ export function N137Normal() {
           ),
         },
         {
-          eyebrow: "Explicar · 68-95-99,7",
+          eyebrow: "Explicar; 68-95-99,7",
           title: "La regla 68-95-99,7",
           say: "En cualquier normal, a una σ de la media está el 68 % de los valores; a dos, el 95 %; a tres, el 99,7 %.",
           doubt: ["¿Y P(X < μ)?", "0,5: la campana es simétrica."],
@@ -250,7 +250,7 @@ export function N138Tabla() {
       check={(s) => checkCola(s.z)}
       theory={[
         {
-          eyebrow: "Explicar · tabla",
+          eyebrow: "Explicar; tabla",
           title: "N(0, 1): la normal tabulada",
           say: "El área bajo la campana no tiene fórmula sencilla. Se tabula una sola normal, la estándar Z ~ N(0, 1): la tabla da Φ(z) = P(Z ≤ z).",
           doubt: ["¿Cómo se lee?", "Fila con las unidades y décimas de z, columna con las centésimas."],
@@ -267,7 +267,7 @@ export function N138Tabla() {
           ),
         },
         {
-          eyebrow: "Explicar · colas",
+          eyebrow: "Explicar; colas",
           title: "Cola derecha y valores negativos",
           say: "P(Z > z) = 1 − Φ(z). Por simetría, P(Z < −z) = P(Z > z): la tabla solo trae valores positivos.",
           doubt: ["¿P(Z < −1,24)?", "1 − Φ(1,24) = 1 − 0,8925 = 0,1075."],
@@ -280,7 +280,7 @@ export function N138Tabla() {
           ),
         },
         {
-          eyebrow: "Explicar · intervalos",
+          eyebrow: "Explicar; intervalos",
           title: "Entre dos valores",
           say: "P(a < Z < b) = Φ(b) − Φ(a): el área hasta b menos el área hasta a.",
           doubt: ["¿Y un intervalo simétrico?", "P(−k < Z < k) = 2Φ(k) − 1."],
@@ -306,7 +306,7 @@ export function N138Tabla() {
             <Normal mu={0} s={1} xmin={-3.5} xmax={3.5} k={420} lo={s.z / 10} color={ink} ticks={[-3, -2, -1, 0, 1, 2, 3]}>
               {(sc) => (
                 <>
-                  <T x={240} y={34} bold color={ink}>{`z = ${es(s.z / 10)} · P(Z > z) ≈ ${es(1 - Phi(s.z / 10), 4)}`}</T>
+                  <T x={240} y={34} bold color={ink}>{`z = ${es(s.z / 10)}; P(Z > z) ≈ ${es(1 - Phi(s.z / 10), 4)}`}</T>
                   <DraggablePoint x={sc.x(s.z / 10)} y={BASE} label="Valor de z" color={ink} step={(sc.x(1) - sc.x(0)) / 10} onMove={(mx) => set((q) => ({ ...q, z: clamp(Math.round(sc.unx(mx) * 10), q.z, -30, 30) }))} />
                 </>
               )}
@@ -330,7 +330,7 @@ export function N139Tipificacion() {
       check={(s) => checkTipifica(s.x)}
       theory={[
         {
-          eyebrow: "Explicar · tipificar",
+          eyebrow: "Explicar; tipificar",
           title: "De N(μ, σ) a N(0, 1)",
           say: "Z = (X − μ)/σ traslada y reescala la campana sin cambiar las áreas. Así cualquier normal se calcula con la tabla de la N(0, 1).",
           doubt: ["¿Qué mide z?", "Cuántas desviaciones típicas está x por encima o por debajo de la media."],
@@ -349,7 +349,7 @@ export function N139Tipificacion() {
           ),
         },
         {
-          eyebrow: "Explicar · calcular",
+          eyebrow: "Explicar; calcular",
           title: "Una probabilidad en cualquier normal",
           say: "Se tipifica cada extremo y se usa la tabla. Más de 190 cm en N(180, 15) es la cola de z = 0,67.",
           doubt: ["¿Y un intervalo?", "Se tipifican los dos extremos: P(5 < X < 6) en N(5,7; 1,1) es P(−0,64 < Z < 0,27)."],
@@ -361,7 +361,7 @@ export function N139Tipificacion() {
           ),
         },
         {
-          eyebrow: "Explicar · problema inverso",
+          eyebrow: "Explicar; problema inverso",
           title: "De la probabilidad al valor",
           say: "Si se conoce la probabilidad, se busca z en el interior de la tabla y se deshace la tipificación: x = μ + z σ.",
           doubt: ["¿Y si no está exacta?", "Se toma la más cercana, o se interpola."],
@@ -387,7 +387,7 @@ export function N139Tipificacion() {
             <Normal mu={100} s={10} xmin={70} xmax={130} k={4200} lo={s.x} color={ink} ticks={[70, 80, 90, 100, 110, 120, 130]}>
               {(sc) => (
                 <>
-                  <T x={240} y={34} bold color={ink}>{`x = ${s.x} · z = ${es((s.x - 100) / 10)} · por encima ≈ ${es((1 - Phi((s.x - 100) / 10)) * 100, 2)} %`}</T>
+                  <T x={240} y={34} bold color={ink}>{`x = ${s.x}; z = ${es((s.x - 100) / 10)}; por encima ≈ ${es((1 - Phi((s.x - 100) / 10)) * 100, 2)} %`}</T>
                   <DraggablePoint x={sc.x(s.x)} y={BASE} label="Nota de corte" color={ink} step={sc.x(1) - sc.x(0)} onMove={(mx) => set((q) => ({ ...q, x: clamp(Math.round(sc.unx(mx)), q.x, 70, 130) }))} />
                 </>
               )}
@@ -423,7 +423,7 @@ export function N140Aproximacion() {
       check={(s) => checkAproxima(s.mu, s.s2)}
       theory={[
         {
-          eyebrow: "Explicar · campana",
+          eyebrow: "Explicar; campana",
           title: "De las barras a la campana",
           say: "Si n es grande, el histograma de una B(n, p) tiene forma de campana. Se aproxima por la normal con su misma media y desviación.",
           doubt: ["¿Cuándo es fiable?", "Cuando npq ≥ 9."],
@@ -437,7 +437,7 @@ export function N140Aproximacion() {
           ),
         },
         {
-          eyebrow: "Explicar · continuidad",
+          eyebrow: "Explicar; continuidad",
           title: "Corrección de continuidad",
           say: "Cada valor entero de la binomial es una barra de anchura 1: en la normal se amplía 0,5 por cada lado.",
           doubt: ["¿P(X ≤ 49)?", "Se aproxima por P(X' < 49,5)."],
@@ -451,7 +451,7 @@ export function N140Aproximacion() {
           ),
         },
         {
-          eyebrow: "Explicar · overbooking",
+          eyebrow: "Explicar; overbooking",
           title: "Un ejemplo: overbooking",
           say: "Se venden 270 billetes para 260 plazas y el 5 % no se presenta. Los que llegan siguen B(270; 0,95) ≈ N(256,5; 3,58).",
           doubt: ["¿Qué probabilidad hay de que sobren pasajeros?", "P(X > 260,5) = P(Z > 1,12) ≈ 0,13."],
@@ -508,7 +508,7 @@ export function N141Confianza() {
       check={(s) => checkCritico(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · intervalo",
+          eyebrow: "Explicar; intervalo",
           title: "Un intervalo con probabilidad dada",
           say: "Ahora se hace al revés: se fija la probabilidad y se busca el intervalo simétrico respecto de la media que la contiene.",
           doubt: ["¿Qué es el valor crítico?", "El z que deja la probabilidad pedida en el centro: 1,645 (90 %), 1,96 (95 %), 2,58 (99 %)."],
@@ -521,7 +521,7 @@ export function N141Confianza() {
           ),
         },
         {
-          eyebrow: "Explicar · proporción",
+          eyebrow: "Explicar; proporción",
           title: "Estimar una proporción",
           say: "Con una muestra de tamaño n y proporción p̂, el intervalo de confianza es p̂ ± z·√(p̂(1 − p̂)/n). El sumando es el error máximo.",
           doubt: ["¿Cómo se reduce el error?", "Aumentando n, o aceptando menos confianza."],
@@ -541,7 +541,7 @@ export function N141Confianza() {
           ),
         },
         {
-          eyebrow: "Explicar · confianza",
+          eyebrow: "Explicar; confianza",
           title: "Confianza, tamaño y error",
           say: "Un 95 % de confianza significa que, si se repitiera el muestreo muchas veces, unos 95 de cada 100 intervalos contendrían el valor real.",
           doubt: ["¿Por qué no pedir el 100 %?", "El intervalo tendría que ser todo: no diría nada."],
@@ -576,7 +576,7 @@ export function N141Confianza() {
               <Normal mu={0} s={1} xmin={-3.5} xmax={3.5} k={420} lo={-z} hi={z} color={ink} ticks={[-3, -2, -1, 0, 1, 2, 3]}>
                 {(sc) => (
                   <>
-                    <T x={240} y={34} bold color={ink}>{`z = ${es(z)} · centro ≈ ${es((2 * Phi(z) - 1) * 100, 2)} %`}</T>
+                    <T x={240} y={34} bold color={ink}>{`z = ${es(z)}; centro ≈ ${es((2 * Phi(z) - 1) * 100, 2)} %`}</T>
                     <DraggablePoint x={sc.x(z)} y={BASE} label="Valor crítico z" color={ink} step={(sc.x(1) - sc.x(0)) * 0.02} onMove={(mx) => set((q) => ({ ...q, k: clamp(Math.round(sc.unx(mx) / 0.02), q.k, 10, 150) }))} />
                   </>
                 )}
@@ -605,7 +605,7 @@ export function N142Muestreo() {
       check={(s) => checkSistematico(s.k, s.start)}
       theory={[
         {
-          eyebrow: "Explicar · estimar",
+          eyebrow: "Explicar; estimar",
           title: "De la muestra a la población",
           say: "Casi nunca se estudia la población entera. Se toma una muestra y con ella se estima el parámetro desconocido.",
           doubt: ["¿Qué falta en una estimación puntual?", "Cuánto se puede equivocar: por eso se acompaña de un intervalo de confianza."],
@@ -621,7 +621,7 @@ export function N142Muestreo() {
           ),
         },
         {
-          eyebrow: "Explicar · técnicas",
+          eyebrow: "Explicar; técnicas",
           title: "Técnicas de muestreo",
           say: "Aleatorio simple: todos con la misma probabilidad. Estratificado: se sortea dentro de cada grupo, en proporción a su tamaño. Sistemático: un arranque al azar y después uno de cada k.",
           doubt: ["¿Y una encuesta en internet?", "Solo contesta quien quiere: la muestra está sesgada."],
@@ -637,7 +637,7 @@ export function N142Muestreo() {
           ),
         },
         {
-          eyebrow: "Explicar · sesgo",
+          eyebrow: "Explicar; sesgo",
           title: "Muestras sesgadas",
           say: "Si la muestra no se elige al azar, puede no representar a la población: las conclusiones salen sesgadas.",
           doubt: ["¿Ejemplo?", "Preguntar solo a los primeros que salen del instituto."],

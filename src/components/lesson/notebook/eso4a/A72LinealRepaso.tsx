@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -171,7 +171,7 @@ export default function A72LinealRepaso() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Repaso · formas de la ecuación">Lo que sabes de la recta</PageHeading>
+              <PageHeading eyebrow="Repaso; formas de la ecuación">Lo que sabes de la recta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -226,7 +226,7 @@ export default function A72LinealRepaso() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Repaso · lectura de coeficientes">¿Crece, decrece o es horizontal?</PageHeading>
+              <PageHeading eyebrow="Repaso; lectura de coeficientes">¿Crece, decrece o es horizontal?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>El coeficiente de <strong>x</strong> tras despejar <strong>y</strong> decide la dirección:</p>
@@ -274,7 +274,7 @@ export default function A72LinealRepaso() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Repaso · lectura de gráficas">Modelos y comparación de tarifas</PageHeading>
+              <PageHeading eyebrow="Repaso; lectura de gráficas">Modelos y comparación de tarifas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -336,7 +336,7 @@ export default function A72LinealRepaso() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Dos rectas y su punto de corte
             </PageHeading>
             <div className="nb-columns">
@@ -352,9 +352,7 @@ export default function A72LinealRepaso() {
                 </Note>
                 <Formula tex={`r:\\; ${texLineFromA(state.bx, state.by)} \\qquad s:\\; y = ${state.hy}`} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

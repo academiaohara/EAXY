@@ -17,7 +17,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("2.º ESO · Divisibilidad y números enteros", () => {
+describe("2.º ESO; Divisibilidad y números enteros", () => {
   it("las nueve lecciones del tema abren su libreta", () => {
     const slugs = ["divisibilidad", "criterios-divisibilidad", "factores-primos", "minimo-comun-multiplo", "maximo-comun-divisor", "suma-resta-enteros", "multiplicacion-division-enteros", "operaciones-potencias", "raices-cuadradas"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-2eso`)).toBe(`n2e-0${i + 1}`));

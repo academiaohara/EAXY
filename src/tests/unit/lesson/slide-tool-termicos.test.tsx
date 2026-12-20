@@ -72,9 +72,9 @@ describe("resultados de las herramientas de la unidad 6", () => {
 
   it("motor de cuatro tiempos: 0° es admisión y 450° es expansión", () => {
     render(<SlideTool block={{ kind: "tool", tool: "motor-tiempos-explorador", params: { a: 0 } }} />);
-    expect(text()).toContain("1.º · Admisión");
+    expect(text()).toContain("1.º; Admisión");
     fireEvent.change(slider("Ángulo del cigüeñal"), { target: { value: "450" } });
-    expect(text()).toContain("3.º · Expansión");
+    expect(text()).toContain("3.º; Expansión");
     expect(text()).toContain("sí: el gas empuja el pistón");
   });
 });

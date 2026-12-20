@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -69,7 +69,7 @@ export default function G18Ruffini() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · Ruffini">Ruffini: dividir entre x − a</PageHeading>
+              <PageHeading eyebrow="Explicar; Ruffini">Ruffini: dividir entre x − a</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(3x³ − 4x² + x + 3) : (x + 2)</p>
@@ -95,7 +95,7 @@ export default function G18Ruffini() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · resto sin dividir">Teorema del resto</PageHeading>
+              <PageHeading eyebrow="Explicar; resto sin dividir">Teorema del resto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Resto de (x³ − 2x² + x − 5) : (x − 2)</p>
@@ -121,7 +121,7 @@ export default function G18Ruffini() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · divisibilidad">Divisible entre x − a</PageHeading>
+              <PageHeading eyebrow="Explicar; divisibilidad">Divisible entre x − a</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">¿Para qué m es 2x² + mx − 6 divisible entre x + 3?</p>
@@ -147,16 +147,14 @@ export default function G18Ruffini() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Hacerlo divisible</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Hacerlo divisible</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   P(x) = {polyText(p18(state.k))}. Mueve <strong>k</strong> hasta que P sea divisible entre <strong>x − 2</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -30,7 +30,7 @@ export function R55TresPlanos() {
       check={(s) => checkTresPlanos(s.k, s.d)}
       theory={[
         {
-          eyebrow: "Explicar · un punto",
+          eyebrow: "Explicar; un punto",
           title: "Rango 3: un único punto",
           say: "Tres planos son un sistema de tres ecuaciones con tres incógnitas. Si rg M = 3, el sistema es compatible determinado: se cortan en un punto.",
           doubt: ["¿Cómo lo veo rápido?", "Si |M| ≠ 0, el rango es 3."],
@@ -45,7 +45,7 @@ export function R55TresPlanos() {
           ),
         },
         {
-          eyebrow: "Explicar · una recta",
+          eyebrow: "Explicar; una recta",
           title: "Rango 2 compatible: una recta",
           say: "Si rg M = rg M* = 2, una ecuación depende de las otras: los tres planos comparten una recta, como las hojas de un libro.",
           doubt: ["¿Y si dos coinciden?", "También sale rango 2: el tercer plano corta a los otros en una recta."],
@@ -60,7 +60,7 @@ export function R55TresPlanos() {
           ),
         },
         {
-          eyebrow: "Explicar · sin puntos",
+          eyebrow: "Explicar; sin puntos",
           title: "Rango 2 incompatible: prisma",
           say: "Si rg M = 2 pero rg M* = 3, no hay ningún punto común. Si ninguno es paralelo a otro, se cortan dos a dos formando un prisma.",
           doubt: ["¿Y si rg M = 1?", "Las tres normales son proporcionales: planos paralelos o coincidentes."],
@@ -109,7 +109,7 @@ export function R56RectaPlano() {
       check={(s) => checkCorteRectaPlano(s.t)}
       theory={[
         {
-          eyebrow: "Explicar · sustituir",
+          eyebrow: "Explicar; sustituir",
           title: "Sustituir la recta en el plano",
           say: "Se sustituyen las paramétricas de la recta en la ecuación del plano y queda una ecuación en t.",
           doubt: ["¿Qué ecuación sale?", "De primer grado: (n · v) t + c = 0."],
@@ -122,7 +122,7 @@ export function R56RectaPlano() {
           ),
         },
         {
-          eyebrow: "Explicar · casos",
+          eyebrow: "Explicar; casos",
           title: "Tres posiciones",
           say: "Si n · v ≠ 0 hay una solución: secantes. Si n · v = 0, la recta es paralela al plano o está contenida en él.",
           doubt: ["¿Cómo distingo paralela de contenida?", "Mirando si un punto de la recta cumple la ecuación del plano."],
@@ -137,7 +137,7 @@ export function R56RectaPlano() {
           ),
         },
         {
-          eyebrow: "Explicar · paralela",
+          eyebrow: "Explicar; paralela",
           title: "Paralela según un parámetro",
           say: "Para que una recta sea paralela a un plano, su vector director tiene que ser perpendicular a la normal.",
           doubt: ["¿Con (1, 1, m) y x + y + z = 5?", "1 + 1 + m = 0: m = −2."],
@@ -191,7 +191,7 @@ export function R57DosRectas() {
       check={(s) => checkCorteRectas(s.t, s.l)}
       theory={[
         {
-          eyebrow: "Explicar · rangos",
+          eyebrow: "Explicar; rangos",
           title: "Cuatro posiciones",
           say: "Con r: P + tu y s: Q + λv se miran los rangos de {u, v} y de {u, v, PQ}.",
           doubt: ["¿Por qué PQ?", "Dice si las dos rectas están en un mismo plano."],
@@ -206,7 +206,7 @@ export function R57DosRectas() {
           ),
         },
         {
-          eyebrow: "Explicar · se cruzan",
+          eyebrow: "Explicar; se cruzan",
           title: "Rectas que se cruzan",
           say: "Si u, v y PQ no son coplanarios, el determinante de los tres es distinto de 0: las rectas se cruzan, sin cortarse ni ser paralelas.",
           doubt: ["¿Existe eso en el plano?", "No: en el plano dos rectas o se cortan o son paralelas."],
@@ -219,7 +219,7 @@ export function R57DosRectas() {
           ),
         },
         {
-          eyebrow: "Explicar · corte",
+          eyebrow: "Explicar; corte",
           title: "Punto de corte",
           say: "Si son secantes, se igualan las coordenadas de las dos rectas y se resuelve el sistema en t y λ.",
           doubt: ["¿Hay que usar las tres ecuaciones?", "Se resuelven dos y la tercera tiene que cumplirse."],
@@ -281,7 +281,7 @@ export function R58Haces() {
       check={(s) => checkHaz(s.a)}
       theory={[
         {
-          eyebrow: "Explicar · haz secante",
+          eyebrow: "Explicar; haz secante",
           title: "Planos que comparten una recta",
           say: "Un haz de planos secantes es el conjunto de planos que contienen una misma recta: como las páginas de un libro abierto.",
           doubt: ["¿Cómo se escribe?", "Si r es el corte de π₁ y π₂, el haz es α π₁ + β π₂ = 0."],
@@ -296,7 +296,7 @@ export function R58Haces() {
           ),
         },
         {
-          eyebrow: "Explicar · haz paralelo",
+          eyebrow: "Explicar; haz paralelo",
           title: "Planos paralelos",
           say: "Un haz de planos paralelos a Ax + By + Cz + D = 0 es Ax + By + Cz + k = 0, con k variable.",
           doubt: ["¿Por (1, 1, 1) y paralelo a 2x − y + z + 5 = 0?", "2 − 1 + 1 + k = 0: k = −2."],
@@ -310,7 +310,7 @@ export function R58Haces() {
           ),
         },
         {
-          eyebrow: "Explicar · elegir",
+          eyebrow: "Explicar; elegir",
           title: "Elegir un plano del haz",
           say: "Una condición más (pasar por un punto, ser paralelo a una recta…) fija la razón α : β y, con ella, un plano.",
           doubt: ["¿Por qué basta una?", "El haz depende de un solo parámetro: la razón α : β."],
@@ -363,7 +363,7 @@ export function R59Construir() {
       check={(s) => checkPerpPlano([s.a, s.b, s.c])}
       theory={[
         {
-          eyebrow: "Explicar · elegir",
+          eyebrow: "Explicar; elegir",
           title: "Punto y vector",
           say: "Casi todos los problemas consisten en elegir bien un punto y un vector: director para una recta, normal para un plano.",
           doubt: ["¿Y si me dan una recta y un punto?", "El plano usa el punto de la recta, su director y el vector que va al punto."],
@@ -376,7 +376,7 @@ export function R59Construir() {
           ),
         },
         {
-          eyebrow: "Explicar · perpendicular",
+          eyebrow: "Explicar; perpendicular",
           title: "Recta perpendicular a un plano",
           say: "Una recta perpendicular a un plano tiene como vector director la normal del plano.",
           doubt: ["¿Y un plano perpendicular a una recta?", "Al revés: la normal del plano es el director de la recta."],
@@ -390,7 +390,7 @@ export function R59Construir() {
           ),
         },
         {
-          eyebrow: "Explicar · paralelo",
+          eyebrow: "Explicar; paralelo",
           title: "Plano paralelo por un punto",
           say: "Un plano paralelo a otro tiene la misma normal: solo cambia el término independiente, que sale del punto.",
           doubt: ["¿Paralelo a 2x − y + 3z = 4 por (1, 1, 1)?", "2 − 1 + 3 + D = 0: D = −4."],
@@ -448,7 +448,7 @@ export function R60Intersecciones() {
       check={(s) => checkParalelaPlano(s.m)}
       theory={[
         {
-          eyebrow: "Explicar · primero la posición",
+          eyebrow: "Explicar; primero la posición",
           title: "Antes de calcular",
           say: "Antes de buscar un punto de corte, se decide la posición relativa con rangos o productos escalares: si no hay corte, no se busca.",
           doubt: ["¿Y si me piden el punto directamente?", "Se puede sustituir, pero si sale 0 = c, no hay corte."],
@@ -461,7 +461,7 @@ export function R60Intersecciones() {
           ),
         },
         {
-          eyebrow: "Explicar · corte recta-plano",
+          eyebrow: "Explicar; corte recta-plano",
           title: "Recta y plano",
           say: "r: x = 1 + t, y = 2t, z = −t y π: x + y + z = 7. Se sustituye y se despeja t.",
           doubt: ["¿Y el punto?", "Con t = 3 en la recta: (4, 6, −3)."],
@@ -475,7 +475,7 @@ export function R60Intersecciones() {
           ),
         },
         {
-          eyebrow: "Explicar · parámetro",
+          eyebrow: "Explicar; parámetro",
           title: "Posición según un parámetro",
           say: "Con un parámetro se busca el valor que anula n · v: para ese valor la recta es paralela (o contenida); para los demás, secante.",
           doubt: ["¿Paralela o contenida?", "Se comprueba si un punto de la recta está en el plano."],

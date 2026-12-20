@@ -59,6 +59,44 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`a = 0`,
   },
   {
+    title: "0/0 con una raíz",
+    level: "medio",
+    lesson: 9,
+    statement: String.raw`Calcula $$\lim_{x \to 4} \frac{\sqrt{x} - 2}{x - 4}$$`,
+    steps: [
+      { tex: String.raw`\frac{0}{0}`, say: "Al sustituir sale una indeterminación." },
+      { tex: String.raw`\frac{(\sqrt{x} - 2)(\sqrt{x} + 2)}{(x - 4)(\sqrt{x} + 2)} = \frac{x - 4}{(x - 4)(\sqrt{x} + 2)}`, say: "Multiplicamos arriba y abajo por el conjugado." },
+      { tex: String.raw`\lim_{x \to 4} \frac{1}{\sqrt{x} + 2} = \frac{1}{4}`, say: "Simplificamos y ya podemos sustituir." },
+    ],
+    answer: "1/4",
+    answerTex: String.raw`\frac{1}{4}`,
+  },
+  {
+    title: "Asíntota oblicua",
+    level: "medio",
+    lesson: 5,
+    statement: String.raw`Halla las asíntotas de $f(x) = \frac{x^2 + 1}{x - 1}$.`,
+    steps: [
+      { tex: String.raw`x = 1`, say: "El denominador se anula y el numerador no: asíntota vertical." },
+      { tex: String.raw`\frac{x^2 + 1}{x - 1} = x + 1 + \frac{2}{x - 1}`, say: "Dividimos: el grado de arriba supera en uno al de abajo." },
+      { tex: String.raw`y = x + 1`, say: "La fracción que queda tiende a 0: la curva se pega a esa recta." },
+    ],
+    answer: "Vertical x = 1 y oblicua y = x + 1",
+  },
+  {
+    title: "Uno elevado a infinito",
+    level: "medio",
+    lesson: 11,
+    statement: String.raw`Calcula $$\lim_{x \to +\infty} \left(1 + \frac{3}{x}\right)^{2x}$$`,
+    steps: [
+      { tex: String.raw`1^{\infty}`, say: "La base tiende a 1 y el exponente a infinito." },
+      { tex: String.raw`\lim_{x \to +\infty} \left(1 + \frac{3}{x}\right)^{2x} = e^{\,2x \cdot \frac{3}{x}}`, say: "Usamos que el límite es e elevado a exponente por lo que se suma a 1." },
+      { tex: String.raw`e^{6}`, say: "Simplificamos: 2x · 3/x = 6." },
+    ],
+    answer: "e elevado a 6",
+    answerTex: String.raw`e^6`,
+  },
+  {
     title: "Indeterminación infinito menos infinito",
     level: "reto",
     lesson: 8,
@@ -81,6 +119,18 @@ const EXERCISES: ExerciseSpec[] = [
       { say: "Aplicamos Bolzano: tiene que cortar al eje entre 0 y 1.", fig: { from: 0 } },
     ],
     answer: "Hay una raíz en (0, 1) por el teorema de Bolzano",
+  },
+  {
+    title: "Ajustar para que sea continua",
+    level: "reto",
+    lesson: 12,
+    statement: String.raw`Halla $a$ para que sea continua $$f(x) = \begin{cases} x^2 + a & x \le 2 \\ ax - 1 & x > 2 \end{cases}$$`,
+    steps: [
+      { tex: String.raw`\lim_{x \to 2^-} f = 4 + a \qquad \lim_{x \to 2^+} f = 2a - 1`, say: "Calculamos los límites laterales en el punto de unión." },
+      { tex: String.raw`4 + a = 2a - 1 \;\Rightarrow\; a = 5`, say: "Para que sea continua tienen que coincidir." },
+    ],
+    answer: "a = 5",
+    answerTex: String.raw`a = 5`,
   },
 ];
 
@@ -165,7 +215,18 @@ function Bolzano({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Hueco, Horizontal, Vertical, Trozos, null, Bolzano];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Hueco,
+  Horizontal,
+  Vertical,
+  Trozos,
+  null,
+  null,
+  null,
+  null,
+  Bolzano,
+  null,
+];
 
 export default function LimitesEjercicios() {
   return (

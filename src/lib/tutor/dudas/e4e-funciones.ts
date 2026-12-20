@@ -208,7 +208,7 @@ export const DUDAS_E4E_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e4e-funciones-trozos",
     setId: "e4e-funciones",
-    index: 2,
+    index: 3,
     course: "4.º de ESO",
     sections: [
       {
@@ -306,7 +306,7 @@ export const DUDAS_E4E_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e4e-funciones-crecimiento",
     setId: "e4e-funciones",
-    index: 3,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -413,7 +413,7 @@ export const DUDAS_E4E_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e4e-funciones-periodica",
     setId: "e4e-funciones",
-    index: 4,
+    index: 6,
     course: "4.º de ESO",
     sections: [
       {
@@ -494,7 +494,7 @@ export const DUDAS_E4E_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e4e-funciones-ciclista",
     setId: "e4e-funciones",
-    index: 5,
+    index: 7,
     course: "4.º de ESO",
     sections: [
       {
@@ -572,6 +572,147 @@ export const DUDAS_E4E_FUNCIONES: ExerciseDoubts[] = [
               { say: "Vemos que la gráfica termina en 0 porque acaba en casa, no porque no haya recorrido nada." },
             ],
             result: { say: "Ha recorrido 40 km en 2,5 horas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-funciones-cubica-tabla",
+    setId: "e4e-funciones",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fun4-cubica-tabla-1a",
+            question: "¿Cómo sale (3, 20)?",
+            steps: [
+              { say: "Sustituimos x = 3: 27 − 9 + 2 = 20." },
+            ],
+            result: { say: "Cada punto sale de la fórmula." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fun4-cubica-tabla-2a",
+            question: "¿Por qué no sigue la curva?",
+            steps: [
+              { say: "Respetamos el dominio que nos dan: de −2 a 3." },
+            ],
+            result: { say: "Fuera del intervalo no se dibuja." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fun4-cubica-tabla-3a",
+            question: "¿Y el máximo de x = −1?",
+            steps: [
+              { say: "Comparamos: 4 es un máximo relativo, pero en x = 3 la función llega más alto, a 20." },
+            ],
+            result: { say: "El recorrido va de 0 a 20." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-funciones-excursion",
+    setId: "e4e-funciones",
+    index: 5,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fun4-excursion-1a",
+            question: "¿Por qué 12 km/h?",
+            steps: [
+              { say: "Dividimos los 12 km entre la hora que tarda." },
+            ],
+            result: { say: "Mantiene esa velocidad todo el rato." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fun4-excursion-2a",
+            question: "¿De dónde sale el 2 de la vuelta?",
+            steps: [
+              { say: "Dividimos los 24 km de vuelta entre 12 km/h." },
+            ],
+            result: { say: "Vuelve en 2 horas." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fun4-excursion-3a",
+            question: "¿Qué indican los tramos planos?",
+            steps: [
+              { say: "Vemos que la distancia a casa no cambia: está parado." },
+            ],
+            result: { say: "Paradas de media hora y de una hora." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-funciones-glucemia",
+    setId: "e4e-funciones",
+    index: 8,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fun4-glucemia-1a",
+            question: "¿Por qué una curva suave?",
+            steps: [
+              { say: "Pensamos que la glucemia cambia poco a poco, sin saltos." },
+            ],
+            result: { say: "Por eso no la dibujamos con picos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fun4-glucemia-2a",
+            question: "¿Por qué el mínimo es a las 4 horas?",
+            steps: [
+              { say: "Sumamos la hora de subida y las 3 de bajada." },
+            ],
+            result: { say: "Mínimo en t = 4." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fun4-glucemia-3a",
+            question: "¿Qué es la tendencia?",
+            steps: [
+              { say: "Miramos a qué valor se acerca al pasar el tiempo." },
+            ],
+            result: { say: "Vuelve a 90 mg/dl." },
           },
         ],
       },

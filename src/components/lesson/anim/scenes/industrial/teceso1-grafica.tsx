@@ -434,7 +434,7 @@ export function buildBocetoCroquisPlano(): AnimBuild {
           </Txt>
           <rect x={550 + 20} y={290} width={180} height={44} fill="none" stroke={MANIM.blue} strokeWidth={2} />
           <Txt x={550 + 110} y={310} size={14} color={MANIM.muted}>
-            Soporte · Escala 1:1
+            Soporte; Escala 1:1
           </Txt>
           <Txt x={550 + 110} y={326} size={13} color={MANIM.muted}>
             Cotas en mm

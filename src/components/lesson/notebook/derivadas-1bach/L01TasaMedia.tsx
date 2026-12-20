@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { decimalNumber, texRelation as rel } from "../format";
@@ -33,8 +33,8 @@ function validate(raw: unknown): State {
   return {
     a: num(s.a, INITIAL.a, -4, 2.5),
     b: num(s.b, INITIAL.b, -4, 2.5),
-    ra: num(s.ra, INITIAL.ra, -4, 2.5),
-    rb: num(s.rb, INITIAL.rb, -4, 2.5),
+    ra: num(s.ra, INITIAL.ra, -4, 3),
+    rb: num(s.rb, INITIAL.rb, -4, 3),
     checked: s.checked === true,
   };
 }
@@ -159,7 +159,7 @@ export default function L01TasaMedia() {
           const slope = secantSlope(f, state.a, state.b);
           return (
             <>
-              <PageHeading eyebrow="Explorar · una razón de cambios">
+              <PageHeading eyebrow="Explorar; una razón de cambios">
                 La pendiente de la secante
               </PageHeading>
               <div className="nb-columns">
@@ -220,7 +220,7 @@ export default function L01TasaMedia() {
         if (page === 2) return <LineSheet beat={beat} />;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               Una secante de pendiente 7
             </PageHeading>
             <div className="nb-columns">
@@ -234,9 +234,7 @@ export default function L01TasaMedia() {
                   pendiente mientras los arrastras.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => set({ checked: true })}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => set({ checked: true })} />
                 </div>
                 {result && (
                   <div className="nb-feedback" role="status" data-correct={result.ok}>
@@ -285,7 +283,7 @@ export default function L01TasaMedia() {
 function TripSheet({ beat }: { beat: number }) {
   return (
     <>
-      <PageHeading eyebrow="Explicar · de lo conocido a lo nuevo">
+      <PageHeading eyebrow="Explicar; de lo conocido a lo nuevo">
         De la velocidad media a la tasa de variación media
       </PageHeading>
       <div className="nb-columns">
@@ -357,7 +355,7 @@ function LineSheet({ beat }: { beat: number }) {
   ];
   return (
     <>
-      <PageHeading eyebrow="Comparar · recta frente a curva">
+      <PageHeading eyebrow="Comparar; recta frente a curva">
         En una recta, la tasa media no cambia
       </PageHeading>
       <div className="nb-columns">

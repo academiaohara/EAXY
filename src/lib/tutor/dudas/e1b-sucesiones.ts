@@ -263,7 +263,7 @@ export const DUDAS_E1B_SUCESIONES: ExerciseDoubts[] = [
   {
     id: "e1b-sucesiones-suma-infinita",
     setId: "e1b-sucesiones",
-    index: 2,
+    index: 3,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -361,7 +361,7 @@ export const DUDAS_E1B_SUCESIONES: ExerciseDoubts[] = [
   {
     id: "e1b-sucesiones-limite-cociente",
     setId: "e1b-sucesiones",
-    index: 3,
+    index: 4,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -473,7 +473,7 @@ export const DUDAS_E1B_SUCESIONES: ExerciseDoubts[] = [
   {
     id: "e1b-sucesiones-numero-e",
     setId: "e1b-sucesiones",
-    index: 4,
+    index: 8,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -587,7 +587,7 @@ export const DUDAS_E1B_SUCESIONES: ExerciseDoubts[] = [
   {
     id: "e1b-sucesiones-interes-continuo",
     setId: "e1b-sucesiones",
-    index: 5,
+    index: 9,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -684,6 +684,228 @@ export const DUDAS_E1B_SUCESIONES: ExerciseDoubts[] = [
             question: "¿Cuánto se ha ganado en intereses?",
             steps: [{ say: "Restamos el capital inicial al final.", tex: String.raw`1\,648{,}72 - 1\,000 = 648{,}72` }],
             result: { say: "Unos 648,72 € de intereses.", tex: String.raw`648{,}72\ \text{€}` },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-sucesiones-multiplos",
+    setId: "e1b-sucesiones",
+    index: 2,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sub1-multiplos-1a",
+            question: "¿Cómo encuentro el primero?",
+            steps: [
+              { say: "Dividimos 1 000 entre 35: sale 28 y pico, así que el primer múltiplo es 35 · 29." },
+            ],
+            result: { say: "1 015." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sub1-multiplos-2a",
+            question: "¿Por qué + 1?",
+            steps: [
+              { say: "Contamos del 29 al 57 incluidos: hay que sumar uno." },
+            ],
+            result: { say: "29 términos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sub1-multiplos-3a",
+            question: "¿Por qué primero más último?",
+            steps: [
+              { say: "Emparejamos el primero con el último, el segundo con el penúltimo…: todas las parejas suman lo mismo." },
+            ],
+            result: { say: "La mitad de 29 parejas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-sucesiones-cuerda",
+    setId: "e1b-sucesiones",
+    index: 5,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sub1-cuerda-1a",
+            question: "¿Por qué 20r?",
+            steps: [
+              { say: "Multiplicamos por la razón para pasar de un trozo al siguiente." },
+            ],
+            result: { say: "20, 20r, 20r²." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sub1-cuerda-2a",
+            question: "¿Por qué no r = −4?",
+            steps: [
+              { say: "Comprobamos que daría un trozo de −80 m: imposible." },
+            ],
+            result: { say: "r = 3." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sub1-cuerda-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos 20 + 60 + 180 = 260." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-sucesiones-cuadrados",
+    setId: "e1b-sucesiones",
+    index: 6,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sub1-cuadrados-1a",
+            question: "¿Por qué la mitad?",
+            steps: [
+              { say: "Dibujamos el cuadrado interior: deja fuera cuatro triángulos que juntos forman otro cuadrado igual." },
+            ],
+            result: { say: "Razón 1/2." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sub1-cuadrados-2a",
+            question: "¿Cómo puede ser finita?",
+            steps: [
+              { say: "Comprobamos que los términos se hacen tan pequeños que la suma se acerca a 8 sin pasarlo." },
+            ],
+            result: { say: "S = 8 m²." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-sucesiones-coche",
+    setId: "e1b-sucesiones",
+    index: 7,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sub1-coche-1a",
+            question: "¿Por qué 0,85?",
+            steps: [
+              { say: "Restamos al 100 % lo que pierde: queda el 85 %." },
+            ],
+            result: { say: "Razón 0,85." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sub1-coche-2a",
+            question: "¿Por qué no 4 · 15 %?",
+            steps: [
+              { say: "Comprobamos que cada año pierde el 15 % de lo que queda, no del precio inicial." },
+            ],
+            result: { say: "0,85 elevado a 4." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sub1-coche-3a",
+            question: "¿Cuánto ha perdido?",
+            steps: [
+              { say: "Restamos 20 000 − 10 440." },
+            ],
+            result: { say: "Casi la mitad." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-sucesiones-interes",
+    setId: "e1b-sucesiones",
+    index: 10,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sub1-interes-1a",
+            question: "¿Por qué 1,04?",
+            steps: [
+              { say: "Sumamos al capital un 4 %: multiplicamos por 1,04 cada año." },
+            ],
+            result: { say: "1,04 elevado a n." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sub1-interes-2a",
+            question: "¿Para qué el logaritmo?",
+            steps: [
+              { say: "Usamos que el logaritmo de una potencia es el exponente por el logaritmo de la base: así la n deja de ser exponente." },
+            ],
+            result: { say: "n = 7,33." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sub1-interes-3a",
+            question: "¿Por qué 8 y no 7?",
+            steps: [
+              { say: "Calculamos a los 7 años: 15 000 · 1,04 elevado a 7 = 19 739 €, todavía menos de 20 000." },
+            ],
+            result: { say: "Hace falta el octavo año." },
           },
         ],
       },

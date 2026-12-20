@@ -208,7 +208,7 @@ export const DUDAS_E2B_DETERMINANTES: ExerciseDoubts[] = [
   {
     id: "e2b-determinantes-propiedades",
     setId: "e2b-determinantes",
-    index: 2,
+    index: 3,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -308,7 +308,7 @@ export const DUDAS_E2B_DETERMINANTES: ExerciseDoubts[] = [
   {
     id: "e2b-determinantes-adjuntos",
     setId: "e2b-determinantes",
-    index: 3,
+    index: 4,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -406,7 +406,7 @@ export const DUDAS_E2B_DETERMINANTES: ExerciseDoubts[] = [
   {
     id: "e2b-determinantes-parametro",
     setId: "e2b-determinantes",
-    index: 4,
+    index: 6,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -514,7 +514,7 @@ export const DUDAS_E2B_DETERMINANTES: ExerciseDoubts[] = [
   {
     id: "e2b-determinantes-inversa",
     setId: "e2b-determinantes",
-    index: 5,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -612,6 +612,147 @@ export const DUDAS_E2B_DETERMINANTES: ExerciseDoubts[] = [
               { say: "Vemos que es justo la adjunta traspuesta: el truco es la misma fórmula, abreviada." },
             ],
             result: { say: "Sí: en orden 2, el truco y los adjuntos dan lo mismo." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-determinantes-sin-calcular",
+    setId: "e2b-determinantes",
+    index: 2,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dtb2-sin-calcular-1a",
+            question: "¿Por qué 3 al cubo?",
+            steps: [
+              { say: "Sacamos el 3 de cada fila: lo hacemos tres veces." },
+            ],
+            result: { say: "No es 3 · 5." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dtb2-sin-calcular-2a",
+            question: "¿De dónde sale 1/5?",
+            steps: [
+              { say: "Aplicamos |A| · |A⁻¹| = |I| = 1." },
+            ],
+            result: { say: "1/5." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dtb2-sin-calcular-3a",
+            question: "¿Por qué |Aᵗ| = |A|?",
+            steps: [
+              { say: "Recordamos que cambiar filas por columnas no altera el determinante." },
+            ],
+            result: { say: "25." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-determinantes-se-anula",
+    setId: "e2b-determinantes",
+    index: 5,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dtb2-se-anula-1a",
+            question: "¿Por qué no cambia?",
+            steps: [
+              { say: "Recordamos que sumar a una fila un múltiplo de otra deja el determinante igual." },
+            ],
+            result: { say: "Hacemos ceros." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dtb2-se-anula-2a",
+            question: "¿Por qué la diagonal?",
+            steps: [
+              { say: "Desarrollamos por la primera columna: solo queda el 1 por el menor, que es otra vez triangular." },
+            ],
+            result: { say: "(x − 1)²." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dtb2-se-anula-3a",
+            question: "¿Tiene sentido x = 1?",
+            steps: [
+              { say: "Sustituimos x = 1: las tres filas son iguales." },
+            ],
+            result: { say: "Determinante cero." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-determinantes-rango-parametro",
+    setId: "e2b-determinantes",
+    index: 8,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dtb2-rango-parametro-1a",
+            question: "¿Cómo sale −(a − 2)²?",
+            steps: [
+              { say: "Juntamos 4 − a² − 4 + 2a + 2a − 4 = −a² + 4a − 4." },
+            ],
+            result: { say: "Cambiado de signo, el cuadrado de a − 2." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dtb2-rango-parametro-2a",
+            question: "¿Por qué rango 3?",
+            steps: [
+              { say: "Usamos que un menor de orden 3 distinto de cero garantiza rango 3." },
+            ],
+            result: { say: "Para a distinto de 2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dtb2-rango-parametro-3a",
+            question: "¿Por qué 1 y no 2?",
+            steps: [
+              { say: "Comparamos: la segunda fila es el doble de la primera y la tercera es igual a la primera." },
+            ],
+            result: { say: "Solo una fila independiente." },
           },
         ],
       },

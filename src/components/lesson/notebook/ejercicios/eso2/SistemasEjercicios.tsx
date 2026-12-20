@@ -33,6 +33,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`x = 6,\ y = 4`,
   },
   {
+    title: "Suma y diferencia",
+    level: "basico",
+    lesson: 4,
+    statement: "La suma de dos números es 63 y su diferencia, 11. ¿Qué números son?",
+    steps: [
+      { tex: String.raw`x + y = 63 \qquad x - y = 11`, say: "Llamamos x al mayor e y al menor, y escribimos las dos condiciones." },
+      { tex: String.raw`x = 11 + y`, say: "Despejamos x en la segunda ecuación." },
+      { tex: String.raw`11 + y + y = 63 \;\Rightarrow\; 2y = 52 \;\Rightarrow\; y = 26`, say: "Sustituimos en la primera y despejamos y." },
+      { tex: String.raw`x = 11 + 26 = 37`, say: "Volvemos a la x despejada." },
+    ],
+    answer: "Son 37 y 26",
+  },
+  {
     title: "Sustitución con coeficientes",
     level: "medio",
     lesson: 3,
@@ -57,6 +70,46 @@ const EXERCISES: ExerciseSpec[] = [
       { say: "Dibujamos los puntos: están alineados, y todas las soluciones forman una recta.", fig: { from: 0 } },
     ],
     answer: "Por ejemplo, (0, 4), (2, 3) y (4, 2); hay infinitas",
+  },
+  {
+    title: "Si él le diera dinero",
+    level: "medio",
+    lesson: 4,
+    statement: "Entre Alejandro y Palmira tienen 15 €. Si él le diera a ella 1,50 €, ella tendría el doble que él. ¿Cuánto tiene cada uno?",
+    steps: [
+      { tex: String.raw`x + y = 15`, say: "Llamamos x al dinero de Alejandro e y al de Palmira." },
+      { tex: String.raw`y + 1{,}5 = 2\,(x - 1{,}5)`, say: "Después del regalo, él tiene x − 1,5 y ella, y + 1,5, que es el doble." },
+      { tex: String.raw`y = 2x - 4{,}5`, say: "Quitamos el paréntesis y despejamos y." },
+      { tex: String.raw`x + 2x - 4{,}5 = 15 \;\Rightarrow\; 3x = 19{,}5 \;\Rightarrow\; x = 6{,}5`, say: "Sustituimos en la primera ecuación." },
+      { tex: String.raw`y = 15 - 6{,}5 = 8{,}5`, say: "Calculamos lo de Palmira." },
+    ],
+    answer: "Alejandro tiene 6,50 € y Palmira 8,50 €",
+  },
+  {
+    title: "Cristina y su prima",
+    level: "medio",
+    lesson: 4,
+    statement: "Cristina tiene el triple de edad que su prima María, pero dentro de diez años solo tendrá el doble. ¿Qué edad tiene cada una?",
+    steps: [
+      { tex: String.raw`x = 3y`, say: "Llamamos x a la edad de Cristina e y a la de María. Hoy: el triple." },
+      { tex: String.raw`x + 10 = 2\,(y + 10)`, say: "Dentro de 10 años las dos tienen 10 más, y Cristina tiene el doble." },
+      { tex: String.raw`3y + 10 = 2y + 20 \;\Rightarrow\; y = 10`, say: "Sustituimos x por 3y y despejamos." },
+      { tex: String.raw`x = 3 \cdot 10 = 30`, say: "Calculamos la edad de Cristina." },
+    ],
+    answer: "Cristina tiene 30 años y María 10",
+  },
+  {
+    title: "La alambrada de la parcela",
+    level: "medio",
+    lesson: 4,
+    statement: "Para cercar una parcela rectangular, 25 m más larga que ancha, se han necesitado 210 m de alambrada. ¿Cuánto mide la parcela?",
+    steps: [
+      { tex: String.raw`x - y = 25 \qquad 2x + 2y = 210`, say: "Llamamos x al largo e y al ancho. La alambrada es el perímetro." },
+      { tex: String.raw`x + y = 105`, say: "Dividimos la segunda ecuación entre 2: medio perímetro." },
+      { tex: String.raw`2x = 130 \;\Rightarrow\; x = 65`, say: "Sumamos las dos ecuaciones: la y se va." },
+      { tex: String.raw`y = 105 - 65 = 40`, say: "Calculamos el ancho." },
+    ],
+    answer: "Mide 65 m de largo y 40 m de ancho",
   },
   {
     title: "Gallinas y conejos",
@@ -88,6 +141,19 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`3 \cdot 8 + 2 \cdot 3{,}5 = 31`, say: "Comprobamos con la primera ecuación." },
     ],
     answer: "Adulto, 8 €; niño, 3,50 €",
+  },
+  {
+    title: "Cafés y tostadas",
+    level: "reto",
+    lesson: 4,
+    statement: "Ayer pagamos 3 € por dos cafés y una tostada. Hoy nos han cobrado 6,30 € por tres cafés y tres tostadas. ¿Cuánto cuesta un café? ¿Y una tostada?",
+    steps: [
+      { tex: String.raw`2c + t = 3 \qquad 3c + 3t = 6{,}30`, say: "Llamamos c al precio del café y t al de la tostada." },
+      { tex: String.raw`c + t = 2{,}10`, say: "Dividimos la segunda entre 3: un café y una tostada cuestan 2,10 €." },
+      { tex: String.raw`(2c + t) - (c + t) = 3 - 2{,}10 \;\Rightarrow\; c = 0{,}90`, say: "Restamos las dos ecuaciones: la tostada desaparece." },
+      { tex: String.raw`t = 2{,}10 - 0{,}90 = 1{,}20`, say: "Calculamos la tostada." },
+    ],
+    answer: "Café 0,90 € y tostada 1,20 €",
   },
 ];
 
@@ -251,17 +317,29 @@ function Granja({ beat }: { beat: number }) {
       })}
       <Show at={4} beat={beat}>
         <text x={40} y={236} fontSize={17} fill={C.secant}>
-          20 gallinas · 40 patas
+          20 gallinas; 40 patas
         </text>
         <text x={270} y={236} fontSize={17} fill={C.point}>
-          10 conejos · 40 patas
+          10 conejos; 40 patas
         </text>
       </Show>
     </svg>
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Solucion, Sustitucion, Coeficientes, Infinitas, Granja, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Solucion,
+  Sustitucion,
+  null,
+  Coeficientes,
+  Infinitas,
+  null,
+  null,
+  null,
+  Granja,
+  null,
+  null,
+];
 
 export default function SistemasEjercicios() {
   return (

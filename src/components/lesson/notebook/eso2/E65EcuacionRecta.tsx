@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -143,7 +143,7 @@ export default function E65EcuacionRecta() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · tabla → gráfica">Representar una recta con una tabla</PageHeading>
+              <PageHeading eyebrow="Explicar; tabla → gráfica">Representar una recta con una tabla</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -185,7 +185,7 @@ export default function E65EcuacionRecta() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos puntos → ecuación">Escribir la ecuación desde dos puntos</PageHeading>
+              <PageHeading eyebrow="Explicar; dos puntos → ecuación">Escribir la ecuación desde dos puntos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -240,7 +240,7 @@ export default function E65EcuacionRecta() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · modelizar tarifas">De un enunciado a la ecuación</PageHeading>
+              <PageHeading eyebrow="Explicar; modelizar tarifas">De un enunciado a la ecuación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -299,7 +299,7 @@ export default function E65EcuacionRecta() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Tarifa del taxi</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Tarifa del taxi</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -313,9 +313,7 @@ export default function E65EcuacionRecta() {
                 </Note>
                 {slope !== null && intercept !== null && <Formula tex={texLine(slope, intercept)} />}
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

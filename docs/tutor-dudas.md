@@ -18,6 +18,9 @@ Código: `src/lib/tutor/doubts.ts` (tipos), `src/lib/tutor/dudas/` (contenido), 
 - 1.º y 2.º Bach: un archivo por tema, `src/lib/tutor/dudas/e1b-<tema>.ts` o `e2b-<tema>.ts`, que exporta un array `DUDAS_E1B_<TEMA>` (o `DUDAS_E2B_<TEMA>`) con una
   entrada por ejercicio (Álgebra es la excepción: un archivo por ejercicio). Ya están dados de alta en `index.ts` y sus
   ejercicios en `EXERCISE_SETS` de `src/components/tutor/tutor-doubts.tsx`.
+- illi university (Máquinas Eléctricas): un archivo por tema, `src/lib/tutor/dudas/uni-me1.ts` … `uni-me5.ts`
+  (`setId` = `me1-ejercicios` … `me5-ejercicios`), ya dados de alta en `index.ts` y en `EXERCISE_SETS`. En estos
+  ejercicios cada paso escribe primero la ecuación en símbolos y luego con números.
 - Para otro curso: crear su archivo, añadirlo a `EXERCISE_DOUBTS` (`dudas/index.ts`) y su array de ejercicios a
   `EXERCISE_SETS`. Son archivos compartidos: si varias sesiones trabajan en paralelo, los toca solo quien coordina.
 - Cada entrada: `id` único (`e1b-<tema>-<idea>`), `setId` = el `id` del `ExerciseNotebook`, `index` del ejercicio

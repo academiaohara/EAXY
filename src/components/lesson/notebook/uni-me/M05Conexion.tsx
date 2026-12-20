@@ -1,14 +1,17 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { Formula, Note, PageHeading, WorkedSteps } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { Formula, M, Note, PageHeading, WorkedSteps } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Bar, Toggle } from "./dibujo";
-import { Connection } from "./L06Trifasico";
 import { LEVEL3 } from "./motor";
 import { checkM5, type Conn } from "./asincrona";
+import { M05_DOUBTS } from "./tema3-dudas";
+import {
+  MotorConnChallengeFigure,
+  NameplateStarDeltaFigure,
+  StarDeltaStartBarsFigure,
+} from "./tema3-figuras";
 
 /** Máquinas Eléctricas · Tema 3 · 5. Estrella, triángulo, arranque y cambios de placa. */
 
@@ -19,7 +22,6 @@ const validate = (raw: unknown): State => {
   const s = (raw ?? {}) as Partial<State>;
   return { start: conn(s.start, "D"), run: conn(s.run, "Y"), checked: s.checked === true };
 };
-const NAME: Record<Conn, string> = { Y: "estrella", D: "triángulo" };
 
 export default function M05Conexion() {
   const [state, setState] = useNotebookState("me3-05", INITIAL, validate);
@@ -32,11 +34,11 @@ export default function M05Conexion() {
   const runShare = state.run === "D" ? 1 : 1 / Math.sqrt(3);
 
   const pages: NotebookPage[] = [
-    { title: "Dos tensiones en la placa", beats: 2 },
-    { title: "Arranque estrella-triángulo", beats: 2 },
-    { title: "Otros cambios de placa", beats: 3 },
-    { title: "Cómo se calcula: arranque directo y estrella-triángulo" },
-    { title: "Reto: conecta el motor", done: solved },
+    { title: "Dos tensiones en la placa", beats: 2, tutor: { doubts: M05_DOUBTS[0] } },
+    { title: "Arranque estrella-triángulo", beats: 2, tutor: { doubts: M05_DOUBTS[1] } },
+    { title: "Otros cambios de placa", beats: 3, tutor: { doubts: M05_DOUBTS[2] } },
+    { title: "Cómo se calcula: arranque directo y estrella-triángulo", tutor: { doubts: M05_DOUBTS[3] } },
+    { title: "Reto: conecta el motor", done: solved, tutor: { doubts: M05_DOUBTS[4] } },
   ];
 
   return (
@@ -45,7 +47,7 @@ export default function M05Conexion() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cada bobina tiene su tensión">Dos tensiones en la placa</PageHeading>
+              <PageHeading eyebrow="Explicar; cada bobina tiene su tensión">Dos tensiones en la placa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -57,12 +59,7 @@ export default function M05Conexion() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Conexiones en estrella y en triángulo">
-                    <Connection cx={130} cy={150} kind="Y" color={C.curve} />
-                    <text x={130} y={250} textAnchor="middle" fontSize={13} fill={C.curve}>estrella: 400/√3 ≈ 231 V</text>
-                    {beat >= 1 && <Connection cx={350} cy={150} kind="D" color={C.tangent} />}
-                    {beat >= 1 && <text x={350} y={250} textAnchor="middle" fontSize={13} fill={C.tangent}>triángulo: 400 V</text>}
-                  </svg>
+                  <NameplateStarDeltaFigure beat={beat} />
                 </div>
               </div>
             </>
@@ -70,7 +67,7 @@ export default function M05Conexion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · arrancar con menos corriente">Arranque estrella-triángulo</PageHeading>
+              <PageHeading eyebrow="Explicar; arrancar con menos corriente">Arranque estrella-triángulo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -83,12 +80,7 @@ export default function M05Conexion() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Corriente y par de arranque en estrella y en triángulo">
-                    <Bar x={150} y={90} w={220} value={1} max={1} color={C.derivative} label="corriente, Δ" text="100 %" />
-                    <Bar x={150} y={130} w={220} value={1} max={1} color={C.curve} label="par, Δ" text="100 %" />
-                    {beat >= 1 && <Bar x={150} y={190} w={220} value={1 / 3} max={1} color={C.derivative} label="corriente, Y" text="33 %" />}
-                    {beat >= 1 && <Bar x={150} y={230} w={220} value={1 / 3} max={1} color={C.curve} label="par, Y" text="33 %" />}
-                  </svg>
+                  <StarDeltaStartBarsFigure beat={beat} />
                 </div>
               </div>
             </>
@@ -96,9 +88,9 @@ export default function M05Conexion() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · lo que también sale en los problemas">Otros cambios de placa</PageHeading>
+              <PageHeading eyebrow="Explicar; lo que también sale en los problemas">Otros cambios de placa</PageHeading>
               <Reveal at={0} beat={beat}>
-                <p><strong>De 60 Hz a 50 Hz con el mismo flujo.</strong> El flujo va con U/f: hay que bajar la tensión en la misma proporción (× 5/6). La velocidad y la potencia también bajan a 5/6; el par y la corriente nominales no cambian.</p>
+                <p><strong>De 60 Hz a 50 Hz con el mismo flujo.</strong> El flujo va con <M tex={String.raw`U/f`} />: hay que bajar la tensión en la misma proporción (× 5/6). La velocidad y la potencia también bajan a 5/6; el par y la corriente nominales no cambian.</p>
               </Reveal>
               <Reveal at={1} beat={beat}>
                 <p><strong>Más entrehierro.</strong> El aire es lo que más cuesta magnetizar: con más entrehierro hace falta más corriente magnetizante, sube la corriente de vacío y empeora el factor de potencia.</p>
@@ -112,7 +104,7 @@ export default function M05Conexion() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Cómo se calcula · fórmula y proceso">Cómo se calcula: arranque directo y estrella-triángulo</PageHeading>
+              <PageHeading eyebrow="Cómo se calcula; fórmula y proceso">Cómo se calcula: arranque directo y estrella-triángulo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Datos: placa del motor (potencia, tensiones, velocidad, corriente) y relaciones de arranque del catálogo; par que pide la carga. Se comparan los arranques.</p>
@@ -132,29 +124,25 @@ export default function M05Conexion() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: conecta el motor</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: conecta el motor</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El motor del ejemplo, de 400/690 V, se instala en una red de 400 V con un arrancador estrella-triángulo. Elige cómo arranca y cómo trabaja.</p>
                 <p className="nb-caption">Pulsa sobre cada esquema para cambiar su conexión.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: conexión de arranque y de marcha">
-                  <text x={120} y={30} textAnchor="middle" fontSize={13} fill={C.ink}>arranque</text>
-                  <Connection cx={120} cy={110} kind={state.start} color={C.curve} />
-                  <Toggle x={40} y={180} w={160} label={`arranque en ${NAME[state.start]}`} on color={C.curve} onPress={() => set({ start: state.start === "Y" ? "D" : "Y" })} />
-                  <text x={360} y={30} textAnchor="middle" fontSize={13} fill={C.ink}>marcha</text>
-                  <Connection cx={360} cy={110} kind={state.run} color={C.tangent} />
-                  <Toggle x={280} y={180} w={160} label={`marcha en ${NAME[state.run]}`} on color={C.tangent} onPress={() => set({ run: state.run === "Y" ? "D" : "Y" })} />
-                  <Bar x={190} y={240} w={180} value={startShare} max={1} color={C.derivative} label="corriente al arrancar" text={startShare < 1 ? "1/3" : "directa"} />
-                  <Bar x={190} y={272} w={180} value={runShare} max={1} color={runShare < 1 ? C.derivative : C.tangent} label="tensión por bobina" text={runShare < 1 ? "231 V" : "400 V"} />
-                </svg>
+                <MotorConnChallengeFigure
+                  start={state.start}
+                  run={state.run}
+                  startShare={startShare}
+                  runShare={runShare}
+                  onToggleStart={() => set({ start: state.start === "Y" ? "D" : "Y" })}
+                  onToggleRun={() => set({ run: state.run === "Y" ? "D" : "Y" })}
+                />
               </div>
             </div>
           </>

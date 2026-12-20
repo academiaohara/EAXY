@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -86,7 +86,7 @@ export default function E10Decimales() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · de diez en diez">El sistema decimal</PageHeading>
+              <PageHeading eyebrow="Explicar; de diez en diez">El sistema decimal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -115,7 +115,7 @@ export default function E10Decimales() {
           const rx = (k: number) => 300 + k * 56;
           return (
             <>
-              <PageHeading eyebrow="Explicar · acaba o se repite">Clases de decimales</PageHeading>
+              <PageHeading eyebrow="Explicar; acaba o se repite">Clases de decimales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -202,7 +202,7 @@ export default function E10Decimales() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar casillas">De decimal a fracción</PageHeading>
+              <PageHeading eyebrow="Explicar; contar casillas">De decimal a fracción</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -240,7 +240,7 @@ export default function E10Decimales() {
             w = 400;
           return (
             <>
-              <PageHeading eyebrow="Explicar · cifra a cifra">Ordenar decimales</PageHeading>
+              <PageHeading eyebrow="Explicar; cifra a cifra">Ordenar decimales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -302,15 +302,13 @@ export default function E10Decimales() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ordenar cinco decimales</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ordenar cinco decimales</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra las tarjetas para ordenarlas de menor a mayor, de izquierda a derecha.</p>
                 <p className="nb-caption">Arrastra el punto de debajo de cada tarjeta a otra casilla.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

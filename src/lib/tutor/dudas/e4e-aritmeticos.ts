@@ -144,7 +144,7 @@ export const DUDAS_E4E_ARITMETICOS: ExerciseDoubts[] = [
   {
     id: "e4e-aritmeticos-mezcla",
     setId: "e4e-aritmeticos",
-    index: 2,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -203,7 +203,7 @@ export const DUDAS_E4E_ARITMETICOS: ExerciseDoubts[] = [
   {
     id: "e4e-aritmeticos-encuentro",
     setId: "e4e-aritmeticos",
-    index: 3,
+    index: 5,
     course: "4.º de ESO",
     sections: [
       {
@@ -271,7 +271,7 @@ export const DUDAS_E4E_ARITMETICOS: ExerciseDoubts[] = [
   {
     id: "e4e-aritmeticos-indice",
     setId: "e4e-aritmeticos",
-    index: 4,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -346,7 +346,7 @@ export const DUDAS_E4E_ARITMETICOS: ExerciseDoubts[] = [
   {
     id: "e4e-aritmeticos-compuesto",
     setId: "e4e-aritmeticos",
-    index: 5,
+    index: 10,
     course: "4.º de ESO",
     sections: [
       {
@@ -404,6 +404,293 @@ export const DUDAS_E4E_ARITMETICOS: ExerciseDoubts[] = [
               { say: "Multiplicamos.", tex: String.raw`5\,000 \cdot 1{,}0609 = 5\,304{,}50` },
             ],
             result: { say: "El exponente es el número de años." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-aritmeticos-ciclistas",
+    setId: "e4e-aritmeticos",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ari4-ciclistas-1a",
+            question: "¿Por qué 0,75?",
+            steps: [
+              { say: "Pasamos tres cuartos de hora a decimal: 3 : 4 = 0,75." },
+            ],
+            result: { say: "Le saca 15 km." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ari4-ciclistas-2a",
+            question: "¿Por qué restamos las velocidades?",
+            steps: [
+              { say: "Van en el mismo sentido: miramos lo que se acercan, que es la diferencia." },
+            ],
+            result: { say: "Se acercan 5 km cada hora." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ari4-ciclistas-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos el segundo en 3 h: 75 km." },
+              { say: "Calculamos el primero en 3,75 h: 75 km." },
+            ],
+            result: { say: "Están en el mismo punto." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-aritmeticos-piso",
+    setId: "e4e-aritmeticos",
+    index: 3,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ari4-piso-1a",
+            question: "¿Por qué por 1,10?",
+            steps: [
+              { say: "Sumamos al 100 % del precio su 10 %: el 110 %, o sea, 1,10." },
+            ],
+            result: { say: "220 000 €." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ari4-piso-2a",
+            question: "¿Por qué los 6 000 no llevan IVA?",
+            steps: [
+              { say: "Leemos el enunciado: el IVA es del piso; los gastos son una cantidad aparte." },
+            ],
+            result: { say: "Se suman tal cual." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-aritmeticos-socios",
+    setId: "e4e-aritmeticos",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ari4-socios-1a",
+            question: "¿El 8 % de qué?",
+            steps: [
+              { say: "Calculamos el 8 % de todo lo invertido entre los tres." },
+            ],
+            result: { say: "20 000 € de beneficio." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ari4-socios-2a",
+            question: "¿Por qué restamos?",
+            steps: [
+              { say: "Completamos el 100 % del capital con lo que pone el tercero." },
+            ],
+            result: { say: "15 %." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ari4-socios-3a",
+            question: "¿Por qué los mismos porcentajes?",
+            steps: [
+              { say: "Repartimos de forma proporcional: quien puso más, cobra más en la misma proporción." },
+            ],
+            result: { say: "Suman 20 000 €." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-aritmeticos-camion-coche",
+    setId: "e4e-aritmeticos",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ari4-camion-coche-1a",
+            question: "¿Por qué d entre la velocidad?",
+            steps: [
+              { say: "Calculamos el tiempo de cada uno: distancia entre velocidad." },
+              { say: "Pasamos los 20 minutos a horas: un tercio." },
+            ],
+            result: { say: "Diferencia de tiempos = 1/3 h." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ari4-camion-coche-2a",
+            question: "¿Por qué 360?",
+            steps: [
+              { say: "Buscamos el mínimo común múltiplo de 90 y 120: 360." },
+            ],
+            result: { say: "d/90 = 4d/360 y d/120 = 3d/360." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ari4-camion-coche-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos los tiempos: el camión tarda 120 : 90 = 1 h 20 min; el coche, 1 h." },
+              { say: "Restamos: 20 minutos." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-aritmeticos-zapatos",
+    setId: "e4e-aritmeticos",
+    index: 8,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ari4-zapatos-1a",
+            question: "¿Por qué el 85 %?",
+            steps: [
+              { say: "Quitamos al precio entero el 15 % de rebaja." },
+            ],
+            result: { say: "Pagamos 0,85 del precio." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ari4-zapatos-2a",
+            question: "¿Por qué no sumo el 15 % a 76,50?",
+            steps: [
+              { say: "Calculamos el 15 % sobre el precio de antes, no sobre el rebajado." },
+              { say: "Probamos: 76,50 · 1,15 = 87,98, que no es correcto." },
+            ],
+            result: { say: "Hay que dividir entre 0,85." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ari4-zapatos-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Rebajamos 90 € un 15 %: 90 · 0,85 = 76,50." },
+            ],
+            result: { say: "Coincide." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-aritmeticos-cafe",
+    setId: "e4e-aritmeticos",
+    index: 11,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ari4-cafe-1a",
+            question: "¿De dónde salen 1 000 y 400?",
+            steps: [
+              { say: "Multiplicamos los sacos por lo que pesa cada uno: 20 · 50 y 10 · 40." },
+            ],
+            result: { say: "1 400 kg de café." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ari4-cafe-2a",
+            question: "¿Por qué no hago la media de 9 y 12,5?",
+            steps: [
+              { say: "Comprobamos que hay más kilos del barato: la media tiene que pesar más hacia 9." },
+              { say: "Dividimos coste total entre kilos totales." },
+            ],
+            result: { say: "10 €/kg, no 10,75." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ari4-cafe-3a",
+            question: "¿Ganar 2 € por kilo?",
+            steps: [
+              { say: "Sumamos la ganancia al coste de cada kilo." },
+            ],
+            result: { say: "Vendemos a 12 €/kg." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ari4-cafe-4a",
+            question: "¿Por qué entre 4?",
+            steps: [
+              { say: "Contamos cuántas bolsas de 250 g caben en 1 000 g: 4." },
+            ],
+            result: { say: "Cada bolsa a 3 €." },
           },
         ],
       },

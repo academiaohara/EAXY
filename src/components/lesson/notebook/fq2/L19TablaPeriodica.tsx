@@ -1,9 +1,11 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { Formula, Note, PageHeading } from "../primitives";
+import { Agarre } from "../interactivos/Agarre";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { arrowHeadPath, C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Atom, ELEMENTS, shells } from "./atomo";
 
@@ -26,14 +28,13 @@ export function placeOf(z: number) {
 
 /** Reto: llevar la ficha del cloro (Z = 17) a su casilla. */
 type State = { period: number; col: number; checked: boolean };
-const INITIAL: State = { period: 1, col: 3, checked: false };
+const INITIAL: State = { period: 2, col: 3, checked: false };
 const validate = (raw: unknown): State => {
   const s = (raw ?? {}) as Partial<State>;
   const p = typeof s.period === "number" && [1, 2, 3].includes(s.period) ? s.period : 1;
   const c = typeof s.col === "number" && Number.isInteger(s.col) && s.col >= 0 && s.col <= 7 ? s.col : 3;
-  return { period: p, col: c, checked: s.checked === true };
+  return { period: p === 1 && c > 0 && c < 7 ? 2 : p, col: c, checked: s.checked === true };
 };
-
 export function checkPlace(period: number, col: number) {
   if (period === 3 && col === 6) return { ok: true, message: "Conseguido: 2, 8, 7. Tres capas, periodo 3; siete electrones en la última, grupo 17, el de los halógenos." };
   if (period !== 3) return { ok: false, message: `Está en el periodo ${period}, pero el cloro reparte sus electrones en tres capas (2, 8, 7): periodo 3.` };
@@ -45,6 +46,42 @@ export default function L19TablaPeriodica() {
   const result = state.checked ? checkPlace(state.period, state.col) : null;
   const cellX = (col: number) => GX + col * CW;
   const cellY = (p: number) => GY + (p - 1) * CH;
+  const place = (p: number, c: number) => {
+    const period = Math.max(1, Math.min(3, p));
+    const col = period === 1 ? (c < 4 ? 0 : 7) : Math.max(0, Math.min(7, c));
+    setState((s) => s.period === period && s.col === col ? s : { period, col, checked: false });
+  };
+
+  const headers = (activeCol?: number, activePeriod?: number, accent = C.secant) => (
+    <g>
+      {GROUPS.map((g, col) => (
+        <text
+          key={`gh-${g}`}
+          x={cellX(col) + (CW - 4) / 2}
+          y={GY - 10}
+          textAnchor="middle"
+          fontSize={11.5}
+          fontWeight={activeCol === col ? 700 : 400}
+          fill={activeCol === col ? accent : C.muted}
+        >
+          {g}
+        </text>
+      ))}
+      {[1, 2, 3].map((p) => (
+        <text
+          key={`ph-${p}`}
+          x={GX - 10}
+          y={cellY(p) + 31}
+          textAnchor="end"
+          fontSize={11.5}
+          fontWeight={activePeriod === p ? 700 : 400}
+          fill={activePeriod === p ? accent : C.muted}
+        >
+          {p}
+        </text>
+      ))}
+    </g>
+  );
 
   const grid = (hi?: number[]) =>
     Array.from({ length: 18 }, (_, i) => {
@@ -53,11 +90,11 @@ export default function L19TablaPeriodica() {
       const on = hi?.includes(z);
       return (
         <g key={z}>
-          <rect x={cellX(col)} y={cellY(period)} width={CW - 4} height={CH - 4} rx={4} fill={on ? `${C.derivative}33` : "#fffef7"} stroke={on ? C.derivative : C.muted} strokeWidth={on ? 2 : 1} />
-          <text x={cellX(col) + 6} y={cellY(period) + 14} fontSize={10} fill={C.muted}>
+          <rect x={cellX(col)} y={cellY(period)} width={CW - 4} height={CH - 4} rx={6} fill={on ? "#ffeedf" : "#f7f9fc"} stroke={on ? C.derivative : "#b4c3d6"} strokeWidth={on ? 2 : 1} />
+          <text x={cellX(col) + 6} y={cellY(period) + 14} fontSize={11} fill={on ? C.derivative : C.muted}>
             {z}
           </text>
-          <text x={cellX(col) + (CW - 4) / 2} y={cellY(period) + 36} textAnchor="middle" fontSize={17} fill={C.ink}>
+          <text x={cellX(col) + (CW - 4) / 2} y={cellY(period) + 39} textAnchor="middle" fontSize={21} fontWeight={700} fill={C.ink}>
             {ELEMENTS[z]}
           </text>
         </g>
@@ -100,12 +137,12 @@ export default function L19TablaPeriodica() {
   ];
 
   return (
-    <Notebook lessonId="fq2-19" title="La tabla periódica" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-19" title="La tabla periódica" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · una tabla ordenada">Ordenados por Z</PageHeading>
+              <PageHeading eyebrow="Explicar; una tabla ordenada">Ordenados por Z</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -117,7 +154,22 @@ export default function L19TablaPeriodica() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tabla periódica de los primeros dieciocho elementos">
+                    <text x={240} y={32} textAnchor="middle" fontSize={12.5} fill={C.muted}>
+                      Z aumenta de izquierda a derecha
+                    </text>
+                    <line x1={188} x2={286} y1={43} y2={43} stroke={C.muted} strokeWidth={1.3} />
+                    <path d={arrowHeadPath(188, 43, 292, 43, 6.5)} fill={C.muted} />
+                    {headers()}
                     {grid(beat >= 1 ? [3, 11] : undefined)}
+                    {beat >= 1 && (
+                      <g>
+                        <rect x={40} y={252} width={396} height={36} rx={8} fill={`${C.derivative}12`} stroke={`${C.derivative}44`} strokeWidth={1.1} />
+                        <rect x={54} y={264} width={12} height={12} rx={3} fill={`${C.derivative}33`} stroke={C.derivative} strokeWidth={1.5} />
+                        <text x={74} y={275} fontSize={12.5} fill={C.derivative}>
+                          Li (3) y Na (11): empieza una capa nueva → baja una fila
+                        </text>
+                      </g>
+                    )}
                   </svg>
                 </div>
               </div>
@@ -127,7 +179,7 @@ export default function L19TablaPeriodica() {
           const cl = shells(17);
           return (
             <>
-              <PageHeading eyebrow="Explicar · filas y columnas">Periodos y grupos</PageHeading>
+              <PageHeading eyebrow="Explicar; filas y columnas">Periodos y grupos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -140,14 +192,35 @@ export default function L19TablaPeriodica() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Átomos de sodio y de cloro con sus capas">
-                    <Atom cx={120} cy={150} protons={11} neutrons={12} electrons={11} scale={0.85} />
-                    <text x={120} y={290} textAnchor="middle" fontSize={14} fill={C.ink}>
+                    <Atom cx={120} cy={136} protons={11} neutrons={12} electrons={11} scale={0.76} />
+                    <circle cx={120} cy={136} r={110 * 0.76} fill="none" stroke={C.derivative} strokeWidth={1.8} strokeDasharray="4 4" opacity={0.75} />
+                    <circle cx={120} cy={136 - 110 * 0.76} r={7.5} fill="none" stroke={C.derivative} strokeWidth={1.6} />
+                    <text x={120} y={248} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
                       Na: 2, 8, 1
                     </text>
+                    <text x={120} y={268} textAnchor="middle" fontSize={12.5} fill={C.muted}>
+                      3 capas → periodo 3
+                    </text>
+                    <text x={120} y={286} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.derivative}>
+                      {hsub("1 e⁻ final → grupo 1")}
+                    </text>
+
                     <g opacity={beat >= 1 ? 1 : 0.2}>
-                      <Atom cx={350} cy={150} protons={17} neutrons={18} electrons={17} scale={0.85} />
-                      <text x={350} y={290} textAnchor="middle" fontSize={14} fill={C.ink}>
+                      <Atom cx={356} cy={136} protons={17} neutrons={18} electrons={17} scale={0.76} />
+                      <circle cx={356} cy={136} r={110 * 0.76} fill="none" stroke={C.curve} strokeWidth={1.8} strokeDasharray="4 4" opacity={0.75} />
+                      {Array.from({ length: 7 }, (_, i) => {
+                        const a = (2 * Math.PI * i) / 7 - Math.PI / 2;
+                        const r = 110 * 0.76;
+                        return <circle key={i} cx={356 + r * Math.cos(a)} cy={136 + r * Math.sin(a)} r={7.5} fill="none" stroke={C.curve} strokeWidth={1.6} />;
+                      })}
+                      <text x={356} y={248} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
                         Cl: 2, 8, 7
+                      </text>
+                      <text x={356} y={268} textAnchor="middle" fontSize={12.5} fill={C.muted}>
+                        3 capas → periodo 3
+                      </text>
+                      <text x={356} y={286} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.curve}>
+                        {hsub("7 e⁻ finales → grupo 17")}
                       </text>
                     </g>
                   </svg>
@@ -159,7 +232,7 @@ export default function L19TablaPeriodica() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tipos de elementos">Metales, no metales y gases nobles</PageHeading>
+              <PageHeading eyebrow="Explicar; tipos de elementos">Metales, no metales y gases nobles</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -172,6 +245,7 @@ export default function L19TablaPeriodica() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tabla con metales, no metales y gases nobles coloreados">
+                    {headers()}
                     {Array.from({ length: 18 }, (_, i) => {
                       const z = i + 1;
                       const { period, col } = placeOf(z);
@@ -180,22 +254,36 @@ export default function L19TablaPeriodica() {
                       const color = noble ? C.point : metal ? C.secant : C.curve;
                       return (
                         <g key={z} opacity={noble && beat < 1 ? 0.3 : 1}>
-                          <rect x={cellX(col)} y={cellY(period)} width={CW - 4} height={CH - 4} rx={4} fill={`${color}33`} stroke={color} />
-                          <text x={cellX(col) + (CW - 4) / 2} y={cellY(period) + 32} textAnchor="middle" fontSize={16} fill={C.ink}>
+                          <rect x={cellX(col)} y={cellY(period)} width={CW - 4} height={CH - 4} rx={4} fill={`${color}33`} stroke={color} strokeWidth={1.3} />
+                          <text x={cellX(col) + 6} y={cellY(period) + 14} fontSize={10} fill={C.muted}>
+                            {z}
+                          </text>
+                          <text x={cellX(col) + (CW - 4) / 2} y={cellY(period) + 36} textAnchor="middle" fontSize={17} fill={C.ink}>
                             {ELEMENTS[z]}
                           </text>
                         </g>
                       );
                     })}
-                    <text x={60} y={270} fontSize={13} fill={C.secant}>
-                      metales
+                    <line x1={112} x2={95} y1={96} y2={96} stroke={C.curve} strokeWidth={1.2} />
+                    <path d={arrowHeadPath(112, 96, 90, 96, 6)} fill={C.curve} />
+                    <text x={117} y={100} fontSize={11.5} fill={C.curve}>
+                      H es no metal
                     </text>
-                    <text x={180} y={270} fontSize={13} fill={C.curve}>
-                      no metales
+
+                    <rect x={36} y={260} width={12} height={12} rx={3} fill={`${C.secant}33`} stroke={C.secant} />
+                    <text x={54} y={271} fontSize={12} fill={C.secant}>
+                      {hsub("metales (pierden e⁻)")}
                     </text>
-                    <text x={330} y={270} fontSize={13} fill={C.point} opacity={beat >= 1 ? 1 : 0.3}>
-                      gases nobles
+                    <rect x={192} y={260} width={12} height={12} rx={3} fill={`${C.curve}33`} stroke={C.curve} />
+                    <text x={210} y={271} fontSize={12} fill={C.curve}>
+                      {hsub("no metales (ganan e⁻)")}
                     </text>
+                    <g opacity={beat >= 1 ? 1 : 0.3}>
+                      <rect x={356} y={260} width={12} height={12} rx={3} fill={`${C.point}33`} stroke={C.point} />
+                      <text x={374} y={271} fontSize={12} fill={C.point}>
+                        gases nobles
+                      </text>
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -204,54 +292,42 @@ export default function L19TablaPeriodica() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Coloca el cloro</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Coloca el cloro</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El cloro tiene Z = 17. Llévalo a su casilla de la tabla.</p>
-                <p className="nb-caption">Arrastra la ficha verde: salta de casilla en casilla.</p>
+                <p className="nb-caption">Arrastra la ficha Cl o muévela con las flechas. Usa las capas para elegir el periodo y los electrones exteriores para localizar el grupo.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: tabla periódica vacía y ficha del cloro">
-                  {[1, 2, 3].map((p) =>
-                    GROUPS.map((g, col) => (
-                      <rect key={`${p}-${g}`} x={cellX(col)} y={cellY(p)} width={CW - 4} height={CH - 4} rx={4} fill="#fffef7" stroke={C.muted} strokeDasharray="3 3" />
-                    )),
-                  )}
-                  {GROUPS.map((g, col) => (
-                    <text key={g} x={cellX(col) + (CW - 4) / 2} y={GY - 8} textAnchor="middle" fontSize={11} fill={C.muted}>
-                      {g}
-                    </text>
-                  ))}
-                  {[1, 2, 3].map((p) => (
-                    <text key={p} x={GX - 8} y={cellY(p) + 30} textAnchor="end" fontSize={11} fill={C.muted}>
-                      {p}
-                    </text>
-                  ))}
-                  <rect x={cellX(state.col)} y={cellY(state.period)} width={CW - 4} height={CH - 4} rx={4} fill={`${solved ? C.tangent : C.secant}44`} stroke={solved ? C.tangent : C.secant} strokeWidth={2} pointerEvents="none" />
-                  <text x={cellX(state.col) + (CW - 4) / 2} y={cellY(state.period) + 34} textAnchor="middle" fontSize={17} fill={C.ink} pointerEvents="none">
-                    Cl
-                  </text>
-                  <DraggablePoint
-                    x={cellX(state.col) + (CW - 4) / 2}
-                    y={cellY(state.period) + CH - 12}
-                    label={`Ficha del cloro en periodo ${state.period}, grupo ${GROUPS[state.col]}`}
-                    color={solved ? C.tangent : C.tangent}
-                    step={CW}
-                    onMove={(mx, my) => {
-                      const col = Math.max(0, Math.min(7, Math.round((mx - GX - (CW - 4) / 2) / CW)));
-                      const period = Math.max(1, Math.min(3, Math.round((my - GY - CH + 12) / CH) + 1));
-                      setState((s) => (s.col === col && s.period === period ? s : { col, period, checked: false }));
-                    }}
-                  />
-                  <text x={240} y={GY + 3 * CH + 34} textAnchor="middle" fontSize={14} fill={C.muted}>
-                    Cl: 2, 8, 7
-                  </text>
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Tabla de los tres primeros periodos y ficha del cloro">
+                  <text x={240} y={28} textAnchor="middle" fontSize={15} fill={C.ink}>Grupos</text>
+                  <text x={14} y={154} transform="rotate(-90 14 154)" textAnchor="middle" fontSize={13} fill={C.muted}>Periodos</text>
+                  {headers(state.col, state.period, C.tangent)}
+                  {Array.from({ length: 18 }, (_, i) => {
+                    const { col, period } = placeOf(i + 1);
+                    const lit = state.col === col || state.period === period;
+                    return <rect key={i} x={cellX(col)} y={cellY(period)} width={CW - 4} height={CH - 4} rx={6}
+                      fill={lit ? `${C.tangent}12` : "#f7f9fc"} stroke={lit ? C.tangent : "#b4c3d6"} />;
+                  })}
+                  <Agarre x={cellX(state.col) + 23} y={cellY(state.period) + 26}
+                    label={`Ficha de cloro. Periodo ${state.period}, grupo ${GROUPS[state.col]}`}
+                    onMove={(x, y) => place(Math.round((y - GY - 26) / CH) + 1, Math.round((x - GX - 23) / CW))}
+                    onStep={(d, key) => {
+                      if (key === "ArrowUp" || key === "ArrowDown") place(state.period - d, state.col);
+                      else place(state.period, state.col + d * (state.period === 1 ? 7 : 1));
+                    }}>
+                    <rect x={-23} y={-26} width={46} height={52} rx={6} fill={solved ? C.tangent : "#d9f4e7"} stroke={C.tangent} strokeWidth={2} />
+                    <g fill={solved ? "white" : C.ink}>
+                      <text x={-17} y={-11} fontSize={11}>17</text>
+                      <text y={14} fontSize={22} fontWeight={700} textAnchor="middle">Cl</text>
+                    </g>
+                  </Agarre>
+                  <text x={240} y={268} textAnchor="middle" fontSize={16} fill={C.ink}>Cloro · 2, 8, 7</text>
+                  <text x={240} y={294} textAnchor="middle" fontSize={15} fill={C.tangent}>Periodo {state.period} · Grupo {GROUPS[state.col]}</text>
                 </svg>
               </div>
             </div>

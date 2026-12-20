@@ -158,7 +158,7 @@ export const DUDAS_E4E_REALES: ExerciseDoubts[] = [
   {
     id: "e4e-reales-potencias",
     setId: "e4e-reales",
-    index: 2,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -211,7 +211,7 @@ export const DUDAS_E4E_REALES: ExerciseDoubts[] = [
   {
     id: "e4e-reales-extraer",
     setId: "e4e-reales",
-    index: 3,
+    index: 5,
     course: "4.º de ESO",
     sections: [
       {
@@ -280,7 +280,7 @@ export const DUDAS_E4E_REALES: ExerciseDoubts[] = [
   {
     id: "e4e-reales-sumar",
     setId: "e4e-reales",
-    index: 4,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -347,7 +347,7 @@ export const DUDAS_E4E_REALES: ExerciseDoubts[] = [
   {
     id: "e4e-reales-racionalizar",
     setId: "e4e-reales",
-    index: 5,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -418,6 +418,216 @@ export const DUDAS_E4E_REALES: ExerciseDoubts[] = [
               { say: "Calculamos con decimales los dos lados.", tex: String.raw`\frac{1}{2{,}236 - 2} \approx 4{,}24 \qquad 2{,}236 + 2 \approx 4{,}24` },
             ],
             result: { say: "Coinciden: el resultado es correcto." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-reales-racional-o-no",
+    setId: "e4e-reales",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rea4-racional-o-no-1a",
+            question: "¿Por qué la diagonal es lado por raíz de 2?",
+            steps: [
+              { say: "Aplicamos Pitágoras al triángulo de dos lados iguales: d² = l² + l² = 2l²." },
+            ],
+            result: { say: "d = l · raíz de 2." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rea4-racional-o-no-2a",
+            question: "¿9 pi no es un número?",
+            steps: [
+              { say: "Sí, pero comprobamos que multiplicar un irracional por un entero no lo vuelve racional." },
+            ],
+            result: { say: "9π es irracional." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rea4-racional-o-no-3a",
+            question: "¿Por qué 81?",
+            steps: [
+              { say: "Restamos 1 681 − 1 600 = 81, un cuadrado perfecto." },
+            ],
+            result: { say: "La raíz es 9." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-reales-extraer",
+    setId: "e4e-reales",
+    index: 3,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rea4-extraer-1a",
+            question: "¿Por qué buscamos cubos?",
+            steps: [
+              { say: "Comprobamos el índice de la raíz: es 3, así que salen los factores elevados a 3." },
+            ],
+            result: { say: "54 = 2 · 27 = 2 · 3³." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rea4-extraer-2a",
+            question: "¿Para qué reescribimos?",
+            steps: [
+              { say: "Separamos lo que puede salir de lo que no, para verlo claro." },
+            ],
+            result: { say: "Cubos: 3³ y x³." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rea4-extraer-3a",
+            question: "¿Por qué el 2 y una x se quedan?",
+            steps: [
+              { say: "Vemos que no forman un cubo: no podemos sacarlos." },
+            ],
+            result: { say: "Quedan dentro: 2x." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-reales-cuadrado-50",
+    setId: "e4e-reales",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rea4-cuadrado-50-1a",
+            question: "¿Por qué 25 · 2?",
+            steps: [
+              { say: "Buscamos el mayor cuadrado que divide a 50: 25." },
+            ],
+            result: { say: "La raíz de 25 sale como 5." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rea4-cuadrado-50-2a",
+            question: "¿Por qué raíz de 2 por raíz de 2 es 2?",
+            steps: [
+              { say: "Multiplicamos las raíces: raíz de 4, que es 2." },
+            ],
+            result: { say: "La diagonal sale entera: 10 cm." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-reales-sumar",
+    setId: "e4e-reales",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rea4-sumar-1a",
+            question: "¿Cómo sale 3 raíz de 2?",
+            steps: [
+              { say: "Escribimos 18 = 9 · 2 y sacamos la raíz de 9, que es 3." },
+            ],
+            result: { say: "Igual con 25, 4 y 16." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rea4-sumar-2a",
+            question: "¿Por qué ahora se pueden sumar?",
+            steps: [
+              { say: "Comprobamos que todos tienen la misma raíz, raíz de 2: se suman como 3a + 5a." },
+            ],
+            result: { say: "Radicales semejantes." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-reales-racionalizar-cubica",
+    setId: "e4e-reales",
+    index: 10,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rea4-racionalizar-cubica-1a",
+            question: "¿Por qué raíz cúbica de 4 y no de 2?",
+            steps: [
+              { say: "Probamos con raíz cúbica de 2: nos daría raíz cúbica de 4, que no es exacta." },
+              { say: "Necesitamos 2³ dentro: nos faltan dos doses." },
+            ],
+            result: { say: "Multiplicamos por raíz cúbica de 2²." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rea4-racionalizar-cubica-2a",
+            question: "¿Por qué arriba también?",
+            steps: [
+              { say: "Multiplicamos arriba y abajo por lo mismo para no cambiar el valor de la fracción." },
+            ],
+            result: { say: "Es como multiplicar por 1." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rea4-racionalizar-cubica-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos con la calculadora: 6 : 1,26 y 3 · 1,587 dan los dos unos 4,76." },
+            ],
+            result: { say: "Coinciden." },
           },
         ],
       },

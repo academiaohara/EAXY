@@ -1,11 +1,22 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Card, Link } from "./piezas";
+import { useTween } from "../tween";
+import {
+  Badge,
+  CadBackdrop,
+  ForceArrow,
+  IsoBlock,
+  q,
+  TecDefs,
+  ToggleChip,
+  TPAL,
+  useTecId,
+} from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 03 Materiales de uso técnico · 3. La madera y sus derivados. */
 
@@ -28,35 +39,55 @@ export function checkPlywood(dir: number[]) {
   return { ok: true, message: "Conseguido: cada chapa cruza a sus vecinas y las caras llevan la veta a lo largo. Lo que una chapa se hincha lo frena la siguiente." };
 }
 
-/** Chapas del reto en perspectiva: paralelogramos apilados con la veta dibujada. */
-const LX = 150;
-const LW = 220;
-const SK = 50;
-const LH = 26;
-const LY = (i: number) => 40 + i * 44;
+/** Chapas del reto en perspectiva explosionada 2.5D con veta dibujada. */
+const LX = 104;
+const LW = 204;
+const SK = 42;
+const LH = 24;
+const LY = (i: number) => 46 + i * 44;
 
-function Veneer({ i, dir, color }: { i: number; dir: number; color: string }) {
+function Veneer({ i, dir, solved }: { i: number; dir: number; solved: boolean }) {
   const y = LY(i);
+  const stroke = solved ? TPAL.ok : TPAL.woodStroke;
+  const fill = solved ? TPAL.okSoft : dir === 0 ? TPAL.woodLight : TPAL.woodMid;
   const pts = `${LX + SK},${y} ${LX + SK + LW},${y} ${LX + LW},${y + LH} ${LX},${y + LH}`;
   const lines =
     dir === 0
-      ? [0.25, 0.5, 0.75].map((t) => ({ x1: LX + SK * (1 - t) + 6, y1: y + LH * t, x2: LX + SK * (1 - t) + LW - 6, y2: y + LH * t }))
-      : Array.from({ length: 9 }, (_, k) => {
-          const x = LX + 22 + k * 24;
-          return { x1: x + SK - 6, y1: y + 3, x2: x + 6, y2: y + LH - 3 };
+      ? [0.28, 0.54, 0.78].map((t) => ({
+          x1: q(LX + SK * (1 - t) + 8),
+          y1: q(y + LH * t),
+          x2: q(LX + SK * (1 - t) + LW - 8),
+          y2: q(y + LH * t),
+        }))
+      : Array.from({ length: 8 }, (_, k) => {
+          const x = LX + 20 + k * 24;
+          return { x1: q(x + SK - 6), y1: q(y + 3), x2: q(x + 6), y2: q(y + LH - 3) };
         });
+
   return (
     <g>
-      <polygon points={pts} fill={`${color}33`} stroke={C.ink} strokeWidth={1.5} />
+      <polygon points={pts} fill={fill} stroke={stroke} strokeWidth={1.5} strokeLinejoin="round" />
+      {/* Canto frontal 2.5D */}
+      <rect x={LX} y={y + LH} width={LW} height={4} fill={solved ? "#86efac" : TPAL.woodDark} stroke={stroke} strokeWidth={1} />
       {lines.map((l) => (
-        <line key={`${l.x1}-${l.y1}`} {...l} stroke={color} strokeWidth={1.2} />
+        <line key={`${l.x1}-${l.y1}`} {...l} stroke={solved ? TPAL.ok : TPAL.woodStroke} strokeOpacity={0.75} strokeWidth={1.2} pointerEvents="none" />
       ))}
     </g>
   );
 }
 
+const DERIVED = [
+  { id: "ply", title: "Contrachapado", sub: "chapas cruzadas a 90°", detail: "Gran resistencia sin combarse: ideal para fondos y maquetas." },
+  { id: "chip", title: "Aglomerado", sub: "virutas prensadas con cola", detail: "Económico y uniforme; suele recubrirse con melamina." },
+  { id: "mdf", title: "Tablero DM (MDF)", sub: "fibras muy finas prensadas", detail: "Superficie lisa sin veta, fácil de fresar y lacar." },
+] as const;
+
 export default function L17Madera() {
+  const svgId = useTecId();
   const [state, setState] = useNotebookState("tec1-17", INITIAL, validate);
+  const [humid, setHumid] = useState(false);
+  const [derivedIdx, setDerivedIdx] = useState(0);
+
   const result = state.checked ? checkPlywood(state.dir) : null;
   const solved = result?.ok === true;
   const flip = (i: number) => setState((s) => ({ dir: s.dir.map((d, j) => (j === i ? 1 - d : d)), checked: false }));
@@ -88,119 +119,312 @@ export default function L17Madera() {
     },
   ];
 
+  const resetAll = () => {
+    setHumid(false);
+    setDerivedIdx(0);
+    setState(INITIAL);
+  };
+
   return (
-    <Notebook lessonId="tec1-17" title="La madera y sus derivados" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · blandas y duras">Un material renovable</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Maderas blandas, como el pino: crecen rápido, son ligeras y baratas. Maderas duras, como el roble: crecen despacio, son densas y caras.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Es ligera, aísla y se trabaja con facilidad. A cambio, absorbe humedad, arde y puede pudrirse.</p>
-                    <Note tone="blue">Su punto débil: cambia de tamaño con la humedad.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Madera blanda y madera dura">
-                    <Card x={130} y={120} w={180} h={56} label="blanda" sub="pino, abeto" color={C.secant} />
-                    <Card x={350} y={120} w={180} h={56} label="dura" sub="roble, haya, nogal" color={C.derivative} />
-                    {beat >= 1 && (
-                      <g>
-                        <rect x={160} y={210} width={160} height={40} fill={`${C.secant}33`} stroke={C.ink} />
-                        <rect x={148} y={206} width={184} height={48} fill="none" stroke={C.curve} strokeDasharray="5 4" />
-                        <text x={240} y={280} textAnchor="middle" fontSize={12} fill={C.curve}>
-                          se hincha con la humedad
-                        </text>
-                      </g>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · cinco pasos">Del bosque al taller</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Tala, descortezado y aserrado en tablones. Después, secado al aire o en horno, y cepillado.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Los derivados aprovechan chapas, virutas o fibras pegadas: contrachapado, aglomerado y DM. Corrigen los defectos de la madera maciza.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pasos de la madera y tableros derivados">
-                    {["tala", "descortezado", "aserrado", "secado", "cepillado"].map((t, i) => (
-                      <g key={t}>
-                        <Card x={50 + i * 95} y={80} w={90} h={36} label={t} color={C.secant} />
-                        <text x={50 + i * 95} y={116} textAnchor="middle" fontSize={11} fill={C.muted}>
-                          {i + 1}
-                        </text>
-                      </g>
-                    ))}
-                    {beat >= 1 && <Card x={90} y={200} w={130} h={52} label="contrachapado" sub="chapas cruzadas" color={C.tangent} />}
-                    {beat >= 1 && <Card x={240} y={200} w={130} h={52} label="aglomerado" sub="virutas y cola" color={C.curve} />}
-                    {beat >= 1 && <Card x={390} y={200} w={130} h={52} label="DM" sub="fibras finas" color={C.point} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Monta el contrachapado</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Un contrachapado se hace con cinco chapas finas de madera encoladas. Orienta la veta de cada una para que el tablero no se curve con la humedad y las dos caras queden con la veta a lo largo.</p>
-                <p className="nb-caption">Pulsa una chapa para girar su veta.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: cinco chapas de un contrachapado">
-                  {state.dir.map((d, i) => (
-                    <g
-                      key={i}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`chapa ${i + 1}: veta ${d === 0 ? "a lo largo" : "a lo ancho"}`}
-                      style={{ cursor: "pointer" }}
-                      onClick={() => flip(i)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          flip(i);
-                        }
-                      }}
-                    >
-                      <Veneer i={i} dir={d} color={solved ? C.tangent : C.secant} />
-                      <text x={LX - 12} y={LY(i) + 18} textAnchor="end" fontSize={12} fill={C.muted}>
-                        {`chapa ${i + 1}`}
-                      </text>
-                    </g>
-                  ))}
-                  <Link x1={LX + SK + 20} y1={LY(4) + LH + 26} x2={LX + SK + 150} y2={LY(4) + LH + 26} color={C.muted} />
-                  <text x={LX + SK + 160} y={LY(4) + LH + 30} fontSize={11} fill={C.muted}>
-                    largo del tablero
-                  </text>
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-17" title="La madera y sus derivados" level="Tecnología; 1.º ESO" pages={pages} onReset={resetAll}>
+      {(page, beat) => (
+        <L17Body
+          svgId={svgId}
+          page={page}
+          beat={beat}
+          state={state}
+          result={result}
+          solved={solved}
+          flip={flip}
+          onCheck={() => setState((s) => ({ ...s, checked: true }))}
+          humid={humid}
+          setHumid={setHumid}
+          derivedIdx={derivedIdx}
+          setDerivedIdx={setDerivedIdx}
+        />
+      )}
     </Notebook>
+  );
+}
+
+function L17Body({
+  svgId,
+  page,
+  beat,
+  state,
+  result,
+  solved,
+  flip,
+  onCheck,
+  humid,
+  setHumid,
+  derivedIdx,
+  setDerivedIdx,
+}: {
+  svgId: string;
+  page: number;
+  beat: number;
+  state: State;
+  result: { ok: boolean; message: string } | null;
+  solved: boolean;
+  flip: (i: number) => void;
+  onCheck: () => void;
+  humid: boolean;
+  setHumid: (v: boolean | ((p: boolean) => boolean)) => void;
+  derivedIdx: number;
+  setDerivedIdx: (v: number) => void;
+}) {
+  const swell = useTween(humid ? 14 : 0, `${page}-${beat}-${humid}`);
+
+  if (page === 0) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; blandas y duras">Un material renovable</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Blandas (pino, abeto): crecimiento rápido, anillos anchos, ligeras y fáciles de cortar. Duras (roble, haya): crecimiento lento, densas y más caras.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Es ligera y aislante, pero absorbe humedad: la madera maciza se hincha perpendicularmente a la veta.</p>
+              <Note tone="blue">Su punto débil: cambia de anchura con la humedad.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Anillos de madera blanda y dura y ensayo de hinchazón por humedad">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Maderas y efecto de la humedad" />
+
+              {/* Sección tronco blando */}
+              <rect x={28} y={46} width={204} height={110} rx={8} fill="#ffffff" stroke={TPAL.woodStroke} strokeWidth={1.2} />
+              <circle cx={74} cy={101} r={32} fill={TPAL.woodLight} stroke={TPAL.woodStroke} strokeWidth={1.5} />
+              {[10, 20].map((r) => (
+                <circle key={r} cx={74} cy={101} r={r} fill="none" stroke={TPAL.woodStroke} strokeOpacity={0.55} />
+              ))}
+              <text x={116} y={92} fontSize={12} fontWeight={700} fill={TPAL.woodStroke}>
+                Blanda (pino)
+              </text>
+              <text x={116} y={109} fontSize={10} fill={TPAL.muted}>
+                anillos anchos
+              </text>
+              <text x={116} y={124} fontSize={10} fill={TPAL.muted}>
+                ligera y económica
+              </text>
+
+              {/* Sección tronco duro */}
+              <rect x={248} y={46} width={204} height={110} rx={8} fill="#ffffff" stroke={TPAL.warn} strokeWidth={1.2} />
+              <circle cx={294} cy={101} r={32} fill={TPAL.woodMid} stroke={TPAL.warn} strokeWidth={1.5} />
+              {[6, 12, 18, 24, 28].map((r) => (
+                <circle key={r} cx={294} cy={101} r={r} fill="none" stroke={TPAL.warn} strokeOpacity={0.55} />
+              ))}
+              <text x={336} y={92} fontSize={12} fontWeight={700} fill={TPAL.warn}>
+                Dura (roble)
+              </text>
+              <text x={336} y={109} fontSize={10} fill={TPAL.muted}>
+                anillos densos
+              </text>
+              <text x={336} y={124} fontSize={10} fill={TPAL.muted}>
+                resistente al desgaste
+              </text>
+
+              {/* Ensayo de humedad */}
+              {beat >= 1 && (
+                <g>
+                  <rect x={28} y={170} width={424} height={92} rx={8} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.2} />
+                  <IsoBlock
+                    x={80}
+                    y={q(204 - swell / 2)}
+                    w={200}
+                    h={q(32 + swell)}
+                    dx={7}
+                    dy={-4}
+                    frontFill={humid ? TPAL.waterSoft : `url(#${svgId}-wood)`}
+                    topFill={humid ? "#bae6fd" : TPAL.woodLight}
+                    sideFill={humid ? "#7dd3fc" : TPAL.woodDark}
+                    stroke={humid ? TPAL.water : TPAL.woodStroke}
+                  />
+                  <line x1={96} x2={264} y1={220} y2={220} stroke={TPAL.woodStroke} strokeOpacity={0.5} strokeDasharray="6 3" />
+                  <Badge x={368} y={218} text={humid ? "Se hincha transversalmente" : "Tablón seco"} tone={humid ? "warn" : "ok"} />
+                  <ToggleChip
+                    x={28}
+                    y={274}
+                    w={176}
+                    label={humid ? "Secar madera" : "Simular humedad alta"}
+                    active={humid}
+                    color={TPAL.water}
+                    ariaLabel="Simular hinchamiento de la madera con la humedad"
+                    onClick={() => setHumid((v) => !v)}
+                  />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const active = DERIVED[derivedIdx]!;
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; cinco pasos">Del bosque al taller</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Tala, descortezado, aserrado en tablones, secado (al aire o en horno) y cepillado final.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Los tableros derivados aprovechan chapas, virutas o fibras con cola para evitar deformaciones.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cinco fases de la madera y tres tipos de tableros derivados">
+              <TecDefs id={svgId} />
+              <CadBackdrop id={svgId} title="Procesado y tableros derivados" />
+
+              {["1. Tala", "2. Descortezado", "3. Aserrado", "4. Secado", "5. Cepillado"].map((t, i) => (
+                <g key={t} pointerEvents="none">
+                  <rect x={22 + i * 88} y={48} width={82} height={36} rx={6} fill={TPAL.woodLight} stroke={TPAL.woodStroke} strokeWidth={1.2} />
+                  <text x={63 + i * 88} y={70} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.ink}>
+                    {t}
+                  </text>
+                </g>
+              ))}
+
+              {beat >= 1 && (
+                <g>
+                  {DERIVED.map((d, i) => {
+                    const x = 24 + i * 148;
+                    const isSel = derivedIdx === i;
+                    return (
+                      <g
+                        key={d.id}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`${d.title}: ${d.sub}`}
+                        data-notebook-interactive="true"
+                        style={{ cursor: "pointer" }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setDerivedIdx(i);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setDerivedIdx(i);
+                          }
+                        }}
+                      >
+                        <rect x={x} y={108} width={136} height={124} rx={8} fill="#ffffff" stroke={isSel ? TPAL.blueprint : TPAL.panelBorder} strokeWidth={isSel ? 2 : 1.1} />
+                        {/* Textura del tablero */}
+                        {d.id === "ply" && (
+                          <g pointerEvents="none">
+                            {[0, 1, 2].map((k) => (
+                              <rect key={k} x={x + 24} y={128 + k * 11} width={88} height={9} fill={k % 2 === 0 ? TPAL.woodLight : TPAL.woodDark} stroke={TPAL.woodStroke} strokeWidth={0.9} />
+                            ))}
+                          </g>
+                        )}
+                        {d.id === "chip" && (
+                          <g pointerEvents="none">
+                            <rect x={x + 24} y={128} width={88} height={32} fill={TPAL.woodLight} stroke={TPAL.woodStroke} strokeWidth={1} />
+                            {[34, 48, 62, 76, 92, 42, 68, 84].map((vx, k) => (
+                              <circle key={k} cx={x + vx} cy={138 + (k % 3) * 7} r={2.4} fill={TPAL.woodDark} />
+                            ))}
+                          </g>
+                        )}
+                        {d.id === "mdf" && (
+                          <rect x={x + 24} y={128} width={88} height={32} fill={TPAL.woodMid} stroke={TPAL.woodStroke} strokeWidth={1.1} />
+                        )}
+                        <text x={x + 68} y={186} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={TPAL.ink}>
+                          {d.title}
+                        </text>
+                        <text x={x + 68} y={204} textAnchor="middle" fontSize={9.5} fill={TPAL.muted}>
+                          {d.sub}
+                        </text>
+                      </g>
+                    );
+                  })}
+
+                  <rect x={24} y={248} width={432} height={44} rx={7} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.2} />
+                  <text x={36} y={266} fontSize={10.5} fontWeight={700} fill={TPAL.blueprintDark}>
+                    {active.title}
+                  </text>
+                  <text x={36} y={282} fontSize={10} fill={TPAL.ink}>
+                    {active.detail}
+                  </text>
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Monta el contrachapado</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Un contrachapado se hace con cinco chapas finas de madera encoladas. Orienta la veta de cada una para que el tablero no se curve con la humedad y las dos caras queden con la veta a lo largo.</p>
+          <p className="nb-caption">Pulsa cada chapa para girar su veta 90°.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={onCheck} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pila explosionada de cinco chapas de contrachapado orientables">
+            <TecDefs id={svgId} />
+            <CadBackdrop id={svgId} title="Contrachapado de 5 chapas · pulsa para girar veta" />
+
+            {state.dir.map((d, i) => {
+              const badPair = i > 0 && d === state.dir[i - 1];
+              return (
+                <g
+                  key={i}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`chapa ${i + 1}: veta ${d === 0 ? "a lo largo" : "a lo ancho"}`}
+                  data-notebook-interactive="true"
+                  style={{ cursor: "pointer" }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    flip(i);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      flip(i);
+                    }
+                  }}
+                >
+                  <Veneer i={i} dir={d} solved={solved} />
+                  <text x={LX - 10} y={LY(i) + 16} textAnchor="end" fontSize={11} fontWeight={700} fill={TPAL.ink}>
+                    {`chapa ${i + 1}`}
+                  </text>
+                  <Badge
+                    x={452}
+                    y={LY(i) + 12}
+                    text={d === 0 ? "a lo largo" : "a lo ancho"}
+                    tone={badPair ? "warn" : solved ? "ok" : "neutral"}
+                    anchor="end"
+                    w={86}
+                  />
+                </g>
+              );
+            })}
+
+            <ForceArrow x1={LX + 24} y1={288} x2={LX + 152} y2={288} color={TPAL.blueprint} width={1.8} />
+            <text x={LX + 160} y={292} fontSize={10.5} fontWeight={600} fill={TPAL.blueprintDark}>
+              dirección larga del tablero
+            </text>
+          </svg>
+        </div>
+      </div>
+    </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -126,7 +126,7 @@ export default function T46FormaGeneralRecta() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · un único molde">ax + by + c = 0 y ax + by = c</PageHeading>
+              <PageHeading eyebrow="Explicar; un único molde">ax + by + c = 0 y ax + by = c</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -183,7 +183,7 @@ export default function T46FormaGeneralRecta() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · método rápido de dibujo">Representar con los cortes con los ejes</PageHeading>
+              <PageHeading eyebrow="Explicar; método rápido de dibujo">Representar con los cortes con los ejes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -228,7 +228,7 @@ export default function T46FormaGeneralRecta() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · pasar a explícita">Despejar y y hallar la pendiente</PageHeading>
+              <PageHeading eyebrow="Explicar; pasar a explícita">Despejar y y hallar la pendiente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -285,7 +285,7 @@ export default function T46FormaGeneralRecta() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Cortes de 2x + 3y − 12 = 0
             </PageHeading>
             <div className="nb-columns">
@@ -301,9 +301,7 @@ export default function T46FormaGeneralRecta() {
                 </Note>
                 <Formula tex={texInterceptGeneral(state.px, state.qy)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

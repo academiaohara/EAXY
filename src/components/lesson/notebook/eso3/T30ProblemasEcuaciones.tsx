@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const MONEDAS_SRC = "/lesson/notebook/ecuaciones-3eso/monedas.png";
 
 function MonedasFallback({ x, y }: { x: number; y: number }) {
@@ -141,7 +142,7 @@ export default function T30ProblemasEcuaciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · método de resolución">Cuatro pasos y edades</PageHeading>
+              <PageHeading eyebrow="Explicar; método de resolución">Cuatro pasos y edades</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -211,7 +212,7 @@ export default function T30ProblemasEcuaciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · partes ligadas">Repartos con ecuaciones</PageHeading>
+              <PageHeading eyebrow="Explicar; partes ligadas">Repartos con ecuaciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -282,7 +283,7 @@ export default function T30ProblemasEcuaciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · interpretar las raíces">Problemas geométricos de 2.º grado</PageHeading>
+              <PageHeading eyebrow="Explicar; interpretar las raíces">Problemas geométricos de 2.º grado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -304,10 +305,10 @@ export default function T30ProblemasEcuaciones() {
                     <rect x={254} y={76} width={110} height={154} fill={`${C.point}22`} stroke={C.point} strokeWidth={2} />
 
                     <text x={177} y={158} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.curve}>
-                      {beat >= 2 ? "49 m²" : "x²"}
+                      {hsub(beat >= 2 ? "49 m²" : "x²")}
                     </text>
                     <text x={309} y={158} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.point}>
-                      {beat >= 2 ? "35 m²" : "5x"}
+                      {hsub(beat >= 2 ? "35 m²" : "5x")}
                     </text>
 
                     <text x={177} y={62} textAnchor="middle" fontSize={15} fill={C.curve}>
@@ -321,11 +322,11 @@ export default function T30ProblemasEcuaciones() {
                     </text>
 
                     <text x={240} y={272} textAnchor="middle" fontSize={15} fontWeight={600} fill={beat >= 2 ? C.tangent : INK.red}>
-                      {beat === 0
+                      {hsub(beat === 0
                         ? "Área total = x² + 5x = 84 m²"
                         : beat === 1
                           ? "x = 7 vale · x = −12 se descarta"
-                          : "Solución válida: 7 m × 12 m = 84 m²"}
+                          : "Solución válida: 7 m × 12 m = 84 m²")}
                     </text>
                   </svg>
                 </div>
@@ -341,7 +342,7 @@ export default function T30ProblemasEcuaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">El rectángulo de 40 cm²</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">El rectángulo de 40 cm²</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -351,9 +352,7 @@ export default function T30ProblemasEcuaciones() {
                   Actual: altura = {es(state.h)} cm, base = {es(state.b)} cm, área = {es(area)} cm².
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -404,7 +403,7 @@ export default function T30ProblemasEcuaciones() {
                     {es(state.h)} cm
                   </text>
                   <text x={ORIGIN_X + rectW / 2} y={ORIGIN_Y + rectH + 24} textAnchor="middle" fontSize={13} fill={C.muted} pointerEvents="none">
-                    Área = {es(area)} cm²
+                    Área = {es(area)}{hsub(" cm²")}
                   </text>
 
                   <DraggablePoint

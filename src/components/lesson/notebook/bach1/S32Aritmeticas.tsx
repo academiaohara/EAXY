@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { arit, checkAritmetica, es } from "./sucesiones";
 
+import { hsub } from "../svg-sub";
 export { checkAritmetica };
 
 type State = { a1: number; a2: number; checked: boolean };
@@ -37,7 +38,7 @@ function Bars({ terms, color, sum = true }: { terms: number[]; color: string; su
             {es(v)}
           </text>
           <text x={bx(i + 1) + BW / 2} y={BASE + 16} textAnchor="middle" fontSize={11} fill={C.muted}>
-            {`a${"₁₂₃₄₅"[i]}`}
+            {hsub(`a${"₁₂₃₄₅"[i]}`)}
           </text>
         </g>
       ))}
@@ -48,7 +49,7 @@ function Bars({ terms, color, sum = true }: { terms: number[]; color: string; su
             return <rect key={i} x={380} y={y} width={50} height={Math.max(0, v) * (U / 2.2)} fill={`${color}${i % 2 ? "44" : "22"}`} stroke={color} />;
           })}
           <text x={405} y={BASE - total * (U / 2.2) - 8} textAnchor="middle" fontSize={13} fontWeight={700} fill={color}>
-            {`S₅ = ${es(total)}`}
+            {hsub(`S₅ = ${es(total)}`)}
           </text>
         </g>
       )}
@@ -104,7 +105,7 @@ export default function S32Aritmeticas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · diferencia">Sumar siempre lo mismo</PageHeading>
+              <PageHeading eyebrow="Explicar; diferencia">Sumar siempre lo mismo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">7, 10, 13, 16, 19, …</p>
@@ -130,7 +131,7 @@ export default function S32Aritmeticas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fórmula">Término general</PageHeading>
+              <PageHeading eyebrow="Explicar; fórmula">Término general</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -159,7 +160,7 @@ export default function S32Aritmeticas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · suma">La suma de los n primeros términos</PageHeading>
+              <PageHeading eyebrow="Explicar; suma">La suma de los n primeros términos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -210,16 +211,14 @@ export default function S32Aritmeticas() {
         );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">a₅ = 14 y S₅ = 40</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">a₅ = 14 y S₅ = 40</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra las alturas de <strong>a₁</strong> y <strong>a₂</strong>. Las demás barras siguen la misma diferencia d = {es(d)}. Consigue <strong>a₅ = 14</strong> y <strong>S₅ = 40</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

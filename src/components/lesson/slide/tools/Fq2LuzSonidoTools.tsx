@@ -296,7 +296,7 @@ export function DecibeliosFq2Explorador({ block }: { block: ToolBlock }) {
           </g>
         ))}
         <text x={60} y={28} fill={MANIM.ink} fontSize={13} fontWeight={700}>{`${f1(clamp)} dB`}</text>
-        <text x={60} y={125} fill={MANIM.muted} fontSize={12}>30 susurro · 60 conversación · 80 tráfico · 100 discoteca · 120 avión</text>
+        <text x={60} y={125} fill={MANIM.muted} fontSize={12}>30 susurro; 60 conversación; 80 tráfico; 100 discoteca; 120 avión</text>
       </Svg>
       <Readout>
         <Stat color={color} label="Nivel en el oyente">{`${f1(nivel)} dB`}</Stat>

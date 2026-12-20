@@ -36,6 +36,31 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`r = 3 \qquad a_n = 2 \cdot 3^{\,n-1} \qquad a_6 = 486`,
   },
   {
+    title: "Preparar la carrera",
+    level: "basico",
+    lesson: 2,
+    statement: "Un deportista empieza corriendo 3 km y cada día corre 1,5 km más que el anterior. ¿Qué día llega a correr 15 km?",
+    steps: [
+      { tex: String.raw`a_1 = 3 \qquad d = 1{,}5`, say: "Los kilómetros de cada día forman una progresión aritmética: sumamos siempre 1,5." },
+      { tex: String.raw`a_n = 3 + (n - 1) \cdot 1{,}5`, say: "Escribimos el término general: el primero más n − 1 veces la diferencia." },
+      { tex: String.raw`3 + (n - 1) \cdot 1{,}5 = 15 \;\Rightarrow\; (n - 1) \cdot 1{,}5 = 12 \;\Rightarrow\; n - 1 = 8`, say: "Igualamos a 15 y despejamos n." },
+      { tex: String.raw`n = 9`, say: "Llega a los 15 km el noveno día." },
+    ],
+    answer: "El día 9",
+  },
+  {
+    title: "El cometa Halley",
+    level: "basico",
+    lesson: 2,
+    statement: "El cometa Halley se acerca a la Tierra cada 76 años. En 1986 se vio por cuarta vez contando desde el año en que se descubrió. ¿En qué año se descubrió? ¿Cuándo volverá en el siglo XXI?",
+    steps: [
+      { tex: String.raw`a_4 = 1\,986 \qquad d = 76`, say: "Los años de visita forman una progresión aritmética: el año del descubrimiento es el primer término." },
+      { tex: String.raw`a_1 = 1\,986 - 3 \cdot 76 = 1\,986 - 228 = 1\,758`, say: "Del primero al cuarto hay tres saltos de 76 años: los restamos." },
+      { tex: String.raw`a_5 = 1\,986 + 76 = 2\,062`, say: "La siguiente visita es 76 años después de 1986." },
+    ],
+    answer: "Se descubrió en 1758; volverá en 2062",
+  },
+  {
     title: "Dos términos conocidos",
     level: "medio",
     lesson: 2,
@@ -59,6 +84,30 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`S_{100} = \frac{101 \cdot 100}{2} = 5\,050`, say: "Sustituimos." },
     ],
     answer: "La suma es 5 050",
+  },
+  {
+    title: "Las filas del teatro",
+    level: "medio",
+    lesson: 2,
+    statement: "En un teatro, la primera fila está a 4,5 m del escenario y la octava, a 9,75 m. Todas las filas están igual de separadas. ¿Cuánto hay entre dos filas? ¿A qué distancia está la fila 17?",
+    steps: [
+      { tex: String.raw`a_8 = a_1 + 7d`, say: "De la primera a la octava fila hay 7 saltos iguales." },
+      { tex: String.raw`9{,}75 = 4{,}5 + 7d \;\Rightarrow\; 7d = 5{,}25 \;\Rightarrow\; d = 0{,}75`, say: "Sustituimos y despejamos la diferencia." },
+      { tex: String.raw`a_{17} = 4{,}5 + 16 \cdot 0{,}75 = 4{,}5 + 12 = 16{,}5`, say: "De la primera a la fila 17 hay 16 saltos." },
+    ],
+    answer: "0,75 m entre filas; la fila 17 está a 16,5 m",
+  },
+  {
+    title: "El tratamiento de 12 días",
+    level: "medio",
+    lesson: 3,
+    statement: "La dosis de un medicamento es de 100 mg el primer día y 5 mg menos cada día siguiente. El tratamiento dura 12 días. ¿Cuántos miligramos se toman en total?",
+    steps: [
+      { tex: String.raw`a_1 = 100 \qquad d = -5`, say: "Las dosis forman una progresión aritmética decreciente." },
+      { tex: String.raw`a_{12} = 100 + 11 \cdot (-5) = 45`, say: "Calculamos la dosis del último día." },
+      { tex: String.raw`S_{12} = \frac{(a_1 + a_{12}) \cdot 12}{2} = \frac{145 \cdot 12}{2} = 870`, say: "Sumamos con la fórmula: primero más último, por el número de términos, entre 2." },
+    ],
+    answer: "Se toman 870 mg en total",
   },
   {
     title: "La hucha",
@@ -86,6 +135,31 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`128 \cdot \left(\frac{3}{4}\right)^3 = 128 \cdot \frac{27}{64} = 54`, say: "Lo comprobamos de una vez, con la razón al cubo." },
     ],
     answer: "Sube hasta 54 cm",
+  },
+  {
+    title: "Las bacterias",
+    level: "reto",
+    lesson: 4,
+    statement: "Una bacteria se divide en dos cada cuarto de hora. Si empezamos con una sola, ¿cuántas habrá al cabo de 6 horas?",
+    steps: [
+      { tex: String.raw`6 \cdot 4 = 24`, say: "Contamos las divisiones: en una hora hay 4 cuartos, y en 6 horas, 24." },
+      { tex: String.raw`1,\ 2,\ 4,\ 8,\ \ldots \qquad r = 2`, say: "Cada cuarto de hora se duplican: es una progresión geométrica de razón 2." },
+      { tex: String.raw`2^{24} = 16\,777\,216`, say: "Tras 24 duplicaciones tenemos 2 multiplicado por sí mismo 24 veces." },
+    ],
+    answer: "Unos 16,8 millones de bacterias",
+    answerTex: String.raw`2^{24} = 16\,777\,216`,
+  },
+  {
+    title: "Población dentro de 10 años",
+    level: "reto",
+    lesson: 4,
+    statement: "La población de un país crece un 2,5 % cada año. Ahora tiene 3 millones de habitantes. ¿Cuántos tendrá dentro de 10 años?",
+    steps: [
+      { tex: String.raw`r = 1{,}025`, say: "Cada año la población se multiplica por 1,025: es una progresión geométrica." },
+      { tex: String.raw`P_{10} = 3 \cdot 1{,}025^{10}`, say: "Al cabo de 10 años hemos multiplicado 10 veces por la razón." },
+      { tex: String.raw`1{,}025^{10} \approx 1{,}280 \qquad 3 \cdot 1{,}280 = 3{,}84`, say: "Calculamos la potencia con la calculadora y multiplicamos." },
+    ],
+    answer: "Unos 3,84 millones de habitantes",
   },
 ];
 
@@ -255,7 +329,20 @@ function Botes({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Escalera, Geometrica, Saltos, Gauss, Hucha, Botes];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Escalera,
+  Geometrica,
+  null,
+  null,
+  Saltos,
+  Gauss,
+  null,
+  null,
+  Hucha,
+  Botes,
+  null,
+  null,
+];
 
 export default function ProgresionesEjercicios() {
   return <ExerciseNotebook id="e3e-progresiones" title="Progresiones" level="3.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

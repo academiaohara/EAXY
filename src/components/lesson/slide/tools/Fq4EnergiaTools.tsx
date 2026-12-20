@@ -217,7 +217,7 @@ export function TeoremaTrabajoEnergiaFq4Explorador({ block }: { block: ToolBlock
       </Svg>
       <Readout>
         <Stat color={MANIM.yellow} label="Trabajo neto = ΔEc">{`${f0(r.wNeto)} J`}</Stat>
-        <Stat color={MANIM.green} label="W de F · W del rozamiento">{`${f0(r.wF)} J · ${f0(r.wFr)} J`}</Stat>
+        <Stat color={MANIM.green} label="W de F; W del rozamiento">{`${f0(r.wF)} J; ${f0(r.wFr)} J`}</Stat>
         <Stat color={MANIM.purple} label="Energía cinética final">{`${f0(r.ecFinal)} J`}</Stat>
         <Stat color={r.seDetiene ? MANIM.red : MANIM.blue} label="Velocidad final">{r.seDetiene ? `se detiene antes (a ${fin(r.distanciaParada, f1)} m)` : `${f2(r.vFinal)} m/s`}</Stat>
       </Readout>
@@ -305,7 +305,7 @@ export function RendimientoFq4Explorador({ block }: { block: ToolBlock }) {
         <Stat color={MANIM.blue} label="Energía consumida en un día">{`${f2(E)} kWh (${fmtEs(E * 3.6e6, 0)} J)`}</Stat>
         <Stat color={MANIM.green} label="Energía aprovechada">{`${f2(util)} kWh`}</Stat>
         <Stat color={MANIM.red} label="Energía disipada">{`${f2(E - util)} kWh`}</Stat>
-        <Stat color={MANIM.purple} label="Coste al día · al mes (30 días)">{`${f2(costeKWh(E, s.precio))} € · ${f2(costeKWh(E, s.precio) * 30)} €`}</Stat>
+        <Stat color={MANIM.purple} label="Coste al día; al mes (30 días)">{`${f2(costeKWh(E, s.precio))} €; ${f2(costeKWh(E, s.precio) * 30)} €`}</Stat>
       </Readout>
       <Note>El <b>rendimiento</b> es el cociente entre la energía <b>útil</b> y la <b>total</b> consumida: <b>η = E_útil/E_total</b> (se da en % y siempre es <b>menor que 100 %</b>). La energía no aprovechada no desaparece: se <b>disipa</b>, sobre todo en forma de calor. Cambiar una bombilla incandescente por una LED consume mucho menos para la misma luz. La energía eléctrica se factura en <b>kWh</b> (1 kWh = 3,6·10⁶ J). Los rendimientos y el precio son valores aproximados de referencia.</Note>
     </Frame>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -66,7 +66,7 @@ export default function B05Raices() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · raíces">Raíz de un polinomio</PageHeading>
+              <PageHeading eyebrow="Explicar; raíces">Raíz de un polinomio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">P(x) = x³ − 4x.</p>
@@ -100,7 +100,7 @@ export default function B05Raices() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · teorema del resto">El resto es P(a)</PageHeading>
+              <PageHeading eyebrow="Explicar; teorema del resto">El resto es P(a)</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">P(x) = x³ − 2x² − 5x + 6 entre x − 1:</p>
@@ -126,7 +126,7 @@ export default function B05Raices() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · candidatos">Dónde buscar</PageHeading>
+              <PageHeading eyebrow="Explicar; candidatos">Dónde buscar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En x³ − 4x² + x + 6, el término independiente es 6.</p>
@@ -159,16 +159,14 @@ export default function B05Raices() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Las raíces de P</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Las raíces de P</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   P(x) = x³ − 2x² − 5x + 6. Pulsa un candidato para probarlo con Ruffini; queda marcado. Vuelve a pulsarlo para desmarcarlo. Deja marcadas <strong>todas las raíces</strong> y solo ellas.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

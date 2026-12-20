@@ -175,7 +175,7 @@ export const DUDAS_E2B_RECTASPLANOS: ExerciseDoubts[] = [
   {
     id: "e2b-rectasplanos-dos-planos",
     setId: "e2b-rectasplanos",
-    index: 2,
+    index: 3,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -250,7 +250,7 @@ export const DUDAS_E2B_RECTASPLANOS: ExerciseDoubts[] = [
   {
     id: "e2b-rectasplanos-corte",
     setId: "e2b-rectasplanos",
-    index: 3,
+    index: 4,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -329,7 +329,7 @@ export const DUDAS_E2B_RECTASPLANOS: ExerciseDoubts[] = [
   {
     id: "e2b-rectasplanos-cruzan",
     setId: "e2b-rectasplanos",
-    index: 4,
+    index: 6,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -414,7 +414,7 @@ export const DUDAS_E2B_RECTASPLANOS: ExerciseDoubts[] = [
   {
     id: "e2b-rectasplanos-recta-punto",
     setId: "e2b-rectasplanos",
-    index: 5,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -482,6 +482,147 @@ export const DUDAS_E2B_RECTASPLANOS: ExerciseDoubts[] = [
               { say: "Lo hacemos solo para que la x vaya en positivo." },
             ],
             result: { say: "Es estética: las dos ecuaciones son el mismo plano." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-rectasplanos-plano-normal",
+    setId: "e2b-rectasplanos",
+    index: 2,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rpb2-plano-normal-1a",
+            question: "¿Por qué esos coeficientes?",
+            steps: [
+              { say: "Recordamos que en Ax + By + Cz + D = 0 el vector (A, B, C) es perpendicular al plano." },
+            ],
+            result: { say: "2, 1 y −1." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rpb2-plano-normal-2a",
+            question: "¿Cómo sale D?",
+            steps: [
+              { say: "Sustituimos las coordenadas de P en la ecuación." },
+            ],
+            result: { say: "D = 3." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rpb2-plano-normal-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sustituimos P otra vez: 2 − 2 − 3 + 3 = 0." },
+            ],
+            result: { say: "Pasa por P." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-rectasplanos-corte",
+    setId: "e2b-rectasplanos",
+    index: 5,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rpb2-corte-1a",
+            question: "¿Por qué sustituir?",
+            steps: [
+              { say: "Buscamos el punto de la recta que además cumple la ecuación del plano." },
+            ],
+            result: { say: "Una ecuación en t." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rpb2-corte-2a",
+            question: "¿Y si no hubiera t?",
+            steps: [
+              { say: "Pensamos: si las t se anularan, la recta sería paralela o estaría contenida." },
+            ],
+            result: { say: "Aquí t = 3." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rpb2-corte-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sustituimos en el plano: 4 + 6 − 1 = 9." },
+            ],
+            result: { say: "Está en el plano." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-rectasplanos-tres-planos",
+    setId: "e2b-rectasplanos",
+    index: 8,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rpb2-tres-planos-1a",
+            question: "¿Cómo me doy cuenta?",
+            steps: [
+              { say: "Comparamos coeficientes y términos independientes: 1 + 1 = 2 en todo." },
+            ],
+            result: { say: "La tercera depende de las otras." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rpb2-tres-planos-2a",
+            question: "¿Por qué recta?",
+            steps: [
+              { say: "Restamos rango e incógnitas: 3 − 2 = 1 parámetro libre." },
+            ],
+            result: { say: "Un haz de planos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rpb2-tres-planos-3a",
+            question: "¿Cómo saco la recta?",
+            steps: [
+              { say: "Restamos las dos primeras: 2y = 2; y llamamos t a x." },
+            ],
+            result: { say: "z = 2 − t." },
           },
         ],
       },

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -101,7 +101,7 @@ export default function N54Prismas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · bases y caras laterales">Qué es un prisma</PageHeading>
+              <PageHeading eyebrow="Explicar; bases y caras laterales">Qué es un prisma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -131,7 +131,7 @@ export default function N54Prismas() {
 
           return (
             <>
-              <PageHeading eyebrow="Explicar · abrir el cuerpo">El desarrollo</PageHeading>
+              <PageHeading eyebrow="Explicar; abrir el cuerpo">El desarrollo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -163,7 +163,7 @@ export default function N54Prismas() {
           const rows = [3, 4, 5, 6];
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar">Caras, vértices y aristas</PageHeading>
+              <PageHeading eyebrow="Explicar; contar">Caras, vértices y aristas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -210,7 +210,7 @@ export default function N54Prismas() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">18 aristas</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">18 aristas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Cambia la base del prisma hasta que tenga 18 aristas.</p>
@@ -223,9 +223,7 @@ export default function N54Prismas() {
                   </button>
                 </div>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

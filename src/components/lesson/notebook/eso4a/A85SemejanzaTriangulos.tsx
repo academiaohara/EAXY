@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -78,7 +78,7 @@ export default function A85SemejanzaTriangulos() {
           const [a2, b2, c2] = tri(Math.sin((58 * Math.PI) / 180), Math.sin((25 * Math.PI) / 180), Math.sin((97 * Math.PI) / 180), [9.8, 2], 10.6);
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos ángulos iguales">Criterio de los ángulos</PageHeading>
+              <PageHeading eyebrow="Explicar; dos ángulos iguales">Criterio de los ángulos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -147,7 +147,7 @@ export default function A85SemejanzaTriangulos() {
           const big = tri(25, 30, 45, [9, 2], 0.25);
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres lados proporcionales">Criterio de los lados</PageHeading>
+              <PageHeading eyebrow="Explicar; tres lados proporcionales">Criterio de los lados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Dos triángulos son semejantes si sus <strong>tres lados son proporcionales</strong>.</p>
@@ -189,7 +189,7 @@ export default function A85SemejanzaTriangulos() {
           const s2 = tri(40, 50, 60, [10, 2], 0.18);
           return (
             <>
-              <PageHeading eyebrow="Explicar · contraejemplos">Cuándo no son semejantes</PageHeading>
+              <PageHeading eyebrow="Explicar; contraejemplos">Cuándo no son semejantes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Lados 20, 30, 40 y 40, 50, 60:</p>
@@ -228,16 +228,14 @@ export default function A85SemejanzaTriangulos() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Un triángulo semejante</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Un triángulo semejante</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   El triángulo azul tiene lados 3, 4 y 5. Arrastra C′ para que A′B′C′ sea <strong>semejante</strong> a él.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
