@@ -100,7 +100,7 @@ export const DUDAS_UNI_OYE3: ExerciseDoubts[] = [
     ["¿Por qué ahora E es igual?", [["Los dos tienen la misma tensión y la misma longitud, así que dividimos lo mismo."]], "E no depende del material si fijamos V y L."],
     ["¿Depende J del diámetro?", [["En paralelo dividimos E entre ρ y no aparece la sección."]], "No: el diámetro cambia I, no J."],
   ]),
-  ejercicio(12, "carga", [
+  ejercicio(12, "cargarc", [
     ["¿Cómo paso las unidades?", [["Escribimos todo en ohmios y faradios."]], "Así sale en segundos."],
     ["¿Y la carga inicial?", [["Partimos de un condensador descargado."]], "Vale cero, igual que la corriente final."],
     ["¿Cuánto es 1 − 1/e?", [["Lo calculamos.", String.raw`1 - e^{-1} \approx 0{,}632`]], "Es el 63 %."],
