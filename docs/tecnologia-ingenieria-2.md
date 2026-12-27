@@ -1,5 +1,8 @@
 # Tecnología e Ingeniería II (2.º Bachillerato) — plan
 
+> [!IMPORTANT]
+> **Curso retirado el 21-12-2026.** 2.º de Bachillerato tiene un solo curso de Tecnología: `tecnologia-industrial-2-bachillerato`, que sigue el libro de McGraw-Hill (*Tecnología Industrial II*, 14 unidades). Del curso de ampliación se conservaron 8 lecciones (con sus ids y slugs `-ti2`). Las 5 de corriente alterna pasaron a la unidad 7, antes de los motores trifásicos (lecciones 10 a 14). El análisis de ciclo de vida y la economía circular pasaron a la unidad 3 (lecciones 7 y 8). La eficiencia energética y la cogeneración pasaron a la unidad 6 (lección 12). Se borraron las otras 23: proyectos de I+D, estructuras, sistemas informáticos emergentes, evaluación de impacto y optimización de procesos. Están en el historial de git (commit `5712a8c3`). Las herramientas y animaciones `TecTi2*` y `tecti2-*` siguen registradas. Lo que sigue es el plan histórico.
+
 **Borrador pendiente de confirmar con el usuario** (puede que no haga falta un curso nuevo). Curso propuesto `tecnologia-ingenieria-2-bachillerato`. Fuente: `temp/tecnologia/LOMLOE.txt`, sección «2.º de Bachillerato — Tecnología e Ingeniería II» (8 temas); Asturias lo regula en el Decreto 60/2022 (solo como documentación de mapeo). Continúa `tecnologia-ingenieria-1-bachillerato` (69 lecciones, ya completo: cubre los 7 temas de la LOMLOE de 1.º).
 
 ## Qué hay ya y qué falta

@@ -1,5 +1,3 @@
-import { existsSync, statSync } from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L36, { checkCurve, normalAcc } from "@/components/lesson/notebook/fq1b/L36Vectores";
@@ -7,7 +5,6 @@ import L37, { catchPos, catchTime, checkChase } from "@/components/lesson/notebo
 import L38, { checkShot, heightAtWall, range } from "@/components/lesson/notebook/fq1b/L38Parabolico";
 import L39, { checkGrinder, stopAngle, stopTime } from "@/components/lesson/notebook/fq1b/L39Circular";
 import L40, { checkCrossing, crossTime, drift } from "@/components/lesson/notebook/fq1b/L40Relativo";
-import { TEMA9_FQ1B_READY_SRCS } from "@/components/lesson/notebook/fq1b/tema9-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -110,14 +107,6 @@ describe("Física y Química 1.º Bachillerato; 09 Cinemática", () => {
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("las imágenes PNG reutilizadas existen en public/ y pesan menos de 150 KB", () => {
-    for (const src of Object.values(TEMA9_FQ1B_READY_SRCS)) {
-      const file = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      expect(existsSync(file)).toBe(true);
-      expect(statSync(file).size).toBeLessThan(150 * 1024);
     }
   });
 

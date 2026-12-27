@@ -1,12 +1,9 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L21, { checkMolarity, molarity } from "@/components/lesson/notebook/fq3/L21Concentracion";
 import L22, { checkCooling, crystals, solubility } from "@/components/lesson/notebook/fq3/L22Cristalizacion";
 import L23, { checkDilution, diluted } from "@/components/lesson/notebook/fq3/L23Dilucion";
 import L24, { TECHS, apply, checkStages, run } from "@/components/lesson/notebook/fq3/L24Separacion";
-import { TEMA5_READY_SKETCH_SRCS, TEMA5_SKETCH_SRCS } from "@/components/lesson/notebook/fq3/tema5-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -134,19 +131,6 @@ describe("Física y Química 3.º ESO; 05 Disoluciones", () => {
       expect(screen.queryAllByRole("textbox").length).toBe(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("los PNG marcados como listos del tema existen en public/ y pesan menos de 150 KB", () => {
-    for (const src of TEMA5_READY_SKETCH_SRCS) {
-      const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      expect(fs.existsSync(filePath)).toBe(true);
-    }
-    for (const src of TEMA5_SKETCH_SRCS) {
-      const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      if (fs.existsSync(filePath)) {
-        expect(fs.statSync(filePath).size).toBeLessThan(150 * 1024);
-      }
     }
   });
 

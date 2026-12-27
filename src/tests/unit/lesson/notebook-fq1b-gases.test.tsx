@@ -1,5 +1,3 @@
-import { statSync } from "node:fs";
-import { join } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L21, { checkTank, pressureAt } from "@/components/lesson/notebook/fq1b/L21Leyes";
@@ -7,7 +5,6 @@ import L22, { checkPiston, pressure } from "@/components/lesson/notebook/fq1b/L2
 import L23, { checkMixture, fraction, partial } from "@/components/lesson/notebook/fq1b/L23Mezclas";
 import L24, { checkAcid, hclMoles } from "@/components/lesson/notebook/fq1b/L24Concentracion";
 import L25, { checkFreezing, freezingPoint } from "@/components/lesson/notebook/fq1b/L25Coligativas";
-import { TEMA6_FQ1B_READY_SRCS } from "@/components/lesson/notebook/fq1b/tema6-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -141,16 +138,6 @@ describe("Física y Química 1.º Bachillerato; 06 Gases y disoluciones", () => 
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("los PNG reutilizados existen en public y pesan menos de 150 KB", () => {
-    for (const src of Object.values(TEMA6_FQ1B_READY_SRCS)) {
-      const abs = join(process.cwd(), "public", src.replace(/^\//, ""));
-      const stat = statSync(abs);
-      expect(stat.isFile()).toBe(true);
-      expect(stat.size).toBeGreaterThan(0);
-      expect(stat.size).toBeLessThan(150 * 1024);
     }
   });
 

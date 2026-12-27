@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type KeyboardEvent, useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
@@ -14,7 +14,6 @@ import {
   IsoBlock,
   q,
   TecDefs,
-  TechRail,
   ToggleChip,
   TPAL,
   useTecId,
@@ -274,6 +273,28 @@ function L27Body({
   };
   const ok = stands(state.base, state.ballast);
   const baseLeftX = q(PIV.x - 2 * half * Math.cos(t));
+  const changeBase = (next: number) => {
+    const clamped = Math.max(10, Math.min(20, Math.round(next / 5) * 5));
+    setState((st) => (st.base === clamped ? st : { ...st, base: clamped, checked: false }));
+  };
+  const changeBallast = (next: number) => {
+    const clamped = Math.max(0, Math.min(4, Math.round(next * 2) / 2));
+    setState((st) => (st.ballast === clamped ? st : { ...st, ballast: clamped, checked: false }));
+  };
+  const onBaseKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 5 : -5;
+    changeBase(state.base + dir);
+  };
+  const onBallastKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 0.5 : -0.5;
+    changeBallast(state.ballast + dir);
+  };
 
   return (
     <>
@@ -281,7 +302,7 @@ function L27Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Un expositor de 60 cm y 2 kg tiene su centro de gravedad a 40 cm. Debe aguantar inclinado 20° sin volcar, con una base de 20 cm como mucho. Usa el menor lastre posible.</p>
-          <p className="nb-caption">Ajusta la anchura de la base y el lastre en los rieles.</p>
+          <p className="nb-caption">Ajusta la base y el lastre en los mandos hasta que la plomada caiga dentro del apoyo.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
           </div>
@@ -290,7 +311,31 @@ function L27Body({
         <div>
           <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Expositor inclinado 20 grados con centro de gravedad y plomada">
             <TecDefs id={svgId} />
-            <CadBackdrop id={svgId} title="Estabilidad · vertical del centro de gravedad" />
+            <CadBackdrop id={svgId} title="Estabilidad · plomada" />
+
+            {/* Pastilla de estado arriba a la derecha (sin solapar el expositor) */}
+            <g pointerEvents="none">
+              <rect
+                x={278}
+                y={15}
+                width={184}
+                height={20}
+                rx={5}
+                fill={solved || ok ? (solved ? TPAL.okSoft : TPAL.blueprintSoft) : TPAL.warnSoft}
+                stroke={solved || ok ? (solved ? TPAL.ok : TPAL.blueprint) : TPAL.warn}
+                strokeWidth={1.2}
+              />
+              <text
+                x={370}
+                y={28.5}
+                textAnchor="middle"
+                fontSize={9.5}
+                fontWeight={700}
+                fill={solved || ok ? (solved ? TPAL.ok : TPAL.blueprintDark) : TPAL.warn}
+              >
+                {`CDG a ${num(h, 1)} cm · ${ok ? "Estable ✓" : "Vuelca ✕"}`}
+              </text>
+            </g>
 
             {/* Suelo */}
             <line x1={74} x2={440} y1={PIV.y} y2={PIV.y} stroke={TPAL.stoneStroke} strokeWidth={2} />
@@ -342,34 +387,143 @@ function L27Body({
               pivote
             </text>
 
-            <Badge x={456} y={48} text={`CDG a ${num(h, 1)} cm · ${ok ? "Estable ✓" : "Vuelca ✕"}`} tone={solved ? "ok" : ok ? "blue" : "warn"} anchor="end" />
+            {/* Mando izquierdo: BASE (máx. 20 cm) */}
+            <g>
+              <rect x={20} y={258} width={206} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={123} y={270} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                BASE (máx. 20 cm)
+              </text>
+              <g
+                role="button"
+                tabIndex={state.base > 10 ? 0 : -1}
+                aria-label="Reducir base 5 cm"
+                aria-disabled={state.base <= 10}
+                data-notebook-interactive="true"
+                style={{ cursor: state.base > 10 ? "pointer" : "default", opacity: state.base > 10 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.base > 10) changeBase(state.base - 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.base > 10) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeBase(state.base - 5);
+                  }
+                }}
+              >
+                <rect x={30} y={274} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.accent} strokeWidth={1.2} />
+                <text x={57} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 5
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`base: ${state.base} cm`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onBaseKey}
+              >
+                <rect x={90} y={274} width={66} height={22} rx={5} fill={TPAL.accentSoft} stroke={TPAL.accent} strokeWidth={1.3} />
+                <text x={123} y={288.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.base} cm`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.base < 20 ? 0 : -1}
+                aria-label="Aumentar base 5 cm"
+                aria-disabled={state.base >= 20}
+                data-notebook-interactive="true"
+                style={{ cursor: state.base < 20 ? "pointer" : "default", opacity: state.base < 20 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.base < 20) changeBase(state.base + 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.base < 20) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeBase(state.base + 5);
+                  }
+                }}
+              >
+                <rect x={162} y={274} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.accent} strokeWidth={1.2} />
+                <text x={189} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 5
+                </text>
+              </g>
+            </g>
 
-            <TechRail
-              x0={138}
-              y={264}
-              width={220}
-              min={10}
-              max={20}
-              step={5}
-              value={state.base}
-              label="base"
-              unit="cm"
-              color={TPAL.accent}
-              onChange={(v) => setState((st) => (st.base === v ? st : { ...st, base: v, checked: false }))}
-            />
-            <TechRail
-              x0={138}
-              y={296}
-              width={220}
-              min={0}
-              max={4}
-              step={0.5}
-              value={state.ballast}
-              label="lastre"
-              unit="kg"
-              color={TPAL.blueprint}
-              onChange={(v) => setState((st) => (st.ballast === v ? st : { ...st, ballast: v, checked: false }))}
-            />
+            {/* Mando derecho: LASTRE EN LA BASE */}
+            <g>
+              <rect x={242} y={258} width={218} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={351} y={270} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                LASTRE EN LA BASE
+              </text>
+              <g
+                role="button"
+                tabIndex={state.ballast > 0 ? 0 : -1}
+                aria-label="Quitar 0,5 kg de lastre"
+                aria-disabled={state.ballast <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.ballast > 0 ? "pointer" : "default", opacity: state.ballast > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.ballast > 0) changeBallast(state.ballast - 0.5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.ballast > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeBallast(state.ballast - 0.5);
+                  }
+                }}
+              >
+                <rect x={252} y={274} width={56} height={22} rx={5} fill="#f8fafc" stroke={TPAL.blueprint} strokeWidth={1.2} />
+                <text x={280} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.blueprint} pointerEvents="none">
+                  − 0,5
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`lastre: ${num(state.ballast, 1)} kg`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onBallastKey}
+              >
+                <rect x={314} y={274} width={74} height={22} rx={5} fill={TPAL.blueprintSoft} stroke={TPAL.blueprint} strokeWidth={1.3} />
+                <text x={351} y={288.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${num(state.ballast, 1)} kg`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.ballast < 4 ? 0 : -1}
+                aria-label="Añadir 0,5 kg de lastre"
+                aria-disabled={state.ballast >= 4}
+                data-notebook-interactive="true"
+                style={{ cursor: state.ballast < 4 ? "pointer" : "default", opacity: state.ballast < 4 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.ballast < 4) changeBallast(state.ballast + 0.5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.ballast < 4) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeBallast(state.ballast + 0.5);
+                  }
+                }}
+              >
+                <rect x={394} y={274} width={56} height={22} rx={5} fill="#f8fafc" stroke={TPAL.blueprint} strokeWidth={1.2} />
+                <text x={422} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.blueprint} pointerEvents="none">
+                  + 0,5
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

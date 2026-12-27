@@ -92,7 +92,21 @@ export type ExerciseSetId =
   | "f2e-cientifica"
   | "f2e-materia"
   | "f2e-mezclas"
-  | "f2e-estructura";
+  | "f2e-estructura"
+  | "t2b-ensayos"
+  | "t2b-aleaciones"
+  | "t2b-noferreos"
+  | "t2b-tratamientos"
+  | "t2b-principios"
+  | "t2b-termicos"
+  | "t2b-electricos"
+  | "t2b-neumatica"
+  | "t2b-hidraulica"
+  | "t2b-automaticos"
+  | "t2b-componentes"
+  | "t2b-boole"
+  | "t2b-secuenciales"
+  | "t2b-ordenador";
 
 export type ExerciseSet = {
   id: ExerciseSetId;
@@ -211,6 +225,20 @@ const SETS: Record<string, ExerciseSet> = {
   "fisica-2-eso/materia-propiedades": { id: "f2e-materia", count: 6 },
   "fisica-2-eso/sustancias-puras-mezclas": { id: "f2e-mezclas", count: 6 },
   "fisica-2-eso/estructura-materia": { id: "f2e-estructura", count: 6 },
+  "tecnologia-industrial-2-bachillerato/estructura-materiales-ensayos": { id: "t2b-ensayos", count: 13 },
+  "tecnologia-industrial-2-bachillerato/aleaciones-diagramas-equilibrio": { id: "t2b-aleaciones", count: 10 },
+  "tecnologia-industrial-2-bachillerato/materiales-no-ferreos-reciclaje": { id: "t2b-noferreos", count: 11 },
+  "tecnologia-industrial-2-bachillerato/tratamientos-termicos-corrosion": { id: "t2b-tratamientos", count: 11 },
+  "tecnologia-industrial-2-bachillerato/principios-generales-maquinas": { id: "t2b-principios", count: 12 },
+  "tecnologia-industrial-2-bachillerato/motores-termicos-circuitos-frigorificos": { id: "t2b-termicos", count: 13 },
+  "tecnologia-industrial-2-bachillerato/magnetismo-motores-electricos": { id: "t2b-electricos", count: 15 },
+  "tecnologia-industrial-2-bachillerato/automatizacion-neumatica": { id: "t2b-neumatica", count: 11 },
+  "tecnologia-industrial-2-bachillerato/automatismos-oleohidraulicos": { id: "t2b-hidraulica", count: 12 },
+  "tecnologia-industrial-2-bachillerato/sistemas-automaticos": { id: "t2b-automaticos", count: 13 },
+  "tecnologia-industrial-2-bachillerato/componentes-sistema-control": { id: "t2b-componentes", count: 13 },
+  "tecnologia-industrial-2-bachillerato/circuitos-combinacionales-boole": { id: "t2b-boole", count: 11 },
+  "tecnologia-industrial-2-bachillerato/circuitos-secuenciales-control-cableado": { id: "t2b-secuenciales", count: 11 },
+  "tecnologia-industrial-2-bachillerato/ordenador-microprocesador-automatas": { id: "t2b-ordenador", count: 11 },
 };
 
 export function exerciseSetFor(courseSlug: string, moduleSlug: string): ExerciseSet | null {

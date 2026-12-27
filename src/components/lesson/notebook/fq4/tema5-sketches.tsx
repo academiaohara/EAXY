@@ -1,34 +1,9 @@
 "use client";
 
 import { C } from "../kit";
-import { Sketch } from "../primitives";
-
-/** PNG reutilizados (< 150 KB, estilo libreta) y encargos pendientes del tema 5 de 4.º ESO. */
-export const GLOBO_HELIO_SRC = "/lesson/notebook/atomo-fq3/globo-helio.png";
-export const BALANZA_PESAS_SRC = "/lesson/notebook/algebra-2eso/balanza-pesas.png";
-export const PESA_SRC = "/lesson/notebook/ecuaciones-2eso/pesa.png";
-export const SAL_CRISTAL_SRC = "/lesson/notebook/atomo-fq3/sal-cristal.png";
-
-export const LLAMA_FUEGO_SRC = "/lesson/notebook/reacciones-fq4/llama-fuego.png";
-export const LIMON_PH_SRC = "/lesson/notebook/reacciones-fq4/limon-ph.png";
-export const BOTELLA_LEJIA_SRC = "/lesson/notebook/reacciones-fq4/botella-lejia.png";
-export const PILA_REDOX_SRC = "/lesson/notebook/reacciones-fq4/pila-redox.png";
-
-export const TEMA5_FQ4_READY_SRCS = [
-  GLOBO_HELIO_SRC,
-  BALANZA_PESAS_SRC,
-  PESA_SRC,
-  SAL_CRISTAL_SRC,
-] as const;
-
-export const TEMA5_FQ4_PENDING_SRCS = [
-  LLAMA_FUEGO_SRC,
-  LIMON_PH_SRC,
-  BOTELLA_LEJIA_SRC,
-  PILA_REDOX_SRC,
-] as const;
-
-export const TEMA5_FQ4_SKETCH_SRCS = [...TEMA5_FQ4_READY_SRCS, ...TEMA5_FQ4_PENDING_SRCS] as const;
+import { FiguraTecnica } from "../figura-tecnica";
+import { BalanzaPesas, GloboHelio, SalCristal } from "../fq3/materiales";
+import { Pesa } from "../fq3/fuerzas";
 
 type SketchProps = {
   x: number;
@@ -40,56 +15,6 @@ type SketchProps = {
 };
 
 const r2 = (n: number) => Number(n.toFixed(2));
-
-function GloboHelioFallback({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
-  const rx = r2(w * 0.36);
-  const ry = r2(h * 0.32);
-  const cy = r2(y - h * 0.14);
-  return (
-    <g>
-      <ellipse cx={x} cy={cy} rx={rx} ry={ry} fill={`${C.curve}30`} stroke={C.ink} strokeWidth={1.5} />
-      <polygon points={`${x},${r2(cy + ry)} ${r2(x - 3)},${r2(cy + ry + 5)} ${r2(x + 3)},${r2(cy + ry + 5)}`} fill={C.curve} stroke={C.ink} strokeWidth={1.1} />
-      <path d={`M${x},${r2(cy + ry + 5)} q4,6 -2,12 t2,11`} fill="none" stroke={C.ink} strokeWidth={1.3} strokeLinecap="round" />
-    </g>
-  );
-}
-
-function BalanzaPesasFallback({ x, y, w }: { x: number; y: number; w: number }) {
-  const s = w / 52;
-  return (
-    <g>
-      <path d={`M${r2(x - 13 * s)},${r2(y + 16 * s)} H${r2(x + 13 * s)} L${r2(x + 6 * s)},${r2(y + 10 * s)} H${r2(x - 6 * s)} Z`} fill={`${C.secant}40`} stroke={C.ink} strokeWidth={1.4} strokeLinejoin="round" />
-      <line x1={x} y1={r2(y - 11 * s)} x2={x} y2={r2(y + 10 * s)} stroke={C.ink} strokeWidth={1.7} />
-      <line x1={r2(x - 18 * s)} y1={r2(y - 9 * s)} x2={r2(x + 18 * s)} y2={r2(y - 9 * s)} stroke={C.ink} strokeWidth={1.7} strokeLinecap="round" />
-      <path d={`M${r2(x - 18 * s)},${r2(y - 9 * s)} L${r2(x - 23 * s)},${r2(y + 5 * s)} H${r2(x - 13 * s)} Z`} fill="none" stroke={C.ink} strokeWidth={1.2} />
-      <path d={`M${r2(x + 18 * s)},${r2(y - 9 * s)} L${r2(x + 13 * s)},${r2(y + 5 * s)} H${r2(x + 23 * s)} Z`} fill="none" stroke={C.ink} strokeWidth={1.2} />
-      <rect x={r2(x - 22 * s)} y={r2(y + 5 * s)} width={r2(8 * s)} height={r2(4 * s)} rx={1} fill={`${C.curve}45`} stroke={C.ink} strokeWidth={1.2} />
-      <rect x={r2(x + 14 * s)} y={r2(y + 5 * s)} width={r2(8 * s)} height={r2(4 * s)} rx={1} fill={`${C.derivative}45`} stroke={C.ink} strokeWidth={1.2} />
-    </g>
-  );
-}
-
-function PesaFallback({ x, y, w }: { x: number; y: number; w: number }) {
-  const s = w / 44;
-  return (
-    <g>
-      <circle cx={x} cy={r2(y - 12 * s)} r={r2(4 * s)} fill="none" stroke={C.ink} strokeWidth={1.5} />
-      <path d={`M${r2(x - 9 * s)},${r2(y - 7 * s)} H${r2(x + 9 * s)} L${r2(x + 13 * s)},${r2(y + 14 * s)} H${r2(x - 13 * s)} Z`} fill={`${C.secant}45`} stroke={C.ink} strokeWidth={1.5} strokeLinejoin="round" />
-    </g>
-  );
-}
-
-function SalCristalFallback({ x, y, w }: { x: number; y: number; w: number }) {
-  const s = w / 44;
-  return (
-    <g>
-      <polygon points={`${r2(x - 14 * s)},${r2(y - 2 * s)} ${r2(x - 4 * s)},${r2(y - 9 * s)} ${r2(x + 6 * s)},${r2(y - 2 * s)} ${r2(x - 4 * s)},${r2(y + 5 * s)}`} fill={`${C.curve}30`} stroke={C.ink} strokeWidth={1.4} strokeLinejoin="round" />
-      <polygon points={`${r2(x - 14 * s)},${r2(y - 2 * s)} ${r2(x - 4 * s)},${r2(y + 5 * s)} ${r2(x - 4 * s)},${r2(y + 15 * s)} ${r2(x - 14 * s)},${r2(y + 8 * s)}`} fill={`${C.secant}24`} stroke={C.ink} strokeWidth={1.4} strokeLinejoin="round" />
-      <polygon points={`${r2(x + 6 * s)},${r2(y - 2 * s)} ${r2(x - 4 * s)},${r2(y + 5 * s)} ${r2(x - 4 * s)},${r2(y + 15 * s)} ${r2(x + 6 * s)},${r2(y + 8 * s)}`} fill={`${C.curve}16`} stroke={C.ink} strokeWidth={1.4} strokeLinejoin="round" />
-      <rect x={r2(x + 5 * s)} y={r2(y + 3 * s)} width={r2(10 * s)} height={r2(10 * s)} rx={1.5} fill={`${C.tangent}30`} stroke={C.ink} strokeWidth={1.3} />
-    </g>
-  );
-}
 
 function LlamaFuegoFallback({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
   const s = w / 46;
@@ -157,7 +82,9 @@ function PilaRedoxFallback({ x, y, w, h }: { x: number; y: number; w: number; h:
 export function GloboHelioSketch({ x, y, w = 36, h = 42, opacity = 1, rotate = 0 }: SketchProps) {
   return (
     <g pointerEvents="none">
-      <Sketch src={GLOBO_HELIO_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<GloboHelioFallback x={x} y={y} w={w} h={h} />} />
+      <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+        <GloboHelio x={x} y={y} w={w} h={h} />
+      </FiguraTecnica>
     </g>
   );
 }
@@ -165,7 +92,9 @@ export function GloboHelioSketch({ x, y, w = 36, h = 42, opacity = 1, rotate = 0
 export function BalanzaPesasSketch({ x, y, w = 42, h = w, opacity = 1, rotate = 0 }: SketchProps) {
   return (
     <g pointerEvents="none">
-      <Sketch src={BALANZA_PESAS_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<BalanzaPesasFallback x={x} y={y} w={w} />} />
+      <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+        <BalanzaPesas x={x} y={y} w={w} h={h} />
+      </FiguraTecnica>
     </g>
   );
 }
@@ -173,7 +102,9 @@ export function BalanzaPesasSketch({ x, y, w = 42, h = w, opacity = 1, rotate = 
 export function PesaSketch({ x, y, w = 36, h = w, opacity = 1, rotate = 0 }: SketchProps) {
   return (
     <g pointerEvents="none">
-      <Sketch src={PESA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<PesaFallback x={x} y={y} w={w} />} />
+      <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+        <Pesa x={x} y={y} w={w} h={h} />
+      </FiguraTecnica>
     </g>
   );
 }
@@ -181,7 +112,9 @@ export function PesaSketch({ x, y, w = 36, h = w, opacity = 1, rotate = 0 }: Ske
 export function SalCristalSketch({ x, y, w = 36, h = w, opacity = 1, rotate = 0 }: SketchProps) {
   return (
     <g pointerEvents="none">
-      <Sketch src={SAL_CRISTAL_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<SalCristalFallback x={x} y={y} w={w} />} />
+      <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+        <SalCristal x={x} y={y} w={w} h={h} />
+      </FiguraTecnica>
     </g>
   );
 }
@@ -189,15 +122,19 @@ export function SalCristalSketch({ x, y, w = 36, h = w, opacity = 1, rotate = 0 
 export function LlamaFuegoSketch({ x, y, w = 46, h = 54, opacity = 1, rotate = 0 }: SketchProps) {
   return (
     <g pointerEvents="none">
-      <Sketch src={LLAMA_FUEGO_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<LlamaFuegoFallback x={x} y={y} w={w} h={h} />} />
+      <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+        <LlamaFuegoFallback x={x} y={y} w={w} h={h} />
+      </FiguraTecnica>
     </g>
   );
 }
 
-export function LimonPhSketch({ x, y, w = 36, h = 30, opacity = 1, rotate = 0 }: SketchProps) {
+export function LimonPhSketch({ x, y, w = 36, opacity = 1, rotate = 0 }: SketchProps) {
   return (
     <g pointerEvents="none">
-      <Sketch src={LIMON_PH_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<LimonPhFallback x={x} y={y} w={w} />} />
+      <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+        <LimonPhFallback x={x} y={y} w={w} />
+      </FiguraTecnica>
     </g>
   );
 }
@@ -205,7 +142,9 @@ export function LimonPhSketch({ x, y, w = 36, h = 30, opacity = 1, rotate = 0 }:
 export function BotellaLejiaSketch({ x, y, w = 34, h = 42, opacity = 1, rotate = 0 }: SketchProps) {
   return (
     <g pointerEvents="none">
-      <Sketch src={BOTELLA_LEJIA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<BotellaLejiaFallback x={x} y={y} w={w} h={h} />} />
+      <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+        <BotellaLejiaFallback x={x} y={y} w={w} h={h} />
+      </FiguraTecnica>
     </g>
   );
 }
@@ -213,7 +152,9 @@ export function BotellaLejiaSketch({ x, y, w = 34, h = 42, opacity = 1, rotate =
 export function PilaRedoxSketch({ x, y, w = 34, h = 42, opacity = 1, rotate = 0 }: SketchProps) {
   return (
     <g pointerEvents="none">
-      <Sketch src={PILA_REDOX_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<PilaRedoxFallback x={x} y={y} w={w} h={h} />} />
+      <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+        <PilaRedoxFallback x={x} y={y} w={w} h={h} />
+      </FiguraTecnica>
     </g>
   );
 }

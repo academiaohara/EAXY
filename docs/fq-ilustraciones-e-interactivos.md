@@ -21,13 +21,10 @@ Plan para ejecutar por temas sobre la copia local de EAXY. Inventario del 16-12-
 
 **Criterio editorial.** Diseñar cada figura como una ilustración de libro de texto. Dar protagonismo al fenómeno, separar los rótulos del dibujo, alinear las comparaciones y reservar los colores intensos para la información que se debe seguir. Revisar a tamaño de lectura cada paso, incluidos los estados intermedios. Mantener la misma convención visual en el reto y la teoría. Acompañar el color con signos o formas. Aclarar cuándo se trata de un esquema sin escala o una representación de probabilidad.
 
-Antes de generar, buscar en `temaN-sketches.tsx`, `docs/animaciones-png/libreta-*.md` y `public/lesson/notebook/`. Contrastar el PNG existente con la escena. Un encargo escrito puede seguir pendiente aunque se vea su reserva vectorial.
+Revisar el dibujo actual y localizar las piezas vectoriales que ya puedan reutilizarse. Cuando haga falta una figura nueva, dibujarla en **SVG técnico**, con los contornos regulares y rellenos planos de la [guía de Física y Química](lesson-illustrations.md#física-y-química).
 
-- **PNG** en el catálogo indica una propuesta de objeto de ilustración digital con contornos regulares y colores planos. Generarlo si hace el fenómeno más reconocible y no hay equivalente válido. Un archivo por objeto que se desplaza o se reutiliza por separado. Fijar primero el tamaño, el punto de contacto, la perspectiva y el hueco disponible. Evitar incrustar piezas móviles en la imagen.
-- **SVG** para geometría, curvas, átomos, campos, partes que se deforman, escalas, niveles y cifras. Puede combinarse con el PNG de la carcasa o el objeto. Dibujar un esquema claro cuando interese ver el interior.
-- Para cada PNG, registrar en `docs/animaciones-png/libreta-<tema>.md` el destino, tamaño de entrega, uso y encargo. Seguir la [guía de Física y Química](animaciones-png/README.md#física-y-química). Entregar en `public/lesson/notebook/<tema>/<nombre>.png`, integrar con `Sketch` centrado en x e y, ancho y alto definidos y reserva vectorial obligatoria. Verificar los huecos interiores y el aspecto a tamaño real. Si falta el recurso, marcarlo pendiente.
-- **Plantilla para el generador.** «Ilustración científica digital de [objeto], [vista y orientación], con [zona de apoyo o conexión] despejada. Contornos uniformes, formas geométricas claras y rellenos planos en [colores de la escena]. Fondo transparente, incluidos los huecos. Sin rayado manual, texturas, papel, texto, cifras ni flechas. Excluye [partes que dibujará el SVG]».
-- **Ejemplo para L27 de 2.º.** Bicicleta azul de perfil hacia la derecha, ruedas alineadas sobre el mismo suelo, cuadros y radios sencillos con huecos transparentes. El SVG aporta las marcas temporales, el recorrido y la gráfica. Reusar en L26–29 cuando el enunciado lo permita.
+- Dibujar carcasa, partes móviles y marcas de medida en grupos independientes. Fijar tamaño, perspectiva, punto de apoyo y zona de agarre antes de animar. Mantener cifras, fórmulas y rótulos vinculados al estado de la escena.
+- Para L27 de 2.º, dibujar una bicicleta azul de perfil con ambas ruedas alineadas sobre el suelo. Mantener las ruedas, las marcas temporales y la gráfica en capas separadas. Reutilizar la bicicleta en L26–29 cuando el enunciado lo permita.
 
 ## Primer lote · 2.º ESO, Materia
 
@@ -42,105 +39,107 @@ En este lote la graduación, el movimiento y las partículas son funcionales. Pr
 
 ## Catálogo de encargos
 
+Las figuras propuestas en estas tablas se dibujan en SVG técnico. Los enlaces a las prácticas con más detalle están en el [índice por concepto](diseno-interactivo/README.md#fichas-de-física-y-química-por-concepto).
+
 Cada fila es un tema. Los números corresponden a archivos Lnn dentro de la carpeta de curso. La columna «Revisar» enumera usos directos de `Scale` o `Rail` detectados en el inventario inicial. Es una pista de búsqueda, no un diagnóstico de calidad. Revisar también los puntos que actúen como un deslizador encubierto. Para cada lección del tramo, aplicar la idea al fenómeno que enseña, conservando el nivel y los ejemplos locales.
 
 ### 2.º ESO · [fq2](../src/components/lesson/notebook/fq2/) · 44 lecciones
 
 | Tema | Lecciones | Revisar | Ilustraciones propuestas | Gesto y efecto que debe verse |
 |---|---|---|---|---|
-| 1. Ciencia | 01–05 | — | PNG lápiz y cronómetro. SVG regla, medidas y puntos. | Alinear el cero con el objeto, repetir medidas y colocar los datos en su gráfica. Mostrar cómo afecta un cero mal colocado. |
-| 2. Materia | 06–10 | — | SVG de balanza, probeta, jeringuillas y partículas. | Ver primer lote. En L06 comprobar que dos masas iguales desplazan volúmenes distintos. |
-| 3. Mezclas | 11–15 | — | PNG colador y cucharilla. SVG líquido, filtro y sedimento. | Verter porciones, observar el exceso que queda sin disolver y montar el recorrido de separación. Conservar el soluto al añadir agua. |
-| 4. Estructura | 16–20 | 17, 18, 20 | SVG núcleo y capas. PNG globo para contextualizar el helio. | Montar un átomo y cambiar una partícula cada vez. Resaltar qué cambia de elemento, masa o carga. Conectar con la casilla de la tabla. |
-| 5. Cambios químicos | 21–24 | 22, 24 | SVG recipiente cerrado y moléculas. PNG clavo en dos estados para oxidación. | Reagrupar los mismos átomos. En L23 conservar el banco del amoniaco y enlazarlo con la explicación paso a paso del metano. |
-| 6. Movimiento | 25–29 | 26, 27 | PNG bicicleta de perfil y poste. SVG huellas a intervalos iguales. | Situar el observador, marcar posiciones al paso del ciclista y reconstruir la gráfica. Superponer dos recorridos para hallar el encuentro. |
-| 7. Fuerzas | 30–34 | 31, 33 | PNG caja y suelo rugoso. SVG muelle, cuerda y vectores. | Colgar pesas, tirar de la cuerda y orientar fuerzas. La caja se mueve según la resultante, con reacción visible al soltar. |
-| 8. Energía | 35–39 | 35, 36, 37, 38, 39 | PNG carrito y lámpara. SVG pista y transformaciones. | Elevar y soltar el carrito. Seguir la transformación y localizar las pérdidas. Al mezclar, observar hacia dónde se transfiere calor. |
-| 9. Luz y sonido | 40–44 | 42, 44 | PNG linterna y altavoz de perfil. SVG pantalla, rayos y frentes. | Mover el foco, girar el espejo, cambiar el medio y alejar el receptor. Comprobar sombra, dirección o tiempo de llegada. |
+| 1. Ciencia | 01–05 | — | Lápiz y cronómetro. Regla, medidas y puntos. | Alinear el cero con el objeto, repetir medidas y colocar los datos en su gráfica. Mostrar cómo afecta un cero mal colocado. |
+| 2. Materia | 06–10 | — | Balanza, probeta, jeringuillas y partículas. | Ver primer lote. En L06 comprobar que dos masas iguales desplazan volúmenes distintos. |
+| 3. Mezclas | 11–15 | — | Colador y cucharilla. Líquido, filtro y sedimento. | Verter porciones, observar el exceso que queda sin disolver y montar el recorrido de separación. Conservar el soluto al añadir agua. |
+| 4. Estructura | 16–20 | 17, 18, 20 | Núcleo y capas. Globo para contextualizar el helio. | Montar un átomo y cambiar una partícula cada vez. Resaltar qué cambia de elemento, masa o carga. Conectar con la casilla de la tabla. |
+| 5. Cambios químicos | 21–24 | 22, 24 | Recipiente cerrado y moléculas. Clavo en dos estados para oxidación. | Reagrupar los mismos átomos. En L23 conservar el banco del amoniaco y enlazarlo con la explicación paso a paso del metano. |
+| 6. Movimiento | 25–29 | 26, 27 | Bicicleta de perfil y poste. Huellas a intervalos iguales. | Situar el observador, marcar posiciones al paso del ciclista y reconstruir la gráfica. Superponer dos recorridos para hallar el encuentro. |
+| 7. Fuerzas | 30–34 | 31, 33 | Caja y suelo rugoso. Muelle, cuerda y vectores. | Colgar pesas, tirar de la cuerda y orientar fuerzas. La caja se mueve según la resultante, con reacción visible al soltar. |
+| 8. Energía | 35–39 | 35, 36, 37, 38, 39 | Carrito y lámpara. Pista y transformaciones. | Elevar y soltar el carrito. Seguir la transformación y localizar las pérdidas. Al mezclar, observar hacia dónde se transfiere calor. |
+| 9. Luz y sonido | 40–44 | 42, 44 | Linterna y altavoz de perfil. Pantalla, rayos y frentes. | Mover el foco, girar el espejo, cambiar el medio y alejar el receptor. Comprobar sombra, dirección o tiempo de llegada. |
 
 ### 3.º ESO · [fq3](../src/components/lesson/notebook/fq3/) · 50 lecciones
 
 | Tema | Lecciones | Revisar | Ilustraciones propuestas | Gesto y efecto que debe verse |
 |---|---|---|---|---|
-| 1. Trabajo científico | 01–04 | 01 | PNG soporte. SVG péndulo, cronómetro y papel milimetrado. | Variar la longitud por el punto de suspensión y cronometrar varias oscilaciones. Llevar los pares de datos a la gráfica. |
-| 2. Átomo | 05–09 | 06, 08 | PNG fósil o globo según contexto. SVG núcleo y tabla vinculados. | Intercambiar neutrones y electrones por separado. Mantener la casilla al crear isótopos e iones. |
-| 3. Compuestos | 10–15 | 10, 11, 13, 14, 15 | SVG red iónica, bolas y varillas, electrones compartidos. | Construir la proporción neutra de una red o completar enlaces en el constructor. Deducir fórmula y masa del montaje. |
-| 4. Reacción | 16–20 | 17, 18, 20 | SVG banco molecular y diagrama de energía. PNG recipiente si aporta contexto. | Ajustar cantidades con moléculas, comparar recuentos y conservar masa. Relacionar choques y velocidad sin confundirla con energía liberada. |
-| 5. Disoluciones | 21–24 | 21, 23 | PNG embudo y soporte. SVG menisco, cristales y pipeta. | Trasvasar una alícuota y enrasar. Conservar el soluto de la alícuota y hacer visible el cambio de concentración. |
-| 6. Movimiento | 25–29 | 25, 29 | PNG coche de perfil. SVG marcas de posición y gráficas sincronizadas. | Reconstruir el movimiento con huellas. Desplazar el inicio de la frenada y distinguir reacción y frenado en la distancia total. |
-| 7. Fuerzas | 30–34 | — | PNG caja y ventosa. SVG dinamómetro y agua desplazada. | Girar la caja para cambiar el apoyo. Sumergir un cuerpo suspendido y comparar empuje con pérdida de peso aparente. |
-| 8. Energía | 35–39 | 35, 37, 38, 39 | PNG trineo, taza y funda. SVG altura, calor y curvas. | Soltar a distintas alturas, envolver la taza y comparar enfriamientos con la misma temperatura inicial. |
-| 9. Electricidad | 40–45 | 42, 43, 44 | PNG pila y bombilla. SVG bornes, cables y medidores. | Tender cables entre bornes, abrir una rama y comprobar qué bombillas siguen encendidas. Colocar los medidores en su posición física. |
-| 10. Sociedad | 46–50 | 46, 47, 48, 49 | PNG envases cotidianos. SVG escala de color y recorridos de residuos. | Aplicar una tira indicadora virtual y contrastarla con el patrón. Separar componentes de un envase y seguir sus destinos. |
+| 1. Trabajo científico | 01–04 | 01 | Soporte. Péndulo, cronómetro y papel milimetrado. | Variar la longitud por el punto de suspensión y cronometrar varias oscilaciones. Llevar los pares de datos a la gráfica. |
+| 2. Átomo | 05–09 | 06, 08 | Fósil o globo según contexto. Núcleo y tabla vinculados. | Intercambiar neutrones y electrones por separado. Mantener la casilla al crear isótopos e iones. |
+| 3. Compuestos | 10–15 | 10, 11, 13, 14, 15 | Red iónica, bolas y varillas, electrones compartidos. | Construir la proporción neutra de una red o completar enlaces en el constructor. Deducir fórmula y masa del montaje. |
+| 4. Reacción | 16–20 | 17, 18, 20 | Banco molecular y diagrama de energía. Recipiente si aporta contexto. | Ajustar cantidades con moléculas, comparar recuentos y conservar masa. Relacionar choques y velocidad sin confundirla con energía liberada. |
+| 5. Disoluciones | 21–24 | 21, 23 | Embudo y soporte. Menisco, cristales y pipeta. | Trasvasar una alícuota y enrasar. Conservar el soluto de la alícuota y hacer visible el cambio de concentración. |
+| 6. Movimiento | 25–29 | 25, 29 | Coche de perfil. Marcas de posición y gráficas sincronizadas. | Reconstruir el movimiento con huellas. Desplazar el inicio de la frenada y distinguir reacción y frenado en la distancia total. |
+| 7. Fuerzas | 30–34 | — | Caja y ventosa. Dinamómetro y agua desplazada. | Girar la caja para cambiar el apoyo. Sumergir un cuerpo suspendido y comparar empuje con pérdida de peso aparente. |
+| 8. Energía | 35–39 | 35, 37, 38, 39 | Trineo, taza y funda. Altura, calor y curvas. | Soltar a distintas alturas, envolver la taza y comparar enfriamientos con la misma temperatura inicial. |
+| 9. Electricidad | 40–45 | 42, 43, 44 | Pila y bombilla. Bornes, cables y medidores. | Tender cables entre bornes, abrir una rama y comprobar qué bombillas siguen encendidas. Colocar los medidores en su posición física. |
+| 10. Sociedad | 46–50 | 46, 47, 48, 49 | Envases cotidianos. Escala de color y recorridos de residuos. | Aplicar una tira indicadora virtual y contrastarla con el patrón. Separar componentes de un envase y seguir sus destinos. |
 
 ### 4.º ESO · [fq4](../src/components/lesson/notebook/fq4/) · 55 lecciones
 
 | Tema | Lecciones | Revisar | Ilustraciones propuestas | Gesto y efecto que debe verse |
 |---|---|---|---|---|
-| 1. Magnitudes | 01–03 | 02 | SVG vectores, bandas de incertidumbre y nube de puntos. | Mover extremos de vectores y ajustar una recta con dos puntos. Mostrar los residuos de cada medida. |
-| 2. Átomo | 04–06 | — | SVG casillas de orbitales y mapa periódico. | Distribuir electrones y localizar el elemento por su configuración. Comparar tendencias entre vecinos. |
-| 3. Enlace | 07–10 | 10 | SVG Lewis, geometría, red y dipolos. | Formar enlaces y situar pares libres. Ver cómo la geometría cambia la suma de dipolos. |
-| 4. Formulación | 11–16 | 11 | SVG fichas de iones con símbolos, cargas y grupos completos. | Unir proporciones mínimas de iones. Escribir automáticamente subíndices y paréntesis al repetir grupos. |
-| 5. Reacciones | 17–22 | 17, 18, 19, 21, 22 | SVG banco molecular, sobrantes e indicador de valoración. | Formar lotes de producto hasta que falte un reactivo. Dosificar con la llave de la bureta y observar el entorno de la equivalencia. |
-| 6. Carbono | 23–27 | 24, 26, 27 | SVG esqueletos enlazables. PNG objeto de plástico para polímeros. | Reorganizar la cadena manteniendo valencias, encajar grupos funcionales y repetir una unidad para ver qué enlaces cambian. |
-| 7. Cinemática | 28–32 | 29, 30, 31, 32 | PNG pelota y coche. SVG registro estroboscópico. | Dar dirección al vector inicial y soltar. Comparar alturas, tiempos y gráficas en el mismo sistema de referencia. |
-| 8. Dinámica | 33–37 | 33, 34, 35, 36, 37 | PNG cajón. SVG rampa articulada, poleas y cuerdas. | Elevar el extremo de la rampa y soltar. En poleas, colgar masas y mantener la longitud de cuerda. |
-| 9. Gravitación | 38–41 | 38, 39, 40, 41 | PNG Tierra y Luna. SVG órbitas, iluminación y vectores. | Mover el satélite y orientar la velocidad. Relacionar el punto de vista terrestre con la porción lunar iluminada. |
-| 10. Trabajo y energía | 42–46 | 42, 43, 44, 45, 46 | PNG trineo. SVG cuerda, recorrido y balance de energía. | Cambiar la dirección del tirón y arrastrar. Separar el trabajo de fuerzas individuales del cambio de energía cinética. |
-| 11. Calor | 47–50 | 47, 48, 49, 50 | PNG puente con junta y calorímetro. SVG niveles y dilatación. | Introducir una muestra o situar la separación entre tramos. Comprobar el equilibrio térmico o el cierre de la junta. |
-| 12. Ondas | 51–55 | 51, 52, 53, 54, 55 | PNG altavoz y prisma. SVG cuerda, frentes y rayos. | Pulsar la cuerda, separar crestas o girar la fuente. Distinguir vibración local de propagación. |
+| 1. Magnitudes | 01–03 | 02 | Vectores, bandas de incertidumbre y nube de puntos. | Mover extremos de vectores y ajustar una recta con dos puntos. Mostrar los residuos de cada medida. |
+| 2. Átomo | 04–06 | — | Casillas de orbitales y mapa periódico. | Distribuir electrones y localizar el elemento por su configuración. Comparar tendencias entre vecinos. |
+| 3. Enlace | 07–10 | 10 | Lewis, geometría, red y dipolos. | Formar enlaces y situar pares libres. Ver cómo la geometría cambia la suma de dipolos. |
+| 4. Formulación | 11–16 | 11 | Fichas de iones con símbolos, cargas y grupos completos. | Unir proporciones mínimas de iones. Escribir automáticamente subíndices y paréntesis al repetir grupos. |
+| 5. Reacciones | 17–22 | 17, 18, 19, 21, 22 | Banco molecular, sobrantes e indicador de valoración. | Formar lotes de producto hasta que falte un reactivo. Dosificar con la llave de la bureta y observar el entorno de la equivalencia. |
+| 6. Carbono | 23–27 | 24, 26, 27 | Esqueletos enlazables. Objeto de plástico para polímeros. | Reorganizar la cadena manteniendo valencias, encajar grupos funcionales y repetir una unidad para ver qué enlaces cambian. |
+| 7. Cinemática | 28–32 | 29, 30, 31, 32 | Pelota y coche. Registro estroboscópico. | Dar dirección al vector inicial y soltar. Comparar alturas, tiempos y gráficas en el mismo sistema de referencia. |
+| 8. Dinámica | 33–37 | 33, 34, 35, 36, 37 | Cajón. Rampa articulada, poleas y cuerdas. | Elevar el extremo de la rampa y soltar. En poleas, colgar masas y mantener la longitud de cuerda. |
+| 9. Gravitación | 38–41 | 38, 39, 40, 41 | Tierra y Luna. Órbitas, iluminación y vectores. | Mover el satélite y orientar la velocidad. Relacionar el punto de vista terrestre con la porción lunar iluminada. |
+| 10. Trabajo y energía | 42–46 | 42, 43, 44, 45, 46 | Trineo. Cuerda, recorrido y balance de energía. | Cambiar la dirección del tirón y arrastrar. Separar el trabajo de fuerzas individuales del cambio de energía cinética. |
+| 11. Calor | 47–50 | 47, 48, 49, 50 | Puente con junta y calorímetro. Niveles y dilatación. | Introducir una muestra o situar la separación entre tramos. Comprobar el equilibrio térmico o el cierre de la junta. |
+| 12. Ondas | 51–55 | 51, 52, 53, 54, 55 | Altavoz y prisma. Cuerda, frentes y rayos. | Pulsar la cuerda, separar crestas o girar la fuente. Distinguir vibración local de propagación. |
 
 ### 1.º Bachillerato · [fq1b](../src/components/lesson/notebook/fq1b/) · 54 lecciones
 
 | Tema | Lecciones | Revisar | Ilustraciones propuestas | Gesto y efecto que debe verse |
 |---|---|---|---|---|
-| 1. Estructura atómica | 01–04 | 01, 02, 03 | SVG niveles de energía, espectro y orbitales. | Mover electrones entre niveles permitidos. Asociar el salto a la raya emitida y comprobar ocupaciones. |
-| 2. Sistema periódico | 05–07 | 06, 07 | SVG tabla compacta y radios a escala común. | Emparejar elementos en la tabla y superponer sus capas. Comparar tendencias dentro de una familia o periodo. |
-| 3. Enlace | 08–12 | 08, 09, 10, 11, 12 | SVG Lewis, geometría espacial y red metálica. | Repartir electrones, rotar la molécula y sumar los dipolos. Distinguir polaridad de enlace y polaridad molecular. |
-| 4. Formulación | 13–16 | 13, 14 | SVG grupos enlazados con estados de oxidación visibles. | Construir un compuesto neutro y observar la nomenclatura que produce. Mantener intactos los iones poliatómicos. |
-| 5. Cantidad de sustancia | 17–20 | 17, 18, 19, 20 | PNG balanza y espátula. SVG proporciones y paquetes de partículas. | Pesar porciones, agrupar en la relación entera mínima y comparar masas a igual número de partículas. |
-| 6. Gases y disoluciones | 21–25 | 21, 22, 23, 24, 25 | SVG pistón y matraz aforado. PNG soporte de laboratorio. | Comprimir un gas manteniendo fija la variable indicada o enrasar una disolución. Marcar los puntos experimentales en la curva. |
-| 7. Reacciones | 26–30 | 26, 27, 28, 30 | SVG partículas sobrantes, electrodos y reacción global. | Acoplar reactivos, intercambiar electrodos o añadir gotas virtuales. Mostrar el limitante, sentido de electrones o cambio de pH. |
-| 8. Orgánica | 31–35 | 31, 32, 33, 34, 35 | SVG cadena editable con numeración derivada. | Construir isómeros sin variar la fórmula. Comprobar conectividad para detectar duplicados girados. |
-| 9. Cinemática | 36–40 | 36, 37, 38, 39, 40 | PNG barca y pelota. SVG corriente, trayectoria y vectores. | Orientar la proa y soltar la barca. Componer velocidades y señalar el punto real de llegada. |
-| 10. Dinámica | 41–45 | 41, 42, 43, 44, 45 | PNG dos carros. SVG muelles, cuerdas y diagrama de cuerpo libre. | Cargar carros y soltarlos. En choques, comparar momento antes y después. En rampas, dibujar componentes sobre ejes locales. |
-| 11. Trabajo y energía | 46–50 | 46, 47, 48, 49, 50 | PNG vagoneta. SVG muelle deformable y curva de fuerza. | Comprimir y soltar. Relacionar el área bajo la curva con la energía almacenada y la altura alcanzada. |
-| 12. Gravitación | 51–54 | 51, 52, 53, 54 | PNG satélite. SVG elipses, áreas barridas y energía orbital. | Mover el cuerpo por la elipse y comparar áreas en tiempos iguales. Probar distintas velocidades tangenciales. |
+| 1. Estructura atómica | 01–04 | 01, 02, 03 | Niveles de energía, espectro y orbitales. | Mover electrones entre niveles permitidos. Asociar el salto a la raya emitida y comprobar ocupaciones. |
+| 2. Sistema periódico | 05–07 | 06, 07 | Tabla compacta y radios a escala común. | Emparejar elementos en la tabla y superponer sus capas. Comparar tendencias dentro de una familia o periodo. |
+| 3. Enlace | 08–12 | 08, 09, 10, 11, 12 | Lewis, geometría espacial y red metálica. | Repartir electrones, rotar la molécula y sumar los dipolos. Distinguir polaridad de enlace y polaridad molecular. |
+| 4. Formulación | 13–16 | 13, 14 | Grupos enlazados con estados de oxidación visibles. | Construir un compuesto neutro y observar la nomenclatura que produce. Mantener intactos los iones poliatómicos. |
+| 5. Cantidad de sustancia | 17–20 | 17, 18, 19, 20 | Balanza y espátula. Proporciones y paquetes de partículas. | Pesar porciones, agrupar en la relación entera mínima y comparar masas a igual número de partículas. |
+| 6. Gases y disoluciones | 21–25 | 21, 22, 23, 24, 25 | Pistón y matraz aforado. Soporte de laboratorio. | Comprimir un gas manteniendo fija la variable indicada o enrasar una disolución. Marcar los puntos experimentales en la curva. |
+| 7. Reacciones | 26–30 | 26, 27, 28, 30 | Partículas sobrantes, electrodos y reacción global. | Acoplar reactivos, intercambiar electrodos o añadir gotas virtuales. Mostrar el limitante, sentido de electrones o cambio de pH. |
+| 8. Orgánica | 31–35 | 31, 32, 33, 34, 35 | Cadena editable con numeración derivada. | Construir isómeros sin variar la fórmula. Comprobar conectividad para detectar duplicados girados. |
+| 9. Cinemática | 36–40 | 36, 37, 38, 39, 40 | Barca y pelota. Corriente, trayectoria y vectores. | Orientar la proa y soltar la barca. Componer velocidades y señalar el punto real de llegada. |
+| 10. Dinámica | 41–45 | 41, 42, 43, 44, 45 | Dos carros. Muelles, cuerdas y diagrama de cuerpo libre. | Cargar carros y soltarlos. En choques, comparar momento antes y después. En rampas, dibujar componentes sobre ejes locales. |
+| 11. Trabajo y energía | 46–50 | 46, 47, 48, 49, 50 | Vagoneta. Muelle deformable y curva de fuerza. | Comprimir y soltar. Relacionar el área bajo la curva con la energía almacenada y la altura alcanzada. |
+| 12. Gravitación | 51–54 | 51, 52, 53, 54 | Satélite. Elipses, áreas barridas y energía orbital. | Mover el cuerpo por la elipse y comparar áreas en tiempos iguales. Probar distintas velocidades tangenciales. |
 
 ### 2.º Bachillerato · Física · [fis2b](../src/components/lesson/notebook/fis2b/) · 52 lecciones
 
 | Tema | Lecciones | Revisar | Ilustraciones propuestas | Gesto y efecto que debe verse |
 |---|---|---|---|---|
-| 1. Campo gravitatorio | 01–06 | 01, 02, 03, 04, 05, 06 | SVG masas, punto de prueba, equipotenciales y órbitas. | Desplazar la sonda hasta anular el campo y contrastar el potencial allí. Ajustar la velocidad para otra órbita. |
-| 2. Campo eléctrico | 07–11 | 07, 08, 09, 10, 11 | SVG cargas, superficie gaussiana y líneas de campo. | Mover las cargas a través de la superficie y ver qué cambia en el flujo total. Seguir una carga de prueba. |
-| 3. Campo magnético | 12–16 | 12, 13, 14, 15, 16 | PNG imán. SVG brújula, hilo y trayectorias. | Girar el vector velocidad respecto al campo. Invertir corriente o carga y observar el sentido de la fuerza. |
-| 4. Inducción | 17–21 | 17, 18, 19, 20, 21 | PNG imán y bobina como cuerpos separados. SVG espiras y galvanómetro. | Acercar, detener y retirar el imán. La aguja debe volver a cero cuando el flujo deja de cambiar. |
-| 5. Ondas | 22–27 | 22, 23, 24, 25, 26, 27 | SVG oscilador, cuerda y dos focos coherentes. | Separar focos o desplazar un extremo fijo. Ubicar un nodo y comparar el movimiento de dos puntos. |
-| 6. Sonido | 28–31 | 28, 29, 30 | PNG diapasón y emisor móvil. SVG frentes y espectro. | Mover emisor y receptor. Mostrar los intervalos entre llegadas y comparar armónicos a igual fundamental. |
-| 7. Óptica | 32–37 | 32, 33, 34, 35, 36, 37 | PNG vela de perfil. SVG lentes, rayos principales, pantalla y rendijas. | Desplazar objeto y pantalla para enfocar. Diferenciar imágenes reales de prolongaciones virtuales. |
-| 8. Relatividad | 38–41 | 39, 40, 41 | PNG vagón. SVG reloj de luz y dos sistemas de referencia. | Colocar relojes y marcar sucesos comunes. Comparar intervalos indicando quién mide el tiempo propio. |
-| 9. Cuántica | 42–46 | 42, 43, 44, 46 | PNG lámpara. SVG fotones, detector y espectro. | Intercambiar filtros y variar por separado frecuencia e intensidad. Observar umbral y energía máxima en el modelo. |
-| 10. Nuclear y partículas | 47–52 | 49, 50, 51, 52 | SVG núcleos, líneas temporales y trazas esquemáticas. | Construir balances de carga y número másico. Superponer recuentos en intervalos de semivida. |
+| 1. Campo gravitatorio | 01–06 | 01, 02, 03, 04, 05, 06 | Masas, punto de prueba, equipotenciales y órbitas. | Desplazar la sonda hasta anular el campo y contrastar el potencial allí. Ajustar la velocidad para otra órbita. |
+| 2. Campo eléctrico | 07–11 | 07, 08, 09, 10, 11 | Cargas, superficie gaussiana y líneas de campo. | Mover las cargas a través de la superficie y ver qué cambia en el flujo total. Seguir una carga de prueba. |
+| 3. Campo magnético | 12–16 | 12, 13, 14, 15, 16 | Imán. Brújula, hilo y trayectorias. | Girar el vector velocidad respecto al campo. Invertir corriente o carga y observar el sentido de la fuerza. |
+| 4. Inducción | 17–21 | 17, 18, 19, 20, 21 | Imán y bobina como cuerpos separados. Espiras y galvanómetro. | Acercar, detener y retirar el imán. La aguja debe volver a cero cuando el flujo deja de cambiar. |
+| 5. Ondas | 22–27 | 22, 23, 24, 25, 26, 27 | Oscilador, cuerda y dos focos coherentes. | Separar focos o desplazar un extremo fijo. Ubicar un nodo y comparar el movimiento de dos puntos. |
+| 6. Sonido | 28–31 | 28, 29, 30 | Diapasón y emisor móvil. Frentes y espectro. | Mover emisor y receptor. Mostrar los intervalos entre llegadas y comparar armónicos a igual fundamental. |
+| 7. Óptica | 32–37 | 32, 33, 34, 35, 36, 37 | Vela de perfil. Lentes, rayos principales, pantalla y rendijas. | Desplazar objeto y pantalla para enfocar. Diferenciar imágenes reales de prolongaciones virtuales. |
+| 8. Relatividad | 38–41 | 39, 40, 41 | Vagón. Reloj de luz y dos sistemas de referencia. | Colocar relojes y marcar sucesos comunes. Comparar intervalos indicando quién mide el tiempo propio. |
+| 9. Cuántica | 42–46 | 42, 43, 44, 46 | Lámpara. Fotones, detector y espectro. | Intercambiar filtros y variar por separado frecuencia e intensidad. Observar umbral y energía máxima en el modelo. |
+| 10. Nuclear y partículas | 47–52 | 49, 50, 51, 52 | Núcleos, líneas temporales y trazas esquemáticas. | Construir balances de carga y número másico. Superponer recuentos en intervalos de semivida. |
 
 ### 2.º Bachillerato · Química · [qui2b](../src/components/lesson/notebook/qui2b/) · 41 lecciones
 
 | Tema | Lecciones | Revisar | Ilustraciones propuestas | Gesto y efecto que debe verse |
 |---|---|---|---|---|
-| 1. Estructura atómica | 01–04 | 01, 02 | SVG niveles, orbitales y espines. | Repartir electrones y formar el ion. Mostrar la regla incumplida sobre el orbital afectado. |
-| 2. Sistema periódico | 05–08 | 05, 06 | SVG capas concéntricas y tabla enlazada. | Retirar electrones sucesivos y relacionar el salto energético con el cambio de capa. |
-| 3. Enlace | 09–14 | 09, 10, 12, 13, 14 | SVG ciclo energético, pares de electrones y vectores dipolares. | Cerrar el ciclo con flechas orientadas o disponer pares en el espacio. Comprobar energía o geometría. |
-| 4. Termodinámica | 15–19 | 15, 16, 17, 18, 19 | PNG calorímetro. SVG caminos energéticos y diagrama de Gibbs. | Invertir y combinar etapas de Hess hasta reproducir la reacción global. Actualizar signos y cantidades. |
-| 5. Cinética | 20–23 | 20, 21, 22 | SVG trazas concentración-tiempo y perfiles de activación. | Superponer ensayos que difieran en una variable. Comparar rutas catalizadas conservando los extremos energéticos. |
-| 6. Equilibrio | 24–28 | 24, 25, 26, 28 | SVG recipiente, especies y velocidades opuestas. | Cambiar el volumen del recipiente o añadir una especie. Distinguir el salto inicial del reajuste hasta equilibrio. |
-| 7. Ácido-base | 29–33 | 30, 32, 33 | SVG pares conjugados, bureta y curva de valoración. | Transferir un protón o dosificar con la llave. Distinguir equivalencia y viraje del indicador. |
-| 8. Redox | 34–38 | 34, 35, 37 | PNG láminas metálicas. SVG puente, cables e iones. | Conectar la pila y seguir la carga por cada medio. Repartir electrones para compensar semirreacciones. |
-| 9. Orgánica | 39–41 | 41 | SVG modelo espacial, espejo y cadena de polímero. | Girar moléculas para contrastar superposición. Ensamblar unidades repetitivas respetando la conectividad. |
+| 1. Estructura atómica | 01–04 | 01, 02 | Niveles, orbitales y espines. | Repartir electrones y formar el ion. Mostrar la regla incumplida sobre el orbital afectado. |
+| 2. Sistema periódico | 05–08 | 05, 06 | Capas concéntricas y tabla enlazada. | Retirar electrones sucesivos y relacionar el salto energético con el cambio de capa. |
+| 3. Enlace | 09–14 | 09, 10, 12, 13, 14 | Ciclo energético, pares de electrones y vectores dipolares. | Cerrar el ciclo con flechas orientadas o disponer pares en el espacio. Comprobar energía o geometría. |
+| 4. Termodinámica | 15–19 | 15, 16, 17, 18, 19 | Calorímetro. Caminos energéticos y diagrama de Gibbs. | Invertir y combinar etapas de Hess hasta reproducir la reacción global. Actualizar signos y cantidades. |
+| 5. Cinética | 20–23 | 20, 21, 22 | Trazas concentración-tiempo y perfiles de activación. | Superponer ensayos que difieran en una variable. Comparar rutas catalizadas conservando los extremos energéticos. |
+| 6. Equilibrio | 24–28 | 24, 25, 26, 28 | Recipiente, especies y velocidades opuestas. | Cambiar el volumen del recipiente o añadir una especie. Distinguir el salto inicial del reajuste hasta equilibrio. |
+| 7. Ácido-base | 29–33 | 30, 32, 33 | Pares conjugados, bureta y curva de valoración. | Transferir un protón o dosificar con la llave. Distinguir equivalencia y viraje del indicador. |
+| 8. Redox | 34–38 | 34, 35, 37 | Láminas metálicas. Puente, cables e iones. | Conectar la pila y seguir la carga por cada medio. Repartir electrones para compensar semirreacciones. |
+| 9. Orgánica | 39–41 | 41 | Modelo espacial, espejo y cadena de polímero. | Girar moléculas para contrastar superposición. Ensamblar unidades repetitivas respetando la conectividad. |
 
 ## Cierre de cada lote a cargo del modelo ejecutor
 
 - Revisar cada hoja, sus pasos y los casos extremos en escritorio. Probar con ratón, teclado y movimiento reducido. Revisar a 768, 1366 y 1920 px y en la ventana flotante si afecta al gesto. Comprobar que la ilustración no oculta las cotas ni los destinos.
 - Usar las pruebas del tema en `src/tests/unit/lesson/notebook-*.test.tsx`. Cubrir el estado inicial, una solución construida, un intento incorrecto, reinicio y restauración. Si se añade una pieza, probar su lógica y el gesto sobre ella. Ejecutar Vitest del lote, ESLint de ficheros tocados y `npx tsc --noEmit`. Informar de los resultados reales y de cualquier fallo ajeno.
-- Anotar aquí por lote el curso y los números, qué se conservó, qué se modificó, qué PNG se crearon o siguen pendientes, comprobaciones y siguiente lote. Si una propuesta se descarta, explicar en una frase la razón didáctica. Evitar repetir el inventario general.
+- Anotar aquí por lote el curso y los números, qué se conservó, qué se modificó, qué figuras SVG se crearon o siguen pendientes, comprobaciones y siguiente lote. Si una propuesta se descarta, explicar en una frase la razón didáctica. Evitar repetir el inventario general.
 
 ## Registro
 

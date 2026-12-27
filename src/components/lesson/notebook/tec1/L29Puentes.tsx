@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type KeyboardEvent, useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
@@ -13,7 +13,6 @@ import {
   IsoBlock,
   q,
   TecDefs,
-  TechRail,
   TPAL,
   useLiveClock,
   useTecId,
@@ -297,6 +296,17 @@ function L29Body({
   const waveShift = q((clock * 20) % 44);
   const th = towerHeight(state.deg);
   const gaugePct = Math.min(1, t / 320);
+  const changeDeg = (next: number) => {
+    const clamped = Math.max(10, Math.min(80, Math.round(next / 5) * 5));
+    setState((s) => (s.deg === clamped ? s : { deg: clamped, checked: false }));
+  };
+  const onDegKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 5 : -5;
+    changeDeg(state.deg + dir);
+  };
 
   return (
     <>
@@ -304,7 +314,7 @@ function L29Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">En este puente atirantado cada tirante sostiene 100 kN de tablero y aguanta como mucho 200 kN. Elige la inclinación con la que la torre sale lo más baja posible sin que ningún tirante pase de su máximo.</p>
-          <p className="nb-caption">Ajusta la inclinación de los tirantes en el riel. El ángulo se mide desde el tablero.</p>
+          <p className="nb-caption">Cambia la inclinación de los tirantes con − / + (o flechas) y vigila la tensión.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -313,11 +323,35 @@ function L29Body({
         <div>
           <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Puente atirantado con inclinación regulable y galga de tensión">
             <TecDefs id={svgId} />
-            <CadBackdrop id={svgId} title="Puente atirantado · límite 200 kN por tirante" />
+            <CadBackdrop id={svgId} title="Puente atirantado" />
+
+            {/* Pastilla de estado arriba a la derecha (sin solapar el puente ni la galga) */}
+            <g pointerEvents="none">
+              <rect
+                x={256}
+                y={15}
+                width={206}
+                height={20}
+                rx={5}
+                fill={over ? TPAL.warnSoft : solved ? TPAL.okSoft : TPAL.blueprintSoft}
+                stroke={over ? TPAL.warn : solved ? TPAL.ok : TPAL.blueprint}
+                strokeWidth={1.2}
+              />
+              <text
+                x={359}
+                y={28.5}
+                textAnchor="middle"
+                fontSize={9.5}
+                fontWeight={700}
+                fill={over ? TPAL.warn : solved ? TPAL.ok : TPAL.blueprintDark}
+              >
+                {`Tensión ${plainRelation(t, 0)} kN · Torre ${plainRelation(th, 0)} m`}
+              </text>
+            </g>
 
             <defs>
               <clipPath id={`${svgId}-clip`}>
-                <rect x={24} y={36} width={380} height={198} />
+                <rect x={24} y={38} width={380} height={196} />
               </clipPath>
             </defs>
 
@@ -361,41 +395,84 @@ function L29Body({
             </g>
 
             {/* Galga de tensión en kN */}
-            <rect x={414} y={56} width={44} height={168} rx={6} fill="#ffffff" stroke={TPAL.panelBorder} />
+            <rect x={414} y={50} width={44} height={166} rx={6} fill="#ffffff" stroke={TPAL.panelBorder} />
             <rect
               x={424}
-              y={q(214 - gaugePct * 144)}
+              y={q(208 - gaugePct * 144)}
               width={24}
               height={q(gaugePct * 144)}
               rx={3}
               fill={over ? TPAL.warn : TPAL.ok}
             />
-            <line x1={416} x2={456} y1={q(214 - (MAX_T / 320) * 144)} y2={q(214 - (MAX_T / 320) * 144)} stroke={TPAL.warn} strokeWidth={1.6} strokeDasharray="3 2" />
-            <text x={436} y={236} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={over ? TPAL.warn : TPAL.ok}>
+            <line x1={416} x2={456} y1={q(208 - (MAX_T / 320) * 144)} y2={q(208 - (MAX_T / 320) * 144)} stroke={TPAL.warn} strokeWidth={1.6} strokeDasharray="3 2" />
+            <text x={436} y={232} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={over ? TPAL.warn : TPAL.ok}>
               {`${plainRelation(t, 0)} kN`}
             </text>
 
-            <Badge
-              x={456}
-              y={44}
-              text={`Tensión ${plainRelation(t, 0)} kN · Torre ${plainRelation(th, 0)} m`}
-              tone={over ? "warn" : solved ? "ok" : "blue"}
-              anchor="end"
-            />
-
-            <TechRail
-              x0={138}
-              y={284}
-              width={236}
-              min={10}
-              max={80}
-              step={5}
-              value={state.deg}
-              label="inclinación"
-              unit="°"
-              color={TPAL.accent}
-              onChange={(v) => setState((s) => (s.deg === v ? s : { deg: v, checked: false }))}
-            />
+            {/* Barra inferior de inclinación de los tirantes */}
+            <g>
+              <g
+                role="button"
+                tabIndex={state.deg > 10 ? 0 : -1}
+                aria-label="Bajar inclinación 5 grados"
+                aria-disabled={state.deg <= 10}
+                data-notebook-interactive="true"
+                style={{ cursor: state.deg > 10 ? "pointer" : "default", opacity: state.deg > 10 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.deg > 10) changeDeg(state.deg - 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.deg > 10) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeDeg(state.deg - 5);
+                  }
+                }}
+              >
+                <rect x={114} y={266} width={68} height={28} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={148} y={284} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 5°
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`inclinación: ${state.deg}°`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onDegKey}
+              >
+                <rect x={190} y={266} width={100} height={28} rx={7} fill={over ? TPAL.warnSoft : TPAL.okSoft} stroke={over ? TPAL.warn : TPAL.ok} strokeWidth={1.4} />
+                <text x={240} y={284} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.deg}°`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.deg < 80 ? 0 : -1}
+                aria-label="Subir inclinación 5 grados"
+                aria-disabled={state.deg >= 80}
+                data-notebook-interactive="true"
+                style={{ cursor: state.deg < 80 ? "pointer" : "default", opacity: state.deg < 80 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.deg < 80) changeDeg(state.deg + 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.deg < 80) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeDeg(state.deg + 5);
+                  }
+                }}
+              >
+                <rect x={298} y={266} width={68} height={28} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={332} y={284} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 5°
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type KeyboardEvent, useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
@@ -15,7 +15,6 @@ import {
   IsoBlock,
   q,
   TecDefs,
-  TechRail,
   ToggleChip,
   TPAL,
   useTecId,
@@ -369,13 +368,35 @@ function L07Body({
     );
   }
 
-  const gaugeBaseY = 224;
-  const gaugePx = 5.4;
-  const matH = q(m * gaugePx);
-  const totH = q(t * gaugePx);
+  const gaugeBaseY = 164;
+  const gaugePx = 3.2;
+  const matH = q(Math.min(92, m * gaugePx));
+  const totH = q(Math.min(92, t * gaugePx));
   const capOk = state.hooks <= state.bars * PER_BAR;
   const enoughBags = state.hooks >= BAGS;
   const underBudget = t <= BUDGET;
+  const changeBars = (next: number) => {
+    const clamped = Math.max(0, Math.min(5, Math.round(next)));
+    setState((s) => (s.bars === clamped ? s : { ...s, bars: clamped, checked: false }));
+  };
+  const changeHooks = (next: number) => {
+    const clamped = Math.max(0, Math.min(40, Math.round(next)));
+    setState((s) => (s.hooks === clamped ? s : { ...s, hooks: clamped, checked: false }));
+  };
+  const onBarsKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1;
+    changeBars(state.bars + dir);
+  };
+  const onHooksKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1;
+    changeHooks(state.hooks + dir);
+  };
 
   return (
     <>
@@ -383,7 +404,7 @@ function L07Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Un perchero debe colgar 25 mochilas, una por gancho. Cada listón (3,50 €) lleva 10 ganchos (0,40 € cada uno). Hay 25 € y se reserva un 10 % para imprevistos.</p>
-          <p className="nb-caption">Ajusta listones y ganchos en los rieles del banco. El indicador derecho suma el 10 % de imprevistos.</p>
+          <p className="nb-caption">Añade listones y ganchos con − / +. El indicador derecho suma el 10 % de imprevistos.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -398,7 +419,7 @@ function L07Body({
             <rect x={22} y={40} width={256} height={192} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.1} />
             {state.bars === 0 && state.hooks === 0 && (
               <text x={150} y={136} textAnchor="middle" fontSize={11} fill={TPAL.muted}>
-                Añade listones y ganchos con los rieles
+                Añade listones y ganchos con − / +
               </text>
             )}
 
@@ -449,34 +470,34 @@ function L07Body({
             </text>
 
             {/* Línea límite 25,00 € */}
-            <line x1={302} x2={446} y1={q(gaugeBaseY - BUDGET * gaugePx)} y2={q(gaugeBaseY - BUDGET * gaugePx)} stroke={TPAL.warn} strokeWidth={1.7} strokeDasharray="5 3" />
-            <text x={444} y={q(gaugeBaseY - BUDGET * gaugePx - 4)} textAnchor="end" fontSize={10} fontWeight={700} fill={TPAL.warn}>
+            <line x1={300} x2={448} y1={q(gaugeBaseY - BUDGET * gaugePx)} y2={q(gaugeBaseY - BUDGET * gaugePx)} stroke={TPAL.warn} strokeWidth={1.7} strokeDasharray="5 3" />
+            <text x={446} y={q(gaugeBaseY - BUDGET * gaugePx - 4)} textAnchor="end" fontSize={9.5} fontWeight={700} fill={TPAL.warn}>
               máx. 25,00 €
             </text>
 
             {/* Base cero */}
-            <line x1={302} x2={446} y1={gaugeBaseY} y2={gaugeBaseY} stroke={TPAL.steelStroke} strokeWidth={1.2} />
+            <line x1={300} x2={448} y1={gaugeBaseY} y2={gaugeBaseY} stroke={TPAL.steelStroke} strokeWidth={1.2} />
 
             {/* Columna materiales + margen */}
             {m > 0 && (
               <IsoBlock
-                x={324}
+                x={306}
                 y={q(gaugeBaseY - matH)}
-                w={46}
+                w={36}
                 h={matH}
-                dx={6}
-                dy={-4}
+                dx={5}
+                dy={-3}
                 frontFill={underBudget ? `url(#${svgId}-ok-bar)` : `url(#${svgId}-warn-bar)`}
                 topFill={underBudget ? "#86efac" : "#fdba74"}
                 sideFill={underBudget ? TPAL.ok : TPAL.warn}
                 stroke={TPAL.ink}
               />
             )}
-            {t > m && (
+            {totH > matH && (
               <rect
-                x={324}
+                x={306}
                 y={q(gaugeBaseY - totH)}
-                width={46}
+                width={36}
                 height={q(totH - matH)}
                 fill={TPAL.blueprintSoft}
                 stroke={TPAL.blueprint}
@@ -485,53 +506,177 @@ function L07Body({
               />
             )}
 
-            {/* Telemetría numérica del medidor */}
-            <text x={412} y={138} textAnchor="middle" fontSize={14} fontWeight={700} fill={solved ? TPAL.ok : underBudget ? TPAL.ink : TPAL.warn}>
+            {/* Telemetría numérica del medidor (a la derecha de la barra, sin solapes) */}
+            <text x={404} y={118} textAnchor="middle" fontSize={14} fontWeight={700} fill={solved ? TPAL.ok : underBudget ? TPAL.ink : TPAL.warn}>
               {euros(t)}
             </text>
-            <text x={412} y={154} textAnchor="middle" fontSize={9.5} fill={TPAL.muted}>
+            <text x={404} y={136} textAnchor="middle" fontSize={9.5} fill={TPAL.muted}>
               {`mat: ${euros(m)}`}
             </text>
             <Badge
               x={374}
-              y={184}
+              y={186}
               text={`${state.hooks} / ${BAGS} mochilas`}
               tone={enoughBags && capOk ? "ok" : capOk ? "neutral" : "warn"}
-              w={136}
+              w={142}
             />
             <Badge
               x={374}
-              y={212}
+              y={214}
               text={!capOk ? "Faltan listones" : underBudget ? "Dentro de límite" : "Supera 25 €"}
               tone={capOk && underBudget ? "ok" : "warn"}
-              w={136}
+              w={142}
             />
 
-            {/* Rieles integrados de control */}
-            <TechRail
-              x0={110}
-              y={258}
-              width={260}
-              min={0}
-              max={5}
-              step={1}
-              value={state.bars}
-              label="listones"
-              color={TPAL.woodStroke}
-              onChange={(v) => setState((s) => (s.bars === v ? s : { ...s, bars: v, checked: false }))}
-            />
-            <TechRail
-              x0={110}
-              y={292}
-              width={260}
-              min={0}
-              max={40}
-              step={1}
-              value={state.hooks}
-              label="ganchos"
-              color={TPAL.blueprint}
-              onChange={(v) => setState((s) => (s.hooks === v ? s : { ...s, hooks: v, checked: false }))}
-            />
+            {/* Mando izquierdo: LISTONES (3,50 €) */}
+            <g>
+              <rect x={20} y={256} width={206} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={123} y={268} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                LISTONES (3,50 €)
+              </text>
+              <g
+                role="button"
+                tabIndex={state.bars > 0 ? 0 : -1}
+                aria-label="Quitar un listón"
+                aria-disabled={state.bars <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.bars > 0 ? "pointer" : "default", opacity: state.bars > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.bars > 0) changeBars(state.bars - 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.bars > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeBars(state.bars - 1);
+                  }
+                }}
+              >
+                <rect x={30} y={272} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.woodStroke} strokeWidth={1.2} />
+                <text x={57} y={286.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.woodStroke} pointerEvents="none">
+                  − 1
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`listones: ${state.bars}`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onBarsKey}
+              >
+                <rect x={90} y={272} width={66} height={22} rx={5} fill={TPAL.woodLight} stroke={TPAL.woodStroke} strokeWidth={1.3} />
+                <text x={123} y={286.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.bars}`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.bars < 5 ? 0 : -1}
+                aria-label="Añadir un listón"
+                aria-disabled={state.bars >= 5}
+                data-notebook-interactive="true"
+                style={{ cursor: state.bars < 5 ? "pointer" : "default", opacity: state.bars < 5 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.bars < 5) changeBars(state.bars + 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.bars < 5) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeBars(state.bars + 1);
+                  }
+                }}
+              >
+                <rect x={162} y={272} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.woodStroke} strokeWidth={1.2} />
+                <text x={189} y={286.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.woodStroke} pointerEvents="none">
+                  + 1
+                </text>
+              </g>
+            </g>
+
+            {/* Mando derecho: GANCHOS (0,40 €) */}
+            <g>
+              <rect x={242} y={256} width={218} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={351} y={268} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                GANCHOS (0,40 €)
+              </text>
+              {[
+                { label: "−5", delta: -5, x: 250, w: 34, aria: "Quitar 5 ganchos", ok: state.hooks > 0 },
+                { label: "−1", delta: -1, x: 288, w: 30, aria: "Quitar un gancho", ok: state.hooks > 0 },
+              ].map((b) => (
+                <g
+                  key={b.label}
+                  role="button"
+                  tabIndex={b.ok ? 0 : -1}
+                  aria-label={b.aria}
+                  aria-disabled={!b.ok}
+                  data-notebook-interactive="true"
+                  style={{ cursor: b.ok ? "pointer" : "default", opacity: b.ok ? 1 : 0.45 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (b.ok) changeHooks(state.hooks + b.delta);
+                  }}
+                  onKeyDown={(e) => {
+                    if ((e.key === "Enter" || e.key === " ") && b.ok) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      changeHooks(state.hooks + b.delta);
+                    }
+                  }}
+                >
+                  <rect x={b.x} y={272} width={b.w} height={22} rx={5} fill="#f8fafc" stroke={TPAL.blueprint} strokeWidth={1.2} />
+                  <text x={b.x + b.w / 2} y={286.5} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={TPAL.blueprint} pointerEvents="none">
+                    {b.label}
+                  </text>
+                </g>
+              ))}
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`ganchos: ${state.hooks}`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onHooksKey}
+              >
+                <rect x={322} y={272} width={58} height={22} rx={5} fill={TPAL.blueprintSoft} stroke={TPAL.blueprint} strokeWidth={1.3} />
+                <text x={351} y={286.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.hooks}`}
+                </text>
+              </g>
+              {[
+                { label: "+1", delta: 1, x: 384, w: 30, aria: "Añadir un gancho", ok: state.hooks < 40 },
+                { label: "+5", delta: 5, x: 418, w: 34, aria: "Añadir 5 ganchos", ok: state.hooks < 40 },
+              ].map((b) => (
+                <g
+                  key={b.label}
+                  role="button"
+                  tabIndex={b.ok ? 0 : -1}
+                  aria-label={b.aria}
+                  aria-disabled={!b.ok}
+                  data-notebook-interactive="true"
+                  style={{ cursor: b.ok ? "pointer" : "default", opacity: b.ok ? 1 : 0.45 }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    if (b.ok) changeHooks(state.hooks + b.delta);
+                  }}
+                  onKeyDown={(e) => {
+                    if ((e.key === "Enter" || e.key === " ") && b.ok) {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      changeHooks(state.hooks + b.delta);
+                    }
+                  }}
+                >
+                  <rect x={b.x} y={272} width={b.w} height={22} rx={5} fill="#f8fafc" stroke={TPAL.blueprint} strokeWidth={1.2} />
+                  <text x={b.x + b.w / 2} y={286.5} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={TPAL.blueprint} pointerEvents="none">
+                    {b.label}
+                  </text>
+                </g>
+              ))}
+            </g>
           </svg>
         </div>
       </div>

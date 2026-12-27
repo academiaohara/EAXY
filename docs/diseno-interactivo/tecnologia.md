@@ -1,6 +1,6 @@
 # Tecnología, Tecnología Industrial e Ingeniería
 
-[Índice de diseño](README.md) · [Tecnología de ESO](../tecnologia-1-eso.md) · [Tecnología e Ingeniería I](../tecnologia-ingenieria-1.md) · [Ampliación de II](../tecnologia-ingenieria-2.md)
+[Índice de diseño](README.md) · [Tecnología de ESO](../tecnologia-1-eso.md) · [Tecnología e Ingeniería I](../tecnologia-ingenieria-1.md)
 
 **Dirección visual.** Una mesa de prototipos con tres momentos reconocibles por el dibujo. En montaje destacan los anclajes. En prueba quedan visibles los componentes y los instrumentos. En diagnóstico se superponen la posición inicial y el primer fallo. Mantener el mismo encuadre para que el alumno pueda explicar qué cambió. Todos los ensayos son simulaciones de aula.
 
@@ -92,9 +92,9 @@ La primera propuesta amplía una libreta. Las demás enlazan con sus lecciones a
 
 <a id="curso-22"></a>
 
-## Tecnología e Ingeniería II · ampliación · La corriente que sobra
+## Tecnología Industrial II · unidad 7 · La corriente que sobra
 
-[Mejorar el factor de potencia](../../src/data/lessons/tecnologia-ingenieria-2-bachillerato/03-corriente-alterna/04-correccion-factor-potencia-ti2.ts) · `correccion-factor-potencia-ti2`
+[Mejorar el factor de potencia](../../src/data/lessons/tecnologia-industrial-2-bachillerato/07-magnetismo-motores-electricos/13-correccion-factor-potencia-ti2.ts) · `correccion-factor-potencia-ti2`
 
 > La carga debe seguir realizando el mismo trabajo. Reduce la corriente de la línea sin pasar a un comportamiento capacitivo.
 

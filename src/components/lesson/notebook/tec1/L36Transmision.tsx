@@ -6,25 +6,32 @@ import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
-import { num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
-import { Badge, CadBackdrop, IsoBlock, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, IsoBlock, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { Gear, GearSide, Spin } from "./mecanismos";
+import { TrenEngranajes, alPulsarPuesto, analizarTren, explicarTren, type Puestos } from "../interactivos/TrenEngranajes";
 
 /** Tecnología 1.º ESO · 05 Mecanismos básicos · 6. Relación de transmisión y trenes de engranajes. */
 
-/** Reto: reductor de dos etapas con piñones de 10 dientes; el motor va a 1600 rpm y la salida debe ir a 100 rpm.
- *  n4 = 1600 · (10 ÷ z2) · (10 ÷ z4) = 100 → z2 · z4 = 1600; entre 10 y 60 de 10 en 10 solo vale 40 y 40. */
+/** Reto clásico exportado para los tests de fórmula: n4 = 1600 · (10 ÷ z2) · (10 ÷ z4). */
 export const MOTOR = 1600;
 export const TARGET = 100;
 export const PINION = 10;
 
-type State = { z2: number; z4: number; checked: boolean };
-const INITIAL: State = { z2: 20, z4: 20, checked: false };
-const okTeeth = (z: unknown) => typeof z === "number" && z >= 10 && z <= 60 && z % 10 === 0;
+/** Banco experimental de dos etapas: ejes a distancia fija (z + z = 54 en cada etapa).
+ *  Hay más de una solución válida para llegar a 100 rpm en el mismo sentido: [6, 48, 18, 36] o [18, 36, 6, 48]. */
+export const SUMA = 54;
+export const BANDEJA = [6, 12, 18, 24, 30, 36, 42, 48] as const;
+const FIJO = [false, false, false, false] as const;
+
+type State = { z: Puestos; checked: boolean };
+const INITIAL: State = { z: [null, null, null, null], checked: false };
+const okSlot = (v: unknown) => v === null || (typeof v === "number" && (BANDEJA as readonly number[]).includes(v));
 const validate = (raw: unknown): State => {
   const s = (raw ?? {}) as Partial<State>;
-  return { z2: okTeeth(s.z2) ? (s.z2 as number) : 20, z4: okTeeth(s.z4) ? (s.z4 as number) : 20, checked: s.checked === true };
+  const arr = Array.isArray(s.z) ? s.z : [];
+  const ok = arr.length === 4 && arr.every(okSlot);
+  return { z: ok ? ([arr[0], arr[1], arr[2], arr[3]] as Puestos) : [null, null, null, null], checked: s.checked === true };
 };
 
 export const middle = (z2: number) => (MOTOR * PINION) / z2;
@@ -38,10 +45,10 @@ export function checkTrain(z2: number, z4: number) {
   return { ok: false, message: `${calc}: la salida va demasiado despacio. Hacen falta ruedas con menos dientes.` };
 }
 
-/** Dibujo del reto: el árbol intermedio lleva la rueda z2 y el piñón z3 juntos. */
-const K = 2;
-const YA = 44;
-const RP = (PINION * K) / 2;
+/** Comprobación completa del banco de dos etapas: engrane en ambas etapas y velocidad de salida. */
+export function checkReductor(z: Puestos) {
+  return explicarTren(z, 2, SUMA, MOTOR, TARGET);
+}
 
 function L36Body({
   page,
@@ -56,6 +63,7 @@ function L36Body({
 }) {
   const id = useTecId();
   const [trainRunning, setTrainRunning] = useState(true);
+  const [sel, setSel] = useState<number | null>(null);
   const t = useLiveClock(page === 0 || (page === 1 && trainRunning) || page === 2, 1.3);
 
   if (page === 0) {
@@ -194,84 +202,106 @@ function L36Body({
     );
   }
 
-  const result = state.checked ? checkTrain(state.z2, state.z4) : null;
-  const solved = result?.ok === true;
-  const yb = YA + RP + (state.z2 * K) / 2;
-  const yc = yb + RP + (state.z4 * K) / 2;
-  const nMid = middle(state.z2);
-  const nOut = output(state.z2, state.z4);
-  const outOk = nOut === TARGET;
-  const outTone = outOk ? "ok" : "warn";
-
-  // Velocidades visuales escaladas para apreciar en vivo la reducción entre etapas
-  const scroll1 = t * 56;
-  const scroll2 = -scroll1 * (PINION / state.z2);
-  const scroll3 = -scroll2 * (PINION / state.z4);
+  const result = state.checked ? checkReductor(state.z) : null;
+  const analisis = analizarTren(state.z, 2, SUMA, MOTOR);
+  const outOk = analisis.salida !== null && Math.abs(analisis.salida - TARGET) < 1e-6;
+  const shutterColor =
+    analisis.salida === null ? TPAL.steelMid : outOk ? TPAL.ok : TPAL.warn;
+  const shutterSoft =
+    analisis.salida === null ? "#f1f5f9" : outOk ? TPAL.okSoft : TPAL.warnSoft;
+  const rawOffset = analisis.salida !== null ? ((analisis.salida / MOTOR) * t * 110) % 9 : 0;
+  const shutterOffset = ((rawOffset % 9) + 9) % 9;
+  const colocar = (i: number) => {
+    const r = alPulsarPuesto(state.z, FIJO, sel, i);
+    setSel(r.sel);
+    if (r.z !== state.z) setState((s) => ({ ...s, z: r.z, checked: false }));
+  };
 
   return (
     <>
       <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Monta el reductor</PageHeading>
       <div className="nb-columns">
         <div>
-          <p className="nb-lead">El motor de una persiana gira a 1600 rpm y el eje de salida debe ir a 100 rpm. El tren tiene dos piñones de 10 dientes. Elige los dientes de las dos ruedas grandes.</p>
-          <p className="nb-caption">Arrastra los puntos de las escalas.</p>
+          <p className="nb-lead">El motor de una persiana gira a 1600 rpm y el eje de salida debe ir a 100 rpm en el mismo sentido. Los ejes están a distancia fija: en cada etapa, las dos ruedas tienen que sumar 54 dientes.</p>
+          <p className="nb-caption">Coge ruedas de la bandeja y colócalas en los puestos A, B, C y D. Hay más de una solución válida.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
           <Feedback result={result} />
         </div>
         <div>
-          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: tren reductor de dos etapas visto de canto">
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: tren reductor de dos etapas entre tres ejes a distancia fija">
             <TecDefs id={id} />
-            <CadBackdrop id={id} title="REDUCTOR DE PERSIANA · 1600 → 100 rpm" />
+            <defs>
+              <clipPath id={`${id}-shutter`}>
+                <rect x={400} y={93} width={52} height={52} />
+              </clipPath>
+            </defs>
+            <CadBackdrop id={id} title="REDUCTOR DE PERSIANA · META 100 rpm" />
 
-            {/* Motor M */}
-            <IsoBlock x={22} y={YA - 14} w={34} h={28} dx={4} dy={-3} frontFill={`url(#${id}-steel)`} topFill={TPAL.steelLight} sideFill={TPAL.steelDark} stroke={TPAL.steelStroke} />
-            <text x={39} y={YA + 4} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink}>
-              M
-            </text>
+            {/* Motor eléctrico compacto (izquierda, libre incluso con rueda de 48 dientes en Eje A) */}
+            <g pointerEvents="none">
+              <rect x={22} y={140} width={56} height={5} rx={1.5} fill={TPAL.steelDark} stroke={TPAL.steelStroke} strokeWidth={1.1} />
+              <rect x={27} y={135} width={7} height={6} fill={TPAL.steelStroke} />
+              <rect x={66} y={135} width={7} height={6} fill={TPAL.steelStroke} />
+              <rect x={37} y={78} width={26} height={10} rx={2} fill={TPAL.steelMid} stroke={TPAL.steelStroke} strokeWidth={1.1} />
+              <rect x={18} y={92} width={8} height={42} rx={3.5} fill={TPAL.steelDark} stroke={TPAL.steelStroke} strokeWidth={1.1} />
+              <rect x={24} y={87} width={52} height={52} rx={4} fill={`url(#${id}-steel)`} stroke={TPAL.steelStroke} strokeWidth={1.4} />
+              {[93, 98, 127, 132].map((fy) => (
+                <line key={fy} x1={29} y1={fy} x2={71} y2={fy} stroke={TPAL.steelStroke} strokeWidth={0.9} strokeOpacity={0.45} />
+              ))}
+              <rect x={28} y={106} width={44} height={15} rx={3} fill="#ffffff" fillOpacity={0.82} />
+              <text x={50} y={116.5} textAnchor="middle" fontSize={8.5} fontWeight={700} letterSpacing={0.5} fill={TPAL.ink}>
+                MOTOR
+              </text>
+              <rect x={76} y={98} width={6} height={32} rx={1.5} fill={TPAL.steelMid} stroke={TPAL.steelStroke} strokeWidth={1.1} />
+              <rect x={82} y={110.5} width={6} height={7} rx={1} fill={TPAL.steelDark} stroke={TPAL.steelStroke} strokeWidth={1} />
+              <line x1={90} y1={114} x2={98} y2={114} stroke={TPAL.blueprint} strokeWidth={1.4} strokeDasharray="2.5 2.5" />
+              <path d="M95,111 L99.5,114 L95,117" fill="none" stroke={TPAL.blueprint} strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" />
+            </g>
 
-            {/* Tres árboles paralelos */}
-            <line x1={56} x2={138} y1={YA} y2={YA} stroke={TPAL.steelStroke} strokeWidth={3.5} />
-            <line x1={74} x2={278} y1={q(yb)} y2={q(yb)} stroke={TPAL.steelStroke} strokeWidth={3.5} />
-            <line x1={216} x2={304} y1={q(yc)} y2={q(yc)} stroke={TPAL.steelStroke} strokeWidth={3.5} />
+            {/* Persiana enrollable animada (derecha, libre incluso con rueda de 48 dientes en Eje C) */}
+            <g pointerEvents="none">
+              <line x1={381} y1={114} x2={389} y2={114} stroke={shutterColor} strokeWidth={1.4} strokeDasharray="2.5 2.5" />
+              <path d="M386,111 L390.5,114 L386,117" fill="none" stroke={shutterColor} strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round" />
+              {/* Cajón superior del rodillo */}
+              <rect x={394} y={78} width={64} height={14} rx={2.5} fill={`url(#${id}-steel)`} stroke={TPAL.steelStroke} strokeWidth={1.3} />
+              <line x1={400} y1={85} x2={452} y2={85} stroke={TPAL.steelStroke} strokeWidth={1.2} strokeDasharray="4 2" strokeOpacity={0.55} />
+              {/* Fondo de hueco y lamas animadas recortadas */}
+              <rect x={400} y={92} width={52} height={54} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={0.8} />
+              <g clipPath={`url(#${id}-shutter)`}>
+                {Array.from({ length: 8 }, (_, s) => {
+                  const sy = q(84 + s * 9 + shutterOffset);
+                  return (
+                    <g key={s}>
+                      <rect x={401} y={sy} width={50} height={7} rx={1} fill={shutterSoft} stroke={shutterColor} strokeWidth={1} />
+                      <line x1={403} y1={q(sy + 3.5)} x2={449} y2={q(sy + 3.5)} stroke={shutterColor} strokeWidth={0.5} strokeOpacity={0.45} />
+                    </g>
+                  );
+                })}
+              </g>
+              {/* Guías laterales y vierteaguas */}
+              <rect x={395} y={92} width={5} height={55} fill={TPAL.steelMid} stroke={TPAL.steelStroke} strokeWidth={1.1} />
+              <rect x={452} y={92} width={5} height={55} fill={TPAL.steelMid} stroke={TPAL.steelStroke} strokeWidth={1.1} />
+              <rect x={394} y={146} width={64} height={4} rx={1.5} fill={TPAL.steelDark} stroke={TPAL.steelStroke} strokeWidth={1.1} />
+              <text x={426} y={163} textAnchor="middle" fontSize={8.5} fontWeight={700} letterSpacing={0.5} fill={TPAL.ink}>
+                PERSIANA
+              </text>
+            </g>
 
-            {/* Ruedas vistas de canto con movimiento proporcional a su velocidad */}
-            <GearSide x={102} y={YA} z={PINION} k={K} color={TPAL.blueprint} w={18} scroll={scroll1} />
-            <GearSide x={102} y={q(yb)} z={state.z2} k={K} color={TPAL.accent} w={18} scroll={scroll2} />
-            <GearSide x={244} y={q(yb)} z={PINION} k={K} color={TPAL.blueprint} w={18} scroll={scroll2} />
-            <GearSide x={244} y={q(yc)} z={state.z4} k={K} color={outOk ? TPAL.ok : TPAL.warn} w={18} scroll={scroll3} />
-
-            {/* Telemetría por eje */}
-            <Badge x={208} y={YA} text="1600 rpm · z1 = z3 = 10" tone="blue" w={144} />
-            <Badge x={366} y={q(yb)} text={`z2 = ${num(state.z2)} · n2 ${plainRelation(nMid, 1)} rpm`} tone="accent" w={160} />
-            <Badge x={378} y={q(yc)} text={`salida ${plainRelation(nOut, 1)} rpm`} tone={solved || outOk ? "ok" : outTone} w={140} />
-
-            <TechRail
-              x0={148}
-              y={274}
-              width={218}
-              min={10}
-              max={60}
-              step={10}
-              value={state.z2}
-              label="z2"
-              unit=""
-              color={TPAL.accent}
-              onChange={(v) => setState((s) => (s.z2 === v ? s : { ...s, z2: v, checked: false }))}
-            />
-            <TechRail
-              x0={148}
-              y={302}
-              width={218}
-              min={10}
-              max={60}
-              step={10}
-              value={state.z4}
-              label="z4"
-              unit=""
-              color={TPAL.warn}
-              onChange={(v) => setState((s) => (s.z4 === v ? s : { ...s, z4: v, checked: false }))}
+            <TrenEngranajes
+              z={state.z}
+              fijo={FIJO}
+              etapas={2}
+              suma={SUMA}
+              n0={MOTOR}
+              meta={TARGET}
+              sel={sel}
+              t={t}
+              interactive
+              onPick={setSel}
+              onSlot={colocar}
+              bandeja={BANDEJA}
             />
           </svg>
         </div>
@@ -282,7 +312,7 @@ function L36Body({
 
 export default function L36Transmision() {
   const [state, setState] = useNotebookState("tec1-36", INITIAL, validate);
-  const solved = state.checked && checkTrain(state.z2, state.z4).ok;
+  const solved = state.checked && checkReductor(state.z).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -305,8 +335,8 @@ export default function L36Transmision() {
       title: "Monta el reductor",
       done: solved,
       tutor: {
-        say: ["Ajusta los dientes de las dos ruedas grandes del tren."],
-        doubts: [{ id: "pista", label: "Dame una pista", message: "De 1600 a 100 hay que dividir entre 16. Repártelo en dos etapas iguales." }],
+        say: ["Coloca ruedas de la bandeja en los cuatro puestos hasta lograr 100 rpm en la salida."],
+        doubts: [{ id: "pista", label: "Dame una pista", message: "De 1600 a 100 hay que dividir entre 16. Busca dos parejas que sumen 54 y cuyas reducciones multipliquen 16 (por ejemplo, ÷8 y ÷2)." }],
       },
     },
   ];

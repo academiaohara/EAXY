@@ -105,7 +105,7 @@ export const APUNTES_EXERCISES: ExerciseSpec[] = [
         say: "Con la potencia del motor primario despejamos el ángulo de potencia.",
       },
       {
-        tex: r`Q = 3\,\frac{E_0\,U\cos\delta - U^2}{X_s} = 3\cdot\frac{4\,500\cdot 3\,810{,}5\cos 18{,}71^\circ - 3\,810{,}5^2}{6{,}6} \approx 782{,}4\ \text{kvar}`,
+        tex: r`Q = 3\,\frac{E_0\,U\cos\delta - U^2}{X_s} = 3\,U\,\frac{E_0\cos\delta - U}{X_s} = 3\cdot 3\,810{,}5\cdot\frac{4\,262{,}2 - 3\,810{,}5}{6{,}6} \approx 782{,}4\ \text{kvar}`,
         say: "Sale positiva: el generador cede reactiva a la red.",
         fig: { from: 0 },
       },

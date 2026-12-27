@@ -401,8 +401,7 @@
   padding-right: 0.6em;
 }
 /* «Cómo se calcula» (texto + `WorkedSteps` en la misma fila): el texto arriba a todo el ancho y el desarrollo debajo,
-   cada paso en una fila con la fórmula a la izquierda y su explicación a la derecha, para que las fórmulas tengan
-   sitio y se lean bien. */
+   como en la pizarra de los ejercicios: «Paso n.» con lo que se hace y, debajo, la fórmula a todo el ancho. */
 .nb-columns:has(> .nb-worked) {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
@@ -417,12 +416,6 @@
   /* Que las explicaciones no queden pegadas a la barra de desplazamiento. */
   padding-right: 1.4em;
   scrollbar-gutter: stable;
-}
-.nb-columns > .nb-worked li {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  align-items: center;
-  column-gap: 1.6em;
 }
 .nb-columns > .nb-worked li p {
   font-size: 0.9em;
@@ -440,9 +433,6 @@
   scrollbar-width: thin;
   scrollbar-color: #bdc3c7 transparent;
 }
-.nb-columns:has(> .nb-worked):has(> :first-child .nb-model) > .nb-worked li {
-  display: block;
-}
 /* Vista elegida con los botones de arriba (`ModelViewBar`): solo el modelo o solo los pasos, a todo el ancho. */
 .nb-sheet[data-model-view] .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) {
   grid-template-columns: minmax(0, 1fr);
@@ -450,9 +440,6 @@
 .nb-sheet[data-model-view="modelo"] .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) > .nb-worked,
 .nb-sheet[data-model-view="pasos"] .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) > :first-child {
   display: none;
-}
-.nb-sheet[data-model-view="pasos"] .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) > .nb-worked li {
-  display: grid;
 }
 /* Solo el modelo: con toda la hoja para él, más grande. */
 .nb-sheet[data-model-view="modelo"] .nb-columns:has(> .nb-worked) > :first-child .nb-model {
@@ -470,9 +457,6 @@
   .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) > .nb-worked {
     overflow: visible;
   }
-  .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) > .nb-worked li {
-    display: grid;
-  }
 }
 .nb-inline {
   display: flex;
@@ -489,6 +473,47 @@
   font-family: var(--font-sans), sans-serif;
 }
 /* Dentro de la columna del dibujo, el gráfico ocupa todo el alto libre. */
+@media (prefers-reduced-motion: no-preference) {
+  .nb-transpose-moving {
+    animation: nb-transpose-cell 620ms ease-in-out var(--transpose-delay) both;
+  }
+}
+@keyframes nb-transpose-cell {
+  from {
+    opacity: 0;
+    transform: translate(var(--transpose-dx), var(--transpose-dy));
+  }
+  12% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nb-transpose-dimension {
+    animation: nb-transpose-dimension 1650ms ease-in-out both;
+  }
+}
+@keyframes nb-transpose-dimension {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--transpose-dimension-dx));
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(calc(var(--transpose-dimension-dx) / 2), var(--transpose-dimension-arc));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
 .nb-columns > :last-child > .nb-graph {
   flex: 1 1 0;
   min-height: 9em;
@@ -626,6 +651,54 @@
   max-width: 14em;
   line-height: 1.3;
 }
+.nb-editable-power {
+  margin-block: 0.6em;
+  font-size: 1.2em;
+}
+.nb-editable-power sup {
+  margin-inline: 0.1em 0.35em;
+  vertical-align: 0.65em;
+  font-size: 0.74em;
+}
+.nb-editable-power input {
+  field-sizing: content;
+  min-inline-size: 1.65em;
+  max-inline-size: 100%;
+  padding: 0.06em 0.2em;
+  border: 1px solid #71508c88;
+  border-radius: 0.25em;
+  background: #fffaf7;
+  color: var(--nb-purple);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.nb-editable-power input:focus {
+  border-color: var(--nb-purple);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+.nb-inverse-entry {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #71508c88;
+  border-radius: 6px;
+  background: #fffaf7;
+  color: var(--nb-purple);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.nb-inverse-entry:focus {
+  border-color: var(--nb-purple);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+.nb-inverse-entry[aria-invalid="true"] {
+  border-color: var(--nb-red);
+}
+
 .nb-controls {
   display: flex;
   align-items: center;
@@ -662,13 +735,19 @@
 .nb-worked li[aria-current="step"] {
   border-color: #e7c749;
 }
+/* Cada paso como en la pizarra de los ejercicios: arriba «Paso n.» y lo que se hace; debajo, la fórmula con sangría. */
 .nb-worked li p {
-  color: var(--nb-muted);
-  font-size: 0.82em;
+  color: var(--nb-blue);
+  font-size: 0.9em;
   margin: 0;
+  max-width: none;
+}
+.nb-worked-n {
+  font-weight: 700;
+  margin-right: 0.15em;
 }
 .nb-worked li .nb-formula {
-  margin: 0.25em 0;
+  margin: 0.3em 0 0.1em 0.9em;
 }
 
 /* ── Explicación por pasos ── */
@@ -877,13 +956,20 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  /* Con muchas hojas los puntos se juntan para no meterse debajo de la cabecera. */
+  max-height: 100cqh;
   list-style: none;
   margin: 0;
   padding: 0;
 }
+.nb-dots > li {
+  flex: 0 1 32px;
+  min-height: 0;
+  display: flex;
+}
 .nb-dot {
   width: 26px;
-  min-height: 24px !important;
+  min-height: 0 !important;
   padding: 0 !important;
   border-radius: 999px;
   background: none !important;
@@ -911,7 +997,7 @@
   background: #9aa0d8;
 }
 .nb-dot[aria-current="page"]::before {
-  height: 20px;
+  height: min(20px, 100%);
   background: var(--nb-purple);
 }
 /* Hoja hecha: verde, sin marca. Hoja que se dejó sin terminar: naranja. La hoja abierta conserva la forma alargada. */

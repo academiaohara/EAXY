@@ -1,43 +1,12 @@
 "use client";
 
 import { C } from "../kit";
-import { Sketch } from "../primitives";
-import { COCHE_VELOCIDAD_SRC, CocheVelocidadSketch, TIERRA_SRC, TierraSketch } from "./tema1-sketches";
-import { ARBOL_FINCA_SRC, ArbolFincaSketch, SURTIDOR_SRC, SurtidorSketch } from "./tema4-sketches";
-import { TREN_PERFIL_SRC, TrenPerfilSketch } from "./tema6-sketches";
+import { FiguraTecnica } from "../figura-tecnica";
+import { CocheVelocidadSketch, TierraSketch } from "./tema1-sketches";
+import { ArbolFincaSketch, SurtidorSketch } from "./tema4-sketches";
+import { TrenPerfilSketch } from "./tema6-sketches";
 
-export {
-  ARBOL_FINCA_SRC,
-  ArbolFincaSketch,
-  COCHE_VELOCIDAD_SRC,
-  CocheVelocidadSketch,
-  SURTIDOR_SRC,
-  SurtidorSketch,
-  TIERRA_SRC,
-  TierraSketch,
-  TREN_PERFIL_SRC,
-  TrenPerfilSketch,
-};
-
-export const LIMON_ACIDO_SRC = "/lesson/notebook/sociedad-fq3/limon-acido.png";
-export const RECICLAJE_SIMBOLO_SRC = "/lesson/notebook/sociedad-fq3/reciclaje-simbolo.png";
-
-export const TEMA10_READY_SKETCH_SRCS = [
-  TIERRA_SRC,
-  COCHE_VELOCIDAD_SRC,
-  ARBOL_FINCA_SRC,
-  SURTIDOR_SRC,
-] as const;
-
-export const TEMA10_SKETCH_SRCS = [
-  TIERRA_SRC,
-  COCHE_VELOCIDAD_SRC,
-  ARBOL_FINCA_SRC,
-  SURTIDOR_SRC,
-  TREN_PERFIL_SRC,
-  LIMON_ACIDO_SRC,
-  RECICLAJE_SIMBOLO_SRC,
-] as const;
+export { ArbolFincaSketch, CocheVelocidadSketch, SurtidorSketch, TierraSketch, TrenPerfilSketch };
 
 type SketchProps = {
   x: number;
@@ -83,10 +52,18 @@ function ReciclajeSimboloFallback({ x, y, w }: { x: number; y: number; w: number
   );
 }
 
-export function LimonAcidoSketch({ x, y, w = 44, h = 40, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={LIMON_ACIDO_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<LimonAcidoFallback x={x} y={y} w={w} />} />;
+export function LimonAcidoSketch({ x, y, w = 44, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <LimonAcidoFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }
 
-export function ReciclajeSimboloSketch({ x, y, w = 44, h = 44, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={RECICLAJE_SIMBOLO_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<ReciclajeSimboloFallback x={x} y={y} w={w} />} />;
+export function ReciclajeSimboloSketch({ x, y, w = 44, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <ReciclajeSimboloFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }

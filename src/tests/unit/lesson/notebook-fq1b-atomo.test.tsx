@@ -1,12 +1,9 @@
-import { statSync } from "node:fs";
-import { join } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L01, { checkChloride, notation } from "@/components/lesson/notebook/fq1b/L01Particulas";
 import L02, { checkBohr, photonEV, wavelengthNm } from "@/components/lesson/notebook/fq1b/L02Bohr";
 import L03, { checkOrbital, invalidReason, orbitalsIn, shellCapacity } from "@/components/lesson/notebook/fq1b/L03Cuantico";
 import L04, { checkChromium } from "@/components/lesson/notebook/fq1b/L04Configuracion";
-import { TEMA1_FQ1B_READY_SRCS } from "@/components/lesson/notebook/fq1b/tema1-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -155,16 +152,6 @@ describe("Física y Química 1.º Bachillerato; 01 Estructura atómica", () => {
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("los PNG reutilizados existen en public y pesan menos de 150 KB", () => {
-    for (const src of Object.values(TEMA1_FQ1B_READY_SRCS)) {
-      const abs = join(process.cwd(), "public", src.replace(/^\//, ""));
-      const stat = statSync(abs);
-      expect(stat.isFile()).toBe(true);
-      expect(stat.size).toBeGreaterThan(0);
-      expect(stat.size).toBeLessThan(150 * 1024);
     }
   });
 

@@ -3,10 +3,12 @@
 import { ExerciseNotebook, type ExerciseFigure, type ExerciseSpec } from "../ExerciseSheet";
 import { CAL } from "../../uni-calc/dibujo";
 import { Curva, Grafica, Punto, Recta, Rotulo, Segmento, Vertical } from "../../uni-calc/grafica";
+import { EXERCISES_EXAMEN, FIGURES_EXAMEN } from "./FuncionesExamen";
 
 /**
  * University; Cálculo; Tema 1 Funciones de una variable: ejercicios resueltos en pizarra. Son del tipo de los de las
  * hojas de problemas y los parciales de la asignatura, con enunciado y datos propios, ordenados por tipo (`kind`).
+ * Detrás van los problemas de los parciales y de la hoja tal cual (`FuncionesExamen.tsx`).
  * Cada paso escribe primero la expresión general y después con los datos.
  */
 
@@ -17,7 +19,7 @@ const DERIVADAS = "Derivabilidad y teoremas del valor medio";
 const TAYLOR = "Taylor";
 const APLICACIONES = "Optimización y representación";
 
-export const EXERCISES: ExerciseSpec[] = [
+const PROPIOS: ExerciseSpec[] = [
   // ── Números, funciones e inversas ──────────────────────────────────────
   {
     title: "Suma de los primeros impares por inducción",
@@ -529,6 +531,9 @@ export const EXERCISES: ExerciseSpec[] = [
   },
 ];
 
+/** Ejercicios propios y, detrás, los de exámenes y la hoja de problemas. */
+export const EXERCISES: ExerciseSpec[] = [...PROPIOS, ...EXERCISES_EXAMEN];
+
 // ── Figuras (graficador de Cálculo): cada capa aparece con el paso que la explica ──
 
 const cubica = (x: number) => x ** 3 + x - 1;
@@ -648,7 +653,15 @@ function RacionalFig({ beat }: { beat: number }) {
 
 /** Figura de cada ejercicio, en el orden de `EXERCISES`. */
 const FIGURES: (ExerciseFigure | null)[] = EXERCISES.map((_, k) =>
-  k === 9 ? BolzanoFig : k === 11 ? LagrangeFig : k === 15 ? IngresoFig : k === 16 ? RacionalFig : null,
+  k === 9
+    ? BolzanoFig
+    : k === 11
+      ? LagrangeFig
+      : k === 15
+        ? IngresoFig
+        : k === 16
+          ? RacionalFig
+          : (FIGURES_EXAMEN[k - PROPIOS.length] ?? null),
 );
 
 export default function FuncionesEjercicios() {

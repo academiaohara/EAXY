@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L42, { checkAngle, work } from "@/components/lesson/notebook/fq4/L42Trabajo";
@@ -7,7 +5,6 @@ import L43, { checkHeight, kinetic, potential } from "@/components/lesson/notebo
 import L44, { checkPush, finalSpeed } from "@/components/lesson/notebook/fq4/L44TeoremaEnergia";
 import L45, { checkFall, kineticAt, speedAt } from "@/components/lesson/notebook/fq4/L45Conservacion";
 import L46, { checkEnergy, efficiency } from "@/components/lesson/notebook/fq4/L46Rendimiento";
-import { TEMA10_FQ4_READY_SRCS } from "@/components/lesson/notebook/fq4/tema10-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -147,14 +144,6 @@ describe("Física y Química 4.º ESO; 10 Trabajo, energía y potencia", () => {
       render(<Comp />);
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
-    }
-  });
-
-  it("los PNG reutilizados de tema10 existen en public y pesan menos de 150 KB", () => {
-    for (const src of Object.values(TEMA10_FQ4_READY_SRCS)) {
-      const full = path.join(process.cwd(), "public", src.replace(/^\/+/, ""));
-      expect(fs.existsSync(full)).toBe(true);
-      expect(fs.statSync(full).size).toBeLessThan(150 * 1024);
     }
   });
 

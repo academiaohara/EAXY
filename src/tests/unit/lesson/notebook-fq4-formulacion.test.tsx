@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L11, { checkSulfur, signed, sumH2SO4 } from "@/components/lesson/notebook/fq4/L11Oxidacion";
@@ -8,7 +6,6 @@ import L13, { checkHydride } from "@/components/lesson/notebook/fq4/L13Hidruros"
 import L14, { checkSalt } from "@/components/lesson/notebook/fq4/L14SalesBinarias";
 import L15, { checkHydroxide } from "@/components/lesson/notebook/fq4/L15Hidroxidos";
 import L16, { checkOxisalt } from "@/components/lesson/notebook/fq4/L16Oxisales";
-import { TEMA4_FQ4_READY_SRCS } from "@/components/lesson/notebook/fq4/tema4-sketches";
 import { benchStatus, formulaOf, ionLabel, type Ion } from "@/components/lesson/notebook/fq4/formula";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
@@ -141,16 +138,6 @@ describe("Física y Química 4.º ESO; 04 Formulación y nomenclatura", () => {
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("los PNG reutilizados existen en public/ y pesan menos de 150 KB", () => {
-    for (const src of TEMA4_FQ4_READY_SRCS) {
-      const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      expect(fs.existsSync(filePath), `Falta el PNG ${src}`).toBe(true);
-      const { size } = fs.statSync(filePath);
-      expect(size).toBeGreaterThan(0);
-      expect(size).toBeLessThan(150 * 1024);
     }
   });
 

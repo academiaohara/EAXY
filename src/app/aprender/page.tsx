@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ClipboardCheckIcon, CompassIcon } from "lucide-react";
+import { CompassIcon } from "lucide-react";
 import { RecommendationCard } from "@/components/learning/recommendation-card";
 import { SearchLauncher } from "@/components/search/search-command";
 import { LevelOnboarding, LevelSwitcher } from "@/components/study/level-picker";
@@ -79,13 +79,6 @@ export default async function AprenderPage() {
           </h1>
         </div>
         <div className="flex items-center gap-2">
-          <Link
-            href="/repasar"
-            className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-ink-muted transition hover:bg-cobalt-tint hover:text-indigo-brand"
-          >
-            <ClipboardCheckIcon className="size-4" aria-hidden />
-            Preparar examen
-          </Link>
           <Link
             href="/aprender/explorar"
             className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-ink-muted transition hover:bg-cobalt-tint hover:text-indigo-brand"

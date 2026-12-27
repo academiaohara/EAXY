@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
 import { CheckButton, Notebook, Reveal, type NotebookPage } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { Badge, CadBackdrop, DimLine, ForceArrow, IsoBlock, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "../tec1/dibujo-tec";
+import { Badge, CadBackdrop, DimLine, ForceArrow, IsoBlock, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "../tec1/dibujo-tec";
 import { SvgButton } from "../tec1/robot";
 
 /** Tecnología 2.º ESO · 01 Proyecto tecnológico · 5. Prototipo, pruebas y mejoras. */
@@ -291,19 +291,115 @@ function PrototypeChallengeScene({
       </text>
       <ForceArrow x1={240} y1={q(86 + sagPx)} x2={240} y2={q(108 + sagPx)} color={TPAL.warn} width={2.2} />
 
-      <DimLine x1={296} y1={154} x2={296} y2={q(154 + sagPx)} label={`${num(def)} mm`} offset={38} color={def <= 4 ? TPAL.ok : TPAL.warn} />
+      <DimLine x1={296} y1={154} x2={296} y2={q(154 + sagPx)} label={`${num(def)} mm`} offset={-36} color={def <= 4 ? TPAL.ok : TPAL.warn} />
 
       <SvgButton
         x={106}
-        y={224}
+        y={218}
         w={268}
-        h={28}
+        h={26}
         label={`refuerzo: ${BRACES[state.brace]}`}
         aria={`refuerzo: ${BRACES[state.brace]}`}
         onPress={() => onSet({ brace: (state.brace + 1) % 3 })}
         color={TPAL.accent}
       />
-      <TechRail x0={130} y={288} width={252} min={2} max={8} step={2} value={state.thickness} label="espesor" unit="mm" color={TPAL.blueprint} onChange={(thickness) => thickness !== state.thickness && onSet({ thickness })} />
+
+      {/* Barra de control de espesor */}
+      <g>
+        <rect x={64} y={260} width={352} height={34} rx={9} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.2} />
+        <g
+          role="button"
+          tabIndex={state.thickness > 2 ? 0 : -1}
+          aria-label="Reducir espesor 2 mm"
+          aria-disabled={state.thickness <= 2}
+          data-notebook-interactive="true"
+          style={{ cursor: state.thickness > 2 ? "pointer" : "default", opacity: state.thickness > 2 ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (state.thickness > 2) onSet({ thickness: state.thickness - 2 });
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && state.thickness > 2) {
+              e.preventDefault();
+              e.stopPropagation();
+              onSet({ thickness: state.thickness - 2 });
+            }
+          }}
+        >
+          <rect x={70} y={264} width={78} height={26} rx={6} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+          <text x={109} y={281} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprintDark} pointerEvents="none">
+            − 2 mm
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={0}
+          aria-label={`espesor: ${state.thickness} mm`}
+          data-notebook-interactive="true"
+          style={{ cursor: "ew-resize" }}
+          onKeyDown={(e: KeyboardEvent<SVGGElement>) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+              e.preventDefault();
+              e.stopPropagation();
+              const next = Math.min(8, state.thickness + 2);
+              if (next !== state.thickness) onSet({ thickness: next });
+            } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+              e.preventDefault();
+              e.stopPropagation();
+              const next = Math.max(2, state.thickness - 2);
+              if (next !== state.thickness) onSet({ thickness: next });
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              e.stopPropagation();
+              if (state.thickness !== 2) onSet({ thickness: 2 });
+            } else if (e.key === "End") {
+              e.preventDefault();
+              e.stopPropagation();
+              if (state.thickness !== 8) onSet({ thickness: 8 });
+            }
+          }}
+        >
+          <rect
+            x={156}
+            y={264}
+            width={168}
+            height={26}
+            rx={6}
+            fill={solved ? TPAL.okSoft : TPAL.blueprintSoft}
+            stroke={solved ? TPAL.ok : TPAL.blueprint}
+            strokeWidth={1.3}
+          />
+          <text x={240} y={281} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+            {`espesor: ${state.thickness} mm`}
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={state.thickness < 8 ? 0 : -1}
+          aria-label="Aumentar espesor 2 mm"
+          aria-disabled={state.thickness >= 8}
+          data-notebook-interactive="true"
+          style={{ cursor: state.thickness < 8 ? "pointer" : "default", opacity: state.thickness < 8 ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (state.thickness < 8) onSet({ thickness: state.thickness + 2 });
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && state.thickness < 8) {
+              e.preventDefault();
+              e.stopPropagation();
+              onSet({ thickness: state.thickness + 2 });
+            }
+          }}
+        >
+          <rect x={332} y={264} width={78} height={26} rx={6} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+          <text x={371} y={281} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprintDark} pointerEvents="none">
+            + 2 mm
+          </text>
+        </g>
+      </g>
     </svg>
   );
 }

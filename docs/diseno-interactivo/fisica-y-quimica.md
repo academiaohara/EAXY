@@ -1,8 +1,8 @@
 # Física y Química de ESO y Bachillerato
 
-[Índice de diseño](README.md) · [Plan anterior por lecciones](../fq-ilustraciones-e-interactivos.md) · [Estilo de ilustración](../animaciones-png/README.md#física-y-química)
+[Fichas por curso y concepto](README.md#fichas-de-física-y-química-por-concepto) · [Plan por lecciones](../fq-ilustraciones-e-interactivos.md) · [Guía de ilustraciones](../lesson-illustrations.md#física-y-química)
 
-**Dirección visual.** Presentar en primer plano el fenómeno y, cuando haga falta, abrir una ventana a lo que no se ve. El mismo símbolo identifica una sustancia en el vaso, la ampliación y el balance. Usar ilustración digital de libro, contornos regulares y colores planos. Los objetos que cambian de forma, las escalas y los rótulos van en SVG. Conservar la escritura de la libreta en las anotaciones. Los seis casos son modelos educativos virtuales.
+**Dirección visual.** Presentar en primer plano el fenómeno y, cuando haga falta, abrir una ventana a lo que no se ve. El mismo símbolo identifica una sustancia en el vaso, la ampliación y el balance. Dibujar en SVG técnico tanto las piezas fijas como las móviles. Usar contornos regulares y colores planos. Conservar la escritura de la libreta en las fórmulas y anotaciones. Los seis casos son modelos educativos virtuales.
 
 <a id="curso-10"></a>
 

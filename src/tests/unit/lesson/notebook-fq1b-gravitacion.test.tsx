@@ -1,5 +1,3 @@
-import { existsSync, statSync } from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L51, { checkAphelion, sweptArea } from "@/components/lesson/notebook/fq1b/L51Kepler";
@@ -7,7 +5,6 @@ import L52, { checkNull, fields } from "@/components/lesson/notebook/fq1b/L52Cam
 import L53, { checkOrbit, otherApsis } from "@/components/lesson/notebook/fq1b/L53Satelites";
 import L54, { checkLaunch, maxHeight } from "@/components/lesson/notebook/fq1b/L54Energia";
 import { miles } from "@/components/lesson/notebook/fq1b/gravedad";
-import { TEMA12_FQ1B_READY_SRCS } from "@/components/lesson/notebook/fq1b/tema12-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -100,14 +97,6 @@ describe("Física y Química 1.º Bachillerato; 12 Fuerzas gravitatorias", () =>
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("las imágenes PNG reutilizadas existen en public/ y pesan menos de 150 KB", () => {
-    for (const src of Object.values(TEMA12_FQ1B_READY_SRCS)) {
-      const file = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      expect(existsSync(file)).toBe(true);
-      expect(statSync(file).size).toBeLessThan(150 * 1024);
     }
   });
 

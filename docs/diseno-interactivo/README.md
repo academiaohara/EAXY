@@ -2,6 +2,19 @@
 
 **Propuesta de producto sobre la versión local.** Este dossier cubre los 24 cursos de ESO y Bachillerato y las dos asignaturas universitarias del catálogo. Hay un encargo principal por curso o asignatura, variantes y una guía de ejecución. Cada ficha enlaza la lección de partida. Las funciones propuestas están pendientes de desarrollo.
 
+## Fichas de Física y Química por concepto
+
+195 propuestas para 296 lecciones. Cada ficha indica qué manipula el alumno y qué debe mostrar la escena para comprobar el concepto.
+
+| Curso | Propuestas | Lecciones |
+| --- | ---: | ---: |
+| [Física y Química · 2.º ESO](conceptos/fisica-2-eso.md) | 30 | 44 |
+| [Física y Química · 3.º ESO](conceptos/fisica-3-eso.md) | 34 | 50 |
+| [Física y Química · 4.º ESO](conceptos/fisica-4-eso.md) | 38 | 55 |
+| [Física y Química · 1.º Bachillerato](conceptos/fisica-1-bachillerato.md) | 35 | 54 |
+| [Física · 2.º Bachillerato](conceptos/fisica-2-bachillerato.md) | 31 | 52 |
+| [Química · 2.º Bachillerato](conceptos/quimica-2-bachillerato.md) | 27 | 41 |
+
 ## Qué probaría primero
 
 Si solo se va a financiar una primera semana de prototipos, empezaría con **Una fórmula que se desarma**. Un alumno puede copiar Ca(HCO₃)₂ sin saber qué multiplica el ₂. Al abrir el paréntesis con la mano descubre dos bicarbonatos completos. Si después agrupa bien los átomos en Al₂(SO₄)₃ sin ayuda, tenemos una señal de que ha entendido la notación. Esta es la clase de resultado que merece mostrarse en una demostración de pago.
@@ -42,7 +55,7 @@ El orden es una recomendación editorial basada en reutilización y claridad de 
 | Tecnología · 4.º ESO | [La pieza que solo encaja en pantalla](tecnologia.md#curso-19) | Lupa de tolerancias |
 | Tecnología Industrial II | [Una secuencia que se queda a medias](tecnologia.md#curso-20) | Cronograma de señales |
 | Tecnología e Ingeniería I | [La caja de cambios transparente](tecnologia.md#curso-21) | Ejes solidarios |
-| Tecnología e Ingeniería II · ampliación | [La corriente que sobra](tecnologia.md#curso-22) | Triángulo de potencias |
+| Tecnología Industrial II · unidad 7 | [La corriente que sobra](tecnologia.md#curso-22) | Triángulo de potencias |
 | Dibujo Técnico I | [La junta que parecía tangente](dibujo-tecnico.md#curso-23) | Cursor de tangencia |
 | Dibujo Técnico II | [El corte que no cabe en su sombra](dibujo-tecnico.md#curso-24) | Plantilla abatible |
 | Máquinas Eléctricas | [El ventilador cambia de carga](maquinas-electricas.md#curso-25) | Lectura de par neto |
@@ -93,7 +106,7 @@ El valor de la suscripción que probaría es la continuidad entre intentos. Un e
 | Máquinas Eléctricas | Sección de máquina sobre un fondo neutro con códigos de borne discretos. | El origen de los fasores, las escalas y los límites de operación. |
 | Planificación | Calendario muy tenue y carriles de máquina estables. El pedido conserva una identificación corta en todas las vistas. | Los huecos de espera. Rellenarlos con decoración ocultaría información. |
 
-Antes de programar una práctica, dibujar el inicio, un error comprensible y la solución. Mantener la misma orientación y escala en los tres. En una imagen fija debe poder distinguirse qué se manipula y qué ha cambiado. Usar ilustración digital de acabado editorial en ciencias. Reservar la escritura manuscrita para las anotaciones, con el tratamiento de la [guía local](../cuaderno-libreta.md).
+Antes de programar una práctica, dibujar el inicio, un error comprensible y la solución. Mantener la misma orientación y escala en los tres. En una imagen fija debe poder distinguirse qué se manipula y qué ha cambiado. Crear las ilustraciones nuevas en SVG técnico, con contornos regulares y una paleta de acabado editorial. Reservar la escritura manuscrita para anotaciones y fórmulas. [Guía de ilustraciones](../lesson-illustrations.md#ilustraciones-nuevas).
 
 ## Cómo pasar del documento al desarrollo
 

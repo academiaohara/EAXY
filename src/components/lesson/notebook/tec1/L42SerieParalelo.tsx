@@ -1,13 +1,13 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
 import { plainRelation } from "../format";
-import { Badge, CadBackdrop, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { CurrentFlow, Dot, TechBattery, TechLamp } from "./circuitos";
 
 /** Tecnología 1.º ESO · 06 Iniciación a la electricidad · 5. Circuitos en serie y en paralelo. */
@@ -116,10 +116,10 @@ function Pair({ x0, y0, mode, out = false, phase }: { x0: number; y0: number; mo
 }
 
 /** Dibujo del reto. */
-const TOP = 84;
+const TOP = 88;
 const BOT = 224;
-const X0 = 56;
-const X1 = 428;
+const X0 = 86;
+const X1 = 432;
 
 function L42Body({
   page,
@@ -237,9 +237,20 @@ function L42Body({
   const v = lampVoltage(state.mode, state.n);
   const blown = v > RATED;
   const activeFlow = !blown;
-  const xs = Array.from({ length: state.n }, (_, k) => 116 + ((k + 0.5) * (X1 - 134)) / state.n);
+  const xs = Array.from({ length: state.n }, (_, k) => 138 + ((k + 0.5) * (X1 - 156)) / state.n);
   const toggle = () => setState((s) => ({ ...s, mode: s.mode === "serie" ? "paralelo" : "serie", checked: false }));
   const lampY = state.mode === "serie" ? TOP : (TOP + BOT) / 2;
+  const changeN = (next: number) => {
+    const clamped = Math.max(1, Math.min(6, Math.round(next)));
+    setState((s) => (s.n === clamped ? s : { ...s, n: clamped, checked: false }));
+  };
+  const onLampsKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1;
+    changeN(state.n + dir);
+  };
 
   return (
     <>
@@ -247,7 +258,7 @@ function L42Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Tienes una pila de 4,5 V y lámparas pequeñas de 1,5 V. Monta una guirnalda en la que todas luzcan bien: ni débiles ni fundidas.</p>
-          <p className="nb-caption">Pulsa el recuadro del montaje para cambiarlo y arrastra el punto de la escala.</p>
+          <p className="nb-caption">Pulsa el recuadro del montaje para cambiarlo y añade o quita lámparas con − / +.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -256,11 +267,11 @@ function L42Body({
         <div>
           <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: guirnalda de lámparas en serie o en paralelo">
             <TecDefs id={id} />
-            <CadBackdrop id={id} title="GUIRNALDA DE 4,5 V · LÁMPARAS DE 1,5 V" />
+            <CadBackdrop id={id} title="GUIRNALDA 4,5 V · LÁMPARAS 1,5 V" />
 
-            <rect x={22} y={40} width={436} height={224} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+            <rect x={22} y={40} width={436} height={220} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
 
-            {/* Selector serie / paralelo */}
+            {/* Selector serie / paralelo arriba a la derecha (sin solapar lámparas) */}
             <g
               role="button"
               tabIndex={0}
@@ -279,8 +290,8 @@ function L42Body({
               }}
               style={{ cursor: "pointer" }}
             >
-              <rect x={306} y={46} width={142} height={26} rx={6} fill={TPAL.accentSoft} stroke={TPAL.accent} strokeWidth={1.3} />
-              <text x={377} y={63} textAnchor="middle" fontSize={12} fontWeight={700} fill={TPAL.accent}>
+              <rect x={306} y={14} width={156} height={22} rx={6} fill={TPAL.accentSoft} stroke={TPAL.accent} strokeWidth={1.3} />
+              <text x={384} y={29} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent}>
                 {`montaje: ${state.mode}`}
               </text>
             </g>
@@ -345,25 +356,78 @@ function L42Body({
 
             <Badge
               x={244}
-              y={state.mode === "serie" ? 154 : 248}
+              y={state.mode === "serie" ? 154 : 244}
               text={`tensión en cada lámpara ${plainRelation(v, 2)} V${blown ? " · fundidas" : v < RATED ? " · débiles" : " · óptima"}`}
               tone={blown ? "warn" : solved || v === RATED ? "ok" : "blue"}
               w={274}
             />
 
-            <TechRail
-              x0={148}
-              y={290}
-              width={218}
-              min={1}
-              max={6}
-              step={1}
-              value={state.n}
-              label="lámparas"
-              unit=""
-              color={TPAL.accent}
-              onChange={(n) => setState((s) => (s.n === n ? s : { ...s, n, checked: false }))}
-            />
+            {/* Barra inferior: quitar / añadir lámparas directamente */}
+            <g>
+              <g
+                role="button"
+                tabIndex={state.n > 1 ? 0 : -1}
+                aria-label="Quitar una lámpara"
+                aria-disabled={state.n <= 1}
+                data-notebook-interactive="true"
+                style={{ cursor: state.n > 1 ? "pointer" : "default", opacity: state.n > 1 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.n > 1) changeN(state.n - 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.n > 1) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeN(state.n - 1);
+                  }
+                }}
+              >
+                <rect x={104} y={268} width={86} height={28} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={147} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − Lámpara
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`lámparas: ${state.n}`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onLampsKey}
+              >
+                <rect x={198} y={268} width={84} height={28} rx={7} fill={blown ? TPAL.warnSoft : v === RATED ? TPAL.okSoft : TPAL.blueprintSoft} stroke={blown ? TPAL.warn : v === RATED ? TPAL.ok : TPAL.blueprint} strokeWidth={1.4} />
+                <text x={240} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.n} ${state.n === 1 ? "lámpara" : "lámparas"}`}
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={state.n < 6 ? 0 : -1}
+                aria-label="Añadir una lámpara"
+                aria-disabled={state.n >= 6}
+                data-notebook-interactive="true"
+                style={{ cursor: state.n < 6 ? "pointer" : "default", opacity: state.n < 6 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.n < 6) changeN(state.n + 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.n < 6) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeN(state.n + 1);
+                  }
+                }}
+              >
+                <rect x={290} y={268} width={86} height={28} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={333} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + Lámpara
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

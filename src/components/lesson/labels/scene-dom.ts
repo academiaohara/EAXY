@@ -213,11 +213,27 @@ const GEOMETRY = "path,line,polyline,polygon,rect,circle,ellipse,text,image,fore
 
 type Style = { display: string; visibility: string; fill: string; stroke: string; fillOpacity: number; strokeOpacity: number; strokeWidth: number };
 
+/**
+ * Sin motor de maquetación (jsdom), `getComputedStyle` no tiene en cuenta los
+ * atributos de presentación del SVG (`stroke="#000"`) y devuelve el valor inicial.
+ */
+const hasLayout = (el: Element) => typeof (el as SVGGraphicsElement).getBBox === "function";
+
+/** Valor de una propiedad según el estilo en línea y los atributos, con herencia si la tiene. */
+function declared(el: Element, name: string, inherits = true): string | null {
+  for (let n: Element | null = el; n; n = inherits ? n.parentElement : null) {
+    const own = (n as SVGElement).style?.getPropertyValue(name) || n.getAttribute(name);
+    if (own && own !== "inherit") return own;
+    if (n.tagName === "svg") break;
+  }
+  return null;
+}
+
 function styleOf(el: Element): Style {
   const view = el.ownerDocument.defaultView;
   const cs = view?.getComputedStyle ? view.getComputedStyle(el) : null;
   const attr = (name: string, css: string | undefined, fallback: string) =>
-    (css && css !== "" ? css : null) ?? el.getAttribute(name) ?? fallback;
+    (hasLayout(el) && css ? css : null) ?? declared(el, name) ?? fallback;
   return {
     display: cs?.display ?? "",
     visibility: cs?.visibility ?? "",
@@ -236,7 +252,7 @@ function opacityChain(el: Element, svg: SVGSVGElement, cache: Map<Element, numbe
   if (hit !== undefined) return hit;
   const view = el.ownerDocument.defaultView;
   const cs = view?.getComputedStyle ? view.getComputedStyle(el) : null;
-  let own = parseFloat(cs?.opacity || el.getAttribute("opacity") || "1");
+  let own = parseFloat((hasLayout(el) && cs?.opacity) || declared(el, "opacity", false) || "1");
   if (!Number.isFinite(own)) own = 1;
   if (cs?.display === "none") own = 0;
   const value = own * opacityChain(el.parentElement, svg, cache);

@@ -316,6 +316,43 @@
   column-gap: 0.18em;
   min-width: 0;
 }
+/* Una expresión que no cabe ni sola en su línea (`data-fit`, lo decide HandMath al medir): baja delante de `=`, `≈`…,
+   con las líneas siguientes sangradas. En `anywhere`, KaTeX puede bajar además tras un `+` o un `−`. */
+.pz-math[data-fit] .pz-math-clause {
+  flex-wrap: wrap;
+  font-size: calc(1em * var(--pz-fit, 1));
+  padding-left: 0.9em;
+}
+/* HandMath mide justo después de cambiar la letra: con una transición mediría la anterior. */
+.pz-math[data-fit] :is(.pz-math-clause, .pz-math-prose, .pz-math-clause *) {
+  transition: none !important;
+}
+.pz-math[data-fit] .pz-math-clause > :first-child {
+  margin-left: -0.9em;
+}
+/* Una frase que no cabe baja de línea por palabras, a la misma letra que tenía dentro de KaTeX. */
+.pz-math-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  max-width: 100%;
+  font-family: var(--font-caveat), cursive;
+  font-size: calc(1.18em * var(--pz-fit, 1));
+  line-height: 1.15;
+  padding: 0.1em 0.3em 0.1em 0.12em;
+  overflow-wrap: anywhere;
+}
+.pz-math-prose > span {
+  padding-left: 0.9em;
+  text-indent: -0.9em;
+}
+.pz-math[data-fit="anywhere"] :is(.math-display, .pz-math-group) {
+  min-width: 0;
+}
+.pz-math[data-fit="anywhere"] .katex-display > .katex {
+  white-space: normal;
+  text-align: left;
+}
 .pz-math .katex-display {
   margin: 0.15em 0;
   text-align: left;
@@ -336,8 +373,8 @@
   overflow: visible;
 }
 .pz-hand-char {
-  display: inline-flex;
-  align-items: baseline;
+  /* En línea y no en `flex`: así vale la altura (`vertical-align`) de cada glifo y β o μ bajan de la línea. */
+  display: inline;
 }
 /* Raíz en la prosa (√3): la misma de las cuentas, en línea con el texto y de su tamaño y color. */
 .pz-math.pz-math-inline {
@@ -588,6 +625,13 @@
   stroke: currentColor;
   overflow: visible;
 }
+/* \widehat: el gorro, subido como los demás acentos para que no toque la letra manuscrita. */
+.pz-math .katex svg.pz-widehat {
+  fill: none;
+  stroke: currentColor;
+  overflow: visible;
+  transform: translate(0.06em, -0.2em);
+}
 .pz-math .katex .mtable .vertical-separator {
   position: relative;
   border-right: 0 !important;
@@ -650,7 +694,8 @@
     svg.pz-rule-line,
     svg.pz-vsep-line,
     svg.pz-delim,
-    svg.pz-delim-svg
+    svg.pz-delim-svg,
+    svg.pz-widehat
   )
   path {
   fill: none;

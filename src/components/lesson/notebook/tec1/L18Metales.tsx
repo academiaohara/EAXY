@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type KeyboardEvent, useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
@@ -13,7 +13,6 @@ import {
   CadBackdrop,
   q,
   TecDefs,
-  TechRail,
   ToggleChip,
   TPAL,
   useLiveClock,
@@ -295,6 +294,28 @@ function L18Body({
 
   const total = state.cu + state.sn;
   const pct = tinShare(state.cu, state.sn);
+  const changeCu = (next: number) => {
+    const clamped = Math.max(0, Math.min(600, Math.round(next / 25) * 25));
+    setState((s) => (s.cu === clamped ? s : { ...s, cu: clamped, checked: false }));
+  };
+  const changeSn = (next: number) => {
+    const clamped = Math.max(0, Math.min(150, Math.round(next / 25) * 25));
+    setState((s) => (s.sn === clamped ? s : { ...s, sn: clamped, checked: false }));
+  };
+  const onCuKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 25 : -25;
+    changeCu(state.cu + dir);
+  };
+  const onSnKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 25 : -25;
+    changeSn(state.sn + dir);
+  };
 
   return (
     <>
@@ -302,7 +323,7 @@ function L18Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Una pieza de bronce pesa 500 g y lleva un 10 % de estaño; el resto es cobre. Echa en el crisol el metal justo.</p>
-          <p className="nb-caption">Ajusta las masas de cobre y estaño en los rieles del crisol.</p>
+          <p className="nb-caption">Añade o quita cobre y estaño en el crisol con − / + (o flechas).</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -311,7 +332,36 @@ function L18Body({
         <div>
           <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Crisol refractario de fundición con cobre y estaño">
             <TecDefs id={svgId} />
-            <CadBackdrop id={svgId} title="Crisol de fundición · objetivo 500 g (10 % Sn)" />
+            <defs>
+              <clipPath id={`${svgId}-crisol`}>
+                <rect x={CX + 1} y={54} width={CW - 2} height={BOTTOM - 54} />
+              </clipPath>
+            </defs>
+            <CadBackdrop id={svgId} title="Crisol · 500 g (10 % Sn)" />
+
+            {/* Pastilla de estado arriba a la derecha (sin solapar título ni crisol) */}
+            <g pointerEvents="none">
+              <rect
+                x={264}
+                y={15}
+                width={198}
+                height={20}
+                rx={5}
+                fill={solved ? TPAL.okSoft : total === TOTAL ? TPAL.warnSoft : "#ffffff"}
+                stroke={solved ? TPAL.ok : total === TOTAL ? TPAL.warn : TPAL.panelBorder}
+                strokeWidth={1.2}
+              />
+              <text
+                x={363}
+                y={28.5}
+                textAnchor="middle"
+                fontSize={9.5}
+                fontWeight={700}
+                fill={solved ? TPAL.ok : total === TOTAL ? TPAL.warn : TPAL.ink}
+              >
+                {`Total: ${total} g · estaño ${plainRelation(pct, 1)} %`}
+              </text>
+            </g>
 
             {/* Cuerpo exterior del crisol refractario */}
             <path
@@ -323,22 +373,22 @@ function L18Body({
             />
             <rect x={CX} y={54} width={CW} height={BOTTOM - 54} fill="#ffffff" stroke={TPAL.panelBorder} />
 
-            {/* Cobre fundido */}
-            {state.cu > 0 && (
-              <rect x={CX + 1} y={q(BOTTOM - state.cu * G)} width={CW - 2} height={q(state.cu * G)} fill={`url(#${svgId}-copper)`} />
-            )}
-            {/* Estaño fundido */}
-            {state.sn > 0 && (
-              <rect x={CX + 1} y={q(BOTTOM - total * G)} width={CW - 2} height={q(state.sn * G)} fill={`url(#${svgId}-steel)`} />
-            )}
-
-            {/* Burbujas térmicas animadas si hay metal */}
-            {total > 0 &&
-              [0, 1, 2].map((b) => {
-                const age = (clock * 0.7 + b * 0.33) % 1;
-                const by = q(BOTTOM - age * Math.min(140, total * G));
-                return <circle key={b} cx={CX + 26 + b * 34} cy={by} r={2.8} fill="#ffffff" fillOpacity={q(0.65 * (1 - age))} />;
-              })}
+            {/* Cobre y estaño fundidos recortados al interior del crisol */}
+            <g clipPath={`url(#${svgId}-crisol)`} pointerEvents="none">
+              {state.cu > 0 && (
+                <rect x={CX + 1} y={q(BOTTOM - state.cu * G)} width={CW - 2} height={q(state.cu * G)} fill={`url(#${svgId}-copper)`} />
+              )}
+              {state.sn > 0 && (
+                <rect x={CX + 1} y={q(BOTTOM - total * G)} width={CW - 2} height={q(state.sn * G)} fill={`url(#${svgId}-steel)`} />
+              )}
+              {/* Burbujas térmicas animadas si hay metal */}
+              {total > 0 &&
+                [0, 1, 2].map((b) => {
+                  const age = (clock * 0.7 + b * 0.33) % 1;
+                  const by = q(BOTTOM - age * Math.min(140, total * G));
+                  return <circle key={b} cx={CX + 26 + b * 34} cy={by} r={2.8} fill="#ffffff" fillOpacity={q(0.65 * (1 - age))} />;
+                })}
+            </g>
 
             {/* Marca objetivo 500 g */}
             <line x1={CX - 22} x2={CX + CW + 22} y1={q(BOTTOM - TOTAL * G)} y2={q(BOTTOM - TOTAL * G)} stroke={TPAL.blueprint} strokeWidth={1.6} strokeDasharray="5 3" />
@@ -348,46 +398,148 @@ function L18Body({
               cobre
             </text>
             {state.sn > 0 && (
-              <text x={CX - 22} y={q(BOTTOM - total * G + 10)} textAnchor="end" fontSize={11} fontWeight={700} fill={TPAL.steelStroke}>
+              <text x={CX - 22} y={q(Math.max(66, BOTTOM - total * G + (total === TOTAL ? 18 : 10)))} textAnchor="end" fontSize={11} fontWeight={700} fill={TPAL.steelStroke}>
                 estaño
               </text>
             )}
 
-            {/* Telemetría superior */}
-            <Badge
-              x={456}
-              y={48}
-              text={`Total: ${total} g · estaño ${plainRelation(pct, 1)} %`}
-              tone={solved ? "ok" : total === TOTAL ? "warn" : "neutral"}
-              anchor="end"
-            />
+            {/* Mando izquierdo: COBRE (Cu) */}
+            <g>
+              <rect x={20} y={258} width={206} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={123} y={270} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                COBRE (Cu)
+              </text>
+              <g
+                role="button"
+                tabIndex={state.cu > 0 ? 0 : -1}
+                aria-label="Quitar 25 g de cobre"
+                aria-disabled={state.cu <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.cu > 0 ? "pointer" : "default", opacity: state.cu > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.cu > 0) changeCu(state.cu - 25);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.cu > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeCu(state.cu - 25);
+                  }
+                }}
+              >
+                <rect x={30} y={274} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.copperMid} strokeWidth={1.2} />
+                <text x={57} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.copperDark} pointerEvents="none">
+                  − 25
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`cobre: ${state.cu} g`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onCuKey}
+              >
+                <rect x={90} y={274} width={66} height={22} rx={5} fill={TPAL.copperLight} stroke={TPAL.copperMid} strokeWidth={1.3} />
+                <text x={123} y={288.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.cu} g`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.cu < 600 ? 0 : -1}
+                aria-label="Añadir 25 g de cobre"
+                aria-disabled={state.cu >= 600}
+                data-notebook-interactive="true"
+                style={{ cursor: state.cu < 600 ? "pointer" : "default", opacity: state.cu < 600 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.cu < 600) changeCu(state.cu + 25);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.cu < 600) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeCu(state.cu + 25);
+                  }
+                }}
+              >
+                <rect x={162} y={274} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.copperMid} strokeWidth={1.2} />
+                <text x={189} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.copperDark} pointerEvents="none">
+                  + 25
+                </text>
+              </g>
+            </g>
 
-            <TechRail
-              x0={138}
-              y={254}
-              width={236}
-              min={0}
-              max={600}
-              step={25}
-              value={state.cu}
-              label="cobre"
-              unit="g"
-              color={TPAL.copperMid}
-              onChange={(v) => setState((s) => (s.cu === v ? s : { ...s, cu: v, checked: false }))}
-            />
-            <TechRail
-              x0={138}
-              y={288}
-              width={236}
-              min={0}
-              max={150}
-              step={25}
-              value={state.sn}
-              label="estaño"
-              unit="g"
-              color={TPAL.accent}
-              onChange={(v) => setState((s) => (s.sn === v ? s : { ...s, sn: v, checked: false }))}
-            />
+            {/* Mando derecho: ESTAÑO (Sn) */}
+            <g>
+              <rect x={242} y={258} width={218} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={351} y={270} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                ESTAÑO (Sn)
+              </text>
+              <g
+                role="button"
+                tabIndex={state.sn > 0 ? 0 : -1}
+                aria-label="Quitar 25 g de estaño"
+                aria-disabled={state.sn <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.sn > 0 ? "pointer" : "default", opacity: state.sn > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.sn > 0) changeSn(state.sn - 25);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.sn > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeSn(state.sn - 25);
+                  }
+                }}
+              >
+                <rect x={252} y={274} width={56} height={22} rx={5} fill="#f8fafc" stroke={TPAL.accent} strokeWidth={1.2} />
+                <text x={280} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 25
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`estaño: ${state.sn} g`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onSnKey}
+              >
+                <rect x={314} y={274} width={74} height={22} rx={5} fill={TPAL.accentSoft} stroke={TPAL.accent} strokeWidth={1.3} />
+                <text x={351} y={288.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.sn} g`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.sn < 150 ? 0 : -1}
+                aria-label="Añadir 25 g de estaño"
+                aria-disabled={state.sn >= 150}
+                data-notebook-interactive="true"
+                style={{ cursor: state.sn < 150 ? "pointer" : "default", opacity: state.sn < 150 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.sn < 150) changeSn(state.sn + 25);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.sn < 150) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeSn(state.sn + 25);
+                  }
+                }}
+              >
+                <rect x={394} y={274} width={56} height={22} rx={5} fill="#f8fafc" stroke={TPAL.accent} strokeWidth={1.2} />
+                <text x={422} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 25
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

@@ -1,12 +1,9 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L47, { checkMix, mixTemp } from "@/components/lesson/notebook/fq4/L47Equilibrio";
 import L48, { checkKettle, heatTo } from "@/components/lesson/notebook/fq4/L48CalorEspecifico";
 import L49, { checkJoint, expansion } from "@/components/lesson/notebook/fq4/L49Dilatacion";
 import L50, { carnot, checkCarnot } from "@/components/lesson/notebook/fq4/L50MaquinasTermicas";
-import { TEMA11_FQ4_READY_SRCS } from "@/components/lesson/notebook/fq4/tema11-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -140,14 +137,6 @@ describe("Física y Química 4.º ESO; 11 Calor y energía térmica", () => {
       render(<Comp />);
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
-    }
-  });
-
-  it("los PNG reutilizados de tema11 existen en public y pesan menos de 150 KB", () => {
-    for (const src of Object.values(TEMA11_FQ4_READY_SRCS)) {
-      const full = path.join(process.cwd(), "public", src.replace(/^\/+/, ""));
-      expect(fs.existsSync(full)).toBe(true);
-      expect(fs.statSync(full).size).toBeLessThan(150 * 1024);
     }
   });
 

@@ -2,12 +2,13 @@
 
 import { ExerciseNotebook, type ExerciseFigure, type ExerciseSpec } from "../ExerciseSheet";
 import { CAL } from "../../uni-calc/dibujo";
+import { EXERCISES_EXAMEN, FIGURES_EXAMEN } from "./SeriesExamen";
 import { BandaX, Grafica, Horizontal, Punto, Rotulo, Terminos } from "../../uni-calc/grafica";
 
 /**
  * University; Cálculo; Tema 3 Sucesiones y series: ejercicios resueltos en pizarra. Del tipo de los de la hoja de
  * problemas, con enunciado y datos propios, ordenados por tipo (`kind`). Cada paso escribe primero la expresión general
- * y después con los datos.
+ * y después con los datos. Detrás van los problemas de la hoja (`SeriesExamen.tsx`).
  */
 
 const LIMITES = "Límites de sucesiones";
@@ -15,7 +16,7 @@ const SUMAS = "Suma de series";
 const CARACTER = "Carácter de series";
 const POTENCIAS = "Series de potencias y desarrollos";
 
-export const EXERCISES: ExerciseSpec[] = [
+const PROPIOS: ExerciseSpec[] = [
   // ── Límites de sucesiones ──────────────────────────────────────────────
   {
     title: "Cociente de polinomios en n",
@@ -303,6 +304,8 @@ export const EXERCISES: ExerciseSpec[] = [
   },
 ];
 
+export const EXERCISES: ExerciseSpec[] = [...PROPIOS, ...EXERCISES_EXAMEN];
+
 // ── Figuras (graficador de Cálculo) ──────────────────────────────────────
 
 /** Términos de la recurrencia aₙ₊₁ = (aₙ + 6)/2 subiendo hacia 6. */
@@ -357,7 +360,7 @@ function IntervaloFig() {
 }
 
 const FIGURES: (ExerciseFigure | null)[] = EXERCISES.map((_, k) =>
-  k === 5 ? RecurrenteFig : k === 8 ? TelescopicaFig : k === 15 ? IntervaloFig : null,
+  k === 5 ? RecurrenteFig : k === 8 ? TelescopicaFig : k === 15 ? IntervaloFig : (FIGURES_EXAMEN[k - PROPIOS.length] ?? null),
 );
 
 export default function SeriesEjercicios() {

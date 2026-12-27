@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type KeyboardEvent, useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
@@ -12,7 +12,6 @@ import {
   IsoBlock,
   q,
   TecDefs,
-  TechRail,
   ToggleChip,
   TPAL,
   useTecId,
@@ -329,13 +328,36 @@ function L20Body({
         ? "Solo cemento (sin áridos)"
         : `Proporción actual: ${CEMENT} : ${state.sand} : ${state.gravel}`;
 
+  const changeSand = (next: number) => {
+    const clamped = Math.max(0, Math.min(10, Math.round(next)));
+    setState((s) => (s.sand === clamped ? s : { ...s, sand: clamped, checked: false }));
+  };
+  const changeGravel = (next: number) => {
+    const clamped = Math.max(0, Math.min(10, Math.round(next)));
+    setState((s) => (s.gravel === clamped ? s : { ...s, gravel: clamped, checked: false }));
+  };
+  const onSandKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1;
+    changeSand(state.sand + dir);
+  };
+  const onGravelKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1;
+    changeGravel(state.gravel + dir);
+  };
+
   return (
     <>
       <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Prepara el hormigón</PageHeading>
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Para una solera se prepara hormigón en proporción 1 : 2 : 3 de cemento, arena y grava. Ya hay 2 cubos de cemento: añade la arena y la grava.</p>
-          <p className="nb-caption">Ajusta los cubos de arena y grava en los rieles.</p>
+          <p className="nb-caption">Añade o quita cubos de arena y grava con − / + (o flechas).</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -344,7 +366,31 @@ function L20Body({
         <div>
           <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cubos 2.5D de cemento, arena y grava para dosificar hormigón">
             <TecDefs id={svgId} />
-            <CadBackdrop id={svgId} title="Dosificación 1 : 2 : 3 (cemento : arena : grava)" />
+            <CadBackdrop id={svgId} title="Dosificación 1 : 2 : 3" />
+
+            {/* Pastilla de mezcla arriba a la derecha (sin solapar los cubos) */}
+            <g pointerEvents="none">
+              <rect
+                x={236}
+                y={15}
+                width={226}
+                height={20}
+                rx={5}
+                fill={solved ? TPAL.okSoft : "#ffffff"}
+                stroke={solved ? TPAL.ok : TPAL.panelBorder}
+                strokeWidth={1.2}
+              />
+              <text
+                x={349}
+                y={28.5}
+                textAnchor="middle"
+                fontSize={9.5}
+                fontWeight={700}
+                fill={solved ? TPAL.ok : TPAL.ink}
+              >
+                {mixLabel}
+              </text>
+            </g>
 
             <line x1={68} x2={412} y1={BASE} y2={BASE} stroke={solved ? TPAL.ok : TPAL.steelStroke} strokeWidth={2} />
 
@@ -366,34 +412,143 @@ function L20Body({
               {`grava: ${state.gravel}`}
             </text>
 
-            <Badge x={456} y={48} text={mixLabel} tone={solved ? "ok" : "neutral"} anchor="end" />
+            {/* Mando izquierdo: ARENA (cubos) */}
+            <g>
+              <rect x={20} y={258} width={206} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={123} y={270} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                ARENA (cubos)
+              </text>
+              <g
+                role="button"
+                tabIndex={state.sand > 0 ? 0 : -1}
+                aria-label="Quitar un cubo de arena"
+                aria-disabled={state.sand <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.sand > 0 ? "pointer" : "default", opacity: state.sand > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.sand > 0) changeSand(state.sand - 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.sand > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeSand(state.sand - 1);
+                  }
+                }}
+              >
+                <rect x={30} y={274} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.woodStroke} strokeWidth={1.2} />
+                <text x={57} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.woodStroke} pointerEvents="none">
+                  − 1
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`arena: ${state.sand} cubos`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onSandKey}
+              >
+                <rect x={90} y={274} width={66} height={22} rx={5} fill={TPAL.woodLight} stroke={TPAL.woodStroke} strokeWidth={1.3} />
+                <text x={123} y={288.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.sand}`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.sand < 10 ? 0 : -1}
+                aria-label="Añadir un cubo de arena"
+                aria-disabled={state.sand >= 10}
+                data-notebook-interactive="true"
+                style={{ cursor: state.sand < 10 ? "pointer" : "default", opacity: state.sand < 10 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.sand < 10) changeSand(state.sand + 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.sand < 10) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeSand(state.sand + 1);
+                  }
+                }}
+              >
+                <rect x={162} y={274} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.woodStroke} strokeWidth={1.2} />
+                <text x={189} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.woodStroke} pointerEvents="none">
+                  + 1
+                </text>
+              </g>
+            </g>
 
-            <TechRail
-              x0={138}
-              y={256}
-              width={236}
-              min={0}
-              max={10}
-              step={1}
-              value={state.sand}
-              label="arena"
-              unit="cubos"
-              color={TPAL.woodStroke}
-              onChange={(v) => setState((s) => (s.sand === v ? s : { ...s, sand: v, checked: false }))}
-            />
-            <TechRail
-              x0={138}
-              y={290}
-              width={236}
-              min={0}
-              max={10}
-              step={1}
-              value={state.gravel}
-              label="grava"
-              unit="cubos"
-              color={TPAL.accent}
-              onChange={(v) => setState((s) => (s.gravel === v ? s : { ...s, gravel: v, checked: false }))}
-            />
+            {/* Mando derecho: GRAVA (cubos) */}
+            <g>
+              <rect x={242} y={258} width={218} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={351} y={270} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                GRAVA (cubos)
+              </text>
+              <g
+                role="button"
+                tabIndex={state.gravel > 0 ? 0 : -1}
+                aria-label="Quitar un cubo de grava"
+                aria-disabled={state.gravel <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.gravel > 0 ? "pointer" : "default", opacity: state.gravel > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.gravel > 0) changeGravel(state.gravel - 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.gravel > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeGravel(state.gravel - 1);
+                  }
+                }}
+              >
+                <rect x={252} y={274} width={56} height={22} rx={5} fill="#f8fafc" stroke={TPAL.accent} strokeWidth={1.2} />
+                <text x={280} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 1
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`grava: ${state.gravel} cubos`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onGravelKey}
+              >
+                <rect x={314} y={274} width={74} height={22} rx={5} fill={TPAL.accentSoft} stroke={TPAL.accent} strokeWidth={1.3} />
+                <text x={351} y={288.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.gravel}`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.gravel < 10 ? 0 : -1}
+                aria-label="Añadir un cubo de grava"
+                aria-disabled={state.gravel >= 10}
+                data-notebook-interactive="true"
+                style={{ cursor: state.gravel < 10 ? "pointer" : "default", opacity: state.gravel < 10 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.gravel < 10) changeGravel(state.gravel + 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.gravel < 10) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeGravel(state.gravel + 1);
+                  }
+                }}
+              >
+                <rect x={394} y={274} width={56} height={22} rx={5} fill="#f8fafc" stroke={TPAL.accent} strokeWidth={1.2} />
+                <text x={422} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 1
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

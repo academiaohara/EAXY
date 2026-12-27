@@ -11,6 +11,7 @@ import {
 import { UniversitySubjectPinButton } from "@/components/university/university-my-subjects";
 import { UNIVERSITY_SUBJECTS, universityCourseLabel, universityHref, universityProgressId, universitySubject } from "@/content/university/catalog";
 import { UNIVERSITY_EXERCISE_INDEX } from "@/content/university/exercise-index";
+import { UNIVERSITY_THEORY_CARDS } from "@/content/university/theory-cards";
 import { universitySubjectTest, universityTopicTest } from "@/content/university/tests";
 import { topicQuizId } from "@/content/university/tests/types";
 
@@ -69,6 +70,7 @@ export default async function UniversitySubjectPage({ params, searchParams }: Pr
             href: `${exercisesHref}/${k + 1}`,
           }))
         : [],
+      theory: UNIVERSITY_THEORY_CARDS[`${subject.slug}/${topic.slug}`],
       testCount,
       testHref,
       testId: testCount > 0 ? topicQuizId(subject.slug, topic.slug) : null,

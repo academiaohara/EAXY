@@ -1,31 +1,11 @@
 "use client";
 
 import { C } from "../kit";
-import { Sketch } from "../primitives";
-import { CRONOMETRO_SRC, CronometroSketch, PERSONA_SRC, PersonaSketch } from "./tema1-sketches";
+import { FiguraTecnica } from "../figura-tecnica";
+import { TazaCafe } from "./termica";
+import { CronometroSketch, PersonaSketch } from "./tema1-sketches";
 
-export { CRONOMETRO_SRC, CronometroSketch, PERSONA_SRC, PersonaSketch };
-
-export const TAZA_CAFE_SRC = "/lesson/notebook/sistemas-2eso/taza-cafe.png";
-export const CASETA_HUERTO_SRC = "/lesson/notebook/algebra-2eso/caseta-huerto.png";
-export const TRINEO_NIEVE_SRC = "/lesson/notebook/energia-fq3/trineo-nieve.png";
-export const CUBITO_HIELO_SRC = "/lesson/notebook/energia-fq3/cubito-hielo.png";
-
-export const TEMA8_READY_SKETCH_SRCS = [
-  PERSONA_SRC,
-  CRONOMETRO_SRC,
-  TAZA_CAFE_SRC,
-  CASETA_HUERTO_SRC,
-] as const;
-
-export const TEMA8_SKETCH_SRCS = [
-  PERSONA_SRC,
-  CRONOMETRO_SRC,
-  TAZA_CAFE_SRC,
-  CASETA_HUERTO_SRC,
-  TRINEO_NIEVE_SRC,
-  CUBITO_HIELO_SRC,
-] as const;
+export { CronometroSketch, PersonaSketch };
 
 type SketchProps = {
   x: number;
@@ -35,17 +15,6 @@ type SketchProps = {
   opacity?: number;
   rotate?: number;
 };
-
-function TazaCafeFallback({ x, y, w }: { x: number; y: number; w: number }) {
-  const s = w / 44;
-  return (
-    <g pointerEvents="none">
-      <rect x={x - 13 * s} y={y - 6 * s} width={22 * s} height={20 * s} rx={4} fill="#fffef7" stroke={C.ink} strokeWidth={1.5} />
-      <path d={`M${x + 9 * s},${y - 2 * s} C${x + 16 * s},${y - 2 * s} ${x + 16 * s},${y + 10 * s} ${x + 9 * s},${y + 10 * s}`} fill="none" stroke={C.ink} strokeWidth={1.5} />
-      <path d={`M${x - 6 * s},${y - 10 * s} q-2,-5 1,-9 M${x + 1 * s},${y - 10 * s} q2,-5 -1,-9`} fill="none" stroke={C.derivative} strokeWidth={1.3} strokeLinecap="round" />
-    </g>
-  );
-}
 
 function CasetaHuertoFallback({ x, y, w }: { x: number; y: number; w: number }) {
   const s = w / 46;
@@ -89,17 +58,33 @@ function CubitoHieloFallback({ x, y, w }: { x: number; y: number; w: number }) {
 }
 
 export function TazaCafeSketch({ x, y, w = 44, h = 44, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={TAZA_CAFE_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<TazaCafeFallback x={x} y={y} w={w} />} />;
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <TazaCafe x={x} y={y} w={w} h={h} />
+    </FiguraTecnica>
+  );
 }
 
-export function CasetaHuertoSketch({ x, y, w = 46, h = 42, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={CASETA_HUERTO_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<CasetaHuertoFallback x={x} y={y} w={w} />} />;
+export function CasetaHuertoSketch({ x, y, w = 46, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <CasetaHuertoFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }
 
-export function TrineoSketch({ x, y, w = 92, h = 42, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={TRINEO_NIEVE_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<TrineoFallback x={x} y={y} w={w} />} />;
+export function TrineoSketch({ x, y, w = 92, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <TrineoFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }
 
-export function CubitoHieloSketch({ x, y, w = 48, h = 42, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={CUBITO_HIELO_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<CubitoHieloFallback x={x} y={y} w={w} />} />;
+export function CubitoHieloSketch({ x, y, w = 48, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <CubitoHieloFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }

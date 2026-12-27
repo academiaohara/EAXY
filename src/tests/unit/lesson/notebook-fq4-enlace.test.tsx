@@ -1,12 +1,9 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L07, { attraction, checkCharges, empirical } from "@/components/lesson/notebook/fq4/L07Ionico";
 import L08, { checkAmmonia, geometry, lonePairs } from "@/components/lesson/notebook/fq4/L08Covalente";
 import L09, { checkHammer, ionicBreaks } from "@/components/lesson/notebook/fq4/L09Metalico";
 import L10, { checkBoiling, isGas } from "@/components/lesson/notebook/fq4/L10Intermoleculares";
-import { TEMA3_FQ4_READY_SRCS } from "@/components/lesson/notebook/fq4/tema3-sketches";
 import { EMPTY_MOLECULE, addAtom, addBond } from "@/components/lesson/notebook/interactivos/Moleculas";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
@@ -130,16 +127,6 @@ describe("Física y Química 4.º ESO; 03 Enlace químico", () => {
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("los PNG reutilizados existen en public/ y pesan menos de 150 KB", () => {
-    for (const src of TEMA3_FQ4_READY_SRCS) {
-      const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      expect(fs.existsSync(filePath), `Falta el PNG ${src}`).toBe(true);
-      const { size } = fs.statSync(filePath);
-      expect(size).toBeGreaterThan(0);
-      expect(size).toBeLessThan(150 * 1024);
     }
   });
 

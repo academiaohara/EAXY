@@ -1,11 +1,8 @@
-import { statSync } from "node:fs";
-import { join } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L05, { blockOf, checkPlace, groupFrom } from "@/components/lesson/notebook/fq1b/L05Tabla";
 import L06, { checkHalf, halfOfRef } from "@/components/lesson/notebook/fq1b/L06Propiedades";
 import L07, { checkAlumina, ionCharge, netCharge } from "@/components/lesson/notebook/fq1b/L07Reactividad";
-import { TEMA2_FQ1B_READY_SRCS } from "@/components/lesson/notebook/fq1b/tema2-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -136,16 +133,6 @@ describe("Física y Química 1.º Bachillerato; 02 Sistema periódico", () => {
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("los PNG reutilizados existen en public y pesan menos de 150 KB", () => {
-    for (const src of Object.values(TEMA2_FQ1B_READY_SRCS)) {
-      const abs = join(process.cwd(), "public", src.replace(/^\//, ""));
-      const stat = statSync(abs);
-      expect(stat.isFile()).toBe(true);
-      expect(stat.size).toBeGreaterThan(0);
-      expect(stat.size).toBeLessThan(150 * 1024);
     }
   });
 

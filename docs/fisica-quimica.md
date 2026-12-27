@@ -1,5 +1,7 @@
 # Física y Química — plan
 
+> **Aviso (27-12-2026):** `src/data/lessons/` y `interactive-lesson-page.tsx` ya solo sirven a Dibujo Técnico. Las lecciones de las demás asignaturas se escriben en libreta (`docs/cuaderno-libreta.md`); lo que diga lo contrario más abajo es histórico.
+
 Fuente: índice orientativo de `temp/fisica-y-quimica/LOMLOE.txt` (2.º, 3.º y 4.º de ESO, 1.º de Bachillerato y 2.º de Bachillerato de Física y de Química) más conocimiento general de la materia. El Real Decreto 243/2022 (`temp/BOE-A-2022-5521_copia.pdf`) solo cubre **Bachillerato**; el de ESO (RD 217/2022) y el desarrollo asturiano no están en el repositorio, así que para ESO el contenido sale del índice orientativo.
 
 Materia en el menú: `fisica` con la etiqueta «Física y Química». Cursos ya creados (vacíos): `fisica-2-eso`, `fisica-3-eso`, `fisica-4-eso`, `fisica-1-bachillerato`, `fisica-2-bachillerato` (solo Física) y `quimica-2-bachillerato` (creado el 15-12-2026).
@@ -126,7 +128,7 @@ Curso `quimica-2-bachillerato` (`courseId(24)`, orden 15, justo detrás de Físi
 | 8. Reacciones redox (5) | 34 Número de oxidación: el del cromo en el Cr₂O₇²⁻, con barras que suman la carga del ion (+6). 35 Ion-electrón: electrones de la semirreacción del permanganato y veces que se toma la del hierro (5 y 5). 36 Pilas: elegir ánodo y cátodo entre cinco metales para una pila de 1,10 V (Zn y Cu). 37 Electrólisis: corriente para depositar 2,16 g de plata en 965 s, con una cuba de cobre en serie (2 A). 38 Corrosión: el metal que protege un casco de acero como ánodo de sacrificio (Zn). |
 | 9. Química orgánica (3) | 39 Isomería espacial: marcar los carbonos quirales del 2-cloro-3-metilpentano (C2 y C3). 40 Reacciones orgánicas: clasificar cinco reacciones en sustitución, adición, eliminación o condensación. 41 Polímeros: monómero y número de unidades de una cadena de PVC de 62 500 g/mol (cloruro de vinilo; 1000). |
 
-**Orden de trabajo.** Igual que en Física 2.º: tema a tema, con test `notebook-qui2b-<tema>.test.tsx`, entrada en `registry.ts`, `NotebookTopicView.tsx`, `curriculum.ts` y `blocks.ts`, `npm run seed:generate`, una fila en «Estado» y prueba en el navegador. Diagramas de cajas de orbitales reutilizables en `qui2b/cajas.tsx`.
+**Orden de trabajo.** Igual que en Física 2.º: tema a tema, con test `notebook-qui2b-<tema>.test.tsx`, entrada en `registry.ts`, `notebook/vistas/<carpeta>.tsx`, `curriculum.ts` y `blocks.ts`, `npm run seed:generate`, una fila en «Estado» y prueba en el navegador. Diagramas de cajas de orbitales reutilizables en `qui2b/cajas.tsx`.
 
 ## Estado
 

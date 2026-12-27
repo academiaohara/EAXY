@@ -33,6 +33,11 @@ describe("placeLabels", () => {
     expect(p.leader).toBe(false);
   });
 
+  it("respeta también una posición del autor alejada del ancla", () => {
+    const [p] = placeLabels([label({ preferred: { x: 0, y: -40 } })], empty());
+    expect(p.offset).toEqual({ x: 0, y: -40 });
+  });
+
   it("se aparta de una recta que pasa por la posición preferida", () => {
     const scene = empty();
     // Recta y = −x + 350 que cruza justo por encima a la derecha del ancla.
@@ -113,7 +118,8 @@ describe("lectura del DOM", () => {
     );
     const svg = container.querySelector("svg")!;
     const scene = collectScene(svg, boundsFor(svg, svg.firstElementChild!));
-    expect(scene.strokes.map((s) => s.weight)).toEqual([1, 0.1, 1]);
+    // Solo las dos rectas tienen trazo: el punto y el sombreado no llevan contorno.
+    expect(scene.strokes.map((s) => s.weight)).toEqual([1, 0.1]);
     expect(scene.boxes.map((b) => b.kind).sort()).toEqual(["solid", "text"]);
     expect(scene.shades).toHaveLength(1);
   });

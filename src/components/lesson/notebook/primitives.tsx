@@ -298,8 +298,10 @@ export function WorkedSteps({
             ref={index === current ? currentRef : undefined}
             aria-current={index === current ? "step" : undefined}
           >
+            <p className="nb-worked-say">
+              <span className="nb-worked-n">Paso {index + 1}.</span> {step.reason}
+            </p>
             <Formula tex={step.tex} />
-            <p>{step.reason}</p>
           </li>
         ))}
       </ol>
@@ -357,6 +359,7 @@ export function CartesianPlane({
   yMax,
   xLabel = "x",
   yLabel = "y",
+  equalScale = false,
   children,
 }: {
   label: string;
@@ -367,13 +370,19 @@ export function CartesianPlane({
   /** Nombre de los ejes (por ejemplo, t y e en un problema de movimiento). */
   xLabel?: string;
   yLabel?: string;
+  equalScale?: boolean;
   children: (plot: Plot) => ReactNode;
 }) {
   const clip = useId().replace(/:/g, "");
-  const left = 48,
-    right = 456,
-    top = 26,
-    bottom = 280;
+  const width = 408;
+  const height = 254;
+  const unit = Math.min(width / (xMax - xMin), height / (yMax - yMin));
+  const padX = equalScale ? (width - unit * (xMax - xMin)) / 2 : 0;
+  const padY = equalScale ? (height - unit * (yMax - yMin)) / 2 : 0;
+  const left = 48 + padX,
+    right = 456 - padX,
+    top = 26 + padY,
+    bottom = 280 - padY;
   const x = (v: number) => left + ((v - xMin) / (xMax - xMin)) * (right - left);
   const y = (v: number) =>
     bottom - ((v - yMin) / (yMax - yMin)) * (bottom - top);

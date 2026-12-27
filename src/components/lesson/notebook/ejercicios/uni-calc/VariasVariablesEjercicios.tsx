@@ -4,11 +4,12 @@ import { ExerciseNotebook, type ExerciseFigure, type ExerciseSpec } from "../Exe
 import { CAL } from "../../uni-calc/dibujo";
 import { Grafica, Punto, Recta, Rotulo } from "../../uni-calc/grafica";
 import { Niveles } from "../../uni-calc/superficie";
+import { EXERCISES_EXAMEN, FIGURES_EXAMEN } from "./VariasVariablesExamen";
 
 /**
  * University; Cálculo; Tema 4 Funciones de varias variables: ejercicios resueltos en pizarra. Del tipo de los de la hoja
  * de problemas, con enunciado y datos propios, ordenados por tipo (`kind`). Cada paso escribe primero la expresión
- * general y después con los datos.
+ * general y después con los datos. Detrás van los problemas de la hoja (`VariasVariablesExamen.tsx`).
  */
 
 const LIMITES = "Límites y continuidad";
@@ -17,7 +18,7 @@ const GRADIENTE = "Gradiente y regla de la cadena";
 const LIBRES = "Extremos libres y absolutos";
 const LAGRANGE = "Extremos condicionados";
 
-export const EXERCISES: ExerciseSpec[] = [
+const PROPIOS: ExerciseSpec[] = [
   // ── Límites y continuidad ──────────────────────────────────────────────
   {
     title: "Dos rectas, dos límites",
@@ -319,6 +320,8 @@ export const EXERCISES: ExerciseSpec[] = [
   },
 ];
 
+export const EXERCISES: ExerciseSpec[] = [...PROPIOS, ...EXERCISES_EXAMEN];
+
 // ── Figuras (graficador y curvas de nivel) ───────────────────────────────
 
 /** Curvas de nivel de (x² + 2y²)/(3x² + y²): rectas por el origen; cada recta tiene su valor. */
@@ -384,7 +387,7 @@ function TangentesFig() {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = EXERCISES.map((_, k) => (k === 0 ? RectasFig : k === 13 ? CriticosFig : k === 17 ? TangentesFig : null));
+const FIGURES: (ExerciseFigure | null)[] = EXERCISES.map((_, k) => (k === 0 ? RectasFig : k === 13 ? CriticosFig : k === 17 ? TangentesFig : (FIGURES_EXAMEN[k - PROPIOS.length] ?? null)));
 
 export default function VariasVariablesEjercicios() {
   return <ExerciseNotebook id="cal4-ejercicios" title="Funciones de varias variables" level="Cálculo; Tema 4" exercises={EXERCISES} figures={FIGURES} />;

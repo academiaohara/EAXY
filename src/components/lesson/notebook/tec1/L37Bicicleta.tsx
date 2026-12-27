@@ -1,6 +1,6 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
@@ -8,7 +8,7 @@ import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
-import { Badge, CadBackdrop, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { ChainLoop, Gear, PulleyWheel, Spin } from "./mecanismos";
 
 /** Tecnología 1.º ESO · 05 Mecanismos básicos · 7. Mecanismos cotidianos: la bicicleta. */
@@ -44,7 +44,7 @@ export function checkGearing(plate: number, sprocket: number) {
 }
 
 /** Dibujo del reto. */
-const M = 2.6;
+const M = 2.25;
 const PX = 135;
 const SX = 345;
 const CY = 132;
@@ -254,10 +254,22 @@ function L37Body({
 
   const pedalAngle = t * 1.25;
   const wheelAngle = pedalAngle * ratio;
-  const pedalX = PX + 40 * Math.cos(pedalAngle);
-  const pedalY = CY + 40 * Math.sin(pedalAngle);
+  const pedalX = PX + 32 * Math.cos(pedalAngle);
+  const pedalY = CY + 32 * Math.sin(pedalAngle);
   const limitFill = Math.min(1, ratio / 4);
   const limitMark = LIMIT / 4;
+  const changePlate = (p: number) => setState((s) => (s.plate === p ? s : { ...s, plate: p, checked: false }));
+  const changeSprocket = (next: number) => {
+    const clamped = Math.max(12, Math.min(32, Math.round(next / 2) * 2));
+    setState((s) => (s.sprocket === clamped ? s : { ...s, sprocket: clamped, checked: false }));
+  };
+  const onSprocketKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 2 : -2;
+    changeSprocket(state.sprocket + dir);
+  };
 
   return (
     <>
@@ -265,7 +277,7 @@ function L37Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">En esta cuesta no puedes mover una marcha en la que la rueda dé más de 1,5 vueltas por pedalada. Elige el plato y el piñón con los que más avanzas sin pasar de ese límite.</p>
-          <p className="nb-caption">Arrastra los puntos de las escalas. La rueda mide 2 m de vuelta.</p>
+          <p className="nb-caption">Cambia de plato y de piñón con los mandos y observa la dureza. La rueda mide 2 m de vuelta.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -285,7 +297,37 @@ function L37Body({
             />
 
             {/* Rueda trasera de 2 m concéntrica con el piñón */}
-            <BikeWheel cx={SX} cy={CY} r={72} angle={wheelAngle} color={overLimit ? TPAL.warn : TPAL.accent} />
+            <BikeWheel cx={SX} cy={CY} r={56} angle={wheelAngle} color={overLimit ? TPAL.warn : TPAL.accent} />
+
+            {/* Anillos guía de los platos y el rango de piñones */}
+            <g pointerEvents="none">
+              {PLATES.map((p) => (
+                <circle
+                  key={p}
+                  cx={PX}
+                  cy={CY}
+                  r={q((p * M) / 2)}
+                  fill="none"
+                  stroke={TPAL.blueprint}
+                  strokeWidth={0.9}
+                  strokeDasharray="3 3"
+                  strokeOpacity={p === state.plate ? 0 : 0.35}
+                />
+              ))}
+              {[12, 32].map((sp) => (
+                <circle
+                  key={sp}
+                  cx={SX}
+                  cy={CY}
+                  r={q((sp * M) / 2)}
+                  fill="none"
+                  stroke={TPAL.accent}
+                  strokeWidth={0.9}
+                  strokeDasharray="3 3"
+                  strokeOpacity={sp === state.sprocket ? 0 : 0.35}
+                />
+              ))}
+            </g>
 
             {/* Cadena animada */}
             <ChainLoop x1={PX} y1={CY} r1={rp} x2={SX} y2={CY} r2={rs} color={chainColor} offset={t * 40 * (state.plate / 36)} />
@@ -297,52 +339,152 @@ function L37Body({
             {/* Biela y pedal */}
             <line x1={PX} y1={CY} x2={q(pedalX)} y2={q(pedalY)} stroke={TPAL.steelStroke} strokeWidth={4.5} strokeLinecap="round" />
             <circle cx={q(pedalX)} cy={q(pedalY)} r={4.5} fill={TPAL.ink} />
-            <Spin cx={SX} cy={CY} r={80} cw color={overLimit ? TPAL.warn : TPAL.ok} />
+            <Spin cx={SX} cy={CY} r={63} cw color={overLimit ? TPAL.warn : TPAL.ok} />
 
             {/* Barra de carga / dureza vs límite 1,5 */}
-            <text x={74} y={229} textAnchor="end" fontSize={9.5} fontWeight={700} fill={TPAL.muted}>
+            <text x={74} y={222} textAnchor="end" fontSize={9.5} fontWeight={700} fill={TPAL.muted}>
               DUREZA
             </text>
-            <rect x={82} y={219} width={316} height={12} rx={6} fill="#f1f5f9" stroke={TPAL.panelBorder} />
+            <rect x={82} y={212} width={316} height={12} rx={6} fill="#f1f5f9" stroke={TPAL.panelBorder} />
             <rect
               x={84}
-              y={221}
+              y={214}
               width={q(limitFill * 312)}
               height={8}
               rx={4}
               fill={overLimit ? TPAL.warn : TPAL.ok}
             />
-            <line x1={q(84 + limitMark * 312)} x2={q(84 + limitMark * 312)} y1={214} y2={236} stroke={TPAL.ink} strokeWidth={1.8} />
-            <text x={q(84 + limitMark * 312)} y={246} textAnchor="middle" fontSize={9} fontWeight={700} fill={TPAL.ink}>
+            <line x1={q(84 + limitMark * 312)} x2={q(84 + limitMark * 312)} y1={207} y2={229} stroke={TPAL.ink} strokeWidth={1.8} />
+            <text x={q(84 + limitMark * 312)} y={241} textAnchor="middle" fontSize={9} fontWeight={700} fill={TPAL.ink}>
               máx. 1,5
             </text>
 
-            <TechRail
-              x0={148}
-              y={268}
-              width={218}
-              min={28}
-              max={48}
-              step={10}
-              value={state.plate}
-              label="plato"
-              unit=""
-              color={TPAL.blueprint}
-              onChange={(v) => setState((s) => (s.plate === v ? s : { ...s, plate: v, checked: false }))}
-            />
-            <TechRail
-              x0={148}
-              y={298}
-              width={218}
-              min={12}
-              max={32}
-              step={2}
-              value={state.sprocket}
-              label="piñón"
-              unit=""
-              color={TPAL.accent}
-              onChange={(v) => setState((s) => (s.sprocket === v ? s : { ...s, sprocket: v, checked: false }))}
-            />
+            {/* Mando izquierdo: PLATO (pedales) */}
+            <g>
+              <rect x={20} y={258} width={206} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={123} y={270} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                PLATO (pedales)
+              </text>
+              {PLATES.map((p, idx) => {
+                const bx = 30 + idx * 64;
+                const active = state.plate === p;
+                return (
+                  <g
+                    key={p}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Elegir plato de ${p} dientes`}
+                    aria-pressed={active}
+                    data-notebook-interactive="true"
+                    style={{ cursor: "pointer" }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      changePlate(p);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        changePlate(p);
+                      }
+                    }}
+                  >
+                    <rect
+                      x={bx}
+                      y={274}
+                      width={58}
+                      height={22}
+                      rx={5}
+                      fill={active ? TPAL.blueprint : "#f8fafc"}
+                      stroke={active ? TPAL.blueprintDark : TPAL.panelBorder}
+                      strokeWidth={1.2}
+                    />
+                    <text
+                      x={bx + 29}
+                      y={288.5}
+                      textAnchor="middle"
+                      fontSize={10.5}
+                      fontWeight={700}
+                      fill={active ? "#ffffff" : TPAL.ink}
+                      pointerEvents="none"
+                    >
+                      {p}
+                    </text>
+                  </g>
+                );
+              })}
+            </g>
+
+            {/* Mando derecho: PIÑÓN (rueda) */}
+            <g>
+              <rect x={242} y={258} width={218} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={351} y={270} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                PIÑÓN (rueda)
+              </text>
+              <g
+                role="button"
+                tabIndex={state.sprocket > 12 ? 0 : -1}
+                aria-label="Piñón más pequeño"
+                aria-disabled={state.sprocket <= 12}
+                data-notebook-interactive="true"
+                style={{ cursor: state.sprocket > 12 ? "pointer" : "default", opacity: state.sprocket > 12 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.sprocket > 12) changeSprocket(state.sprocket - 2);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.sprocket > 12) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeSprocket(state.sprocket - 2);
+                  }
+                }}
+              >
+                <rect x={252} y={274} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.accent} strokeWidth={1.2} />
+                <text x={279} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 2
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`piñón: ${state.sprocket} dientes`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onSprocketKey}
+              >
+                <rect x={312} y={274} width={78} height={22} rx={5} fill={TPAL.accentSoft} stroke={TPAL.accent} strokeWidth={1.3} />
+                <text x={351} y={288.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.sprocket} dientes`}
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={state.sprocket < 32 ? 0 : -1}
+                aria-label="Piñón más grande"
+                aria-disabled={state.sprocket >= 32}
+                data-notebook-interactive="true"
+                style={{ cursor: state.sprocket < 32 ? "pointer" : "default", opacity: state.sprocket < 32 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.sprocket < 32) changeSprocket(state.sprocket + 2);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.sprocket < 32) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeSprocket(state.sprocket + 2);
+                  }
+                }}
+              >
+                <rect x={396} y={274} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.accent} strokeWidth={1.2} />
+                <text x={423} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 2
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

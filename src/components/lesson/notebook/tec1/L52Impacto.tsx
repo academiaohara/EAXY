@@ -1,6 +1,6 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
@@ -8,7 +8,7 @@ import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
 import { plainRelation } from "../format";
 import { hsub } from "../svg-sub";
-import { Badge, CadBackdrop, ForceArrow, IsoBlock, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, ForceArrow, IsoBlock, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 08 Tecnología sostenible · 1. Impacto ambiental de los productos. */
 
@@ -231,6 +231,17 @@ function L52Body({
   const n = state.years;
   const slice = 360 / n;
   const annual = perYear(n);
+  const changeYears = (next: number) => {
+    const clamped = Math.max(1, Math.min(MAX_YEARS, Math.round(next)));
+    setState((s) => (s.years === clamped ? s : { years: clamped, checked: false }));
+  };
+  const onYearsKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1;
+    changeYears(state.years + dir);
+  };
 
   return (
     <>
@@ -238,7 +249,7 @@ function L52Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Fabricar un móvil deja 70 kg de CO₂. Elige cuántos años se usa para que su huella sea de 14 kg al año.</p>
-          <p className="nb-caption">Mueve la escala de años. La barra se reparte en tantos trozos como años.</p>
+          <p className="nb-caption">Ajusta los años de uso con − / + (o flechas). La barra se reparte en tantos trozos como años.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -286,19 +297,70 @@ function L52Body({
             <line x1={q(62 + (TARGET / FOOTPRINT) * 356)} x2={q(62 + (TARGET / FOOTPRINT) * 356)} y1={182} y2={224} stroke={TPAL.ok} strokeWidth={2} strokeDasharray="4 3" />
             <Badge x={q(62 + (TARGET / FOOTPRINT) * 356)} y={236} text="meta: 14 kg" tone="ok" w={88} />
 
-            <TechRail
-              x0={148}
-              y={284}
-              width={236}
-              min={1}
-              max={MAX_YEARS}
-              step={1}
-              value={n}
-              label="años de uso"
-              unit=""
-              color={TPAL.accent}
-              onChange={(years) => setState((s) => (s.years === years ? s : { years, checked: false }))}
-            />
+            {/* Barra inferior de años de uso (− 1 año / n años / + 1 año) */}
+            <g>
+              <g
+                role="button"
+                tabIndex={n > 1 ? 0 : -1}
+                aria-label="Quitar un año de uso"
+                aria-disabled={n <= 1}
+                data-notebook-interactive="true"
+                style={{ cursor: n > 1 ? "pointer" : "default", opacity: n > 1 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (n > 1) changeYears(n - 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && n > 1) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeYears(n - 1);
+                  }
+                }}
+              >
+                <rect x={104} y={266} width={82} height={30} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={145} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 1 año
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`años de uso: ${n}`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onYearsKey}
+              >
+                <rect x={194} y={266} width={92} height={30} rx={7} fill={Math.abs(annual - TARGET) < 1e-9 ? TPAL.okSoft : TPAL.accentSoft} stroke={Math.abs(annual - TARGET) < 1e-9 ? TPAL.ok : TPAL.accent} strokeWidth={1.4} />
+                <text x={240} y={285} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${n} ${n === 1 ? "año" : "años"}`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={n < MAX_YEARS ? 0 : -1}
+                aria-label="Añadir un año de uso"
+                aria-disabled={n >= MAX_YEARS}
+                data-notebook-interactive="true"
+                style={{ cursor: n < MAX_YEARS ? "pointer" : "default", opacity: n < MAX_YEARS ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (n < MAX_YEARS) changeYears(n + 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && n < MAX_YEARS) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeYears(n + 1);
+                  }
+                }}
+              >
+                <rect x={294} y={266} width={82} height={30} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={335} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 1 año
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

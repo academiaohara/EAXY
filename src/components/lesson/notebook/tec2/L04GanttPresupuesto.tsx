@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Feedback } from "../derivadas-1bach/shared";
 import { euros } from "../tec1/piezas";
 import { SvgButton } from "../tec1/robot";
-import { Badge, CadBackdrop, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "../tec1/dibujo-tec";
+import { Badge, CadBackdrop, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "../tec1/dibujo-tec";
 import { CheckButton, Notebook, Reveal, type NotebookPage } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
@@ -266,50 +266,154 @@ function PlanChallengeScene({
   const cost = projectCost(state.slats, state.motor);
   const sx = (d: number) => q(134 + (d / 11) * 290);
   const t4Start = Math.max(5, state.t3Start + 2);
+  const planCard = (
+    x: number,
+    title: string,
+    value: number,
+    display: string,
+    ariaLabel: string,
+    min: number,
+    max: number,
+    stepLabel: string,
+    color: string,
+    apply: (next: number) => void,
+  ) => {
+    const cx = x + 104;
+    const onKey = (e: KeyboardEvent<SVGGElement>) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(Math.min(max, value + 1));
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(Math.max(min, value - 1));
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(min);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(max);
+      }
+    };
+    return (
+      <g key={title}>
+        <rect x={x} y={246} width={208} height={50} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.2} />
+        <text x={cx} y={261} textAnchor="middle" fontSize={9} fontWeight={700} fill={TPAL.muted}>
+          {title}
+        </text>
+        <g
+          role="button"
+          tabIndex={value > min ? 0 : -1}
+          aria-label={`Reducir ${title.toLowerCase()} ${stepLabel}`}
+          aria-disabled={value <= min}
+          data-notebook-interactive="true"
+          style={{ cursor: value > min ? "pointer" : "default", opacity: value > min ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (value > min) apply(value - 1);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && value > min) {
+              e.preventDefault();
+              e.stopPropagation();
+              apply(value - 1);
+            }
+          }}
+        >
+          <rect x={x + 8} y={268} width={58} height={20} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+          <text x={x + 37} y={282} textAnchor="middle" fontSize={10} fontWeight={700} fill={color} pointerEvents="none">
+            {`− ${stepLabel}`}
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={0}
+          aria-label={ariaLabel}
+          data-notebook-interactive="true"
+          style={{ cursor: "ew-resize" }}
+          onKeyDown={onKey}
+        >
+          <rect x={x + 72} y={268} width={64} height={20} rx={5} fill={`${color}18`} stroke={color} strokeWidth={1.1} />
+          <text x={cx} y={282} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+            {display}
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={value < max ? 0 : -1}
+          aria-label={`Aumentar ${title.toLowerCase()} ${stepLabel}`}
+          aria-disabled={value >= max}
+          data-notebook-interactive="true"
+          style={{ cursor: value < max ? "pointer" : "default", opacity: value < max ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (value < max) apply(value + 1);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && value < max) {
+              e.preventDefault();
+              e.stopPropagation();
+              apply(value + 1);
+            }
+          }}
+        >
+          <rect x={x + 142} y={268} width={58} height={20} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+          <text x={x + 171} y={282} textAnchor="middle" fontSize={10} fontWeight={700} fill={color} pointerEvents="none">
+            {`+ ${stepLabel}`}
+          </text>
+        </g>
+      </g>
+    );
+  };
 
   return (
     <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: ajustar Gantt y presupuesto del proyecto">
       <TecDefs id={id} />
-      <CadBackdrop id={id} title="Planificación · plazo ≤ 8 días y ≤ 18,00 €" />
+      <CadBackdrop id={id} title="Planificación · ≤ 8 d y ≤ 18 €" />
 
-      <Badge x={302} y={22} text={`plazo: ${dur} d`} tone={dur <= 8 ? "ok" : "warn"} w={82} />
-      <Badge x={406} y={22} text={`coste: ${euros(cost)}`} tone={cost <= 18 && state.slats >= 6 ? "ok" : "warn"} w={106} />
+      <Badge x={298} y={25} text={`plazo: ${dur} d`} tone={dur <= 8 ? "ok" : "warn"} w={82} />
+      <Badge x={404} y={25} text={`coste: ${euros(cost)}`} tone={cost <= 18 && state.slats >= 6 ? "ok" : "warn"} w={106} />
 
       {/* Rejilla 0..11 días + límite 8 */}
       {[0, 2, 4, 6, 8, 10].map((d) => (
         <g key={d}>
-          <line x1={sx(d)} x2={sx(d)} y1={42} y2={156} stroke={d === 8 ? TPAL.warn : TPAL.blueprintGrid} strokeWidth={d === 8 ? 1.8 : 1} strokeDasharray={d === 8 ? "4 3" : undefined} />
-          <text x={sx(d)} y={170} textAnchor="middle" fontSize={9.5} fontWeight={d === 8 ? 700 : 400} fill={d === 8 ? TPAL.warn : TPAL.muted}>
+          <line x1={sx(d)} x2={sx(d)} y1={46} y2={160} stroke={d === 8 ? TPAL.warn : TPAL.blueprintGrid} strokeWidth={d === 8 ? 1.8 : 1} strokeDasharray={d === 8 ? "4 3" : undefined} />
+          <text x={sx(d)} y={174} textAnchor="middle" fontSize={9.5} fontWeight={d === 8 ? 700 : 400} fill={d === 8 ? TPAL.warn : TPAL.muted}>
             {`D${d}`}
           </text>
         </g>
       ))}
 
       {/* 4 tareas */}
-      <text x={28} y={60} fontSize={10.5} fill={TPAL.ink}>
+      <text x={28} y={64} fontSize={10.5} fill={TPAL.ink}>
         1. Diseño (2 d)
       </text>
-      <rect x={sx(0)} y={48} width={q(sx(2) - sx(0))} height={16} rx={3} fill={TPAL.blueprint} />
+      <rect x={sx(0)} y={52} width={q(sx(2) - sx(0))} height={16} rx={3} fill={TPAL.blueprint} />
 
-      <text x={28} y={86} fontSize={10.5} fill={TPAL.ink}>
+      <text x={28} y={90} fontSize={10.5} fill={TPAL.ink}>
         2. Cortar (3 d)
       </text>
-      <rect x={sx(2)} y={74} width={q(sx(3) - sx(0))} height={16} rx={3} fill={TPAL.copperMid} />
+      <rect x={sx(2)} y={78} width={q(sx(3) - sx(0))} height={16} rx={3} fill={TPAL.copperMid} />
 
-      <text x={28} y={112} fontSize={10.5} fontWeight={700} fill={TPAL.accent}>
+      <text x={28} y={116} fontSize={10.5} fontWeight={700} fill={TPAL.accent}>
         3. Cablear (2 d)
       </text>
-      <rect x={sx(state.t3Start)} y={100} width={q(sx(2) - sx(0))} height={16} rx={3} fill={TPAL.accent} />
+      <rect x={sx(state.t3Start)} y={104} width={q(sx(2) - sx(0))} height={16} rx={3} fill={TPAL.accent} />
 
-      <text x={28} y={138} fontSize={10.5} fill={TPAL.ink}>
+      <text x={28} y={142} fontSize={10.5} fill={TPAL.ink}>
         4. Montar (3 d)
       </text>
-      <rect x={sx(t4Start)} y={126} width={q(sx(3) - sx(0))} height={16} rx={3} fill={solved ? TPAL.ok : TPAL.steelStroke} />
+      <rect x={sx(t4Start)} y={130} width={q(sx(3) - sx(0))} height={16} rx={3} fill={solved ? TPAL.ok : TPAL.steelStroke} />
 
       {/* Botón motor + barra presupuesto */}
       <SvgButton
         x={28}
-        y={186}
+        y={192}
         w={210}
         h={28}
         label={`motor: ${state.motor === 0 ? "estándar (5 €)" : "reforzado (8 €)"}`}
@@ -317,12 +421,15 @@ function PlanChallengeScene({
         onPress={() => onSet({ motor: state.motor === 0 ? 1 : 0 })}
         color={state.motor === 0 ? TPAL.ok : TPAL.warn}
       />
-      <rect x={254} y={194} width={196} height={12} rx={4} fill="#e2e8f0" />
-      <rect x={254} y={194} width={q(Math.min(196, (cost / 24) * 196))} height={12} rx={4} fill={cost <= 18 ? TPAL.ok : TPAL.warn} />
-      <line x1={q(254 + (18 / 24) * 196)} x2={q(254 + (18 / 24) * 196)} y1={190} y2={210} stroke={TPAL.ink} strokeWidth={1.6} />
+      <rect x={254} y={200} width={196} height={12} rx={4} fill="#e2e8f0" />
+      <rect x={254} y={200} width={q(Math.min(196, (cost / 24) * 196))} height={12} rx={4} fill={cost <= 18 ? TPAL.ok : TPAL.warn} />
+      <line x1={q(254 + (18 / 24) * 196)} x2={q(254 + (18 / 24) * 196)} y1={196} y2={216} stroke={TPAL.ink} strokeWidth={1.6} />
+      <text x={q(254 + (18 / 24) * 196)} y={228} textAnchor="middle" fontSize={9} fontWeight={700} fill={TPAL.ink}>
+        máx. 18 €
+      </text>
 
-      <TechRail x0={138} y={248} width={244} min={2} max={6} step={1} value={state.t3Start} label="inicio cablear" unit="d" color={TPAL.accent} onChange={(t3Start) => t3Start !== state.t3Start && onSet({ t3Start })} />
-      <TechRail x0={138} y={288} width={244} min={4} max={8} step={1} value={state.slats} label="listones" unit="" color={TPAL.copperMid} onChange={(slats) => slats !== state.slats && onSet({ slats })} />
+      {planCard(24, "INICIO CABLEAR", state.t3Start, `Día ${state.t3Start}`, `inicio cablear: ${state.t3Start} d`, 2, 6, "1 d", TPAL.accent, (t3Start) => t3Start !== state.t3Start && onSet({ t3Start }))}
+      {planCard(248, "LISTONES", state.slats, `${state.slats}`, `listones: ${state.slats}`, 4, 8, "1", TPAL.copperMid, (slats) => slats !== state.slats && onSet({ slats }))}
     </svg>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import type { PointerEvent } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 import { useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
@@ -15,7 +15,6 @@ import {
   IsoBlock,
   q,
   TecDefs,
-  TechRail,
   ToggleChip,
   TPAL,
   useTecId,
@@ -348,13 +347,26 @@ function L16Body({
     setState((s) => (s.f === bestF ? s : { f: bestF, checked: false }));
   };
 
+  const changeF = (next: number) => {
+    const clamped = Math.max(0, Math.min(10, Math.round(next)));
+    setState((s) => (s.f === clamped ? s : { f: clamped, checked: false }));
+  };
+
+  const onWeightKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1;
+    changeF(state.f + dir);
+  };
+
   return (
     <>
       <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Encuentra el límite elástico</PageHeading>
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Una tira de goma mide 40 mm. Cuelga de ella la mayor carga con la que, al soltarla, vuelve a medir 40 mm.</p>
-          <p className="nb-caption">Arrastra la pesa hacia abajo o usa el riel de carga. Mira la longitud «al soltar» y el codo de la curva.</p>
+          <p className="nb-caption">Arrastra la pesa hacia abajo o usa − / +. Mira la longitud «al soltar» y el codo de la curva.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -380,8 +392,8 @@ function L16Body({
             />
 
             {/* Regla vertical de referencia 40 mm */}
-            <line x1={88} x2={252} y1={q(TOP + L0 * K)} y2={q(TOP + L0 * K)} stroke={TPAL.muted} strokeDasharray="3 3" />
-            <text x={82} y={q(TOP + L0 * K + 4)} textAnchor="end" fontSize={10} fontWeight={600} fill={TPAL.muted}>
+            <line x1={64} x2={212} y1={q(TOP + L0 * K)} y2={q(TOP + L0 * K)} stroke={TPAL.muted} strokeDasharray="3 3" />
+            <text x={24} y={q(TOP + L0 * K + 3.5)} textAnchor="start" fontSize={9.5} fontWeight={600} fill={TPAL.muted}>
               40 mm
             </text>
 
@@ -396,11 +408,11 @@ function L16Body({
               stroke={solved ? TPAL.ok : deformed ? TPAL.warn : TPAL.ink}
               strokeWidth={1.6}
             />
-            <DimLine x1={122} y1={TOP} x2={122} y2={q(TOP + len)} label={`${loaded(state.f)} mm`} offset={18} color={TPAL.blueprintDark} />
+            <DimLine x1={128} y1={TOP} x2={128} y2={q(TOP + len)} label={`${loaded(state.f)} mm`} offset={28} color={TPAL.blueprintDark} />
 
             {/* Testigo lateral "al soltar" */}
             <rect
-              x={208}
+              x={196}
               y={TOP}
               width={14}
               height={back}
@@ -410,15 +422,20 @@ function L16Body({
               strokeDasharray="4 3"
               strokeWidth={1.6}
             />
-            <text x={228} y={q(TOP + back + 3)} fontSize={10} fontWeight={700} fill={deformed ? TPAL.warn : TPAL.ok}>
-              {`al soltar: ${L0 + residual(state.f)} mm`}
-            </text>
+            <g pointerEvents="none">
+              <text x={218} y={q(TOP + back - 3)} fontSize={9.5} fontWeight={600} fill={deformed ? TPAL.warn : TPAL.ok}>
+                al soltar:
+              </text>
+              <text x={218} y={q(TOP + back + 9)} fontSize={10} fontWeight={700} fill={deformed ? TPAL.warn : TPAL.ok}>
+                {`${L0 + residual(state.f)} mm`}
+              </text>
+            </g>
 
             {/* Pesa arrastrable directamente */}
             <g
               role="button"
               tabIndex={0}
-              aria-label="Arrastrar pesa de ensayo"
+              aria-label={`carga: ${state.f} N`}
               data-notebook-interactive="true"
               style={{ cursor: "ns-resize" }}
               onPointerDown={(e) => {
@@ -437,6 +454,7 @@ function L16Body({
               onPointerUp={(e) => {
                 if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture?.(e.pointerId);
               }}
+              onKeyDown={onWeightKey}
             >
               <rect x={118} y={q(TOP + len - 4)} width={52} height={42} fill="transparent" />
               <IsoBlock
@@ -475,19 +493,63 @@ function L16Body({
               F (N)
             </text>
 
-            <TechRail
-              x0={138}
-              y={284}
-              width={236}
-              min={0}
-              max={10}
-              step={1}
-              value={state.f}
-              label="carga"
-              unit="N"
-              color={TPAL.accent}
-              onChange={(v) => setState((s) => (s.f === v ? s : { f: v, checked: false }))}
-            />
+            {/* Barra inferior de carga (− 1 N / lectura / + 1 N) */}
+            <g>
+              <g
+                role="button"
+                tabIndex={state.f > 0 ? 0 : -1}
+                aria-label="Quitar 1 N de carga"
+                aria-disabled={state.f <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.f > 0 ? "pointer" : "default", opacity: state.f > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.f > 0) changeF(state.f - 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.f > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeF(state.f - 1);
+                  }
+                }}
+              >
+                <rect x={114} y={268} width={70} height={28} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={149} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 1 N
+                </text>
+              </g>
+              <g pointerEvents="none">
+                <rect x={192} y={268} width={96} height={28} rx={7} fill={deformed ? TPAL.warnSoft : TPAL.okSoft} stroke={deformed ? TPAL.warn : TPAL.ok} strokeWidth={1.4} />
+                <text x={240} y={286} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink}>
+                  {`${state.f} N`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.f < 10 ? 0 : -1}
+                aria-label="Añadir 1 N de carga"
+                aria-disabled={state.f >= 10}
+                data-notebook-interactive="true"
+                style={{ cursor: state.f < 10 ? "pointer" : "default", opacity: state.f < 10 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.f < 10) changeF(state.f + 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.f < 10) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeF(state.f + 1);
+                  }
+                }}
+              >
+                <rect x={296} y={268} width={70} height={28} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={331} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 1 N
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

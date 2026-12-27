@@ -218,31 +218,31 @@ function EmailChallengeScene({
       <CadBackdrop id={id} title="Bandeja de salida · correo técnico" />
 
       {/* Ventana de correo */}
-      <rect x={24} y={34} width={432} height={212} rx={8} fill="#ffffff" stroke={solved ? TPAL.ok : TPAL.panelBorder} strokeWidth={solved ? 2 : 1.3} />
-      <path d="M24,42 a8,8 0 0 1 8,-8 h416 a8,8 0 0 1 8,8 v22 h-432 z" fill={solved ? TPAL.okSoft : TPAL.blueprintSoft} stroke={solved ? TPAL.ok : TPAL.panelBorder} strokeWidth={1} />
-      <text x={38} y={54} fontSize={11} fontWeight={700} fill={TPAL.ink}>
+      <rect x={24} y={38} width={432} height={208} rx={8} fill="#ffffff" stroke={solved ? TPAL.ok : TPAL.panelBorder} strokeWidth={solved ? 2 : 1.3} />
+      <path d="M24,46 a8,8 0 0 1 8,-8 h416 a8,8 0 0 1 8,8 v20 h-432 z" fill={solved ? TPAL.okSoft : TPAL.blueprintSoft} stroke={solved ? TPAL.ok : TPAL.panelBorder} strokeWidth={1} />
+      <text x={38} y={56} fontSize={11} fontWeight={700} fill={TPAL.ink}>
         Para: Marta · profesora de Tecnología
       </text>
-      <Badge x={412} y={49} text={`${readyCount}/3`} tone={readyCount === 3 ? "ok" : "blue"} w={56} />
+      <Badge x={412} y={51} text={`${readyCount}/3`} tone={readyCount === 3 ? "ok" : "blue"} w={56} />
 
       {PARTS.map((p, k) => {
-        const y = 74 + k * 46;
+        const y = 75 + k * 45;
         const val = state.pick[k];
         return (
           <g key={p.key}>
-            <rect x={34} y={y} width={412} height={38} rx={6} fill={TPAL.panel} stroke={TPAL.panelBorder} strokeWidth={0.9} />
+            <rect x={34} y={y} width={412} height={37} rx={6} fill={TPAL.panel} stroke={TPAL.panelBorder} strokeWidth={0.9} />
             <text x={44} y={y + 15} fontSize={9.5} fontWeight={700} fill={TPAL.muted}>
               {p.label.toUpperCase()}
             </text>
             <text x={44} y={y + 30} fontSize={12} fontWeight={k === 0 ? 700 : 500} fill={val === 0 && k < 2 ? TPAL.muted : TPAL.ink}>
               {p.options[val]}
             </text>
-            <Badge x={406} y={y + 19} text={rowStatus(val)} tone={rowTone(val)} w={62} />
+            <Badge x={406} y={y + 18.5} text={rowStatus(val)} tone={rowTone(val)} w={62} />
           </g>
         );
       })}
 
-      <text x={38} y={230} fontSize={11.5} fill={TPAL.muted}>
+      <text x={38} y={234} fontSize={11.5} fill={TPAL.muted}>
         Gracias. Un saludo, Leo
       </text>
 

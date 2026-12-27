@@ -1,6 +1,6 @@
 "use client";
 
-import type { PointerEvent } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 import { useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
@@ -13,7 +13,6 @@ import {
   DimLine,
   q,
   TecDefs,
-  TechRail,
   ToggleChip,
   TPAL,
   useTecId,
@@ -321,13 +320,36 @@ function L13Body({
     setState((s) => (s.deg === deg && s.depth === depth ? s : { deg, depth, checked: false }));
   };
 
+  const changeDeg = (next: number) => {
+    const clamped = Math.max(0, Math.min(90, Math.round(next / 15) * 15));
+    setState((s) => (s.deg === clamped ? s : { ...s, deg: clamped, checked: false }));
+  };
+  const changeDepth = (next: number) => {
+    const clamped = Math.max(0, Math.min(50, Math.round(next / 5) * 5));
+    setState((s) => (s.depth === clamped ? s : { ...s, depth: clamped, checked: false }));
+  };
+  const onDegKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 15 : -15;
+    changeDeg(state.deg + dir);
+  };
+  const onDepthKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 5 : -5;
+    changeDepth(state.depth + dir);
+  };
+
   return (
     <>
       <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Dibuja la caja</PageHeading>
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Una caja mide 60 × 40 mm de frente y 50 mm de fondo. Ajusta las aristas de fondo para dibujarla en perspectiva caballera.</p>
-          <p className="nb-caption">Arrastra el vértice trasero de la caja o ajusta ángulo y longitud en los rieles.</p>
+          <p className="nb-caption">Arrastra el vértice trasero de la caja o ajusta ángulo y longitud con − / +.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -336,7 +358,31 @@ function L13Body({
         <div>
           <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Caja interactiva en perspectiva caballera">
             <TecDefs id={svgId} />
-            <CadBackdrop id={svgId} title="Caballera · arrastra el vértice trasero" />
+            <CadBackdrop id={svgId} title="Caballera · arrastra vértice" />
+
+            {/* Pastilla de estado arriba a la derecha */}
+            <g pointerEvents="none">
+              <rect
+                x={238}
+                y={15}
+                width={224}
+                height={20}
+                rx={5}
+                fill={solved ? TPAL.okSoft : TPAL.blueprintSoft}
+                stroke={solved ? TPAL.ok : TPAL.blueprint}
+                strokeWidth={1.2}
+              />
+              <text
+                x={350}
+                y={28.5}
+                textAnchor="middle"
+                fontSize={9.5}
+                fontWeight={700}
+                fill={solved ? TPAL.ok : TPAL.blueprintDark}
+              >
+                {`Fondo 50 mm · Dibujo: ${state.depth} mm a ${state.deg}°`}
+              </text>
+            </g>
 
             {/* Ejes de referencia */}
             <line x1={fx} x2={fx + 100} y1={fy} y2={fy} stroke={TPAL.panelBorder} strokeDasharray="3 3" />
@@ -355,7 +401,7 @@ function L13Body({
               60 mm
             </text>
             <text x={O.x - 8} y={q(O.y - (FRONT_H * K) / 2 + 4)} textAnchor="end" fontSize={10.5} fontWeight={600} fill={TPAL.muted}>
-              40
+              40 mm
             </text>
 
             {/* Vértice trasero arrastrable directamente en 3D */}
@@ -386,34 +432,143 @@ function L13Body({
               <circle cx={hx} cy={hy} r={6} fill={solved ? TPAL.ok : TPAL.accent} stroke="#ffffff" strokeWidth={1.6} />
             </g>
 
-            <Badge x={456} y={48} text={`Fondo real: 50 mm · Dibujo: ${state.depth} mm a ${state.deg}°`} tone={solved ? "ok" : "blue"} anchor="end" />
+            {/* Mando izquierdo: ÁNGULO DEL FONDO */}
+            <g>
+              <rect x={20} y={258} width={206} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={123} y={270} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                ÁNGULO DEL FONDO
+              </text>
+              <g
+                role="button"
+                tabIndex={state.deg > 0 ? 0 : -1}
+                aria-label="Reducir ángulo del fondo 15 grados"
+                aria-disabled={state.deg <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.deg > 0 ? "pointer" : "default", opacity: state.deg > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.deg > 0) changeDeg(state.deg - 15);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.deg > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeDeg(state.deg - 15);
+                  }
+                }}
+              >
+                <rect x={30} y={274} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.accent} strokeWidth={1.2} />
+                <text x={57} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 15°
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`ángulo del fondo: ${state.deg}°`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onDegKey}
+              >
+                <rect x={90} y={274} width={66} height={22} rx={5} fill={TPAL.accentSoft} stroke={TPAL.accent} strokeWidth={1.3} />
+                <text x={123} y={288.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.deg}°`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.deg < 90 ? 0 : -1}
+                aria-label="Aumentar ángulo del fondo 15 grados"
+                aria-disabled={state.deg >= 90}
+                data-notebook-interactive="true"
+                style={{ cursor: state.deg < 90 ? "pointer" : "default", opacity: state.deg < 90 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.deg < 90) changeDeg(state.deg + 15);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.deg < 90) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeDeg(state.deg + 15);
+                  }
+                }}
+              >
+                <rect x={162} y={274} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.accent} strokeWidth={1.2} />
+                <text x={189} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 15°
+                </text>
+              </g>
+            </g>
 
-            <TechRail
-              x0={164}
-              y={256}
-              width={210}
-              min={0}
-              max={90}
-              step={15}
-              value={state.deg}
-              label="ángulo del fondo"
-              unit="°"
-              color={TPAL.accent}
-              onChange={(v) => setState((s) => (s.deg === v ? s : { ...s, deg: v, checked: false }))}
-            />
-            <TechRail
-              x0={164}
-              y={290}
-              width={210}
-              min={0}
-              max={50}
-              step={5}
-              value={state.depth}
-              label="fondo dibujado"
-              unit="mm"
-              color={TPAL.warn}
-              onChange={(v) => setState((s) => (s.depth === v ? s : { ...s, depth: v, checked: false }))}
-            />
+            {/* Mando derecho: FONDO DIBUJADO */}
+            <g>
+              <rect x={242} y={258} width={218} height={42} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={351} y={270} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                FONDO DIBUJADO
+              </text>
+              <g
+                role="button"
+                tabIndex={state.depth > 0 ? 0 : -1}
+                aria-label="Reducir fondo dibujado 5 mm"
+                aria-disabled={state.depth <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.depth > 0 ? "pointer" : "default", opacity: state.depth > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.depth > 0) changeDepth(state.depth - 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.depth > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeDepth(state.depth - 5);
+                  }
+                }}
+              >
+                <rect x={252} y={274} width={56} height={22} rx={5} fill="#f8fafc" stroke={TPAL.warn} strokeWidth={1.2} />
+                <text x={280} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.warn} pointerEvents="none">
+                  − 5
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`fondo dibujado: ${state.depth} mm`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onDepthKey}
+              >
+                <rect x={314} y={274} width={74} height={22} rx={5} fill={TPAL.warnSoft} stroke={TPAL.warn} strokeWidth={1.3} />
+                <text x={351} y={288.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.depth} mm`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.depth < 50 ? 0 : -1}
+                aria-label="Aumentar fondo dibujado 5 mm"
+                aria-disabled={state.depth >= 50}
+                data-notebook-interactive="true"
+                style={{ cursor: state.depth < 50 ? "pointer" : "default", opacity: state.depth < 50 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.depth < 50) changeDepth(state.depth + 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.depth < 50) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeDepth(state.depth + 5);
+                  }
+                }}
+              >
+                <rect x={394} y={274} width={56} height={22} rx={5} fill="#f8fafc" stroke={TPAL.warn} strokeWidth={1.2} />
+                <text x={422} y={288.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.warn} pointerEvents="none">
+                  + 5
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

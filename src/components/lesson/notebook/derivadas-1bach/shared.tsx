@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { CartesianPlane, DraggablePoint, Note, type Plot } from "../primitives";
 import { C, Curve, Line, Tag, type Fn } from "../kit";
 
@@ -140,7 +141,7 @@ export function QuotientHole({
   );
 }
 
-export function Feedback({ result }: { result: { ok: boolean; message: string } | null }) {
+export function Feedback({ result }: { result: { ok: boolean; message: ReactNode } | null }) {
   if (!result) return null;
   return (
     <div className="nb-feedback" role="status" data-correct={result.ok}>

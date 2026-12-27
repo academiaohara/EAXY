@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
 import { CheckButton, Notebook, Reveal, type NotebookPage } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { Badge, CadBackdrop, DimLine, ForceArrow, TPAL, TecDefs, TechRail, ToggleChip, q, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, DimLine, ForceArrow, TPAL, TecDefs, ToggleChip, q, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 10 Comunicación y difusión de ideas · 2. Dibujo asistido por ordenador (CAD) en 2D. */
 
@@ -41,7 +41,7 @@ export function checkPlate(cols: number, rows: number, step: number) {
 /** Escala del dibujo del reto: píxeles por milímetro y esquina de la placa. */
 const K = 2.4;
 const X0 = q(240 - (PLATE.w * K) / 2);
-const Y0 = 40;
+const Y0 = 46;
 
 function CoordinatesScene({ beat }: { beat: number }) {
   const id = useTecId();
@@ -76,7 +76,7 @@ function CoordinatesScene({ beat }: { beat: number }) {
           <ForceArrow x1={ox} y1={oy} x2={ox} y2={py - 28} label="Y" color={TPAL.ok} width={1.8} />
 
           <circle cx={ox} cy={oy} r={4.5} fill={TPAL.ink} />
-          <Badge x={64} y={272} text="(0, 0)" tone="neutral" w={56} />
+          <Badge x={50} y={253} text="(0, 0)" tone="neutral" w={56} />
 
           <circle cx={px + pw} cy={py} r={4.5} fill={TPAL.blueprintDark} />
           <Badge x={392} y={58} text="(120, 70)" tone="blue" w={70} />
@@ -94,8 +94,8 @@ function CoordinatesScene({ beat }: { beat: number }) {
           <line x1={hx - 14} x2={hx + 14} y1={hy} y2={hy} stroke={TPAL.ink} strokeWidth={0.9} strokeDasharray="4 2 1 2" />
           <line x1={hx} x2={hx} y1={hy - 14} y2={hy + 14} stroke={TPAL.ink} strokeWidth={0.9} strokeDasharray="4 2 1 2" />
 
-          <DimLine x1={ox} y1={oy} x2={hx} y2={oy} label="X = 20 mm" offset={-20} color={TPAL.warn} />
-          <DimLine x1={hx} y1={oy} x2={hx} y2={hy} label="Y = 15 mm" offset={-24} color={TPAL.ok} />
+          <DimLine x1={ox} y1={oy} x2={hx} y2={oy} label="X = 20 mm" offset={22} color={TPAL.warn} />
+          <DimLine x1={hx} y1={oy} x2={hx} y2={hy} label="Y = 15 mm" offset={36} color={TPAL.ok} />
           <Badge x={hx + 60} y={hy - 22} text="(20, 15) mm" tone="blue" w={82} />
         </g>
       )}
@@ -207,7 +207,7 @@ function LayersScene({ beat }: { beat: number }) {
               <line x1={359} x2={359} y1={134} y2={222} stroke={TPAL.warn} strokeWidth={1.2} strokeDasharray="6 3 1.5 3" />
             </g>
           )}
-          {layers.cotas && <DimLine x1={294} y1={214} x2={424} y2={214} label="60 mm" offset={-18} color={TPAL.ok} />}
+          {layers.cotas && <DimLine x1={294} y1={214} x2={424} y2={214} label="60 mm" offset={18} color={TPAL.ok} />}
 
           {/* Chips para encender/apagar cada capa */}
           <ToggleChip
@@ -269,6 +269,110 @@ function PlateChallengeScene({
     return { x, y, ok: edge >= MIN_EDGE, col: c, row: r };
   });
   const count = state.cols * state.rows;
+  const stepCard = (
+    x: number,
+    title: string,
+    value: number,
+    display: string,
+    ariaLabel: string,
+    min: number,
+    max: number,
+    step: number,
+    color: string,
+    apply: (next: number) => void,
+  ) => {
+    const cx = x + 70;
+    const onKey = (e: KeyboardEvent<SVGGElement>) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(Math.min(max, value + step));
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(Math.max(min, value - step));
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(min);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(max);
+      }
+    };
+    return (
+      <g key={title}>
+        <rect x={x} y={248} width={140} height={50} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.2} />
+        <text x={cx} y={263} textAnchor="middle" fontSize={9} fontWeight={700} fill={TPAL.muted}>
+          {title}
+        </text>
+        <g
+          role="button"
+          tabIndex={value > min ? 0 : -1}
+          aria-label={`Reducir ${title.toLowerCase()}`}
+          aria-disabled={value <= min}
+          data-notebook-interactive="true"
+          style={{ cursor: value > min ? "pointer" : "default", opacity: value > min ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (value > min) apply(value - step);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && value > min) {
+              e.preventDefault();
+              e.stopPropagation();
+              apply(value - step);
+            }
+          }}
+        >
+          <rect x={x + 8} y={270} width={26} height={20} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+          <text x={x + 21} y={284} textAnchor="middle" fontSize={12} fontWeight={700} fill={color} pointerEvents="none">
+            −
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={0}
+          aria-label={ariaLabel}
+          data-notebook-interactive="true"
+          style={{ cursor: "ew-resize" }}
+          onKeyDown={onKey}
+        >
+          <rect x={x + 38} y={270} width={64} height={20} rx={5} fill={`${color}18`} stroke={color} strokeWidth={1.1} />
+          <text x={cx} y={284} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+            {display}
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={value < max ? 0 : -1}
+          aria-label={`Aumentar ${title.toLowerCase()}`}
+          aria-disabled={value >= max}
+          data-notebook-interactive="true"
+          style={{ cursor: value < max ? "pointer" : "default", opacity: value < max ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (value < max) apply(value + step);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && value < max) {
+              e.preventDefault();
+              e.stopPropagation();
+              apply(value + step);
+            }
+          }}
+        >
+          <rect x={x + 106} y={270} width={26} height={20} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+          <text x={x + 119} y={284} textAnchor="middle" fontSize={12} fontWeight={700} fill={color} pointerEvents="none">
+            +
+          </text>
+        </g>
+      </g>
+    );
+  };
 
   return (
     <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: matriz de agujeros en una placa">
@@ -318,22 +422,26 @@ function PlateChallengeScene({
         );
       })}
 
-      {/* Cota dinámica del paso si hay al menos 2 columnas */}
-      {state.cols > 1 && holes.length >= 2 && (
-        <DimLine
-          x1={X0 + holes[0].x * K}
-          y1={Y0 + holes[0].y * K}
-          x2={X0 + holes[1].x * K}
-          y2={Y0 + holes[1].y * K}
-          label={`${state.step} mm`}
-          offset={-16}
-          color={TPAL.ok}
-        />
-      )}
+      {/* Cota dinámica del paso bajo la placa (sin solapar cabecera ni agujeros) */}
+      {state.cols > 1 && holes.length >= 2 && (() => {
+        const h0 = holes[(state.rows - 1) * state.cols];
+        const h1 = holes[(state.rows - 1) * state.cols + 1];
+        const x1 = q(X0 + h0.x * K);
+        const x2 = q(X0 + h1.x * K);
+        const hy = q(Y0 + h0.y * K);
+        const botY = q(Y0 + PLATE.h * K);
+        return (
+          <g>
+            <line x1={x1} y1={hy} x2={x1} y2={botY} stroke={TPAL.ok} strokeWidth={0.85} strokeDasharray="3 2" strokeOpacity={0.6} />
+            <line x1={x2} y1={hy} x2={x2} y2={botY} stroke={TPAL.ok} strokeWidth={0.85} strokeDasharray="3 2" strokeOpacity={0.6} />
+            <DimLine x1={x1} y1={botY} x2={x2} y2={botY} label={`${state.step} mm`} offset={16} color={TPAL.ok} />
+          </g>
+        );
+      })()}
 
-      <TechRail x0={130} y={240} width={250} min={1} max={6} step={1} value={state.cols} label="columnas" unit="" color={TPAL.blueprint} onChange={(cols) => cols !== state.cols && onSet({ cols })} />
-      <TechRail x0={130} y={268} width={250} min={1} max={4} step={1} value={state.rows} label="filas" unit="" color={TPAL.accent} onChange={(rows) => rows !== state.rows && onSet({ rows })} />
-      <TechRail x0={130} y={296} width={250} min={5} max={30} step={5} value={state.step} label="paso" unit="mm" color={TPAL.ok} onChange={(step) => step !== state.step && onSet({ step })} />
+      {stepCard(18, "COLUMNAS", state.cols, `${state.cols}`, `columnas: ${state.cols}`, 1, 6, 1, TPAL.blueprint, (cols) => cols !== state.cols && onSet({ cols }))}
+      {stepCard(170, "FILAS", state.rows, `${state.rows}`, `filas: ${state.rows}`, 1, 4, 1, TPAL.accent, (rows) => rows !== state.rows && onSet({ rows }))}
+      {stepCard(322, "PASO", state.step, `${state.step} mm`, `paso: ${state.step} mm`, 5, 30, 5, TPAL.ok, (step) => step !== state.step && onSet({ step }))}
     </svg>
   );
 }
@@ -422,7 +530,7 @@ export default function L67Cad2d() {
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La placa mide 120 × 70 mm y lleva una matriz centrada de 15 agujeros. Sepáralos todo lo posible, pero sin que el centro de ninguno quede a menos de 10 mm del borde.</p>
-                <p className="nb-caption">Mueve columnas, filas y paso. La zona discontinua marca los 10 mm de borde.</p>
+                <p className="nb-caption">Ajusta columnas, filas y paso con los botones − / +. La zona discontinua marca los 10 mm de borde.</p>
                 <div className="nb-controls" data-notebook-interactive>
                   <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>

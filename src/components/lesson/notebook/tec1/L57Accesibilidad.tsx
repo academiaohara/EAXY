@@ -1,6 +1,6 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { PageHeading } from "../primitives";
@@ -8,7 +8,7 @@ import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
-import { Badge, CadBackdrop, DimLine, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, DimLine, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 08 Tecnología sostenible · 6. Seguridad, salud y accesibilidad en el diseño. */
 
@@ -194,6 +194,18 @@ function L57Body({
   const chairX = x0 + u * (x1 - x0);
   const chairY = 200 - u * 56;
   const rampDeg = -(Math.atan2(56, x1 - x0) * 180) / Math.PI;
+  const changeLength = (next: number) => {
+    const snapped = Math.round(next * 2) / 2;
+    const clamped = Math.max(1, Math.min(8, snapped));
+    setState((s) => (s.length === clamped ? s : { length: clamped, checked: false }));
+  };
+  const onLengthKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 0.5 : -0.5;
+    changeLength(state.length + dir);
+  };
 
   return (
     <>
@@ -201,7 +213,7 @@ function L57Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">La entrada de un local tiene un escalón de 40 cm. Diseña la rampa más corta que lo salve con una pendiente del 8 % como máximo.</p>
-          <p className="nb-caption">Mueve la escala de longitud. El desnivel del dibujo está exagerado para que se vea.</p>
+          <p className="nb-caption">Ajusta la longitud de la rampa con − / + (o flechas). El desnivel del dibujo está exagerado para que se vea.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -236,19 +248,70 @@ function L57Body({
             </text>
             <DimLine x1={x0} y1={202} x2={x1} y2={202} offset={24} label={`${num(state.length)} m`} color={TPAL.blueprint} />
 
-            <TechRail
-              x0={148}
-              y={284}
-              width={236}
-              min={1}
-              max={8}
-              step={0.5}
-              value={state.length}
-              label="longitud"
-              unit="m"
-              color={TPAL.accent}
-              onChange={(length) => setState((s) => (s.length === length ? s : { length, checked: false }))}
-            />
+            {/* Barra inferior de longitud (− 0,5 m / l / + 0,5 m) */}
+            <g>
+              <g
+                role="button"
+                tabIndex={state.length > 1 ? 0 : -1}
+                aria-label="Acortar rampa 0,5 m"
+                aria-disabled={state.length <= 1}
+                data-notebook-interactive="true"
+                style={{ cursor: state.length > 1 ? "pointer" : "default", opacity: state.length > 1 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.length > 1) changeLength(state.length - 0.5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.length > 1) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeLength(state.length - 0.5);
+                  }
+                }}
+              >
+                <rect x={104} y={266} width={82} height={30} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={145} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 0,5 m
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`longitud: ${num(state.length)} m`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onLengthKey}
+              >
+                <rect x={194} y={266} width={92} height={30} rx={7} fill={okSlope ? TPAL.okSoft : TPAL.accentSoft} stroke={okSlope ? TPAL.ok : TPAL.accent} strokeWidth={1.4} />
+                <text x={240} y={285} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${num(state.length)} m`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.length < 8 ? 0 : -1}
+                aria-label="Alargar rampa 0,5 m"
+                aria-disabled={state.length >= 8}
+                data-notebook-interactive="true"
+                style={{ cursor: state.length < 8 ? "pointer" : "default", opacity: state.length < 8 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.length < 8) changeLength(state.length + 0.5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.length < 8) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeLength(state.length + 0.5);
+                  }
+                }}
+              >
+                <rect x={294} y={266} width={82} height={30} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={335} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 0,5 m
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

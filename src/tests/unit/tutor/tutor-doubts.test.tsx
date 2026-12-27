@@ -20,7 +20,7 @@ afterEach(() => {
 function isCaveatChar(ch: string): boolean {
   const cp = ch.codePointAt(0)!;
   if (cp >= 0x20 && cp <= 0x7e) return true;
-  return (" ​" + "¡¿ÁÉÍÓÚÜÑáéíóúüñ°·×÷ªº«»" + "ıˊ" + "…€−").includes(ch);
+  return (" ​" + "¡¿ÁÉÍÓÚÜÑÅØáéíóúüñ°·×÷ªº«»" + "ıˊ" + "…€−").includes(ch);
 }
 
 const allDoubts = EXERCISE_DOUBTS.flatMap((entry) => entry.sections.flatMap((section) => section.doubts));

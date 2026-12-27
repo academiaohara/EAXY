@@ -1,13 +1,13 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
-import { Badge, CadBackdrop, IsoBlock, TPAL, TecDefs, TechRail, q, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, IsoBlock, TPAL, TecDefs, q, useTecId } from "./dibujo-tec";
 import { SvgButton } from "./robot";
 
 /** Tecnología 1.º ESO · 09 Digitalización del entorno personal · 5. Cuentas, contraseñas y datos personales. */
@@ -203,13 +203,37 @@ function L63Body({
   const toggle = (k: number) => setState((s) => (s.on.filter(Boolean).length === 1 && s.on[k] ? s : { ...s, on: s.on.map((v, i) => (i === k ? !v : v)) as Flags, checked: false }));
   const strongEnough = sec >= YEAR;
 
+  const changeLen = (next: number) => {
+    const clamped = Math.max(MIN_LEN, Math.min(MAX_LEN, Math.round(next)));
+    setState((s) => (s.length === clamped ? s : { ...s, length: clamped, checked: false }));
+  };
+  const onLenKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeLen(state.length + 1);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeLen(state.length - 1);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeLen(MIN_LEN);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeLen(MAX_LEN);
+    }
+  };
+
   return (
     <>
       <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Una contraseña que aguante un año</PageHeading>
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Un ordenador prueba mil millones de contraseñas por segundo. Elige la longitud y los tipos de caracteres para que tarde al menos un año en probarlas todas.</p>
-          <p className="nb-caption">Pulsa los tipos de caracteres y mueve la escala de longitud. La barra del tiempo es logarítmica: cada marca es 1000 veces la anterior.</p>
+          <p className="nb-caption">Pulsa los tipos de caracteres y ajusta la longitud. La barra del tiempo es logarítmica: cada marca es 1000 veces la anterior.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -218,7 +242,7 @@ function L63Body({
         <div>
           <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: longitud y tipos de caracteres de una contraseña">
             <TecDefs id={id} />
-            <CadBackdrop id={id} title="ENTROPÍA · 10⁹ INTENTOS POR SEGUNDO" />
+            <CadBackdrop id={id} title="ENTROPÍA · MIL MILLONES DE INTENTOS/S" />
 
             {SETS.map((s, k) => (
               <SvgButton
@@ -280,20 +304,84 @@ function L63Body({
             ))}
             <line x1={q(lx(YEAR))} x2={q(lx(YEAR))} y1={148} y2={188} stroke={TPAL.ok} strokeWidth={2} strokeDasharray="4 3" />
 
-            <TechRail
-              x0={148}
-              y={254}
-              width={236}
-              min={MIN_LEN}
-              max={MAX_LEN}
-              step={1}
-              value={state.length}
-              label="longitud"
-              unit=""
-              color={TPAL.accent}
-              onChange={(length) => setState((s) => (s.length === length ? s : { ...s, length, checked: false }))}
-            />
-            <text x={240} y={294} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={TPAL.muted}>
+            {/* Barra de control de longitud */}
+            <g>
+              <rect x={76} y={224} width={328} height={34} rx={9} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.2} />
+              <g
+                role="button"
+                tabIndex={state.length > MIN_LEN ? 0 : -1}
+                aria-label="Restar 1 carácter"
+                aria-disabled={state.length <= MIN_LEN}
+                data-notebook-interactive="true"
+                style={{ cursor: state.length > MIN_LEN ? "pointer" : "default", opacity: state.length > MIN_LEN ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.length > MIN_LEN) changeLen(state.length - 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.length > MIN_LEN) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeLen(state.length - 1);
+                  }
+                }}
+              >
+                <rect x={82} y={228} width={72} height={26} rx={6} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.3} />
+                <text x={118} y={245} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 1
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`longitud: ${state.length}`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onLenKey}
+              >
+                <rect
+                  x={160}
+                  y={228}
+                  width={160}
+                  height={26}
+                  rx={6}
+                  fill={solved || strongEnough ? TPAL.okSoft : TPAL.accentSoft}
+                  stroke={solved || strongEnough ? TPAL.ok : TPAL.accent}
+                  strokeWidth={1.3}
+                />
+                <text x={240} y={245} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`longitud: ${state.length} caracteres`}
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={state.length < MAX_LEN ? 0 : -1}
+                aria-label="Sumar 1 carácter"
+                aria-disabled={state.length >= MAX_LEN}
+                data-notebook-interactive="true"
+                style={{ cursor: state.length < MAX_LEN ? "pointer" : "default", opacity: state.length < MAX_LEN ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.length < MAX_LEN) changeLen(state.length + 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.length < MAX_LEN) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeLen(state.length + 1);
+                  }
+                }}
+              >
+                <rect x={326} y={228} width={72} height={26} rx={6} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.3} />
+                <text x={362} y={245} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 1
+                </text>
+              </g>
+            </g>
+
+            <text x={240} y={284} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={TPAL.muted}>
               {`${num(alphabet(state.on))} elevado a ${state.length}`}
             </text>
           </svg>

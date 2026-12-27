@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { useState } from "react";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -8,7 +6,6 @@ import L17, { checkLavoisier, tilt } from "@/components/lesson/notebook/fq3/L17M
 import L18, { checkTemperature, reactionTime, speedFactor } from "@/components/lesson/notebook/fq3/L18Velocidad";
 import L19, { checkLevel, releasedEnergy } from "@/components/lesson/notebook/fq3/L19Energia";
 import L20, { burn, checkEmission } from "@/components/lesson/notebook/fq3/L20Industria";
-import { TEMA4_READY_SKETCH_SRCS, TEMA4_SKETCH_SRCS } from "@/components/lesson/notebook/fq3/tema4-sketches";
 import { MOL, ReactionBench, atomsOf, balanceStatus, equation, sideAtoms, validCounts, type Counts } from "@/components/lesson/notebook/interactivos/Reaccion";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
@@ -159,20 +156,6 @@ describe("Física y Química 3.º ESO · 04 La reacción química", () => {
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("los PNG disponibles del tema existen y todos los presentes en disco pesan menos de 150 KB", () => {
-    for (const src of TEMA4_READY_SKETCH_SRCS) {
-      const fullPath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      expect(fs.existsSync(fullPath)).toBe(true);
-    }
-    for (const src of TEMA4_SKETCH_SRCS) {
-      const fullPath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      if (!fs.existsSync(fullPath)) continue;
-      const size = fs.statSync(fullPath).size;
-      expect(size).toBeGreaterThan(0);
-      expect(size).toBeLessThan(150 * 1024);
     }
   });
 

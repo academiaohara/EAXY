@@ -1,34 +1,12 @@
 "use client";
 
 import { C } from "../kit";
-import { Sketch } from "../primitives";
-import { CRONOMETRO_SRC, CronometroSketch, TIERRA_SRC, TierraSketch } from "./tema1-sketches";
-import { BALANZA_PESAS_SRC, BalanzaPesasSketch } from "./tema3-sketches";
+import { FiguraTecnica } from "../figura-tecnica";
+import { ArbolFinca, Surtidor } from "./industria";
+import { CronometroSketch, TierraSketch } from "./tema1-sketches";
+import { BalanzaPesasSketch } from "./tema3-sketches";
 
-export { BALANZA_PESAS_SRC, BalanzaPesasSketch, CRONOMETRO_SRC, CronometroSketch, TIERRA_SRC, TierraSketch };
-
-export const ARBOL_FINCA_SRC = "/lesson/notebook/ecuaciones-2eso/arbol-finca.png";
-export const SURTIDOR_SRC = "/lesson/notebook/proporcionalidad-2eso/surtidor.png";
-export const LLAMA_FUEGO_SRC = "/lesson/notebook/reaccion-fq3/llama-fuego.png";
-export const FABRICA_CHIMENEA_SRC = "/lesson/notebook/reaccion-fq3/fabrica-chimenea.png";
-
-export const TEMA4_READY_SKETCH_SRCS = [
-  CRONOMETRO_SRC,
-  TIERRA_SRC,
-  BALANZA_PESAS_SRC,
-  ARBOL_FINCA_SRC,
-  SURTIDOR_SRC,
-] as const;
-
-export const TEMA4_SKETCH_SRCS = [
-  CRONOMETRO_SRC,
-  TIERRA_SRC,
-  BALANZA_PESAS_SRC,
-  ARBOL_FINCA_SRC,
-  SURTIDOR_SRC,
-  LLAMA_FUEGO_SRC,
-  FABRICA_CHIMENEA_SRC,
-] as const;
+export { BalanzaPesasSketch, CronometroSketch, TierraSketch };
 
 type SketchProps = {
   x: number;
@@ -38,30 +16,6 @@ type SketchProps = {
   opacity?: number;
   rotate?: number;
 };
-
-function ArbolFincaFallback({ x, y, h }: { x: number; y: number; h: number }) {
-  const s = h / 48;
-  return (
-    <g>
-      <rect x={x - 4 * s} y={y + 4 * s} width={8 * s} height={18 * s} rx={2} fill={`${C.secant}44`} stroke={C.ink} strokeWidth={1.5} />
-      <circle cx={x} cy={y - 8 * s} r={12 * s} fill={`${C.tangent}28`} stroke={C.ink} strokeWidth={1.5} />
-      <circle cx={x - 9 * s} cy={y - 1 * s} r={9 * s} fill={`${C.tangent}24`} stroke={C.ink} strokeWidth={1.5} />
-      <circle cx={x + 9 * s} cy={y - 1 * s} r={9 * s} fill={`${C.tangent}24`} stroke={C.ink} strokeWidth={1.5} />
-    </g>
-  );
-}
-
-function SurtidorFallback({ x, y, h }: { x: number; y: number; h: number }) {
-  const s = h / 46;
-  return (
-    <g>
-      <rect x={x - 11 * s} y={y - 18 * s} width={20 * s} height={34 * s} rx={4 * s} fill={`${C.curve}20`} stroke={C.ink} strokeWidth={1.5} />
-      <rect x={x - 7 * s} y={y - 13 * s} width={12 * s} height={8 * s} rx={1.5} fill="#fffef7" stroke={C.ink} strokeWidth={1.2} />
-      <path d={`M${x + 9 * s},${y - 8 * s} C${x + 17 * s},${y - 8 * s} ${x + 17 * s},${y + 12 * s} ${x + 9 * s},${y + 12 * s}`} fill="none" stroke={C.ink} strokeWidth={1.5} strokeLinecap="round" />
-      <line x1={x - 14 * s} y1={y + 16 * s} x2={x + 12 * s} y2={y + 16 * s} stroke={C.ink} strokeWidth={2} strokeLinecap="round" />
-    </g>
-  );
-}
 
 function LlamaFuegoFallback({ x, y, h }: { x: number; y: number; h: number }) {
   const s = h / 52;
@@ -104,17 +58,33 @@ function FabricaChimeneaFallback({ x, y, w }: { x: number; y: number; w: number 
 }
 
 export function ArbolFincaSketch({ x, y, w = 44, h = 52, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={ARBOL_FINCA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<ArbolFincaFallback x={x} y={y} h={h} />} />;
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <ArbolFinca x={x} y={y} w={w} h={h} />
+    </FiguraTecnica>
+  );
 }
 
 export function SurtidorSketch({ x, y, w = 36, h = 46, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={SURTIDOR_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<SurtidorFallback x={x} y={y} h={h} />} />;
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <Surtidor x={x} y={y} w={w} h={h} />
+    </FiguraTecnica>
+  );
 }
 
-export function LlamaFuegoSketch({ x, y, w = 44, h = 52, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={LLAMA_FUEGO_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<LlamaFuegoFallback x={x} y={y} h={h} />} />;
+export function LlamaFuegoSketch({ x, y, h = 52, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <LlamaFuegoFallback x={x} y={y} h={h} />
+    </FiguraTecnica>
+  );
 }
 
-export function FabricaChimeneaSketch({ x, y, w = 104, h = 104, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={FABRICA_CHIMENEA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<FabricaChimeneaFallback x={x} y={y} w={w} />} />;
+export function FabricaChimeneaSketch({ x, y, w = 104, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <FabricaChimeneaFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }

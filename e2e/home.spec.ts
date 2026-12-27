@@ -35,10 +35,6 @@ test("la cabecera de inicio enlaza a las secciones de la app", async ({
     "href",
     "/aprender/explorar",
   );
-  await expect(page.getByTestId("app-nav-repasar")).toHaveAttribute(
-    "href",
-    "/repasar",
-  );
   await expect(page.getByTestId("app-nav-progreso")).toHaveAttribute(
     "href",
     "/perfil",

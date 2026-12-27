@@ -1,0 +1,106 @@
+import type { InteractiveLesson } from "@/lib/lesson/types";
+import { DT1_SUBTITLES } from "@/data/lessons/shared";
+import { bench, benchTask, slide } from "@/data/lessons/tec1-helpers";
+
+export const puntosNotablesTrianguloDt1Lesson: InteractiveLesson = {
+  slug: "puntos-notables-triangulo-dt1",
+  title: "7. Rectas y puntos notables del triángulo",
+  subtitle: DT1_SUBTITLES[4],
+  stage: { theme: "board" },
+  steps: [
+    slide("def", "Cuatro puntos, cuatro rectas", [], bench("puntos-notables", [
+      { title: "Medianas y baricentro", text: "Las **medianas** unen cada vértice con el punto medio del lado opuesto. Se cortan en el **baricentro G**, el centro de gravedad, que las divide en razón **2 : 1** desde el vértice.", fact: "G: centro de gravedad" },
+      { title: "Bisectrices e incentro", text: "Las **bisectrices** dividen cada ángulo en dos iguales. Cada una se traza con el compás: un arco que corta a los dos lados, dos arcos iguales desde esos cortes y la regla por el vértice. Se cortan en el **incentro I**, el centro de la circunferencia **inscrita**: se traza clavando el compás en $I$ y abriéndolo hasta tocar un lado.", fact: "I: equidista de los lados" },
+      { title: "Mediatrices y circuncentro", text: "Las **mediatrices** son las perpendiculares por el punto medio de cada lado. Cada una sale con dos arcos iguales desde los extremos del lado y la regla por sus cortes. Se cortan en el **circuncentro O**, el centro de la circunferencia **circunscrita**: se traza clavando el compás en $O$ y abriéndolo hasta un vértice.", fact: "O: equidista de los vértices" },
+      { title: "Alturas y ortocentro", text: "Las **alturas** son las perpendiculares desde cada vértice al lado opuesto y se trazan con **escuadra y cartabón**: el cartabón se apoya en el lado y la escuadra desliza sobre él hasta que su filo pasa por el vértice. Se cortan en el **ortocentro H**.", fact: "H: corte de las alturas" },
+      { title: "La recta de Euler", text: "**G, O y H están alineados**: es la **recta de Euler**, con $H = 3G - 2O$. En un triángulo **rectángulo**, O es el punto medio de la hipotenusa y H el vértice del ángulo recto; en un **obtusángulo**, O y H quedan fuera. En el **equilátero** los cuatro coinciden.", fact: "G, O, H alineados" },
+    ]), "stack"),
+
+    benchTask("mediatrices-construye", "Mediatrices y circuncentro", "circuncentro-practica", [
+      { title: "Clava la punta en A", text: "Para la mediatriz de $AB$, toca el vértice $A$ y clava la punta seca del compás." },
+      { title: "Abre más de la mitad de AB", text: "Arrastra la mina hasta una abertura **mayor que la mitad** de $AB$ y suéltala para fijarla.", fact: "Radio > AB / 2" },
+      { title: "Arco desde A", text: "Traza un arco **por encima y por debajo** de $AB$." },
+      { title: "Clava la punta en B", text: "Toca $B$ sin cambiar la abertura." },
+      { title: "Arco desde B", text: "Traza el arco que corta al anterior en **dos puntos**." },
+      { title: "Traza la mediatriz de AB", text: "Toca los dos puntos donde se cortan los arcos: la regla traza la **mediatriz**. Después se borran los arcos y queda solo la recta.", fact: "Una mediatriz" },
+      { title: "Clava la punta en A", text: "Ahora la mediatriz de $AC$: toca $A$." },
+      { title: "Abre más de la mitad de AC", text: "Fija una abertura **mayor que la mitad** de $AC$.", fact: "Radio > AC / 2" },
+      { title: "Arco desde A", text: "Traza el arco a ambos lados de $AC$." },
+      { title: "Clava la punta en C", text: "Toca $C$ con la misma abertura." },
+      { title: "Arco desde C", text: "Traza el arco que corta al anterior en dos puntos." },
+      { title: "Traza la mediatriz de AC", text: "Toca los dos cortes: la regla traza la segunda mediatriz y se borran los arcos.", fact: "Segunda mediatriz" },
+      { title: "Marca el circuncentro", text: "Toca el punto donde se cortan las dos mediatrices: es el circuncentro $O$.", fact: "O: corte de las mediatrices" },
+      { title: "Toma el radio", text: "Toca $O$ y el vértice $A$ para tomar con el compás la medida $OA$.", fact: "Abertura = OA" },
+      { title: "Clava la punta en O", text: "Toca $O$ para clavar la punta seca." },
+      { title: "Circunferencia circunscrita", text: "Traza la circunferencia completa: pasa por los tres vértices.", fact: "Pasa por A, B y C" },
+    ], {
+      question: "Halla el circuncentro del triángulo ABC con las mediatrices de dos de sus lados.",
+      hint: "Traza la mediatriz de AB y la de AC con el compás y la regla: el punto donde se cortan es el circuncentro.",
+      explanation: "Los puntos de la mediatriz de AB equidistan de A y B, y los de la de AC, de A y C. Su corte equidista de los tres vértices: es el centro de la circunferencia circunscrita.",
+    }),
+
+    benchTask("bisectrices-construye", "Bisectrices e incentro", "incentro-practica", [
+      { title: "Clava la punta en A", text: "Para la bisectriz del ángulo $A$, toca el vértice $A$ y clava la punta seca." },
+      { title: "Abre el compás", text: "Elige una abertura que corte a los **dos lados** del ángulo y fíjala.", fact: "Radio cualquiera" },
+      { title: "Arco entre los dos lados", text: "Traza un arco que corte a los dos lados: quedan dos puntos $P$ y $Q$, uno en cada lado." },
+      { title: "Clava la punta en P", text: "Toca el punto $P$ donde el arco corta a un lado." },
+      { title: "Abre más de la mitad de PQ", text: "Fija una abertura **mayor que la mitad** de $PQ$.", fact: "Radio > PQ / 2" },
+      { title: "Arco desde P", text: "Traza un arco hacia el interior del ángulo." },
+      { title: "Clava la punta en Q", text: "Toca $Q$ con la misma abertura." },
+      { title: "Arco desde Q", text: "Traza el arco que corta al anterior: ese corte está en la bisectriz." },
+      { title: "Traza la bisectriz de A", text: "Toca el vértice $A$ y el corte de los arcos: la regla traza la **bisectriz**. Se borran los arcos y queda solo la recta.", fact: "Bisectriz de A" },
+      { title: "Clava la punta en B", text: "Ahora la bisectriz del ángulo $B$: toca el vértice $B$." },
+      { title: "Abre el compás", text: "Elige una abertura que corte a los dos lados del ángulo $B$.", fact: "Radio cualquiera" },
+      { title: "Arco entre los dos lados", text: "Traza el arco que corta a los dos lados: $P$ y $Q$." },
+      { title: "Clava la punta en P", text: "Toca el punto $P$." },
+      { title: "Abre más de la mitad de PQ", text: "Fija una abertura mayor que la mitad de $PQ$.", fact: "Radio > PQ / 2" },
+      { title: "Arco desde P", text: "Traza un arco hacia el interior." },
+      { title: "Clava la punta en Q", text: "Toca $Q$ con la misma abertura." },
+      { title: "Arco desde Q", text: "Traza el arco que corta al anterior." },
+      { title: "Traza la bisectriz de B", text: "Toca $B$ y el corte de los arcos: la regla traza la segunda bisectriz.", fact: "Bisectriz de B" },
+      { title: "Marca el incentro", text: "Toca el punto donde se cortan las dos bisectrices: es el incentro $I$.", fact: "I: corte de las bisectrices" },
+      { title: "Perpendicular desde I", text: "Con la **escuadra y el cartabón**: apoya el cartabón en $AB$ y desliza la escuadra hasta que su filo pase por $I$. El pie de la perpendicular es el punto de tangencia $T$.", fact: "T: pie sobre AB" },
+      { title: "Toma el radio", text: "Toca $I$ y $T$ para tomar con el compás la medida $IT$, el radio de la circunferencia inscrita.", fact: "Abertura = IT" },
+      { title: "Clava la punta en I", text: "Toca $I$ para clavar la punta seca." },
+      { title: "Circunferencia inscrita", text: "Traza la circunferencia completa: toca a los tres lados.", fact: "Toca a los tres lados" },
+    ], {
+      question: "Halla el incentro del triángulo ABC con las bisectrices de dos de sus ángulos.",
+      hint: "Para cada ángulo: un arco que corte los dos lados y, desde esos cortes, dos arcos iguales que se cortan en la bisectriz.",
+      explanation: "Los puntos de la bisectriz equidistan de los dos lados del ángulo. El corte de dos bisectrices equidista de los tres lados: es el centro de la circunferencia inscrita.",
+    }),
+
+    benchTask("medianas-construye", "Medianas y baricentro", "baricentro-practica", [
+      { title: "Clava la punta en B", text: "Para la mediana desde $A$ hace falta el punto medio de $BC$. Toca $B$ y clava la punta seca." },
+      { title: "Abre más de la mitad de BC", text: "Fija una abertura **mayor que la mitad** de $BC$.", fact: "Radio > BC / 2" },
+      { title: "Arco desde B", text: "Traza un arco a ambos lados de $BC$." },
+      { title: "Clava la punta en C", text: "Toca $C$ con la misma abertura." },
+      { title: "Arco desde C", text: "Traza el arco que corta al anterior en dos puntos." },
+      { title: "Traza la mediatriz de BC", text: "Toca los dos cortes: la regla traza la mediatriz, que pasa por el punto medio.", fact: "Mediatriz auxiliar" },
+      { title: "Marca el punto medio M", text: "Toca el punto donde la mediatriz corta a $BC$: es el punto medio $M$. Se borran los arcos y la mediatriz.", fact: "M: punto medio de BC" },
+      { title: "Traza la mediana desde A", text: "Toca el vértice $A$ y el punto $M$: la regla traza la **mediana**.", fact: "Mediana de A" },
+      { title: "Clava la punta en A", text: "Ahora el punto medio de $AC$: toca $A$." },
+      { title: "Abre más de la mitad de AC", text: "Fija una abertura mayor que la mitad de $AC$.", fact: "Radio > AC / 2" },
+      { title: "Arco desde A", text: "Traza el arco a ambos lados de $AC$." },
+      { title: "Clava la punta en C", text: "Toca $C$ con la misma abertura." },
+      { title: "Arco desde C", text: "Traza el arco que corta al anterior." },
+      { title: "Traza la mediatriz de AC", text: "Toca los dos cortes: la regla traza la mediatriz de $AC$.", fact: "Mediatriz auxiliar" },
+      { title: "Marca el punto medio N", text: "Toca el punto donde corta a $AC$: es el punto medio $N$.", fact: "N: punto medio de AC" },
+      { title: "Traza la mediana desde B", text: "Toca el vértice $B$ y el punto $N$: la regla traza la segunda mediana.", fact: "Mediana de B" },
+      { title: "Marca el baricentro", text: "Toca el punto donde se cortan las dos medianas: es el baricentro $G$, el centro de gravedad.", fact: "G: corte de las medianas" },
+    ], {
+      question: "Halla el baricentro del triángulo ABC con dos de sus medianas.",
+      hint: "Para cada mediana hallas el punto medio de un lado con la mediatriz y lo unes con el vértice opuesto.",
+      explanation: "Cada mediana une un vértice con el punto medio del lado opuesto. Se cortan en el baricentro G, que divide a cada una en razón 2 : 1.",
+    }),
+
+    benchTask("alturas-construye", "Alturas y ortocentro", "ortocentro-practica", [
+      { title: "Altura desde C", text: "Apoya el **cartabón** en el lado $AB$ y desliza la **escuadra** sobre él hasta que su filo pase por el vértice $C$: arrastra la escuadra y suéltala cuando el filo toque $C$. El lápiz traza la altura.", fact: "Altura de C" },
+      { title: "Altura desde B", text: "Ahora el cartabón sobre el lado $AC$ y la escuadra deslizando hasta que su filo pase por $B$.", fact: "Altura de B" },
+      { title: "Marca el ortocentro", text: "Toca el punto donde se cortan las dos alturas: es el ortocentro $H$.", fact: "H: corte de las alturas" },
+    ], {
+      question: "Halla el ortocentro del triángulo ABC con dos de sus alturas, trazadas con escuadra y cartabón.",
+      hint: "El cartabón va sobre el lado y la escuadra desliza hasta que su filo pasa por el vértice opuesto.",
+      explanation: "Cada altura es perpendicular a un lado y pasa por el vértice opuesto. Se cortan en el ortocentro H.",
+    }),
+  ],
+};

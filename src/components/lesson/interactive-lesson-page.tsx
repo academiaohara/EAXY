@@ -4,10 +4,7 @@ import { InteractiveLessonEntryGate } from "@/components/lesson/InteractiveLesso
 import { getAuthenticatedUserIdOrNull } from "@/lib/classrooms/authorization";
 import { interactiveLessons } from "@/data/lessons";
 import { resolveInteractiveLessonSlug } from "@/data/lessons/interactive-lesson-slug-redirects";
-import { interactiveLessonHref, topicHref } from "@/lib/navigation/learning-trail";
-import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
-import { NotebookCourseProvider } from "@/components/lesson/notebook/course";
-import { NotebookTopicView } from "@/components/lesson/notebook/NotebookTopicView";
+import { interactiveLessonHref } from "@/lib/navigation/learning-trail";
 
 type InteractiveLessonPageBodyProps = {
   lessonSlug: string;
@@ -32,10 +29,7 @@ export async function InteractiveLessonPageBody({
   }
 
   const lesson = interactiveLessons[resolvedSlug as keyof typeof interactiveLessons];
-  // Lecciones en formato libreta (migradas o escritas ya en libreta, sin versión antigua).
-  const notebookTopic = notebookTopicForLesson(resolvedSlug);
-
-  if (!lesson && !notebookTopic) {
+  if (!lesson) {
     notFound();
   }
 
@@ -45,25 +39,6 @@ export async function InteractiveLessonPageBody({
       : getInteractiveLessonContext(resolvedSlug);
 
   if (courseSlug && moduleSlug && !context) {
-    notFound();
-  }
-
-  if (notebookTopic && context) {
-    return (
-      <NotebookCourseProvider
-        value={{
-          backHref: topicHref(context.course.slug, context.module.slug),
-          backLabel: context.module.title,
-          kicker: context.course.title,
-          curriculumLessonId: context.lesson.id,
-        }}
-      >
-        <NotebookTopicView topic={notebookTopic} />
-      </NotebookCourseProvider>
-    );
-  }
-
-  if (!lesson) {
     notFound();
   }
 

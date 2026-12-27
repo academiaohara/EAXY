@@ -72,7 +72,7 @@ leer **cada problema** de los apuntes (clase y propuestos), los parciales resuel
   - **Test**: preguntas originales de 4 opciones en `src/content/university/tests/maquinas-electricas.ts`
     (98 en total, 15–22 por tema), cada una con explicación y enlace a la lección. Rutas
     `/universidad/<asignatura>/<tema>/test` (una a una, corrección inmediata, repetir las falladas) y
-    `/universidad/<asignatura>/simulacro` (20 al azar, +0,5 acierto, −0,17 fallo, en blanco 0; nota sobre 10).
+    `/universidad/<asignatura>/simulacro` (20 al azar; al corregir, aciertos, fallos y en blanco, sin nota).
     Componentes en `src/components/university/test-quiz.tsx`; test `src/tests/unit/lesson/university-test.test.tsx`.
 - Las coordenadas que salen de funciones trigonométricas se redondean con `q()` (`uni-me/dibujo.tsx`):
   si no, el servidor y el navegador difieren en el último decimal y falla la hidratación.

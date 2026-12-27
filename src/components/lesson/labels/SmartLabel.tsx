@@ -85,14 +85,6 @@ export function SmartLabel({
   const anchor = vec(at);
 
   const input = useRef<LabelInput>({ name: "", at: anchor });
-  input.current = {
-    name: name ?? (textOf(children) || "rótulo"),
-    at: anchor,
-    along: along?.map(vec),
-    gap,
-    priority,
-    leader,
-  };
 
   useLayoutEffect(() => {
     const svg = outer.current?.ownerSVGElement;
@@ -116,6 +108,14 @@ export function SmartLabel({
 
   // Cualquier cambio de props (ancla, texto, prioridad…) pide recolocar.
   useLayoutEffect(() => {
+    input.current = {
+      name: name ?? (textOf(children) || "rótulo"),
+      at: anchor,
+      along: along?.map(vec),
+      gap,
+      priority,
+      leader,
+    };
     engine.current?.schedule();
   });
 

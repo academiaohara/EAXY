@@ -1,13 +1,13 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
 import { plainRelation } from "../format";
-import { Badge, CadBackdrop, DimLine, ForceArrow, IsoBlock, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, DimLine, ForceArrow, IsoBlock, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { PulleyWheel } from "./mecanismos";
 
 /** Tecnología 1.º ESO · 05 Mecanismos básicos · 3. Poleas y polipastos. */
@@ -242,12 +242,24 @@ function L33Body({
   const f = pull(state.n);
   const canLift = f <= MAX_F;
   const liftOffset = testLift && canLift ? (1 - Math.cos(t * 2.1)) * 16 : 0;
+  const strainX = testLift && !canLift ? Math.sin(t * 28) * 1.6 : 0;
   const lowY = 176 - liftOffset;
   const xs = Array.from({ length: state.n }, (_, k) =>
     state.n === 1 ? BX + BLOCK_W / 2 : BX + 18 + (k * (BLOCK_W - 36)) / (state.n - 1),
   );
-  const ropeBarH = Math.min(130, rope(state.n) * 9.5);
+  const ropeBarH = Math.min(108, (rope(state.n) / 12) * 108);
   const gaugeRatio = Math.min(1, f / 200);
+  const changeN = (next: number) => {
+    const clamped = Math.max(1, Math.min(6, next));
+    setState((s) => (s.n === clamped ? s : { n: clamped, checked: false }));
+  };
+  const onTramosKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1;
+    changeN(state.n + dir);
+  };
 
   return (
     <>
@@ -255,7 +267,7 @@ function L33Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Hay que subir 2 m un motor de 200 kg. Puedes tirar como mucho con 50 kg y quieres recoger la menor cuerda posible. Elige de cuántos tramos cuelga el motor.</p>
-          <p className="nb-caption">Arrastra el punto de la escala.</p>
+          <p className="nb-caption">Añade o quita tramos de cuerda y pulsa «Probar izado» para comprobar si puedes subir el motor.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -292,7 +304,7 @@ function L33Body({
 
             {/* Tramos de cuerda */}
             {xs.map((x) => (
-              <line key={x} x1={q(x)} x2={q(x)} y1={TOP + 18} y2={q(lowY - 12)} stroke={solved ? TPAL.ok : TPAL.ink} strokeWidth={2} />
+              <line key={x} x1={q(x)} x2={q(x + strainX)} y1={TOP + 18} y2={q(lowY - 12)} stroke={solved ? TPAL.ok : testLift && !canLift ? TPAL.warn : TPAL.ink} strokeWidth={2} />
             ))}
 
             {/* Cuadernal superior */}
@@ -301,41 +313,43 @@ function L33Body({
               <PulleyWheel key={idx} cx={x} cy={TOP + 11} r={8.5} angle={liftOffset * 0.25} color={TPAL.blueprint} />
             ))}
 
-            {/* Cuadernal inferior */}
-            <rect x={BX} y={q(lowY - 22)} width={BLOCK_W} height={22} rx={6} fill={`url(#${id}-steel)`} stroke={solved ? TPAL.ok : TPAL.accent} strokeWidth={1.4} />
-            {xs.map((x, idx) => (
-              <PulleyWheel key={idx} cx={x} cy={q(lowY - 11)} r={8.5} angle={-liftOffset * 0.2} color={solved ? TPAL.ok : TPAL.accent} />
-            ))}
+            {/* Cuadernal inferior y motor con temblor de sobrecarga si no puede subir */}
+            <g transform={strainX ? `translate(${q(strainX)} 0)` : undefined}>
+              <rect x={BX} y={q(lowY - 22)} width={BLOCK_W} height={22} rx={6} fill={`url(#${id}-steel)`} stroke={solved ? TPAL.ok : testLift && !canLift ? TPAL.warn : TPAL.accent} strokeWidth={1.4} />
+              {xs.map((x, idx) => (
+                <PulleyWheel key={idx} cx={x} cy={q(lowY - 11)} r={8.5} angle={-liftOffset * 0.2} color={solved ? TPAL.ok : testLift && !canLift ? TPAL.warn : TPAL.accent} />
+              ))}
 
-            {/* Gancho y motor 2.5D de 200 kg */}
-            <line x1={BX + BLOCK_W / 2} y1={q(lowY)} x2={BX + BLOCK_W / 2} y2={q(lowY + 12)} stroke={TPAL.steelStroke} strokeWidth={3.2} />
-            <IsoBlock
-              x={BX + BLOCK_W / 2 - 38}
-              y={q(lowY + 12)}
-              w={76}
-              h={44}
-              dx={7}
-              dy={-5}
-              frontFill={`url(#${id}-steel)`}
-              topFill={TPAL.steelLight}
-              sideFill={TPAL.steelDark}
-              stroke={solved ? TPAL.ok : TPAL.steelStroke}
-            />
-            {[0, 1, 2, 3].map((k) => (
-              <line
-                key={k}
-                x1={BX + BLOCK_W / 2 - 28}
-                x2={BX + BLOCK_W / 2 + 28}
-                y1={q(lowY + 20 + k * 5)}
-                y2={q(lowY + 20 + k * 5)}
-                stroke={TPAL.steelStroke}
-                strokeWidth={1}
-                strokeOpacity={0.4}
+              {/* Gancho y motor 2.5D de 200 kg */}
+              <line x1={BX + BLOCK_W / 2} y1={q(lowY)} x2={BX + BLOCK_W / 2} y2={q(lowY + 12)} stroke={TPAL.steelStroke} strokeWidth={3.2} />
+              <IsoBlock
+                x={BX + BLOCK_W / 2 - 38}
+                y={q(lowY + 12)}
+                w={76}
+                h={44}
+                dx={7}
+                dy={-5}
+                frontFill={`url(#${id}-steel)`}
+                topFill={TPAL.steelLight}
+                sideFill={TPAL.steelDark}
+                stroke={solved ? TPAL.ok : testLift && !canLift ? TPAL.warn : TPAL.steelStroke}
               />
-            ))}
-            <text x={BX + BLOCK_W / 2} y={q(lowY + 48)} textAnchor="middle" fontSize={12} fontWeight={700} fill={TPAL.ink}>
-              200 kg
-            </text>
+              {[0, 1, 2, 3].map((k) => (
+                <line
+                  key={k}
+                  x1={BX + BLOCK_W / 2 - 28}
+                  x2={BX + BLOCK_W / 2 + 28}
+                  y1={q(lowY + 20 + k * 5)}
+                  y2={q(lowY + 20 + k * 5)}
+                  stroke={TPAL.steelStroke}
+                  strokeWidth={1}
+                  strokeOpacity={0.4}
+                />
+              ))}
+              <text x={BX + BLOCK_W / 2} y={q(lowY + 48)} textAnchor="middle" fontSize={12} fontWeight={700} fill={TPAL.ink}>
+                200 kg
+              </text>
+            </g>
 
             {/* Cuerda hacia dinamómetro de la derecha */}
             <line x1={BX + BLOCK_W} x2={342} y1={TOP + 11} y2={TOP + 11} stroke={canLift ? TPAL.ok : TPAL.warn} strokeWidth={2} />
@@ -369,19 +383,83 @@ function L33Body({
             </text>
             <Badge x={408} y={214} text={`F ${plainRelation(f, 1)} kg`} tone={canLift ? "ok" : "warn"} w={86} />
 
-            <TechRail
-              x0={160}
-              y={286}
-              width={220}
-              min={1}
-              max={6}
-              step={1}
-              value={state.n}
-              label="tramos"
-              unit=""
-              color={TPAL.accent}
-              onChange={(v) => setState((s) => (s.n === v ? s : { n: v, checked: false }))}
-            />
+            {/* Resultado físico visible al probar el izado */}
+            {testLift && (
+              <Badge
+                x={226}
+                y={248}
+                text={canLift ? "✓ Sube el motor" : "✗ Demasiado peso (> 50 kg)"}
+                tone={canLift ? "ok" : "warn"}
+                w={canLift ? 128 : 186}
+              />
+            )}
+
+            {/* Barra de aparejo: quitar / añadir tramos de cuerda directamente */}
+            <g>
+              <g
+                role="button"
+                tabIndex={state.n > 1 ? 0 : -1}
+                aria-label="Quitar un tramo de cuerda"
+                aria-disabled={state.n <= 1}
+                data-notebook-interactive="true"
+                style={{ cursor: state.n > 1 ? "pointer" : "default", opacity: state.n > 1 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.n > 1) changeN(state.n - 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.n > 1) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeN(state.n - 1);
+                  }
+                }}
+              >
+                <rect x={122} y={268} width={72} height={28} rx={7} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.4} />
+                <text x={158} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprint} pointerEvents="none">
+                  − Tramo
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`tramos: ${state.n}`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onTramosKey}
+              >
+                <rect x={202} y={268} width={76} height={28} rx={7} fill={canLift ? TPAL.okSoft : TPAL.blueprintSoft} stroke={canLift ? TPAL.ok : TPAL.blueprint} strokeWidth={1.4} />
+                <text x={240} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.n} ${state.n === 1 ? "tramo" : "tramos"}`}
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={state.n < 6 ? 0 : -1}
+                aria-label="Añadir un tramo de cuerda"
+                aria-disabled={state.n >= 6}
+                data-notebook-interactive="true"
+                style={{ cursor: state.n < 6 ? "pointer" : "default", opacity: state.n < 6 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.n < 6) changeN(state.n + 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.n < 6) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeN(state.n + 1);
+                  }
+                }}
+              >
+                <rect x={286} y={268} width={72} height={28} rx={7} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.4} />
+                <text x={322} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprint} pointerEvents="none">
+                  + Tramo
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

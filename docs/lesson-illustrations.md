@@ -1,6 +1,20 @@
-# Ilustraciones de lecciones (PNG)
+# Ilustraciones de lecciones
 
-Guía para generar y colocar imágenes de escenarios interactivos (1.º ESO, estilo libro de texto).
+## Ilustraciones nuevas
+
+Crear en **SVG técnico** las figuras de teoría, animaciones, escenarios y prácticas de cualquier asignatura. La referencia de acabado es [Máquinas Eléctricas](../src/components/lesson/notebook/uni-me/L01FlujoFiguras.tsx). Usar líneas regulares y de grosor coherente, formas legibles y una paleta estable. Se pueden usar capas, sombreados discretos o secciones cuando ayuden a explicar cómo está montado un objeto.
+
+- Dibujar como componentes SVG las piezas que se muevan, cambien con el ejercicio o se reutilicen en varias hojas. Usar SVG con `viewBox` para figuras estáticas.
+- Dejar libres los puntos de agarre, las escalas y las zonas de lectura. Mantener el encuadre y los códigos de color entre teoría y práctica.
+- Excluir el acabado *sketch*, el rayado a lápiz y la textura de papel de la ilustración. Conservar la escritura de la libreta en fórmulas y anotaciones. [Guía de la libreta](cuaderno-libreta.md).
+
+### Física y Química
+
+Aplicar líneas limpias y rellenos planos a aparatos, muestras y fenómenos. Usar transparencias para mostrar interiores, por ejemplo el líquido de una probeta. Dibujar por separado componentes móviles, marcas de medida y valores calculados. Mantener proporciones, orientación y código de color al pasar de teoría a práctica. Tomar como referencia las [escenas de 2.º ESO](../src/components/lesson/notebook/fq2/) y la [paleta de la libreta](../src/components/lesson/notebook/kit.tsx).
+
+## Recursos PNG heredados
+
+Las siguientes pautas y tablas documentan el flujo anterior de escenarios interactivos de 1.º de ESO. Sirven para localizar y mantener recursos existentes. Si se retoma un encargo pendiente, se aplica la pauta de SVG técnico.
 
 ## Estilo visual (obligatorio)
 

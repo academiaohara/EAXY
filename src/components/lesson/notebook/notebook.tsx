@@ -53,6 +53,7 @@ export type NotebookPage =
       beats?: number;
       beatMs?: number;
       done?: boolean;
+      resetChallenge?: () => void;
       /** Lo que dice Illi al abrir la hoja y las dudas que sabe resolver. */
       tutor?: NotebookTutor;
     };
@@ -475,7 +476,7 @@ export function Notebook({
                 }
                 checkSlot={setCheckSlot}
                 solved={typeof current !== "string" && current.done === true}
-                onReset={onReset}
+                onReset={typeof current === "string" ? onReset : current.resetChallenge ?? onReset}
                 onJump={(n) => {
                   // Saltar adelante por la pista (o al último paso) lo muestra ya hecho, sin animar.
                   setPlaying(false);

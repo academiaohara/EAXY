@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L51, { checkFrequency, speed } from "@/components/lesson/notebook/fq4/L51Ondas";
@@ -7,7 +5,6 @@ import L52, { checkRadio, freqMHz } from "@/components/lesson/notebook/fq4/L52El
 import L53, { checkSonar, echoTime } from "@/components/lesson/notebook/fq4/L53Sonido";
 import L54, { SNELL_LEFT, checkRefraction, snellRight } from "@/components/lesson/notebook/fq4/L54Luz";
 import L55, { checkPanels, intensityFactor, levelWith } from "@/components/lesson/notebook/fq4/L55Acustica";
-import { TEMA12_FQ4_READY_SRCS } from "@/components/lesson/notebook/fq4/tema12-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -130,14 +127,6 @@ describe("Física y Química 4.º ESO; 12 Ondas", () => {
       render(<Comp />);
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
-    }
-  });
-
-  it("los PNG reutilizados de tema12 existen en public y pesan menos de 150 KB", () => {
-    for (const src of Object.values(TEMA12_FQ4_READY_SRCS)) {
-      const full = path.join(process.cwd(), "public", src.replace(/^\/+/, ""));
-      expect(fs.existsSync(full)).toBe(true);
-      expect(fs.statSync(full).size).toBeLessThan(150 * 1024);
     }
   });
 

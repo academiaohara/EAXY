@@ -37,8 +37,7 @@ import {
 import { TestFigure } from "./test-figures";
 import "@/components/tutor/doubt-explanation.css";
 import {
-  TEST_SCORING,
-  testScore,
+  EXAM_SIZE,
   type TestStep,
 } from "@/content/university/tests/types";
 import type { DoubtAnchor, DoubtSection } from "@/lib/tutor/doubts";
@@ -61,12 +60,6 @@ export type QuizItem = {
 
 const LETTERS = ["a", "b", "c", "d"];
 const noSubscribe = () => () => {};
-const es2 = (n: number) =>
-  n
-    .toFixed(2)
-    .replace(".", ",")
-    .replace(/,00$/, "")
-    .replace(/(,\d)0$/, "$1");
 const plural = (n: number, one: string, many: string) =>
   `${n} ${n === 1 ? one : many}`;
 
@@ -780,7 +773,7 @@ function pickByTopic(items: QuizItem[], size: number): QuizItem[] {
 
 /**
  * Simulacro en libreta de pizarra: preguntas al azar de todos los temas, una por hoja, y una hoja final donde se
- * corrige con la puntuación del examen. El simulacro se guarda en el navegador hasta que se pide otro.
+ * corrige: aciertos, fallos y en blanco, sin nota. El simulacro se guarda en el navegador hasta que se pide otro.
  */
 export function ExamQuiz({
   id,
@@ -791,7 +784,7 @@ export function ExamQuiz({
   title: string;
   items: QuizItem[];
 }) {
-  const size = Math.min(TEST_SCORING.size, items.length);
+  const size = Math.min(EXAM_SIZE, items.length);
   const byId = new Map(items.map((it) => [it.id, it]));
   const [exam, setExam] = useNotebookState<ExamState>(
     `exam:${id}`,
@@ -851,7 +844,7 @@ export function ExamQuiz({
 
   const pages: NotebookPage[] = [
     ...list.map((_, n) => ({ title: `Pregunta ${n + 1}` })),
-    { title: exam.corrected ? "Nota" : "Corregir" },
+    { title: exam.corrected ? "Resultado" : "Corregir" },
   ];
   const counts = exam.corrected ? { right, wrong } : undefined;
   const summaryBar = (
@@ -892,7 +885,7 @@ export function ExamQuiz({
         if (!item)
           return exam.corrected ? (
             <ResultSheet
-              heading="Nota del simulacro"
+              heading="Resultado del simulacro"
               testId="exam-score"
               bar={summaryBar}
             >
@@ -905,18 +898,18 @@ export function ExamQuiz({
                       ? "right"
                       : "wrong",
                 )}
-                big={es2(testScore(right, wrong))}
-                small="sobre 10"
+                big={String(right)}
+                small={`de ${list.length}`}
                 legend={[
                   {
                     state: "right",
-                    text: `${plural(right, "acierto", "aciertos")}; ${right ? "+" : ""}${es2(right * TEST_SCORING.right)}`,
+                    text: plural(right, "acierto", "aciertos"),
                   },
                   {
                     state: "wrong",
-                    text: `${plural(wrong, "fallo", "fallos")}; ${wrong ? "−" : ""}${es2(wrong * -TEST_SCORING.wrong)}`,
+                    text: plural(wrong, "fallo", "fallos"),
                   },
-                  { state: "blank", text: `${blank} en blanco · 0` },
+                  { state: "blank", text: `${blank} en blanco` },
                 ]}
               >
                 <p className="qz-why-text">
@@ -956,7 +949,7 @@ export function ExamQuiz({
                 ]}
               >
                 <p className="qz-why-text">
-                  {`Contestadas ${list.length - blank} de ${list.length}. Cada acierto suma ${es2(TEST_SCORING.right)}, cada fallo resta ${es2(-TEST_SCORING.wrong)} y en blanco no cuenta.`}
+                  {`Contestadas ${list.length - blank} de ${list.length}. Al corregir verás cuáles están bien y cuáles mal, con su explicación.`}
                 </p>
                 <div className="qz-actions">
                   <button

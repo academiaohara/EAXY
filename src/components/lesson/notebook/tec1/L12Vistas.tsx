@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type KeyboardEvent, useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
@@ -11,7 +11,6 @@ import {
   ForceArrow,
   q,
   TecDefs,
-  TechRail,
   ToggleChip,
   TPAL,
   useLiveClock,
@@ -380,8 +379,8 @@ function L12Body({
   const planOk = state.h.every((v) => v > 0);
 
   const ox = 342;
-  const oy = 132;
-  const sc = 28;
+  const oy = 152;
+  const sc = 24;
   const P = (x: number, y: number, z: number) => isoPt(ox, oy, sc, x, y, z);
 
   return (
@@ -390,7 +389,7 @@ function L12Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Una pieza de cubos ocupa las cuatro casillas de una base de 2 × 2. Levanta cubos en cada casilla para que el alzado y el perfil coincidan con los dibujados en discontinuo.</p>
-          <p className="nb-caption">Pulsa las casillas sobre la maqueta 3D o ajusta las alturas con los rieles.</p>
+          <p className="nb-caption">Pulsa las casillas sobre la maqueta 3D o ajusta cada altura con − / +.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -483,22 +482,94 @@ function L12Body({
               />
             ))}
 
-            {/* 4 Rieles compactos de altura (compatibles con el teclado) */}
-            {CELLS.map((name, i) => (
-              <TechRail
-                key={name}
-                x0={296}
-                y={202 + i * 27}
-                width={96}
-                min={0}
-                max={3}
-                step={1}
-                value={state.h[i]!}
-                label={name}
-                color={i < 2 ? TPAL.accent : TPAL.blueprint}
-                onChange={(v) => setH(i, v)}
-              />
-            ))}
+            {/* Cuadrícula 2×2 de mandos de altura en la banda inferior */}
+            {[
+              { i: 2, x: 22, y: 216 },
+              { i: 3, x: 246, y: 216 },
+              { i: 0, x: 22, y: 262 },
+              { i: 1, x: 246, y: 262 },
+            ].map(({ i, x, y }) => {
+              const name = CELLS[i]!;
+              const val = state.h[i]!;
+              const col = i < 2 ? TPAL.accent : TPAL.blueprint;
+              const soft = i < 2 ? TPAL.accentSoft : TPAL.blueprintSoft;
+              const onCellKey = (e: KeyboardEvent<SVGGElement>) => {
+                if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+                e.preventDefault();
+                e.stopPropagation();
+                const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1;
+                setH(i, Math.max(0, Math.min(3, val + dir)));
+              };
+              return (
+                <g key={name}>
+                  <rect x={x} y={y} width={212} height={38} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+                  <text x={x + 12} y={y + 22.5} fontSize={10} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                    {name}
+                  </text>
+                  <g
+                    role="button"
+                    tabIndex={val > 0 ? 0 : -1}
+                    aria-label={`Quitar cubo en ${name}`}
+                    aria-disabled={val <= 0}
+                    data-notebook-interactive="true"
+                    style={{ cursor: val > 0 ? "pointer" : "default", opacity: val > 0 ? 1 : 0.45 }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (val > 0) setH(i, val - 1);
+                    }}
+                    onKeyDown={(e) => {
+                      if ((e.key === "Enter" || e.key === " ") && val > 0) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setH(i, val - 1);
+                      }
+                    }}
+                  >
+                    <rect x={x + 118} y={y + 8} width={26} height={22} rx={5} fill="#f8fafc" stroke={col} strokeWidth={1.2} />
+                    <text x={x + 131} y={y + 22.5} textAnchor="middle" fontSize={11} fontWeight={700} fill={col} pointerEvents="none">
+                      −
+                    </text>
+                  </g>
+                  <g
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${name}: ${val}`}
+                    data-notebook-interactive="true"
+                    style={{ cursor: "ew-resize" }}
+                    onKeyDown={onCellKey}
+                  >
+                    <rect x={x + 148} y={y + 8} width={28} height={22} rx={5} fill={soft} stroke={col} strokeWidth={1.3} />
+                    <text x={x + 162} y={y + 22.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                      {val}
+                    </text>
+                  </g>
+                  <g
+                    role="button"
+                    tabIndex={val < 3 ? 0 : -1}
+                    aria-label={`Añadir cubo en ${name}`}
+                    aria-disabled={val >= 3}
+                    data-notebook-interactive="true"
+                    style={{ cursor: val < 3 ? "pointer" : "default", opacity: val < 3 ? 1 : 0.45 }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (val < 3) setH(i, val + 1);
+                    }}
+                    onKeyDown={(e) => {
+                      if ((e.key === "Enter" || e.key === " ") && val < 3) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setH(i, val + 1);
+                      }
+                    }}
+                  >
+                    <rect x={x + 180} y={y + 8} width={26} height={22} rx={5} fill="#f8fafc" stroke={col} strokeWidth={1.2} />
+                    <text x={x + 193} y={y + 22.5} textAnchor="middle" fontSize={11} fontWeight={700} fill={col} pointerEvents="none">
+                      +
+                    </text>
+                  </g>
+                </g>
+              );
+            })}
           </svg>
         </div>
       </div>

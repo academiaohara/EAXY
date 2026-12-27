@@ -44,6 +44,16 @@ export function MaderaDatacion(props: Figura) {
   );
 }
 
+export function FosilAmonite(props: Figura) {
+  return (
+    <Dibujo {...props}>
+      <path d="M56 48C64 26 49 6 31 6C15 6 6 16 6 31C6 45 16 56 31 56C45 56 54 46 53 34C52 23 43 15 33 16C23 17 17 23 17 32C17 40 23 46 31 46C38 46 43 40 43 34C43 28 39 25 34 25C29 25 26 28 26 32C26 36 29 39 33 38C35 37 36 35 35 33" fill="#f3cb8b" />
+      <path d="M13 14Q13 19 20 24M24 7Q22 12 27 17M37 7Q34 10 36 16M50 14Q45 15 44 20M57 25Q52 24 50 28M58 37L53 36M48 50L44 45M36 55L34 46M21 54L24 44M11 45L19 39M6 31L17 32M23 22L29 27M35 17L35 25M45 23L40 28M42 43L37 37" fill="none" stroke="#925923" strokeWidth={1.6} />
+      <path d="M10 28C12 18 20 11 31 11" fill="none" stroke="#fff1d2" strokeWidth={2} />
+    </Dibujo>
+  );
+}
+
 export function GloboHelio(props: Figura) {
   return (
     <Dibujo {...props}>

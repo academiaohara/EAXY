@@ -1,5 +1,6 @@
 "use client";
 
+import type { KeyboardEvent } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
@@ -12,7 +13,6 @@ import {
   DimLine,
   q,
   TecDefs,
-  TechRail,
   TPAL,
   useLiveClock,
   useTecId,
@@ -49,9 +49,9 @@ export function checkScale(n: number) {
 /** Hoja del reto: 1,22 px por mm del dibujo. */
 const PX = 1.22;
 const SX = 46;
-const SY = 52;
+const SY = 68;
 const A4_W = q(SHEET * PX);
-const A4_H = q(210 * PX * 0.8); // 205 px para dejar aire al riel inferior
+const A4_H = 160;
 
 function quadPoint(x0: number, y0: number, cx: number, cy: number, x1: number, y1: number, u: number): [number, number] {
   const m = 1 - u;
@@ -256,8 +256,23 @@ function L11Body({
   const fits = fitsSheet(state.n);
   const wallPxW = q(d * PX);
   const wallPxH = q((WALL_H / state.n) * PX);
-  const wallY = q(SY + A4_H - 18 - wallPxH);
+  const groundY = SY + A4_H - 28;
+  const wallY = q(groundY - wallPxH);
+  const hatchY = Math.max(SY, wallY);
+  const hatchH = Math.max(0, Math.min(groundY, wallY + wallPxH) - hatchY);
   const pct = Math.min(999, Math.round((d / SHEET) * 100));
+  const changeN = (next: number) => {
+    const snapped = Math.round(next / 5) * 5;
+    const clamped = Math.max(N_MIN, Math.min(N_MAX, snapped));
+    setState((s) => (s.n === clamped ? s : { n: clamped, checked: false }));
+  };
+  const onNKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 5 : -5;
+    changeN(state.n + dir);
+  };
 
   return (
     <>
@@ -265,7 +280,7 @@ function L11Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Una pared mide 6 m de largo. Elige la escala 1:n con la que se dibuja lo más grande posible sin salirse de un A4 apaisado (297 mm).</p>
-          <p className="nb-caption">Ajusta el denominador n en el riel. La lámina blanca representa el formato A4.</p>
+          <p className="nb-caption">Ajusta la escala 1:n con − / + (o flechas). La lámina blanca representa el formato A4.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -274,7 +289,31 @@ function L11Body({
         <div>
           <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Lámina A4 apaisada con la fachada escalada de la pared">
             <TecDefs id={svgId} />
-            <CadBackdrop id={svgId} title="Encaje en formato A4 apaisado (297 mm)" />
+            <CadBackdrop id={svgId} title="Formato A4 apaisado (297 mm)" />
+
+            {/* Escala (y aviso de desbordamiento) arriba a la derecha */}
+            <g pointerEvents="none">
+              <rect
+                x={fits ? 368 : 318}
+                y={15}
+                width={fits ? 94 : 144}
+                height={20}
+                rx={5}
+                fill={!fits ? TPAL.warnSoft : solved ? TPAL.okSoft : TPAL.blueprintSoft}
+                stroke={!fits ? TPAL.warn : solved ? TPAL.ok : TPAL.blueprint}
+                strokeWidth={1.2}
+              />
+              <text
+                x={fits ? 415 : 390}
+                y={28.5}
+                textAnchor="middle"
+                fontSize={9.5}
+                fontWeight={700}
+                fill={!fits ? TPAL.warn : solved ? TPAL.ok : TPAL.blueprintDark}
+              >
+                {fits ? `Escala 1:${state.n}` : `Escala 1:${state.n} · Se sale`}
+              </text>
+            </g>
 
             <defs>
               <clipPath id={`${svgId}-clip`}>
@@ -327,45 +366,98 @@ function L11Body({
               )}
             </g>
 
-            {/* Desbordamiento fuera del A4 */}
-            {!fits && (
+            {/* Línea de suelo de la lámina sobre el cajetín */}
+            <line x1={SX + 6} y1={groundY} x2={SX + A4_W - 6} y2={groundY} stroke={TPAL.panelBorder} strokeWidth={1} />
+
+            {/* Desbordamiento fuera del A4 (recortado estrictamente a la altura del A4 y dentro del marco CAD) */}
+            {!fits && hatchH > 0 && (
               <g pointerEvents="none">
                 <rect
                   x={SX + A4_W}
-                  y={Math.max(SY, wallY)}
+                  y={hatchY}
                   width={Math.min(54, q(SX + 8 + wallPxW - (SX + A4_W)))}
-                  height={Math.min(A4_H, wallPxH)}
+                  height={hatchH}
                   fill={`url(#${svgId}-warn-hatch)`}
                   stroke={TPAL.warn}
                   strokeWidth={1.3}
                 />
-                <Badge x={456} y={76} text="✕ Se sale del A4" tone="warn" anchor="end" />
               </g>
             )}
 
-            <DimLine x1={SX} y1={SY} x2={SX + A4_W} y2={SY} label="A4 = 297 mm" offset={-16} color={TPAL.muted} />
+            <DimLine x1={SX} y1={SY} x2={SX + A4_W} y2={SY} label="A4 = 297 mm" offset={-14} color={TPAL.muted} />
 
             {/* Telemetría */}
-            <Badge x={456} y={48} text={`Escala 1:${state.n}`} tone={solved ? "ok" : "blue"} anchor="end" />
             <Badge
               x={240}
-              y={270}
+              y={248}
               text={`Dibujo: ${num(d, 1)} mm (${pct} % del largo del A4)`}
               tone={!fits ? "warn" : solved ? "ok" : "neutral"}
             />
 
-            <TechRail
-              x0={144}
-              y={298}
-              width={236}
-              min={N_MIN}
-              max={N_MAX}
-              step={5}
-              value={state.n}
-              label="denominador n"
-              color={TPAL.accent}
-              onChange={(v) => setState((s) => (s.n === v ? s : { n: v, checked: false }))}
-            />
+            {/* Barra inferior de escala 1:n */}
+            <g>
+              <g
+                role="button"
+                tabIndex={state.n > N_MIN ? 0 : -1}
+                aria-label="Reducir denominador en 5"
+                aria-disabled={state.n <= N_MIN}
+                data-notebook-interactive="true"
+                style={{ cursor: state.n > N_MIN ? "pointer" : "default", opacity: state.n > N_MIN ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.n > N_MIN) changeN(state.n - 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.n > N_MIN) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeN(state.n - 5);
+                  }
+                }}
+              >
+                <rect x={114} y={268} width={68} height={28} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={148} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 5
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`denominador n: ${state.n}`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onNKey}
+              >
+                <rect x={190} y={268} width={100} height={28} rx={7} fill={!fits ? TPAL.warnSoft : solved ? TPAL.okSoft : TPAL.accentSoft} stroke={!fits ? TPAL.warn : solved ? TPAL.ok : TPAL.accent} strokeWidth={1.4} />
+                <text x={240} y={286} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`1 : ${state.n}`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.n < N_MAX ? 0 : -1}
+                aria-label="Aumentar denominador en 5"
+                aria-disabled={state.n >= N_MAX}
+                data-notebook-interactive="true"
+                style={{ cursor: state.n < N_MAX ? "pointer" : "default", opacity: state.n < N_MAX ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.n < N_MAX) changeN(state.n + 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.n < N_MAX) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeN(state.n + 5);
+                  }
+                }}
+              >
+                <rect x={298} y={268} width={68} height={28} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={332} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 5
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

@@ -1,31 +1,11 @@
 "use client";
 
 import { C } from "../kit";
-import { Sketch } from "../primitives";
-import { ATOMO_SRC, AtomoSketch, PERSONA_SRC, PersonaSketch } from "./tema1-sketches";
-import { GLOBO_HELIO_SRC, GloboHelioSketch } from "./tema2-sketches";
+import { FiguraTecnica } from "../figura-tecnica";
+import { AtomoSketch, PersonaSketch } from "./tema1-sketches";
+import { GloboHelioSketch } from "./tema2-sketches";
 
-export { ATOMO_SRC, AtomoSketch, GLOBO_HELIO_SRC, GloboHelioSketch, PERSONA_SRC, PersonaSketch };
-
-export const HUCHA_SRC = "/lesson/notebook/ecuaciones-2eso/hucha.png";
-export const BOMBILLA_LED_SRC = "/lesson/notebook/electricidad-fq3/bombilla-led.png";
-export const PILA_PETACA_SRC = "/lesson/notebook/electricidad-fq3/pila-petaca.png";
-
-export const TEMA9_READY_SKETCH_SRCS = [
-  ATOMO_SRC,
-  GLOBO_HELIO_SRC,
-  PERSONA_SRC,
-  HUCHA_SRC,
-] as const;
-
-export const TEMA9_SKETCH_SRCS = [
-  ATOMO_SRC,
-  GLOBO_HELIO_SRC,
-  PERSONA_SRC,
-  HUCHA_SRC,
-  BOMBILLA_LED_SRC,
-  PILA_PETACA_SRC,
-] as const;
+export { AtomoSketch, GloboHelioSketch, PersonaSketch };
 
 type SketchProps = {
   x: number;
@@ -88,14 +68,26 @@ function PilaPetacaFallback({ x, y, h }: { x: number; y: number; h: number }) {
   );
 }
 
-export function HuchaSketch({ x, y, w = 52, h = 44, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={HUCHA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<HuchaFallback x={x} y={y} w={w} />} />;
+export function HuchaSketch({ x, y, w = 52, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <HuchaFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }
 
-export function BombillaLedSketch({ x, y, w = 32, h = 44, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={BOMBILLA_LED_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<BombillaLedFallback x={x} y={y} h={h} />} />;
+export function BombillaLedSketch({ x, y, h = 44, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <BombillaLedFallback x={x} y={y} h={h} />
+    </FiguraTecnica>
+  );
 }
 
-export function PilaPetacaSketch({ x, y, w = 36, h = 48, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={PILA_PETACA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<PilaPetacaFallback x={x} y={y} h={h} />} />;
+export function PilaPetacaSketch({ x, y, h = 48, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <PilaPetacaFallback x={x} y={y} h={h} />
+    </FiguraTecnica>
+  );
 }

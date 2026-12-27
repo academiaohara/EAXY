@@ -1,23 +1,11 @@
 "use client";
 
 import { C } from "../kit";
-import { Sketch } from "../primitives";
-import { SAL_CRISTAL_SRC, SalCristalSketch } from "./tema2-sketches";
-import { BALANZA_PESAS_SRC, BalanzaPesasSketch } from "./tema3-sketches";
+import { FiguraTecnica } from "../figura-tecnica";
+import { SalCristalSketch } from "./tema2-sketches";
+import { BalanzaPesasSketch } from "./tema3-sketches";
 
-export { BALANZA_PESAS_SRC, BalanzaPesasSketch, SAL_CRISTAL_SRC, SalCristalSketch };
-
-export const EMBUDO_FILTRO_SRC = "/lesson/notebook/disoluciones-fq3/embudo-filtro.png";
-export const IMAN_HERRADURA_SRC = "/lesson/notebook/disoluciones-fq3/iman-herradura.png";
-
-export const TEMA5_READY_SKETCH_SRCS = [SAL_CRISTAL_SRC, BALANZA_PESAS_SRC] as const;
-
-export const TEMA5_SKETCH_SRCS = [
-  SAL_CRISTAL_SRC,
-  BALANZA_PESAS_SRC,
-  EMBUDO_FILTRO_SRC,
-  IMAN_HERRADURA_SRC,
-] as const;
+export { BalanzaPesasSketch, SalCristalSketch };
 
 type SketchProps = {
   x: number;
@@ -93,10 +81,18 @@ function ImanHerraduraFallback({ x, y, w }: { x: number; y: number; w: number })
   );
 }
 
-export function EmbudoFiltroSketch({ x, y, w = 64, h = 72, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={EMBUDO_FILTRO_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<EmbudoFiltroFallback x={x} y={y} h={h} />} />;
+export function EmbudoFiltroSketch({ x, y, h = 72, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <EmbudoFiltroFallback x={x} y={y} h={h} />
+    </FiguraTecnica>
+  );
 }
 
-export function ImanHerraduraSketch({ x, y, w = 68, h = 68, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={IMAN_HERRADURA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<ImanHerraduraFallback x={x} y={y} w={w} />} />;
+export function ImanHerraduraSketch({ x, y, w = 68, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <ImanHerraduraFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }

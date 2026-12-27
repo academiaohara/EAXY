@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Feedback } from "../derivadas-1bach/shared";
 import { euros } from "../tec1/piezas";
 import { SvgButton } from "../tec1/robot";
-import { Badge, CadBackdrop, DimLine, ForceArrow, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "../tec1/dibujo-tec";
+import { Badge, CadBackdrop, DimLine, ForceArrow, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "../tec1/dibujo-tec";
 import { CheckButton, Notebook, Reveal, type NotebookPage } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
@@ -263,6 +263,111 @@ function StandChallengeScene({
   const arm = 88;
   const ax = q(x0 + 28 + Math.cos(rad) * arm);
   const ay = q(y0 - Math.sin(rad) * arm);
+  const specCard = (
+    x: number,
+    title: string,
+    value: number,
+    display: string,
+    ariaLabel: string,
+    min: number,
+    max: number,
+    step: number,
+    stepLabel: string,
+    color: string,
+    apply: (next: number) => void,
+  ) => {
+    const cx = x + 104;
+    const onKey = (e: KeyboardEvent<SVGGElement>) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(Math.min(max, value + step));
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(Math.max(min, value - step));
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(min);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(max);
+      }
+    };
+    return (
+      <g key={title}>
+        <rect x={x} y={252} width={208} height={46} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.2} />
+        <text x={cx} y={266} textAnchor="middle" fontSize={9} fontWeight={700} fill={TPAL.muted}>
+          {title}
+        </text>
+        <g
+          role="button"
+          tabIndex={value > min ? 0 : -1}
+          aria-label={`Reducir ${title.toLowerCase()} ${stepLabel}`}
+          aria-disabled={value <= min}
+          data-notebook-interactive="true"
+          style={{ cursor: value > min ? "pointer" : "default", opacity: value > min ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (value > min) apply(value - step);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && value > min) {
+              e.preventDefault();
+              e.stopPropagation();
+              apply(value - step);
+            }
+          }}
+        >
+          <rect x={x + 8} y={272} width={58} height={20} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+          <text x={x + 37} y={286} textAnchor="middle" fontSize={10} fontWeight={700} fill={color} pointerEvents="none">
+            {`− ${stepLabel}`}
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={0}
+          aria-label={ariaLabel}
+          data-notebook-interactive="true"
+          style={{ cursor: "ew-resize" }}
+          onKeyDown={onKey}
+        >
+          <rect x={x + 72} y={272} width={64} height={20} rx={5} fill={`${color}18`} stroke={color} strokeWidth={1.1} />
+          <text x={cx} y={286} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+            {display}
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={value < max ? 0 : -1}
+          aria-label={`Aumentar ${title.toLowerCase()} ${stepLabel}`}
+          aria-disabled={value >= max}
+          data-notebook-interactive="true"
+          style={{ cursor: value < max ? "pointer" : "default", opacity: value < max ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (value < max) apply(value + step);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && value < max) {
+              e.preventDefault();
+              e.stopPropagation();
+              apply(value + step);
+            }
+          }}
+        >
+          <rect x={x + 142} y={272} width={58} height={20} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+          <text x={x + 171} y={286} textAnchor="middle" fontSize={10} fontWeight={700} fill={color} pointerEvents="none">
+            {`+ ${stepLabel}`}
+          </text>
+        </g>
+      </g>
+    );
+  };
 
   return (
     <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: especificaciones técnicas del soporte de móvil">
@@ -293,11 +398,18 @@ function StandChallengeScene({
 
       {/* Arco de ángulo */}
       <path d={`M${x0 + 58},${y0 - 12} A30,30 0 0 0 ${q(x0 + 28 + Math.cos(rad) * 30)},${q(y0 - 12 - Math.sin(rad) * 30)}`} fill="none" stroke={TPAL.accent} strokeWidth={1.5} />
-      <text x={x0 + 66} y={y0 - 22} fontSize={10.5} fontWeight={700} fill={TPAL.accent}>
+      <text
+        x={q(x0 + 28 + Math.cos(rad / 2) * 44)}
+        y={q(y0 - 12 - Math.sin(rad / 2) * 44 + 4)}
+        textAnchor="start"
+        fontSize={10.5}
+        fontWeight={700}
+        fill={TPAL.accent}
+      >
         {`${state.angle}°`}
       </text>
 
-      <DimLine x1={x0} y1={y0} x2={x0 + basePx} y2={y0} label={`${state.base} cm`} offset={-15} color={state.base <= 12 && state.base >= 10 ? TPAL.ok : TPAL.warn} />
+      <DimLine x1={x0} y1={y0} x2={x0 + basePx} y2={y0} label={`${state.base} cm`} offset={18} color={state.base <= 12 && state.base >= 10 ? TPAL.ok : TPAL.warn} />
 
       {/* Zoom de arista + telemetría a la derecha */}
       <rect x={252} y={38} width={202} height={172} rx={8} fill="#ffffff" stroke={solved ? TPAL.ok : TPAL.panelBorder} strokeWidth={1.3} />
@@ -332,8 +444,8 @@ function StandChallengeScene({
         color={state.rounded ? TPAL.ok : TPAL.warn}
       />
 
-      <TechRail x0={128} y={258} width={254} min={30} max={80} step={10} value={state.angle} label="ángulo" unit="°" color={TPAL.accent} onChange={(angle) => angle !== state.angle && onSet({ angle })} />
-      <TechRail x0={128} y={292} width={254} min={6} max={14} step={2} value={state.base} label="base" unit="cm" color={TPAL.blueprint} onChange={(base) => base !== state.base && onSet({ base })} />
+      {specCard(24, "ÁNGULO", state.angle, `${state.angle}°`, `ángulo: ${state.angle} °`, 30, 80, 10, "10°", TPAL.accent, (angle) => angle !== state.angle && onSet({ angle }))}
+      {specCard(248, "BASE", state.base, `${state.base} cm`, `base: ${state.base} cm`, 6, 14, 2, "2 cm", TPAL.blueprint, (base) => base !== state.base && onSet({ base }))}
     </svg>
   );
 }

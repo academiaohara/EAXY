@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L35, { checkWork, work } from "@/components/lesson/notebook/fq3/L35Trabajo";
@@ -7,7 +5,6 @@ import L36, { available, checkHill, epKJ, maxHeight } from "@/components/lesson/
 import L37, { C_IRON, C_WATER, checkHeating, heat, tempAfter } from "@/components/lesson/notebook/fq3/L37CalorEspecifico";
 import L38, { checkMelt, heatingCurve, meltHeat } from "@/components/lesson/notebook/fq3/L38Latente";
 import L39, { checkInsulation, heatLoss } from "@/components/lesson/notebook/fq3/L39Aislamiento";
-import { TEMA8_READY_SKETCH_SRCS, TEMA8_SKETCH_SRCS } from "@/components/lesson/notebook/fq3/tema8-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -145,19 +142,6 @@ describe("Física y Química 3.º ESO; 08 Energía y calor", () => {
       expect(screen.queryAllByRole("textbox").length).toBe(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("los PNG marcados como listos del tema existen en public/ y pesan menos de 150 KB", () => {
-    for (const src of TEMA8_READY_SKETCH_SRCS) {
-      const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      expect(fs.existsSync(filePath)).toBe(true);
-    }
-    for (const src of TEMA8_SKETCH_SRCS) {
-      const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      if (fs.existsSync(filePath)) {
-        expect(fs.statSync(filePath).size).toBeLessThan(150 * 1024);
-      }
     }
   });
 

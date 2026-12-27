@@ -5,7 +5,7 @@ import L32, { checkLever, torqueGap } from "@/components/lesson/notebook/tec1/L3
 import L33, { checkHoist, pull, rope } from "@/components/lesson/notebook/tec1/L33Poleas";
 import L34, { checkWinch, crankForce } from "@/components/lesson/notebook/tec1/L34Ruedas";
 import L35, { checkGear, drivenSpeed } from "@/components/lesson/notebook/tec1/L35Engranajes";
-import L36, { checkTrain, middle, output } from "@/components/lesson/notebook/tec1/L36Transmision";
+import L36, { checkReductor, checkTrain, middle, output } from "@/components/lesson/notebook/tec1/L36Transmision";
 import L37, { BEST, checkGearing, turns } from "@/components/lesson/notebook/tec1/L37Bicicleta";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
@@ -83,6 +83,10 @@ describe("Tecnología 1.º ESO; 05 Mecanismos básicos", () => {
     expect(checkTrain(40, 40).ok).toBe(true);
     expect(checkTrain(20, 40).message).toMatch(/=\s200\srpm:\sla\ssalida\sva\sdemasiado\srápida/);
     expect(checkTrain(50, 40).message).toMatch(/despacio/);
+    expect(checkReductor([6, 48, 18, 36]).ok).toBe(true);
+    expect(checkReductor([18, 36, 6, 48]).ok).toBe(true);
+    expect(checkReductor([18, 36, 18, 36]).message).toMatch(/400 rpm/);
+    expect(checkReductor([12, 36, 18, 36]).message).toMatch(/separadas/);
     expect(checkGearing(48, 32).ok).toBe(true);
     expect(checkGearing(48, 30).message).toMatch(/demasiado dura/);
     expect(checkGearing(38, 26).message).toMatch(/otra combinación/);
@@ -145,14 +149,21 @@ describe("Tecnología 1.º ESO; 05 Mecanismos básicos", () => {
 
     openAt("tec1-35", 2);
     render(<L35 />);
-    press(control(/^dientes: /), "ArrowRight", 5);
+    fireEvent.click(control(/^Rueda de 36 dientes$/));
+    fireEvent.click(control(/^Puesto B: vacío$/));
     expect(check()).toBe("true");
     cleanup();
 
     openAt("tec1-36", 2);
     render(<L36 />);
-    press(control(/^z2: /), "ArrowRight", 2);
-    press(control(/^z4: /), "ArrowRight", 2);
+    fireEvent.click(control(/^Rueda de 6 dientes$/));
+    fireEvent.click(control(/^Puesto A: vacío$/));
+    fireEvent.click(control(/^Rueda de 48 dientes$/));
+    fireEvent.click(control(/^Puesto B: vacío$/));
+    fireEvent.click(control(/^Rueda de 18 dientes$/));
+    fireEvent.click(control(/^Puesto C: vacío$/));
+    fireEvent.click(control(/^Rueda de 36 dientes$/));
+    fireEvent.click(control(/^Puesto D: vacío$/));
     expect(check()).toBe("true");
     cleanup();
 

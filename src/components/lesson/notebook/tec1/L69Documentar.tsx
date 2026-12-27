@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Feedback } from "../derivadas-1bach/shared";
 import { CheckButton, Notebook, Reveal, type NotebookPage } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { Badge, CadBackdrop, ForceArrow, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, ForceArrow, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { SvgButton } from "./robot";
 
 /** Tecnología 1.º ESO · 10 Comunicación y difusión de ideas · 4. Documentar y difundir un proyecto con herramientas digitales. */
@@ -309,19 +309,42 @@ function SlideChallengeScene({
   const overflow = Math.max(0, words - per * fit);
   /** La diapositiva se dibuja a escala 1 pt = 1 px, con la caja de texto centrada en (90, 52). */
   const SX = 90;
-  const SY = 52;
+  const SY = 58;
+  const changeSize = (next: number) => {
+    const clamped = Math.max(12, Math.min(40, Math.round(next / 4) * 4));
+    if (clamped !== state.size) onSet({ size: clamped });
+  };
+  const onSizeKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeSize(state.size + 4);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeSize(state.size - 4);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeSize(12);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeSize(40);
+    }
+  };
 
   return (
     <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: tamaño, cantidad y color del texto de una diapositiva">
       <TecDefs id={id} />
       <CadBackdrop id={id} title="Proyector de aula · legibilidad" />
 
-      <Badge x={312} y={22} text={`${words}/${cap} pal.`} tone={words <= cap ? "ok" : "warn"} w={86} />
-      <Badge x={408} y={22} text={`${state.size} pt`} tone={state.size >= MIN_SIZE ? "ok" : "warn"} w={66} />
+      <Badge x={312} y={25} text={`${words}/${cap} pal.`} tone={words <= cap ? "ok" : "warn"} w={86} />
+      <Badge x={408} y={25} text={`${state.size} pt`} tone={state.size >= MIN_SIZE ? "ok" : "warn"} w={66} />
 
       {/* Pantalla de proyección */}
-      <rect x={SX - 14} y={SY - 20} width={BOX.w + 28} height={BOX.h + 28} rx={6} fill="#ffffff" stroke={solved ? TPAL.ok : TPAL.ink} strokeWidth={solved ? 2.2 : 1.4} />
-      <text x={SX} y={SY - 4} fontSize={12} fill={TPAL.ink} fontWeight={700}>
+      <rect x={SX - 14} y={SY - 20} width={BOX.w + 28} height={BOX.h + 24} rx={6} fill="#ffffff" stroke={solved ? TPAL.ok : TPAL.ink} strokeWidth={solved ? 2.2 : 1.4} />
+      <text x={SX} y={SY - 5} fontSize={12} fill={TPAL.ink} fontWeight={700}>
         Nuestro proyecto: la grúa
       </text>
       <line x1={SX - 14} x2={SX + BOX.w + 14} y1={SY + 2} y2={SY + 2} stroke={TPAL.panelBorder} strokeWidth={0.9} />
@@ -341,11 +364,87 @@ function SlideChallengeScene({
         ));
       })}
 
-      {overflow > 0 && <Badge x={SX + BOX.w - 58} y={SY + BOX.h + 4} text={`+${overflow} palabras no caben`} tone="warn" w={154} />}
+      {overflow > 0 && <Badge x={SX + BOX.w - 64} y={SY + BOX.h + 4} text={`+${overflow} palabras no caben`} tone="warn" w={154} />}
 
-      <SvgButton x={36} y={236} w={196} h={28} label={`texto: ${TEXTS[state.text].name}`} aria={`texto: ${TEXTS[state.text].name}`} onPress={() => onSet({ text: (state.text + 1) % 2 })} color={TPAL.accent} />
-      <SvgButton x={248} y={236} w={196} h={28} label={`color: ${INKS[state.ink].name}`} aria={`color: ${INKS[state.ink].name}`} onPress={() => onSet({ ink: (state.ink + 1) % 3 })} color={TPAL.copperMid} />
-      <TechRail x0={130} y={294} width={250} min={12} max={40} step={4} value={state.size} label="letra" unit="pt" color={TPAL.blueprint} onChange={(size) => size !== state.size && onSet({ size })} />
+      <SvgButton x={36} y={236} w={196} h={26} label={`texto: ${TEXTS[state.text].name}`} aria={`texto: ${TEXTS[state.text].name}`} onPress={() => onSet({ text: (state.text + 1) % 2 })} color={TPAL.accent} />
+      <SvgButton x={248} y={236} w={196} h={26} label={`color: ${INKS[state.ink].name}`} aria={`color: ${INKS[state.ink].name}`} onPress={() => onSet({ ink: (state.ink + 1) % 3 })} color={TPAL.copperMid} />
+
+      {/* Barra de control de tamaño de letra */}
+      <g>
+        <rect x={64} y={271} width={352} height={32} rx={9} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.2} />
+        <g
+          role="button"
+          tabIndex={state.size > 12 ? 0 : -1}
+          aria-label="Reducir tamaño de letra 4 pt"
+          aria-disabled={state.size <= 12}
+          data-notebook-interactive="true"
+          style={{ cursor: state.size > 12 ? "pointer" : "default", opacity: state.size > 12 ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (state.size > 12) changeSize(state.size - 4);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && state.size > 12) {
+              e.preventDefault();
+              e.stopPropagation();
+              changeSize(state.size - 4);
+            }
+          }}
+        >
+          <rect x={70} y={275} width={76} height={24} rx={6} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+          <text x={108} y={291} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprintDark} pointerEvents="none">
+            − 4 pt
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={0}
+          aria-label={`letra: ${state.size} pt`}
+          data-notebook-interactive="true"
+          style={{ cursor: "ew-resize" }}
+          onKeyDown={onSizeKey}
+        >
+          <rect
+            x={154}
+            y={275}
+            width={172}
+            height={24}
+            rx={6}
+            fill={state.size >= MIN_SIZE && words <= cap ? TPAL.okSoft : TPAL.blueprintSoft}
+            stroke={state.size >= MIN_SIZE && words <= cap ? TPAL.ok : TPAL.blueprint}
+            strokeWidth={1.3}
+          />
+          <text x={240} y={291} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+            {`letra: ${state.size} pt`}
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={state.size < 40 ? 0 : -1}
+          aria-label="Aumentar tamaño de letra 4 pt"
+          aria-disabled={state.size >= 40}
+          data-notebook-interactive="true"
+          style={{ cursor: state.size < 40 ? "pointer" : "default", opacity: state.size < 40 ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (state.size < 40) changeSize(state.size + 4);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && state.size < 40) {
+              e.preventDefault();
+              e.stopPropagation();
+              changeSize(state.size + 4);
+            }
+          }}
+        >
+          <rect x={334} y={275} width={76} height={24} rx={6} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+          <text x={372} y={291} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprintDark} pointerEvents="none">
+            + 4 pt
+          </text>
+        </g>
+      </g>
     </svg>
   );
 }
@@ -458,7 +557,7 @@ export default function L69Documentar() {
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La diapositiva se proyecta en el aula. Haz que se lea desde la última fila, con al menos 28 pt, y que el texto no se salga.</p>
-                <p className="nb-caption">Mueve el tamaño de letra y pulsa los botones para cambiar el texto y su color. Cada barra es una palabra.</p>
+                <p className="nb-caption">Ajusta el tamaño de letra y pulsa los botones para cambiar el texto y su color. Cada barra es una palabra.</p>
                 <div className="nb-controls" data-notebook-interactive>
                   <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>

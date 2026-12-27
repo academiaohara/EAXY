@@ -9,6 +9,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { fullCurriculum } from "../src/content/curriculum";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(ROOT, "src/components/lesson/notebook/ejercicios");
@@ -16,7 +17,6 @@ export const INDEX_PATH = path.join(DIR, "indice.ts");
 
 export type IndexEntry = { title: string; level: string; lesson?: number; lessonKey?: string };
 
-const LESSONS_DIR = path.join(ROOT, "src/data/lessons");
 
 /** Nombre de la lección sin número ni curso: `09-ecuaciones-bicuadradas-1bach.ts` → `ecuaciones-bicuadradas`. */
 export function lessonStem(slug: string): string {
@@ -38,16 +38,13 @@ function sharedOwners(): Map<string, { course: string; module: string }> {
   return new Map([...seen].filter(([, v]) => v.count > 1).map(([id, v]) => [id, { course: v.course, module: v.module }]));
 }
 
-/** Lecciones del tema en orden, leídas de `src/data/lessons/<curso>/<NN-tema>/`. */
+/** Lecciones del tema en orden, según el currículo. */
 function moduleLessonStems(course: string, module: string): string[] {
-  const base = path.join(LESSONS_DIR, course);
-  const dir = fs.readdirSync(base).find((name) => name.replace(/^\d+-/, "") === module);
-  if (!dir) throw new Error(`No encuentro las lecciones de ${course}/${module}`);
-  return fs
-    .readdirSync(path.join(base, dir))
-    .filter((name) => /^\d+-.*\.ts$/.test(name))
-    .sort()
-    .map(lessonStem);
+  const mod = fullCurriculum.courses.find((c) => c.slug === course)?.modules.find((m) => m.slug === module);
+  if (!mod) throw new Error(`No encuentro ${course}/${module} en el currículo`);
+  return [...mod.lessons]
+    .sort((a, b) => a.orderIndex - b.orderIndex)
+    .flatMap((lesson) => (lesson.interactiveSlug ? [lessonStem(lesson.interactiveSlug)] : []));
 }
 
 /** Lee los cuadernos registrados en `ExercisesView.tsx` y saca `title` y `level` de cada ejercicio. */

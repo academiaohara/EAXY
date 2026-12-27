@@ -1,12 +1,13 @@
 "use client";
 
+import type { KeyboardEvent } from "react";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
 import { CheckButton, Notebook, Reveal, type NotebookPage } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { hsub } from "../svg-sub";
-import { Badge, CadBackdrop, DimLine, ForceArrow, TPAL, TecDefs, TechRail, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, DimLine, ForceArrow, TPAL, TecDefs, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { SvgButton } from "./robot";
 
 /** Tecnología 1.º ESO · 10 Comunicación y difusión de ideas · 3. Modelado 3D: de un croquis a un sólido. */
@@ -141,8 +142,8 @@ function ExtrusionScene({ beat }: { beat: number }) {
 
       {beat === 0 && (
         <g>
-          <DimLine x1={x0} y1={y0} x2={x0 + 120} y2={y0} label="30 mm" offset={-18} color={TPAL.blueprint} />
-          <DimLine x1={x0} y1={y0 - 136} x2={x0} y2={y0} label="35 mm" offset={-22} color={TPAL.blueprint} />
+          <DimLine x1={x0} y1={y0} x2={x0 + 120} y2={y0} label="30 mm" offset={20} color={TPAL.blueprint} />
+          <DimLine x1={x0} y1={y0 - 136} x2={x0} y2={y0} label="35 mm" offset={30} color={TPAL.blueprint} />
           <Badge x={364} y={136} text="croquis 2D" tone="blue" w={84} />
         </g>
       )}
@@ -401,6 +402,108 @@ function PieceChallengeScene({
   const ratio = Math.min(1.4, m / TARGET);
   const barW = q(Math.min(180, (ratio / 1.4) * 180));
   const targetX = q(246 + (1 / 1.4) * 180);
+  const dimCard = (
+    x: number,
+    title: string,
+    value: number,
+    ariaLabel: string,
+    min: number,
+    max: number,
+    color: string,
+    apply: (next: number) => void,
+  ) => {
+    const cx = x + 104;
+    const onKey = (e: KeyboardEvent<SVGGElement>) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(Math.min(max, value + 1));
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(Math.max(min, value - 1));
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(min);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(max);
+      }
+    };
+    return (
+      <g key={title}>
+        <rect x={x} y={254} width={208} height={46} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.2} />
+        <text x={cx} y={268} textAnchor="middle" fontSize={9} fontWeight={700} fill={TPAL.muted}>
+          {title}
+        </text>
+        <g
+          role="button"
+          tabIndex={value > min ? 0 : -1}
+          aria-label={`Reducir ${title.toLowerCase()} 1 cm`}
+          aria-disabled={value <= min}
+          data-notebook-interactive="true"
+          style={{ cursor: value > min ? "pointer" : "default", opacity: value > min ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (value > min) apply(value - 1);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && value > min) {
+              e.preventDefault();
+              e.stopPropagation();
+              apply(value - 1);
+            }
+          }}
+        >
+          <rect x={x + 8} y={274} width={58} height={20} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+          <text x={x + 37} y={288} textAnchor="middle" fontSize={10} fontWeight={700} fill={color} pointerEvents="none">
+            − 1 cm
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={0}
+          aria-label={ariaLabel}
+          data-notebook-interactive="true"
+          style={{ cursor: "ew-resize" }}
+          onKeyDown={onKey}
+        >
+          <rect x={x + 72} y={274} width={64} height={20} rx={5} fill={`${color}18`} stroke={color} strokeWidth={1.1} />
+          <text x={cx} y={288} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+            {`${value} cm`}
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={value < max ? 0 : -1}
+          aria-label={`Aumentar ${title.toLowerCase()} 1 cm`}
+          aria-disabled={value >= max}
+          data-notebook-interactive="true"
+          style={{ cursor: value < max ? "pointer" : "default", opacity: value < max ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (value < max) apply(value + 1);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && value < max) {
+              e.preventDefault();
+              e.stopPropagation();
+              apply(value + 1);
+            }
+          }}
+        >
+          <rect x={x + 142} y={274} width={58} height={20} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+          <text x={x + 171} y={288} textAnchor="middle" fontSize={10} fontWeight={700} fill={color} pointerEvents="none">
+            + 1 cm
+          </text>
+        </g>
+      </g>
+    );
+  };
 
   return (
     <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: lado, altura y material de un prisma">
@@ -408,11 +511,11 @@ function PieceChallengeScene({
       <CadBackdrop id={id} title="CAD 3D · volumen y masa" />
 
       {/* Caja envolvente 5 × 5 × 12 cm + prisma actual */}
-      <ShadedPrism id={id} x={70} y={222} side={5} height={12} k={15} material={state.material} dashed />
-      <ShadedPrism id={id} x={70} y={222} side={state.side} height={state.height} k={15} material={state.material} solved={solved} />
+      <ShadedPrism id={id} x={92} y={218} side={5} height={12} k={13} material={state.material} dashed />
+      <ShadedPrism id={id} x={92} y={218} side={state.side} height={state.height} k={13} material={state.material} solved={solved} />
 
-      <DimLine x1={70} y1={222} x2={70 + state.side * 15} y2={222} label={`${state.side} cm`} offset={-14} color={TPAL.blueprint} />
-      <DimLine x1={70} y1={222 - state.height * 15} x2={70} y2={222} label={`${state.height} cm`} offset={-18} color={TPAL.ok} />
+      <DimLine x1={92} y1={218} x2={92 + state.side * 13} y2={218} label={`${state.side} cm`} offset={18} color={TPAL.blueprint} />
+      <DimLine x1={92} y1={218 - state.height * 13} x2={92} y2={218} label={`${state.height} cm`} offset={30} color={TPAL.ok} />
 
       {/* Panel de telemetría a la derecha */}
       <rect x={236} y={36} width={216} height={186} rx={8} fill="#ffffff" stroke={solved ? TPAL.ok : TPAL.panelBorder} strokeWidth={1.3} />
@@ -448,8 +551,8 @@ function PieceChallengeScene({
         color={TPAL.accent}
       />
 
-      <TechRail x0={130} y={260} width={250} min={1} max={5} step={1} value={state.side} label="lado" unit="cm" color={TPAL.blueprint} onChange={(side) => side !== state.side && onSet({ side })} />
-      <TechRail x0={130} y={294} width={250} min={1} max={12} step={1} value={state.height} label="altura" unit="cm" color={TPAL.ok} onChange={(height) => height !== state.height && onSet({ height })} />
+      {dimCard(24, "LADO", state.side, `lado: ${state.side} cm`, 1, 5, TPAL.blueprint, (side) => side !== state.side && onSet({ side }))}
+      {dimCard(248, "ALTURA", state.height, `altura: ${state.height} cm`, 1, 12, TPAL.ok, (height) => height !== state.height && onSet({ height }))}
     </svg>
   );
 }
@@ -565,7 +668,7 @@ export default function L68Cad3d() {
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Diseña un prisma de base cuadrada que pese exactamente 432 g y quepa en una caja de 5 × 5 × 12 cm. Las medidas van en centímetros enteros.</p>
-                <p className="nb-caption">Mueve el lado y la altura y cambia el material. La caja aparece en discontinuo.</p>
+                <p className="nb-caption">Ajusta el lado y la altura con − / + y cambia el material. La caja aparece en discontinuo.</p>
                 <div className="nb-controls" data-notebook-interactive>
                   <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>

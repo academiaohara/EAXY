@@ -1,13 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { renderHandKatex, splitHandMath } from "@/components/lesson/notebook/ejercicios/hand-math";
+import { isHandSpecialChar, renderHandKatex, splitHandMath } from "@/components/lesson/notebook/ejercicios/hand-math";
 import katex from "katex";
 import { MAQUINAS_ELECTRICAS_DUDAS, MAQUINAS_ELECTRICAS_OPCIONES, MAQUINAS_ELECTRICAS_TEST } from "@/content/university/tests/maquinas-electricas";
 import { CALCULO_DUDAS, CALCULO_OPCIONES, CALCULO_TEST } from "@/content/university/tests/calculo";
+import { ALGEBRA_LINEAL_DUDAS, ALGEBRA_LINEAL_OPCIONES, ALGEBRA_LINEAL_TEST } from "@/content/university/tests/algebra-lineal";
+import { EMPRESA_DUDAS, EMPRESA_OPCIONES, EMPRESA_TEST } from "@/content/university/tests/empresa";
+import { FUNDAMENTOS_INFORMATICA_DUDAS, FUNDAMENTOS_INFORMATICA_OPCIONES, FUNDAMENTOS_INFORMATICA_TEST } from "@/content/university/tests/fundamentos-informatica";
+import { ESTADISTICA_DUDAS, ESTADISTICA_OPCIONES, ESTADISTICA_TEST } from "@/content/university/tests/estadistica";
+import { QUIMICA_DUDAS, QUIMICA_OPCIONES, QUIMICA_TEST } from "@/content/university/tests/quimica";
 
 /** Cada asignatura con su test, sus dudas y sus «¿por qué no?», por tema. */
 const SUBJECTS = [
   { test: MAQUINAS_ELECTRICAS_TEST, dudas: MAQUINAS_ELECTRICAS_DUDAS, opciones: MAQUINAS_ELECTRICAS_OPCIONES },
   { test: CALCULO_TEST, dudas: CALCULO_DUDAS, opciones: CALCULO_OPCIONES },
+  { test: ALGEBRA_LINEAL_TEST, dudas: ALGEBRA_LINEAL_DUDAS, opciones: ALGEBRA_LINEAL_OPCIONES },
+  { test: EMPRESA_TEST, dudas: EMPRESA_DUDAS, opciones: EMPRESA_OPCIONES },
+  { test: FUNDAMENTOS_INFORMATICA_TEST, dudas: FUNDAMENTOS_INFORMATICA_DUDAS, opciones: FUNDAMENTOS_INFORMATICA_OPCIONES },
+  { test: ESTADISTICA_TEST, dudas: ESTADISTICA_DUDAS, opciones: ESTADISTICA_OPCIONES },
+  { test: QUIMICA_TEST, dudas: QUIMICA_DUDAS, opciones: QUIMICA_OPCIONES },
 ];
 const QUESTIONS = SUBJECTS.flatMap((s) => Object.values(s.test).flat());
 const DOUBTS = QUESTIONS.flatMap((q) => (q.doubts ?? []).flatMap((section) => section.doubts.map((doubt) => ({ q, at: section.at, doubt }))));
@@ -27,13 +37,13 @@ const TEXTS = [
 function isCaveatChar(ch: string): boolean {
   const cp = ch.codePointAt(0)!;
   if (cp >= 0x20 && cp <= 0x7e) return true;
-  return " ​¡¿ÁÉÍÓÚÜÑáéíóúüñ°·×÷ªº«»ıˊ…€−".includes(ch);
+  return " ​¡¿ÁÉÍÓÚÜÑÅØáéíóúüñ°·×÷ªº«»ıˊ…€−".includes(ch);
 }
 
 describe("University; fórmulas del test", () => {
   it("frases, dudas y flechas de paso solo usan letras que se escriben a mano", () => {
-    // HandText dibuja a mano estas griegas, signos y subíndices; las flechas de paso, solo letras de Caveat.
-    const handText = (ch: string) => isCaveatChar(ch) || "ΦφδεημλωΔσπαθΩ√≈≤≥→⇒′₀₁₂₃₄₅₆₇₈₉²³".includes(ch);
+    // Lo que HandText dibuja a mano (griegas, signos, índices y cargas) lo dice él mismo; las flechas de paso, solo letras de Caveat.
+    const handText = (ch: string) => isCaveatChar(ch) || isHandSpecialChar(ch);
     const bad: string[] = [];
     for (const { id, say, tex } of TEXTS) {
       for (const ch of say) if (!handText(ch)) bad.push(`${id}: '${ch}' en «${say}»`);
@@ -48,13 +58,15 @@ describe("University; fórmulas del test", () => {
     const SUB = "máx|mín|Fe|cc|Rcc|Xcc|cu|Cu|mi|a|μ|σ|0|1|2|3|1n|2n|n|r|s|d|q|m|e|f|L|N|i|ab|bc|ca|2s|20|0n";
     const VARIABLE = new RegExp(`(?<![\\p{L}\\p{N}′'_])[A-ZΦεωσηδλφθ][′']?(?:${SUB})(?![\\p{L}\\p{N}′'])`, "gu");
     const WORDS = new Set(["En", "Un", "Es", "Ese", "Ir", "Ya", "Le", "Se", "Si", "Mi", "Ni", "La", "De", "Da", "Va", "ωs"]);
+    // En la hoja de cálculo (tema 7 de Informática), B2 o C3 son celdas: letra y fila, sin subíndice.
+    const isCell = (id: string, name: string) => id.startsWith("i7-") && /^[A-Z]\d+$/.test(name);
     const prose = [
       ...TEXTS.map(({ id, say }) => ({ id, text: say })),
       ...TEXTS.flatMap(({ id, tex }) => [...(tex ?? "").matchAll(/\\paso\{([^}]*)\}/g)].map((m) => ({ id, text: m[1]! }))),
     ];
     const bad: string[] = [];
     for (const { id, text } of prose)
-      for (const m of text.replace(/\$[^$]*\$/g, "").matchAll(VARIABLE)) if (!WORDS.has(m[0])) bad.push(`${id}: «${m[0]}» en «${text}»`);
+      for (const m of text.replace(/\$[^$]*\$/g, "").matchAll(VARIABLE)) if (!WORDS.has(m[0]) && !isCell(id, m[0])) bad.push(`${id}: «${m[0]}» en «${text}»`);
     expect(bad).toEqual([]);
   });
 

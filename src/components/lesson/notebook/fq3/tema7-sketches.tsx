@@ -1,32 +1,12 @@
 "use client";
 
 import { C } from "../kit";
-import { Sketch } from "../primitives";
-import { PERSONA_SRC, PersonaSketch } from "./tema1-sketches";
+import { FiguraTecnica } from "../figura-tecnica";
+import { CajaTaller } from "./mecanica";
+import { Pesa } from "./fuerzas";
+import { PersonaSketch } from "./tema1-sketches";
 
-export { PERSONA_SRC, PersonaSketch };
-
-export const CAJA_TALLER_SRC = "/lesson/notebook/algebra-2eso/caja-taller.png";
-export const AUTOBUS_SRC = "/lesson/notebook/proporcionalidad-2eso/autobus.png";
-export const PESA_SRC = "/lesson/notebook/ecuaciones-2eso/pesa.png";
-export const DINAMOMETRO_SRC = "/lesson/notebook/fuerzas-fq3/dinamometro.png";
-export const RAQUETA_NIEVE_SRC = "/lesson/notebook/fuerzas-fq3/raqueta-nieve.png";
-
-export const TEMA7_READY_SKETCH_SRCS = [
-  CAJA_TALLER_SRC,
-  AUTOBUS_SRC,
-  PERSONA_SRC,
-  PESA_SRC,
-] as const;
-
-export const TEMA7_SKETCH_SRCS = [
-  CAJA_TALLER_SRC,
-  AUTOBUS_SRC,
-  PERSONA_SRC,
-  PESA_SRC,
-  DINAMOMETRO_SRC,
-  RAQUETA_NIEVE_SRC,
-] as const;
+export { PersonaSketch };
 
 type SketchProps = {
   x: number;
@@ -36,18 +16,6 @@ type SketchProps = {
   opacity?: number;
   rotate?: number;
 };
-
-function CajaTallerFallback({ x, y, w }: { x: number; y: number; w: number }) {
-  const s = w / 72;
-  return (
-    <g pointerEvents="none">
-      <rect x={x - 32 * s} y={y - 24 * s} width={64 * s} height={48 * s} rx={4} fill={`${C.secant}2e`} stroke={C.ink} strokeWidth={1.6} />
-      <line x1={x - 32 * s} y1={y - 8 * s} x2={x + 32 * s} y2={y - 8 * s} stroke={C.secant} strokeWidth={1.2} />
-      <line x1={x - 32 * s} y1={y + 8 * s} x2={x + 32 * s} y2={y + 8 * s} stroke={C.secant} strokeWidth={1.2} />
-      <line x1={x - 24 * s} y1={y - 24 * s} x2={x + 24 * s} y2={y + 24 * s} stroke={`${C.secant}88`} strokeWidth={1.3} />
-    </g>
-  );
-}
 
 function AutobusFallback({ x, y, w }: { x: number; y: number; w: number }) {
   const s = w / 64;
@@ -59,22 +27,6 @@ function AutobusFallback({ x, y, w }: { x: number; y: number; w: number }) {
       <rect x={x + 9 * s} y={y - 8 * s} width={12 * s} height={8 * s} rx={1.5} fill="#fffef7" stroke={C.ink} strokeWidth={1} />
       <circle cx={x - 14 * s} cy={y + 11 * s} r={4.5 * s} fill="#fffef7" stroke={C.ink} strokeWidth={1.5} />
       <circle cx={x + 14 * s} cy={y + 11 * s} r={4.5 * s} fill="#fffef7" stroke={C.ink} strokeWidth={1.5} />
-    </g>
-  );
-}
-
-function PesaFallback({ x, y, h }: { x: number; y: number; h: number }) {
-  const s = h / 48;
-  return (
-    <g pointerEvents="none">
-      <circle cx={x} cy={y - 16 * s} r={4.5 * s} fill="none" stroke={C.ink} strokeWidth={1.6} />
-      <polygon
-        points={`${x - 9 * s},${y - 11 * s} ${x + 9 * s},${y - 11 * s} ${x + 14 * s},${y + 16 * s} ${x - 14 * s},${y + 16 * s}`}
-        fill={`${C.muted}44`}
-        stroke={C.ink}
-        strokeWidth={1.6}
-        strokeLinejoin="round"
-      />
     </g>
   );
 }
@@ -124,21 +76,41 @@ function RaquetaNieveFallback({ x, y, w }: { x: number; y: number; w: number }) 
 }
 
 export function CajaTallerSketch({ x, y, w = 72, h = 56, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={CAJA_TALLER_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<CajaTallerFallback x={x} y={y} w={w} />} />;
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <CajaTaller x={x} y={y} w={w} h={h} />
+    </FiguraTecnica>
+  );
 }
 
-export function AutobusSketch({ x, y, w = 64, h = 40, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={AUTOBUS_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<AutobusFallback x={x} y={y} w={w} />} />;
+export function AutobusSketch({ x, y, w = 64, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <AutobusFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }
 
 export function PesaSketch({ x, y, w = 42, h = 48, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={PESA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<PesaFallback x={x} y={y} h={h} />} />;
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <Pesa x={x} y={y} w={w} h={h} />
+    </FiguraTecnica>
+  );
 }
 
-export function DinamometroSketch({ x, y, w = 36, h = 56, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={DINAMOMETRO_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<DinamometroFallback x={x} y={y} h={h} />} />;
+export function DinamometroSketch({ x, y, h = 56, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <DinamometroFallback x={x} y={y} h={h} />
+    </FiguraTecnica>
+  );
 }
 
-export function RaquetaNieveSketch({ x, y, w = 116, h = 40, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={RAQUETA_NIEVE_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<RaquetaNieveFallback x={x} y={y} w={w} />} />;
+export function RaquetaNieveSketch({ x, y, w = 116, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <RaquetaNieveFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }

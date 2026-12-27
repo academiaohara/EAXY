@@ -1,12 +1,12 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
-import { Badge, CadBackdrop, ForceArrow, IsoBlock, TPAL, TecDefs, TechRail, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, ForceArrow, IsoBlock, TPAL, TecDefs, q, useLiveClock, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 08 Tecnología sostenible · 5. Reutilización y economía circular. */
 
@@ -180,6 +180,28 @@ function L56Body({
   const solved = result?.ok === true;
   const f = flows(state.reuse, state.recycle);
   const okLimit = f.landfill <= LIMIT + 1e-9;
+  const changeReuse = (next: number) => {
+    const clamped = Math.max(0, Math.min(MAX_REUSE, Math.round(next / 10) * 10));
+    setState((s) => (s.reuse === clamped ? s : { ...s, reuse: clamped, checked: false }));
+  };
+  const changeRecycle = (next: number) => {
+    const clamped = Math.max(0, Math.min(MAX_RECYCLE, Math.round(next / 10) * 10));
+    setState((s) => (s.recycle === clamped ? s : { ...s, recycle: clamped, checked: false }));
+  };
+  const onReuseKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 10 : -10;
+    changeReuse(state.reuse + dir);
+  };
+  const onRecycleKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 10 : -10;
+    changeRecycle(state.recycle + dir);
+  };
 
   return (
     <>
@@ -187,7 +209,7 @@ function L56Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Un barrio usa 100 kg de productos al año. Elige qué parte se reutiliza y qué parte de lo que se tira se recicla, para que al vertedero lleguen 20 kg o menos.</p>
-          <p className="nb-caption">Mueve las dos escalas. Las barras cambian al momento.</p>
+          <p className="nb-caption">Ajusta los porcentajes con − / + (o flechas). Las barras cambian al momento.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -198,41 +220,152 @@ function L56Body({
             <TecDefs id={id} />
             <CadBackdrop id={id} title="BALANCE DE FLUJO CIRCULAR · 100 kg/AÑO" />
 
-            <rect x={16} y={38} width={448} height={154} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+            <rect x={16} y={38} width={448} height={164} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
             <Bar y={46} label="materia prima nueva" value={f.fresh} color={TPAL.copperMid} />
             <Bar y={78} label="reutilizado" value={f.reused} color={TPAL.ok} />
             <Bar y={110} label="reciclado" value={f.recycled} color={TPAL.blueprint} />
             <Bar y={142} label="vertedero" value={f.landfill} color={solved || okLimit ? TPAL.ok : TPAL.warn} />
 
             <line x1={q(166 + LIMIT * 2.6)} x2={q(166 + LIMIT * 2.6)} y1={138} y2={170} stroke={TPAL.ok} strokeWidth={2} strokeDasharray="4 3" />
-            <Badge x={q(166 + LIMIT * 2.6)} y={182} text="máx. 20 kg" tone="ok" w={82} />
+            <Badge x={q(166 + LIMIT * 2.6)} y={184} text="máx. 20 kg" tone="ok" w={82} />
 
-            <TechRail
-              x0={148}
-              y={236}
-              width={236}
-              min={0}
-              max={MAX_REUSE}
-              step={10}
-              value={state.reuse}
-              label="reutilizar"
-              unit="%"
-              color={TPAL.ok}
-              onChange={(reuse) => setState((s) => (s.reuse === reuse ? s : { ...s, reuse, checked: false }))}
-            />
-            <TechRail
-              x0={148}
-              y={288}
-              width={236}
-              min={0}
-              max={MAX_RECYCLE}
-              step={10}
-              value={state.recycle}
-              label="reciclar lo tirado"
-              unit="%"
-              color={TPAL.blueprint}
-              onChange={(recycle) => setState((s) => (s.recycle === recycle ? s : { ...s, recycle, checked: false }))}
-            />
+            {/* Mando izquierdo: REUTILIZAR */}
+            <g>
+              <rect x={20} y={250} width={206} height={46} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={123} y={264} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                REUTILIZAR
+              </text>
+              <g
+                role="button"
+                tabIndex={state.reuse > 0 ? 0 : -1}
+                aria-label="Reducir reutilización en 10 %"
+                aria-disabled={state.reuse <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.reuse > 0 ? "pointer" : "default", opacity: state.reuse > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.reuse > 0) changeReuse(state.reuse - 10);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.reuse > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeReuse(state.reuse - 10);
+                  }
+                }}
+              >
+                <rect x={30} y={269} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.ok} strokeWidth={1.2} />
+                <text x={57} y={283.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.ok} pointerEvents="none">
+                  − 10
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`reutilizar: ${state.reuse} %`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onReuseKey}
+              >
+                <rect x={90} y={269} width={66} height={22} rx={5} fill={TPAL.okSoft} stroke={TPAL.ok} strokeWidth={1.3} />
+                <text x={123} y={283.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.reuse} %`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.reuse < MAX_REUSE ? 0 : -1}
+                aria-label="Aumentar reutilización en 10 %"
+                aria-disabled={state.reuse >= MAX_REUSE}
+                data-notebook-interactive="true"
+                style={{ cursor: state.reuse < MAX_REUSE ? "pointer" : "default", opacity: state.reuse < MAX_REUSE ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.reuse < MAX_REUSE) changeReuse(state.reuse + 10);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.reuse < MAX_REUSE) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeReuse(state.reuse + 10);
+                  }
+                }}
+              >
+                <rect x={162} y={269} width={54} height={22} rx={5} fill="#f8fafc" stroke={TPAL.ok} strokeWidth={1.2} />
+                <text x={189} y={283.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.ok} pointerEvents="none">
+                  + 10
+                </text>
+              </g>
+            </g>
+
+            {/* Mando derecho: RECICLAR LO TIRADO */}
+            <g>
+              <rect x={242} y={250} width={218} height={46} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <text x={351} y={264} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                RECICLAR LO TIRADO
+              </text>
+              <g
+                role="button"
+                tabIndex={state.recycle > 0 ? 0 : -1}
+                aria-label="Reducir reciclaje en 10 %"
+                aria-disabled={state.recycle <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.recycle > 0 ? "pointer" : "default", opacity: state.recycle > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.recycle > 0) changeRecycle(state.recycle - 10);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.recycle > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeRecycle(state.recycle - 10);
+                  }
+                }}
+              >
+                <rect x={252} y={269} width={56} height={22} rx={5} fill="#f8fafc" stroke={TPAL.blueprint} strokeWidth={1.2} />
+                <text x={280} y={283.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.blueprint} pointerEvents="none">
+                  − 10
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`reciclar lo tirado: ${state.recycle} %`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onRecycleKey}
+              >
+                <rect x={314} y={269} width={74} height={22} rx={5} fill={TPAL.blueprintSoft} stroke={TPAL.blueprint} strokeWidth={1.3} />
+                <text x={351} y={283.5} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.recycle} %`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.recycle < MAX_RECYCLE ? 0 : -1}
+                aria-label="Aumentar reciclaje en 10 %"
+                aria-disabled={state.recycle >= MAX_RECYCLE}
+                data-notebook-interactive="true"
+                style={{ cursor: state.recycle < MAX_RECYCLE ? "pointer" : "default", opacity: state.recycle < MAX_RECYCLE ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.recycle < MAX_RECYCLE) changeRecycle(state.recycle + 10);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.recycle < MAX_RECYCLE) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeRecycle(state.recycle + 10);
+                  }
+                }}
+              >
+                <rect x={394} y={269} width={56} height={22} rx={5} fill="#f8fafc" stroke={TPAL.blueprint} strokeWidth={1.2} />
+                <text x={422} y={283.5} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.blueprint} pointerEvents="none">
+                  + 10
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

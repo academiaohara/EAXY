@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ExamQuiz, TopicQuiz, type QuizItem } from "@/components/university/test-quiz";
 import { UNIVERSITY_SUBJECTS } from "@/content/university/catalog";
-import { TEST_SCORING, testScore, universitySubjectTest, universityTopicTest } from "@/content/university/tests";
+import { EXAM_SIZE, universitySubjectTest, universityTopicTest } from "@/content/university/tests";
 
 afterEach(() => {
   cleanup();
@@ -48,13 +48,6 @@ describe("University; test por tema y simulacro", () => {
       expect(new Set(questions.map((q) => q.answer)).size, topic.slug).toBeGreaterThanOrEqual(3);
     }
     expect(universitySubjectTest(subject.slug).length).toBe(ids.size);
-  });
-
-  it("la nota sigue el examen: +0,5 por acierto y −0,17 por fallo", () => {
-    expect(TEST_SCORING.size * TEST_SCORING.right).toBe(10);
-    expect(testScore(20, 0)).toBe(10);
-    expect(testScore(10, 6)).toBe(3.98);
-    expect(testScore(0, 0)).toBe(0);
   });
 
   const next = () => fireEvent.click(screen.getByRole("button", { name: "Hoja siguiente" }));
@@ -198,7 +191,7 @@ describe("University; test por tema y simulacro", () => {
     expect(resetSaved.allAnswers).toEqual({});
   });
 
-  it("el simulacro saca 20 preguntas, una por hoja, y las puntúa al corregir", () => {
+  it("el simulacro saca 20 preguntas, una por hoja, y al corregir cuenta aciertos, fallos y en blanco, sin nota", () => {
     const items = Array.from({ length: 30 }, (_, k) => item(k));
     render(<ExamQuiz id="e" title="Simulacro de test" items={items} />);
     expect(screen.queryByRole("navigation", { name: "Hojas del cuaderno" })).toBeNull();
@@ -214,10 +207,13 @@ describe("University; test por tema y simulacro", () => {
     next();
     answer(/a\d+$/);
     fireEvent.click(screen.getByTestId("quiz-go-summary"));
-    expect(screen.getByTestId("exam-correct").textContent).toContain("Contestadas 3 de 20");
+    expect(screen.getByTestId("exam-correct").textContent).toContain(`Contestadas 3 de ${EXAM_SIZE}`);
+    expect(screen.getByTestId("exam-correct").textContent).not.toMatch(/suma|resta|punto/);
     fireEvent.click(screen.getByRole("button", { name: "Corregir" }));
     const score = screen.getByTestId("exam-score").textContent;
-    expect(score).toContain("0,83 sobre 10");
+    expect(screen.getByRole("heading", { name: "Resultado del simulacro" })).toBeInTheDocument();
+    expect(score).toContain("2 de 20");
+    expect(score).not.toMatch(/nota|punto|sobre 10|[+−]\d/i);
     expect(score).toContain("2 aciertos");
     expect(score).toContain("1 fallo");
     expect(score).toContain("17 en blanco");

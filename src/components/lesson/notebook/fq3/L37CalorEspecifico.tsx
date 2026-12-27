@@ -67,7 +67,7 @@ function Thermo({ x, y, T, color, label, targetT }: { x: number; y: number; T: n
       {targetY !== null && (
         <g>
           <line x1={x - 11} x2={x + 14} y1={targetY} y2={targetY} stroke={C.tangent} strokeWidth={1.6} strokeDasharray="3 2" />
-          <text x={x - 76} y={targetY - 6} fontSize={11} fontWeight={600} fill={C.tangent}>
+          <text x={x - 14} y={targetY - 6} textAnchor="end" fontSize={11} fontWeight={600} fill={C.tangent}>
             meta 120 °C
           </text>
         </g>
@@ -82,7 +82,11 @@ function Thermo({ x, y, T, color, label, targetT }: { x: number; y: number; T: n
   );
 }
 
-function Calentador({state, setState}: {state: State; setState: Dispatch<SetStateAction<State>>}) {
+function Calentador({ state, setState, solved }: {
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+  solved: boolean;
+}) {
   const [on, setOn] = useState(false);
   const running = on && state.t > 0 && state.t < 100 && !state.checked;
   useEffect(() => {
@@ -102,7 +106,11 @@ function Calentador({state, setState}: {state: State; setState: Dispatch<SetStat
     {[
       {label:running?"Pausar":"Calentar", disabled:state.t===100, act:()=>running?setOn(false):advance(true)},
       {label:"Pulso 10 s", disabled:state.t===100 || running, act:()=>advance(false)},
-      {label:"Reiniciar", disabled:state.t===0, act:()=>{setOn(false);setState({t:0,checked:false});}},
+      ...(!solved ? [{
+        label: "Reiniciar",
+        disabled: state.t === 0,
+        act: () => { setOn(false); setState(INITIAL); },
+      }] : []),
     ].map(({label,disabled,act},i) => (
       <Piece key={i} label={label} disabled={disabled} act={act}>
         <g transform={`translate(${132+i*108} 260)`} opacity={disabled ? 0.4 : 1}>
@@ -292,7 +300,7 @@ export default function L37CalorEspecifico() {
 
                   <Thermo x={126} y={209} T={Tfe} targetT={TARGET_T} color={solved ? C.tangent : C.derivative} label="1 kg de hierro" />
                   <Thermo x={330} y={209} T={Tw} color={C.curve} label="1 kg de agua" />
-                  <Calentador state={state} setState={setState} />
+                  <Calentador state={state} setState={setState} solved={solved} />
                 </svg>
               </div>
             </div>

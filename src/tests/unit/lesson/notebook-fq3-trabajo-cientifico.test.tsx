@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L01, { checkFair, period } from "@/components/lesson/notebook/fq3/L01Pendulo";
@@ -7,7 +5,6 @@ import L02, { checkScale, scientific } from "@/components/lesson/notebook/fq3/L0
 import L03, { checkFactors, convert, fmt } from "@/components/lesson/notebook/fq3/L03Factores";
 import L04, { checkFit, sides } from "@/components/lesson/notebook/fq3/L04Ajuste";
 import { pow10 } from "@/components/lesson/notebook/fq3/ciencia";
-import { TEMA1_SKETCH_SRCS } from "@/components/lesson/notebook/fq3/tema1-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -123,16 +120,6 @@ describe("Física y Química 3.º ESO · 01 El trabajo científico", () => {
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("todos los PNG de libreta del tema existen y pesan menos de 150 KB", () => {
-    for (const src of TEMA1_SKETCH_SRCS) {
-      const fullPath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      expect(fs.existsSync(fullPath)).toBe(true);
-      const size = fs.statSync(fullPath).size;
-      expect(size).toBeGreaterThan(0);
-      expect(size).toBeLessThan(150 * 1024);
     }
   });
 

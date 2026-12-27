@@ -5,8 +5,12 @@ problemas y parciales (todos del primer parcial: Temas 1 y 2, con test de 5 preg
 
 ## Decisiones (19-12-2026)
 
-- **Genérico:** sin universidad, grupos ni fechas. Ejercicios y test con datos propios, del tipo de los de las hojas
-  y los parciales; nada copiado.
+- **Genérico:** sin universidad, grupos ni fechas. Ejercicios y test propios, del tipo de los de las hojas y los
+  parciales.
+- **Ejercicios reales (20-12-2026):** también entran los problemas de las hojas y de los parciales, aunque sean
+  idénticos, y las preguntas de test de los parciales. Nunca se dice de qué universidad son (que nadie piense que
+  no le sirve): en `source` solo «Examen parcial» o «Hoja de problemas; n». Los PDF de teoría no traen ejercicios. Hechos los cuatro
+  temas: cada `*Ejercicios.tsx` junta los propios y los de su `*Examen.tsx`, con sus dudas en `uni-calN-examen.ts`.
 - **Examen:** `theoryExam: "test"` → test por tema y simulacro, además de los ejercicios resueltos.
 - **Dibujos:** estilo Máquinas Eléctricas (SVG técnico hecho en código, sin PNG).
 - **Tema a tema**: los cuatro temas hechos con el mismo patrón.
@@ -53,11 +57,18 @@ problemas y parciales (todos del primer parcial: Temas 1 y 2, con test de 5 preg
   `Rotulo3D`, `Plano3D` (plano tangente), `Flecha3D`, `Nivel3D` (curva de nivel a su altura o en el suelo) y
   `ArrastreZ` (asa vertical en 3D). En 2D, sobre `Grafica`: `Niveles` (curvas de nivel por *marching squares*),
   `Region` (dominio sombreado) y `Flecha` (gradiente).
-- Ejercicios: `notebook/ejercicios/uni-calc/FuncionesEjercicios.tsx` (17) e `IntegralEjercicios.tsx` (20) y
-  `SeriesEjercicios.tsx` (20) y `VariasVariablesEjercicios.tsx` (20), por tipo; dudas del tutor en
+- Ejercicios: `notebook/ejercicios/uni-calc/FuncionesEjercicios.tsx` (17 propios + 37 de examen y hoja en
+  `FuncionesExamen.tsx`, dudas en `uni-cal1-examen.ts`, desde el índice 17) e `IntegralEjercicios.tsx` (20 propios + 28
+  de examen y hoja en `IntegralExamen.tsx`, dudas en `uni-cal2-examen.ts`, desde el índice 20) y
+  `SeriesEjercicios.tsx` (20 propios + 22 de la hoja, apartados agrupados, en `SeriesExamen.tsx`;
+  dudas en `uni-cal3-examen.ts`) y `VariasVariablesEjercicios.tsx` (20 propios + 19 de la hoja en
+  `VariasVariablesExamen.tsx`; dudas en `uni-cal4-examen.ts`), por tipo; dudas del tutor en
   `src/lib/tutor/dudas/uni-cal1.ts` … `uni-cal4.ts`; índice en
   `content/university/exercise-index.ts`.
 - Test: `src/content/university/tests/calculo/` (`tema-1.ts`, `-dudas.ts`, `-opciones.ts`) agregado en
-  `tests/calculo.ts`. 21 preguntas en el Tema 1 y 19 en el Tema 2 (`tema-2*.ts`) y 19 en el Tema 3
+  `tests/calculo.ts`. 21 preguntas en el Tema 1, más 23 de parciales (`tema-1-examen*.ts`), y 19 en el Tema 2 (`tema-2*.ts`), más 2 de parciales (`tema-2-examen*.ts`), y 19 en el Tema 3
   (`tema-3*.ts`) y 20 en el Tema 4 (`tema-4*.ts`).
 - Tests: `notebook-uni-cal1.test.tsx`, `notebook-uni-cal2.test.tsx`, `notebook-uni-cal3.test.tsx`, `notebook-uni-cal4.test.tsx`, más los generales de University, tutor y glifos manuscritos.
+
+- Fórmulas en la pizarra: escribir las implicaciones como ` \Rightarrow `, sin `\ ` delante; la letra a mano parte
+  la fórmula por la flecha y un `\ ` suelto al final de un trozo rompe KaTeX.

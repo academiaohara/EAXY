@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Feedback } from "../derivadas-1bach/shared";
 import { CheckButton, Notebook, Reveal, type NotebookPage } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { Badge, CadBackdrop, TPAL, TecDefs, TechRail, ToggleChip, q, useTecId } from "../tec1/dibujo-tec";
+import { Badge, CadBackdrop, TPAL, TecDefs, ToggleChip, q, useTecId } from "../tec1/dibujo-tec";
 import { SvgButton } from "../tec1/robot";
 
 /** Tecnología 2.º ESO · 01 Proyecto tecnológico · 6. Memoria técnica, presentación y trabajo en equipo. */
@@ -200,7 +200,7 @@ function PresentationChallengeScene({
       <TecDefs id={id} />
       <CadBackdrop id={id} title="Cronómetro · exposición de 8 minutos" />
 
-      <Badge x={392} y={24} text={`Total: ${tot} / 8 min`} tone={tot === 8 && solved ? "ok" : tot === 8 ? "blue" : "warn"} w={122} />
+      <Badge x={392} y={25} text={`Total: ${tot} / 8 min`} tone={tot === 8 && solved ? "ok" : tot === 8 ? "blue" : "warn"} w={122} />
 
       {/* Línea de tiempo 0..12 min */}
       <rect x={32} y={48} width={416} height={32} rx={6} fill="#e2e8f0" />
@@ -212,7 +212,7 @@ function PresentationChallengeScene({
           </text>
         </g>
       ))}
-      <line x1={q(32 + 8 * scale)} x2={q(32 + 8 * scale)} y1={40} y2={90} stroke={TPAL.ink} strokeWidth={2} strokeDasharray="4 3" />
+      <line x1={q(32 + 8 * scale)} x2={q(32 + 8 * scale)} y1={40} y2={85} stroke={TPAL.ink} strokeWidth={2} strokeDasharray="4 3" />
       <text x={q(32 + 8 * scale)} y={102} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.ink}>
         límite 8 min
       </text>
@@ -228,22 +228,105 @@ function PresentationChallengeScene({
         color={state.showProto ? TPAL.ok : TPAL.warn}
       />
 
-      {labels.map((lbl, idx) => (
-        <TechRail
-          key={lbl}
-          x0={132}
-          y={168 + idx * 36}
-          width={246}
-          min={1}
-          max={4}
-          step={1}
-          value={state.times[idx]}
-          label={lbl}
-          unit="min"
-          color={colors[idx]}
-          onChange={(v) => v !== state.times[idx] && onSetTime(idx, v)}
-        />
-      ))}
+      {labels.map((lbl, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const x = col === 0 ? 24 : 248;
+        const y = row === 0 ? 158 : 228;
+        const cx = x + 104;
+        const val = state.times[idx];
+        const color = colors[idx];
+        const onKey = (e: KeyboardEvent<SVGGElement>) => {
+          if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+            e.preventDefault();
+            e.stopPropagation();
+            if (val < 4) onSetTime(idx, val + 1);
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+            e.preventDefault();
+            e.stopPropagation();
+            if (val > 1) onSetTime(idx, val - 1);
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            e.stopPropagation();
+            if (val !== 1) onSetTime(idx, 1);
+          } else if (e.key === "End") {
+            e.preventDefault();
+            e.stopPropagation();
+            if (val !== 4) onSetTime(idx, 4);
+          }
+        };
+        return (
+          <g key={lbl}>
+            <rect x={x} y={y} width={208} height={58} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.2} />
+            <text x={cx} y={y + 18} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={color}>
+              {lbl.toUpperCase()}
+            </text>
+            <g
+              role="button"
+              tabIndex={val > 1 ? 0 : -1}
+              aria-label={`Restar 1 minuto a ${lbl}`}
+              aria-disabled={val <= 1}
+              data-notebook-interactive="true"
+              style={{ cursor: val > 1 ? "pointer" : "default", opacity: val > 1 ? 1 : 0.45 }}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (val > 1) onSetTime(idx, val - 1);
+              }}
+              onKeyDown={(e) => {
+                if ((e.key === "Enter" || e.key === " ") && val > 1) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onSetTime(idx, val - 1);
+                }
+              }}
+            >
+              <rect x={x + 8} y={y + 26} width={58} height={22} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+              <text x={x + 37} y={y + 41} textAnchor="middle" fontSize={10} fontWeight={700} fill={color} pointerEvents="none">
+                − 1 min
+              </text>
+            </g>
+
+            <g
+              role="button"
+              tabIndex={0}
+              aria-label={`${lbl}: ${val} min`}
+              data-notebook-interactive="true"
+              style={{ cursor: "ew-resize" }}
+              onKeyDown={onKey}
+            >
+              <rect x={x + 72} y={y + 26} width={64} height={22} rx={5} fill={`${color}18`} stroke={color} strokeWidth={1.1} />
+              <text x={cx} y={y + 41} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                {`${val} min`}
+              </text>
+            </g>
+
+            <g
+              role="button"
+              tabIndex={val < 4 ? 0 : -1}
+              aria-label={`Sumar 1 minuto a ${lbl}`}
+              aria-disabled={val >= 4}
+              data-notebook-interactive="true"
+              style={{ cursor: val < 4 ? "pointer" : "default", opacity: val < 4 ? 1 : 0.45 }}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (val < 4) onSetTime(idx, val + 1);
+              }}
+              onKeyDown={(e) => {
+                if ((e.key === "Enter" || e.key === " ") && val < 4) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onSetTime(idx, val + 1);
+                }
+              }}
+            >
+              <rect x={x + 142} y={y + 26} width={58} height={22} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+              <text x={x + 171} y={y + 41} textAnchor="middle" fontSize={10} fontWeight={700} fill={color} pointerEvents="none">
+                + 1 min
+              </text>
+            </g>
+          </g>
+        );
+      })}
     </svg>
   );
 }

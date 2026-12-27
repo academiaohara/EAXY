@@ -1,6 +1,6 @@
 "use client";
 
-import type { PointerEvent } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
@@ -13,7 +13,6 @@ import {
   IsoBlock,
   q,
   TecDefs,
-  TechRail,
   TPAL,
   useLiveClock,
   useTecId,
@@ -243,6 +242,11 @@ function L25Body({
       .map((l, i) => `Q${q(X0 + (posts[i]! + l / 2) * PX)},${q(BEAM + 2 * sag(l))} ${q(X0 + posts[i + 1]! * PX)},${BEAM}`)
       .join(" ");
 
+  const movePillar = (which: "a" | "b", next: number) => {
+    const m = Math.max(1, Math.min(11, Math.round(next)));
+    setState((st) => (st[which] === m ? st : { ...st, [which]: m, checked: false }));
+  };
+
   const dragPillar = (which: "a" | "b") => (e: PointerEvent<SVGGElement>) => {
     const svg = e.currentTarget.ownerSVGElement;
     const matrix = svg?.getScreenCTM?.();
@@ -251,8 +255,15 @@ function L25Body({
     pt.x = e.clientX;
     pt.y = e.clientY;
     const local = pt.matrixTransform(matrix.inverse());
-    const m = Math.max(1, Math.min(11, Math.round((local.x - X0) / PX)));
-    setState((st) => (st[which] === m ? st : { ...st, [which]: m, checked: false }));
+    movePillar(which, (local.x - X0) / PX);
+  };
+
+  const onPillarKey = (which: "a" | "b") => (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1;
+    movePillar(which, state[which] + dir);
   };
 
   return (
@@ -261,7 +272,7 @@ function L25Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Una viga de 12 m se apoya en dos pilares en sus extremos. Coloca dos pilares más para que ningún tramo de viga sin apoyo pase de 4 m.</p>
-          <p className="nb-caption">Arrastra los pilares A y B bajo la viga o muévelos con los rieles.</p>
+          <p className="nb-caption">Arrastra los pilares A y B bajo la viga o muévelos con − / +.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
           </div>
@@ -303,7 +314,7 @@ function L25Body({
                   key={which}
                   role="button"
                   tabIndex={0}
-                  aria-label={`Arrastrar pilar ${which.toUpperCase()} bajo la viga`}
+                  aria-label={`pilar ${which.toUpperCase()}: ${m} m`}
                   data-notebook-interactive="true"
                   style={{ cursor: "ew-resize" }}
                   onPointerDown={(e) => {
@@ -322,10 +333,14 @@ function L25Body({
                   onPointerUp={(e) => {
                     if (e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.releasePointerCapture?.(e.pointerId);
                   }}
+                  onKeyDown={onPillarKey(which)}
                 >
                   <rect x={px - 14} y={BEAM + 4} width={28} height={GROUND - BEAM - 4} fill="transparent" />
                   <rect x={px - 7} y={BEAM + 4} width={14} height={GROUND - BEAM - 4} fill={col} fillOpacity={0.25} stroke={col} strokeWidth={1.5} />
-                  <rect x={px - 13} y={GROUND - 7} width={26} height={7} rx={2} fill={col} />
+                  <rect x={px - 13} y={GROUND - 9} width={26} height={9} rx={2} fill={col} />
+                  <text x={px} y={GROUND - 2} textAnchor="middle" fontSize={6.5} fontWeight={700} fill="#ffffff" pointerEvents="none">
+                    ◄ ►
+                  </text>
                   <text x={px} y={BEAM + 24} textAnchor="middle" fontSize={10} fontWeight={700} fill={col} pointerEvents="none">
                     {which.toUpperCase()}
                   </text>
@@ -352,32 +367,76 @@ function L25Body({
               ) : null,
             )}
 
-            <TechRail
-              x0={138}
-              y={266}
-              width={236}
-              min={1}
-              max={11}
-              step={1}
-              value={state.a}
-              label="pilar A"
-              unit="m"
-              color={TPAL.blueprint}
-              onChange={(v) => setState((st) => (st.a === v ? st : { ...st, a: v, checked: false }))}
-            />
-            <TechRail
-              x0={138}
-              y={296}
-              width={236}
-              min={1}
-              max={11}
-              step={1}
-              value={state.b}
-              label="pilar B"
-              unit="m"
-              color={TPAL.accent}
-              onChange={(v) => setState((st) => (st.b === v ? st : { ...st, b: v, checked: false }))}
-            />
+            {/* Mandos inferiores para mover pilares A y B */}
+            {(["a", "b"] as const).map((which, idx) => {
+              const cardX = idx === 0 ? 24 : 254;
+              const m = state[which];
+              const col = which === "a" ? TPAL.blueprint : TPAL.accent;
+              const soft = which === "a" ? TPAL.blueprintSoft : TPAL.accentSoft;
+              const name = which.toUpperCase();
+              return (
+                <g key={`ctrl-${which}`}>
+                  <rect x={cardX} y={262} width={202} height={38} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+                  <text x={cardX + 101} y={273.5} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={TPAL.muted} pointerEvents="none">
+                    {`PILAR ${name}`}
+                  </text>
+                  <g
+                    role="button"
+                    tabIndex={m > 1 ? 0 : -1}
+                    aria-label={`Mover pilar ${name} a la izquierda`}
+                    aria-disabled={m <= 1}
+                    data-notebook-interactive="true"
+                    style={{ cursor: m > 1 ? "pointer" : "default", opacity: m > 1 ? 1 : 0.45 }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (m > 1) movePillar(which, m - 1);
+                    }}
+                    onKeyDown={(e) => {
+                      if ((e.key === "Enter" || e.key === " ") && m > 1) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        movePillar(which, m - 1);
+                      }
+                    }}
+                  >
+                    <rect x={cardX + 10} y={277} width={58} height={19} rx={5} fill="#f8fafc" stroke={col} strokeWidth={1.2} />
+                    <text x={cardX + 39} y={290} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={col} pointerEvents="none">
+                      − 1 m
+                    </text>
+                  </g>
+                  <g pointerEvents="none">
+                    <rect x={cardX + 74} y={277} width={54} height={19} rx={5} fill={soft} stroke={col} strokeWidth={1.2} />
+                    <text x={cardX + 101} y={290} textAnchor="middle" fontSize={10} fontWeight={700} fill={TPAL.ink}>
+                      {`${m} m`}
+                    </text>
+                  </g>
+                  <g
+                    role="button"
+                    tabIndex={m < 11 ? 0 : -1}
+                    aria-label={`Mover pilar ${name} a la derecha`}
+                    aria-disabled={m >= 11}
+                    data-notebook-interactive="true"
+                    style={{ cursor: m < 11 ? "pointer" : "default", opacity: m < 11 ? 1 : 0.45 }}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (m < 11) movePillar(which, m + 1);
+                    }}
+                    onKeyDown={(e) => {
+                      if ((e.key === "Enter" || e.key === " ") && m < 11) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        movePillar(which, m + 1);
+                      }
+                    }}
+                  >
+                    <rect x={cardX + 134} y={277} width={58} height={19} rx={5} fill="#f8fafc" stroke={col} strokeWidth={1.2} />
+                    <text x={cardX + 163} y={290} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={col} pointerEvents="none">
+                      + 1 m
+                    </text>
+                  </g>
+                </g>
+              );
+            })}
           </svg>
         </div>
       </div>

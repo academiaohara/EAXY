@@ -1,16 +1,15 @@
 ---
-description: Estilo y ubicación de PNG de lecciones interactivas
+description: Ilustración técnica en SVG para lecciones interactivas
 globs:
   - Assets/**
   - public/lesson/**
   - src/components/lesson/stage/modules/**
+  - src/components/lesson/notebook/**
+  - src/components/lesson/anim/**
 ---
 
 # Ilustraciones de lecciones
 
-Al añadir o pedir imágenes para escenarios stage:
+Crear las ilustraciones nuevas en SVG técnico con líneas regulares y sin acabado sketch. Usar Máquinas Eléctricas (`src/components/lesson/notebook/uni-me/`) como referencia visual. Las cifras del ejercicio las dibuja la escena a partir de sus datos.
 
-- **Estilo:** dibujo 1.º ESO (libro de texto), no foto. Referencia: `public/lesson/mul-div-naturales/ticket.png`.
-- **Formato:** PNG fondo transparente; sin marcas; sin cifras del ejercicio en el dibujo (totales en UI).
-- **Rutas:** entrega en `Assets/` → copiar a `public/lesson/<carpeta>/` → cablear en `ASSETS` del módulo.
-- **Prompts, tamaños y tabla mul-div:** `docs/lesson-illustrations.md` (leer antes de generar o integrar PNG).
+Consultar `docs/lesson-illustrations.md` para la pauta visual y el inventario histórico de imágenes. Aplicar la pauta SVG al retomar encargos antiguos.

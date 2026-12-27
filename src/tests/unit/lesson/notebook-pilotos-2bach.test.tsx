@@ -64,6 +64,31 @@ describe("2.º Bach y CCSS II; lecciones que abrían los pilotos", () => {
     }
   }, 60_000);
 
+  it("muestra la dimensión de C después de comparar las dimensiones interiores", async () => {
+    openAt(key(0), 1);
+    const Lesson = await load("Pt163Producto");
+    render(<Lesson />);
+    const drawing = screen.getByRole("img", { name: "Dimensiones del producto de A por B" });
+    const step = screen.getAllByRole("button", { name: /^Ir al paso/ });
+    fireEvent.click(step[1]!);
+    expect(drawing.textContent).toContain("3 columnas y 3 filas");
+    expect(drawing.textContent).not.toContain("2 filas × 2 columnas");
+    fireEvent.click(step[2]!);
+    expect(drawing.textContent).toContain("2 filas × 2 columnas");
+  });
+
+  it("mantiene los factores visibles en ambos órdenes", async () => {
+    openAt(key(0), 2);
+    const Lesson = await load("Pt163Producto");
+    render(<Lesson />);
+    fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
+    const drawing = screen.getByRole("img", { name: "Comparación de AB y BA" });
+    const labels = Array.from(drawing.querySelectorAll("text"), (node) => node.textContent);
+    expect(labels.filter((v) => v && /^[AB]+$/.test(v))).toEqual(["A", "B", "AB", "B", "A", "BA"]);
+    expect(drawing.textContent).toContain("2×2");
+    expect(drawing.textContent).toContain("3×3");
+  });
+
   it("los retos se resuelven manipulando el dibujo", async () => {
     const tap = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
     const solve: Record<string, () => void> = {

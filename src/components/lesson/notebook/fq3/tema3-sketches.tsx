@@ -1,30 +1,11 @@
 "use client";
 
 import { C } from "../kit";
-import { Sketch } from "../primitives";
-import { GLOBO_HELIO_SRC, GloboHelioSketch, SAL_CRISTAL_SRC, SalCristalSketch } from "./tema2-sketches";
+import { FiguraTecnica } from "../figura-tecnica";
+import { BalanzaPesas } from "./materiales";
+import { GloboHelioSketch, SalCristalSketch } from "./tema2-sketches";
 
-export { GLOBO_HELIO_SRC, GloboHelioSketch, SAL_CRISTAL_SRC, SalCristalSketch };
-
-export const BALANZA_PESAS_SRC = "/lesson/notebook/algebra-2eso/balanza-pesas.png";
-export const GOTA_AGUA_SRC = "/lesson/notebook/compuestos-fq3/gota-agua.png";
-export const CABLE_COBRE_SRC = "/lesson/notebook/compuestos-fq3/cable-cobre.png";
-export const MATRAZ_ETIQUETA_SRC = "/lesson/notebook/compuestos-fq3/matraz-etiqueta.png";
-
-export const TEMA3_READY_SKETCH_SRCS = [
-  SAL_CRISTAL_SRC,
-  GLOBO_HELIO_SRC,
-  BALANZA_PESAS_SRC,
-] as const;
-
-export const TEMA3_SKETCH_SRCS = [
-  SAL_CRISTAL_SRC,
-  GLOBO_HELIO_SRC,
-  BALANZA_PESAS_SRC,
-  GOTA_AGUA_SRC,
-  CABLE_COBRE_SRC,
-  MATRAZ_ETIQUETA_SRC,
-] as const;
+export { GloboHelioSketch, SalCristalSketch };
 
 type SketchProps = {
   x: number;
@@ -34,24 +15,6 @@ type SketchProps = {
   opacity?: number;
   rotate?: number;
 };
-
-function BalanzaPesasFallback({ x, y, w }: { x: number; y: number; w: number }) {
-  const s = w / 60;
-  return (
-    <g>
-      <line x1={x} y1={y - 16 * s} x2={x} y2={y + 14 * s} stroke={C.ink} strokeWidth={1.8} strokeLinecap="round" />
-      <line x1={x - 14 * s} y1={y + 14 * s} x2={x + 14 * s} y2={y + 14 * s} stroke={C.ink} strokeWidth={2} strokeLinecap="round" />
-      <line x1={x - 20 * s} y1={y - 10 * s} x2={x + 20 * s} y2={y - 10 * s} stroke={C.derivative} strokeWidth={1.8} strokeLinecap="round" />
-      {[-18, 18].map((dx) => (
-        <g key={dx}>
-          <line x1={x + dx * s} y1={y - 10 * s} x2={x + (dx - 5) * s} y2={y + 4 * s} stroke={C.ink} strokeWidth={1.1} />
-          <line x1={x + dx * s} y1={y - 10 * s} x2={x + (dx + 5) * s} y2={y + 4 * s} stroke={C.ink} strokeWidth={1.1} />
-          <path d={`M${x + (dx - 7) * s},${y + 4 * s} Q${x + dx * s},${y + 9 * s} ${x + (dx + 7) * s},${y + 4 * s} Z`} fill={`${C.curve}38`} stroke={C.ink} strokeWidth={1.3} />
-        </g>
-      ))}
-    </g>
-  );
-}
 
 function GotaAguaFallback({ x, y, h }: { x: number; y: number; h: number }) {
   const s = h / 40;
@@ -103,17 +66,33 @@ function MatrazEtiquetaFallback({ x, y, h }: { x: number; y: number; h: number }
 }
 
 export function BalanzaPesasSketch({ x, y, w = 56, h = 48, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={BALANZA_PESAS_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<BalanzaPesasFallback x={x} y={y} w={w} />} />;
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <BalanzaPesas x={x} y={y} w={w} h={h} />
+    </FiguraTecnica>
+  );
 }
 
-export function GotaAguaSketch({ x, y, w = 32, h = 42, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={GOTA_AGUA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<GotaAguaFallback x={x} y={y} h={h} />} />;
+export function GotaAguaSketch({ x, y, h = 42, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <GotaAguaFallback x={x} y={y} h={h} />
+    </FiguraTecnica>
+  );
 }
 
-export function CableCobreSketch({ x, y, w = 54, h = 40, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={CABLE_COBRE_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<CableCobreFallback x={x} y={y} w={w} />} />;
+export function CableCobreSketch({ x, y, w = 54, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <CableCobreFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }
 
-export function MatrazEtiquetaSketch({ x, y, w = 36, h = 44, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={MATRAZ_ETIQUETA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<MatrazEtiquetaFallback x={x} y={y} h={h} />} />;
+export function MatrazEtiquetaSketch({ x, y, h = 44, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <MatrazEtiquetaFallback x={x} y={y} h={h} />
+    </FiguraTecnica>
+  );
 }

@@ -1,6 +1,8 @@
 # De un PDF del libro a un tema de lecciones
 
-Receta usada para las unidades 1–10 de **Tecnología Industrial II** (curso `tecnologia-industrial-2-bachillerato`). Sirve para cualquier libro troceado en PDF. Ejemplo completo y reciente: unidad 10, módulo `10-sistemas-automaticos`.
+> **Aviso (27-12-2026):** esta receta escribe lecciones en `src/data/lessons/`, formato que solo conserva Dibujo Técnico. Los temas de Matemáticas, Física, Química y Tecnología se hacen en libreta (`docs/cuaderno-libreta.md`). El ejemplo de la unidad 10 está en `_archivo/lecciones-antiguas/`.
+
+Receta usada para las unidades 1–10 de **Tecnología Industrial II** (hoy el único curso de Tecnología de 2.º Bachillerato) (curso `tecnologia-industrial-2-bachillerato`). Sirve para cualquier libro troceado en PDF. Ejemplo completo y reciente: unidad 10, módulo `10-sistemas-automaticos`.
 
 ## 0. Antes de empezar
 - `npm run git:sync-main`; rama de trabajo la que indique la tarea. No crear PR salvo que se pida.

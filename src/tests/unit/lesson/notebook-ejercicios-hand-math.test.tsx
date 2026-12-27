@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { HandMath, HandText, handTex, renderHandKatex, splitHandMath } from "@/components/lesson/notebook/ejercicios/hand-math";
+import { HandMath, HandText, handTex, isHandSpecialChar, renderHandKatex, splitHandMath } from "@/components/lesson/notebook/ejercicios/hand-math";
 import { ExerciseSheet, type ExerciseSpec } from "@/components/lesson/notebook/ejercicios/ExerciseSheet";
 import { Notebook } from "@/components/lesson/notebook/notebook";
 import FraccionesEjercicios from "@/components/lesson/notebook/ejercicios/eso1/FraccionesEjercicios";
@@ -28,7 +28,7 @@ function isCaveatChar(ch: string): boolean {
   if (cp >= 0x20 && cp <= 0x7e) return true;
   return (
     "\u00A0\u200B" +
-    "¡¿ÁÉÍÓÚÜÑáéíóúüñ°·×÷ªº«»" +
+    "¡¿ÁÉÍÓÚÜÑÅØáéíóúüñ°·×÷ªº«»" +
     "\u0131\u02CA" +
     "…€−"
   ).includes(ch);
@@ -197,6 +197,47 @@ describe("cobertura manuscrita de símbolos en ejercicios", () => {
     ]) {
       expect(glyphs.has(expected), expected).toBe(true);
     }
+  });
+
+  /** Lo que queda en imprenta de una fórmula: letras que Caveat no trae y piezas de KaTeX sin trazo. */
+  const unstyled = (tex: string) =>
+    splitHandMath(tex).flatMap((piece) => {
+      if (!("tex" in piece)) return [];
+      const html = renderHandKatex(piece.tex);
+      const visual = html.slice(html.indexOf('<span class="katex-html"'));
+      const plain = visual.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "");
+      return [...findUnstyledKatexElements(visual), ...[...plain].filter((ch) => !isCaveatChar(ch))];
+    });
+
+  it.each([
+    [String.raw`\chi^2`, "chi"], [String.raw`\beta`, "beta"], [String.raw`\tau`, "tau"], [String.raw`\kappa`, "kappa"],
+    [String.raw`\xi`, "xi"], [String.raw`\zeta`, "zeta"], [String.raw`\phi`, "phi"], [String.raw`\epsilon`, "epsilon"],
+    [String.raw`\Sigma`, "Sigma"], [String.raw`\Lambda`, "Lambda"], [String.raw`\Theta`, "Theta"], [String.raw`\Pi`, "Pi"],
+    [String.raw`\Psi`, "Psi"], [String.raw`\ell`, "ell"], [String.raw`\prod_{i=1}^{n} x_i`, "prod"], [String.raw`\frac{\prod x_i}{2}`, "prod"],
+    [String.raw`\oint_C E`, "oint"], [String.raw`\oint E`, "oint"], [String.raw`\frac{\oint E}{2}`, "oint"], [String.raw`\iint_S B`, "iint"],
+    [String.raw`\iint B`, "iint"], [String.raw`A \rightleftharpoons B`, "rightleftharpoons"], [String.raw`F \propto x`, "propto"],
+    [String.raw`a \equiv b`, "equiv"], [String.raw`\mp 1`, "mp"], [String.raw`a \ll b`, "ll"], [String.raw`a \gg b`, "gg"],
+    [String.raw`\dot x`, "dot"], [String.raw`\ddot x`, "ddot"], [String.raw`\overline{AB}`, "overline"], [String.raw`\underline{x}`, "underline"],
+    [String.raw`\widehat{p}`, "widehat"], [String.raw`\widehat{ABC}`, "widehat"], [String.raw`\uparrow`, "uparrow"],
+    [String.raw`\downarrow`, "downarrow"], [String.raw`a \leftarrow b`, "leftarrow"], [String.raw`3\ \text{µC}`, "mu"],
+  ])("%s se dibuja a mano (%s)", (tex, name) => {
+    expect(unstyled(tex)).toEqual([]);
+    expect(splitHandMath(tex).map((piece) => ("tex" in piece ? renderHandKatex(piece.tex) : "")).join("")).toContain(`data-hand-glyph="${name}"`);
+  });
+
+  it("Å sale como una sola letra de Caveat y lo que no tiene trazo se sigue rechazando", () => {
+    expect(unstyled(String.raw`1{,}54\ \text{Å}`)).toEqual([]);
+    expect(renderHandKatex(String.raw`\text{Å}`)).toContain(">Å<");
+    for (const tex of [String.raw`\aleph`, String.raw`\hbar`, String.raw`\underbrace{x}_{a}`, String.raw`\text{½}`]) expect(unstyled(tex), tex).not.toEqual([]);
+    for (const ch of "½ℵ∴⁄☺") expect(isHandSpecialChar(ch), ch).toBe(false);
+  });
+
+  it("HandText escribe cargas, iones y las letras de Estadística y Química", () => {
+    const { container } = render(<HandText text="SO₄²⁻ + H₃O⁺ ⇌ x₊; 10⁻⁴ ± 2 ≠ χ, β, τ, µ ∝ ↑ ↓ y n₋" />);
+    expect([...container.querySelectorAll("sup.pz-hand-sup")].map((el) => el.textContent)).toEqual(["2-", "+", "-4"]);
+    expect([...container.querySelectorAll("sub.pz-hand-sub")].map((el) => el.textContent)).toEqual(["4", "3", "+", "-"]);
+    const glyphs = [...container.querySelectorAll("[data-hand-glyph]")].map((el) => el.getAttribute("data-hand-glyph"));
+    expect(glyphs).toEqual(["rightleftharpoons", "pm", "neq", "chi", "beta", "tau", "mu", "propto", "uparrow", "downarrow"]);
   });
 
   it("HandText dibuja glifos y exponentes/subíndices a mano conservando el texto completo", () => {

@@ -1,11 +1,11 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Badge, CadBackdrop, TPAL, TecDefs, TechRail, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, TPAL, TecDefs, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { Board, Palette, Strip, repeat, run, validProgram, type Cmd, type World } from "./robot";
 
 /** Tecnología 1.º ESO · 07 Pensamiento computacional · 6. Repeticiones y bucles. */
@@ -169,6 +169,17 @@ function L50Body({
   const result = state.checked ? checkLoop(state.body, state.n) : null;
   const solved = result?.ok === true;
   const r = run(WORLD, repeat(state.body, state.n));
+  const changeN = (next: number) => {
+    const clamped = Math.max(1, Math.min(MAX_N, Math.round(next)));
+    setState((s) => (s.n === clamped ? s : { ...s, n: clamped, checked: false }));
+  };
+  const onRepKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1;
+    changeN(state.n + dir);
+  };
 
   return (
     <>
@@ -176,7 +187,7 @@ function L50Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Escribe un cuerpo de hasta {MAX_BODY} bloques y elige cuántas veces se repite para que el robot suba la escalera hasta la meta.</p>
-          <p className="nb-caption">Añade bloques al cuerpo con los botones y mueve la escala de repeticiones.</p>
+          <p className="nb-caption">Añade bloques al cuerpo con los botones y ajusta las repeticiones con − / +.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -205,19 +216,70 @@ function L50Body({
             </text>
             <Strip program={state.body} x0={256} y0={208} />
 
-            <TechRail
-              x0={148}
-              y={286}
-              width={218}
-              min={1}
-              max={MAX_N}
-              step={1}
-              value={state.n}
-              label="repeticiones"
-              unit=""
-              color={TPAL.accent}
-              onChange={(n) => setState((s) => (s.n === n ? s : { ...s, n, checked: false }))}
-            />
+            {/* Barra inferior de repeticiones (− 1 / n veces / + 1) */}
+            <g>
+              <g
+                role="button"
+                tabIndex={state.n > 1 ? 0 : -1}
+                aria-label="Quitar una repetición"
+                aria-disabled={state.n <= 1}
+                data-notebook-interactive="true"
+                style={{ cursor: state.n > 1 ? "pointer" : "default", opacity: state.n > 1 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.n > 1) changeN(state.n - 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.n > 1) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeN(state.n - 1);
+                  }
+                }}
+              >
+                <rect x={114} y={266} width={68} height={30} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={148} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 1
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`repeticiones: ${state.n}`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onRepKey}
+              >
+                <rect x={190} y={266} width={100} height={30} rx={7} fill={solved ? TPAL.okSoft : TPAL.accentSoft} stroke={solved ? TPAL.ok : TPAL.accent} strokeWidth={1.4} />
+                <text x={240} y={285} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${state.n} ${state.n === 1 ? "vez" : "veces"}`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.n < MAX_N ? 0 : -1}
+                aria-label="Añadir una repetición"
+                aria-disabled={state.n >= MAX_N}
+                data-notebook-interactive="true"
+                style={{ cursor: state.n < MAX_N ? "pointer" : "default", opacity: state.n < MAX_N ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.n < MAX_N) changeN(state.n + 1);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.n < MAX_N) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeN(state.n + 1);
+                  }
+                }}
+              >
+                <rect x={298} y={266} width={68} height={30} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={332} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 1
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

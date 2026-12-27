@@ -102,8 +102,11 @@ const ALONG_RINGS = 4;
 const PAD = 2.5;
 const STICKY = 10;
 const LEADER_SLACK = 16;
+/** Por debajo de este coste un sitio está libre: como mucho cruza la cuadrícula. */
+const CLEAR = 8;
 
-type Candidate = { center: Vec; anchor: Vec; ang: number; bonus: number; extra: number };
+/** `chosen`: es el sitio que escribió el autor; si no estorba, su distancia al ancla no se penaliza. */
+type Candidate = { center: Vec; anchor: Vec; ang: number; bonus: number; extra: number; chosen?: boolean };
 
 const angleBetween = (a: Vec, b: Vec) => {
   const la = Math.hypot(a.x, a.y),
@@ -138,6 +141,7 @@ function candidates(spec: LabelSpec, previous: Vec | undefined): Candidate[] {
       ang: 0,
       bonus: 3,
       extra: 0,
+      chosen: true,
     });
   }
   if (previous) {
@@ -229,7 +233,7 @@ function evaluate(
   const gap = spec.gap ?? 6;
   let cost = scoreRect(r, scene, placed);
   // Distancia al ancla usada; un ancla de `along` cuesta un poco más que la principal.
-  cost += Math.max(0, dist(c.anchor, nearestOnRect(c.anchor, r)) - gap) * 0.55;
+  if (!c.chosen || cost >= CLEAR) cost += Math.max(0, dist(c.anchor, nearestOnRect(c.anchor, r)) - gap) * 0.55;
   cost += (c.ang / Math.PI) * 6 + c.extra - c.bonus;
   const offset = { x: c.center.x - spec.anchor.x, y: c.center.y - spec.anchor.y };
   if (previous) cost += Math.min(8, dist(offset, previous) * 0.08);

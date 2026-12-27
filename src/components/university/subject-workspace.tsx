@@ -20,6 +20,8 @@ import type { LocalLessonStatus } from "@/lib/local-progress/types";
 import { useLocalProgress } from "@/lib/local-progress/use-local-progress";
 import { cn } from "@/lib/utils";
 import { questionStatus, useTopicQuizRound } from "./quiz-storage";
+import { TheoryCards } from "./theory-cards";
+import type { TheoryCard } from "@/content/university/theory-cards";
 
 export type WorkspaceLesson = { slug: string; title: string; summary: string; href: string; progressId: string };
 
@@ -55,6 +57,7 @@ export type WorkspaceTopic = {
   exercises: number;
   exercisesHref: string | null;
   exerciseList: WorkspaceExercise[];
+  theory?: TheoryCard[];
   testCount: number;
   testHref: string | null;
   testId: string | null;
@@ -225,6 +228,8 @@ export function UniversitySubjectWorkspace({ topics, initialTopic, initialMode }
               </div>
             </div>
           </section>
+
+          {mode === "temario" && open.theory?.length ? <TheoryCards key={open.slug} cards={open.theory} /> : null}
 
           {mode === "temario" ? (
             <ol className="relative min-w-0 space-y-1" aria-label="Lecciones del tema">

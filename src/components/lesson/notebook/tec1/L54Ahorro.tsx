@@ -1,6 +1,6 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
@@ -8,7 +8,7 @@ import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
-import { Badge, CadBackdrop, DimLine, IsoBlock, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, DimLine, IsoBlock, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { SvgButton } from "./robot";
 
 /** Tecnología 1.º ESO · 08 Tecnología sostenible · 3. Ahorro de materiales y de energía. */
@@ -76,24 +76,24 @@ function L54Body({
               <TecDefs id={id} />
               <CadBackdrop id={id} title="DISEÑO ESTRUCTURAL · MACIZO VS HUECO" />
 
-              <rect x={24} y={40} width={432} height={140} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <rect x={24} y={40} width={432} height={154} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
 
               {/* Perfil macizo 2.5D */}
-              <IsoBlock x={92} y={62} w={76} h={76} dx={12} dy={-9} frontFill={`url(#${id}-steel)`} topFill={TPAL.steelLight} sideFill={TPAL.steelDark} stroke={TPAL.warn} strokeWidth={1.6} />
-              <Badge x={134} y={160} text="macizo · 100 % material" tone="warn" w={144} />
+              <IsoBlock x={92} y={76} w={76} h={76} dx={12} dy={-9} frontFill={`url(#${id}-steel)`} topFill={TPAL.steelLight} sideFill={TPAL.steelDark} stroke={TPAL.warn} strokeWidth={1.6} />
+              <Badge x={134} y={174} text="macizo · 100 % material" tone="warn" w={144} />
 
               {/* Perfil hueco 2.5D con abertura pasante */}
-              <polygon points="300,62 312,53 388,53 376,62" fill={TPAL.okSoft} stroke={TPAL.ok} strokeWidth={1.5} strokeLinejoin="round" />
-              <polygon points="376,62 388,53 388,129 376,138" fill="#86efac" stroke={TPAL.ok} strokeWidth={1.5} strokeLinejoin="round" />
-              <path d="M300,62 h76 v76 h-76 z M314,76 v48 h48 v-48 z" fill={TPAL.okSoft} fillRule="evenodd" stroke={TPAL.ok} strokeWidth={1.8} />
-              <DimLine x1={300} y1={138} x2={376} y2={138} offset={-90} label="mismo ancho" color={TPAL.blueprint} />
-              <Badge x={342} y={160} text="hueco · −44 % material" tone="ok" w={152} />
+              <polygon points="300,76 312,67 388,67 376,76" fill={TPAL.okSoft} stroke={TPAL.ok} strokeWidth={1.5} strokeLinejoin="round" />
+              <polygon points="376,76 388,67 388,143 376,152" fill="#86efac" stroke={TPAL.ok} strokeWidth={1.5} strokeLinejoin="round" />
+              <path d="M300,76 h76 v76 h-76 z M314,90 v48 h48 v-48 z" fill={TPAL.okSoft} fillRule="evenodd" stroke={TPAL.ok} strokeWidth={1.8} />
+              <DimLine x1={300} y1={67} x2={376} y2={67} offset={-16} label="mismo ancho" color={TPAL.blueprint} />
+              <Badge x={342} y={174} text="hueco · −44 % material" tone="ok" w={152} />
 
               {beat >= 1 && (
                 <g>
-                  <Badge x={134} y={214} text="aprovechar recortes" tone="blue" w={172} />
-                  <Badge x={346} y={214} text="reciclado y reciclable" tone="blue" w={172} />
-                  <Badge x={240} y={268} text="duradero y reparable" tone="ok" w={248} />
+                  <Badge x={134} y={222} text="aprovechar recortes" tone="blue" w={172} />
+                  <Badge x={346} y={222} text="reciclado y reciclable" tone="blue" w={172} />
+                  <Badge x={240} y={272} text="duradero y reparable" tone="ok" w={248} />
                 </g>
               )}
             </svg>
@@ -182,6 +182,18 @@ function L54Body({
   const barW = (Math.min(e, MAX_BAR) / MAX_BAR) * 300;
   const exact = Math.abs(e - TARGET) < 1e-9;
   const meterSpin = q((t * w * 6) % 360);
+  const changeHours = (next: number) => {
+    const snapped = Math.round(next * 2) / 2;
+    const clamped = Math.max(0.5, Math.min(8, snapped));
+    setState((s) => (s.hours === clamped ? s : { ...s, hours: clamped, checked: false }));
+  };
+  const onHoursKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 0.5 : -0.5;
+    changeHours(state.hours + dir);
+  };
 
   return (
     <>
@@ -189,7 +201,7 @@ function L54Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">La lámpara del escritorio debe gastar 1,2 kWh al mes. Elige la bombilla y cuántas horas al día está encendida.</p>
-          <p className="nb-caption">Pulsa la bombilla para cambiarla y mueve la escala de horas.</p>
+          <p className="nb-caption">Pulsa la bombilla para cambiarla y ajusta las horas con − / + (o flechas).</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -249,19 +261,70 @@ function L54Body({
             <line x1={q(60 + (TARGET / MAX_BAR) * 300)} x2={q(60 + (TARGET / MAX_BAR) * 300)} y1={172} y2={212} stroke={TPAL.ok} strokeWidth={2} strokeDasharray="4 3" />
             <Badge x={q(60 + (TARGET / MAX_BAR) * 300)} y={228} text="meta: 1,2 kWh" tone="ok" w={104} />
 
-            <TechRail
-              x0={148}
-              y={284}
-              width={236}
-              min={0.5}
-              max={8}
-              step={0.5}
-              value={state.hours}
-              label="horas al día"
-              unit="h"
-              color={TPAL.accent}
-              onChange={(hours) => setState((s) => (s.hours === hours ? s : { ...s, hours, checked: false }))}
-            />
+            {/* Barra inferior de horas al día (− 0,5 h / h/día / + 0,5 h) */}
+            <g>
+              <g
+                role="button"
+                tabIndex={state.hours > 0.5 ? 0 : -1}
+                aria-label="Quitar media hora al día"
+                aria-disabled={state.hours <= 0.5}
+                data-notebook-interactive="true"
+                style={{ cursor: state.hours > 0.5 ? "pointer" : "default", opacity: state.hours > 0.5 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.hours > 0.5) changeHours(state.hours - 0.5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.hours > 0.5) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeHours(state.hours - 0.5);
+                  }
+                }}
+              >
+                <rect x={104} y={266} width={82} height={30} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={145} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  − 0,5 h
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`horas al día: ${num(state.hours)} h`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onHoursKey}
+              >
+                <rect x={194} y={266} width={92} height={30} rx={7} fill={exact ? TPAL.okSoft : TPAL.accentSoft} stroke={exact ? TPAL.ok : TPAL.accent} strokeWidth={1.4} />
+                <text x={240} y={285} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`${num(state.hours)} h/día`}
+                </text>
+              </g>
+              <g
+                role="button"
+                tabIndex={state.hours < 8 ? 0 : -1}
+                aria-label="Añadir media hora al día"
+                aria-disabled={state.hours >= 8}
+                data-notebook-interactive="true"
+                style={{ cursor: state.hours < 8 ? "pointer" : "default", opacity: state.hours < 8 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.hours < 8) changeHours(state.hours + 0.5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.hours < 8) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeHours(state.hours + 0.5);
+                  }
+                }}
+              >
+                <rect x={294} y={266} width={82} height={30} rx={7} fill="#ffffff" stroke={TPAL.accent} strokeWidth={1.4} />
+                <text x={335} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.accent} pointerEvents="none">
+                  + 0,5 h
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

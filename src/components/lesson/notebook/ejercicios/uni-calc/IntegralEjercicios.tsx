@@ -2,12 +2,13 @@
 
 import { ExerciseNotebook, type ExerciseFigure, type ExerciseSpec } from "../ExerciseSheet";
 import { CAL, q } from "../../uni-calc/dibujo";
+import { EXERCISES_EXAMEN, FIGURES_EXAMEN } from "./IntegralExamen";
 import { AreaEntre, Curva, Grafica, Horizontal, Punto, Rectangulos, Rotulo } from "../../uni-calc/grafica";
 
 /**
  * University; Cálculo; Tema 2 La integral: ejercicios resueltos en pizarra. Del tipo de los de la hoja de problemas y
  * los parciales, con enunciado y datos propios, ordenados por tipo (`kind`). Cada paso escribe primero la expresión
- * general y después con los datos.
+ * general y después con los datos. Detrás van los problemas de examen y de la hoja (`IntegralExamen.tsx`).
  */
 
 const TECNICAS = "Cambio de variable, partes y trigonométricas";
@@ -16,7 +17,7 @@ const DEFINIDA = "Integral definida y teorema fundamental";
 const IMPROPIAS = "Impropias";
 const APLICACIONES = "Áreas y volúmenes";
 
-export const EXERCISES: ExerciseSpec[] = [
+const PROPIOS: ExerciseSpec[] = [
   // ── Cambio de variable, partes y trigonométricas ───────────────────────
   {
     title: "Logaritmo al cubo entre x",
@@ -318,6 +319,8 @@ export const EXERCISES: ExerciseSpec[] = [
   },
 ];
 
+export const EXERCISES: ExerciseSpec[] = [...PROPIOS, ...EXERCISES_EXAMEN];
+
 // ── Figuras (graficador de Cálculo) ──────────────────────────────────────
 
 const cuadrado = (x: number) => x * x;
@@ -402,7 +405,7 @@ function VolumenFig() {
 }
 
 const FIGURES: (ExerciseFigure | null)[] = EXERCISES.map((_, k) =>
-  k === 9 ? RiemannFig : k === 10 ? PromedioFig : k === 17 ? AreaFig : k === 18 ? VolumenFig : null,
+  k === 9 ? RiemannFig : k === 10 ? PromedioFig : k === 17 ? AreaFig : k === 18 ? VolumenFig : (FIGURES_EXAMEN[k - PROPIOS.length] ?? null),
 );
 
 export default function IntegralEjercicios() {

@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L05, { checkJump, photon } from "@/components/lesson/notebook/fq3/L05Modelos";
@@ -8,7 +6,6 @@ import L07, { checkBoron, meanMass } from "@/components/lesson/notebook/fq3/L07I
 import L08, { checkShells, layout } from "@/components/lesson/notebook/fq3/L08Capas";
 import L09, { checkPlace, kind, valence } from "@/components/lesson/notebook/fq3/L09Tabla";
 import { charge, sub, sup } from "@/components/lesson/notebook/fq3/ciencia";
-import { TEMA2_READY_SKETCH_SRCS, TEMA2_SKETCH_SRCS } from "@/components/lesson/notebook/fq3/tema2-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -156,20 +153,6 @@ describe("Física y Química 3.º ESO · 02 El átomo y el sistema periódico", 
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("los PNG disponibles del tema existen y todos los presentes en disco pesan menos de 150 KB", () => {
-    for (const src of TEMA2_READY_SKETCH_SRCS) {
-      const fullPath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      expect(fs.existsSync(fullPath)).toBe(true);
-    }
-    for (const src of TEMA2_SKETCH_SRCS) {
-      const fullPath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      if (!fs.existsSync(fullPath)) continue;
-      const size = fs.statSync(fullPath).size;
-      expect(size).toBeGreaterThan(0);
-      expect(size).toBeLessThan(150 * 1024);
     }
   });
 

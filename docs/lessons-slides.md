@@ -54,7 +54,7 @@ Formato declarativo para **teoría nueva**: título + bloques de texto con forma
 | `figure` | Ilustración con pie | `src`, `alt`, `caption?`, `maxWidth?` |
 | `anim` | Animación controlada | `scene`, `params?`, `captions?`, `beatMs?` |
 
-Las ilustraciones (`story`, `figure`) se pintan **tal cual**, sin tarjeta ni fondo: los PNG deben venir con fondo transparente y sin halos ni sombras semitransparentes. Si el PNG aún no existe, `story` se queda solo con el texto y `figure` se omite en producción (en desarrollo muestra un hueco con el nombre del archivo que falta).
+Las ilustraciones (`story`, `figure`) se pintan directamente sobre la pizarra. Para figuras nuevas, usar SVG técnico con fondo transparente. Los PNG heredados también deben tener fondo transparente, sin halos. Si falta el archivo, `story` muestra solo el texto y `figure` se omite en producción. En desarrollo aparece el nombre del archivo que falta. [Guía de ilustraciones](lesson-illustrations.md#ilustraciones-nuevas).
 
 ## Mesa de dibujo (`bench`)
 

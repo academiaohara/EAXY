@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L30, { checkEquilibrium, modulus, sumWith } from "@/components/lesson/notebook/fq3/L30Composicion";
@@ -7,7 +5,6 @@ import L31, { accel, checkReaction } from "@/components/lesson/notebook/fq3/L31N
 import L32, { checkPull, maxFriction, motion } from "@/components/lesson/notebook/fq3/L32SegundaLey";
 import L33, { area, checkSnowshoe, pressure } from "@/components/lesson/notebook/fq3/L33Presion";
 import L34, { buoyancy, checkFloat, cubeWeight, hydrostatic } from "@/components/lesson/notebook/fq3/L34Arquimedes";
-import { TEMA7_READY_SKETCH_SRCS, TEMA7_SKETCH_SRCS } from "@/components/lesson/notebook/fq3/tema7-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -133,19 +130,6 @@ describe("Física y Química 3.º ESO; 07 Las fuerzas y sus efectos", () => {
       expect(screen.queryAllByRole("textbox").length).toBe(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("los PNG marcados como listos del tema existen en public/ y pesan menos de 150 KB", () => {
-    for (const src of TEMA7_READY_SKETCH_SRCS) {
-      const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      expect(fs.existsSync(filePath)).toBe(true);
-    }
-    for (const src of TEMA7_SKETCH_SRCS) {
-      const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      if (fs.existsSync(filePath)) {
-        expect(fs.statSync(filePath).size).toBeLessThan(150 * 1024);
-      }
     }
   });
 

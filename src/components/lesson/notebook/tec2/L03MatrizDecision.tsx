@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
 import { CheckButton, Notebook, Reveal, type NotebookPage } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { Badge, CadBackdrop, ForceArrow, TPAL, TecDefs, TechRail, ToggleChip, q, useTecId } from "../tec1/dibujo-tec";
+import { Badge, CadBackdrop, ForceArrow, TPAL, TecDefs, ToggleChip, q, useTecId } from "../tec1/dibujo-tec";
 
 /** Tecnología 2.º ESO · 01 Proyecto tecnológico · 3. Seleccionar la mejor solución. */
 
@@ -242,39 +242,139 @@ function MatrixChallengeScene({
   const sum = state.wCost + state.wRes + state.wTime;
   const scores = BRIDGE_IDEAS.map((idea) => ({ ...idea, val: weightedScore(idea.scores, weights) }));
   const best = Math.max(...scores.map((s) => s.val));
+  const weightCard = (
+    x: number,
+    title: string,
+    value: number,
+    ariaLabel: string,
+    color: string,
+    apply: (next: number) => void,
+  ) => {
+    const cx = x + 70;
+    const onKey = (e: KeyboardEvent<SVGGElement>) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(Math.min(6, value + 1));
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(Math.max(1, value - 1));
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(1);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        e.stopPropagation();
+        apply(6);
+      }
+    };
+    return (
+      <g key={title}>
+        <rect x={x} y={244} width={140} height={52} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.2} />
+        <text x={cx} y={260} textAnchor="middle" fontSize={9} fontWeight={700} fill={TPAL.muted}>
+          {title}
+        </text>
+        <g
+          role="button"
+          tabIndex={value > 1 ? 0 : -1}
+          aria-label={`Reducir peso de ${title.toLowerCase()}`}
+          aria-disabled={value <= 1}
+          data-notebook-interactive="true"
+          style={{ cursor: value > 1 ? "pointer" : "default", opacity: value > 1 ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (value > 1) apply(value - 1);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && value > 1) {
+              e.preventDefault();
+              e.stopPropagation();
+              apply(value - 1);
+            }
+          }}
+        >
+          <rect x={x + 10} y={268} width={28} height={20} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+          <text x={x + 24} y={282} textAnchor="middle" fontSize={12} fontWeight={700} fill={color} pointerEvents="none">
+            −
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={0}
+          aria-label={ariaLabel}
+          data-notebook-interactive="true"
+          style={{ cursor: "ew-resize" }}
+          onKeyDown={onKey}
+        >
+          <rect x={x + 44} y={268} width={52} height={20} rx={5} fill={`${color}18`} stroke={color} strokeWidth={1.1} />
+          <text x={cx} y={282} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+            {value}
+          </text>
+        </g>
+
+        <g
+          role="button"
+          tabIndex={value < 6 ? 0 : -1}
+          aria-label={`Aumentar peso de ${title.toLowerCase()}`}
+          aria-disabled={value >= 6}
+          data-notebook-interactive="true"
+          style={{ cursor: value < 6 ? "pointer" : "default", opacity: value < 6 ? 1 : 0.45 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (value < 6) apply(value + 1);
+          }}
+          onKeyDown={(e) => {
+            if ((e.key === "Enter" || e.key === " ") && value < 6) {
+              e.preventDefault();
+              e.stopPropagation();
+              apply(value + 1);
+            }
+          }}
+        >
+          <rect x={x + 102} y={268} width={28} height={20} rx={5} fill="#ffffff" stroke={color} strokeWidth={1.3} />
+          <text x={x + 116} y={282} textAnchor="middle" fontSize={12} fontWeight={700} fill={color} pointerEvents="none">
+            +
+          </text>
+        </g>
+      </g>
+    );
+  };
 
   return (
     <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: ponderar los criterios del concurso de puentes">
       <TecDefs id={id} />
-      <CadBackdrop id={id} title="Matriz del concurso · reparto de 10 puntos" />
+      <CadBackdrop id={id} title="Matriz del concurso · 10 ptos" />
 
-      <Badge x={316} y={22} text={`suma: ${sum} / 10`} tone={sum === 10 ? "ok" : "warn"} w={92} />
-      <Badge x={414} y={22} text={`resistencia: ${state.wRes}`} tone={state.wRes >= 5 ? "ok" : "warn"} w={86} />
+      <Badge x={312} y={25} text={`suma: ${sum} / 10`} tone={sum === 10 ? "ok" : "warn"} w={88} />
+      <Badge x={412} y={25} text={`resistencia: ${state.wRes}`} tone={state.wRes >= 5 ? "ok" : "warn"} w={92} />
 
       {scores.map((s, k) => {
-        const y = 42 + k * 52;
+        const y = 46 + k * 56;
         const win = s.val === best;
         const targetB = s.id === "B";
         const barW = q((s.val / 5) * 204);
         return (
           <g key={s.id}>
-            <rect x={26} y={y} width={428} height={44} rx={8} fill="#ffffff" stroke={solved && targetB ? TPAL.ok : win ? TPAL.blueprint : TPAL.panelBorder} strokeWidth={win ? 1.7 : 1.1} />
-            <text x={38} y={y + 19} fontSize={11.5} fontWeight={700} fill={win ? TPAL.ok : TPAL.ink}>
+            <rect x={26} y={y} width={428} height={46} rx={8} fill="#ffffff" stroke={solved && targetB ? TPAL.ok : win ? TPAL.blueprint : TPAL.panelBorder} strokeWidth={win ? 1.7 : 1.1} />
+            <text x={38} y={y + 20} fontSize={11.5} fontWeight={700} fill={win ? TPAL.ok : TPAL.ink}>
               {`${s.id}. ${s.name}`}
             </text>
-            <text x={38} y={y + 34} fontSize={9.5} fill={TPAL.muted}>
+            <text x={38} y={y + 36} fontSize={9.5} fill={TPAL.muted}>
               {`coste ${s.scores[0]} · res. ${s.scores[1]} · tiempo ${s.scores[2]}`}
             </text>
-            <rect x={182} y={y + 15} width={204} height={14} rx={4} fill="#e2e8f0" />
-            <rect x={182} y={y + 15} width={barW} height={14} rx={4} fill={targetB ? (win && s.val >= 4 ? TPAL.ok : TPAL.blueprint) : TPAL.steelDark} />
-            <Badge x={418} y={y + 22} text={num(s.val)} tone={win ? "ok" : "neutral"} w={56} />
+            <rect x={182} y={y + 16} width={204} height={14} rx={4} fill="#e2e8f0" />
+            <rect x={182} y={y + 16} width={barW} height={14} rx={4} fill={targetB ? (win && s.val >= 4 ? TPAL.ok : TPAL.blueprint) : TPAL.steelDark} />
+            <Badge x={418} y={y + 23} text={num(s.val)} tone={win ? "ok" : "neutral"} w={56} />
           </g>
         );
       })}
 
-      <TechRail x0={128} y={230} width={254} min={1} max={6} step={1} value={state.wCost} label="coste" unit="" color={TPAL.copperMid} onChange={(wCost) => wCost !== state.wCost && onSet({ wCost })} />
-      <TechRail x0={128} y={262} width={254} min={1} max={6} step={1} value={state.wRes} label="resistencia" unit="" color={TPAL.ok} onChange={(wRes) => wRes !== state.wRes && onSet({ wRes })} />
-      <TechRail x0={128} y={294} width={254} min={1} max={6} step={1} value={state.wTime} label="tiempo" unit="" color={TPAL.blueprint} onChange={(wTime) => wTime !== state.wTime && onSet({ wTime })} />
+      {weightCard(18, "COSTE", state.wCost, `coste: ${state.wCost}`, TPAL.copperMid, (wCost) => wCost !== state.wCost && onSet({ wCost }))}
+      {weightCard(170, "RESISTENCIA", state.wRes, `resistencia: ${state.wRes}`, TPAL.ok, (wRes) => wRes !== state.wRes && onSet({ wRes }))}
+      {weightCard(322, "TIEMPO", state.wTime, `tiempo: ${state.wTime}`, TPAL.blueprint, (wTime) => wTime !== state.wTime && onSet({ wTime }))}
     </svg>
   );
 }

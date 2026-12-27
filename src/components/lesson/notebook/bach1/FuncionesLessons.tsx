@@ -10,24 +10,61 @@ import { Tap } from "../eso4a/probabilidad-dibujo";
 import { IntervalLine } from "../eso4b/IntervalLine";
 import type { Interval } from "../eso4b/intervalos";
 import { validateIv } from "./ecuaciones";
-import { BASES, RIGHT68, checkAsintotas, checkBase, checkDominio, checkImpar, checkRaizTraslada, checkSigno, es, type Check } from "./fun1b";
+import { BASES, RIGHT68, checkAsintotas, checkBase, checkDominio, checkImpar, checkRaizTraslada, checkSigno, es } from "./fun1b";
 
-type TheoryPage = { eyebrow: string; title: string; text: ReactNode[]; draw: (beat: number) => ReactNode; say: string; doubt: [string, string] };
-type Reto<S> = { title: string; say: string; hint: string; lead: ReactNode; draw: (s: S, set: (f: (s: S) => S) => void, ink: string, solved: boolean) => ReactNode };
+type TheoryPage = { eyebrow: string; title: string; beats?: number; text: ReactNode[]; draw: (beat: number) => ReactNode; say: string; doubt: [string, string] };
+type Reto<S> = {
+  title: string;
+  say: string;
+  hint: string;
+  lead: ReactNode;
+  eyebrow?: string;
+  controls?: (s: S, set: (f: (s: S) => S) => void) => ReactNode;
+  draw: (s: S, set: (f: (s: S) => S) => void, ink: string, solved: boolean) => ReactNode;
+};
 
-/** Esqueleto común: tres hojas de teoría con su dibujo y el reto. */
-export function FnLesson<S extends { checked: boolean }>({ id, title, initial, validate, check, theory, reto, level = "1.º de Bachillerato" }: { id: string; title: string; initial: S; validate: (raw: unknown) => S; check: (s: S) => Check; theory: TheoryPage[]; reto: Reto<S>; level?: string }) {
+export function useFnChallenge<S extends { checked: boolean }>({ id, initial, validate, check, reto }: {
+  id: string; initial: S; validate: (raw: unknown) => S;
+  check: (s: S) => { ok: boolean; message: ReactNode }; reto: Reto<S>;
+}) {
   const [state, setState] = useNotebookState(id, initial, validate);
   const result = state.checked ? check(state) : null;
   const solved = result?.ok === true;
   const ink = solved ? C.tangent : C.point;
-  const pages: NotebookPage[] = [
-    ...theory.map((t) => ({ title: t.title, beats: 3, tutor: { say: [t.say], doubts: [{ id: "duda", label: t.doubt[0], message: t.doubt[1] }] } })),
-    { title: `Reto: ${reto.title}`, done: solved, tutor: { say: [reto.say], doubts: [{ id: "pista", label: "Dame una pista", message: reto.hint }] } },
-  ];
   const set = (f: (s: S) => S) => setState((s) => ({ ...f(s), checked: false }));
+  return {
+    page: { title: `Reto: ${reto.title}`, done: solved, tutor: { say: [reto.say], doubts: [{ id: "pista", label: "Dame una pista", message: reto.hint }] } },
+    reset: () => setState(initial),
+    render: () => (
+      <>
+        <PageHeading eyebrow={reto.eyebrow ?? "Tu construcción; sin respuestas escritas"}>{reto.title.charAt(0).toUpperCase() + reto.title.slice(1)}</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <p className="nb-lead">{reto.lead}</p>
+            {reto.controls?.(state, set)}
+            <div className="nb-controls" data-notebook-interactive="true">
+              <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+            </div>
+            <Feedback result={result} />
+          </div>
+          <div data-notebook-interactive="true">{reto.draw(state, set, ink, solved)}</div>
+        </div>
+      </>
+    )
+  };
+}
+
+/** Esqueleto común: tres hojas de teoría con su dibujo y el reto. */
+export function FnLesson<S extends { checked: boolean }>({ id, title, initial, validate, check, theory, reto, extra, level = "1.º de Bachillerato" }: { id: string; title: string; initial: S; validate: (raw: unknown) => S; check: (s: S) => { ok: boolean; message: ReactNode }; theory: TheoryPage[]; reto: Reto<S>; extra?: ReturnType<typeof useFnChallenge>; level?: string }) {
+  const first = useFnChallenge({ id, initial, validate, check, reto });
+  const pages: NotebookPage[] = [
+    ...theory.map((t) => ({ title: t.title, beats: t.beats ?? 3, tutor: { say: [t.say], doubts: [{ id: "duda", label: t.doubt[0], message: t.doubt[1] }] } })),
+    { ...first.page, resetChallenge: first.reset },
+    ...(extra ? [{ ...extra.page, resetChallenge: extra.reset }] : []),
+  ];
+
   return (
-    <Notebook lessonId={id} title={title} level={level} pages={pages} onReset={() => setState(initial)}>
+    <Notebook lessonId={id} title={title} level={level} pages={pages} onReset={() => { first.reset(); extra?.reset(); }}>
       {(page, beat) => {
         const t = theory[page];
         if (t)
@@ -46,21 +83,7 @@ export function FnLesson<S extends { checked: boolean }>({ id, title, initial, v
               </div>
             </>
           );
-        return (
-          <>
-            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">{reto.title.charAt(0).toUpperCase() + reto.title.slice(1)}</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">{reto.lead}</p>
-                <div className="nb-controls" data-notebook-interactive="true">
-                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div data-notebook-interactive="true">{reto.draw(state, set, ink, solved)}</div>
-            </div>
-          </>
-        );
+        return page === theory.length ? first.render() : extra?.render();
       }}
     </Notebook>
   );

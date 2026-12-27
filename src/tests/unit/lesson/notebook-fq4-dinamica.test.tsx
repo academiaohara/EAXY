@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L33, { accel, checkForce } from "@/components/lesson/notebook/fq4/L33Newton";
@@ -7,7 +5,6 @@ import L34, { accelWith, checkPush, friction, normal } from "@/components/lesson
 import L35, { checkRamp, slideAccel } from "@/components/lesson/notebook/fq4/L35PlanoInclinado";
 import L36, { atwoodAccel, atwoodTension, checkAtwood } from "@/components/lesson/notebook/fq4/L36Poleas";
 import L37, { checkCurve, maxCurveSpeed, springForce } from "@/components/lesson/notebook/fq4/L37ElasticaCentripeta";
-import { TEMA8_FQ4_READY_SRCS } from "@/components/lesson/notebook/fq4/tema8-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -158,14 +155,6 @@ describe("Física y Química 4.º ESO; 08 Dinámica", () => {
       render(<Comp />);
       expect(screen.queryAllByRole("textbox")).toHaveLength(0);
       cleanup();
-    }
-  });
-
-  it("los PNG reutilizados de tema8 existen en public y pesan menos de 150 KB", () => {
-    for (const src of Object.values(TEMA8_FQ4_READY_SRCS)) {
-      const full = path.join(process.cwd(), "public", src.replace(/^\/+/, ""));
-      expect(fs.existsSync(full)).toBe(true);
-      expect(fs.statSync(full).size).toBeLessThan(150 * 1024);
     }
   });
 

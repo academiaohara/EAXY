@@ -1,12 +1,12 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
-import { Badge, CadBackdrop, ForceArrow, IsoBlock, TPAL, TecDefs, TechRail, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, ForceArrow, IsoBlock, TPAL, TecDefs, q, useLiveClock, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 09 Digitalización del entorno personal · 2. Sistema operativo, almacenamiento y copias. */
 
@@ -232,13 +232,37 @@ function L60Body({
   const video = state.minutes * VIDEO_MB_PER_MIN;
   const over = totalUsed > CAPACITY_MB;
 
+  const changeMinutes = (next: number) => {
+    const clamped = Math.max(0, Math.min(80, Math.round(next / 5) * 5));
+    setState((s) => (s.minutes === clamped ? s : { minutes: clamped, checked: false }));
+  };
+  const onMinutesKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeMinutes(state.minutes + 5);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeMinutes(state.minutes - 5);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeMinutes(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeMinutes(80);
+    }
+  };
+
   return (
     <>
       <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Llena el USB</PageHeading>
       <div className="nb-columns">
         <div>
           <p className="nb-lead">En un USB de 8 GB guardas 500 fotos de 4 MB y 200 canciones de 5 MB. ¿Cuántos minutos de vídeo, a 100 MB el minuto, caben como máximo?</p>
-          <p className="nb-caption">Mueve la escala de minutos y mira cómo se llena la barra.</p>
+          <p className="nb-caption">Ajusta los minutos de vídeo y mira cómo se llena la barra.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -290,19 +314,82 @@ function L60Body({
             <Badge x={342} y={160} text={`vídeo ${num(video)} MB`} tone={over ? "warn" : "blue"} w={118} />
             {over && <Badge x={392} y={206} text="¡no cabe!" tone="warn" w={86} />}
 
-            <TechRail
-              x0={148}
-              y={278}
-              width={220}
-              min={0}
-              max={80}
-              step={5}
-              value={state.minutes}
-              label="vídeo"
-              unit="min"
-              color={TPAL.blueprint}
-              onChange={(minutes) => setState((s) => (s.minutes === minutes ? s : { minutes, checked: false }))}
-            />
+            {/* Barra de control de minutos de vídeo */}
+            <g>
+              <rect x={64} y={264} width={352} height={34} rx={9} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.2} />
+              <g
+                role="button"
+                tabIndex={state.minutes > 0 ? 0 : -1}
+                aria-label="Restar 5 minutos de vídeo"
+                aria-disabled={state.minutes <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.minutes > 0 ? "pointer" : "default", opacity: state.minutes > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.minutes > 0) changeMinutes(state.minutes - 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.minutes > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeMinutes(state.minutes - 5);
+                  }
+                }}
+              >
+                <rect x={68} y={268} width={88} height={26} rx={6} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+                <text x={112} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprintDark} pointerEvents="none">
+                  − 5 min
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`vídeo: ${state.minutes} min`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onMinutesKey}
+              >
+                <rect
+                  x={164}
+                  y={268}
+                  width={152}
+                  height={26}
+                  rx={6}
+                  fill={over ? TPAL.warnSoft : solved || totalUsed === CAPACITY_MB ? TPAL.okSoft : TPAL.blueprintSoft}
+                  stroke={over ? TPAL.warn : solved || totalUsed === CAPACITY_MB ? TPAL.ok : TPAL.blueprint}
+                  strokeWidth={1.3}
+                />
+                <text x={240} y={285} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`vídeo: ${state.minutes} min`}
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={state.minutes < 80 ? 0 : -1}
+                aria-label="Sumar 5 minutos de vídeo"
+                aria-disabled={state.minutes >= 80}
+                data-notebook-interactive="true"
+                style={{ cursor: state.minutes < 80 ? "pointer" : "default", opacity: state.minutes < 80 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.minutes < 80) changeMinutes(state.minutes + 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.minutes < 80) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeMinutes(state.minutes + 5);
+                  }
+                }}
+              >
+                <rect x={324} y={268} width={88} height={26} rx={6} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+                <text x={368} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprintDark} pointerEvents="none">
+                  + 5 min
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

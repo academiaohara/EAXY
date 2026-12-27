@@ -33,8 +33,9 @@ export function solutionFor(
   page: number,
   wasDone: boolean,
 ): Preview | null {
-  // Density has separate stores for the mould and the materials lab.
-  const key = lesson === "fq2-06" && page === 5 ? "fq2-06:lab" : lesson;
+  // Each additional challenge has its own saved attempt and demonstration.
+  const key = lesson === "fq2-06" && page === 5 ? "fq2-06:lab"
+    : lesson === "n2b-09" && page === 4 ? "n2b-09:3x3" : lesson;
   if (!Object.hasOwn(examples, key)) return null;
   return { key, value: { ...examples[key], checked: true }, wasDone };
 }

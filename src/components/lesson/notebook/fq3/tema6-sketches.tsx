@@ -1,44 +1,10 @@
 "use client";
 
 import { C } from "../kit";
-import { Sketch } from "../primitives";
-import {
-  COCHE_VELOCIDAD_SRC,
-  CocheVelocidadSketch,
-  CRONOMETRO_SRC,
-  CronometroSketch,
-  PERSONA_SRC,
-  PersonaSketch,
-} from "./tema1-sketches";
+import { FiguraTecnica } from "../figura-tecnica";
+import { CocheVelocidadSketch, CronometroSketch, PersonaSketch } from "./tema1-sketches";
 
-export {
-  COCHE_VELOCIDAD_SRC,
-  CocheVelocidadSketch,
-  CRONOMETRO_SRC,
-  CronometroSketch,
-  PERSONA_SRC,
-  PersonaSketch,
-};
-
-export const PELOTA_SRC = "/lesson/notebook/proporcionalidad-2eso/pelota.png";
-export const BICICLETA_SRC = "/lesson/notebook/movimiento-fq3/bicicleta-ciclista.png";
-export const TREN_PERFIL_SRC = "/lesson/notebook/movimiento-fq3/tren-perfil.png";
-
-export const TEMA6_READY_SKETCH_SRCS = [
-  COCHE_VELOCIDAD_SRC,
-  CRONOMETRO_SRC,
-  PERSONA_SRC,
-  PELOTA_SRC,
-] as const;
-
-export const TEMA6_SKETCH_SRCS = [
-  COCHE_VELOCIDAD_SRC,
-  CRONOMETRO_SRC,
-  PERSONA_SRC,
-  PELOTA_SRC,
-  BICICLETA_SRC,
-  TREN_PERFIL_SRC,
-] as const;
+export { CocheVelocidadSketch, CronometroSketch, PersonaSketch };
 
 type SketchProps = {
   x: number;
@@ -112,14 +78,26 @@ function TrenPerfilFallback({ x, y, w }: { x: number; y: number; w: number }) {
   );
 }
 
-export function PelotaSketch({ x, y, w = 28, h = 28, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={PELOTA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<PelotaFallback x={x} y={y} w={w} />} />;
+export function PelotaSketch({ x, y, w = 28, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <PelotaFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }
 
-export function BicicletaSketch({ x, y, w = 52, h = 38, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={BICICLETA_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<BicicletaFallback x={x} y={y} w={w} />} />;
+export function BicicletaSketch({ x, y, w = 52, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <BicicletaFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }
 
-export function TrenPerfilSketch({ x, y, w = 64, h = 32, opacity = 1, rotate = 0 }: SketchProps) {
-  return <Sketch src={TREN_PERFIL_SRC} x={x} y={y} w={w} h={h} opacity={opacity} rotate={rotate} fallback={<TrenPerfilFallback x={x} y={y} w={w} />} />;
+export function TrenPerfilSketch({ x, y, w = 64, opacity = 1, rotate = 0 }: SketchProps) {
+  return (
+    <FiguraTecnica x={x} y={y} opacity={opacity} rotate={rotate}>
+      <TrenPerfilFallback x={x} y={y} w={w} />
+    </FiguraTecnica>
+  );
 }

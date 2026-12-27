@@ -55,11 +55,8 @@ export type TestQuestion = {
 /** Por qué no vale cada opción de una pregunta (`null` en la correcta). */
 export type OptionWhy = [string | null, string | null, string | null, string | null];
 
-/** Puntuación del examen: +0,5 por acierto, −0,17 por fallo y 0 en blanco (20 preguntas = 10 puntos). */
-export const TEST_SCORING = { right: 0.5, wrong: -0.17, size: 20 } as const;
-
-export const testScore = (right: number, wrong: number) =>
-  Math.round((right * TEST_SCORING.right + wrong * TEST_SCORING.wrong) * 100) / 100;
+/** Preguntas de un simulacro. No se puntúa: solo se dice cuáles están bien, mal o en blanco. */
+export const EXAM_SIZE = 20;
 
 /** Clave del test de un tema en el navegador (compartida entre el test y la lista de preguntas). */
 export const topicQuizId = (subjectSlug: string, topicSlug: string) =>

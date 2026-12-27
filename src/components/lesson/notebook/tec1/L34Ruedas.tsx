@@ -1,6 +1,6 @@
 "use client";
 
-import type { Dispatch, SetStateAction } from "react";
+import type { Dispatch, KeyboardEvent, PointerEvent, SetStateAction } from "react";
 import { useState } from "react";
 import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
@@ -8,7 +8,7 @@ import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
-import { Badge, CadBackdrop, DimLine, ForceArrow, IsoBlock, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, DimLine, ForceArrow, IsoBlock, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { PulleyWheel } from "./mecanismos";
 
 /** Tecnología 1.º ESO · 05 Mecanismos básicos · 4. Ruedas, ejes y manivelas. */
@@ -37,8 +37,8 @@ export function checkWinch(arm: number) {
 
 /** Dibujo del reto: torno visto de frente. */
 const CX = 180;
-const CY = 114;
-const PX = 2.15;
+const CY = 128;
+const PX = 1.5;
 
 function L34Body({
   page,
@@ -234,13 +234,36 @@ function L34Body({
   const tooMuch = f > MAX_F;
   const armPx = state.arm * PX;
   const drumPx = DRUM * PX;
-  const crankAngle = spinWinch && !tooMuch ? t * 2.1 : 0;
+  const crankAngle = spinWinch && !tooMuch ? t * 2.1 : spinWinch && tooMuch ? Math.sin(t * 28) * 0.05 : 0;
   const handleX = CX + armPx * Math.cos(crankAngle);
   const handleY = CY + armPx * Math.sin(crankAngle);
   const tx = -Math.sin(crankAngle);
   const ty = Math.cos(crankAngle);
   const bucketLift = spinWinch && !tooMuch ? (1 - Math.cos(t * 2.1)) * 12 : 0;
   const fGaugeRatio = Math.min(1, f / 40);
+  const changeArm = (next: number) => {
+    const snapped = Math.round(next / 5) * 5;
+    const clamped = Math.max(10, Math.min(60, snapped));
+    setState((s) => (s.arm === clamped ? s : { arm: clamped, checked: false }));
+  };
+  const dragHandle = (e: PointerEvent<SVGGElement>) => {
+    const svg = e.currentTarget.ownerSVGElement;
+    const matrix = svg?.getScreenCTM?.();
+    if (!svg || !matrix) return;
+    const pt = svg.createSVGPoint();
+    pt.x = e.clientX;
+    pt.y = e.clientY;
+    const local = pt.matrixTransform(matrix.inverse());
+    const dist = Math.hypot(local.x - CX, local.y - CY);
+    changeArm(dist / PX);
+  };
+  const onHandleKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const dir = e.key === "ArrowRight" || e.key === "ArrowUp" ? 5 : -5;
+    changeArm(state.arm + dir);
+  };
 
   return (
     <>
@@ -248,7 +271,7 @@ function L34Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">El cilindro del torno de un pozo tiene 8 cm de radio y el cubo lleno pesa 50 kg. Puedes empujar como mucho con 10 kg. Deja la manivela más corta con la que aún puedes subir el cubo.</p>
-          <p className="nb-caption">Arrastra el punto de la escala.</p>
+          <p className="nb-caption">Arrastra la empuñadura de la manivela o usa − / + y pulsa «Girar torno» para probar.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -296,7 +319,7 @@ function L34Body({
             {/* Tambor de radio 8 cm */}
             <circle cx={CX} cy={CY} r={q(drumPx)} fill={`url(#${id}-wood)`} stroke={TPAL.woodStroke} strokeWidth={1.6} />
             <line x1={CX} y1={CY} x2={CX} y2={q(CY - drumPx)} stroke={TPAL.blueprint} strokeWidth={1.6} />
-            <text x={CX - 4} y={q(CY - drumPx - 6)} textAnchor="end" fontSize={9.5} fontWeight={700} fill={TPAL.blueprint}>
+            <text x={q(CX - drumPx - 8)} y={q(CY - 8)} textAnchor="end" fontSize={9.5} fontWeight={700} fill={TPAL.blueprint}>
               r = 8 cm
             </text>
 
@@ -304,7 +327,6 @@ function L34Body({
             <line x1={CX} x2={q(handleX)} y1={CY} y2={q(handleY)} stroke={solved ? TPAL.ok : TPAL.steelStroke} strokeWidth={5} strokeLinecap="round" />
             <line x1={CX} x2={q(handleX)} y1={CY} y2={q(handleY)} stroke={solved ? TPAL.okSoft : TPAL.steelLight} strokeWidth={2} strokeLinecap="round" />
             <circle cx={CX} cy={CY} r={5} fill="#ffffff" stroke={TPAL.ink} strokeWidth={1.5} />
-            <circle cx={q(handleX)} cy={q(handleY)} r={6} fill={tooMuch ? TPAL.warn : TPAL.ok} stroke={TPAL.ink} strokeWidth={1.2} />
 
             {/* Vector de fuerza F tangencial */}
             <ForceArrow
@@ -316,7 +338,39 @@ function L34Body({
               width={2.6}
             />
 
-            {!spinWinch && <DimLine x1={CX} y1={CY} x2={q(CX + armPx)} y2={CY} offset={-20} label={`${num(state.arm)} cm`} color={TPAL.blueprint} />}
+            {/* Empuñadura arrastrable directamente */}
+            <g
+              role="button"
+              tabIndex={0}
+              aria-label={`manivela: ${state.arm} cm`}
+              data-notebook-interactive="true"
+              style={{ cursor: "grab" }}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                e.currentTarget.focus();
+                e.currentTarget.setPointerCapture?.(e.pointerId);
+                dragHandle(e);
+              }}
+              onPointerMove={(e) => {
+                if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                  e.preventDefault();
+                  dragHandle(e);
+                }
+              }}
+              onPointerUp={(e) => {
+                if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                  e.currentTarget.releasePointerCapture?.(e.pointerId);
+                }
+              }}
+              onKeyDown={onHandleKey}
+            >
+              <circle cx={q(handleX)} cy={q(handleY)} r={16} fill="transparent" />
+              <circle cx={q(handleX)} cy={q(handleY)} r={7.5} fill={tooMuch ? TPAL.warn : TPAL.ok} stroke={TPAL.ink} strokeWidth={1.5} />
+              <circle cx={q(handleX)} cy={q(handleY)} r={2.6} fill="#ffffff" pointerEvents="none" />
+            </g>
+
+            {!spinWinch && <DimLine x1={CX} y1={CY} x2={q(CX + armPx)} y2={CY} offset={18} label={`${num(state.arm)} cm`} color={TPAL.blueprint} />}
 
             {/* Panel dinamómetro derecha: F vs 10 kg */}
             <rect x={356} y={54} width={102} height={184} rx={7} fill="#ffffff" stroke={TPAL.panelBorder} />
@@ -339,19 +393,76 @@ function L34Body({
             </text>
             <Badge x={407} y={216} text={`F ${plainRelation(f, 1)} kg`} tone={tooMuch ? "warn" : "ok"} w={90} />
 
-            <TechRail
-              x0={148}
-              y={286}
-              width={220}
-              min={10}
-              max={60}
-              step={5}
-              value={state.arm}
-              label="manivela"
-              unit="cm"
-              color={TPAL.accent}
-              onChange={(v) => setState((s) => (s.arm === v ? s : { arm: v, checked: false }))}
-            />
+            {/* Resultado visible al probar a girar el torno */}
+            {spinWinch && (
+              <Badge
+                x={240}
+                y={248}
+                text={tooMuch ? "✗ No gira (> 10 kg)" : "✓ Sube el cubo"}
+                tone={tooMuch ? "warn" : "ok"}
+                w={tooMuch ? 146 : 122}
+              />
+            )}
+
+            {/* Barra inferior de ajuste de manivela (− 5 cm / lectura / + 5 cm) */}
+            <g>
+              <g
+                role="button"
+                tabIndex={state.arm > 10 ? 0 : -1}
+                aria-label="Acortar manivela 5 cm"
+                aria-disabled={state.arm <= 10}
+                data-notebook-interactive="true"
+                style={{ cursor: state.arm > 10 ? "pointer" : "default", opacity: state.arm > 10 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.arm > 10) changeArm(state.arm - 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.arm > 10) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeArm(state.arm - 5);
+                  }
+                }}
+              >
+                <rect x={114} y={268} width={72} height={28} rx={7} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.4} />
+                <text x={150} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprint} pointerEvents="none">
+                  − 5 cm
+                </text>
+              </g>
+
+              <g pointerEvents="none">
+                <rect x={194} y={268} width={92} height={28} rx={7} fill={tooMuch ? TPAL.warnSoft : TPAL.okSoft} stroke={tooMuch ? TPAL.warn : TPAL.ok} strokeWidth={1.4} />
+                <text x={240} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.ink}>
+                  {`${state.arm} cm`}
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={state.arm < 60 ? 0 : -1}
+                aria-label="Alargar manivela 5 cm"
+                aria-disabled={state.arm >= 60}
+                data-notebook-interactive="true"
+                style={{ cursor: state.arm < 60 ? "pointer" : "default", opacity: state.arm < 60 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.arm < 60) changeArm(state.arm + 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.arm < 60) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeArm(state.arm + 5);
+                  }
+                }}
+              >
+                <rect x={294} y={268} width={72} height={28} rx={7} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.4} />
+                <text x={330} y={286} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprint} pointerEvents="none">
+                  + 5 cm
+                </text>
+              </g>
+            </g>
           </svg>
         </div>
       </div>

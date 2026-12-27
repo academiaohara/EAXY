@@ -7,7 +7,7 @@ import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
-import { Badge, CadBackdrop, DimLine, ForceArrow, IsoBlock, TPAL, TecDefs, TechRail, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
+import { Badge, CadBackdrop, DimLine, ForceArrow, IsoBlock, TPAL, TecDefs, ToggleChip, q, useLiveClock, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 05 Mecanismos básicos · 2. Palancas. */
 
@@ -327,7 +327,7 @@ function L32Body({
       <div className="nb-columns">
         <div>
           <p className="nb-lead">Una barra de 2,5 m tiene una piedra de 80 kg en un extremo. En el otro haces 20 kg de fuerza. Coloca el punto de apoyo para que la barra quede en equilibrio.</p>
-          <p className="nb-caption">Arrastra el triángulo de apoyo bajo la barra o el punto de la escala.</p>
+          <p className="nb-caption">Arrastra el triángulo de apoyo bajo la barra o pulsa una muesca del raíl.</p>
           <div className="nb-controls" data-notebook-interactive>
             <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
           </div>
@@ -338,12 +338,29 @@ function L32Body({
             <TecDefs id={id} />
             <CadBackdrop id={id} title="BANCO DE EQUILIBRIO · PALANCA DE 2,5 m" />
 
-            <Badge x={112} y={44} text={`piedra: 80 · ${num(state.x, 2)} = ${num(STONE * state.x, 1)}`} tone={gap === 0 ? "ok" : "blue"} w={162} />
-            <Badge x={364} y={44} text={`tú: 20 · ${num(BAR - state.x, 2)} = ${num(PUSH * (BAR - state.x), 1)}`} tone={gap === 0 ? "ok" : "warn"} w={158} />
-
-            {/* Nivel de burbuja central */}
-            <rect x={208} y={34} width={60} height={18} rx={9} fill={gap === 0 ? TPAL.okSoft : "#ffffff"} stroke={gap === 0 ? TPAL.ok : TPAL.panelBorder} />
-            <circle cx={q(238 + Math.max(-18, Math.min(18, -gap * 0.2)))} cy={43} r={5} fill={gap === 0 ? TPAL.ok : TPAL.warn} />
+            {/* Estado arriba a la derecha */}
+            <g pointerEvents="none">
+              <rect
+                x={gap === 0 ? 356 : gap > 0 ? 348 : 374}
+                y={15}
+                width={gap === 0 ? 106 : gap > 0 ? 114 : 88}
+                height={20}
+                rx={5}
+                fill={gap === 0 ? TPAL.okSoft : gap > 0 ? TPAL.blueprintSoft : TPAL.warnSoft}
+                stroke={gap === 0 ? TPAL.ok : gap > 0 ? TPAL.blueprint : TPAL.warn}
+                strokeWidth={1.2}
+              />
+              <text
+                x={gap === 0 ? 409 : gap > 0 ? 405 : 418}
+                y={28.5}
+                textAnchor="middle"
+                fontSize={9.5}
+                fontWeight={700}
+                fill={gap === 0 ? TPAL.ok : gap > 0 ? TPAL.blueprint : TPAL.warn}
+              >
+                {gap === 0 ? "✓ En equilibrio" : gap > 0 ? "↙ Vence la piedra" : "↘ Vences tú"}
+              </text>
+            </g>
 
             {/* Barra graduada y cargas rotando respecto al apoyo */}
             <g transform={`rotate(${q(tilt)} ${q(fx)} ${Y})`}>
@@ -367,17 +384,49 @@ function L32Body({
               <text x={X0 + 18} y={Y - 22} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={TPAL.ink}>
                 80 kg
               </text>
-              <ForceArrow x1={X0 + BAR * PX} y1={Y - 64} x2={X0 + BAR * PX} y2={Y - 7} color={TPAL.warn} width={2.8} label="20 kg" />
+              <ForceArrow x1={X0 + BAR * PX} y1={Y - 64} x2={X0 + BAR * PX} y2={Y - 7} color={TPAL.warn} width={2.8} />
+              <text x={X0 + BAR * PX - 10} y={Y - 36} textAnchor="end" fontSize={11} fontWeight={700} fill={TPAL.warn}>
+                20 kg
+              </text>
             </g>
 
-            {/* Raíl base del suelo */}
+            {/* Raíl base del suelo con muescas pulsables */}
             <line x1={48} x2={432} y1={Y + 35} y2={Y + 35} stroke={TPAL.steelStroke} strokeWidth={2.4} />
+            {Array.from({ length: 9 }, (_, idx) => {
+              const pos = 0.25 + idx * 0.25;
+              const mx = X0 + pos * PX;
+              const active = state.x === pos;
+              return (
+                <g
+                  key={pos}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Colocar apoyo en ${num(pos, 2)} m`}
+                  data-notebook-interactive="true"
+                  style={{ cursor: "pointer" }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setState((s) => (s.x === pos ? s : { x: pos, checked: false }));
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setState((s) => (s.x === pos ? s : { x: pos, checked: false }));
+                    }
+                  }}
+                >
+                  <rect x={q(mx - 11)} y={Y + 25} width={22} height={20} fill="transparent" />
+                  <circle cx={q(mx)} cy={Y + 35} r={active ? 4.5 : 3.2} fill={active ? TPAL.copperMid : "#ffffff"} stroke={active ? TPAL.copperDark : TPAL.steelStroke} strokeWidth={1.3} />
+                </g>
+              );
+            })}
 
             {/* Triángulo de apoyo arrastrable directamente */}
             <g
               role="button"
               tabIndex={0}
-              aria-label={`Arrastrar el punto de apoyo bajo la barra (${num(state.x, 2)} m)`}
+              aria-label={`apoyo: ${num(state.x, 2)} m`}
               data-notebook-interactive="true"
               style={{ cursor: "ew-resize" }}
               onPointerDown={(e) => {
@@ -402,26 +451,21 @@ function L32Body({
             >
               <rect x={q(fx - 26)} y={Y - 6} width={52} height={46} fill="transparent" />
               <polygon points={`${q(fx)},${Y + 3} ${q(fx - 17)},${Y + 35} ${q(fx + 17)},${Y + 35}`} fill={`url(#${id}-copper)`} stroke={TPAL.copperDark} strokeWidth={1.4} strokeLinejoin="round" />
+              <text x={q(fx)} y={Y + 30} textAnchor="middle" fontSize={7.5} fontWeight={700} fill={TPAL.copperDark} pointerEvents="none">
+                ◄ ►
+              </text>
               <circle cx={q(fx)} cy={Y + 2} r={4} fill="#ffffff" stroke={TPAL.ink} strokeWidth={1.5} />
             </g>
 
             {/* Cotas de brazos en tiempo real */}
-            <DimLine x1={X0} y1={Y + 36} x2={fx} y2={Y + 36} offset={18} label={`${num(state.x, 2)} m`} color={TPAL.blueprint} />
-            <DimLine x1={fx} y1={Y + 36} x2={X0 + BAR * PX} y2={Y + 36} offset={18} label={`${num(BAR - state.x, 2)} m`} color={TPAL.warn} />
+            <DimLine x1={X0} y1={Y + 36} x2={fx} y2={Y + 36} offset={22} label={`${num(state.x, 2)} m`} color={TPAL.blueprint} />
+            <DimLine x1={fx} y1={Y + 36} x2={X0 + BAR * PX} y2={Y + 36} offset={22} label={`${num(BAR - state.x, 2)} m`} color={TPAL.warn} />
 
-            <TechRail
-              x0={160}
-              y={286}
-              width={220}
-              min={0.25}
-              max={2.25}
-              step={0.25}
-              value={state.x}
-              label="apoyo"
-              unit="m"
-              color={TPAL.accent}
-              onChange={(v) => setState((s) => (s.x === v ? s : { x: v, checked: false }))}
-            />
+            {/* Comparación de momentos y nivel de burbuja en la banda inferior */}
+            <Badge x={114} y={284} text={`piedra: 80 · ${num(state.x, 2)} = ${num(STONE * state.x, 1)}`} tone={gap === 0 ? "ok" : "blue"} w={166} />
+            <rect x={210} y={275} width={60} height={18} rx={9} fill={gap === 0 ? TPAL.okSoft : "#ffffff"} stroke={gap === 0 ? TPAL.ok : TPAL.panelBorder} />
+            <circle cx={q(240 + Math.max(-18, Math.min(18, -gap * 0.2)))} cy={284} r={5} fill={gap === 0 ? TPAL.ok : TPAL.warn} />
+            <Badge x={366} y={284} text={`tú: 20 · ${num(BAR - state.x, 2)} = ${num(PUSH * (BAR - state.x), 1)}`} tone={gap === 0 ? "ok" : "warn"} w={166} />
           </svg>
         </div>
       </div>

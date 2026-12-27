@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L25, { checkSection, timeFor } from "@/components/lesson/notebook/fq3/L25MRU";
@@ -7,7 +5,6 @@ import L26, { acceleration, checkAcceleration } from "@/components/lesson/notebo
 import L27, { accelFrom, checkMarks, position } from "@/components/lesson/notebook/fq3/L27MRUA";
 import L28, { checkTrip, tripDistance } from "@/components/lesson/notebook/fq3/L28GraficasVT";
 import L29, { checkStop, stopping } from "@/components/lesson/notebook/fq3/L29Frenado";
-import { TEMA6_READY_SKETCH_SRCS, TEMA6_SKETCH_SRCS } from "@/components/lesson/notebook/fq3/tema6-sketches";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
 
@@ -137,19 +134,6 @@ describe("Física y Química 3.º ESO · 06 El movimiento", () => {
       expect(screen.queryAllByRole("textbox").length).toBe(0);
       cleanup();
       localStorage.clear();
-    }
-  });
-
-  it("los PNG marcados como listos del tema existen en public/ y pesan menos de 150 KB", () => {
-    for (const src of TEMA6_READY_SKETCH_SRCS) {
-      const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      expect(fs.existsSync(filePath)).toBe(true);
-    }
-    for (const src of TEMA6_SKETCH_SRCS) {
-      const filePath = path.join(process.cwd(), "public", src.replace(/^\//, ""));
-      if (fs.existsSync(filePath)) {
-        expect(fs.statSync(filePath).size).toBeLessThan(150 * 1024);
-      }
     }
   });
 

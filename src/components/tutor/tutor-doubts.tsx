@@ -95,10 +95,74 @@ import { EXERCISES as PCP5_EJERCICIOS } from "@/components/lesson/notebook/ejerc
 import { EXERCISES as PCP6_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-pcp/SecuenciacionEjercicios";
 import { EXERCISES as PCP7_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-pcp/ModelosLinealesEjercicios";
 import { EXERCISES as PCP8_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-pcp/HojaEjercicios";
+import { EXERCISES as ALG1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-alg/ComplejosEjercicios";
+import { EXERCISES as ALG2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-alg/SistemasEjercicios";
+import { EXERCISES as ALG3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-alg/EspaciosEjercicios";
+import { EXERCISES as ALG4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-alg/AplicacionesEjercicios";
+import { EXERCISES as ALG5_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-alg/DiagonalizacionEjercicios";
+import { EXERCISES as ALG6_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-alg/EuclideoEjercicios";
+import { EXERCISES as INF1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-inf/LogicaEjercicios";
+import { EXERCISES as INF2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-inf/PythonEjercicios";
+import { EXERCISES as INF3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-inf/FuncionesEjercicios";
+import { EXERCISES as INF4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-inf/BasesDatosEjercicios";
+import { EXERCISES as INF5_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-inf/HardwareEjercicios";
+import { EXERCISES as INF6_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-inf/SistemasEjercicios";
+import { EXERCISES as INF7_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-inf/HojaCalculoEjercicios";
+import { EXERCISES as EMP1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-emp/EconomiaEjercicios";
+import { EXERCISES as EMP2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-emp/TiposEmpresaEjercicios";
+import { EXERCISES as EMP3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-emp/EstrategiaEjercicios";
+import { EXERCISES as EMP4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-emp/FinanzasEjercicios";
+import { EXERCISES as EMP5_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-emp/ProduccionEjercicios";
+import { EXERCISES as EMP6_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-emp/MarketingEjercicios";
+import { EXERCISES as EMP7_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-emp/DireccionEjercicios";
+import { EXERCISES as MYT1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-myt/CinematicaEjercicios";
+import { EXERCISES as MYT2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-myt/DinamicaEjercicios";
+import { EXERCISES as MYT3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-myt/EnergiaEjercicios";
+import { EXERCISES as MYT4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-myt/SolidoEjercicios";
+import { EXERCISES as MYT5_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-myt/CalorEjercicios";
+import { EXERCISES as MYT6_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-myt/GasEjercicios";
+import { EXERCISES as MYT7_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-myt/MaquinaEjercicios";
 import { EXERCISES as CAL1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-calc/FuncionesEjercicios";
 import { EXERCISES as CAL2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-calc/IntegralEjercicios";
 import { EXERCISES as CAL3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-calc/SeriesEjercicios";
 import { EXERCISES as CAL4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-calc/VariasVariablesEjercicios";
+import { EXERCISES as UNI_EST1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-est/DescriptivaEjercicios";
+import { EXERCISES as UNI_EST2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-est/ProbabilidadEjercicios";
+import { EXERCISES as UNI_EST3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-est/VariablesEjercicios";
+import { EXERCISES as UNI_EST4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-est/EstimacionEjercicios";
+import { EXERCISES as UNI_EST5_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-est/ContrastesEjercicios";
+import { EXERCISES as UNI_EST6_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-est/RelacionEjercicios";
+import { EXERCISES as UNI_EST7_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-est/FiabilidadEjercicios";
+import { EXERCISES as UNI_QUI1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-qui/EstequiometriaEjercicios";
+import { EXERCISES as UNI_QUI2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-qui/AtomoEnlaceEjercicios";
+import { EXERCISES as UNI_QUI3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-qui/FuerzasFasesEjercicios";
+import { EXERCISES as UNI_QUI4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-qui/GasesEjercicios";
+import { EXERCISES as UNI_QUI5_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-qui/TermoEjercicios";
+import { EXERCISES as UNI_QUI6_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-qui/CineticaEjercicios";
+import { EXERCISES as UNI_QUI7_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-qui/EquilibrioEjercicios";
+import { EXERCISES as UNI_QUI8_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-qui/AcidosBasesEjercicios";
+import { EXERCISES as UNI_QUI9_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-qui/RedoxEjercicios";
+import { EXERCISES as UNI_NUM1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-num/ErroresEjercicios";
+import { EXERCISES as UNI_NUM2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-num/EcuacionesEjercicios";
+import { EXERCISES as UNI_NUM3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-num/SistemasEjercicios";
+import { EXERCISES as UNI_NUM4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-num/AjusteEjercicios";
+import { EXERCISES as UNI_NUM5_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-num/DerivacionIntegracionEjercicios";
+import { EXERCISES as UNI_NUM6_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-num/EdoEjercicios";
+import { EXERCISES as UNI_OYE1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-oye/CampoEjercicios";
+import { EXERCISES as UNI_OYE2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-oye/ConductoresEjercicios";
+import { EXERCISES as UNI_OYE3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-oye/CircuitosEjercicios";
+import { EXERCISES as UNI_OYE4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-oye/FuerzaMagneticaEjercicios";
+import { EXERCISES as UNI_OYE5_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-oye/FuentesEjercicios";
+import { EXERCISES as UNI_OYE6_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-oye/InduccionEjercicios";
+import { EXERCISES as UNI_OYE7_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-oye/OndasEjercicios";
+import { EXERCISES as UNI_EGR1_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-egr/InterseccionesEjercicios";
+import { EXERCISES as UNI_EGR2_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-egr/DiedricoEjercicios";
+import { EXERCISES as UNI_EGR3_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-egr/AcotadoEjercicios";
+import { EXERCISES as UNI_EGR4_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-egr/PerspectivaEjercicios";
+import { EXERCISES as UNI_EGR5_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-egr/CortesEjercicios";
+import { EXERCISES as UNI_EGR6_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-egr/AcotacionEjercicios";
+import { EXERCISES as UNI_EGR7_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-egr/ConjuntosEjercicios";
+import { EXERCISES as UNI_EGR8_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/uni-egr/CadEjercicios";
 import { COMBINATORIA4B_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/eso4b/CombinatoriaEjercicios";
 import { ECUACIONES4B_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/eso4b/EcuacionesEjercicios";
 import { POLINOMIOS4B_EJERCICIOS } from "@/components/lesson/notebook/ejercicios/eso4b/PolinomiosEjercicios";
@@ -163,6 +227,33 @@ export const EXERCISE_SETS: Record<string, ExerciseSpec[]> = {
   "pcp6-ejercicios": PCP6_EJERCICIOS,
   "pcp7-ejercicios": PCP7_EJERCICIOS,
   "pcp8-ejercicios": PCP8_EJERCICIOS,
+  "alg1-ejercicios": ALG1_EJERCICIOS,
+  "alg2-ejercicios": ALG2_EJERCICIOS,
+  "alg3-ejercicios": ALG3_EJERCICIOS,
+  "alg4-ejercicios": ALG4_EJERCICIOS,
+  "alg5-ejercicios": ALG5_EJERCICIOS,
+  "alg6-ejercicios": ALG6_EJERCICIOS,
+  "inf1-ejercicios": INF1_EJERCICIOS,
+  "inf2-ejercicios": INF2_EJERCICIOS,
+  "inf3-ejercicios": INF3_EJERCICIOS,
+  "inf4-ejercicios": INF4_EJERCICIOS,
+  "inf5-ejercicios": INF5_EJERCICIOS,
+  "inf6-ejercicios": INF6_EJERCICIOS,
+  "inf7-ejercicios": INF7_EJERCICIOS,
+  "emp1-ejercicios": EMP1_EJERCICIOS,
+  "emp2-ejercicios": EMP2_EJERCICIOS,
+  "emp3-ejercicios": EMP3_EJERCICIOS,
+  "emp4-ejercicios": EMP4_EJERCICIOS,
+  "emp5-ejercicios": EMP5_EJERCICIOS,
+  "emp6-ejercicios": EMP6_EJERCICIOS,
+  "emp7-ejercicios": EMP7_EJERCICIOS,
+  "myt1-ejercicios": MYT1_EJERCICIOS,
+  "myt2-ejercicios": MYT2_EJERCICIOS,
+  "myt3-ejercicios": MYT3_EJERCICIOS,
+  "myt4-ejercicios": MYT4_EJERCICIOS,
+  "myt5-ejercicios": MYT5_EJERCICIOS,
+  "myt6-ejercicios": MYT6_EJERCICIOS,
+  "myt7-ejercicios": MYT7_EJERCICIOS,
   "cal1-ejercicios": CAL1_EJERCICIOS,
   "cal2-ejercicios": CAL2_EJERCICIOS,
   "cal3-ejercicios": CAL3_EJERCICIOS,
@@ -215,6 +306,43 @@ export const EXERCISE_SETS: Record<string, ExerciseSpec[]> = {
   "e1e-probabilidad": PROBABILIDAD_EJERCICIOS,
   "e1e-proporcionalidad": PROPORCIONALIDAD_EJERCICIOS,
   "e1e-rectas": RECTAS_EJERCICIOS,
+  "est1-ejercicios": UNI_EST1_EJERCICIOS,
+  "est2-ejercicios": UNI_EST2_EJERCICIOS,
+  "est3-ejercicios": UNI_EST3_EJERCICIOS,
+  "est4-ejercicios": UNI_EST4_EJERCICIOS,
+  "est5-ejercicios": UNI_EST5_EJERCICIOS,
+  "est6-ejercicios": UNI_EST6_EJERCICIOS,
+  "est7-ejercicios": UNI_EST7_EJERCICIOS,
+  "qca1-ejercicios": UNI_QUI1_EJERCICIOS,
+  "qca2-ejercicios": UNI_QUI2_EJERCICIOS,
+  "qca3-ejercicios": UNI_QUI3_EJERCICIOS,
+  "qca4-ejercicios": UNI_QUI4_EJERCICIOS,
+  "qca5-ejercicios": UNI_QUI5_EJERCICIOS,
+  "qca6-ejercicios": UNI_QUI6_EJERCICIOS,
+  "qca7-ejercicios": UNI_QUI7_EJERCICIOS,
+  "qca8-ejercicios": UNI_QUI8_EJERCICIOS,
+  "qca9-ejercicios": UNI_QUI9_EJERCICIOS,
+  "num1-ejercicios": UNI_NUM1_EJERCICIOS,
+  "num2-ejercicios": UNI_NUM2_EJERCICIOS,
+  "num3-ejercicios": UNI_NUM3_EJERCICIOS,
+  "num4-ejercicios": UNI_NUM4_EJERCICIOS,
+  "num5-ejercicios": UNI_NUM5_EJERCICIOS,
+  "num6-ejercicios": UNI_NUM6_EJERCICIOS,
+  "oye1-ejercicios": UNI_OYE1_EJERCICIOS,
+  "oye2-ejercicios": UNI_OYE2_EJERCICIOS,
+  "oye3-ejercicios": UNI_OYE3_EJERCICIOS,
+  "oye4-ejercicios": UNI_OYE4_EJERCICIOS,
+  "oye5-ejercicios": UNI_OYE5_EJERCICIOS,
+  "oye6-ejercicios": UNI_OYE6_EJERCICIOS,
+  "oye7-ejercicios": UNI_OYE7_EJERCICIOS,
+  "egr1-ejercicios": UNI_EGR1_EJERCICIOS,
+  "egr2-ejercicios": UNI_EGR2_EJERCICIOS,
+  "egr3-ejercicios": UNI_EGR3_EJERCICIOS,
+  "egr4-ejercicios": UNI_EGR4_EJERCICIOS,
+  "egr5-ejercicios": UNI_EGR5_EJERCICIOS,
+  "egr6-ejercicios": UNI_EGR6_EJERCICIOS,
+  "egr7-ejercicios": UNI_EGR7_EJERCICIOS,
+  "egr8-ejercicios": UNI_EGR8_EJERCICIOS,
 };
 
 export function exerciseFor(doubts: ExerciseDoubts): ExerciseSpec | undefined {
