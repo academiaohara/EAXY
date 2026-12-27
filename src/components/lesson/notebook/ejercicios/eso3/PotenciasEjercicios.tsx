@@ -34,6 +34,32 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`(3^5 \cdot 3^{-2}) : 3^4 = \frac{1}{3}`,
   },
   {
+    title: "Respiraciones en una vida",
+    level: "basico",
+    lesson: 5,
+    statement: "Una persona respira unas 15 veces por minuto. ¿Cuántas veces habrá respirado si vive 80 años? Da el resultado en notación científica.",
+    steps: [
+      { tex: String.raw`15 \cdot 60 \cdot 24 = 21\,600`, say: "Calculamos las respiraciones de un día: por 60 minutos y por 24 horas." },
+      { tex: String.raw`21\,600 \cdot 365 \cdot 80 = 630\,720\,000`, say: "Multiplicamos por los días de un año y por los 80 años." },
+      { tex: String.raw`630\,720\,000 \approx 6{,}3 \cdot 10^8`, say: "Lo escribimos en notación científica: movemos la coma 8 lugares." },
+    ],
+    answer: "Unas 6,3 · 10⁸ veces",
+    answerTex: String.raw`\approx 6{,}3 \cdot 10^8`,
+  },
+  {
+    title: "Estrellas del universo",
+    level: "basico",
+    lesson: 5,
+    statement: "Nuestra galaxia tiene unas $1{,}1 \\cdot 10^{11}$ estrellas y en el universo hay unas $1{,}2 \\cdot 10^{12}$ galaxias. Si todas tienen más o menos las mismas estrellas, ¿cuántas estrellas hay en el universo?",
+    steps: [
+      { tex: String.raw`(1{,}1 \cdot 10^{11}) \cdot (1{,}2 \cdot 10^{12})`, say: "Multiplicamos las estrellas de una galaxia por el número de galaxias." },
+      { tex: String.raw`1{,}1 \cdot 1{,}2 = 1{,}32 \qquad 10^{11} \cdot 10^{12} = 10^{23}`, say: "Multiplicamos los números por un lado y las potencias de 10 por otro, sumando exponentes." },
+      { tex: String.raw`1{,}32 \cdot 10^{23}`, say: "Juntamos: ya está en notación científica, porque 1,32 está entre 1 y 10." },
+    ],
+    answer: "Unas 1,32 · 10²³ estrellas",
+    answerTex: String.raw`1{,}32 \cdot 10^{23}`,
+  },
+  {
     title: "Notación científica",
     level: "medio",
     lesson: 5,
@@ -57,6 +83,30 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "1,2 · 10⁴",
     answerTex: String.raw`1{,}2 \cdot 10^{4}`,
+  },
+  {
+    title: "Papel por habitante",
+    level: "medio",
+    lesson: 5,
+    statement: "En España se consumen unos 7,2 millones de toneladas de papel al año y hay unos 45 millones de habitantes. ¿Cuánto papel consume cada persona al año?",
+    steps: [
+      { tex: String.raw`7{,}2 \cdot 10^6 \qquad 4{,}5 \cdot 10^7`, say: "Escribimos los dos datos en notación científica." },
+      { tex: String.raw`\frac{7{,}2 \cdot 10^6}{4{,}5 \cdot 10^7} = 1{,}6 \cdot 10^{-1}`, say: "Dividimos los números y restamos los exponentes: 6 − 7 = −1." },
+      { tex: String.raw`0{,}16 \text{ t} = 160 \text{ kg}`, say: "Lo pasamos a kilos: una tonelada son 1 000 kg." },
+    ],
+    answer: "Unos 160 kg por persona y año",
+  },
+  {
+    title: "Subida del presupuesto",
+    level: "medio",
+    lesson: 5,
+    statement: "El presupuesto de educación de una comunidad pasa de $8{,}4 \\cdot 10^6$ € a $1{,}3 \\cdot 10^7$ € en tres años. ¿Qué variación porcentual ha tenido?",
+    steps: [
+      { tex: String.raw`\frac{1{,}3 \cdot 10^7}{8{,}4 \cdot 10^6} = \frac{13 \cdot 10^6}{8{,}4 \cdot 10^6} = \frac{13}{8{,}4}`, say: "Calculamos el índice de variación: final entre inicial. Escribimos los dos con la misma potencia de 10." },
+      { tex: String.raw`\frac{13}{8{,}4} \approx 1{,}548`, say: "Hacemos la división." },
+      { tex: String.raw`1{,}548 - 1 = 0{,}548 \approx 54{,}8\,\%`, say: "Restamos 1: lo que pasa de 1 es la subida." },
+    ],
+    answer: "Ha subido un 54,8 %, aproximadamente",
   },
   {
     title: "Simplificar radicales",
@@ -83,6 +133,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Error absoluto 0,0016 y relativo 0,05 % (redondeados)",
     answerTex: String.raw`E_a \approx 0{,}0016 \qquad E_r \approx 0{,}05\,\%`,
+  },
+  {
+    title: "Virus alrededor de la Tierra",
+    level: "reto",
+    lesson: 5,
+    statement: "Un virus mide $5 \\cdot 10^{-4}$ mm de diámetro. ¿Cuántos virus en fila harían falta para rodear la Tierra por el ecuador? (Radio de la Tierra: 6 370 km.)",
+    steps: [
+      { tex: String.raw`L = 2\pi \cdot 6\,370 \approx 40\,024 \text{ km}`, say: "Calculamos la longitud del ecuador, una circunferencia." },
+      { tex: String.raw`40\,024 \text{ km} \approx 4 \cdot 10^4 \text{ km} = 4 \cdot 10^{10} \text{ mm}`, say: "Pasamos a milímetros, como el virus: un kilómetro es un millón de milímetros." },
+      { tex: String.raw`\frac{4 \cdot 10^{10}}{5 \cdot 10^{-4}} = 0{,}8 \cdot 10^{14} = 8 \cdot 10^{13}`, say: "Dividimos: restamos exponentes, 10 − (−4) = 14, y ajustamos la coma." },
+    ],
+    answer: "Unos 8 · 10¹³ virus",
+    answerTex: String.raw`\approx 8 \cdot 10^{13}`,
   },
 ];
 
@@ -138,7 +201,19 @@ function ErrorPi({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, null, Coma, null, null, ErrorPi];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  null,
+  null,
+  null,
+  Coma,
+  null,
+  null,
+  null,
+  null,
+  ErrorPi,
+  null,
+];
 
 export default function PotenciasEjercicios() {
   return (

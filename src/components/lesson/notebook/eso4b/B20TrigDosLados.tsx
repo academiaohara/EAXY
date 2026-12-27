@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -67,7 +67,7 @@ export default function B20TrigDosLados() {
         if (page === 0 || page === 1)
           return (
             <>
-              <PageHeading eyebrow={page === 0 ? "Explicar · el tercer lado" : "Explicar · los ángulos"}>
+              <PageHeading eyebrow={page === 0 ? "Explicar; el tercer lado" : "Explicar; los ángulos"}>
                 {page === 0 ? "Conocidos los dos catetos" : "Los ángulos con la tangente inversa"}
               </PageHeading>
               <div className="nb-columns">
@@ -123,7 +123,7 @@ export default function B20TrigDosLados() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cateto e hipotenusa">Conocidos un cateto y la hipotenusa</PageHeading>
+              <PageHeading eyebrow="Explicar; cateto e hipotenusa">Conocidos un cateto y la hipotenusa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Hipotenusa 10 y cateto opuesto a α de 6.</p>
@@ -150,16 +150,14 @@ export default function B20TrigDosLados() {
         const tip = { x: A.x + NEEDLE * Math.cos(rad(state.angle)), y: A.y - NEEDLE * Math.sin(rad(state.angle)) };
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Mide α</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Mide α</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Catetos 4 y 3. Gira la <strong>aguja</strong> desde A hasta que vaya por la hipotenusa: así mide α.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

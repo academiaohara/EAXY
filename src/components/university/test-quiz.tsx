@@ -1,6 +1,6 @@
 "use client";
 
-import { RotateCcw } from "lucide-react";
+import { Check, LayoutGrid, RotateCcw, X } from "lucide-react";
 import {
   useEffect,
   useRef,
@@ -27,11 +27,17 @@ import {
   ExerciseDoubtView,
   type OpenDoubt,
 } from "@/components/tutor/exercise-doubts";
+import {
+  EMPTY_ROUND,
+  readLegacyQuizRound,
+  readQuizRound,
+  readStoredQuizRound,
+  type QuizRound,
+} from "./quiz-storage";
 import { TestFigure } from "./test-figures";
 import "@/components/tutor/doubt-explanation.css";
 import {
-  TEST_SCORING,
-  testScore,
+  EXAM_SIZE,
   type TestStep,
 } from "@/content/university/tests/types";
 import type { DoubtAnchor, DoubtSection } from "@/lib/tutor/doubts";
@@ -54,12 +60,6 @@ export type QuizItem = {
 
 const LETTERS = ["a", "b", "c", "d"];
 const noSubscribe = () => () => {};
-const es2 = (n: number) =>
-  n
-    .toFixed(2)
-    .replace(".", ",")
-    .replace(/,00$/, "")
-    .replace(/(,\d)0$/, "$1");
 const plural = (n: number, one: string, many: string) =>
   `${n} ${n === 1 ? one : many}`;
 
@@ -122,22 +122,53 @@ function RestartButton({
   );
 }
 
-/** Franja sobre la pizarra: cuántas van contestadas y el botón de reiniciar. */
+/** Franja sobre la pizarra: progreso, aciertos/fallos, salto al resumen y reiniciar. */
 function QuizBar({
   done,
   total,
+  counts,
+  summary,
   restartLabel,
   onRestart,
 }: {
   done: number;
   total: number;
+  counts?: { right: number; wrong: number };
+  summary?: { label: string; onClick: () => void };
   restartLabel: string;
   onRestart: () => void;
 }) {
   return (
     <div className="qz-bar">
-      <span className="qz-progress">{`Contestadas ${done} de ${total}`}</span>
-      <RestartButton label={restartLabel} onRestart={onRestart} />
+      <div className="qz-bar-status">
+        <span className="qz-progress">{`Contestadas ${done} de ${total}`}</span>
+        {counts && counts.right + counts.wrong > 0 && (
+          <span className="qz-tally-group" aria-label="Recuento actual">
+            <span className="qz-tally" data-state="right">
+              <Check size={13} strokeWidth={2.75} aria-hidden />
+              {`${counts.right} bien`}
+            </span>
+            <span className="qz-tally" data-state="wrong">
+              <X size={13} strokeWidth={2.75} aria-hidden />
+              {plural(counts.wrong, "fallada", "falladas")}
+            </span>
+          </span>
+        )}
+      </div>
+      <div className="qz-bar-actions">
+        {summary && (
+          <button
+            type="button"
+            className="qz-summary-btn"
+            data-testid="quiz-go-summary"
+            onClick={summary.onClick}
+          >
+            <LayoutGrid size={15} aria-hidden />
+            {summary.label}
+          </button>
+        )}
+        <RestartButton label={restartLabel} onRestart={onRestart} />
+      </div>
     </div>
   );
 }
@@ -316,15 +347,20 @@ function jumpTo(lessonId: string, page: number) {
     const key = notebookKey(`reading:${lessonId}`);
     const saved = JSON.parse(window.localStorage.getItem(key) ?? "{}") as {
       visited?: unknown;
+      seen?: unknown;
     };
     const visited = Array.isArray(saved.visited)
       ? saved.visited.filter((n): n is number => Number.isInteger(n))
+      : [];
+    const seen = Array.isArray(saved.seen)
+      ? saved.seen.filter((n): n is number => Number.isInteger(n))
       : [];
     window.localStorage.setItem(
       key,
       JSON.stringify({
         page,
         visited: visited.includes(page) ? visited : [...visited, page],
+        seen,
       }),
     );
     window.dispatchEvent(new StorageEvent("storage", { key }));
@@ -472,13 +508,13 @@ function ResultSheet({
 
 /**
  * Test de un tema en libreta de pizarra: una hoja por pregunta, corrección al momento y una hoja final con el
- * resultado. `start` (desde 0) abre la libreta en esa pregunta.
+ * resultado. `start` (desde 0, o `items.length` para ir al resumen) abre la libreta en esa hoja.
  */
 export function TopicQuiz({
   id,
   title,
   items,
-  start = 0,
+  start,
 }: {
   /** Clave del test en el navegador (respuestas y hoja abierta). */
   id: string;
@@ -486,50 +522,114 @@ export function TopicQuiz({
   items: QuizItem[];
   start?: number;
 }) {
-  const [round, setRound] = useState<{ n: number; only: number[] | null }>({
-    n: 0,
-    only: null,
-  });
-  const [state, setState] = useNotebookState(`quiz:${id}:${round.n}`, {
-    answers: {} as Record<string, number>,
-  });
   useState(() => {
-    if (typeof window !== "undefined" && start > 0 && start < items.length)
-      openAt(`${id}:0`, start);
+    if (typeof window === "undefined" || start === undefined) return null;
+    if (start < 0 || start > items.length) return null;
+    const validIds = new Set(items.map((it) => it.id));
+    const stored = readStoredQuizRound(id, validIds);
+    // Si se pide abrir una pregunta concreta que no estaba en la vuelta de falladas, se vuelve al test completo
+    // conservando las respuestas anteriores.
+    if (
+      stored.only &&
+      start < items.length &&
+      !stored.only.includes(items[start]!.id)
+    ) {
+      const restored: QuizRound = {
+        round: stored.round,
+        only: null,
+        answers: stored.allAnswers ?? stored.answers,
+        allAnswers: stored.allAnswers ?? stored.answers,
+      };
+      try {
+        window.localStorage.setItem(
+          notebookKey(`quiz:${id}`),
+          JSON.stringify(restored),
+        );
+      } catch {
+        /* Sin almacenamiento. */
+      }
+      openAt(`${id}:${stored.round}`, start);
+      return null;
+    }
+    const targetPage = stored.only
+      ? start === items.length
+        ? stored.only.length
+        : stored.only.indexOf(items[start]!.id)
+      : start;
+    if (targetPage >= 0) openAt(`${id}:${stored.round}`, targetPage);
     return null;
   });
+
+  // La vuelta, las preguntas que entran en ella y sus respuestas se guardan juntas: al reiniciar o repetir las
+  // falladas se empieza con las respuestas vacías, sin recoger las de una vuelta antigua con el mismo número.
+  const [state, setState] = useNotebookState<QuizRound>(
+    `quiz:${id}`,
+    EMPTY_ROUND,
+    (raw) => readQuizRound(raw, new Set(items.map((it) => it.id))),
+  );
   useEffect(() => {
-    // La pregunta de la dirección solo sirve para abrir: al recargar se sigue donde se estaba.
-    if (start > 0)
+    // Una sola vez: si el test se guardó con el formato anterior, se recogen sus respuestas.
+    if (window.localStorage.getItem(notebookKey(`quiz:${id}`)) !== null) return;
+    const old = readLegacyQuizRound(id);
+    if (old) setState(readQuizRound(old, new Set(items.map((it) => it.id))));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
+  const round = { n: state.round, only: state.only };
+  useEffect(() => {
+    // La hoja de la dirección solo sirve para abrir: al recargar se sigue donde se estaba.
+    if (start !== undefined)
       window.history.replaceState(null, "", window.location.pathname);
   }, [start]);
 
-  const list = (round.only ?? items.map((_, k) => k)).map((k) => items[k]!);
+  const list = round.only
+    ? items.filter((it) => round.only!.includes(it.id))
+    : items;
   const answers = state.answers;
   const answered = list.filter((it) => answers[it.id] !== undefined);
   const right = answered.filter((it) => answers[it.id] === it.answer).length;
+  const wrong = answered.length - right;
   const failed = list
     .filter(
       (it) => answers[it.id] !== undefined && answers[it.id] !== it.answer,
     )
-    .map((it) => items.indexOf(it));
+    .map((it) => it.id);
 
   const pages: NotebookPage[] = [
     ...list.map((_, n) => ({ title: `Pregunta ${n + 1}` })),
     { title: "Resultado" },
   ];
-  const again = (only: number[] | null) => {
+  const again = (only: string[] | null) => {
     const next = round.n + 1;
     openAt(`${id}:${next}`, 0);
-    setRound({ n: next, only });
+    setState((s) => ({
+      round: next,
+      only,
+      answers: {},
+      allAnswers: only ? { ...(s.allAnswers ?? s.answers) } : {},
+    }));
   };
-  const bar = (
+  const restartLabel = round.only
+    ? "Volver al test completo"
+    : "Reiniciar el test";
+  const summaryBar = (
     <QuizBar
       done={answered.length}
       total={list.length}
-      restartLabel={
-        round.only ? "Volver al test completo" : "Reiniciar el test"
-      }
+      counts={{ right, wrong }}
+      restartLabel={restartLabel}
+      onRestart={() => again(null)}
+    />
+  );
+  const questionBar = (
+    <QuizBar
+      done={answered.length}
+      total={list.length}
+      counts={{ right, wrong }}
+      summary={{
+        label: "Ver resumen",
+        onClick: () => jumpTo(`${id}:${round.n}`, list.length),
+      }}
+      restartLabel={restartLabel}
       onRestart={() => again(null)}
     />
   );
@@ -541,13 +641,14 @@ export function TopicQuiz({
       title={title}
       level="Test"
       pages={pages}
+      hidePagination
       onReset={() => again(null)}
     >
       {(page) => {
         const item = list[page];
         if (!item)
           return (
-            <ResultSheet heading={title} testId="quiz-summary" bar={bar}>
+            <ResultSheet heading={title} testId="quiz-summary" bar={summaryBar}>
               <ResultSummary
                 lessonId={`${id}:${round.n}`}
                 cells={list.map((it) =>
@@ -563,7 +664,7 @@ export function TopicQuiz({
                   { state: "right", text: `${right} bien` },
                   {
                     state: "wrong",
-                    text: `${plural(answered.length - right, "fallada", "falladas")}`,
+                    text: `${plural(wrong, "fallada", "falladas")}`,
                   },
                   {
                     state: "blank",
@@ -613,12 +714,16 @@ export function TopicQuiz({
             chosen={chosen}
             reveal={chosen !== null}
             hint="Elige una respuesta: se corrige al momento."
-            bar={bar}
+            bar={questionBar}
             onPick={(k) =>
               setState((s) =>
                 s.answers[item.id] !== undefined
                   ? s
-                  : { answers: { ...s.answers, [item.id]: k } },
+                  : {
+                      ...s,
+                      answers: { ...s.answers, [item.id]: k },
+                      allAnswers: { ...(s.allAnswers ?? s.answers), [item.id]: k },
+                    },
               )
             }
           />
@@ -668,7 +773,7 @@ function pickByTopic(items: QuizItem[], size: number): QuizItem[] {
 
 /**
  * Simulacro en libreta de pizarra: preguntas al azar de todos los temas, una por hoja, y una hoja final donde se
- * corrige con la puntuación del examen. El simulacro se guarda en el navegador hasta que se pide otro.
+ * corrige: aciertos, fallos y en blanco, sin nota. El simulacro se guarda en el navegador hasta que se pide otro.
  */
 export function ExamQuiz({
   id,
@@ -679,7 +784,7 @@ export function ExamQuiz({
   title: string;
   items: QuizItem[];
 }) {
-  const size = Math.min(TEST_SCORING.size, items.length);
+  const size = Math.min(EXAM_SIZE, items.length);
   const byId = new Map(items.map((it) => [it.id, it]));
   const [exam, setExam] = useNotebookState<ExamState>(
     `exam:${id}`,
@@ -739,12 +844,27 @@ export function ExamQuiz({
 
   const pages: NotebookPage[] = [
     ...list.map((_, n) => ({ title: `Pregunta ${n + 1}` })),
-    { title: exam.corrected ? "Nota" : "Corregir" },
+    { title: exam.corrected ? "Resultado" : "Corregir" },
   ];
-  const bar = (
+  const counts = exam.corrected ? { right, wrong } : undefined;
+  const summaryBar = (
     <QuizBar
       done={list.length - blank}
       total={list.length}
+      counts={counts}
+      restartLabel="Empezar otro simulacro"
+      onRestart={() => fresh(exam.round + 1)}
+    />
+  );
+  const questionBar = (
+    <QuizBar
+      done={list.length - blank}
+      total={list.length}
+      counts={counts}
+      summary={{
+        label: exam.corrected ? "Ver resumen" : "Resumen y corregir",
+        onClick: () => jumpTo(`${id}:${exam.round}`, list.length),
+      }}
       restartLabel="Empezar otro simulacro"
       onRestart={() => fresh(exam.round + 1)}
     />
@@ -757,6 +877,7 @@ export function ExamQuiz({
       title={title}
       level="Simulacro"
       pages={pages}
+      hidePagination
       onReset={() => fresh(exam.round + 1)}
     >
       {(page) => {
@@ -764,9 +885,9 @@ export function ExamQuiz({
         if (!item)
           return exam.corrected ? (
             <ResultSheet
-              heading="Nota del simulacro"
+              heading="Resultado del simulacro"
               testId="exam-score"
-              bar={bar}
+              bar={summaryBar}
             >
               <ResultSummary
                 lessonId={`${id}:${exam.round}`}
@@ -777,18 +898,18 @@ export function ExamQuiz({
                       ? "right"
                       : "wrong",
                 )}
-                big={es2(testScore(right, wrong))}
-                small="sobre 10"
+                big={String(right)}
+                small={`de ${list.length}`}
                 legend={[
                   {
                     state: "right",
-                    text: `${plural(right, "acierto", "aciertos")} · ${right ? "+" : ""}${es2(right * TEST_SCORING.right)}`,
+                    text: plural(right, "acierto", "aciertos"),
                   },
                   {
                     state: "wrong",
-                    text: `${plural(wrong, "fallo", "fallos")} · ${wrong ? "−" : ""}${es2(wrong * -TEST_SCORING.wrong)}`,
+                    text: plural(wrong, "fallo", "fallos"),
                   },
-                  { state: "blank", text: `${blank} en blanco · 0` },
+                  { state: "blank", text: `${blank} en blanco` },
                 ]}
               >
                 <p className="qz-why-text">
@@ -810,7 +931,7 @@ export function ExamQuiz({
             <ResultSheet
               heading="Corregir el simulacro"
               testId="exam-correct"
-              bar={bar}
+              bar={summaryBar}
             >
               <ResultSummary
                 lessonId={`${id}:${exam.round}`}
@@ -828,7 +949,7 @@ export function ExamQuiz({
                 ]}
               >
                 <p className="qz-why-text">
-                  {`Contestadas ${list.length - blank} de ${list.length}. Cada acierto suma ${es2(TEST_SCORING.right)}, cada fallo resta ${es2(-TEST_SCORING.wrong)} y en blanco no cuenta.`}
+                  {`Contestadas ${list.length - blank} de ${list.length}. Al corregir verás cuáles están bien y cuáles mal, con su explicación.`}
                 </p>
                 <div className="qz-actions">
                   <button
@@ -849,7 +970,7 @@ export function ExamQuiz({
           <QuestionSheet
             key={item.id}
             eyebrow={
-              item.topicLabel ? `Simulacro · ${item.topicLabel}` : "Simulacro"
+              item.topicLabel ? `Simulacro; ${item.topicLabel}` : "Simulacro"
             }
             number={page + 1}
             item={item}
@@ -859,7 +980,7 @@ export function ExamQuiz({
             chosen={chosen}
             reveal={exam.corrected}
             hint="Pulsa otra vez una opción para dejarla en blanco. Se corrige en la última hoja."
-            bar={bar}
+            bar={questionBar}
             onPick={(k) =>
               setExam((s) => {
                 const answers = { ...s.answers };

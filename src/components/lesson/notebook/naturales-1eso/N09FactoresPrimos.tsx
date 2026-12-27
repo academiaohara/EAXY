@@ -152,7 +152,7 @@ export default function N09FactoresPrimos() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · las piezas que no se rompen">Primos y compuestos</PageHeading>
+              <PageHeading eyebrow="Explicar; las piezas que no se rompen">Primos y compuestos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -201,7 +201,7 @@ export default function N09FactoresPrimos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el método">Dividir entre primos</PageHeading>
+              <PageHeading eyebrow="Explicar; el método">Dividir entre primos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Descomponemos 360.</p>
@@ -228,7 +228,7 @@ export default function N09FactoresPrimos() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · factorización única">Una sola descomposición</PageHeading>
+              <PageHeading eyebrow="Explicar; factorización única">Una sola descomposición</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Partimos 360 de dos formas distintas.</p>
@@ -269,7 +269,7 @@ export default function N09FactoresPrimos() {
                       </g>
                     ))}
                   </svg>
-                  <p className="nb-caption">Azul: 2 · Naranja: 3 · Verde: 5. Las mismas hojas en los dos árboles.</p>
+                  <p className="nb-caption">Azul: 2; Naranja: 3; Verde: 5. Las mismas hojas en los dos árboles.</p>
                 </div>
               </div>
             </>
@@ -278,7 +278,7 @@ export default function N09FactoresPrimos() {
         const done = n === 1;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Rompe 84 en primos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Rompe 84 en primos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Pulsa el primo entre el que quieres dividir. La escalera baja hasta llegar a 1.</p>

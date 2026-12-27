@@ -32,6 +32,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\vec u \cdot \vec v = -1 < 0`,
   },
   {
+    title: "El valor que hace perpendicular",
+    level: "basico",
+    lesson: 6,
+    statement: String.raw`Comprueba que $\vec u = (1,\ 2,\ -2)$ y $\vec v = (4,\ -1,\ 1)$ son perpendiculares y halla $m$ para que $\vec w = (m,\ 1,\ 3)$ también lo sea a $\vec u$.`,
+    steps: [
+      { tex: String.raw`\vec u \cdot \vec v = 4 - 2 - 2 = 0`, say: "Dos vectores son perpendiculares si su producto escalar es cero." },
+      { tex: String.raw`\vec u \cdot \vec w = m + 2 - 6 = 0`, say: "Planteamos lo mismo con w." },
+      { tex: String.raw`m = 4`, say: "Despejamos." },
+    ],
+    answer: "Sí lo son; m = 4",
+    answerTex: String.raw`m = 4`,
+  },
+  {
     title: "Dependencia lineal",
     level: "medio",
     lesson: 3,
@@ -57,6 +70,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\vec u \times \vec v = (6,\ -3,\ 1) \qquad A = \sqrt{46} \approx 6{,}78`,
   },
   {
+    title: "Área de un triángulo en el espacio",
+    level: "medio",
+    lesson: 8,
+    statement: String.raw`Calcula el área del triángulo de vértices $A(1,\ 0,\ 0)$, $B(0,\ 2,\ 0)$ y $C(0,\ 0,\ 3)$.`,
+    steps: [
+      { tex: String.raw`\overrightarrow{AB} = (-1,\ 2,\ 0) \qquad \overrightarrow{AC} = (-1,\ 0,\ 3)`, say: "Tomamos dos lados desde A." },
+      { tex: String.raw`\overrightarrow{AB} \times \overrightarrow{AC} = (6,\ 3,\ 2)`, say: "Calculamos el producto vectorial." },
+      { tex: String.raw`|(6,\ 3,\ 2)| = \sqrt{36 + 9 + 4} = 7`, say: "Su módulo es el área del paralelogramo." },
+      { tex: String.raw`S = \frac{7}{2} = 3{,}5`, say: "El triángulo es la mitad." },
+    ],
+    answer: "3,5 unidades cuadradas",
+  },
+  {
     title: "Producto mixto y volumen",
     level: "reto",
     lesson: 10,
@@ -80,6 +106,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "k = 5",
     answerTex: String.raw`k = 5`,
+  },
+  {
+    title: "El volumen del tetraedro",
+    level: "reto",
+    lesson: 10,
+    statement: String.raw`Calcula el volumen del tetraedro de vértices $A(1,\ 0,\ 0)$, $B(0,\ 2,\ 0)$, $C(0,\ 0,\ 3)$ y $D(1,\ 1,\ 1)$.`,
+    steps: [
+      { tex: String.raw`\overrightarrow{AB} = (-1,\ 2,\ 0) \quad \overrightarrow{AC} = (-1,\ 0,\ 3) \quad \overrightarrow{AD} = (0,\ 1,\ 1)`, say: "Tomamos las tres aristas que salen de A." },
+      { tex: String.raw`[\overrightarrow{AB},\ \overrightarrow{AC},\ \overrightarrow{AD}] = (6,\ 3,\ 2) \cdot (0,\ 1,\ 1) = 5`, say: "El producto mixto es el producto vectorial de los dos primeros por el tercero." },
+      { tex: String.raw`V = \frac{|5|}{6} = \frac{5}{6}`, say: "El tetraedro es la sexta parte del paralelepípedo." },
+    ],
+    answer: "5/6 unidades cúbicas",
+    answerTex: String.raw`V = \frac{5}{6}`,
   },
 ];
 
@@ -167,7 +206,17 @@ function Caja({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Unitario, null, null, Vectorial, Caja, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Unitario,
+  null,
+  null,
+  null,
+  Vectorial,
+  null,
+  Caja,
+  null,
+  null,
+];
 
 export default function VectoresEjercicios() {
   return (

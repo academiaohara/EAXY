@@ -272,7 +272,7 @@ export function RacionalizarExplorador({ block }: { block: ToolBlock }) {
         <MathRenderer text={`$\\dfrac{${a}}{\\sqrt{${b}}} = \\dfrac{${a}}{\\sqrt{${b}}} \\cdot \\dfrac{\\sqrt{${b}}}{\\sqrt{${b}}} = \\dfrac{${a}\\sqrt{${b}}}{${b}}$`} className="text-2xl" />
         <MathRenderer text={`$= ${frac}$`} className="text-4xl" />
         <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-racionaliza-valor">
-          Antes: {approx(before)} · Después: {approx(after)}
+          Antes: {approx(before)}; Después: {approx(after)}
         </p>
       </div>
       <Svg w={420} h={30} testId="tool-racionaliza-barra">

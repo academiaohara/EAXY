@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -126,7 +126,7 @@ export default function N58AreaTriangulo() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos triángulos iguales">Mitad de un paralelogramo</PageHeading>
+              <PageHeading eyebrow="Explicar; dos triángulos iguales">Mitad de un paralelogramo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -161,7 +161,7 @@ export default function N58AreaTriangulo() {
           const tops = [100, 220, 380];
           return (
             <>
-              <PageHeading eyebrow="Explicar · misma base, misma altura">Mover el vértice</PageHeading>
+              <PageHeading eyebrow="Explicar; misma base, misma altura">Mover el vértice</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -196,7 +196,7 @@ export default function N58AreaTriangulo() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · catetos">Triángulo rectángulo</PageHeading>
+              <PageHeading eyebrow="Explicar; catetos">Triángulo rectángulo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -242,7 +242,7 @@ export default function N58AreaTriangulo() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · base y su altura">Un triángulo equilátero</PageHeading>
+              <PageHeading eyebrow="Explicar; base y su altura">Un triángulo equilátero</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -277,15 +277,13 @@ export default function N58AreaTriangulo() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">9 cm²</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">9 cm²</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La base mide 6 cm. Arrastra el vértice V para que el triángulo tenga 9 cm² de área.</p>
                 <p className="nb-caption">Cada cuadrícula es 1 cm.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

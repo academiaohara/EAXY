@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -87,7 +87,7 @@ export default function E06SumaRestaEnteros() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fichas que se anulan">Reglas de la suma</PageHeading>
+              <PageHeading eyebrow="Explicar; fichas que se anulan">Reglas de la suma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -132,7 +132,7 @@ export default function E06SumaRestaEnteros() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · positivos y negativos aparte">Varios sumandos</PageHeading>
+              <PageHeading eyebrow="Explicar; positivos y negativos aparte">Varios sumandos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="3 - 9 + 4 - 8 - 2 + 13" />
@@ -178,7 +178,7 @@ export default function E06SumaRestaEnteros() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el signo de delante">Quitar paréntesis</PageHeading>
+              <PageHeading eyebrow="Explicar; el signo de delante">Quitar paréntesis</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -238,7 +238,7 @@ export default function E06SumaRestaEnteros() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · de dentro hacia fuera">Paréntesis y corchetes</PageHeading>
+              <PageHeading eyebrow="Explicar; de dentro hacia fuera">Paréntesis y corchetes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="6 - [5 + (8 - 2)]" />
@@ -277,16 +277,14 @@ export default function E06SumaRestaEnteros() {
         const toggle = (i: number) => setState((s) => ({ signs: s.signs.map((v, j) => (j === i ? -v : v)), checked: false }));
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: sin paréntesis</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: sin paréntesis</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Quita los paréntesis. Pulsa los términos cuyo signo cambia.</p>
                 <Formula tex="9 - (2 - 7 + 3) + (-2 + 6)" />
                 <p className="nb-caption">Pulsar un término cambia su signo. El 9 no está en ningún paréntesis.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

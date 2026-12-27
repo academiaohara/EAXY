@@ -176,7 +176,7 @@ export function LeyesGasesFb1Explorador({ block }: { block: ToolBlock }) {
           return <Dot key={k} p={[px, py]} r={3.2} color={MANIM.blue} />;
         })}
         <Seg a={[60 + w + 14, 55]} b={[60 + w + 14 + (Number.isFinite(flecha) ? flecha : 0), 55]} color={MANIM.red} width={3} />
-        <text x={60} y={112} fill={MANIM.muted} fontSize={11}>{`${ley.nombre}: ${ley.fija} · vel. media relativa ${fmtEs(Math.sqrt(fv), 2)}`}</text>
+        <text x={60} y={112} fill={MANIM.muted} fontSize={11}>{`${ley.nombre}: ${ley.fija}; vel. media relativa ${fmtEs(Math.sqrt(fv), 2)}`}</text>
       </Svg>
       <Readout>
         <Stat color={MANIM.orange} label={lab}>{`${fmtEs(v1, 2)} ${unidad}${ley.id === "charles" || ley.id === "gay" ? ` (${fmtEs(Math.round(v1 - 273.15) || 0, 0)} °C)` : ""}`}</Stat>
@@ -281,7 +281,7 @@ export function MezclaGasesFb1Explorador({ block }: { block: ToolBlock }) {
         {r.comp.map((c, k) => (
           <Stat key={c.f} color={COLORES[k]!} label={`${bonita(c.f)}: x = ${fin(c.x, f3)}`}>{`P parcial = ${fin(c.P, f3)} atm · ${fin(c.pctMasa, f1)} % en masa`}</Stat>
         ))}
-        <Stat color={MANIM.purple} label="Moles totales · masa total">{`${fin(r.nT, f3)} mol · ${fin(r.masaT, f2)} g`}</Stat>
+        <Stat color={MANIM.purple} label="Moles totales; masa total">{`${fin(r.nT, f3)} mol; ${fin(r.masaT, f2)} g`}</Stat>
       </Readout>
       <Note>En una <b>mezcla de gases ideales</b> cada gas se comporta como si ocupara él solo todo el recipiente. <b>Ley de Dalton</b>: la presión total es la suma de las <b>presiones parciales</b>, <b>P = ΣPᵢ</b>, y <b>Pᵢ = xᵢ·P</b>, donde la <b>fracción molar xᵢ = nᵢ/n_total</b> (suma 1). Cada presión parcial cumple Pᵢ·V = nᵢ·R·T. Para los gases, la fracción molar coincide con la fracción en <b>volumen</b> (Avogadro), pero no con el porcentaje en <b>masa</b>. En el aire, el O₂ (21 %) tiene una presión parcial de ≈ 0,21 atm. La masa molar media del aire es ≈ 29 g/mol. Composiciones simplificadas.</Note>
     </Frame>
@@ -311,13 +311,13 @@ export function ConcentracionFb1Explorador({ block }: { block: ToolBlock }) {
         </>
       }
     >
-      <Titulo f={bonita(so.f)} sub={`${so.nombre} · M = ${fmtEs(M, 1)} g/mol · ${fmtEs(c.n, 3)} mol en ${fmtEs(s.V, 2)} L`} id="concentracion" />
+      <Titulo f={bonita(so.f)} sub={`${so.nombre}; M = ${fmtEs(M, 1)} g/mol · ${fmtEs(c.n, 3)} mol en ${fmtEs(s.V, 2)} L`} id="concentracion" />
       <Readout>
         <Stat color={MANIM.yellow} label="Molaridad M = n/V (mol/L)">{valida ? fin(c.molaridad, f3) : "—"}</Stat>
         <Stat color={MANIM.blue} label="Concentración en masa (g/L)">{valida ? fin(c.gPorL, f1) : "—"}</Stat>
         <Stat color={MANIM.orange} label="% en masa (g soluto / 100 g disolución)">{valida ? `${fin(c.pctMasa, f2)} %` : "datos incoherentes: más soluto que disolución"}</Stat>
         <Stat color={MANIM.green} label="% masa/volumen (g / 100 mL)">{valida ? `${fin(c.pctMasaVol, f2)} %` : "—"}</Stat>
-        <Stat color={MANIM.purple} label="Molalidad m (mol/kg disolvente) · fracción molar">{valida ? `${fin(c.molalidad, f3)} · ${fin(c.fraccionMolar, (x) => fmtEs(x, 4))}` : "—"}</Stat>
+        <Stat color={MANIM.purple} label="Molalidad m (mol/kg disolvente); fracción molar">{valida ? `${fin(c.molalidad, f3)}; ${fin(c.fraccionMolar, (x) => fmtEs(x, 4))}` : "—"}</Stat>
       </Readout>
       <Note>Una <b>disolución</b> es una mezcla homogénea de <b>soluto</b> (en menor proporción) y <b>disolvente</b>. Formas de expresar la <b>concentración</b>: <b>molaridad M</b> = mol de soluto / L de disolución; <b>concentración en masa</b> = g de soluto / L de disolución; <b>% en masa</b> = (g de soluto / g de disolución)·100; <b>% en volumen</b> = (mL de soluto / mL de disolución)·100; <b>molalidad m</b> = mol de soluto / kg de disolvente (no depende de la temperatura); <b>fracción molar</b> x = n_soluto/(n_soluto + n_disolvente). Para pasar de unas a otras hace falta la <b>densidad</b> de la disolución: <b>m_disolución = V·d</b>. Se supone agua como disolvente (M = 18 g/mol).</Note>
     </Frame>

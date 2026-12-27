@@ -1,13 +1,15 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { useRef } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "../fq2/movimiento";
+import { Control } from "./laboratorio";
 import { Arrow } from "../fq2/fuerzas";
 import { Wave } from "../fq2/luz";
+import { CronometroSketch, ReglaLapizSketch } from "./tema12-sketches";
 
 /** Física y Química 4.º ESO · 12 Ondas · 1. Movimiento ondulatorio. */
 
@@ -32,6 +34,8 @@ export function checkFrequency(f: number) {
   return { ok: false, message: `Con ${f} Hz, v = 2 · ${f} = ${v} m/s: en 1 s la onda avanza ${v} m. Tiene que llegar a la marca de 10 m.` };
 }
 
+const r2 = (n: number) => Number(n.toFixed(2));
+
 /** Escena del reto: 1 m = 30 px desde x = 80. */
 const X = (m: number) => 80 + m * 30;
 
@@ -40,13 +44,31 @@ export default function L51Ondas() {
   const result = state.checked ? checkFrequency(state.f) : null;
   const solved = result?.ok === true;
 
+  const rope = useRef<SVGGElement>(null);
+  const pin = useRef<SVGGElement>(null);
+  function run(f: number) {
+    setState({ f, checked: false });
+    for (const node of [rope.current, pin.current]) node?.getAnimations?.().forEach((a) => a.cancel());
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    rope.current?.animate?.([{ transform: `translateX(${-speed(f) * 30}px)` }, { transform: "translateX(0px)" }], 1000);
+    pin.current?.animate?.(
+      Array.from({ length: 25 }, (_, i) => ({ transform: `translateY(${30 * Math.sin((i * Math.PI) / 12)}px)` })),
+      { duration: 1000 / f, iterations: f },
+    );
+  }
   const pages: NotebookPage[] = [
     {
       title: "Qué es una onda",
       beats: 2,
       tutor: {
         say: ["Una onda transporta energía de un sitio a otro sin transportar materia."],
-        doubts: [{ id: "corcho", label: "¿Un corcho en el agua avanza con las olas?", message: "Casi no: sube y baja en su sitio. Lo que avanza es la perturbación." }],
+        doubts: [
+          {
+            id: "corcho",
+            label: "¿Un corcho en el agua avanza con las olas?",
+            message: "Casi no: sube y baja en su sitio. Lo que avanza es la perturbación.",
+          },
+        ],
       },
     },
     {
@@ -54,7 +76,13 @@ export default function L51Ondas() {
       beats: 3,
       tutor: {
         say: ["Amplitud, longitud de onda, periodo y frecuencia describen una onda. Su velocidad depende del medio."],
-        doubts: [{ id: "medio", label: "¿Si agito más deprisa, va más rápida?", message: "No: en el mismo medio la velocidad no cambia. Si sube la frecuencia, baja la longitud de onda." }],
+        doubts: [
+          {
+            id: "medio",
+            label: "¿Si agito más deprisa, va más rápida?",
+            message: "No: en el mismo medio la velocidad no cambia. Si sube la frecuencia, baja la longitud de onda.",
+          },
+        ],
       },
     },
     {
@@ -68,32 +96,48 @@ export default function L51Ondas() {
   ];
 
   return (
-    <Notebook lessonId="fq4-51" title="Movimiento ondulatorio" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-51" title="Movimiento ondulatorio" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · energía sin materia">Qué es una onda</PageHeading>
+              <PageHeading eyebrow="Explicar; energía sin materia">Qué es una onda</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
                     <p>Una onda es una perturbación que se propaga transportando energía, pero no materia.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
-                    <p>Transversal: el medio vibra perpendicular al avance (una cuerda, la luz). Longitudinal: vibra en la misma dirección (el sonido).</p>
+                    <p>
+                      Transversal: el medio vibra perpendicular al avance (una cuerda, la luz). Longitudinal: vibra en la misma dirección (el sonido).
+                    </p>
                   </Reveal>
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Onda transversal y onda longitudinal">
-                    <Wave x0={60} x1={420} y={100} lambda={120} amp={30} color={C.curve} />
-                    <Arrow x1={300} y1={150} x2={400} y2={150} color={C.muted} label="avance" />
-                    <Arrow x1={90} y1={115} x2={90} y2={60} color={C.derivative} />
-                    {beat >= 1 &&
-                      Array.from({ length: 24 }, (_, i) => {
-                        const x = 60 + i * 15 + 6 * Math.sin((i / 8) * 2 * Math.PI);
-                        return <line key={i} x1={x} x2={x} y1={210} y2={260} stroke={C.secant} strokeWidth={2} />;
-                      })}
-                    {beat >= 1 && <Arrow x1={60} y1={280} x2={110} y2={280} color={C.derivative} />}
+                    <g pointerEvents="none">
+                      <rect x={22} y={14} width={436} height={148} rx={14} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.4} />
+                      <rect x={38} y={24} width={210} height={22} rx={11} fill="#fffef7" stroke={C.curve} strokeOpacity={0.5} strokeWidth={1} />
+                      <text x={143} y={39} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.curve}>
+                        Transversal · vibración ⊥ avance
+                      </text>
+                      <Wave x0={60} x1={420} y={96} lambda={120} amp={28} color={C.curve} />
+                      <Arrow x1={300} y1={142} x2={400} y2={142} color={C.muted} label="avance" />
+                      <Arrow x1={90} y1={112} x2={90} y2={60} color={C.derivative} />
+
+                      <g opacity={beat >= 1 ? 1 : 0.18}>
+                        <rect x={22} y={172} width={436} height={132} rx={14} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.4} />
+                        <rect x={38} y={182} width={210} height={22} rx={11} fill="#fffef7" stroke={C.secant} strokeOpacity={0.5} strokeWidth={1} />
+                        <text x={143} y={197} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.secant}>
+                          Longitudinal · vibración ∥ avance
+                        </text>
+                        {Array.from({ length: 24 }, (_, i) => {
+                          const x = r2(60 + i * 15 + 6 * Math.sin((i / 8) * 2 * Math.PI));
+                          return <line key={i} x1={x} x2={x} y1={216} y2={264} stroke={C.secant} strokeWidth={2.1} strokeLinecap="round" />;
+                        })}
+                        <Arrow x1={60} y1={284} x2={120} y2={284} color={C.derivative} label="vibración" />
+                      </g>
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -102,7 +146,7 @@ export default function L51Ondas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · v = λ f">Magnitudes de una onda</PageHeading>
+              <PageHeading eyebrow="Explicar; v = λ f">Magnitudes de una onda</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -118,17 +162,28 @@ export default function L51Ondas() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Amplitud y longitud de onda">
-                    <line x1={60} x2={420} y1={170} y2={170} stroke={C.muted} strokeDasharray="4 4" />
-                    <Wave x0={60} x1={420} y={170} lambda={160} amp={60} color={C.curve} />
-                    <Arrow x1={100} y1={170} x2={100} y2={112} color={C.derivative} label="A" />
-                    <line x1={100} x2={100} y1={96} y2={84} stroke={C.ink} />
-                    <line x1={260} x2={260} y1={96} y2={84} stroke={C.ink} />
-                    <Arrow x1={100} y1={90} x2={260} y2={90} color={C.ink} label="λ" />
-                    {beat >= 1 && (
-                      <text x={240} y={280} textAnchor="middle" fontSize={13} fill={C.muted}>
-                        una oscilación completa tarda T
+                    <g pointerEvents="none">
+                      <rect x={20} y={14} width={440} height={288} rx={16} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                      <ReglaLapizSketch x={64} y={54} w={46} opacity={0.85} />
+                      <CronometroSketch x={412} y={54} w={46} opacity={0.85} />
+                      <line x1={60} x2={420} y1={170} y2={170} stroke={C.muted} strokeDasharray="4 4" strokeWidth={1.4} />
+                      <Wave x0={60} x1={420} y={170} lambda={160} amp={60} color={C.curve} />
+                      <Arrow x1={100} y1={170} x2={100} y2={112} color={C.derivative} />
+                      <text x="84" y="146" fontSize="14" fill={C.derivative}>
+                        A
                       </text>
-                    )}
+                      <line x1={100} x2={100} y1={96} y2={84} stroke={C.ink} strokeWidth={1.5} />
+                      <line x1={260} x2={260} y1={96} y2={84} stroke={C.ink} strokeWidth={1.5} />
+                      <Arrow x1={100} y1={90} x2={260} y2={90} color={C.ink} label="λ" />
+                      {beat >= 1 && (
+                        <>
+                          <rect x={122} y={264} width={236} height={24} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.1} />
+                          <text x={240} y={280} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                            una oscilación completa tarda T
+                          </text>
+                        </>
+                      )}
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -136,33 +191,76 @@ export default function L51Ondas() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Agita la cuerda</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Agita la cuerda</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">En una cuerda, las ondas tienen una longitud de onda de 2 m. ¿Con qué frecuencia hay que agitarla para que el frente de la onda avance 10 m en 1 s?</p>
-                <p className="nb-caption">Arrastra el punto de la escala de la frecuencia; el dibujo muestra la onda al cabo de 1 s.</p>
+                <p className="nb-lead">
+                  En cada ensayo se ajusta la tensión de la cuerda para mantener λ = 2 m. ¿Con qué frecuencia hay que agitarla para que el frente de
+                  la onda avance 10 m en 1 s?
+                </p>
+                <p className="nb-caption">
+                  Elige cuántas oscilaciones hará el vibrador en un segundo. Sigue el frente de onda y vuelve a pulsar para repetir el ensayo.
+                </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: frecuencia para que la onda avance 10 metros en un segundo">
-                  <line x1={X(0)} x2={X(12)} y1={150} y2={150} stroke={C.muted} strokeDasharray="4 4" />
-                  <Wave x0={X(0)} x1={X(speed(state.f))} y={150} lambda={LAMBDA * 30} amp={30} color={solved ? C.tangent : C.curve} />
-                  <circle cx={X(speed(state.f))} cy={150} r={4} fill={C.point} />
-                  <line x1={X(TARGET)} x2={X(TARGET)} y1={90} y2={210} stroke={C.derivative} strokeWidth={2} />
-                  <text x={X(TARGET)} y={82} textAnchor="middle" fontSize={12} fill={C.derivative}>
-                    10 m
-                  </text>
-                  {[0, 2, 4, 6, 8, 10, 12].map((m) => (
-                    <text key={m} x={X(m)} y={232} textAnchor="middle" fontSize={10} fill={C.muted}>
-                      {m}
+                <svg
+                  className="nb-graph"
+                  viewBox="0 0 480 320"
+                  role="group"
+                  aria-label="Reto: frecuencia para que la onda avance 10 metros en un segundo"
+                >
+                  <g pointerEvents="none">
+                    <rect x={20} y={10} width={440} height={240} rx={15} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.4} />
+                    <rect x={96} y={20} width={288} height={24} rx={12} fill="#fffef7" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.1} />
+                    <text x={240} y={36} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={solved ? C.tangent : C.ink}>
+                      {`λ = 2 m · f = ${state.f} Hz · avance = ${speed(state.f)} m`}
                     </text>
+                    <line x1={X(0)} x2={X(12)} y1={150} y2={150} stroke={C.muted} strokeDasharray="4 4" strokeWidth={1.3} />
+                    <rect x="34" y="104" width="32" height="92" rx="9" stroke={C.ink} fill="#b9dbe5" />
+                    <path d="M50 114V186" stroke={C.ink} strokeWidth="5" strokeLinecap="round" />
+                    <g ref={pin}>
+                      <path d="M50 150H80" stroke={C.ink} strokeWidth="4" />
+                      <circle cx="50" cy="150" r="8" fill="#ffbc5b" stroke={C.ink} />
+                    </g>
+                    <svg x="80" y="100" width="368" height="100" overflow="hidden">
+                      <g ref={rope}>
+                        <Wave x0={0} x1={speed(state.f) * 30} y={50} lambda={LAMBDA * 30} amp={30} color={solved ? C.tangent : C.curve} />
+                        <circle cx={speed(state.f) * 30} cy="50" r="6" fill={C.point} stroke="white" />
+                      </g>
+                    </svg>
+                    <line x1={X(TARGET)} x2={X(TARGET)} y1={86} y2={206} stroke={C.derivative} strokeWidth={2.2} />
+                    <rect
+                      x={X(TARGET) - 22}
+                      y={64}
+                      width={44}
+                      height={20}
+                      rx={10}
+                      fill="#fffef7"
+                      stroke={C.derivative}
+                      strokeOpacity={0.5}
+                      strokeWidth={1}
+                    />
+                    <text x={X(TARGET)} y={78} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.derivative}>
+                      10 m
+                    </text>
+                    {[0, 2, 4, 6, 8, 10, 12].map((m) => (
+                      <text key={m} x={X(m)} y={228} textAnchor="middle" fontSize={10.5} fill={C.muted}>
+                        {`${m} m`}
+                      </text>
+                    ))}
+                  </g>
+                  {[1, 2, 3, 4, 5, 6].map((f, i) => (
+                    <Control key={f} label={`Ensayar a ${f} Hz`} act={() => run(f)}>
+                      <rect x={22 + i * 74} y="262" width="66" height="46" rx="12" fill={state.f === f ? C.curve : "#e3f2fa"} stroke={C.curve} />
+                      <text x={55 + i * 74} y="291" fontSize="16" fill={state.f === f ? "white" : C.ink} textAnchor="middle">
+                        {f} Hz
+                      </text>
+                    </Control>
                   ))}
-                  <Scale x0={110} y={285} width={240} min={1} max={6} step={1} value={state.f} label="f" unit="Hz" color={C.point} onChange={(f) => setState((s) => (s.f === f ? s : { f, checked: false }))} />
                 </svg>
               </div>
             </div>

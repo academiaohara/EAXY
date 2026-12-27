@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 /** Formatea un polinomio c3·x³ + c2·x² + c1·x + c0 en notación española. */
 export function formatPoly4Deg3(c3: number, c2: number, c1: number, c0: number) {
   const parts: string[] = [];
@@ -160,7 +161,7 @@ export default function A37ProductoPolinomios() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · propiedad distributiva">Monomio por polinomio</PageHeading>
+              <PageHeading eyebrow="Explicar; propiedad distributiva">Monomio por polinomio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -182,11 +183,11 @@ export default function A37ProductoPolinomios() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reparto de 5x² sobre 6x² − 4x + 3 en tres celdas de producto">
                     <text x={44} y={40} fontSize={14} fill={C.curve}>
-                      Reparto término a término: 5x² · (6x² − 4x + 3)
+                      {hsub("Reparto término a término: 5x² · (6x² − 4x + 3)")}
                     </text>
 
                     <text x={74} y={114} textAnchor="end" fontSize={18} fontWeight={700} fill={C.ink}>
-                      5x²
+                      {hsub("5x²")}
                     </text>
 
                     {[
@@ -225,10 +226,10 @@ export default function A37ProductoPolinomios() {
                       <g>
                         <rect x={44} y={208} width={392} height={68} rx={10} fill={`${INK.red}12`} stroke={INK.red} strokeWidth={1.6} />
                         <text x={240} y={236} textAnchor="middle" fontSize={15} fontWeight={600} fill={INK.red}>
-                          2x(3x² − 2) + 5(3x − 4)
+                          {hsub("2x(3x² − 2) + 5(3x − 4)")}
                         </text>
                         <text x={240} y={260} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.ink}>
-                          = 6x³ − 4x + 15x − 20 = 6x³ + 11x − 20
+                          {hsub("= 6x³ − 4x + 15x − 20 = 6x³ + 11x − 20")}
                         </text>
                       </g>
                     )}
@@ -242,7 +243,7 @@ export default function A37ProductoPolinomios() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · todos por todos">Polinomio por polinomio</PageHeading>
+              <PageHeading eyebrow="Explicar; todos por todos">Polinomio por polinomio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -306,7 +307,7 @@ export default function A37ProductoPolinomios() {
 
                     {beat >= 1 && (
                       <text x={270} y={208} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.tangent}>
-                        Semejantes en x: 15x + 4x = 19x → −10x² + 19x − 6
+                        {hsub("Semejantes en x: 15x + 4x = 19x → −10x² + 19x − 6")}
                       </text>
                     )}
 
@@ -317,7 +318,7 @@ export default function A37ProductoPolinomios() {
                           Trinomio × binomio (3 · 2 = 6 productos):
                         </text>
                         <text x={240} y={274} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.ink}>
-                          (x² − 3x + 2)(−2x + 5) = −2x³ + 11x² − 19x + 10
+                          {hsub("(x² − 3x + 2)(−2x + 5) = −2x³ + 11x² − 19x + 10")}
                         </text>
                       </g>
                     )}
@@ -331,7 +332,7 @@ export default function A37ProductoPolinomios() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · orden y comprobación">Productos combinados y comprobación</PageHeading>
+              <PageHeading eyebrow="Explicar; orden y comprobación">Productos combinados y comprobación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -355,10 +356,10 @@ export default function A37ProductoPolinomios() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Desarrollo de resta de dos productos y comprobación numérica en x = 2">
                     <rect x={36} y={36} width={196} height={84} rx={10} fill={`${C.curve}16`} stroke={C.curve} strokeWidth={1.6} />
                     <text x={134} y={62} textAnchor="middle" fontSize={13} fill={C.curve}>
-                      1.º producto: (x² − 3)(x + 1)
+                      {hsub("1.º producto: (x² − 3)(x + 1)")}
                     </text>
                     <text x={134} y={96} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.ink}>
-                      x³ + x² − 3x − 3
+                      {hsub("x³ + x² − 3x − 3")}
                     </text>
 
                     <text x={244} y={84} textAnchor="middle" fontSize={22} fontWeight={700} fill={INK.red}>
@@ -367,20 +368,20 @@ export default function A37ProductoPolinomios() {
 
                     <rect x={256} y={36} width={188} height={84} rx={10} fill={`${INK.red}14`} stroke={INK.red} strokeWidth={1.6} />
                     <text x={350} y={62} textAnchor="middle" fontSize={13} fill={INK.red}>
-                      2.º producto: x(2x² + 5x)
+                      {hsub("2.º producto: x(2x² + 5x)")}
                     </text>
                     <text x={350} y={96} textAnchor="middle" fontSize={16} fontWeight={700} fill={INK.red}>
-                      {beat >= 1 ? "−2x³ − 5x²" : "(2x³ + 5x²)"}
+                      {hsub(beat >= 1 ? "−2x³ − 5x²" : "(2x³ + 5x²)")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <rect x={54} y={148} width={372} height={60} rx={10} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={240} y={173} textAnchor="middle" fontSize={14} fill={C.tangent}>
-                          Reducimos grados iguales (1 − 2 en x³, 1 − 5 en x²):
+                          {hsub("Reducimos grados iguales (1 − 2 en x³, 1 − 5 en x²):")}
                         </text>
                         <text x={240} y={197} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.tangent}>
-                          −x³ − 4x² − 3x − 3
+                          {hsub("−x³ − 4x² − 3x − 3")}
                         </text>
                       </g>
                     )}
@@ -392,7 +393,7 @@ export default function A37ProductoPolinomios() {
                           Comprobación rápida en x = 2:
                         </text>
                         <text x={240} y={276} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
-                          Original = 3 − 36 = −33 · Reducido = −8 − 16 − 6 − 3 = −33 ✓
+                          Original = 3 − 36 = −33; Reducido = −8 − 16 − 6 − 3 = −33 ✓
                         </text>
                       </g>
                     )}
@@ -413,7 +414,7 @@ export default function A37ProductoPolinomios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Simplifica (x² − 3)(x + 1) − x(2x² + 5x)
             </PageHeading>
             <div className="nb-columns">
@@ -425,9 +426,7 @@ export default function A37ProductoPolinomios() {
                   Tu polinomio: <strong>{exprText}</strong>
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -441,10 +440,10 @@ export default function A37ProductoPolinomios() {
                   <g pointerEvents="none">
                     <rect x={34} y={22} width={210} height={64} rx={8} fill={`${C.curve}16`} stroke={C.curve} strokeWidth={1.5} />
                     <text x={139} y={44} textAnchor="middle" fontSize={12} fill={C.curve}>
-                      (x² − 3)(x + 1)
+                      {hsub("(x² − 3)(x + 1)")}
                     </text>
                     <text x={139} y={69} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
-                      x³ + x² − 3x − 3
+                      {hsub("x³ + x² − 3x − 3")}
                     </text>
 
                     <text x={258} y={60} textAnchor="middle" fontSize={20} fontWeight={700} fill={INK.red}>
@@ -453,10 +452,10 @@ export default function A37ProductoPolinomios() {
 
                     <rect x={272} y={22} width={174} height={64} rx={8} fill={`${INK.red}14`} stroke={INK.red} strokeWidth={1.5} />
                     <text x={359} y={44} textAnchor="middle" fontSize={12} fill={INK.red}>
-                      x(2x² + 5x)
+                      {hsub("x(2x² + 5x)")}
                     </text>
                     <text x={359} y={69} textAnchor="middle" fontSize={15} fontWeight={700} fill={INK.red}>
-                      2x³ + 5x²
+                      {hsub("2x³ + 5x²")}
                     </text>
 
                     <line x1={48} y1={BAR_ZERO} x2={436} y2={BAR_ZERO} stroke={C.ink} strokeOpacity={0.35} strokeWidth={1.6} />

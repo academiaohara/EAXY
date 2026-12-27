@@ -7,21 +7,25 @@ import {
 } from "@/components/lesson/LessonStepControlContext";
 import { AnimLienzo } from "@/components/lesson/slide/AnimLienzo";
 import { SlideBlockView } from "@/components/lesson/slide/SlideBlocks";
+import { SlideRegions } from "@/components/lesson/slide/SlideRegions";
 import { StageViewport } from "@/components/lesson/stage/StageViewport";
-import type { LessonStageTheme, SlideStep } from "@/lib/lesson/types";
+import { resolveSlideComposition } from "@/lib/lesson/slide-layout";
+import type { LessonStageTheme, SlideArrange, SlideStep } from "@/lib/lesson/types";
 import { cn } from "@/lib/utils";
 
 type SlideStepViewProps = {
   step: SlideStep;
   theme: LessonStageTheme;
   onContinue: (meta?: LessonContinueMeta) => void;
+  /** Colocación por defecto de la lección (`lesson.stage.slideArrange`); el paso puede cambiarla. */
+  lessonArrange?: SlideArrange;
 };
 
 /**
- * Diapositiva de teoría: columna de bloques de texto + elemento visual (animación
- * o figura). Se puede continuar siempre: la animación es una ayuda, no un peaje.
+ * Diapositiva de teoría. Clásica: columna de bloques de texto + elemento visual (animación o figura). Compuesta:
+ * regiones (`step.regions`) en orden de lectura. Se puede continuar siempre: la animación es una ayuda, no un peaje.
  */
-export function SlideStepView({ step, theme, onContinue }: SlideStepViewProps) {
+export function SlideStepView({ step, theme, onContinue, lessonArrange }: SlideStepViewProps) {
   const control = useMemo(
     () => ({
       label: "Continuar",
@@ -32,7 +36,28 @@ export function SlideStepView({ step, theme, onContinue }: SlideStepViewProps) {
   );
   useRegisterLessonStepControl(control);
 
-  const arrange = step.arrange ?? (step.visual ? "split" : "stack");
+  const composition = resolveSlideComposition(step, lessonArrange);
+
+  // Diapositiva compuesta: las regiones van una debajo de otra en el escenario, con scroll si no caben.
+  if (composition.mode === "regions") {
+    return (
+      <StageViewport
+        theme={theme}
+        className="min-h-0 flex-1"
+        stage={
+          <div
+            className="lesson-slide flex min-h-0 w-full flex-col gap-6 overflow-y-auto pb-4 pr-1"
+            data-testid="lesson-slide"
+            data-arrange="regions"
+          >
+            <SlideRegions regions={composition.regions} />
+          </div>
+        }
+      />
+    );
+  }
+
+  const arrange = composition.arrange;
 
   // Mesa de dibujo sola: ocupa todo el escenario, sin scroll (los textos van en sus pasos).
   if (step.visual?.kind === "bench" && step.blocks.length === 0) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -254,7 +254,7 @@ export default function A75CuadAplicaciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explorar · tiro vertical">Una piedra lanzada hacia arriba</PageHeading>
+              <PageHeading eyebrow="Explorar; tiro vertical">Una piedra lanzada hacia arriba</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -286,7 +286,7 @@ export default function A75CuadAplicaciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Analizar · ecuación cuadrática">¿Cuándo supera los 15 metros?</PageHeading>
+              <PageHeading eyebrow="Analizar; ecuación cuadrática">¿Cuándo supera los 15 metros?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -359,7 +359,7 @@ export default function A75CuadAplicaciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Relacionar · cortes y simetría">Cortes con los ejes y punto medio</PageHeading>
+              <PageHeading eyebrow="Relacionar; cortes y simetría">Cortes con los ejes y punto medio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -422,7 +422,7 @@ export default function A75CuadAplicaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Reto: trayectoria de h = 20t − 5t²
             </PageHeading>
             <div className="nb-columns">
@@ -439,9 +439,7 @@ export default function A75CuadAplicaciones() {
                 </Note>
                 <Formula tex={texHeightModel(state.mx, state.my)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -54,10 +54,10 @@ function Square({ v, r, show = { v: true, r: true }, highlight = [] as string[] 
       {part(X0, XV - X0, v, show.v, "V")}
       {part(XV, X1 - XV, r, show.r, "R")}
       <text x={(X0 + XV) / 2} y={Y1 + 18} textAnchor="middle" fontSize={13} fontWeight={700} fill={GREEN}>
-        1.ª verde · 3/5
+        1.ª verde; 3/5
       </text>
       <text x={(XV + X1) / 2} y={Y1 + 18} textAnchor="middle" fontSize={13} fontWeight={700} fill={RED}>
-        1.ª roja · 2/5
+        1.ª roja; 2/5
       </text>
       <text x={X1 + 8} y={Y0 + 12} fontSize={12} fill={GREEN}>
         2.ª verde
@@ -115,7 +115,7 @@ export default function A110ProbDependientes() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · P[S₁ y S₂] = P[S₁] · P[S₂/S₁]">Probabilidad condicionada</PageHeading>
+              <PageHeading eyebrow="Explicar; P[S₁ y S₂] = P[S₁]; P[S₂/S₁]">Probabilidad condicionada</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Urna con 3 verdes y 2 rojas. Se sacan dos bolas sin reemplazamiento.</p>
@@ -141,7 +141,7 @@ export default function A110ProbDependientes() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · otro camino">Roja y luego verde</PageHeading>
+              <PageHeading eyebrow="Explicar; otro camino">Roja y luego verde</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En la misma urna, «1.ª roja y 2.ª verde».</p>
@@ -167,7 +167,7 @@ export default function A110ProbDependientes() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres sucesos">Tres extracciones</PageHeading>
+              <PageHeading eyebrow="Explicar; tres sucesos">Tres extracciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">De la misma urna se sacan tres bolas sin devolver. ¿P[tres verdes]?</p>
@@ -202,16 +202,14 @@ export default function A110ProbDependientes() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Parte el cuadrado</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Parte el cuadrado</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Urna con 3 verdes y 2 rojas, dos extracciones <strong>sin reemplazamiento</strong>. Arrastra el corte de cada columna para que su parte verde sea P[2.ª verde] sabiendo lo que salió primero.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

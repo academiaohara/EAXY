@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -145,7 +145,7 @@ export default function T08Porcentajes() {
           const filledSecond = beat >= 2 ? 60 : 0;
           return (
             <>
-              <PageHeading eyebrow="Explicar · partes de cada 100">Porcentaje, fracción y decimal</PageHeading>
+              <PageHeading eyebrow="Explicar; partes de cada 100">Porcentaje, fracción y decimal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -221,7 +221,7 @@ export default function T08Porcentajes() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar por el decimal">Tanto por ciento de una cantidad</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar por el decimal">Tanto por ciento de una cantidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -277,7 +277,7 @@ export default function T08Porcentajes() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · porcentaje y total">Hallar el porcentaje o el total</PageHeading>
+              <PageHeading eyebrow="Explicar; porcentaje y total">Hallar el porcentaje o el total</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -354,7 +354,7 @@ export default function T08Porcentajes() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Hotel y club deportivo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Hotel y club deportivo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -364,9 +364,7 @@ export default function T08Porcentajes() {
                   2. En un club hay <strong>124 socios</strong> en baloncesto, que son el <strong>25 %</strong> del total. Arrastra el total hasta que su tramo del 25 % coincida con 124.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -375,7 +373,7 @@ export default function T08Porcentajes() {
                   {/* Barra 1: Hotel 175 habitaciones */}
                   <g>
                     <text x={LEFT} y={52} fontSize={13} fill={C.ink} pointerEvents="none">
-                      1. Hotel (175 hab. · ocupa 60 %)
+                      1. Hotel (175 hab.; ocupa 60 %)
                     </text>
                     {[0, 50, 100, 150, 175].map((r) => (
                       <g key={r} pointerEvents="none">

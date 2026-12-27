@@ -132,7 +132,7 @@ export const board = (u: number, ox: number, oy: number) => ({
 
 export function GridLines({ u, ox, oy, cols, rows }: { u: number; ox: number; oy: number; cols: number; rows: number }) {
   return (
-    <g>
+    <g data-label-weight="0.1">
       {Array.from({ length: cols + 1 }, (_, k) => (
         <line key={`v${k}`} x1={ox + k * u} x2={ox + k * u} y1={oy} y2={oy - rows * u} stroke="#bed0e3" strokeOpacity={0.6} />
       ))}

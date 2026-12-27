@@ -308,7 +308,7 @@ export function buildReduccionBloques(): AnimBuild {
             <Arrow x1={305} y1={210} x2={360} y2={210} color={MANIM.muted} />
             {eq(400, 205)}
             <Arrow x1={440} y1={210} x2={500} y2={210} color={MANIM.muted} />
-            <Box x={600} y={210} w={170} h={64} color={MANIM.yellow} label="G₁ · G₂" size={22} />
+            <Box x={600} y={210} w={170} h={64} color={MANIM.yellow} label="G₁; G₂" size={22} />
             <Arrow x1={685} y1={210} x2={760} y2={210} color={MANIM.muted} />
           </g>
         ) : null}

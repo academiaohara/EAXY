@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { PrimeChips } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 const CAJA_CUBOS_SRC = "/lesson/notebook/reales-2-4esoa/caja-cubos.png";
 
 function CajaCubosFallback({ x, y }: { x: number; y: number }) {
@@ -264,7 +265,7 @@ export default function A21ExtraerFactores() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · exponente fraccionario">Simplificar el índice y el exponente</PageHeading>
+              <PageHeading eyebrow="Explicar; exponente fraccionario">Simplificar el índice y el exponente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -308,7 +309,7 @@ export default function A21ExtraerFactores() {
                       </g>
                     ))}
                     <text x={240} y={130} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.curve}>
-                      ⁶√(2³) = 2^(3/6)
+                      {hsub("⁶√(2³) = 2^(3/6)")}
                     </text>
 
                     {beat >= 1 && (
@@ -344,7 +345,7 @@ export default function A21ExtraerFactores() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · parejas en raíz cuadrada">Extraer factores de la raíz</PageHeading>
+              <PageHeading eyebrow="Explicar; parejas en raíz cuadrada">Extraer factores de la raíz</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -366,7 +367,7 @@ export default function A21ExtraerFactores() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Extracción de parejas en √720 hasta 12√5">
                     <text x={40} y={36} fontSize={13} fill={C.muted}>
-                      {beat === 0 ? "1. Factorizamos 720 = 2⁴ · 3² · 5" : beat === 1 ? "2. Formamos parejas dentro de la raíz" : "3. Cada pareja sale como un solo factor"}
+                      {hsub(beat === 0 ? "1. Factorizamos 720 = 2⁴ · 3² · 5" : beat === 1 ? "2. Formamos parejas dentro de la raíz" : "3. Cada pareja sale como un solo factor")}
                     </text>
 
                     {/* Signo radical */}
@@ -410,7 +411,7 @@ export default function A21ExtraerFactores() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · índice 3 o superior">Con índice 3: grupos de tres</PageHeading>
+              <PageHeading eyebrow="Explicar; índice 3 o superior">Con índice 3: grupos de tres</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -442,7 +443,7 @@ export default function A21ExtraerFactores() {
                       Embalar en cajas de 3 factores iguales:
                     </text>
                     <text x={120} y={78} fontSize={14} fontWeight={600} fill={C.secant}>
-                      ∛81 = ∛(3⁴)
+                      {hsub("∛81 = ∛(3⁴)")}
                     </text>
 
                     <path
@@ -475,7 +476,7 @@ export default function A21ExtraerFactores() {
 
                     {beat >= 2 && (
                       <text x={240} y={288} textAnchor="middle" fontSize={14} fill={C.curve}>
-                        4 : 3 → cociente 1 (sale 3¹) y resto 1 (queda 3¹)
+                        {hsub("4 : 3 → cociente 1 (sale 3¹) y resto 1 (queda 3¹)")}
                       </text>
                     )}
                   </svg>
@@ -492,7 +493,7 @@ export default function A21ExtraerFactores() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Extrae factores de √720</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Extrae factores de √720</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -503,9 +504,7 @@ export default function A21ExtraerFactores() {
                   Pulsa 16 o 9 para dividirlos en primos. Luego pulsa dos fichas iguales dentro de la raíz para sacar un factor fuera (pulsa fuera para devolverlo).
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { regular } from "../naturales-1eso/geo";
 import { Solid } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const MIN_HALF = 2;
 const MAX_HALF = 8;
 const MIN_H = 3;
@@ -135,7 +136,7 @@ export default function T59AreaPoliedros() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · suma de todas las caras">Desarrollo y superficie de prismas</PageHeading>
+              <PageHeading eyebrow="Explicar; suma de todas las caras">Desarrollo y superficie de prismas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -165,7 +166,7 @@ export default function T59AreaPoliedros() {
                       <rect x={44} y={144} width={60} height={36} fill={`${C.point}22`} stroke={C.point} strokeWidth={1.6} />
                       {beat >= 1 && (
                         <text x={136} y={208} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>
-                          A = 94 cm²
+                          {hsub("A = 94 cm²")}
                         </text>
                       )}
                     </g>
@@ -181,7 +182,7 @@ export default function T59AreaPoliedros() {
                         <polygon points="318,92 366,92 318,56" fill={`${C.tangent}2a`} stroke={C.tangent} strokeWidth={1.8} />
                         <polygon points="318,202 366,202 318,238" fill={`${C.tangent}2a`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={354} y={266} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                          120 + 12 = 132 cm²
+                          {hsub("120 + 12 = 132 cm²")}
                         </text>
                       </g>
                     )}
@@ -195,7 +196,7 @@ export default function T59AreaPoliedros() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · apotema de la pirámide">Pirámide cuadrangular regular</PageHeading>
+              <PageHeading eyebrow="Explicar; apotema de la pirámide">Pirámide cuadrangular regular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -236,7 +237,7 @@ export default function T59AreaPoliedros() {
 
                     {beat >= 2 && (
                       <text x={240} y={300} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
-                        4 · 136 + 256 = 800 cm²
+                        {hsub("4 · 136 + 256 = 800 cm²")}
                       </text>
                     )}
                   </svg>
@@ -251,7 +252,7 @@ export default function T59AreaPoliedros() {
           const hexMid: [number, number] = [(hex[0]![0] + hex[1]![0]) / 2, (hex[0]![1] + hex[1]![1]) / 2];
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo desarrollado">Pirámide hexagonal con arista lateral</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo desarrollado">Pirámide hexagonal con arista lateral</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -335,7 +336,7 @@ export default function T59AreaPoliedros() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Pirámide de 384 cm²</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Pirámide de 384 cm²</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -345,9 +346,7 @@ export default function T59AreaPoliedros() {
                 </p>
                 <Note tone="blue">Cada paso mueve 1 cm en el semilado (l/2) o en la altura h. A la derecha ves una cara lateral a escala fija.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

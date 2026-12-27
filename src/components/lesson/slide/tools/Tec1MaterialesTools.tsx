@@ -411,7 +411,7 @@ export function CompuestoMezclasExplorador({ block }: { block: ToolBlock }) {
           );
         })}
         <text x={260} y={184} textAnchor="middle" fill={MANIM.muted} fontSize={12}>
-          verde: fibras · azul: matriz de resina
+          verde: fibras; azul: matriz de resina
         </text>
       </Svg>
       <div className="flex flex-col gap-1.5" data-testid="compuesto-barras">

@@ -303,10 +303,10 @@ export function ValvulaNomenclaturaExplorador({ block }: { block: ToolBlock }) {
           {nombre}
         </Stat>
         <Stat color={MANIM.blue} label="Conductos (ISO)">
-          {pt.iso.join(" · ")}
+          {pt.iso.join("; ")}
         </Stat>
         <Stat color={MANIM.purple} label="Conductos (CETOP)">
-          {pt.cetop.join(" · ")}
+          {pt.cetop.join("; ")}
         </Stat>
       </Readout>
       <Svg w={520} h={120} maxH={125} testId="tool-valvula-nomenclatura">

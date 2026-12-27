@@ -75,7 +75,7 @@ export function getCourseVariantLabel(title: string): string {
 
   const base = trailingLevel[1]?.trim() || title.trim();
   const qualifier = trailingLevel[2]?.trim();
-  return qualifier ? `${base} · ${qualifier.toLowerCase()}` : base;
+  return qualifier ? `${base}; ${qualifier.toLowerCase()}` : base;
 }
 
 /** Etiqueta contextual para recorridos profundos sin recuperar el ordinal antiguo. */
@@ -93,7 +93,7 @@ export function formatCourseContext(
 
   return [subjectLabel, level, needsVariant ? variant : null]
     .filter(Boolean)
-    .join(" · ");
+    .join("; ");
 }
 
 export function groupCoursesByLevel<

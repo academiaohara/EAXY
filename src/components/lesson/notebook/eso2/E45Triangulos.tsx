@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -220,7 +220,7 @@ export default function E45Triangulos() {
           const tC: P = [4.5, 5];
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos criterios y 180°">Clasificación y suma de ángulos</PageHeading>
+              <PageHeading eyebrow="Explicar; dos criterios y 180°">Clasificación y suma de ángulos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -299,7 +299,7 @@ export default function E45Triangulos() {
           const MA = mids[1]!;
           return (
             <>
-              <PageHeading eyebrow="Explicar · rectas notables">Medianas y baricentro</PageHeading>
+              <PageHeading eyebrow="Explicar; rectas notables">Medianas y baricentro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -336,7 +336,7 @@ export default function E45Triangulos() {
                     <Dot x={px(T[1][0])} y={py(T[1][1])} name="B" dx={8} dy={16} />
                     <Dot x={px(T[2][0])} y={py(T[2][1])} name="C" dx={8} dy={-8} />
                     <text x={px(MA[0]) + 10} y={py(MA[1]) - 4} fontSize={15} fontWeight={600} fill={C.secant}>
-                      M<tspan baselineShift="sub" fontSize={11}>A</tspan>
+                      M<tspan data-script="sub" dy="0.375em" fontSize="72%" dx="0.1em">A</tspan>
                     </text>
                     {beat >= 1 && <Dot x={px(G[0])} y={py(G[1])} name="G" dx={-14} dy={-11} color={C.tangent} />}
                     {beat >= 2 && (
@@ -373,7 +373,7 @@ export default function E45Triangulos() {
           );
           return (
             <>
-              <PageHeading eyebrow="Explicar · perpendiculares y Pitágoras">Alturas y ortocentro</PageHeading>
+              <PageHeading eyebrow="Explicar; perpendiculares y Pitágoras">Alturas y ortocentro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -453,7 +453,7 @@ export default function E45Triangulos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Isósceles, obtusángulo y altura 2</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Isósceles, obtusángulo y altura 2</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -462,9 +462,7 @@ export default function E45Triangulos() {
                 </p>
                 <p className="nb-caption">C salta de cuadrícula en cuadrícula.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

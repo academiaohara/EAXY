@@ -39,6 +39,5 @@ export default async function PracticarIndexPage() {
     redirect(fallbackPath);
   }
 
-  // Sin ejercicios sueltos todavía: la práctica vive en «Repasar», con las preguntas de las lecciones.
-  redirect("/repasar");
+  redirect("/aprender");
 }

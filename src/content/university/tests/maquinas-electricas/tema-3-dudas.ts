@@ -36,13 +36,13 @@ export const DUDAS_TEMA_3: TestDoubts = {
         ),
         duda(
           "t3-no-sinc-e2s",
-          "¿Por qué la tensión del rotor es s · E2?",
+          "¿Por qué la tensión del rotor es s · E_2?",
           [
-            { say: "Con el rotor parado, el campo pasa por delante de las barras a la velocidad de sincronismo: se induce E2." },
+            { say: "Con el rotor parado, el campo pasa por delante de las barras a la velocidad de sincronismo: se induce E_2." },
             { say: "Si el rotor gira, el campo pasa más despacio, a la velocidad relativa, que es s veces la de sincronismo." },
             { say: "La tensión inducida es proporcional a esa velocidad.", tex: String.raw`E \sim n_1 - n = s \cdot n_1 \paso{Comparo con el rotor parado} E_{2s} = s \cdot E_2` },
           ],
-          "A menos velocidad relativa, menos tensión: E2s = s · E2.",
+          "A menos velocidad relativa, menos tensión: E_2s = s · E_2.",
         ),
       ],
     },
@@ -57,7 +57,7 @@ export const DUDAS_TEMA_3: TestDoubts = {
           [
             { say: "El campo ahora gira al revés: su velocidad es −n1." },
             { say: "El rotor todavía gira hacia delante, a casi n1." },
-            { say: "La velocidad relativa es la suma de las dos, casi 2 · n1: dividimos entre n1 y sale casi 2.", tex: String.raw`s = \frac{-n_1 - n}{-n_1} = \frac{n_1 + n}{n_1} \paso{n vale casi n1} s \approx \frac{2 \cdot n_1}{n_1} = 2` },
+            { say: "La velocidad relativa es la suma de las dos, casi 2 · n_1: dividimos entre n1 y sale casi 2.", tex: String.raw`s = \frac{-n_1 - n}{-n_1} = \frac{n_1 + n}{n_1} \paso{n vale casi n_1} s \approx \frac{2 \cdot n_1}{n_1} = 2` },
           ],
           "Campo y rotor van en sentidos contrarios: s ≈ 2.",
         ),
@@ -135,7 +135,7 @@ export const DUDAS_TEMA_3: TestDoubts = {
             { say: "En la otra mitad los dos 120° se suman y quedan 240°:", tex: String.raw`\cos\left((\omega t - 120^\circ) + (\theta - 120^\circ)\right) = \cos(\omega t + \theta - 240^\circ)` },
             { say: "Con la bobina c pasa lo mismo con 480°, que es 120°. Las tres mitades que giran al revés quedan a 0°, 240° y 120°: como tres fasores equilibrados, suman cero." },
           ],
-          "Tres mitades iguales se suman y las otras tres se anulan: queda 3/2 · Bm girando.",
+          "Tres mitades iguales se suman y las otras tres se anulan: queda 3/2 · B_m girando.",
         ),
       ],
     },
@@ -180,12 +180,12 @@ export const DUDAS_TEMA_3: TestDoubts = {
       doubts: [
         duda(
           "t3-r2s-sumo-resto",
-          "¿Por qué sumamos y restamos R′2?",
+          "¿Por qué sumamos y restamos R′_2?",
           [
-            { say: "Queremos ver qué parte de R′2/s es pérdida real y qué parte es carga." },
+            { say: "Queremos ver qué parte de R′_2/s es pérdida real y qué parte es carga." },
             { say: "Restamos y sumamos lo mismo, que no cambia nada, y agrupamos:", tex: String.raw`\frac{R^{\,\prime}_2}{s} - R^{\,\prime}_2 = R^{\,\prime}_2 \cdot \frac{1 - s}{s}` },
           ],
-          "Así separamos la jaula (R′2) de la carga mecánica (R′2 · (1 − s)/s).",
+          "Así separamos la jaula (R′_2) de la carga mecánica (R′_2 · (1 − s)/s).",
         ),
       ],
     },
@@ -241,7 +241,7 @@ export const DUDAS_TEMA_3: TestDoubts = {
       doubts: [
         duda(
           "t3-jaula-s",
-          "¿Por qué las pérdidas de la jaula son s · Pa?",
+          "¿Por qué las pérdidas de la jaula son s · P_a?",
           [
             { say: "Comparamos las dos fórmulas: son iguales salvo que en la del entrehierro la resistencia va dividida entre s." },
             { say: "Dividimos una entre otra:", tex: String.raw`\frac{P_{Cu2}}{P_a} = \frac{\cancel{3} \cdot \cancel{R^{\,\prime}_2} \cdot \cancel{{I^{\,\prime}_2}^2}}{\cancel{3} \cdot \cancel{R^{\,\prime}_2} / s \cdot \cancel{{I^{\,\prime}_2}^2}} = s` },
@@ -259,9 +259,9 @@ export const DUDAS_TEMA_3: TestDoubts = {
           "t3-s-pequeno-rend",
           "¿Por qué el rendimiento no puede pasar de 1 − s?",
           [
-            { say: "Seguimos la potencia: entra P1, cruza el entrehierro Pa (algo menos) y llega al eje Pmi = (1 − s) · Pa (aún menos)." },
+            { say: "Seguimos la potencia: entra P_1, cruza el entrehierro P_a (algo menos) y llega al eje P_mi = (1 − s) · P_a (aún menos)." },
             { say: "La útil es todavía menor por las pérdidas mecánicas." },
-            { say: "Así que útil entre absorbida queda por debajo de Pmi/Pa = 1 − s.", tex: String.raw`\eta = \frac{P_{\text{útil}}}{P_1} < \frac{P_{mi}}{P_a} = \frac{(1 - s) \cdot P_a}{P_a} = 1 - s` },
+            { say: "Así que útil entre absorbida queda por debajo de P_mi/P_a = 1 − s.", tex: String.raw`\eta = \frac{P_{\text{útil}}}{P_1} < \frac{P_{mi}}{P_a} = \frac{(1 - s) \cdot P_a}{P_a} = 1 - s` },
           ],
           "Con s = 4 %, el rendimiento no puede pasar del 96 %.",
         ),
@@ -311,8 +311,8 @@ export const DUDAS_TEMA_3: TestDoubts = {
           "t3-desliz-recta",
           "¿Por qué el par es proporcional a s en la zona de trabajo?",
           [
-            { say: "Con s pequeño, R′2/s es mucho mayor que R1 y que Xcc: en el denominador solo cuenta ella." },
-            { say: "Simplificamos: una R′2/s arriba y su cuadrado abajo dejan s/R′2.", tex: String.raw`\frac{R^{\,\prime}_2 / s}{(R^{\,\prime}_2 / s)^2} = \frac{s}{R^{\,\prime}_2}` },
+            { say: "Con s pequeño, R′_2/s es mucho mayor que R_1 y que X_cc: en el denominador solo cuenta ella." },
+            { say: "Simplificamos: una R′_2/s arriba y su cuadrado abajo dejan s/R′_2.", tex: String.raw`\frac{R^{\,\prime}_2 / s}{(R^{\,\prime}_2 / s)^2} = \frac{s}{R^{\,\prime}_2}` },
           ],
           "Cerca del sincronismo la curva par-deslizamiento es casi una recta.",
         ),

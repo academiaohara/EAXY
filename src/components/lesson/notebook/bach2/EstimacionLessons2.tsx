@@ -69,7 +69,7 @@ export function Es142Estimadores() {
       check={(s) => checkCobertura(s.i)}
       theory={[
         {
-          eyebrow: "Explicar · estimador",
+          eyebrow: "Explicar; estimador",
           title: "Estimar un parámetro",
           say: "Un estimador es un estadístico que se usa para aproximar un parámetro: x̄ para μ, p̂ para p. Es mejor cuanto menos varía: más eficiente.",
           doubt: ["¿Eficiencia?", "Inversa de la varianza: para x̄, n/σ². Con n = 100 y σ = 2, vale 25."],
@@ -81,7 +81,7 @@ export function Es142Estimadores() {
           ),
         },
         {
-          eyebrow: "Explicar · intervalo",
+          eyebrow: "Explicar; intervalo",
           title: "Un intervalo en lugar de un valor",
           say: "En vez de un solo valor, se da un intervalo x̄ ± E que, con una probabilidad (nivel de confianza), contiene al parámetro.",
           doubt: ["¿Qué significa el 95 %?", "Que de cada 100 intervalos hechos así, unos 95 contienen a μ."],
@@ -93,7 +93,7 @@ export function Es142Estimadores() {
           ),
         },
         {
-          eyebrow: "Explicar · amplitud",
+          eyebrow: "Explicar; amplitud",
           title: "Más confianza, más ancho",
           say: "Para acertar más veces el intervalo tiene que ser más ancho. Con N(100; 4) al 99 %: 100 ± 2,575 · 4, amplitud 20,6.",
           doubt: ["¿Por qué no siempre el 99,9 %?", "El intervalo sería tan ancho que no informaría de mucho."],
@@ -137,7 +137,7 @@ export function Es143Media() {
       check={(s) => checkIntervaloN(s.i)}
       theory={[
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "La fórmula",
           say: "Con σ conocida, el intervalo de confianza para μ es x̄ ± z · σ/√n, con z el valor crítico del nivel.",
           doubt: ["¿Y si no se conoce σ?", "Con n grande se usa la desviación de la muestra."],
@@ -149,7 +149,7 @@ export function Es143Media() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un ejemplo",
           say: "σ = 0,4, n = 100, x̄ = 1,5 al 95 %: E = 1,96 · 0,4/10 = 0,0784. Intervalo (1,4216; 1,5784).",
           doubt: ["¿Y con otra muestra?", "Otra x̄ da otro intervalo, con la misma amplitud."],
@@ -161,7 +161,7 @@ export function Es143Media() {
           ),
         },
         {
-          eyebrow: "Explicar · interpretar",
+          eyebrow: "Explicar; interpretar",
           title: "Cómo se lee",
           say: "«Con un 95 % de confianza, la media de la población está entre 1,4216 y 1,5784.» No es que μ cambie: lo que varía es el intervalo de muestra en muestra.",
           doubt: ["¿Puedo decir P(μ en el intervalo) = 0,95?", "Mejor «confianza»: μ es fijo; el azar está en la muestra."],
@@ -209,7 +209,7 @@ export function Es144Tamano() {
       check={(s) => checkTamanoMinimo(100 * s.i)}
       theory={[
         {
-          eyebrow: "Explicar · relación",
+          eyebrow: "Explicar; relación",
           title: "Tres magnitudes ligadas",
           say: "E = z · σ/√n liga el error, el nivel de confianza (z) y el tamaño. Fijadas dos, la tercera queda determinada.",
           doubt: ["¿n mínimo?", "Despejando: n ≥ (z · σ/E)², redondeando hacia arriba."],
@@ -221,7 +221,7 @@ export function Es144Tamano() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Tamaño mínimo",
           say: "σ = 2, E = 0,1 al 95 %: n ≥ (1,96 · 2/0,1)² = 1536,64, así que n = 1537.",
           doubt: ["¿Y con σ = 4?", "Cuatro veces más: 6147."],
@@ -233,7 +233,7 @@ export function Es144Tamano() {
           ),
         },
         {
-          eyebrow: "Explicar · nivel",
+          eyebrow: "Explicar; nivel",
           title: "Despejar el nivel",
           say: "Con σ = 1, E = 0,1 y n = 100: z = E√n/σ = 1. P(−1 < Z < 1) = 0,6826: un 68,26 % de confianza.",
           doubt: ["¿Para reducir el error a la mitad?", "Cuatro veces n, con el mismo nivel."],
@@ -280,7 +280,7 @@ export function Es145Proporcion() {
       check={(s) => checkNivelProporcion(s.i)}
       theory={[
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "Fórmula y ejemplo",
           say: "El intervalo para una proporción es p̂ ± z · √(p̂(1 − p̂)/n). Con p̂ = 0,35, n = 2000 al 95 %: E ≈ 0,021.",
           doubt: ["¿Intervalo?", "≈ (0,329; 0,371)."],
@@ -292,7 +292,7 @@ export function Es145Proporcion() {
           ),
         },
         {
-          eyebrow: "Explicar · tamaño",
+          eyebrow: "Explicar; tamaño",
           title: "Tamaño mínimo",
           say: "Sin conocer p se toma p̂ = 0,5: n ≥ (z/E)² · 0,25. Para E = 0,03 al 95 %, n ≥ 1067,1: n = 1068.",
           doubt: ["¿Y E = 0,02 al 99 %?", "(2,575/0,02)² · 0,25 ≈ 4144,1: n = 4145."],
@@ -304,7 +304,7 @@ export function Es145Proporcion() {
           ),
         },
         {
-          eyebrow: "Explicar · interpretar",
+          eyebrow: "Explicar; interpretar",
           title: "Encuestas",
           say: "En los sondeos se publica p̂ y el «margen de error» E, casi siempre al 95 %.",
           doubt: ["¿«± 3 puntos»?", "E = 0,03: unas 1068 personas si p ≈ 0,5."],
@@ -351,7 +351,7 @@ export function Es146Contraste() {
       check={(s) => checkContrasteMedia(s.i)}
       theory={[
         {
-          eyebrow: "Explicar · pasos",
+          eyebrow: "Explicar; pasos",
           title: "Cuatro pasos",
           say: "1) Hipótesis nula H₀ y alternativa H₁. 2) Nivel de significación α. 3) Zona de aceptación: μ₀ ± z · σ/√n. 4) Decidir con x̄.",
           doubt: ["¿Qué es α?", "La probabilidad de rechazar H₀ siendo cierta."],
@@ -363,7 +363,7 @@ export function Es146Contraste() {
           ),
         },
         {
-          eyebrow: "Explicar · decidir",
+          eyebrow: "Explicar; decidir",
           title: "Aceptar o rechazar",
           say: "Si x̄ cae en la zona de aceptación (1,9216; 2,0784), no se rechaza H₀. Si cae fuera, se rechaza.",
           doubt: ["¿x̄ = 1,8?", "Fuera: se rechaza H₀."],
@@ -375,7 +375,7 @@ export function Es146Contraste() {
           ),
         },
         {
-          eyebrow: "Explicar · unilateral",
+          eyebrow: "Explicar; unilateral",
           title: "Contraste unilateral",
           say: "Si H₀: μ ≥ 2, solo preocupan los valores bajos: la zona de aceptación es (2 − 1,645 · 0,04; +∞) = (1,9342; +∞).",
           doubt: ["¿Por qué 1,645?", "Todo el 5 % se pone en una sola cola."],
@@ -422,7 +422,7 @@ export function Es147ProporcionContraste() {
       check={(s) => checkCaras100(s.i)}
       theory={[
         {
-          eyebrow: "Explicar · proporción",
+          eyebrow: "Explicar; proporción",
           title: "Contraste para una proporción",
           say: "Para H₀: p = p₀ la zona de aceptación es p₀ ± z · √(p₀q₀/n). Moneda: p₀ = 0,5, n = 100: 0,5 ± 1,96 · 0,05 = (0,402; 0,598).",
           doubt: ["¿Y con 65 caras?", "p̂ = 0,65, fuera: se rechaza que la moneda sea equilibrada."],
@@ -434,7 +434,7 @@ export function Es147ProporcionContraste() {
           ),
         },
         {
-          eyebrow: "Explicar · errores",
+          eyebrow: "Explicar; errores",
           title: "Los dos errores posibles",
           say: "Error de tipo I: rechazar H₀ siendo cierta (su probabilidad es α). Error de tipo II: no rechazar H₀ siendo falsa.",
           doubt: ["¿Puedo hacer los dos pequeños?", "Con n fijo, al bajar uno sube el otro; solo más muestra baja los dos."],
@@ -446,7 +446,7 @@ export function Es147ProporcionContraste() {
           ),
         },
         {
-          eyebrow: "Explicar · decisión",
+          eyebrow: "Explicar; decisión",
           title: "No rechazar no es demostrar",
           say: "Si p̂ cae en la zona, no se rechaza H₀: los datos no la contradicen, pero no prueban que sea cierta.",
           doubt: ["¿Entonces la moneda es justa?", "Solo que no hay pruebas suficientes de que no lo sea."],

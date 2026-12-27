@@ -35,7 +35,7 @@ export function buildReglaAspa(): AnimBuild {
           <Txt x={640} y={190} size={26} color={MANIM.orange}>Ca₂O₂ → CaO</Txt>
         </Fade>
         <Fade show={beat >= 4}>
-          <Txt x={400} y={40} size={22} color={MANIM.yellow}>trióxido de dihierro · óxido de hierro(III)</Txt>
+          <Txt x={400} y={40} size={22} color={MANIM.yellow}>trióxido de dihierro; óxido de hierro(III)</Txt>
         </Fade>
       </Canvas>
     ),

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { HandMath, HandText, handTex, renderHandKatex, splitHandMath } from "@/components/lesson/notebook/ejercicios/hand-math";
+import { HandMath, HandText, handTex, isHandSpecialChar, renderHandKatex, splitHandMath } from "@/components/lesson/notebook/ejercicios/hand-math";
 import { ExerciseSheet, type ExerciseSpec } from "@/components/lesson/notebook/ejercicios/ExerciseSheet";
 import { Notebook } from "@/components/lesson/notebook/notebook";
 import FraccionesEjercicios from "@/components/lesson/notebook/ejercicios/eso1/FraccionesEjercicios";
@@ -28,7 +28,7 @@ function isCaveatChar(ch: string): boolean {
   if (cp >= 0x20 && cp <= 0x7e) return true;
   return (
     "\u00A0\u200B" +
-    "¡¿ÁÉÍÓÚÜÑáéíóúüñ°·×÷ªº«»" +
+    "¡¿ÁÉÍÓÚÜÑÅØáéíóúüñ°·×÷ªº«»" +
     "\u0131\u02CA" +
     "…€−"
   ).includes(ch);
@@ -125,7 +125,7 @@ describe("cobertura manuscrita de símbolos en ejercicios", () => {
   it("dibuja a mano operadores, griegas y conjuntos incluso dentro de fracciones, subíndices y exponentes", () => {
     const { container } = render(
       <HandMath
-        tex={String.raw`\frac{\pi \alpha + \Delta \lambda \mu \sigma}{\mathbb{R} \cap \mathbb{N} \cup \mathbb{Z} \cup \mathbb{Q} \cup \mathbb{I}} \quad (-\infty,\ 60^{\circ}) \quad (f \circ g)(x) \quad m_\perp \quad \pm 2 \quad \bar X \sim N \quad (x^n)' \quad A^* \quad \sum \int`}
+        tex={String.raw`\frac{\pi \alpha + \Delta \lambda \mu \sigma}{\mathbb{R} \cap \mathbb{N} \cup \mathbb{Z} \cup \mathbb{Q} \cup \mathbb{I}} \quad (-\infty,\ 60^{\circ}) \quad (f \circ g)(x) \quad m_\perp \quad 1{,}9\angle 28^{\circ} \quad \pm 2 \quad \bar X \sim N \quad (x^n)' \quad A^* \quad \sum \int`}
       />,
     );
     const glyphs = new Set(
@@ -148,6 +148,7 @@ describe("cobertura manuscrita de símbolos en ejercicios", () => {
       "infty",
       "circ",
       "perp",
+      "angle",
       "pm",
       "sim",
       "prime",
@@ -198,18 +199,83 @@ describe("cobertura manuscrita de símbolos en ejercicios", () => {
     }
   });
 
+  /** Lo que queda en imprenta de una fórmula: letras que Caveat no trae y piezas de KaTeX sin trazo. */
+  const unstyled = (tex: string) =>
+    splitHandMath(tex).flatMap((piece) => {
+      if (!("tex" in piece)) return [];
+      const html = renderHandKatex(piece.tex);
+      const visual = html.slice(html.indexOf('<span class="katex-html"'));
+      const plain = visual.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "");
+      return [...findUnstyledKatexElements(visual), ...[...plain].filter((ch) => !isCaveatChar(ch))];
+    });
+
+  it.each([
+    [String.raw`\chi^2`, "chi"], [String.raw`\beta`, "beta"], [String.raw`\tau`, "tau"], [String.raw`\kappa`, "kappa"],
+    [String.raw`\xi`, "xi"], [String.raw`\zeta`, "zeta"], [String.raw`\phi`, "phi"], [String.raw`\epsilon`, "epsilon"],
+    [String.raw`\Sigma`, "Sigma"], [String.raw`\Lambda`, "Lambda"], [String.raw`\Theta`, "Theta"], [String.raw`\Pi`, "Pi"],
+    [String.raw`\Psi`, "Psi"], [String.raw`\ell`, "ell"], [String.raw`\prod_{i=1}^{n} x_i`, "prod"], [String.raw`\frac{\prod x_i}{2}`, "prod"],
+    [String.raw`\oint_C E`, "oint"], [String.raw`\oint E`, "oint"], [String.raw`\frac{\oint E}{2}`, "oint"], [String.raw`\iint_S B`, "iint"],
+    [String.raw`\iint B`, "iint"], [String.raw`A \rightleftharpoons B`, "rightleftharpoons"], [String.raw`F \propto x`, "propto"],
+    [String.raw`a \equiv b`, "equiv"], [String.raw`\mp 1`, "mp"], [String.raw`a \ll b`, "ll"], [String.raw`a \gg b`, "gg"],
+    [String.raw`\dot x`, "dot"], [String.raw`\ddot x`, "ddot"], [String.raw`\overline{AB}`, "overline"], [String.raw`\underline{x}`, "underline"],
+    [String.raw`\widehat{p}`, "widehat"], [String.raw`\widehat{ABC}`, "widehat"], [String.raw`\uparrow`, "uparrow"],
+    [String.raw`\downarrow`, "downarrow"], [String.raw`a \leftarrow b`, "leftarrow"], [String.raw`3\ \text{µC}`, "mu"],
+  ])("%s se dibuja a mano (%s)", (tex, name) => {
+    expect(unstyled(tex)).toEqual([]);
+    expect(splitHandMath(tex).map((piece) => ("tex" in piece ? renderHandKatex(piece.tex) : "")).join("")).toContain(`data-hand-glyph="${name}"`);
+  });
+
+  it("Å sale como una sola letra de Caveat y lo que no tiene trazo se sigue rechazando", () => {
+    expect(unstyled(String.raw`1{,}54\ \text{Å}`)).toEqual([]);
+    expect(renderHandKatex(String.raw`\text{Å}`)).toContain(">Å<");
+    for (const tex of [String.raw`\aleph`, String.raw`\hbar`, String.raw`\underbrace{x}_{a}`, String.raw`\text{½}`]) expect(unstyled(tex), tex).not.toEqual([]);
+    for (const ch of "½ℵ∴⁄☺") expect(isHandSpecialChar(ch), ch).toBe(false);
+  });
+
+  it("HandText escribe cargas, iones y las letras de Estadística y Química", () => {
+    const { container } = render(<HandText text="SO₄²⁻ + H₃O⁺ ⇌ x₊; 10⁻⁴ ± 2 ≠ χ, β, τ, µ ∝ ↑ ↓ y n₋" />);
+    expect([...container.querySelectorAll("sup.pz-hand-sup")].map((el) => el.textContent)).toEqual(["2-", "+", "-4"]);
+    expect([...container.querySelectorAll("sub.pz-hand-sub")].map((el) => el.textContent)).toEqual(["4", "3", "+", "-"]);
+    const glyphs = [...container.querySelectorAll("[data-hand-glyph]")].map((el) => el.getAttribute("data-hand-glyph"));
+    expect(glyphs).toEqual(["rightleftharpoons", "pm", "neq", "chi", "beta", "tau", "mu", "propto", "uparrow", "downarrow"]);
+  });
+
   it("HandText dibuja glifos y exponentes/subíndices a mano conservando el texto completo", () => {
     const sample = "¿Por qué 2π · √3 ∈ ℝ, Δx ≥ 0, f ∘ g ∩ A ≈ 1, α ≤ 90° y x² + A⁻¹ + a₁₀?";
     const { container } = render(<HandText text={sample} />);
-    expect(container.textContent).toBe("¿Por qué 2π · √3 ∈ ℝ, Δx ≥ 0, f ∘ g ∩ A ≈ 1, α ≤ 90° y x2 + A-1 + a10?");
+    // El texto que se lee (sin los dibujos ocultos, como la raíz de KaTeX, que lleva su texto aparte).
+    const read = container.cloneNode(true) as HTMLElement;
+    for (const hidden of read.querySelectorAll("[aria-hidden='true']")) hidden.remove();
+    expect(read.textContent).toBe("¿Por qué 2π · √3 ∈ ℝ, Δx ≥ 0, f ∘ g ∩ A ≈ 1, α ≤ 90° y x2 + A-1 + a10?");
     const glyphs = new Set(
       [...container.querySelectorAll("[data-hand-glyph]")].map((el) => el.getAttribute("data-hand-glyph")),
     );
-    for (const expected of ["pi", "sqrt-inline", "in", "mathbb-R", "Delta", "ge", "circ", "cap", "approx", "alpha", "le"]) {
+    for (const expected of ["pi", "sqrt", "in", "mathbb-R", "Delta", "ge", "circ", "cap", "approx", "alpha", "le"]) {
       expect(glyphs.has(expected), expected).toBe(true);
     }
     expect([...container.querySelectorAll("sup.pz-hand-sup")].map((el) => el.textContent)).toEqual(["2", "-1"]);
     expect([...container.querySelectorAll("sub.pz-hand-sub")].map((el) => el.textContent)).toEqual(["10"]);
+  });
+
+  it("HandText escribe como subíndice lo que va tras `_` (R_Fe, X_μ, Φ_máx) y no lo separa de su letra", () => {
+    const { container } = render(<HandText text="Se reparte entre R_Fe y X_μ: Φ_r + 2 · Φ_máx." />);
+    expect(container.textContent).toBe("Se reparte entre RFe y Xμ: Φr + 2 · Φmáx.");
+    expect([...container.querySelectorAll("sub.pz-hand-sub")].map((el) => el.textContent)).toEqual(["Fe", "μ", "r", "máx"]);
+    // El subíndice va dentro del mismo trozo sin cortes que su letra.
+    for (const sub of container.querySelectorAll("sub.pz-hand-sub")) expect(sub.closest(".pz-hand-nowrap")).not.toBeNull();
+  });
+
+  it("HandText dibuja la raíz como en las cuentas, con el número dentro (√3, √2,5, √x)", () => {
+    const { container } = render(<HandText text="Entre √3, √2,5 y √x." />);
+    const roots = [...container.querySelectorAll(".pz-math-inline")];
+    expect(roots.map((root) => root.querySelector(".sr-only")?.textContent)).toEqual(["√3", "√2,5", "√x"]);
+    for (const root of roots) {
+      // La raíz de KaTeX con el gancho y la raya a mano, y el número dentro de ella.
+      const sqrt = root.querySelector(".katex .sqrt");
+      expect(sqrt).not.toBeNull();
+      expect(sqrt!.querySelector("svg.pz-sqrt-hook")).not.toBeNull();
+    }
+    expect(roots[1]!.querySelector(".katex .sqrt")!.textContent).toContain("2,5");
   });
 });
 
@@ -219,36 +285,55 @@ describe("Enunciado fijo y contraíble en ExerciseSheet", () => {
     level: "basico",
     datos: true,
     statement: <p>Calcula el área del triángulo con los datos del dibujo.</p>,
-    steps: [{ tex: "A = 6", say: "Base por altura entre dos." }],
+    steps: [
+      { tex: "b = 4,\\ h = 3", say: "Identificamos la base y la altura." },
+      { tex: "A = 6", say: "Base por altura entre dos." },
+    ],
     answer: "6",
   };
   const Fig = () => <svg aria-label="Dibujo" />;
 
-  it("mantiene el enunciado fuera del área desplazable y permite contraerlo y expandirlo al resolver", () => {
+  it("mantiene el enunciado fuera del área desplazable, empieza contraído al pasar del paso 1 y permite abrirlo y cerrarlo", () => {
     const { container, rerender } = render(<ExerciseSheet number={1} spec={SPEC} beat={0} Figure={Fig} />);
     const statement = screen.getByTestId("exercise-statement");
     const scroll = container.querySelector(".pz-scroll");
     expect(scroll).toBeTruthy();
     expect(scroll?.contains(statement)).toBe(false);
+    expect(statement.hasAttribute("data-collapsed")).toBe(false);
     expect(screen.queryByTestId("exercise-statement-toggle")).toBeNull();
 
     rerender(<ExerciseSheet number={1} spec={SPEC} beat={1} Figure={Fig} />);
     const toggle = screen.getByTestId("exercise-statement-toggle");
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
-    expect(statement.hasAttribute("data-collapsed")).toBe(false);
-
-    fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(statement.hasAttribute("data-collapsed")).toBe(true);
 
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-expanded", "true");
     expect(statement.hasAttribute("data-collapsed")).toBe(false);
+
+    rerender(<ExerciseSheet number={1} spec={SPEC} beat={2} Figure={Fig} />);
+    expect(screen.getByTestId("exercise-statement-toggle")).toHaveAttribute("aria-expanded", "true");
+    expect(statement.hasAttribute("data-collapsed")).toBe(false);
+
+    fireEvent.click(screen.getByTestId("exercise-statement-toggle"));
+    expect(screen.getByTestId("exercise-statement-toggle")).toHaveAttribute("aria-expanded", "false");
+    expect(statement.hasAttribute("data-collapsed")).toBe(true);
+
+    fireEvent.click(screen.getByTestId("exercise-statement-toggle"));
+    expect(statement.hasAttribute("data-collapsed")).toBe(false);
+
+    rerender(<ExerciseSheet number={1} spec={SPEC} beat={0} Figure={Fig} />);
+    expect(statement.hasAttribute("data-collapsed")).toBe(false);
+    expect(screen.queryByTestId("exercise-statement-toggle")).toBeNull();
+
+    rerender(<ExerciseSheet number={1} spec={SPEC} beat={1} Figure={Fig} />);
+    expect(screen.getByTestId("exercise-statement-toggle")).toHaveAttribute("aria-expanded", "false");
+    expect(statement.hasAttribute("data-collapsed")).toBe(true);
   });
 });
 
-describe("Ver todo sin animaciones", () => {
-  it("marca la hoja como instantánea al pulsar Ver todo y vuelve a animar al navegar por pasos", () => {
+describe("Saltar al final de la pista sin animaciones", () => {
+  it("marca la hoja como instantánea al saltar al último paso y vuelve a animar al navegar por pasos", () => {
     const { container } = render(
       <Notebook
         lessonId="instant-test"
@@ -263,7 +348,7 @@ describe("Ver todo sin animaciones", () => {
     const content = () => container.querySelector(".nb-page-content");
     expect(content()?.hasAttribute("data-instant")).toBe(false);
 
-    fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+    fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
     expect(content()?.getAttribute("data-instant")).toBe("true");
     expect(screen.getByText("Paso 3")).toBeInTheDocument();
 
@@ -272,9 +357,9 @@ describe("Ver todo sin animaciones", () => {
     expect(screen.getByText("Paso 2")).toBeInTheDocument();
   });
 
-  it("en ejercicios resueltos muestra directamente el último paso y la respuesta al pulsar Ver todo", () => {
+  it("en ejercicios resueltos muestra directamente el último paso y la respuesta al saltar al último paso", () => {
     const { container } = render(<FraccionesEjercicios />);
-    fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+    fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
     expect(container.querySelector(".nb-page-content")?.getAttribute("data-instant")).toBe("true");
     expect(screen.getByTestId("exercise-answer")).toBeInTheDocument();
   });

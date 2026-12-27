@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -75,7 +75,7 @@ export default function V58Recta() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · vectorial", "Explicar · general", "Explicar · dos puntos"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
+              <PageHeading eyebrow={["Explicar; vectorial", "Explicar; general", "Explicar; dos puntos"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page < 2 ? <p className="nb-lead">P(1, 2), d = (2, 3)</p> : <p className="nb-lead">A(1, 1), B(3, 5)</p>}
@@ -146,16 +146,14 @@ export default function V58Recta() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Dos puntos de 3x − 2y = 1</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Dos puntos de 3x − 2y = 1</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra <strong>P</strong> y <strong>Q</strong> a dos puntos distintos, con coordenadas enteras, de la recta <strong>3x − 2y = 1</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -233,7 +231,7 @@ export function V59Posiciones() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · tres casos", "Explicar · coeficientes", "Explicar · corte"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
+              <PageHeading eyebrow={["Explicar; tres casos", "Explicar; coeficientes", "Explicar; corte"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 && (
@@ -310,16 +308,14 @@ export function V59Posiciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El punto de corte</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El punto de corte</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra <strong>P</strong> al punto donde se cortan <strong>x + y = 4</strong> y <strong>2x − y = −1</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -163,7 +163,7 @@ export default function A32InteresBancario() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · proporcionalidad compuesta">El interés simple: capital, rédito y tiempo</PageHeading>
+              <PageHeading eyebrow="Explicar; proporcionalidad compuesta">El interés simple: capital, rédito y tiempo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -236,7 +236,7 @@ export default function A32InteresBancario() {
           const val5m = (40000 * 3.25 * (5 / 12)) / 100;
           return (
             <>
-              <PageHeading eyebrow="Explicar · t = meses / 12">Cuando el tiempo está en meses</PageHeading>
+              <PageHeading eyebrow="Explicar; t = meses / 12">Cuando el tiempo está en meses</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -319,7 +319,7 @@ export default function A32InteresBancario() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · beneficios constantes">Retirar los intereses cada año</PageHeading>
+              <PageHeading eyebrow="Explicar; beneficios constantes">Retirar los intereses cada año</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -395,7 +395,7 @@ export default function A32InteresBancario() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Préstamo y plazo en meses</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Préstamo y plazo en meses</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -409,9 +409,7 @@ export default function A32InteresBancario() {
                   Plazo marcado: {state.months} {state.months === 1 ? "mes" : "meses"} ({monthInterest} € generados).
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

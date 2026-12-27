@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const TARRO_SRC = "/lesson/notebook/algebra-3eso/tarro-etiqueta.png";
 
 function TarroFallback({ x, y, stroke = C.curve }: { x: number; y: number; stroke?: string }) {
@@ -245,7 +246,7 @@ export default function T20Monomios() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · coeficiente, parte literal y grado">Partes de un monomio</PageHeading>
+              <PageHeading eyebrow="Explicar; coeficiente, parte literal y grado">Partes de un monomio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -275,7 +276,7 @@ export default function T20Monomios() {
 
                     <rect x={202} y={48} width={168} height={64} rx={10} fill={`${C.curve}22`} stroke={C.curve} strokeWidth={2} />
                     <text x={286} y={90} textAnchor="middle" fontSize={30} fontWeight={600} fill={C.curve}>
-                      x²y
+                      {hsub("x²y")}
                     </text>
                     <text x={286} y={134} textAnchor="middle" fontSize={14} fill={C.curve}>
                       parte literal
@@ -285,11 +286,11 @@ export default function T20Monomios() {
                       <g>
                         <rect x={68} y={162} width={160} height={46} rx={8} fill={`${C.point}18`} stroke={C.point} strokeWidth={1.6} />
                         <text x={148} y={190} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.point}>
-                          −3x²y → grado 3
+                          {hsub("−3x²y → grado 3")}
                         </text>
                         <rect x={248} y={162} width={160} height={46} rx={8} fill={`${C.muted}16`} stroke={C.muted} strokeWidth={1.6} />
                         <text x={328} y={190} textAnchor="middle" fontSize={15} fill={C.ink}>
-                          9 = 9x⁰ → grado 0
+                          {hsub("9 = 9x⁰ → grado 0")}
                         </text>
                       </g>
                     )}
@@ -298,7 +299,7 @@ export default function T20Monomios() {
                       <g>
                         <rect x={76} y={232} width={328} height={50} rx={9} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={240} y={263} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.tangent}>
-                          Semejantes: 5abx² y −7abx² (misma parte literal)
+                          {hsub("Semejantes: 5abx² y −7abx² (misma parte literal)")}
                         </text>
                       </g>
                     )}
@@ -312,7 +313,7 @@ export default function T20Monomios() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · solo con la misma parte literal">Sumar y restar monomios</PageHeading>
+              <PageHeading eyebrow="Explicar; solo con la misma parte literal">Sumar y restar monomios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -332,28 +333,28 @@ export default function T20Monomios() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tarros con etiquetas de monomios semejantes y no semejantes">
                     <Sketch src={TARRO_SRC} x={92} y={76} w={56} h={56} fallback={<TarroFallback x={92} y={76} stroke={C.curve} />} />
                     <text x={92} y={82} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>
-                      7x⁵
+                      {hsub("7x⁵")}
                     </text>
                     <text x={144} y={82} fontSize={18} fill={C.ink}>
                       +
                     </text>
                     <Sketch src={TARRO_SRC} x={196} y={76} w={56} h={56} fallback={<TarroFallback x={196} y={76} stroke={C.curve} />} />
                     <text x={196} y={82} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>
-                      11x⁵
+                      {hsub("11x⁵")}
                     </text>
                     <text x={248} y={82} fontSize={18} fill={C.ink}>
                       =
                     </text>
                     <rect x={274} y={54} width={132} height={42} rx={8} fill={`${C.tangent}20`} stroke={C.tangent} strokeWidth={1.8} />
                     <text x={340} y={81} textAnchor="middle" fontSize={17} fontWeight={600} fill={C.tangent}>
-                      18x⁵
+                      {hsub("18x⁵")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <rect x={64} y={136} width={352} height={44} rx={8} fill={`${C.point}18`} stroke={C.point} strokeWidth={1.6} />
                         <text x={240} y={163} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.point}>
-                          (3 − 8)abx² = −5abx²
+                          {hsub("(3 − 8)abx² = −5abx²")}
                         </text>
                       </g>
                     )}
@@ -369,10 +370,10 @@ export default function T20Monomios() {
                         </text>
                         <Sketch src={TARRO_SRC} x={210} y={248} w={56} h={56} fallback={<TarroFallback x={210} y={248} stroke={INK.red} />} />
                         <text x={210} y={254} textAnchor="middle" fontSize={14} fontWeight={600} fill={INK.red}>
-                          3x²
+                          {hsub("3x²")}
                         </text>
                         <text x={330} y={254} textAnchor="middle" fontSize={15} fontWeight={600} fill={INK.red}>
-                          ≠ 5x³ (queda indicada)
+                          {hsub("≠ 5x³ (queda indicada)")}
                         </text>
                       </g>
                     )}
@@ -386,7 +387,7 @@ export default function T20Monomios() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar y dividir potencias">Producto y cociente de monomios</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar y dividir potencias">Producto y cociente de monomios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -408,7 +409,7 @@ export default function T20Monomios() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Producto y cociente de monomios por coeficientes y letras">
                     <text x={44} y={42} fontSize={14} fill={C.curve}>
-                      Producto: (−3x²) · (4x³)
+                      {hsub("Producto: (−3x²) · (4x³)")}
                     </text>
                     <rect x={44} y={54} width={144} height={44} rx={8} fill={`${C.secant}1e`} stroke={C.secant} strokeWidth={1.6} />
                     <text x={116} y={82} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.secant}>
@@ -416,16 +417,16 @@ export default function T20Monomios() {
                     </text>
                     <rect x={202} y={54} width={148} height={44} rx={8} fill={`${C.curve}1e`} stroke={C.curve} strokeWidth={1.6} />
                     <text x={276} y={82} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.curve}>
-                      x² · x³ = x⁵
+                      {hsub("x² · x³ = x⁵")}
                     </text>
                     <text x={402} y={82} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.tangent}>
-                      −12x⁵
+                      {hsub("−12x⁵")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <text x={44} y={138} fontSize={14} fill={C.point}>
-                          Cociente: (12x⁵y²) : (3x²y)
+                          {hsub("Cociente: (12x⁵y²) : (3x²y)")}
                         </text>
                         <rect x={44} y={150} width={118} height={44} rx={8} fill={`${C.secant}1e`} stroke={C.secant} strokeWidth={1.6} />
                         <text x={103} y={178} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.secant}>
@@ -433,10 +434,10 @@ export default function T20Monomios() {
                         </text>
                         <rect x={174} y={150} width={176} height={44} rx={8} fill={`${C.point}1e`} stroke={C.point} strokeWidth={1.6} />
                         <text x={262} y={178} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.point}>
-                          x⁵⁻² y²⁻¹ = x³y
+                          {hsub("x⁵⁻² y²⁻¹ = x³y")}
                         </text>
                         <text x={402} y={178} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.tangent}>
-                          4x³y
+                          {hsub("4x³y")}
                         </text>
                       </g>
                     )}
@@ -445,7 +446,7 @@ export default function T20Monomios() {
                       <g>
                         <rect x={44} y={226} width={392} height={54} rx={10} fill={`${INK.red}14`} stroke={INK.red} strokeWidth={1.7} />
                         <text x={240} y={258} textAnchor="middle" fontSize={16} fontWeight={600} fill={INK.red}>
-                          x² : x⁵ = x⁻³ = 1/x³ → ya no es un monomio
+                          {hsub("x² : x⁵ = x⁻³ = 1/x³ → ya no es un monomio")}
                         </text>
                       </g>
                     )}
@@ -464,7 +465,7 @@ export default function T20Monomios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Simplifica el cociente</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Simplifica el cociente</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -474,9 +475,7 @@ export default function T20Monomios() {
                   Quedan arriba: {remNum.map((c) => c.b).join(" · ") || "1"} · Abajo: {remDen.map((c) => c.b).join(" · ") || "1"}
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -573,7 +572,7 @@ export default function T20Monomios() {
                   </g>
 
                   <text x={240} y={272} textAnchor="middle" fontSize={17} fontWeight={600} fill={solved ? C.tangent : C.muted} pointerEvents="none">
-                    {solved ? "= 3x²y²" : "Empareja cada ficha del denominador con una igual arriba"}
+                    {hsub(solved ? "= 3x²y²" : "Empareja cada ficha del denominador con una igual arriba")}
                   </text>
                 </svg>
               </div>

@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Scale } from "../fq2/movimiento";
 import { plainRelation } from "../format";
+import { MineralHierroSketch, PesaSketch } from "./tema5-sketches";
 
 /** Física y Química 1.º Bachillerato · 05 Cantidad de sustancia · 2. Composición centesimal. */
 
@@ -45,8 +47,8 @@ function SplitBar({ x0, y, width, parts }: { x0: number; y: number; width: numbe
     <g>
       {parts.map((p, i) => (
         <g key={i}>
-          <rect x={x0 + starts[i] * width} y={y} width={p.f * width} height={36} fill={`${p.color}55`} stroke={p.color} />
-          <text x={x0 + (starts[i] + p.f / 2) * width} y={y + 23} textAnchor="middle" fontSize={12} fill={C.ink}>
+          <rect x={x0 + starts[i] * width} y={y} width={p.f * width} height={38} fill={`${p.color}55`} stroke={p.color} strokeWidth={1.4} />
+          <text x={x0 + (starts[i] + p.f / 2) * width} y={y + 24} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
             {p.label}
           </text>
         </g>
@@ -63,6 +65,7 @@ export default function L18Composicion() {
   const solved = result?.ok === true;
   const g = state.g;
   const fe = ironIn(g);
+  const exactFe = Math.abs(fe - TARGET_FE) < 1e-9;
 
   const pages: NotebookPage[] = [
     {
@@ -92,12 +95,12 @@ export default function L18Composicion() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-18" title="Composición centesimal" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-18" title="Composición centesimal" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · % de cada elemento">Porcentaje en masa</PageHeading>
+              <PageHeading eyebrow="Explicar; % de cada elemento">Porcentaje en masa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -110,22 +113,40 @@ export default function L18Composicion() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Composición centesimal del carbonato de calcio">
-                    <text x={240} y={100} textAnchor="middle" fontSize={22} fill={C.ink}>
-                      CaCO₃ · 100 g
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <PesaSketch x={418} y={50} w={46} />
+                    <rect x={136} y={62} width={208} height={38} rx={10} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={240} y={87} textAnchor="middle" fontSize={20} fontWeight={700} fill={C.ink}>
+                      {hsub("CaCO₃ · 100 g")}
                     </text>
+
                     {beat >= 1 ? (
-                      <SplitBar
-                        x0={60}
-                        y={140}
-                        width={360}
-                        parts={[
-                          { f: 0.4, label: "Ca 40 %", color: C.point },
-                          { f: 0.12, label: "C 12 %", color: C.ink },
-                          { f: 0.48, label: "O 48 %", color: C.derivative },
-                        ]}
-                      />
+                      <g>
+                        <SplitBar
+                          x0={60}
+                          y={132}
+                          width={360}
+                          parts={[
+                            { f: 0.4, label: "Ca 40 %", color: C.point },
+                            { f: 0.12, label: "C 12 %", color: C.ink },
+                            { f: 0.48, label: "O 48 %", color: C.derivative },
+                          ]}
+                        />
+                        {[
+                          { x: 60, text: "40 g de Ca", color: C.point },
+                          { x: 186, text: "12 g de C", color: C.ink },
+                          { x: 312, text: "48 g de O", color: C.derivative },
+                        ].map((chip) => (
+                          <g key={chip.text}>
+                            <rect x={chip.x} y={202} width={108} height={28} rx={9} fill="#fffef7" stroke={chip.color} />
+                            <text x={chip.x + 54} y={220} textAnchor="middle" fontSize={12} fontWeight={600} fill={chip.color}>
+                              {chip.text}
+                            </text>
+                          </g>
+                        ))}
+                      </g>
                     ) : (
-                      <rect x={60} y={140} width={360} height={36} fill={`${C.muted}33`} stroke={C.muted} />
+                      <rect x={60} y={132} width={360} height={38} rx={4} fill={`${C.muted}33`} stroke={C.muted} />
                     )}
                   </svg>
                 </div>
@@ -135,7 +156,7 @@ export default function L18Composicion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · masa de un elemento">Comparar minerales y abonos</PageHeading>
+              <PageHeading eyebrow="Explicar; masa de un elemento">Comparar minerales y abonos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -148,15 +169,22 @@ export default function L18Composicion() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Porcentaje de hierro en la hematita y en la magnetita">
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <rect x={32} y={24} width={212} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={138} y={39} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      Comparación de menas de hierro
+                    </text>
+                    <MineralHierroSketch x={418} y={50} w={48} />
+
                     {[
-                      { y: 100, f: FE_FRACTION, name: "Fe₂O₃" },
-                      { y: 190, f: FE_FRACTION_MAGNETITE, name: "Fe₃O₄" },
+                      { y: 102, f: FE_FRACTION, name: "Hematita · Fe₂O₃" },
+                      { y: 196, f: FE_FRACTION_MAGNETITE, name: "Magnetita · Fe₃O₄" },
                     ]
                       .filter((_, i) => i === 0 || beat >= 1)
                       .map((m) => (
                         <g key={m.name}>
-                          <text x={50} y={m.y - 10} fontSize={15} fill={C.ink}>
-                            {m.name}
+                          <text x={60} y={m.y - 10} fontSize={14} fontWeight={700} fill={C.ink}>
+                            {hsub(m.name)}
                           </text>
                           <SplitBar
                             x0={60}
@@ -176,30 +204,36 @@ export default function L18Composicion() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Saca 70 g de hierro</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Saca 70 g de hierro</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Necesitas 70 g de hierro. ¿Qué masa de hematita pura, Fe₂O₃, hay que tratar? (Fe = 56, O = 16)</p>
                 <p className="nb-caption">Arrastra el punto de la escala: la barra del mineral crece y se ve qué parte es hierro. La raya discontinua marca 70 g.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: masa de hematita para obtener 70 gramos de hierro">
-                  <line x1={60} x2={60} y1={70} y2={200} stroke={C.muted} />
+                  <rect x={14} y={10} width={452} height={248} rx={12} fill="#faf6ec" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.5} />
+                  <MineralHierroSketch x={428} y={42} w={42} />
+                  <rect x={28} y={22} width={166} height={22} rx={10} fill="#fffef7" stroke="#d9d0be" />
+                  <text x={111} y={37} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.ink}>
+                    {hsub("Mena pura: Fe₂O₃ (70 % Fe)")}
+                  </text>
+
+                  <line x1={60} x2={420} y1={174} y2={174} stroke="#d9d0be" />
+                  <line x1={60} x2={60} y1={84} y2={182} stroke={C.muted} />
                   {[0, 50, 100, 150, 200].map((t) => (
-                    <text key={t} x={60 + t * PX} y={218} textAnchor="middle" fontSize={10} fill={C.muted}>
+                    <text key={t} x={60 + t * PX} y={196} textAnchor="middle" fontSize={10} fill={C.muted}>
                       {`${t} g`}
                     </text>
                   ))}
                   {g > 0 && (
                     <SplitBar
                       x0={60}
-                      y={110}
+                      y={114}
                       width={g * PX}
                       parts={[
                         { f: FE_FRACTION, label: g >= 40 ? "Fe" : "", color: solved ? C.tangent : C.secant },
@@ -207,13 +241,21 @@ export default function L18Composicion() {
                       ]}
                     />
                   )}
-                  <line x1={60 + TARGET_FE * PX} x2={60 + TARGET_FE * PX} y1={80} y2={160} stroke={C.ink} strokeDasharray="4 4" />
-                  <text x={60 + TARGET_FE * PX} y={72} textAnchor="middle" fontSize={11} fill={C.ink}>
+                  <line x1={60 + TARGET_FE * PX} x2={60 + TARGET_FE * PX} y1={86} y2={166} stroke={C.ink} strokeDasharray="4 4" strokeWidth={1.5} />
+                  <text x={60 + TARGET_FE * PX} y={78} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.ink}>
                     70 g de Fe
                   </text>
-                  <text x={240} y={250} textAnchor="middle" fontSize={14} fill={solved ? C.tangent : C.ink}>
+
+                  <rect x={28} y={212} width={262} height={32} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                  <text x={159} y={232} textAnchor="middle" fontSize={13} fontWeight={600} fill={solved ? C.tangent : C.ink}>
                     {`hierro: 0,7 · ${g} ${plainRelation(fe)} g`}
                   </text>
+
+                  <rect x={300} y={212} width={152} height={32} rx={9} fill={exactFe ? `${C.tangent}1c` : "#fffef7"} stroke={exactFe ? C.tangent : "#d9d0be"} />
+                  <text x={376} y={232} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={exactFe ? C.tangent : C.curve}>
+                    {exactFe ? "70 g exactos ✓" : fe < TARGET_FE ? "falta mineral" : "sobra mineral"}
+                  </text>
+
                   <Scale x0={150} y={292} width={220} min={0} max={G_MAX} step={G_STEP} value={g} label="hematita" unit="g" color={C.point} onChange={(v) => setState((s) => (s.g === v ? s : { g: v, checked: false }))} />
                 </svg>
               </div>
@@ -224,4 +266,3 @@ export default function L18Composicion() {
     </Notebook>
   );
 }
-

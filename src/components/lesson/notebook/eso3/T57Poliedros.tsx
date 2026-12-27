@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -143,7 +143,7 @@ export default function T57Poliedros() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · elementos y recuento">Prismas y pirámides</PageHeading>
+              <PageHeading eyebrow="Explicar; elementos y recuento">Prismas y pirámides</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -198,7 +198,7 @@ export default function T57Poliedros() {
           const shown = beat === 0 ? 2 : beat === 1 ? 4 : 5;
           return (
             <>
-              <PageHeading eyebrow="Explicar · sólidos platónicos">Los cinco poliedros regulares</PageHeading>
+              <PageHeading eyebrow="Explicar; sólidos platónicos">Los cinco poliedros regulares</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -283,7 +283,7 @@ export default function T57Poliedros() {
 
           return (
             <>
-              <PageHeading eyebrow="Explicar · dualidad y relación c + v = a + 2">Duales y fórmula de Euler</PageHeading>
+              <PageHeading eyebrow="Explicar; dualidad y relación c + v = a + 2">Duales y fórmula de Euler</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -349,7 +349,7 @@ export default function T57Poliedros() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Dos cuerpos de 12 aristas</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Dos cuerpos de 12 aristas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -361,9 +361,7 @@ export default function T57Poliedros() {
                   Recuerda: un prisma de base de n lados tiene 3n aristas; una pirámide de base de n lados tiene 2n aristas.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

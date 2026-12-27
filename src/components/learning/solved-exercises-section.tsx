@@ -27,22 +27,53 @@ type Group = {
   items: { exercise: ExerciseIndexEntry; numero: number }[];
 };
 
+/** Nombre de la lección sin número ni curso: `ecuaciones-bicuadradas-ccss1` → `ecuaciones-bicuadradas`. */
+export function lessonStem(slug: string): string {
+  return slug.replace(/^\d+-/, "").replace(/-[^-]+$/, "");
+}
+
+/**
+ * Lecciones iguales que se llaman distinto según el curso: nombre en el curso que registra el cuaderno → nombres en
+ * los demás. Sin equivalente, el ejercicio va al repaso del tema.
+ */
+const LESSON_ALIASES: Record<string, string[]> = {
+  "media-varianza": ["esperanza-varianza"],
+  "parametros-binomial": ["binomial-parametros"],
+  "variables-continuas-densidad": ["variable-continua-densidad"],
+  "tipificacion-tabla-normal": ["tipificacion"],
+  "binomial-a-normal": ["binomial-normal"],
+  "problemas-normal": ["distribucion-normal"],
+  "sistemas-parametro-2": ["sistemas-parametro-1"],
+  "indeterminacion-uno-infinito": ["otras-indeterminaciones"],
+};
+
+/** ¿El ejercicio, de un cuaderno compartido, practica esta lección del curso que se ve? */
+export function sameLesson(lessonKey: string, stem: string | null): boolean {
+  return stem !== null && (lessonKey === stem || (LESSON_ALIASES[lessonKey]?.includes(stem) ?? false));
+}
+
 /** Agrupa por lección en el orden del tema; los que no tienen lección van al final, como repaso. */
-function groupByLesson(list: ExerciseIndexEntry[], lessons: LessonSummary[]): Group[] {
+export function groupByLesson(list: ExerciseIndexEntry[], lessons: LessonSummary[]): Group[] {
   const items = list.map((exercise, index) => ({ exercise, numero: index + 1 }));
   if (!items.some(({ exercise }) => exercise.lesson)) {
     return [{ key: "todo", number: null, title: "Ejercicios del tema", items }];
   }
   const sorted = [...lessons].sort((a, b) => a.orderIndex - b.orderIndex);
   const groups: Group[] = [];
+  const placed = new Set<number>();
   sorted.forEach((lesson, index) => {
     const number = index + 1;
-    const own = items.filter(({ exercise }) => exercise.lesson === number);
+    const stem = lesson.interactiveSlug ? lessonStem(lesson.interactiveSlug) : null;
+    // En un cuaderno compartido, el número es el del curso que lo registra primero: aquí manda el nombre.
+    const own = items.filter(({ exercise }) =>
+      exercise.lessonKey ? sameLesson(exercise.lessonKey, stem) : exercise.lesson === number,
+    );
     if (own.length > 0) {
+      own.forEach(({ numero }) => placed.add(numero));
       groups.push({ key: lesson.id, number, title: stripLessonNumber(lesson.title), lessonId: lesson.id, items: own });
     }
   });
-  const rest = items.filter(({ exercise }) => !exercise.lesson || exercise.lesson > sorted.length);
+  const rest = items.filter(({ numero }) => !placed.has(numero));
   if (rest.length > 0) {
     groups.push({ key: "repaso", number: null, title: "Repaso del tema", items: rest });
   }

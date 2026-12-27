@@ -1,5 +1,6 @@
 "use client";
 
+import { SmartLabel } from "@/components/lesson/labels";
 import { DraggablePoint, type Plot } from "./primitives";
 
 /** Colores de tinta comunes a las libretas de análisis. */
@@ -67,7 +68,11 @@ export function Line({
   );
 }
 
-/** Rótulo junto a un punto, del lado indicado (fuera de la curva). */
+/**
+ * Rótulo junto a un punto. `side` y `dy` dicen dónde lo quiere el autor; si ahí
+ * corta una recta, tapa otro texto o se sale del dibujo, se recoloca solo
+ * (`SmartLabel`). Con `fixed` se queda exactamente donde se escribió.
+ */
 export function Tag({
   plot,
   x,
@@ -76,6 +81,9 @@ export function Tag({
   color,
   side = -1,
   dy = -10,
+  fixed = false,
+  name,
+  priority,
 }: {
   plot: Plot;
   x: number;
@@ -84,18 +92,37 @@ export function Tag({
   color: string;
   side?: 1 | -1;
   dy?: number;
+  fixed?: boolean;
+  name?: string;
+  priority?: number;
 }) {
+  if (fixed || !Number.isFinite(plot.x(x)) || !Number.isFinite(plot.y(y))) {
+    return (
+      <text
+        x={plot.x(x) + side * 13}
+        y={plot.y(y) + dy}
+        textAnchor={side < 0 ? "end" : "start"}
+        fill={color}
+        fontSize={15}
+        pointerEvents="none"
+      >
+        {text}
+      </text>
+    );
+  }
   return (
-    <text
-      x={plot.x(x) + side * 13}
-      y={plot.y(y) + dy}
+    <SmartLabel
+      at={[plot.x(x), plot.y(y)]}
+      dx={side * 13}
+      dy={dy}
       textAnchor={side < 0 ? "end" : "start"}
-      fill={color}
+      color={color}
       fontSize={15}
-      pointerEvents="none"
+      name={name}
+      priority={priority}
     >
       {text}
-    </text>
+    </SmartLabel>
   );
 }
 
@@ -183,26 +210,32 @@ export function Increments({
         strokeWidth={2}
       />
       {Math.abs(plot.x(b) - plot.x(a)) > 28 && (
-        <text
-          x={(plot.x(a) + plot.x(b)) / 2}
-          y={plot.y(fa) + (fb >= fa ? 18 : -8)}
+        <SmartLabel
+          at={[(plot.x(a) + plot.x(b)) / 2, plot.y(fa)]}
+          along={[0.3, 0.7].map((t) => [plot.x(a) + (plot.x(b) - plot.x(a)) * t, plot.y(fa)] as const)}
+          dx={0}
+          dy={fb >= fa ? 18 : -8}
           textAnchor="middle"
-          fill={color}
+          color={color}
           fontSize={14}
+          leader="never"
         >
           {labels[0]}
-        </text>
+        </SmartLabel>
       )}
       {Math.abs(plot.y(fb) - plot.y(fa)) > 22 && (
-        <text
-          x={plot.x(b) + ((b >= a) === outward ? 8 : -8)}
-          y={(plot.y(fa) + plot.y(fb)) / 2 + 5}
+        <SmartLabel
+          at={[plot.x(b), (plot.y(fa) + plot.y(fb)) / 2]}
+          along={[0.3, 0.7].map((t) => [plot.x(b), plot.y(fa) + (plot.y(fb) - plot.y(fa)) * t] as const)}
+          dx={(b >= a) === outward ? 8 : -8}
+          dy={5}
           textAnchor={(b >= a) === outward ? "start" : "end"}
-          fill={color}
+          color={color}
           fontSize={14}
+          leader="never"
         >
           {labels[1]}
-        </text>
+        </SmartLabel>
       )}
     </g>
   );
@@ -224,9 +257,9 @@ export function AxisMark({
   return (
     <g pointerEvents="none">
       <line x1={plot.x(x)} x2={plot.x(x)} y1={y0 - 5} y2={y0 + 5} stroke={color} strokeWidth={2} />
-      <text x={plot.x(x)} y={y0 + 20} textAnchor="middle" fill={color} fontSize={14}>
+      <SmartLabel at={[plot.x(x), y0]} dx={0} dy={20} textAnchor="middle" color={color} fontSize={14} gap={8}>
         {text}
-      </text>
+      </SmartLabel>
     </g>
   );
 }
@@ -234,3 +267,92 @@ export function AxisMark({
 /** Pendiente de la secante entre a y b (null si coinciden). */
 export const secantSlope = (f: Fn, a: number, b: number) =>
   a === b ? null : (f(b) - f(a)) / (b - a);
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/**
+ * Recorta una curva de Bézier cuadrática `M x0,y0 Q cx,cy x1,y1` hasta el parámetro `t ∈ (0, 1]`
+ * mediante De Casteljau. El vector `(q2x - q1x, q2y - q1y)` es la tangente exacta en `t`.
+ */
+export function subQuad(
+  x0: number,
+  y0: number,
+  cx: number,
+  cy: number,
+  x1: number,
+  y1: number,
+  t: number,
+): { q1x: number; q1y: number; q2x: number; q2y: number; d: string } {
+  const u = Math.max(1e-3, Math.min(1, t));
+  const q1x = x0 + (cx - x0) * u;
+  const q1y = y0 + (cy - y0) * u;
+  const mx = cx + (x1 - cx) * u;
+  const my = cy + (y1 - cy) * u;
+  const q2x = q1x + (mx - q1x) * u;
+  const q2y = q1y + (my - q1y) * u;
+  return {
+    q1x,
+    q1y,
+    q2x,
+    q2y,
+    d: `M${round2(x0)},${round2(y0)} Q${round2(q1x)},${round2(q1y)} ${round2(q2x)},${round2(q2y)}`,
+  };
+}
+
+/**
+ * Punta de flecha simétrica con vértice en `(tipX, tipY)`, orientada exactamente
+ * según la dirección `(fromX, fromY) → (tipX, tipY)`.
+ */
+export function arrowHeadPath(
+  fromX: number,
+  fromY: number,
+  tipX: number,
+  tipY: number,
+  size = 9,
+  widthRatio = 0.48,
+): string {
+  const dx = tipX - fromX;
+  const dy = tipY - fromY;
+  const len = Math.hypot(dx, dy);
+  if (len < 1e-6) return "";
+  const ux = dx / len;
+  const uy = dy / len;
+  const bx = tipX - ux * size;
+  const by = tipY - uy * size;
+  const w = size * widthRatio;
+  const lx = bx - uy * w;
+  const ly = by + ux * w;
+  const rx = bx + uy * w;
+  const ry = by - ux * w;
+  return `M${round2(tipX)},${round2(tipY)} L${round2(lx)},${round2(ly)} L${round2(rx)},${round2(ry)} Z`;
+}
+
+/**
+ * Arco cuadrático con punta de flecha alineada con su tangente final y trazo recortado
+ * dentro de la punta para que no sobresalga por el vértice.
+ */
+export function curvedArrow(
+  x0: number,
+  y0: number,
+  cx: number,
+  cy: number,
+  x1: number,
+  y1: number,
+  opts?: { size?: number; tipBack?: number },
+): { arc: string; head: string } {
+  const span = Math.hypot(x1 - x0, y1 - y0);
+  if (span < 1e-6) return { arc: "", head: "" };
+  const size = opts?.size ?? 9;
+  const tipBack = Math.max(0, opts?.tipBack ?? 0);
+  const endLen = Math.hypot(x1 - cx, y1 - cy);
+  const speed = Math.max(endLen, span * 0.25) * 2;
+  const dtTip = Math.min(0.45, tipBack / speed);
+  const tTip = 1 - dtTip;
+  const tipSub = subQuad(x0, y0, cx, cy, x1, y1, tTip);
+  const tipTangLen = Math.hypot(tipSub.q2x - tipSub.q1x, tipSub.q2y - tipSub.q1y) || endLen || span;
+  const dtStroke = Math.min(tTip * 0.65, (size * 0.65) / (2 * tipTangLen));
+  const tStroke = Math.max(0.05, tTip - dtStroke);
+  const strokeSub = subQuad(x0, y0, cx, cy, x1, y1, tStroke);
+  const head = arrowHeadPath(tipSub.q1x, tipSub.q1y, tipSub.q2x, tipSub.q2y, size);
+  return { arc: strokeSub.d, head };
+}

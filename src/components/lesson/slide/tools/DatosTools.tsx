@@ -149,7 +149,7 @@ export function DatosExplorador({ block }: { block: ToolBlock }) {
         <text x={260} y={110} fill={MANIM.muted} fontSize={15} textAnchor="middle">datos ordenados: en amarillo, el valor central (o los dos centrales)</text>
       </Svg>
       <p className="text-base text-[color:var(--stage-ink,#fff)]">
-        {e.n} datos · suma = {e.orden.reduce((a, b) => a + b, 0)}.
+        {e.n} datos; suma = {e.orden.reduce((a, b) => a + b, 0)}.
       </p>
     </Frame>
   );

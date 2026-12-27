@@ -1,13 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { arrowHeadPath, C, curvedArrow } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Rail } from "../fq2/atomo";
-import { Arrow } from "../fq2/fuerzas";
+import { Piece } from "../fq2/atomo";
 import { AtomBall, formula } from "./ciencia";
+import { SalCristal } from "./materiales";
+import { hsub } from "../svg-sub";
 
 /** Física y Química 3.º ESO · 03 Elementos y compuestos químicos · 2. El enlace iónico. */
 
@@ -69,13 +70,22 @@ export default function L11Ionico() {
     },
   ];
 
+  const transferArrow = curvedArrow(174, 114, 240, 68, 306, 114, { size: 7.5 });
+  const mgLeft = curvedArrow(208, 86, 162, 68, 128, 88, { size: 6.5 });
+  const mgRight = curvedArrow(272, 86, 318, 68, 352, 88, { size: 6.5 });
+  const neutral = state.al > 0 && state.o > 0 && q === 0;
+  const pairs = Math.min(state.al * Q_AL, state.o * -Q_O);
+  const add = (id: "al" | "o", change: number) => setState(s => ({
+    ...s, [id]: Math.max(0, Math.min(MAX, s[id] + change)), checked: false,
+  }));
+
   return (
-    <Notebook lessonId="fq3-11" title="El enlace iónico" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-11" title="El enlace iónico" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un electrón que cambia de átomo">Ceder y ganar</PageHeading>
+              <PageHeading eyebrow="Explicar; un electrón que cambia de átomo">Ceder y ganar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -87,22 +97,47 @@ export default function L11Ionico() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="El sodio cede un electrón al cloro">
-                    <AtomBall x={140} y={160} el="Na" r={beat >= 1 ? 30 : 40} label={beat >= 1 ? "Na⁺" : "Na"} />
-                    <AtomBall x={340} y={160} el="Cl" r={beat >= 1 ? 42 : 34} label={beat >= 1 ? "Cl⁻" : "Cl"} />
-                    {beat === 0 ? (
-                      <>
-                        <circle cx={200} cy={120} r={6} fill={C.curve} />
-                        <Arrow x1={210} y1={120} x2={290} y2={130} color={C.curve} label="e⁻" />
-                      </>
-                    ) : (
-                      <>
-                        <Arrow x1={180} y1={230} x2={300} y2={230} color={C.ink} />
-                        <Arrow x1={300} y1={230} x2={180} y2={230} color={C.ink} />
-                        <text x={240} y={262} textAnchor="middle" fontSize={13} fill={C.ink}>
-                          se atraen
-                        </text>
-                      </>
-                    )}
+                    <g pointerEvents="none">
+                      {beat === 0 && (
+                        <>
+                          <circle cx={130} cy={156} r={54} fill="none" stroke={C.muted} strokeDasharray="4 4" />
+                          <circle cx={350} cy={156} r={54} fill="none" stroke={C.muted} strokeDasharray="4 4" />
+                          <circle cx={168} cy={118} r={5} fill={C.curve} stroke="#fffef7" strokeWidth={1.2} />
+                          <circle cx={312} cy={118} r={5} fill="none" stroke={C.curve} strokeDasharray="2 2" strokeWidth={1.5} />
+                          <path d={transferArrow.arc} fill="none" stroke={C.curve} strokeWidth={1.8} />
+                          <path d={transferArrow.head} fill={C.curve} />
+                          <text x={240} y={76} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.curve}>
+                            {hsub("cede 1 e⁻")}
+                          </text>
+                        </>
+                      )}
+
+                      <AtomBall x={130} y={156} el="Na" r={beat >= 1 ? 30 : 38} label={beat >= 1 ? "Na⁺" : "Na"} />
+                      <AtomBall x={350} y={156} el="Cl" r={beat >= 1 ? 42 : 34} label={beat >= 1 ? "Cl⁻" : "Cl"} />
+
+                      {beat === 0 ? (
+                        <>
+                          <rect x={92} y={248} width={296} height={32} rx={16} fill={`${C.curve}12`} stroke={C.curve} strokeOpacity={0.35} />
+                          <text x={240} y={269} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.curve}>
+                            ambos completan su última capa
+                          </text>
+                        </>
+                      ) : (
+                        <>
+                          <SalCristal x={240} y={52} w={42} />
+                          <line x1={182} y1={156} x2={290} y2={156} stroke={C.ink} strokeWidth={1.7} />
+                          <path d={arrowHeadPath(250, 156, 294, 156, 7)} fill={C.ink} />
+                          <path d={arrowHeadPath(230, 156, 178, 156, 7)} fill={C.ink} />
+                          <text x={240} y={142} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.ink}>
+                            atracción eléctrica
+                          </text>
+                          <rect x={80} y={248} width={320} height={32} rx={16} fill={`${C.tangent}18`} stroke={C.tangent} strokeOpacity={0.5} />
+                          <text x={240} y={269} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.tangent}>
+                            {hsub("Na⁺ + Cl⁻ → enlace iónico (red de NaCl)")}
+                          </text>
+                        </>
+                      )}
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -111,7 +146,7 @@ export default function L11Ionico() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · suma de cargas cero">Cómo sale la fórmula</PageHeading>
+              <PageHeading eyebrow="Explicar; suma de cargas cero">Cómo sale la fórmula</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -125,13 +160,53 @@ export default function L11Ionico() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Un ion magnesio y dos iones cloruro">
-                    <AtomBall x={240} y={140} el="Mg" r={26} label="Mg²⁺" />
-                    <AtomBall x={170} y={140} el="Cl" r={26} label="Cl⁻" />
-                    <AtomBall x={310} y={140} el="Cl" r={26} label="Cl⁻" />
-                    {beat >= 1 && (
-                      <text x={240} y={230} textAnchor="middle" fontSize={30} fill={C.tangent}>
-                        MgCl₂
+                    <g pointerEvents="none">
+                      <rect x={22} y={18} width={436} height={154} rx={11} fill="#fffef7" stroke="#264e8238" strokeWidth={1.3} />
+                      <path d={mgLeft.arc} fill="none" stroke={C.curve} strokeWidth={1.6} />
+                      <path d={mgLeft.head} fill={C.curve} />
+                      <text x={162} y={62} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.curve}>
+                        {hsub("1 e⁻")}
                       </text>
+                      <path d={mgRight.arc} fill="none" stroke={C.curve} strokeWidth={1.6} />
+                      <path d={mgRight.head} fill={C.curve} />
+                      <text x={318} y={62} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.curve}>
+                        {hsub("1 e⁻")}
+                      </text>
+
+                      <AtomBall x={112} y={108} el="Cl" r={26} label="Cl⁻" />
+                      <AtomBall x={240} y={100} el="Mg" r={28} label="Mg²⁺" />
+                      <AtomBall x={368} y={108} el="Cl" r={26} label="Cl⁻" />
+
+                      <text x={112} y={154} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.tangent}>
+                        −1
+                      </text>
+                      <text x={240} y={154} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.point}>
+                        +2
+                      </text>
+                      <text x={368} y={154} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.tangent}>
+                        −1
+                      </text>
+                    </g>
+
+                    {beat >= 1 && (
+                      <g pointerEvents="none">
+                        <rect x={22} y={188} width={436} height={112} rx={11} fill={`${C.tangent}10`} stroke={C.tangent} strokeOpacity={0.45} strokeWidth={1.3} />
+                        <rect x={90} y={206} width={150} height={24} rx={5} fill={`${C.point}30`} stroke={C.point} strokeWidth={1.3} />
+                        <text x={165} y={222} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.point}>
+                          +2
+                        </text>
+                        <rect x={240} y={206} width={75} height={24} rx={5} fill={`${C.tangent}30`} stroke={C.tangent} strokeWidth={1.3} />
+                        <text x={277.5} y={222} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.tangent}>
+                          −1
+                        </text>
+                        <rect x={315} y={206} width={75} height={24} rx={5} fill={`${C.tangent}30`} stroke={C.tangent} strokeWidth={1.3} />
+                        <text x={352.5} y={222} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.tangent}>
+                          −1
+                        </text>
+                        <text x={240} y={272} textAnchor="middle" fontSize={20} fontWeight={700} fill={C.tangent}>
+                          {hsub("(+2) + 2 · (−1) = 0  →  MgCl₂")}
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -140,39 +215,65 @@ export default function L11Ionico() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Neutraliza el óxido de aluminio</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Neutraliza el óxido de aluminio</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El aluminio forma iones Al³⁺ y el oxígeno, iones O²⁻. Junta los iones justos para la unidad fórmula del óxido de aluminio.</p>
-                <p className="nb-caption">Arrastra los puntos de los dos carriles. La barra de abajo suma las cargas.</p>
+                <p className="nb-caption">Añade iones de la bandeja. Cada signo + debe quedar frente a un −. Pulsa una pieza colocada para retirarla y busca el menor conjunto neutro.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: iones aluminio y óxido hasta carga total cero">
-                  {Array.from({ length: state.al }, (_, i) => (
-                    <AtomBall key={`a${i}`} x={60 + i * 44} y={45} el="Al" r={18} label="Al³⁺" />
-                  ))}
-                  {Array.from({ length: state.o }, (_, i) => (
-                    <AtomBall key={`o${i}`} x={60 + i * 44} y={95} el="O" r={18} label="O²⁻" />
-                  ))}
-                  <line x1={240} x2={240} y1={140} y2={200} stroke={C.ink} />
-                  <rect x={240} y={150} width={state.al * 3 * 10} height={16} fill={`${C.point}55`} stroke={C.point} />
-                  <rect x={240 - state.o * 2 * 10} y={174} width={state.o * 2 * 10} height={16} fill={`${C.derivative}55`} stroke={C.derivative} />
-                  <text x={240} y={222} textAnchor="middle" fontSize={15} fill={q === 0 ? C.tangent : C.ink}>
-                    {`carga total: ${signed(q)}`}
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: iones aluminio y óxido hasta carga total cero">
+                  <rect x={14} y={12} width={452} height={57} rx={12} fill={solved ? "#e1f6ec" : "#eef5fa"} stroke="#bcd1dd" />
+                  <text x={105} y={49} textAnchor="middle" fontSize={26} fontWeight={700} fill={solved ? C.tangent : C.ink}>
+                    {hsub(formula([["Al", state.al], ["O", state.o]]) || "—")}
                   </text>
-                  {state.al > 0 && state.o > 0 && q === 0 && (
-                    <text x={400} y={80} textAnchor="middle" fontSize={26} fill={solved ? C.tangent : C.ink}>
-                      {formula([["Al", state.al], ["O", state.o]])}
-                    </text>
-                  )}
-                  <Rail x0={130} y={272} width={240} value={state.al} max={MAX} label="Al³⁺" color={C.point} onChange={(al) => setState((s) => (s.al === al ? s : { ...s, al, checked: false }))} />
-                  <Rail x0={130} y={299} width={240} value={state.o} max={MAX} label="O²⁻" color={C.derivative} onChange={(o) => setState((s) => (s.o === o ? s : { ...s, o, checked: false }))} />
+                  <text x={332} y={45} textAnchor="middle" fontSize={15} fontWeight={700} fill={neutral ? C.tangent : C.ink}>
+                    {neutral ? "Carga total 0 · neutro" : `Carga total  ${signed(q)}`}
+                  </text>
+                  {Array.from({ length: pairs }, (_, i) => (
+                    <path key={i} d={`M${36 + i*24} 134 v26`} stroke={C.tangent} strokeWidth={3} strokeLinecap="round" />
+                  ))}
+                  {(["al", "o"] as const).map((id, row) => {
+                    const positive = id === "al";
+                    const units = positive ? Q_AL : -Q_O;
+                    const color = positive ? C.point : C.derivative;
+                    const symbol = positive ? "Al³⁺" : "O²⁻";
+                    const name = positive ? "aluminio" : "óxido";
+                    return (
+                      <g key={id}>
+                        {Array.from({length: MAX}, (_, i) => {
+                          const width = units*24;
+                          const x = 24 + i*width;
+                          const y = positive ? 83 : 153;
+                          if (i >= state[id]) return <rect key={i} x={x+2} y={y} width={width-4} height={58}
+                            fill="none" stroke="#bfd0dc" strokeDasharray="4 4" rx={8} />;
+                          return (
+                            <Piece key={i} label={`Retirar ion de ${name} ${i+1}`} act={() => add(id,-1)}>
+                              <rect x={x+2} y={y} width={width-4} height={58} rx={8} fill={positive ? "#f2ebff" : "#fff0e4"} stroke={color} strokeWidth={1.6} />
+                              <text x={x+width/2} y={y+(positive ? 22 : 48)} textAnchor="middle" fontSize={15} fontWeight={700} fill={color}>{hsub(symbol)}</text>
+                              {Array.from({length: units}, (_, j) => (
+                                <g key={j} transform={`translate(${x+12+j*24} ${y+(positive ? 43 : 15)})`}>
+                                  <circle r={9} fill={color} />
+                                  <path d={positive ? "M-5 0 H5 M0 -5 V5" : "M-5 0 H5"} stroke="white" strokeWidth={2} />
+                                </g>
+                              ))}
+                            </Piece>
+                          );
+                        })}
+                        <Piece label={`Añadir ion de ${name}`} disabled={state[id] === MAX} act={() => add(id,1)}>
+                          <g transform={`translate(${24+row*224} 243)`} opacity={state[id] === MAX ? 0.45 : 1}>
+                            <rect width={208} height={62} rx={12} stroke={color} fill="white" />
+                            <AtomBall x={36} y={31} r={22} el={positive ? "Al" : "O"} label={symbol} />
+                            <text x={127} y={37} textAnchor="middle" fontWeight={700} fontSize={15} fill={color}>Añadir {name}</text>
+                          </g>
+                        </Piece>
+                      </g>
+                    );
+                  })}
                 </svg>
               </div>
             </div>

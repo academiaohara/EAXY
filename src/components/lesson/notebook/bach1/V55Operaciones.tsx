@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -65,7 +65,7 @@ export default function V55Operaciones() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · geometría", "Explicar · coordenadas", "Explicar · bases"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
+              <PageHeading eyebrow={["Explicar; geometría", "Explicar; coordenadas", "Explicar; bases"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">u = (1, 2), v = (3, −1)</p>
@@ -135,7 +135,7 @@ export default function V55Operaciones() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Llegar a w = (4, 1)</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Llegar a w = (4, 1)</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -145,9 +145,7 @@ export default function V55Operaciones() {
                   {es(state.a)}·u + {es(state.b)}·v
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

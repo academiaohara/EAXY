@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -177,7 +177,7 @@ export default function E25ProporcionalidadInversa() {
               ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · producto constante">Más albañiles, menos días</PageHeading>
+              <PageHeading eyebrow="Explicar; producto constante">Más albañiles, menos días</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -239,7 +239,7 @@ export default function E25ProporcionalidadInversa() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · al revés que en la directa">Reducción a la unidad: al revés</PageHeading>
+              <PageHeading eyebrow="Explicar; al revés que en la directa">Reducción a la unidad: al revés</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Dos albañiles tardan 30 días en hacer un muro. ¿Cuánto tardan cuatro?</p>
@@ -296,7 +296,7 @@ export default function E25ProporcionalidadInversa() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · productos iguales">Regla de tres inversa</PageHeading>
+              <PageHeading eyebrow="Explicar; productos iguales">Regla de tres inversa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -348,7 +348,7 @@ export default function E25ProporcionalidadInversa() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Un trayecto de 120 km</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Un trayecto de 120 km</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -356,9 +356,7 @@ export default function E25ProporcionalidadInversa() {
                 </p>
                 <Note tone="blue">El área de cada rectángulo es velocidad · tiempo: la distancia recorrida.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

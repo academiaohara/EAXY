@@ -21,7 +21,7 @@ const LESSONS = [
   ["fq3-39", L39],
 ] as const;
 
-describe("Física y Química 3.º ESO · 08 Energía y calor", () => {
+describe("Física y Química 3.º ESO; 08 Energía y calor", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     const slugs = ["trabajo-potencia", "conservacion-energia-mecanica", "calor-temperatura-especifico", "cambios-estado-calor-latente", "aislamiento-rendimiento"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq3`)).toBe(`fq3-${35 + i}`));
@@ -47,8 +47,8 @@ describe("Física y Química 3.º ESO · 08 Energía y calor", () => {
 
   it("los retos del tema", () => {
     expect(checkWork(60).ok).toBe(true);
-    expect(checkWork(30).message).toMatch(/≈ 866 J.*Inclina más/);
-    expect(checkWork(90).message).toMatch(/= 0 J.*Baja/);
+    expect(checkWork(30).message).toMatch(/≈\s866\sJ.*Inclina\smás/);
+    expect(checkWork(90).message).toMatch(/=\s0\sJ.*Baja/);
     expect(checkHill(16).ok).toBe(true);
     expect(checkHill(6).message).toMatch(/30 kJ.*quedarían 50 kJ.*sigue subiendo/);
     expect(checkHill(18).message).toMatch(/necesitaría 90 kJ/);
@@ -58,8 +58,41 @@ describe("Física y Química 3.º ESO · 08 Energía y calor", () => {
     expect(checkMelt(8).message).toMatch(/267,2 kJ.*queda hielo/);
     expect(checkMelt(2).message).toMatch(/66,8 kJ.*sobran 100,2 kJ/);
     expect(checkInsulation(16).ok).toBe(true);
-    expect(checkInsulation(4).message).toMatch(/16 \/ 0,04 = 400 W.*más espesor/);
-    expect(checkInsulation(20).message).toMatch(/= 80 W.*Sobra/);
+    expect(checkInsulation(4).message).toMatch(/16\s\/\s0,04\s=\s400\sW.*más\sespesor/);
+    expect(checkInsulation(20).message).toMatch(/=\s80\sW.*Sobra/);
+  });
+
+  it.each([
+    ["fq3-35", L35, /^Inclinación de la cuerda/, ["Up","Up"]],
+  ] as const)("resuelve y modifica el dibujo de %s con teclado", (id, Lesson, name, keys) => {
+    openAt(id, 2);
+    render(<Lesson />);
+    const point = screen.getByRole("button", { name });
+    keys.forEach(direction => fireEvent.keyDown(point, {key:"Arrow"+direction}));
+    const check = screen.getByRole("button", {name:"Comprobar construcción"});
+    fireEvent.click(check);
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+    fireEvent.keyDown(point, {key:"Arrow"+keys[0]});
+    expect(screen.queryByRole("status")).toBeNull();
+    fireEvent.click(check);
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "false");
+  });
+
+  it.each([
+    ["fq3-37", L37, ["Calentar","Pausar", ...Array(4).fill("Pulso 10 s")], "Reiniciar"],
+    ["fq3-38", L38, ["Añadir cubito 3","Añadir cubito 4","Añadir cubito 5"], "Retirar cubito 3"],
+    ["fq3-39", L39, ["Instalar panel de 8 cm","Instalar panel de 4 cm"], "Retirar capa 2 de 8 cm"],
+  ] as const)("resuelve y cambia el ensayo %s", (id, Lesson, solve, undo) => {
+    openAt(id, 2);
+    render(<Lesson />);
+    const press = (name:string) => fireEvent.click(screen.getByRole("button", {name}));
+    solve.forEach(press);
+    press("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+    press(undo);
+    expect(screen.queryByRole("status")).toBeNull();
+    press("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "false");
   });
 
   it("cada hoja se dibuja en todos sus pasos y su título coincide con la pestaña", () => {
@@ -100,5 +133,38 @@ describe("Física y Química 3.º ESO · 08 Energía y calor", () => {
     expect(wagon()).toHaveAccessibleName("Vagoneta a 16 m de altura");
     fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
     expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("ningún reto incluye entradas de texto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox").length).toBe(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("ninguna hoja dibuja trazos con NaN o Infinity", () => {
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (let k = 0; k < 6; k += 1) {
+          for (const el of container.querySelectorAll("path, line, polygon, polyline")) {
+            for (const attr of ["d", "x1", "y1", "x2", "y2", "points"]) {
+              const val = el.getAttribute(attr);
+              if (val) {
+                expect(val).not.toMatch(/NaN|Infinity/);
+              }
+            }
+          }
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
+    }
   });
 });

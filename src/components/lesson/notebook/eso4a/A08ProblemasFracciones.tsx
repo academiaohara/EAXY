@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { nat, natTex } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 const BROCHA_SRC = "/lesson/notebook/enteros-racionales-2-4esoa/brocha-pintura.png";
 const PELOTA_SRC = "/lesson/notebook/enteros-racionales-2-4esoa/pelota-rebote.png";
 
@@ -170,7 +171,7 @@ export default function A08ProblemasFracciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · del total frente al resto">¿De qué cantidad es cada fracción?</PageHeading>
+              <PageHeading eyebrow="Explicar; del total frente al resto">¿De qué cantidad es cada fracción?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -241,7 +242,7 @@ export default function A08ProblemasFracciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cadenas largas">Del último resto al total</PageHeading>
+              <PageHeading eyebrow="Explicar; cadenas largas">Del último resto al total</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Jardinero: día 1 hace <strong>1/3</strong>; día 2 hace <strong>3/4 del resto</strong> (3/4 · 2/3 = <strong>1/2</strong>); día 3 acaba con <strong>1/6</strong>.</p>
@@ -313,7 +314,7 @@ export default function A08ProblemasFracciones() {
           const maxH = 190;
           return (
             <>
-              <PageHeading eyebrow="Explicar · potencias en cadena">Fracciones repetidas: potencias</PageHeading>
+              <PageHeading eyebrow="Explicar; potencias en cadena">Fracciones repetidas: potencias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -358,7 +359,7 @@ export default function A08ProblemasFracciones() {
                     })}
                     {beat >= 2 && (
                       <text x={240} y={304} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                        Tras 4 botes: (3/5)⁴ = 81/625 de la altura inicial
+                        {hsub("Tras 4 botes: (3/5)⁴ = 81/625 de la altura inicial")}
                       </text>
                     )}
                   </svg>
@@ -377,7 +378,7 @@ export default function A08ProblemasFracciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">El poste pintado</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">El poste pintado</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -389,12 +390,10 @@ export default function A08ProblemasFracciones() {
                   2. Arrastra <strong>L</strong> hasta la longitud total del poste.
                 </p>
                 <Note tone="blue">
-                  Blanco: {state.b}/8 · Azul: {state.a - state.b}/8 · Rojo: {8 - state.a}/8 · Poste L = {es(state.total)} m.
+                  Blanco: {state.b}/8; Azul: {state.a - state.b}/8; Rojo: {8 - state.a}/8; Poste L = {es(state.total)} m.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

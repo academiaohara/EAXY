@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -114,7 +114,7 @@ export default function N12Enteros() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · por debajo del cero">Cuando los naturales no bastan</PageHeading>
+              <PageHeading eyebrow="Explicar; por debajo del cero">Cuando los naturales no bastan</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">El termómetro marca 8. ¿Ocho grados de calor o de frío?</p>
@@ -163,7 +163,7 @@ export default function N12Enteros() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · distancia al cero">Valor absoluto</PageHeading>
+              <PageHeading eyebrow="Explicar; distancia al cero">Valor absoluto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un buceador a 7 m bajo el mar y un globo a 7 m sobre él: en lados opuestos, igual de lejos.</p>
@@ -207,7 +207,7 @@ export default function N12Enteros() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ordenar">Comparar enteros</PageHeading>
+              <PageHeading eyebrow="Explicar; ordenar">Comparar enteros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">De dos enteros, el mayor es el que queda más a la derecha.</p>
@@ -246,14 +246,12 @@ export default function N12Enteros() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Dos opuestos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Dos opuestos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra A y B para que sean opuestos y estén a 10 unidades uno del otro.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

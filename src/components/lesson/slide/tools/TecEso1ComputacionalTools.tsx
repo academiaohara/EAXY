@@ -472,7 +472,7 @@ export function FlujoSencilloExplorador({ block }: { block: ToolBlock }) {
           </Stat>
         ) : null}
         <Stat color={MANIM.green} label="Salida">
-          {s.log.length ? s.log.join(" · ") : "—"}
+          {s.log.length ? s.log.join("; ") : "—"}
         </Stat>
       </Readout>
       <Note>{cur.t === "dec" ? "Un rombo hace una pregunta con respuesta Sí o No y el camino se bifurca." : cur.t === "fin" ? "El algoritmo ha terminado." : "Cada símbolo tiene su forma: óvalo (inicio/fin), rectángulo (acción), paralelogramo (entrada/salida) y rombo (decisión)."}</Note>

@@ -13,7 +13,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("3.º ESO · 09 Problemas métricos en el plano (lecciones 1-4)", () => {
+describe("3.º ESO; 09 Problemas métricos en el plano (lecciones 1-4)", () => {
   it("las cuatro primeras lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("teorema-pitagoras-3eso")).toBe("n3e-48");
     expect(notebookTopicForLesson("aplicaciones-pitagoras-3eso")).toBe("n3e-49");

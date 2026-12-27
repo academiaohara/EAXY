@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -146,7 +146,7 @@ export default function N47MedidaAngulos() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el sistema sexagesimal">Grados, minutos y segundos</PageHeading>
+              <PageHeading eyebrow="Explicar; el sistema sexagesimal">Grados, minutos y segundos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -176,7 +176,7 @@ export default function N47MedidaAngulos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el instrumento">Medir con el transportador</PageHeading>
+              <PageHeading eyebrow="Explicar; el instrumento">Medir con el transportador</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -200,7 +200,7 @@ export default function N47MedidaAngulos() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · canjes de 60">Sumar ángulos</PageHeading>
+              <PageHeading eyebrow="Explicar; canjes de 60">Sumar ángulos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -240,7 +240,7 @@ export default function N47MedidaAngulos() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · pedir prestado">Restar ángulos</PageHeading>
+              <PageHeading eyebrow="Explicar; pedir prestado">Restar ángulos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -264,7 +264,7 @@ export default function N47MedidaAngulos() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Escribe bien el ángulo</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Escribe bien el ángulo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">20° 45′ + 30° 50′ + 10° 40′ = 60° 135′. Haz canjes hasta que el ángulo quede bien escrito.</p>
@@ -277,9 +277,7 @@ export default function N47MedidaAngulos() {
                   </button>
                 </div>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

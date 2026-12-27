@@ -368,10 +368,10 @@ export function MotorTiemposExplorador({ block }: { block: ToolBlock }) {
     >
       <Readout>
         <Stat color={color} label="Tiempo">
-          {tiempo}.º · {nombres[tiempo - 1]}
+          {tiempo}.º; {nombres[tiempo - 1]}
         </Stat>
         <Stat color={MANIM.green} label="Válvulas">
-          admisión {admisionAbierta ? "abierta" : "cerrada"} · escape {escapeAbierto ? "abierto" : "cerrado"}
+          admisión {admisionAbierta ? "abierta" : "cerrada"}; escape {escapeAbierto ? "abierto" : "cerrado"}
         </Stat>
         <Stat color={MANIM.red} label="Trabajo">
           {tiempo === 3 ? "sí: el gas empuja el pistón" : "no (lo aporta el volante de inercia)"}

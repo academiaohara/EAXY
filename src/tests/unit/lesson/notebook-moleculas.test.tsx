@@ -29,7 +29,7 @@ function co2(orders: [number, number]) {
   return m;
 }
 
-describe("Constructor de moléculas · lógica", () => {
+describe("Constructor de moléculas; lógica", () => {
   it("pone átomos con nombres propios en sitios libres y distintos", () => {
     const m = addAtom(addAtom(addAtom(EMPTY_MOLECULE, "O"), "H"), "H");
     expect(m.atoms.map((a) => a.id)).toEqual(["O1", "H1", "H2"]);
@@ -100,7 +100,7 @@ function Harness({ onState }: { onState?: (m: Molecule) => void }) {
   );
 }
 
-describe("Constructor de moléculas · se maneja pulsando", () => {
+describe("Constructor de moléculas; se maneja pulsando", () => {
   it("construye O=C=O con la bandeja y pulsando átomos y varillas", () => {
     let last: Molecule = EMPTY_MOLECULE;
     render(<Harness onState={(m) => (last = m)} />);

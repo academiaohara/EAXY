@@ -54,7 +54,7 @@ export function G67DistPlano() {
       check={(s) => checkDistPuntoPlano(s.d)}
       theory={[
         {
-          eyebrow: "Explicar · dos puntos",
+          eyebrow: "Explicar; dos puntos",
           title: "Distancia entre dos puntos",
           say: "La distancia entre dos puntos es el módulo del vector que los une.",
           doubt: ["¿A(1, 1, 3) y B(1, 1, 2)?", "AB = (0, 0, −1): distancia 1."],
@@ -68,7 +68,7 @@ export function G67DistPlano() {
           ),
         },
         {
-          eyebrow: "Explicar · punto y plano",
+          eyebrow: "Explicar; punto y plano",
           title: "La fórmula",
           say: "La distancia de un punto a un plano se obtiene sustituyendo el punto en la ecuación, en valor absoluto, y dividiendo por el módulo de la normal.",
           doubt: ["¿Por qué funciona?", "Es la longitud de PF, con F la proyección de P sobre el plano."],
@@ -86,7 +86,7 @@ export function G67DistPlano() {
           },
         },
         {
-          eyebrow: "Explicar · origen",
+          eyebrow: "Explicar; origen",
           title: "Distancia del origen",
           say: "Para el origen, la fórmula se queda en |D| dividido por el módulo de la normal.",
           doubt: ["¿x + 2y + 2z − 6 = 0?", "|−6| / 3 = 2."],
@@ -140,7 +140,7 @@ export function G68DistRecta() {
       check={(s) => checkDistPuntoRecta(s.t)}
       theory={[
         {
-          eyebrow: "Explicar · producto vectorial",
+          eyebrow: "Explicar; producto vectorial",
           title: "Área entre base",
           say: "Si r pasa por A con director v, la distancia de P a r es el área del paralelogramo de AP y v dividida entre la base |v|.",
           doubt: ["¿Por qué?", "Área = base · altura, y la altura es la distancia."],
@@ -156,7 +156,7 @@ export function G68DistRecta() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un cálculo",
           say: "P(2, 1, 3) y r: t(0, 1, 1). AP = (2, 1, 3), v = (0, 1, 1).",
           doubt: ["¿AP × v?", "(1 · 1 − 3 · 1, 3 · 0 − 2 · 1, 2 · 1 − 1 · 0) = (−2, −2, 2)."],
@@ -169,7 +169,7 @@ export function G68DistRecta() {
           ),
         },
         {
-          eyebrow: "Explicar · otra forma",
+          eyebrow: "Explicar; otra forma",
           title: "Proyectando",
           say: "También se puede proyectar P sobre r (punto F) y medir |PF|: F es el punto de la recta más cercano a P.",
           doubt: ["¿Cómo se halla F?", "Con PF · v = 0."],
@@ -226,7 +226,7 @@ export function G69DistPlanos() {
       check={(s) => checkDistPlanos(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · se reduce a un punto",
+          eyebrow: "Explicar; se reduce a un punto",
           title: "Tomar un punto",
           say: "Si dos planos son paralelos, su distancia es la de un punto cualquiera de uno al otro. Si se cortan, la distancia es 0.",
           doubt: ["¿Y recta y plano paralelos?", "Igual: un punto de la recta y su distancia al plano."],
@@ -239,7 +239,7 @@ export function G69DistPlanos() {
           ),
         },
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "Con la misma normal",
           say: "Con la misma normal, Ax + By + Cz + D₁ = 0 y Ax + By + Cz + D₂ = 0 distan |D₁ − D₂| entre el módulo de la normal.",
           doubt: ["¿x + 2y + 2z − 6 = 0 y x + 2y + 2z + 3 = 0?", "|−6 − 3| / 3 = 3."],
@@ -253,7 +253,7 @@ export function G69DistPlanos() {
           ),
         },
         {
-          eyebrow: "Explicar · recta y plano",
+          eyebrow: "Explicar; recta y plano",
           title: "Recta paralela a un plano",
           say: "r: t(1, −1, 0) es paralela a x + y + z − 3 = 0, porque n · v = 0. Su distancia es la del origen al plano.",
           doubt: ["¿Cuánto?", "|−3| / √3 = √3 ≈ 1,73."],
@@ -305,7 +305,7 @@ export function G70DistRectas() {
       check={(s) => checkDistRectas(s.t, s.l)}
       theory={[
         {
-          eyebrow: "Explicar · se cruzan",
+          eyebrow: "Explicar; se cruzan",
           title: "Volumen entre área",
           say: "Si r y s se cruzan, la distancia es la altura del paralelepípedo de u, v y PQ: el volumen entre el área de la base.",
           doubt: ["¿Y si son paralelas?", "Un punto de una y su distancia a la otra. Si se cortan, 0."],
@@ -318,7 +318,7 @@ export function G70DistRectas() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un cálculo",
           say: "r: t(1, 0, 0) y s: (0, 0, 5) + λ(0, 1, 0). u × v = (0, 0, 1) y PQ = (0, 0, 5).",
           doubt: ["¿Producto mixto?", "(0, 0, 1) · (0, 0, 5) = 5."],
@@ -332,7 +332,7 @@ export function G70DistRectas() {
           ),
         },
         {
-          eyebrow: "Explicar · perpendicular común",
+          eyebrow: "Explicar; perpendicular común",
           title: "El segmento más corto",
           say: "La distancia se alcanza en la perpendicular común: el único segmento PQ, con P en r y Q en s, perpendicular a las dos rectas.",
           doubt: ["¿Cómo se halla?", "PQ · u = 0 y PQ · v = 0: dos ecuaciones en t y λ."],
@@ -391,7 +391,7 @@ export function G71Problemas1() {
       check={(s) => checkPuntoDistancia(s.a)}
       theory={[
         {
-          eyebrow: "Explicar · plantear",
+          eyebrow: "Explicar; plantear",
           title: "La fórmula con una incógnita",
           say: "Muchos problemas piden un punto o un plano con una condición de distancia: se escribe la fórmula con la incógnita y se resuelve.",
           doubt: ["¿Por qué suele haber dos soluciones?", "Por el valor absoluto: un lado y el otro del plano."],
@@ -406,7 +406,7 @@ export function G71Problemas1() {
           ),
         },
         {
-          eyebrow: "Explicar · planos",
+          eyebrow: "Explicar; planos",
           title: "Planos a una distancia",
           say: "Los planos x + 2y + 2z + D = 0 que distan 4 del origen cumplen |D| / 3 = 4: D = 12 o D = −12.",
           doubt: ["¿Cuántos son?", "Dos, uno a cada lado del origen."],
@@ -419,7 +419,7 @@ export function G71Problemas1() {
           ),
         },
         {
-          eyebrow: "Explicar · parámetro",
+          eyebrow: "Explicar; parámetro",
           title: "Un parámetro en el plano",
           say: "Si el parámetro está en la normal, la ecuación ya no es lineal: hay que elevar al cuadrado.",
           doubt: ["¿mx + 3y + 4z = 0 a distancia √2 de (2, 0, 0)?", "|2m| / √(m² + 25) = √2: 4m² = 2m² + 50, m = 5."],
@@ -476,7 +476,7 @@ export function G72Problemas2() {
       check={(s) => checkTetraedro(s.d)}
       theory={[
         {
-          eyebrow: "Explicar · área",
+          eyebrow: "Explicar; área",
           title: "Área de un triángulo",
           say: "El área de un triángulo ABC es la mitad del módulo de AB × AC.",
           doubt: ["¿Por qué la mitad?", "|AB × AC| es el área del paralelogramo; el triángulo es la mitad."],
@@ -491,7 +491,7 @@ export function G72Problemas2() {
           ),
         },
         {
-          eyebrow: "Explicar · volumen",
+          eyebrow: "Explicar; volumen",
           title: "Volumen de un tetraedro",
           say: "El volumen del tetraedro ABCD es un sexto del valor absoluto del producto mixto de AB, AC y AD.",
           doubt: ["¿Por qué un sexto?", "El paralelepípedo se divide en seis tetraedros iguales."],
@@ -499,7 +499,7 @@ export function G72Problemas2() {
           draw: () => <Tetra d={5} />,
         },
         {
-          eyebrow: "Explicar · altura",
+          eyebrow: "Explicar; altura",
           title: "La altura desde D",
           say: "La altura desde D es la distancia de D al plano ABC, o 3V entre el área de la base: los dos caminos dan lo mismo.",
           doubt: ["¿El plano ABC?", "Normal (1, 1, 1) por A: x + y + z − 2 = 0."],

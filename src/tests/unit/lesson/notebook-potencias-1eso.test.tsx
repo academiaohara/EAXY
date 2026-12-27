@@ -8,7 +8,7 @@ import { notebookKey } from "@/components/lesson/notebook/state";
 beforeEach(() => localStorage.clear());
 afterEach(cleanup);
 
-describe("1.º ESO · Potencias y raíces", () => {
+describe("1.º ESO; Potencias y raíces", () => {
   it("las dos lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("potencias-base-exponente")).toBe("n1e-05");
     expect(notebookTopicForLesson("raiz-cuadrada-naturales")).toBe("n1e-06");

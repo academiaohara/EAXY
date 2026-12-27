@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -109,7 +109,7 @@ export default function R02RectaReal() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la recta real">Un punto para cada número real</PageHeading>
+              <PageHeading eyebrow="Explicar; la recta real">Un punto para cada número real</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En la recta caben todos los reales.</p>
@@ -138,7 +138,7 @@ export default function R02RectaReal() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · regla y compás">Situar una raíz con Pitágoras</PageHeading>
+              <PageHeading eyebrow="Explicar; regla y compás">Situar una raíz con Pitágoras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Situar √5 en la recta.</p>
@@ -164,7 +164,7 @@ export default function R02RectaReal() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · densidad">Los reales son densos</PageHeading>
+              <PageHeading eyebrow="Explicar; densidad">Los reales son densos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Entre 1,4 y 1,5:</p>
@@ -206,16 +206,14 @@ export default function R02RectaReal() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Situar √13</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Situar √13</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra el <strong>vértice</strong> del triángulo (sus catetos miden unidades enteras) hasta que la hipotenusa sea <strong>√13</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

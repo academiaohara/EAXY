@@ -44,7 +44,7 @@ export default async function UniversityExercisePage({ params }: Props) {
       value={{
         backHref: `${universityHref(subject.slug)}?tema=${topic.slug}&modo=practica`,
         backLabel: subject.title,
-        kicker: `${subject.title} · Tema ${topic.number}. ${topic.title}`,
+        kicker: `${subject.title}; Tema ${topic.number}. ${topic.title}`,
       }}
     >
       <FocusedExercise only={n - 1}>

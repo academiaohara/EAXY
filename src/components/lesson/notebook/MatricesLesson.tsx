@@ -26,6 +26,7 @@ import {
 } from "./algebra";
 import { decimalNumber } from "./format";
 
+import { hsub } from "./svg-sub";
 const BLUE = "#326baa";
 const PURPLE = "#8852a1";
 const GREEN = "#29816c";
@@ -337,7 +338,7 @@ function Transformation({
         fill="#627382"
         fontSize="18"
       >
-        e₁
+        {hsub("e₁")}
       </text>
       <text
         x={x(0) - 8}
@@ -346,7 +347,7 @@ function Transformation({
         fill="#627382"
         fontSize="18"
       >
-        e₂
+        {hsub("e₂")}
       </text>
       <DraggablePoint
         x={x(first[0]!)}
@@ -493,7 +494,7 @@ export function MatricesLesson() {
     <Notebook
       lessonId="matrices"
       title="Matrices: de la tabla al plano"
-      level="Álgebra · Bachillerato"
+      level="Álgebra; Bachillerato"
       pages={[
         "Multiplicar fila por columna",
         "Leer un producto paso a paso",
@@ -507,7 +508,7 @@ export function MatricesLesson() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="01 · Explora">
+              <PageHeading eyebrow="01; Explora">
                 Una entrada reúne una fila y una columna
               </PageHeading>
               <p className="nb-lead">
@@ -598,7 +599,7 @@ export function MatricesLesson() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="02 · Ejemplo desarrollado">
+              <PageHeading eyebrow="02; Ejemplo desarrollado">
                 El orden forma parte de la operación
               </PageHeading>
               <div className="nb-columns">
@@ -661,7 +662,7 @@ export function MatricesLesson() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="03 · Opera y razona">
+              <PageHeading eyebrow="03; Opera y razona">
                 Gauss conserva las soluciones
               </PageHeading>
               <div className="nb-columns">
@@ -818,7 +819,7 @@ export function MatricesLesson() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="04 · Del álgebra a la geometría">
+              <PageHeading eyebrow="04; Del álgebra a la geometría">
                 Las columnas dicen adónde va la base
               </PageHeading>
               <div className="nb-columns">
@@ -882,7 +883,7 @@ export function MatricesLesson() {
           );
         return (
           <>
-            <PageHeading eyebrow="05 · Construye y comprueba">
+            <PageHeading eyebrow="05; Construye y comprueba">
               Duplica el área e invierte la orientación
             </PageHeading>
             <div className="nb-columns">

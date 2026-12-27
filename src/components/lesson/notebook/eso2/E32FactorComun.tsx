@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { useTween } from "../tween";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const LOTE_SRC = "/lesson/notebook/algebra-2eso/lote-cajas.png";
 
 function LoteFallback({ x, y }: { x: number; y: number }) {
@@ -58,7 +59,7 @@ function AreaTiles({ beat }: { beat: number }) {
         {beat === 0 && (
           <>
             <text x={30 + (4 * (AX + 8) - 8) / 2} y={56 + AX + 26} textAnchor="middle" fontSize={17} fontWeight={600} fill={C.point}>
-              4x²
+              {hsub("4x²")}
             </text>
             <text x={30 + 4 * (AX + 8) + 16 + (6 * (AU + 6) - 6) / 2} y={56 + AX + 26} textAnchor="middle" fontSize={17} fontWeight={600} fill={C.curve}>
               6x
@@ -228,7 +229,7 @@ export default function E32FactorComun() {
           const gap = beat >= 1 ? 0 : 28;
           return (
             <>
-              <PageHeading eyebrow="Explicar · rectángulos que encajan">La distributiva al revés</PageHeading>
+              <PageHeading eyebrow="Explicar; rectángulos que encajan">La distributiva al revés</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -284,7 +285,7 @@ export default function E32FactorComun() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · m.c.d. y menor exponente">Extraer el mayor factor común</PageHeading>
+              <PageHeading eyebrow="Explicar; m.c.d. y menor exponente">Extraer el mayor factor común</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -313,7 +314,7 @@ export default function E32FactorComun() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · simplificar operaciones numéricas">Cálculo rápido con factor común</PageHeading>
+              <PageHeading eyebrow="Explicar; simplificar operaciones numéricas">Cálculo rápido con factor común</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -368,7 +369,7 @@ export default function E32FactorComun() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Factoriza 12x² + 18x</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Factoriza 12x² + 18x</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -377,9 +378,7 @@ export default function E32FactorComun() {
                 <p>Encima de cada rectángulo se lee su base: lo que queda dentro del paréntesis.</p>
                 <p>Busca el <strong>mayor</strong> factor común posible.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -422,7 +421,7 @@ export default function E32FactorComun() {
                     pointerEvents="none"
                   />
                   <text x={194} y={topY - 10} textAnchor="middle" fontSize={rem1 ? 15 : 12} fontWeight={600} fill={rem1 ? col : C.muted} pointerEvents="none">
-                    {rem1 ?? notExact("12x²")}
+                    {hsub(rem1 ?? notExact("12x²"))}
                   </text>
                   <text x={352} y={topY - 10} textAnchor="middle" fontSize={rem2 ? 15 : 12} fontWeight={600} fill={rem2 ? col : C.muted} pointerEvents="none">
                     {rem2 ?? notExact("18x")}
@@ -430,7 +429,7 @@ export default function E32FactorComun() {
                   {hPx >= 26 && (
                     <g pointerEvents="none">
                       <text x={194} y={topY + hPx / 2 + 5} textAnchor="middle" fontSize={15} fill={C.ink}>
-                        12x²
+                        {hsub("12x²")}
                       </text>
                       <text x={352} y={topY + hPx / 2 + 5} textAnchor="middle" fontSize={15} fill={C.ink}>
                         18x

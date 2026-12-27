@@ -1,12 +1,15 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Control } from "../fq4/laboratorio";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Arrow } from "../fq2/fuerzas";
 import { IonBench, checkBench, validBench, type Bench, type Ion } from "../fq4/formula";
+import { BicarbonatoVasoSketch, SalCristalSketch } from "./tema4-sketches";
 
 /** Física y Química 1.º Bachillerato · 04 Formulación inorgánica · 3. Oxisales y sales ácidas. */
 
@@ -37,9 +40,9 @@ export const checkBicarbonate = (b: Bench) =>
 
 /** Pérdida escalonada de H del ácido carbónico. */
 const STEPS = [
-  { f: "H₂CO₃", n: "ácido carbónico" },
-  { f: "HCO₃⁻", n: "hidrogenocarbonato" },
-  { f: "CO₃²⁻", n: "carbonato" },
+  { f: "H₂CO₃", n: "ácido carbónico", q: "0" },
+  { f: "HCO₃⁻", n: "hidrogenocarbonato", q: "1−" },
+  { f: "CO₃²⁻", n: "carbonato", q: "2−" },
 ];
 
 export default function L15Oxisales() {
@@ -53,7 +56,13 @@ export default function L15Oxisales() {
       beats: 2,
       tutor: {
         say: ["Una oxisal sale de un oxoácido al cambiar sus hidrógenos por un catión."],
-        doubts: [{ id: "sufijo", label: "¿Cómo cambia el nombre?", message: "-ico pasa a -ato y -oso a -ito: ácido sulfúrico → sulfato; ácido hipocloroso → hipoclorito." }],
+        doubts: [
+          {
+            id: "sufijo",
+            label: "¿Cómo cambia el nombre?",
+            message: "-ico pasa a -ato y -oso a -ito: ácido sulfúrico → sulfato; ácido hipocloroso → hipoclorito.",
+          },
+        ],
       },
     },
     {
@@ -75,16 +84,24 @@ export default function L15Oxisales() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-15" title="Oxisales y sales ácidas" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook
+      lessonId="fq1b-15"
+      title="Oxisales y sales ácidas"
+      level="Física y Química; 1.º Bachillerato"
+      pages={pages}
+      onReset={() => setState(INITIAL)}
+    >
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · del ácido a la sal">Qué es una oxisal</PageHeading>
+              <PageHeading eyebrow="Explicar; del ácido a la sal">Qué es una oxisal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
-                    <p>Los hidrógenos del oxoácido se cambian por un catión. El anión se nombra con -ato (de un ácido -ico) o -ito (de un ácido -oso).</p>
+                    <p>
+                      Los hidrógenos del oxoácido se cambian por un catión. El anión se nombra con -ato (de un ácido -ico) o -ito (de un ácido -oso).
+                    </p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
                     <p>Se cruzan las cargas, con el anión entre paréntesis si hay más de uno: Fe³⁺ y SO₄²⁻ dan Fe₂(SO₄)₃.</p>
@@ -93,23 +110,45 @@ export default function L15Oxisales() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Del ácido sulfúrico al sulfato de sodio">
-                    <text x={130} y={140} textAnchor="middle" fontSize={30} fill={C.ink}>
-                      H₂SO₄
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <rect x={32} y={24} width={224} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={144} y={39} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      De oxoácido (-ico) a oxisal (-ato)
                     </text>
-                    <Arrow x1={200} y1={130} x2={270} y2={130} color={C.derivative} />
-                    <text x={340} y={140} textAnchor="middle" fontSize={30} fill={C.ink}>
-                      Na₂SO₄
+                    <SalCristalSketch x={418} y={50} w={48} />
+
+                    <rect x={44} y={76} width={144} height={110} rx={10} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={116} y={134} textAnchor="middle" fontSize={28} fontWeight={700} fill={C.ink}>
+                      {hsub("H₂SO₄")}
                     </text>
-                    <text x={130} y={180} textAnchor="middle" fontSize={13} fill={C.muted}>
+                    <text x={116} y={168} textAnchor="middle" fontSize={12.5} fill={C.muted}>
                       ácido sulfúrico
                     </text>
-                    <text x={340} y={180} textAnchor="middle" fontSize={13} fill={C.muted}>
+
+                    <text x={238} y={155} fontSize={11} textAnchor="middle" fill={C.curve} style={{ fontFamily: "system-ui" }}>
+                      − 2 H⁺
+                    </text>
+                    <Arrow x1={198} y1={132} x2={278} y2={132} color={C.derivative} />
+                    <rect x={198} y={96} width={80} height={20} rx={9} fill="#fffef7" stroke={C.derivative} />
+                    <text x={238} y={110} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.derivative}>
+                      <tspan style={{ fontFamily: "system-ui" }}>+ 2 Na⁺</tspan>
+                    </text>
+
+                    <rect x={288} y={76} width={152} height={110} rx={10} fill="#fffef7" stroke={C.derivative} />
+                    <text x={364} y={134} textAnchor="middle" fontSize={28} fontWeight={700} fill={C.ink}>
+                      {hsub("Na₂SO₄")}
+                    </text>
+                    <text x={364} y={168} textAnchor="middle" fontSize={12.5} fill={C.muted}>
                       sulfato de sodio
                     </text>
+
                     {beat >= 1 && (
-                      <text x={240} y={250} textAnchor="middle" fontSize={22} fill={C.derivative}>
-                        Fe₂(SO₄)₃ · sulfato de hierro(III)
-                      </text>
+                      <g>
+                        <rect x={54} y={214} width={372} height={60} rx={12} fill="#fffef7" stroke={C.derivative} strokeWidth={1.4} />
+                        <text x={240} y={248} textAnchor="middle" fontSize={20} fontWeight={700} fill={C.derivative}>
+                          {hsub("Fe₂(SO₄)₃ · sulfato de hierro(III)")}
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -119,35 +158,63 @@ export default function L15Oxisales() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · hidrogeno-">Sales ácidas</PageHeading>
+              <PageHeading eyebrow="Explicar; hidrogeno-">Sales ácidas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
                     <p>El H₂CO₃, el H₂SO₄ o el H₃PO₄ pueden perder sus hidrógenos de uno en uno. Cada H que se va suma una carga negativa.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
-                    <p>Los aniones que aún tienen H llevan el prefijo hidrogeno- (o dihidrogeno-): NaHCO₃, hidrogenocarbonato de sodio, el «bicarbonato».</p>
-                    <Note tone="blue">H₂PO₄⁻ dihidrogenofosfato · HPO₄²⁻ hidrogenofosfato · PO₄³⁻ fosfato.</Note>
+                    <p>
+                      Los aniones que aún tienen H llevan el prefijo hidrogeno- (o dihidrogeno-): NaHCO₃, hidrogenocarbonato de sodio, el
+                      «bicarbonato».
+                    </p>
+                    <Note tone="blue">H₂PO₄⁻ dihidrogenofosfato; HPO₄²⁻ hidrogenofosfato; PO₄³⁻ fosfato.</Note>
                   </Reveal>
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="El ácido carbónico pierde sus hidrógenos de uno en uno">
-                    {STEPS.filter((_, i) => i <= beat + 1).map((s, i) => (
-                      <g key={s.f}>
-                        <text x={90 + i * 150} y={150} textAnchor="middle" fontSize={24} fill={i === 1 ? C.derivative : C.ink}>
-                          {s.f}
-                        </text>
-                        <text x={90 + i * 150} y={180} textAnchor="middle" fontSize={12} fill={C.muted}>
-                          {s.n}
-                        </text>
-                        {i > 0 && <Arrow x1={90 + (i - 1) * 150 + 46} y1={142} x2={90 + i * 150 - 46} y2={142} color={C.curve} />}
-                        {i > 0 && (
-                          <text x={90 + (i - 0.5) * 150} y={118} textAnchor="middle" fontSize={12} fill={C.curve}>
-                            − H⁺
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <rect x={32} y={24} width={226} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={145} y={39} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      Pérdida escalonada de hidrógenos
+                    </text>
+                    <BicarbonatoVasoSketch x={418} y={54} w={50} />
+
+                    {STEPS.filter((_, i) => i <= beat + 1).map((s, i) => {
+                      const cx = 96 + i * 144;
+                      const highlight = i === 1;
+                      return (
+                        <g key={s.f}>
+                          <rect
+                            x={cx - 56}
+                            y={96}
+                            width={112}
+                            height={134}
+                            rx={10}
+                            fill="#fffef7"
+                            stroke={highlight ? C.derivative : "#d9d0be"}
+                            strokeWidth={highlight ? 1.8 : 1.2}
+                          />
+                          <rect x={cx - 26} y={108} width={52} height={20} rx={8} fill={highlight ? `${C.derivative}18` : "#faf6ec"} />
+                          <text x={cx} y={122} textAnchor="middle" fontSize={11} fontWeight={700} fill={highlight ? C.derivative : C.muted}>
+                            {`carga ${s.q}`}
                           </text>
-                        )}
-                      </g>
-                    ))}
+                          <text x={cx} y={168} textAnchor="middle" fontSize={22} fontWeight={700} fill={highlight ? C.derivative : C.ink}>
+                            {hsub(s.f)}
+                          </text>
+                          <text x={cx} y={206} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={C.muted}>
+                            {s.n}
+                          </text>
+                          {i > 0 && <Arrow x1={cx - 88} y1={162} x2={cx - 58} y2={162} color={C.curve} />}
+                          {i > 0 && (
+                            <text x={cx - 73} y={148} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.curve}>
+                              <tspan style={{ fontFamily: "system-ui" }}>− H⁺</tspan>
+                            </text>
+                          )}
+                        </g>
+                      );
+                    })}
                   </svg>
                 </div>
               </div>
@@ -155,21 +222,43 @@ export default function L15Oxisales() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Formula el hidrogenocarbonato de calcio</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Formula el hidrogenocarbonato de calcio</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Formula el hidrogenocarbonato de calcio.</p>
-                <p className="nb-caption">Pulsa el rótulo de un ion para cambiarlo y su fila para añadir iones. La barra compara las cargas.</p>
+                <p className="nb-caption">
+                  Pulsa el nombre para cambiar de ion y su fila para añadir una unidad. Usa el signo menos para retirar una. Busca la menor proporción
+                  neutra.
+                </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: formular el hidrogenocarbonato de calcio">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: formular el hidrogenocarbonato de calcio">
                   <IonBench cations={CATIONS} anions={ANIONS} value={state.b} onChange={(b) => setState({ b, checked: false })} done={solved} />
+                  {(["nc", "na"] as const).map((key, i) => {
+                    const y = 62 + 82 * i;
+                    return (
+                      <Control
+                        key={key}
+                        label={i === 0 ? "Retirar catión" : "Retirar anión"}
+                        disabled={state.b[key] === 1}
+                        act={() => setState({ b: { ...state.b, [key]: state.b[key] - 1 }, checked: false })}
+                      >
+                        <circle cx={405} cy={y} r={16} fill="#fffef7" stroke={C.derivative} />
+                        <path d={`M398 ${y}h14`} stroke={C.derivative} strokeWidth={2} />
+                      </Control>
+                    );
+                  })}
+                  <g pointerEvents="none">
+                    <text x={240} y={25} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.muted}>
+                      Objetivo: hidrogenocarbonato de calcio
+                    </text>
+                    <SalCristalSketch x={62} y={282} w={44} opacity={0.9} />
+                    <BicarbonatoVasoSketch x={418} y={282} w={44} opacity={0.9} />
+                  </g>
                 </svg>
               </div>
             </div>

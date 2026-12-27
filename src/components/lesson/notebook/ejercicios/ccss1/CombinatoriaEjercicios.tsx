@@ -29,6 +29,17 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "4 782 969 quinielas",
   },
   {
+    title: "Juntos en la foto",
+    level: "basico",
+    lesson: 2,
+    statement: "Seis amigos se ponen en fila para una foto. ¿De cuántas formas pueden colocarse? ¿En cuántas están juntos Ana y Luis?",
+    steps: [
+      { tex: String.raw`P_6 = 6! = 720`, say: "Ordenamos a los seis: permutaciones." },
+      { tex: String.raw`P_5 \cdot 2 = 120 \cdot 2 = 240`, say: "Pegamos a Ana y Luis como un bloque: ordenamos 5 elementos y luego los dos del bloque." },
+    ],
+    answer: "720 formas; en 240 están juntos",
+  },
+  {
     title: "Variaciones ordinarias",
     level: "medio",
     lesson: 4,
@@ -50,6 +61,30 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`= 13\,983\,816`, say: "Operamos: casi catorce millones." },
     ],
     answer: "13 983 816 combinaciones",
+  },
+  {
+    title: "Presidente y dos vocales",
+    level: "medio",
+    lesson: 6,
+    statement: "De un grupo de 8 personas queremos elegir un presidente y dos vocales. ¿De cuántas formas?",
+    steps: [
+      { tex: String.raw`8`, say: "Elegimos primero al presidente." },
+      { tex: String.raw`C_{7,2} = \frac{7 \cdot 6}{2} = 21`, say: "Entre los 7 restantes elegimos 2 vocales: el orden entre ellos no importa." },
+      { tex: String.raw`8 \cdot 21 = 168`, say: "Multiplicamos: cada presidente con cada pareja de vocales." },
+    ],
+    answer: "168 formas",
+  },
+  {
+    title: "Contraseñas de letras y cifras",
+    level: "medio",
+    lesson: 10,
+    statement: "Una contraseña tiene 4 letras distintas (de 26) seguidas de 2 cifras, que sí pueden repetirse. ¿Cuántas contraseñas hay?",
+    steps: [
+      { tex: String.raw`V_{26,4} = 26 \cdot 25 \cdot 24 \cdot 23 = 358\,800`, say: "Letras: importa el orden y no se repiten." },
+      { tex: String.raw`VR_{10,2} = 10^2 = 100`, say: "Cifras: importa el orden y se pueden repetir." },
+      { tex: String.raw`358\,800 \cdot 100 = 35\,880\,000`, say: "Multiplicamos las dos partes." },
+    ],
+    answer: "35 880 000 contraseñas",
   },
   {
     title: "Triángulo de Pascal y binomio",
@@ -76,6 +111,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Unas 7,15 · 10⁻⁸",
     answerTex: String.raw`P \approx 7{,}15 \cdot 10^{-8}`,
+  },
+  {
+    title: "Cuatro ases en la mano",
+    level: "reto",
+    lesson: 9,
+    statement: "Repartimos 5 cartas de una baraja española de 40. ¿Qué probabilidad hay de tener los cuatro ases?",
+    steps: [
+      { tex: String.raw`C_{40,5} = \frac{40 \cdot 39 \cdot 38 \cdot 37 \cdot 36}{5!} = 658\,008`, say: "Contamos las manos posibles: el orden de las cartas no importa." },
+      { tex: String.raw`C_{4,4} \cdot C_{36,1} = 1 \cdot 36 = 36`, say: "Manos favorables: los cuatro ases y una carta cualquiera de las otras 36." },
+      { tex: String.raw`P = \frac{36}{658\,008} = \frac{1}{18\,278}`, say: "Casos favorables entre posibles." },
+    ],
+    answer: "1/18 278, casi imposible",
+    answerTex: String.raw`\frac{1}{18\,278}`,
   },
 ];
 
@@ -119,7 +167,18 @@ function Pascal({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, null, Cargos, null, Pascal, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  null,
+  null,
+  Cargos,
+  null,
+  null,
+  null,
+  Pascal,
+  null,
+  null,
+];
 
 export default function CombinatoriaEjercicios() {
   return <ExerciseNotebook id="e1c-combinatoria" title="Combinatoria" level="1.º de Bachillerato CCSS" exercises={EXERCISES} figures={FIGURES} />;

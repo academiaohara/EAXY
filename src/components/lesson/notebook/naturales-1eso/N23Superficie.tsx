@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { HundredSquare, readTable, UnitTable } from "./shared";
 
+import { hsub } from "../svg-sub";
 export const AREA = ["km²", "hm²", "dam²", "m²", "dm²", "cm²", "mm²"];
 /** Reto: una finca de 3,5 hm². */
 const FARM: (string | null)[] = [null, "03", "50", null, null, null, null];
@@ -102,7 +103,7 @@ export default function N23Superficie() {
           const u = 50;
           return (
             <>
-              <PageHeading eyebrow="Explicar · la unidad cuadrada">Medir una superficie es contar cuadrados</PageHeading>
+              <PageHeading eyebrow="Explicar; la unidad cuadrada">Medir una superficie es contar cuadrados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -138,7 +139,7 @@ export default function N23Superficie() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · de 100 en 100">1 m² = 100 dm²</PageHeading>
+              <PageHeading eyebrow="Explicar; de 100 en 100">1 m² = 100 dm²</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -162,7 +163,7 @@ export default function N23Superficie() {
                     </text>
                     {beat >= 2 && (
                       <text x={108} y={38} textAnchor="end" fontSize={14} fontWeight={600} fill={C.curve}>
-                        1 dm²
+                        {hsub("1 dm²")}
                       </text>
                     )}
                   </svg>
@@ -174,7 +175,7 @@ export default function N23Superficie() {
           const comma = beat === 0 ? 1 : 3;
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos cifras por columna">La tabla de superficie</PageHeading>
+              <PageHeading eyebrow="Explicar; dos cifras por columna">La tabla de superficie</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -215,7 +216,7 @@ export default function N23Superficie() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La finca en m²</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La finca en m²</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -223,9 +224,7 @@ export default function N23Superficie() {
                   cuadrados.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

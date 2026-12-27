@@ -1,0 +1,52 @@
+import type { TestQuestion } from "../types";
+
+const r = String.raw;
+type Paso = [string, string?];
+const p = (id: string, lesson: string, q: string, options: [string, string, string, string], answer: 0 | 1 | 2 | 3, pasos: Paso[]): TestQuestion => ({
+  id, lesson, q, options, answer, steps: pasos.map(([say, tex]) => ({ say, ...(tex ? { tex } : {}) })),
+});
+
+export const TEMA_5: TestQuestion[] = [
+  p("est5-alfa", "hipotesis-y-p-valor", "¿Qué es el nivel de significación de un contraste?",
+    [r`La probabilidad de no rechazar $H_0$ si es falsa`, r`La probabilidad de rechazar $H_0$ siendo cierta`, r`La probabilidad de que $H_0$ sea cierta`, r`La probabilidad de acertar al rechazar $H_0$`], 1,
+    [["El nivel es la probabilidad del error de tipo I:", r`\alpha = P(\text{rechazar } H_0 \mid H_0 \text{ cierta})`], ["Se fija antes de mirar los datos, normalmente en 0,05."]]),
+  p("est5-elegir-h", "hipotesis-y-p-valor", r`Se quiere demostrar que la media de una población es mayor que 20. ¿Qué hipótesis se plantean?`,
+    [r`$H_0: \mu > 20$; $H_1: \mu \le 20$`, r`$H_0: \bar x \le 20$; $H_1: \bar x > 20$`, r`$H_0: \mu \le 20$; $H_1: \mu > 20$`, r`$H_0: \mu \ge 20$; $H_1: \mu < 20$`], 2,
+    [["Lo que se quiere probar va en la alternativa:", r`H_1 : \mu > 20`], ["La nula es lo contrario y lleva el igual:", r`H_0 : \mu \le 20`]]),
+  p("est5-pvalor", "hipotesis-y-p-valor", "Un contraste da un p-valor de 0,02 con α = 0,05. ¿Qué se decide?",
+    [r`No se rechaza $H_0$`, r`Se acepta $H_0$ al 98 %`, r`Hace falta conocer el estadístico`, r`Se rechaza $H_0$`], 3,
+    [["Comparamos el p-valor con el nivel:", r`0{,}02 < 0{,}05`], ["Un p-valor menor que el nivel va en contra de la nula."]]),
+  p("est5-contrario", "hipotesis-y-p-valor", r`Con $H_0: p \le 0{,}2$ se ha rechazado la nula. Con los mismos datos y nivel, ¿qué pasa con $H_0: p \ge 0{,}2$?`,
+    ["No se rechaza", "También se rechaza", "Depende del p-valor", "No se puede plantear"], 0,
+    [["Haber rechazado dice que la muestra está claramente por encima de 0,2.", r`\hat p > 0{,}2`], ["Para el contraste contrario, una muestra por encima de 0,2 no aporta nada en contra de su nula."]]),
+  p("est5-shapiro", "normalidad-shapiro-wilk", "Shapiro-Wilk da un p-valor de 0,012 y α = 0,05. ¿Qué se concluye?",
+    ["La variable se puede suponer normal", "La variable no se puede suponer normal", "La media de la variable es cero", "La muestra es demasiado pequeña"], 1,
+    [["La nula de este test es la normalidad."], ["El p-valor queda por debajo del nivel y se rechaza:", r`0{,}012 < 0{,}05`]]),
+  p("est5-wilcoxon-una", "una-media-t-o-wilcoxon", "Se contrasta el promedio de una sola muestra y se ha rechazado la normalidad. ¿Qué contraste corresponde?",
+    ["t de una muestra", "F de comparación de varianzas", "Wilcoxon de una muestra", "Wilcoxon de dos muestras"], 2,
+    [["La t pide normalidad, y aquí falla."], ["Hay una sola muestra, así que se usa la versión de Wilcoxon sobre la mediana:", r`H_0 : \text{Me} = m_0`]]),
+  p("est5-estadistico", "una-media-a-mano", r`En una muestra de 25 datos, $\bar x = 52$ y S = 10. Para contrastar $H_0: \mu = 50$, ¿cuánto vale el estadístico?`,
+    ["0,2", "5", "0,008", "1"], 3,
+    [["Calculamos el error típico:", r`\dfrac{S}{\sqrt{n}} = \dfrac{10}{5} = 2`], ["Dividimos la distancia a la referencia entre él:", r`T = \dfrac{52 - 50}{2} = 1`]]),
+  p("est5-cola", "una-media-a-mano", r`Con $H_1: \mu < m_0$ y α = 0,05, ¿dónde está la región de rechazo de la t?`,
+    ["En la cola izquierda, con área 0,05", "En la cola derecha, con área 0,05", "En las dos colas, con 0,025 cada una", "En el centro, con área 0,95"], 0,
+    [["El lado lo marca la alternativa: valores de la media muy por debajo.", r`T < -t_{n-1;\,0{,}05}`], ["Toda el área α queda en esa cola, sin repartirla entre las dos."]]),
+  p("est5-proporcion", "contraste-de-proporciones", "Con 50 equipos revisados se quiere saber si el porcentaje de averías es menor del 10 %. ¿Qué contraste se usa?",
+    ["t de una muestra", "Contraste de una proporción", "Contraste de dos proporciones", "Wilcoxon de una muestra"], 1,
+    [["Cada equipo está averiado o no: el parámetro es un porcentaje.", r`H_1 : p < 0{,}1`], ["Hay una sola población, comparada con un valor fijo."]]),
+  p("est5-dos-prop", "contraste-de-proporciones", "Se pregunta si el tenis gusta a un porcentaje mayor de personas en una ciudad que en otra. ¿Qué contraste toca?",
+    ["t de datos relacionados", "Contraste de una proporción", "Contraste de dos proporciones", "F de comparación de varianzas"], 2,
+    [["Se comparan porcentajes, no medias."], ["Las muestras son de dos poblaciones distintas:", r`H_1 : p_1 > p_2`]]),
+  p("est5-levene", "dos-varianzas", "Se comparan las dispersiones de dos grupos y uno de ellos no es normal. ¿Qué contraste se usa?",
+    ["F de varianzas", "t de Welch", "Shapiro-Wilk", "Levene"], 3,
+    [["La comparación es de varianzas, y la F pide que las dos sean normales."], ["Sin normalidad se usa la alternativa que no la exige, la de Levene."]]),
+  p("est5-paises", "dos-promedios", "Se compara el consumo medio de dos países, con variables normales y varianzas iguales. ¿Qué contraste corresponde?",
+    ["t de muestras independientes", "t de datos relacionados", "Wilcoxon de dos muestras", "F de comparación de varianzas"], 0,
+    [["Las personas de un país no tienen pareja en el otro."], ["Con normalidad y varianzas iguales vale la t común:", r`H_0 : \mu_1 = \mu_2`]]),
+  p("est5-acero", "dos-promedios", "Se quiere probar que la resistencia media del acero 1 es menor que la del acero 2. ¿Qué hipótesis son correctas?",
+    [r`$H_0: \mu_1 < \mu_2$; $H_1: \mu_1 \ge \mu_2$`, r`$H_0: \mu_1 \ge \mu_2$; $H_1: \mu_1 < \mu_2$`, r`$H_0: \mu_1 = \mu_2$; $H_1: \mu_1 > \mu_2$`, r`$H_0: \mu_1 \le \mu_2$; $H_1: \mu_1 > \mu_2$`], 1,
+    [["Lo que se quiere probar va en la alternativa:", r`H_1 : \mu_1 < \mu_2`], ["La nula recoge lo contrario, con el igual:", r`H_0 : \mu_1 \ge \mu_2`]]),
+  p("est5-antes", "que-contraste-toca", "Se mide el pulso de 12 personas antes y después de un ejercicio, y la diferencia es normal. ¿Qué contraste toca?",
+    ["t de muestras independientes", "Wilcoxon de datos relacionados", "t de datos relacionados", "Contraste de dos proporciones"], 2,
+    [["Cada persona aporta dos datos: hay parejas."], ["La diferencia es normal, así que se trabaja con su media:", r`T = \dfrac{\bar d}{S_d / \sqrt{n}}`]]),
+];

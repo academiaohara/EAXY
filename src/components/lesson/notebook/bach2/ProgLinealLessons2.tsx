@@ -37,7 +37,7 @@ export function Pl154Tipos() {
       check={(s) => checkInfinitas(10 * s.a)}
       theory={[
         {
-          eyebrow: "Explicar · casos",
+          eyebrow: "Explicar; casos",
           title: "Cuatro situaciones",
           say: "Solución única (un vértice), infinitas soluciones (todo un lado), no acotada (Z crece sin límite) o sin solución (región vacía).",
           doubt: ["¿Cuándo hay infinitas?", "Cuando la recta de nivel es paralela a un lado y el óptimo está en ese lado."],
@@ -54,7 +54,7 @@ export function Pl154Tipos() {
           ),
         },
         {
-          eyebrow: "Explicar · infinitas",
+          eyebrow: "Explicar; infinitas",
           title: "Valor óptimo múltiple",
           say: "Si la recta de nivel es paralela a un lado, en el óptimo toca todo ese lado: cualquier punto del lado es solución.",
           doubt: ["¿Cómo se ve con los vértices?", "Dos vértices consecutivos dan el mismo valor de Z."],
@@ -71,7 +71,7 @@ export function Pl154Tipos() {
           ),
         },
         {
-          eyebrow: "Explicar · no acotada",
+          eyebrow: "Explicar; no acotada",
           title: "No acotada y vacía",
           say: "En x + y ≥ 2, y − x ≤ 2 el valor Z = x + y crece sin límite: no hay máximo, aunque sí mínimo. Con x + y ≤ 2 y x + y ≥ 5 no hay ningún punto factible.",
           doubt: ["¿Región no acotada = sin solución?", "No siempre: según Z, puede haber mínimo (o máximo)."],
@@ -124,7 +124,7 @@ export function Pl155Produccion() {
       check={(s) => checkProduccion(s.p)}
       theory={[
         {
-          eyebrow: "Explicar · enunciado",
+          eyebrow: "Explicar; enunciado",
           title: "Dos productos y tres recursos",
           say: "Se fabrican x unidades de A (5 € cada una) e y de B (4 €). Hay 10 h de máquina (2 h por A, 1 h por B), 7 h de montaje (1 h cada una) y no se pueden hacer más de 4 de A.",
           doubt: ["¿Por qué x ≤ 4?", "Es una restricción de demanda o de material."],
@@ -143,7 +143,7 @@ export function Pl155Produccion() {
           ),
         },
         {
-          eyebrow: "Explicar · vértices",
+          eyebrow: "Explicar; vértices",
           title: "Vértices",
           say: "(0, 0), (4, 0), (4, 2), (3, 4) y (0, 7). El (3, 4) sale de 2x + y = 10 y x + y = 7.",
           doubt: ["¿(4, 2)?", "x = 4 y 2x + y = 10: y = 2."],
@@ -162,7 +162,7 @@ export function Pl155Produccion() {
           ),
         },
         {
-          eyebrow: "Explicar · decimales",
+          eyebrow: "Explicar; decimales",
           title: "¿Y si sale un decimal?",
           say: "En este curso se admite que las variables tomen valores decimales. Si tuvieran que ser enteras, habría que revisar los puntos enteros cercanos.",
           doubt: ["¿Fabricar 1,5 unidades?", "Puede representar 1,5 toneladas o 1,5 horas: depende del problema."],
@@ -224,7 +224,7 @@ export function Pl156Dietas() {
       check={(s) => checkDieta(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · mínimos",
+          eyebrow: "Explicar; mínimos",
           title: "Cubrir mínimos al menor coste",
           say: "Una dieta debe aportar al menos 8 de proteínas y 10 de calcio. X da 2 y 1 y cuesta 3 €; Y da 1 y 2 y cuesta 2 €.",
           doubt: ["¿Por qué ≥?", "«Al menos» fija un mínimo."],
@@ -242,7 +242,7 @@ export function Pl156Dietas() {
           ),
         },
         {
-          eyebrow: "Explicar · no acotada",
+          eyebrow: "Explicar; no acotada",
           title: "Región no acotada",
           say: "Con ≥ la región no está acotada por arriba, pero al minimizar un coste positivo sí hay mínimo: en un vértice.",
           doubt: ["¿Vértices?", "(0, 8), (2, 4) y (10, 0)."],
@@ -261,7 +261,7 @@ export function Pl156Dietas() {
           ),
         },
         {
-          eyebrow: "Explicar · mínimo",
+          eyebrow: "Explicar; mínimo",
           title: "Primer contacto",
           say: "Al minimizar, la recta de nivel se acerca desde fuera: el primer punto de la región que toca es el mínimo.",
           doubt: ["¿Y el máximo?", "No existe: el coste crece sin límite."],
@@ -319,7 +319,7 @@ export function Pl157Transporte() {
       check={(s) => checkTransporte(5 * s.x, 5 * s.y)}
       theory={[
         {
-          eyebrow: "Explicar · reparto",
+          eyebrow: "Explicar; reparto",
           title: "Reparto de mercancía",
           say: "El almacén A tiene 50 unidades y el B, 40. Las tiendas T₁ y T₂ piden 30 y 45. Costes por unidad: A → T₁ 3 €, A → T₂ 5 €, B → T₁ 4 €, B → T₂ 2 €.",
           doubt: ["¿Cuántas variables?", "Dos bastan: x = A → T₁ e y = A → T₂. Lo demás lo pone B."],
@@ -331,7 +331,7 @@ export function Pl157Transporte() {
           ),
         },
         {
-          eyebrow: "Explicar · coste",
+          eyebrow: "Explicar; coste",
           title: "Función de coste",
           say: "Z = 3x + 5y + 4(30 − x) + 2(45 − y) = −x + 3y + 210.",
           doubt: ["¿Restricciones?", "x + y ≤ 50 (A), (30 − x) + (45 − y) ≤ 40 (B), y todas las cantidades ≥ 0."],
@@ -343,7 +343,7 @@ export function Pl157Transporte() {
           ),
         },
         {
-          eyebrow: "Explicar · óptimo",
+          eyebrow: "Explicar; óptimo",
           title: "El reparto más barato",
           say: "El mínimo está en un vértice: (30, 5), con coste 195 €. A manda todo lo que pide T₁ y B cubre casi todo T₂, que es su envío barato.",
           doubt: ["¿Por qué tiene sentido?", "B → T₂ cuesta 2 €, lo más barato: conviene usarlo al máximo."],
@@ -397,7 +397,7 @@ export function Pl158Traducir() {
       check={(s) => checkTraducir(s.a, s.b, s.c, s.ge)}
       theory={[
         {
-          eyebrow: "Explicar · palabras",
+          eyebrow: "Explicar; palabras",
           title: "Del lenguaje a las desigualdades",
           say: "«Como máximo», «a lo sumo», «no más de» se traducen por ≤. «Al menos», «como mínimo», «no menos de», por ≥.",
           doubt: ["¿«Exactamente»?", "Es una igualdad: la región se reduce a un segmento."],
@@ -414,7 +414,7 @@ export function Pl158Traducir() {
           ),
         },
         {
-          eyebrow: "Explicar · unidades",
+          eyebrow: "Explicar; unidades",
           title: "Mismas unidades",
           say: "Cada restricción suma cantidades de lo mismo: horas con horas, kilos con kilos. Y siempre se añaden x ≥ 0, y ≥ 0.",
           doubt: ["¿Puedo mezclar horas y euros?", "No: cada fila es un recurso."],
@@ -432,7 +432,7 @@ export function Pl158Traducir() {
           ),
         },
         {
-          eyebrow: "Explicar · comprobar",
+          eyebrow: "Explicar; comprobar",
           title: "Comprobar con un punto",
           say: "Para revisar una traducción se prueba un plan concreto: ¿cumple lo que dice el enunciado?",
           doubt: ["¿2 de X y 4 de Y dan 8 de proteínas?", "2 · 2 + 4 = 8: justo el mínimo."],
@@ -503,7 +503,7 @@ export function Pl159Completo() {
       check={(s) => checkCompleto(s.max, s.min)}
       theory={[
         {
-          eyebrow: "Explicar · método",
+          eyebrow: "Explicar; método",
           title: "Método completo",
           say: "1) Variables. 2) Función objetivo. 3) Restricciones. 4) Región factible. 5) Vértices. 6) Evaluar Z o usar rectas de nivel. 7) Responder en el contexto.",
           doubt: ["¿Errores típicos?", "Evaluar Z en puntos que no son vértices, confundir máximo y mínimo o dar solo Z."],
@@ -521,7 +521,7 @@ export function Pl159Completo() {
           ),
         },
         {
-          eyebrow: "Explicar · evaluar",
+          eyebrow: "Explicar; evaluar",
           title: "Evaluar en los vértices",
           say: "Vértices (0, 0), (5, 0), (3, 4) y (0, 3). Con Z = 2x + 3y: 0, 10, 18 y 9.",
           doubt: ["¿Por qué no en el centro?", "Una función lineal tiene sus extremos en los vértices, nunca dentro."],
@@ -542,7 +542,7 @@ export function Pl159Completo() {
           ),
         },
         {
-          eyebrow: "Explicar · responder",
+          eyebrow: "Explicar; responder",
           title: "Interpretar",
           say: "La respuesta no es solo Z: hay que decir qué valores de las variables lo consiguen, con sus unidades.",
           doubt: ["¿Mesas y sillas?", "«2 mesas y 4 sillas, con un beneficio de 140 €»."],

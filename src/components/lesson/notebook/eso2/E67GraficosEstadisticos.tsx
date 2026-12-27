@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -165,7 +165,7 @@ export default function E67GraficosEstadisticos() {
           const k = 18;
           return (
             <>
-              <PageHeading eyebrow="Explicar · barras separadas o pegadas">Barras e histograma</PageHeading>
+              <PageHeading eyebrow="Explicar; barras separadas o pegadas">Barras e histograma</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -273,7 +273,7 @@ export default function E67GraficosEstadisticos() {
           const starts = EX_SPORTS.map((_, i) => EX_SPORTS.slice(0, i).reduce((a, s) => a + s.f * 9, 0));
           return (
             <>
-              <PageHeading eyebrow="Explicar · partes de un total">Diagrama de sectores</PageHeading>
+              <PageHeading eyebrow="Explicar; partes de un total">Diagrama de sectores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -370,7 +370,7 @@ export default function E67GraficosEstadisticos() {
           const panelOpacity = (i: number) => (beat === i ? 1 : 0.4);
           return (
             <>
-              <PageHeading eyebrow="Explicar · elegir según los datos">Qué gráfico conviene</PageHeading>
+              <PageHeading eyebrow="Explicar; elegir según los datos">Qué gráfico conviene</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>El gráfico se elige según la variable y lo que se quiere destacar.</p>
@@ -494,7 +494,7 @@ export default function E67GraficosEstadisticos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Encuesta de colores</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Encuesta de colores</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -526,9 +526,7 @@ export default function E67GraficosEstadisticos() {
                 </table>
                 <p className="nb-caption">Cada marquita del borde es un salto de 9°.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

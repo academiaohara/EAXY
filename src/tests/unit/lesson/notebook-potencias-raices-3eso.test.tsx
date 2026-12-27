@@ -18,7 +18,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("3.º ESO · 02 Potencias y raíces", () => {
+describe("3.º ESO; 02 Potencias y raíces", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("operaciones-potencias-3eso")).toBe("n3e-10");
     expect(notebookTopicForLesson("potencias-exponente-negativo-3eso")).toBe("n3e-11");

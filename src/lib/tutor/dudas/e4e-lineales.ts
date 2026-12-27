@@ -175,7 +175,7 @@ export const DUDAS_E4E_LINEALES: ExerciseDoubts[] = [
   {
     id: "e4e-lineales-punto-pendiente",
     setId: "e4e-lineales",
-    index: 2,
+    index: 3,
     course: "4.º de ESO",
     sections: [
       {
@@ -263,7 +263,7 @@ export const DUDAS_E4E_LINEALES: ExerciseDoubts[] = [
   {
     id: "e4e-lineales-fontanero",
     setId: "e4e-lineales",
-    index: 3,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -338,7 +338,7 @@ export const DUDAS_E4E_LINEALES: ExerciseDoubts[] = [
   {
     id: "e4e-lineales-tarifa",
     setId: "e4e-lineales",
-    index: 4,
+    index: 7,
     course: "4.º de ESO",
     sections: [
       {
@@ -443,7 +443,7 @@ export const DUDAS_E4E_LINEALES: ExerciseDoubts[] = [
   {
     id: "e4e-lineales-cortes",
     setId: "e4e-lineales",
-    index: 5,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -522,6 +522,148 @@ export const DUDAS_E4E_LINEALES: ExerciseDoubts[] = [
               { say: "Contamos: el triángulo ocupa lo mismo que 12 de esos cuadraditos." },
             ],
             result: { say: "Sin unidades concretas, el área se da en u²." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-lineales-teledirigido",
+    setId: "e4e-lineales",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lin4-teledirigido-1a",
+            question: "¿Qué son el 5 y el 2?",
+            steps: [
+              { say: "Leemos el 5 como la ordenada en el origen, la distancia al empezar, y el 2 como la pendiente, la velocidad." },
+            ],
+            result: { say: "d = 5 + 2t." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lin4-teledirigido-2a",
+            question: "¿Por qué 60?",
+            steps: [
+              { say: "Pasamos el minuto a segundos, porque la velocidad está en m/s." },
+            ],
+            result: { say: "d = 125 m." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lin4-teledirigido-3a",
+            question: "¿Por qué restamos 5?",
+            steps: [
+              { say: "Distinguimos estar a 125 m de recorrer 125 m: ya empezaba a 5 m." },
+            ],
+            result: { say: "Recorre 120 m." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-lineales-montana",
+    setId: "e4e-lineales",
+    index: 5,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lin4-montana-1a",
+            question: "¿Por qué negativa?",
+            steps: [
+              { say: "Comprobamos que al subir baja la temperatura: la recta decrece." },
+            ],
+            result: { say: "m = −1/200." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lin4-montana-2a",
+            question: "¿Cómo compruebo la fórmula?",
+            steps: [
+              { say: "Sustituimos x = 800: 12 − 4 = 8." },
+            ],
+            result: { say: "Coincide con la tabla." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lin4-montana-3a",
+            question: "¿Por qué cambia a mayor?",
+            steps: [
+              { say: "Pasamos x/200 al otro lado: 12 < x/200, y multiplicamos por 200." },
+            ],
+            result: { say: "x > 2 400." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-lineales-companias",
+    setId: "e4e-lineales",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lin4-companias-1a",
+            question: "¿Por qué A tiene un número suelto?",
+            steps: [
+              { say: "Cobramos los 0,40 € aunque la llamada dure 0 minutos: es la parte fija." },
+            ],
+            result: { say: "Ordenada en el origen 0,40." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lin4-companias-2a",
+            question: "¿Cómo sale 8?",
+            steps: [
+              { say: "Restamos 0,15t a los dos lados: 0,40 = 0,05t." },
+              { say: "Dividimos entre 0,05." },
+            ],
+            result: { say: "t = 8." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lin4-companias-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos 10 minutos: A cuesta 1,90 € y B, 2 €." },
+            ],
+            result: { say: "A ya es más barata." },
           },
         ],
       },

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -111,7 +111,7 @@ export default function N53Poliedros() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · caras, aristas y vértices">Qué es un poliedro</PageHeading>
+              <PageHeading eyebrow="Explicar; caras, aristas y vértices">Qué es un poliedro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -145,7 +145,7 @@ export default function N53Poliedros() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · los cinco">Poliedros regulares</PageHeading>
+              <PageHeading eyebrow="Explicar; los cinco">Poliedros regulares</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -181,7 +181,7 @@ export default function N53Poliedros() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · una relación que se cumple siempre">Fórmula de Euler</PageHeading>
+              <PageHeading eyebrow="Explicar; una relación que se cumple siempre">Fórmula de Euler</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="C + V = A + 2" />
@@ -228,15 +228,13 @@ export default function N53Poliedros() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Los vértices del prisma</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Los vértices del prisma</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Pulsa todos los vértices del prisma pentagonal. Las aristas discontinuas son las de detrás.</p>
                 <p className="nb-caption">Pulsar un vértice lo marca o lo desmarca.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

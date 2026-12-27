@@ -62,14 +62,14 @@ export function FuncionExplorador({ block }: { block: ToolBlock }) {
         <p className="text-lg font-semibold" style={{ color: MANIM.yellow }} data-testid="tool-fn-valor">
           {`${fn.xVar} = ${fmtEs(xv, 1)} → ${d2(yv)}`.replace(/-/g, "−")}
         </p>
-        <MathRenderer text={`Dominio $[${label(fn.a)},\\ ${label(fn.b)}]$ · Recorrido $[${label(an.ymin)},\\ ${label(an.ymax)}]$`} className="text-base" />
+        <MathRenderer text={`Dominio $[${label(fn.a)},\\ ${label(fn.b)}]$; Recorrido $[${label(an.ymin)},\\ ${label(an.ymax)}]$`} className="text-base" />
         <p className="text-base" style={{ color: tramo.dir === "crece" ? MANIM.green : tramo.dir === "decrece" ? MANIM.red : MANIM.muted }} data-testid="tool-fn-tramo">
           {tramo.dir === "crece" ? "Aquí la función crece" : tramo.dir === "decrece" ? "Aquí la función decrece" : "Aquí la función es constante"}
         </p>
         <MathRenderer text={`$${tramosTxt}$`} className="text-sm" />
         {an.extremos.length > 0 ? (
           <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-fn-extremos">
-            {an.extremos.map((e) => `${e.tipo === "max" ? "Máximo" : "Mínimo"} relativo en ${fn.xVar} = ${fmtEs(e.x, 2)} (valor ${fmtEs(e.y, 2)})`).join(" · ").replace(/-/g, "−")}
+            {an.extremos.map((e) => `${e.tipo === "max" ? "Máximo" : "Mínimo"} relativo en ${fn.xVar} = ${fmtEs(e.x, 2)} (valor ${fmtEs(e.y, 2)})`).join("; ").replace(/-/g, "−")}
           </p>
         ) : (
           <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-fn-extremos">Sin máximos ni mínimos relativos</p>

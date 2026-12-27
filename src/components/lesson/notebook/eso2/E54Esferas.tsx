@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { Round } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const GLOBO_SRC = "/lesson/notebook/cuerpos-2eso/globo-terraqueo.png";
 
 function GloboFallback({ x, y }: { x: number; y: number }) {
@@ -141,7 +142,7 @@ export default function E54Esferas() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · semicírculo que gira">La esfera y su cilindro</PageHeading>
+              <PageHeading eyebrow="Explicar; semicírculo que gira">La esfera y su cilindro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -199,7 +200,7 @@ export default function E54Esferas() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · teorema de Arquímedes">Superficie de la esfera</PageHeading>
+              <PageHeading eyebrow="Explicar; teorema de Arquímedes">Superficie de la esfera</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -250,7 +251,7 @@ export default function E54Esferas() {
 
                     {beat >= 2 && (
                       <text x={360} y={256} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                        4 · 78,5 = 314 cm²
+                        {hsub("4 · 78,5 = 314 cm²")}
                       </text>
                     )}
                   </svg>
@@ -263,7 +264,7 @@ export default function E54Esferas() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · misma altura en el cilindro">Casquetes y zonas esféricas</PageHeading>
+              <PageHeading eyebrow="Explicar; misma altura en el cilindro">Casquetes y zonas esféricas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -314,7 +315,7 @@ export default function E54Esferas() {
 
                     {beat >= 2 && (
                       <text x={240} y={306} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
-                        cúpula: R = 9 m, h = 4 m → ≈ 226,08 m²
+                        {hsub("cúpula: R = 9 m, h = 4 m → ≈ 226,08 m²")}
                       </text>
                     )}
                   </svg>
@@ -335,7 +336,7 @@ export default function E54Esferas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Esfera terrestre escolar</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Esfera terrestre escolar</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -346,9 +347,7 @@ export default function E54Esferas() {
                 </p>
                 <Note tone="blue">Cada paso mueve 1 cm en el radio R o en la altura h del casquete.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

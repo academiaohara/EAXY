@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { plainRelation } from "../format";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { AngleArc, angleOf, Dot, polar } from "../naturales-1eso/geo";
 
+import { hsub } from "../svg-sub";
 const ABANICO_SRC = "/lesson/notebook/areas-3eso/abanico-sector.png";
 const DISCO_SRC = "/lesson/notebook/areas-3eso/disco-corona.png";
 
@@ -176,7 +177,7 @@ export default function T56AreasFigurasCurvas() {
           const R = 94;
           return (
             <>
-              <PageHeading eyebrow="Explicar · fracción del círculo">Sector circular</PageHeading>
+              <PageHeading eyebrow="Explicar; fracción del círculo">Sector circular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -226,7 +227,7 @@ export default function T56AreasFigurasCurvas() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · resta de dos círculos">Corona circular</PageHeading>
+              <PageHeading eyebrow="Explicar; resta de dos círculos">Corona circular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -261,7 +262,7 @@ export default function T56AreasFigurasCurvas() {
                       <g>
                         <circle cx={180} cy={160} r={38} fill={`${INK.red}20`} stroke={INK.red} strokeWidth={1.8} strokeDasharray="4 3" />
                         <text x={180} y={286} textAnchor="middle" fontSize={13} fill={INK.red}>
-                          π(R − r)² = 4π ≠ 16π
+                          {hsub("π(R − r)² = 4π ≠ 16π")}
                         </text>
                       </g>
                     )}
@@ -289,7 +290,7 @@ export default function T56AreasFigurasCurvas() {
           const [ex, ey] = polar(190, 210, R, 90);
           return (
             <>
-              <PageHeading eyebrow="Explicar · sector menos triángulo">Segmento circular</PageHeading>
+              <PageHeading eyebrow="Explicar; sector menos triángulo">Segmento circular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -339,7 +340,7 @@ export default function T56AreasFigurasCurvas() {
                     </text>
                     {beat >= 2 && (
                       <text x={368} y={210} fontSize={14} fontWeight={600} fill={C.tangent}>
-                        9π − 18 ≈ 10,27 cm²
+                        {hsub("9π − 18 ≈ 10,27 cm²")}
                       </text>
                     )}
                   </svg>
@@ -359,7 +360,7 @@ export default function T56AreasFigurasCurvas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Sector y segmento circular</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Sector y segmento circular</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -370,9 +371,7 @@ export default function T56AreasFigurasCurvas() {
                   Actual: r = {es(r)} cm · α = {es(angle)}° · A_sector = {es(sectorCoeff, 2)}π cm² · A_tri {plainRelation(triArea, 2)} cm²
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

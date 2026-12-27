@@ -32,6 +32,17 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\alpha = 60^{\circ}`,
   },
   {
+    title: "Distancia entre planos paralelos",
+    level: "basico",
+    lesson: 9,
+    statement: String.raw`Calcula la distancia entre los planos $2x - y + 2z = 1$ y $2x - y + 2z = 10$.`,
+    steps: [
+      { tex: String.raw`\vec n = (2,\ -1,\ 2) \qquad |\vec n| = 3`, say: "Tienen el mismo vector normal: son paralelos." },
+      { tex: String.raw`d = \frac{|10 - 1|}{3} = 3`, say: "Restamos los términos independientes y dividimos entre el módulo del normal." },
+    ],
+    answer: "3 unidades",
+  },
+  {
     title: "Ángulo entre recta y plano",
     level: "medio",
     lesson: 1,
@@ -58,10 +69,22 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`Q = (1,\ 1,\ 1)`,
   },
   {
+    title: "El ángulo de dos rectas",
+    level: "medio",
+    lesson: 1,
+    statement: String.raw`Calcula el ángulo que forman dos rectas de vectores directores $(1,\ 1,\ 0)$ y $(0,\ 1,\ 1)$.`,
+    steps: [
+      { tex: String.raw`\cos\alpha = \frac{|0 + 1 + 0|}{\sqrt{2}\,\sqrt{2}} = \frac{1}{2}`, say: "Producto escalar en valor absoluto entre el producto de módulos." },
+      { tex: String.raw`\alpha = 60^\circ`, say: "Es un ángulo notable." },
+    ],
+    answer: "60°",
+    answerTex: String.raw`60^\circ`,
+  },
+  {
     title: "Simétrico respecto de un plano",
     level: "reto",
     lesson: 5,
-    statement: "Con los datos anteriores, halla el simétrico de $P(2, 2, 2)$ respecto del plano $x + y + z = 3$.",
+    statement: "La proyección de $P(2, 2, 2)$ sobre el plano $x + y + z = 3$ es $Q(1, 1, 1)$. Halla el simétrico de $P$ respecto de ese plano.",
     steps: [
       { say: "Usamos que la proyección Q es el punto medio entre P y su simétrico P prima." },
       { tex: String.raw`P' = 2Q - P = (2 - 2,\ 2 - 2,\ 2 - 2)`, say: "Despejamos P prima de la fórmula del punto medio." },
@@ -81,6 +104,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "La distancia es √2",
     answerTex: String.raw`d = \sqrt{2}`,
+  },
+  {
+    title: "Distancia entre rectas que se cruzan",
+    level: "reto",
+    lesson: 10,
+    statement: String.raw`Calcula la distancia entre $r: (t,\ 0,\ 0)$ y $s: (0,\ 1 + u,\ 2 + u)$.`,
+    steps: [
+      { tex: String.raw`\vec d_r = (1,\ 0,\ 0) \quad \vec d_s = (0,\ 1,\ 1) \quad \overrightarrow{PQ} = (0,\ 1,\ 2)`, say: "Tomamos los directores y el vector que une P(0, 0, 0) de r con Q(0, 1, 2) de s." },
+      { tex: String.raw`\vec d_r \times \vec d_s = (0,\ -1,\ 1) \qquad |\vec d_r \times \vec d_s| = \sqrt{2}`, say: "El producto vectorial es perpendicular a las dos rectas." },
+      { tex: String.raw`d = \frac{|\overrightarrow{PQ} \cdot (0,\ -1,\ 1)|}{\sqrt{2}} = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}`, say: "Proyectamos PQ sobre esa dirección perpendicular." },
+    ],
+    answer: "√2/2, unas 0,71 unidades",
+    answerTex: String.raw`d = \frac{\sqrt{2}}{2}`,
   },
 ];
 
@@ -110,7 +146,17 @@ function Sim({ beat }: { beat: number }) {
   return <Proyeccion beat={beat} sim />;
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, null, null, Proy, Sim, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  null,
+  null,
+  null,
+  Proy,
+  null,
+  Sim,
+  null,
+  null,
+];
 
 export default function MetricaEjercicios() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -74,7 +74,7 @@ export default function A95AnaliticaParalelas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · paralelas">Misma pendiente</PageHeading>
+              <PageHeading eyebrow="Explicar; paralelas">Misma pendiente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">r: y = ½x + 2 y s: y = ½x − 1.</p>
@@ -113,7 +113,7 @@ export default function A95AnaliticaParalelas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · forma general">Pendiente de Ax + By + C = 0</PageHeading>
+              <PageHeading eyebrow="Explicar; forma general">Pendiente de Ax + By + C = 0</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">r: 2x + 5y − 4 = 0.</p>
@@ -150,7 +150,7 @@ export default function A95AnaliticaParalelas() {
           const T: V = [-1, 4];
           return (
             <>
-              <PageHeading eyebrow="Explicar · paralela por un punto">La paralela por un punto</PageHeading>
+              <PageHeading eyebrow="Explicar; paralela por un punto">La paralela por un punto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Paralela a r: 2x + 5y − 4 = 0 que pasa por T(−1, 4).</p>
@@ -185,16 +185,14 @@ export default function A95AnaliticaParalelas() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La paralela por T</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La paralela por T</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   La recta r es y = ½x + 1. Arrastra Q para que la recta <strong>TQ</strong> sea <strong>paralela a r</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

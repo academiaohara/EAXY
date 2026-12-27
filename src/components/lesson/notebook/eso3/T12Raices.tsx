@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { IsoCube, PrimeChips } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 const LEFT = 46;
 const RIGHT = 446;
 const MIN_V = 0;
@@ -152,7 +153,7 @@ export default function T12Raices() {
           const figOpacity = beat >= 3 ? 0.3 : 1;
           return (
             <>
-              <PageHeading eyebrow="Explicar · inversa de la potencia">Raíz n-ésima y raíces exactas</PageHeading>
+              <PageHeading eyebrow="Explicar; inversa de la potencia">Raíz n-ésima y raíces exactas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -245,7 +246,7 @@ export default function T12Raices() {
           const u = 36;
           return (
             <>
-              <PageHeading eyebrow="Explicar · exponente racional">Radicales y potencias fraccionarias</PageHeading>
+              <PageHeading eyebrow="Explicar; exponente racional">Radicales y potencias fraccionarias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -283,7 +284,7 @@ export default function T12Raices() {
                       {beat >= 1 && (
                         <>
                           <text x={300} y={160} fontSize={14} fill={C.muted}>
-                            una cara: 3² = 9
+                            {hsub("una cara: 3² = 9")}
                           </text>
                           <text x={300} y={186} fontSize={15} fontWeight={600} fill={C.tangent}>
                             cara = 27<Sup>2/3</Sup> = 9
@@ -330,7 +331,7 @@ export default function T12Raices() {
           const xN = (n: number) => 56 + n * 46;
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuando no es exacta">Raíz entera y aproximación</PageHeading>
+              <PageHeading eyebrow="Explicar; cuando no es exacta">Raíz entera y aproximación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -375,7 +376,7 @@ export default function T12Raices() {
                       </g>
                     ))}
                     <text x={30} y={142} textAnchor="end" fontSize={12} fill={C.muted}>
-                      {cube ? "n³" : "n²"}
+                      {hsub(cube ? "n³" : "n²")}
                     </text>
                     <text x={30} y={190} textAnchor="end" fontSize={12} fill={C.muted}>
                       n
@@ -404,16 +405,14 @@ export default function T12Raices() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Sitúa cada expresión en la recta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Sitúa cada expresión en la recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra A, B y C sobre la recta numérica hasta su valor exacto:</p>
                 <Formula tex="A = \sqrt{\dfrac{25}{4}} \qquad B = \sqrt[3]{8^2} \qquad C = 16^{3/4}" />
                 <Note tone="blue">Cada marca pequeña vale 0,5.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

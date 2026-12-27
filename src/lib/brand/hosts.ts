@@ -3,6 +3,7 @@
  *   illi.com             → portada de illi education
  *   school.illi.com      → illi school (su «/» es /school; el resto de rutas de School tal cual)
  *   university.illi.com  → illi university (su «/» es /universidad)
+ * Las rutas de la casa (`/comunidad`) viven en el dominio raíz.
  * Sin la variable no hace nada (desarrollo y despliegues de vista previa).
  * Para probarlo en local: ILLI_ROOT_DOMAIN=localhost y abrir school.localhost:3000.
  */
@@ -16,6 +17,9 @@ export type HostRoute =
 
 /** Rutas que sirven igual en cualquier subdominio: cuenta, API, ficheros y piezas de Next. */
 const SHARED_PREFIXES = ["/login", "/registro", "/auth", "/api", "/brand", "/lesson", "/_next", "/preview"];
+
+/** Rutas de illi education (dominio raíz), comunes a School y University. */
+const ROOT_PREFIXES = ["/comunidad"];
 
 const startsWithSegment = (pathname: string, prefix: string) =>
   pathname === prefix || pathname.startsWith(`${prefix}/`);
@@ -55,6 +59,9 @@ export function resolveHostRoute(hostname: string, pathname: string, rootDomain:
 
   const isUniversity = startsWithSegment(pathname, "/universidad");
   const isSchoolHome = startsWithSegment(pathname, "/school");
+  const isRootPage = ROOT_PREFIXES.some((prefix) => startsWithSegment(pathname, prefix));
+
+  if (isRootPage) return site === "root" ? { kind: "next" } : { kind: "redirect", site: "root", pathname };
 
   if (site === "root") {
     if (pathname === "/") return { kind: "next" };

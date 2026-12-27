@@ -1,15 +1,15 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Dispenser } from "./sociedad";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "../fq2/movimiento";
 
 /** Física y Química 3.º ESO · 10 Química y sociedad · 2. Seguridad y etiquetado de productos químicos. */
 
-/** Reto: la etiqueta de la lejía dice 20 mL por litro de agua; preparar un cubo de 5 L. */
+/** Reto: la etiqueta ficticia dice 20 mL por litro de agua; preparar un cubo de 5 L. */
 export const DOSE = 20;
 export const BUCKET = 5;
 
@@ -21,33 +21,32 @@ const validate = (raw: unknown): State => {
   return { ml: ok ? (s.ml as number) : 40, checked: s.checked === true };
 };
 
-/** mL de lejía por litro de agua. */
+/** mL de concentrado por litro de agua. */
 export const perLitre = (ml: number) => ml / BUCKET;
 
 export function checkDose(ml: number) {
   const d = perLitre(ml);
-  if (d === DOSE) return { ok: true, message: "Conseguido: 20 mL por litro · 5 L = 100 mL de lejía. Ni más ni menos de lo que dice la etiqueta." };
-  if (d > DOSE) return { ok: false, message: `${ml} mL en 5 L son ${d} mL por litro: más de lo que indica la etiqueta. Gastas producto de más y la mezcla irrita más.` };
-  return { ok: false, message: `${ml} mL en 5 L son ${d} mL por litro: menos de lo que indica la etiqueta, y no desinfecta bien.` };
+  if (d === DOSE) return { ok: true, message: "Conseguido: 20 mL por litro · 5 L = 100 mL de concentrado. Ni más ni menos de lo que dice la etiqueta." };
+  if (d > DOSE) return { ok: false, message: `${ml} mL en 5 L son ${d} mL por litro: más de lo que indica la etiqueta. Retira una dosis y vuelve a comparar.` };
+  return { ok: false, message: `${ml} mL en 5 L son ${d} mL por litro: menos de lo que indica la etiqueta. Añade otra dosis y compara.` };
 }
 
 /** Pictograma CLP: rombo de borde rojo con un símbolo sencillo dentro. */
 function Pictogram({ x, y, symbol, size = 34 }: { x: number; y: number; symbol: "!" | "corrosivo" | "llama"; size?: number }) {
   return (
     <g>
-      <path d={`M${x},${y - size} L${x + size},${y} L${x},${y + size} L${x - size},${y} z`} fill="#fffef7" stroke="#d0342c" strokeWidth={4} />
-      {symbol === "!" && (
-        <text x={x} y={y + 12} textAnchor="middle" fontSize={size} fontWeight={700} fill={C.ink}>
-          !
-        </text>
-      )}
-      {symbol === "corrosivo" && (
-        <g stroke={C.ink} strokeWidth={2.4} fill="none">
-          <path d={`M${x - 14},${y - 12} l6,10 M${x + 8},${y - 12} l6,10`} />
-          <path d={`M${x - 16},${y + 10} h32`} />
-        </g>
-      )}
-      {symbol === "llama" && <path d={`M${x},${y + 14} c-12,-4 -10,-18 0,-28 c2,10 12,12 8,22 c-2,4 -5,6 -8,6 z`} fill={C.ink} />}
+      <path d={`M${x},${y - size} L${x + size},${y} L${x},${y + size} L${x - size},${y} z`} fill="#fffef7" stroke="#d0342c" strokeWidth={4} strokeLinejoin="round" />
+      <g transform={`translate(${x} ${y}) scale(${size / 34})`} fill="#12191e">
+        {symbol === "!" && <path d="M-4-19H4L2 6H-2ZM-4 14a4 4 0 1 0 8 0a4 4 0 1 0-8 0" />}
+        {symbol === "corrosivo" && <>
+          {[-9,9].map(dx=><g key={dx} transform={`translate(${dx} -4)`}>
+            <path d="M6-9L-6-3Q-9 2-3 2L8-5" fill="none" stroke="#12191e" strokeWidth={2}/>
+            <path d="M7-3Q3 4 7 4Q11 4 7-3" />
+          </g>)}
+          <path d="M-19 6H-4V11H-14ZM0 12L9 5H18L13 10H8L4 16Z" />
+        </>}
+        {symbol === "llama" && <path d="M-13 12Q-20 1-8-9Q-10-2-6 0Q1-8-2-22Q9-14 8-3L12-8Q21 9 8 13Q11 6 3 0Q4 6-4 13ZM-13 16H13V19H-13Z" />}
+      </g>
     </g>
   );
 }
@@ -71,26 +70,26 @@ export default function L47Etiquetado() {
       beats: 2,
       tutor: {
         say: ["Leer la etiqueta y seguirla es la primera norma de seguridad."],
-        doubts: [{ id: "mezclar", label: "¿Por qué no se mezclan productos?", message: "La lejía con amoniaco o con un ácido desprende gases tóxicos, como el cloro." }],
+        doubts: [{ id: "mezclar", label: "¿Por qué no se mezclan productos?", message: "La lejía con amoniaco o con un ácido desprende gases tóxicos." }],
       },
     },
     {
       title: "Prepara la dilución de la etiqueta",
       done: solved,
       tutor: {
-        say: ["La etiqueta de la lejía dice: 20 mL por cada litro de agua. Prepara un cubo de 5 L."],
+        say: ["La etiqueta ficticia dice: 20 mL por cada litro de agua. Mide la cantidad para 5 L de agua en el simulador."],
         doubts: [{ id: "pista", label: "Dame una pista", message: "Si un litro lleva 20 mL, cinco litros llevan cinco veces más." }],
       },
     },
   ];
 
   return (
-    <Notebook lessonId="fq3-47" title="Seguridad y etiquetado de productos químicos" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-47" title="Seguridad y etiquetado de productos químicos" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · pictogramas CLP">Leer la etiqueta</PageHeading>
+              <PageHeading eyebrow="Explicar; pictogramas CLP">Leer la etiqueta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -102,22 +101,37 @@ export default function L47Etiquetado() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Pictogramas de peligro">
-                    <Pictogram x={120} y={140} symbol="corrosivo" />
-                    <text x={120} y={200} textAnchor="middle" fontSize={12} fill={C.ink}>
+                    <rect x={28} y={32} width={424} height={248} rx={12} fill="#fffef7" stroke={C.ink} strokeWidth={1.6} />
+                    <rect x={28} y={32} width={424} height={36} rx={12} fill="#d0342c1c" />
+                    <text x={240} y={55} textAnchor="middle" fontSize={13} fontWeight={700} fill="#d0342c">
+                      ETIQUETA CLP · ADVERTENCIA: PELIGRO / ATENCIÓN
+                    </text>
+
+                    <Pictogram x={112} y={142} symbol="corrosivo" />
+                    <text x={112} y={204} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.ink}>
                       corrosivo
                     </text>
-                    {beat >= 1 && (
-                      <>
-                        <Pictogram x={240} y={140} symbol="llama" />
-                        <text x={240} y={200} textAnchor="middle" fontSize={12} fill={C.ink}>
-                          inflamable
-                        </text>
-                        <Pictogram x={360} y={140} symbol="!" />
-                        <text x={360} y={200} textAnchor="middle" fontSize={12} fill={C.ink}>
-                          irritante
-                        </text>
-                      </>
-                    )}
+                    <text x={112} y={222} textAnchor="middle" fontSize={11} fill={C.muted}>
+                      daña piel y metal
+                    </text>
+
+                    <g opacity={beat >= 1 ? 1 : 0.15}>
+                      <Pictogram x={240} y={142} symbol="llama" />
+                      <text x={240} y={204} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.ink}>
+                        inflamable
+                      </text>
+                      <text x={240} y={222} textAnchor="middle" fontSize={11} fill={C.muted}>
+                        arde rápido
+                      </text>
+
+                      <Pictogram x={368} y={142} symbol="!" />
+                      <text x={368} y={204} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.ink}>
+                        irritante
+                      </text>
+                      <text x={368} y={222} textAnchor="middle" fontSize={11} fill={C.muted}>
+                        irrita ojos o piel
+                      </text>
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -126,7 +140,7 @@ export default function L47Etiquetado() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · normas sencillas">Seguridad en casa</PageHeading>
+              <PageHeading eyebrow="Explicar; normas sencillas">Seguridad en casa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -139,22 +153,37 @@ export default function L47Etiquetado() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="No mezclar lejía y amoniaco">
-                    <rect x={80} y={100} width={70} height={120} rx={10} fill={`${C.curve}22`} stroke={C.ink} />
-                    <text x={115} y={240} textAnchor="middle" fontSize={12} fill={C.ink}>
+                    {/* Botella lejía */}
+                    <rect x={92} y={64} width={26} height={14} rx={3} fill={C.muted} stroke={C.ink} strokeWidth={1.3} />
+                    <path d="M92,78 L72,96 V206 q0,8 8,8 H130 q8,0 8,-8 V96 L118,78 Z" fill={`${C.curve}22`} stroke={C.ink} strokeWidth={1.6} strokeLinejoin="round" />
+                    <rect x={80} y={126} width={50} height={34} rx={4} fill="#fffef7" stroke={C.ink} strokeWidth={1} />
+                    <text x={105} y={147} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.ink}>
                       lejía
                     </text>
-                    <rect x={330} y={100} width={70} height={120} rx={10} fill={`${C.tangent}22`} stroke={C.ink} />
-                    <text x={365} y={240} textAnchor="middle" fontSize={12} fill={C.ink}>
+
+                    {/* Botella amoniaco */}
+                    <rect x={362} y={64} width={26} height={14} rx={3} fill={C.muted} stroke={C.ink} strokeWidth={1.3} />
+                    <path d="M362,78 L342,96 V206 q0,8 8,8 H400 q8,0 8,-8 V96 L388,78 Z" fill={`${C.tangent}22`} stroke={C.ink} strokeWidth={1.6} strokeLinejoin="round" />
+                    <rect x={350} y={126} width={50} height={34} rx={4} fill="#fffef7" stroke={C.ink} strokeWidth={1} />
+                    <text x={375} y={147} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.ink}>
                       amoniaco
                     </text>
-                    <text x={240} y={170} textAnchor="middle" fontSize={40} fill="#d0342c">
+
+                    {/* Prohibido mezclar */}
+                    <circle cx={240} cy={144} r={30} fill="#fffef7" stroke="#d0342c" strokeWidth={3} />
+                    <text x={240} y={156} textAnchor="middle" fontSize={34} fontWeight={700} fill="#d0342c">
                       ✕
                     </text>
-                    {beat >= 1 && (
-                      <text x={240} y={290} textAnchor="middle" fontSize={13} fill={C.ink}>
-                        cada producto en su envase original
+                    <text x={240} y={196} textAnchor="middle" fontSize={12} fontWeight={700} fill="#d0342c">
+                      NO MEZCLAR · gas tóxico
+                    </text>
+
+                    <g opacity={beat >= 1 ? 1 : 0.15}>
+                      <rect x={44} y={248} width={392} height={34} rx={10} fill={`${C.tangent}14`} stroke={C.tangent} strokeWidth={1.2} />
+                      <text x={240} y={269} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.tangent}>
+                        Cada producto en su envase original · guantes y ventilación
                       </text>
-                    )}
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -162,44 +191,19 @@ export default function L47Etiquetado() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Prepara la dilución de la etiqueta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Prepara la dilución de la etiqueta</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">La etiqueta de la lejía dice: «Diluir 20 mL por cada litro de agua». ¿Cuánta lejía echas en un cubo de 5 L?</p>
-                <p className="nb-caption">Arrastra el punto de la escala del vaso medidor.</p>
+                <p className="nb-lead">La etiqueta ficticia dice: «Diluir 20 mL por cada litro de agua». ¿Cuánto concentrado necesitas para 5 L de agua?</p>
+                <p className="nb-caption">Pulsa el dosificador para llenar el vaso. Si te pasas, retira una dosis.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: lejía para un cubo de 5 litros">
-                  <rect x={40} y={40} width={150} height={90} rx={6} fill="#fffef7" stroke={C.ink} />
-                  <Pictogram x={80} y={85} symbol="corrosivo" size={24} />
-                  <text x={112} y={78} fontSize={11} fill={C.ink}>
-                    LEJÍA
-                  </text>
-                  <text x={112} y={94} fontSize={10} fill={C.ink}>
-                    20 mL por
-                  </text>
-                  <text x={112} y={107} fontSize={10} fill={C.ink}>
-                    litro de agua
-                  </text>
-                  <path d="M250,110 v120 h50 v-120" fill="none" stroke={C.ink} strokeWidth={1.6} />
-                  <rect x={251} y={230 - (state.ml / 200) * 118} width={48} height={(state.ml / 200) * 118} fill={`${C.secant}77`} />
-                  <text x={275} y={250} textAnchor="middle" fontSize={12} fill={C.ink}>
-                    {`${state.ml} mL`}
-                  </text>
-                  <path d="M340,120 l10,110 h70 l10,-110 z" fill={`${C.curve}22`} stroke={C.ink} strokeWidth={1.6} />
-                  <text x={385} y={180} textAnchor="middle" fontSize={13} fill={C.curve}>
-                    5 L
-                  </text>
-                  <text x={385} y={250} textAnchor="middle" fontSize={12} fill={solved ? C.tangent : C.ink}>
-                    {`${perLitre(state.ml)} mL/L`}
-                  </text>
-                  <Scale x0={110} y={295} width={240} min={0} max={200} step={20} value={state.ml} label="lejía" unit="mL" color={C.secant} onChange={(ml) => setState((s) => (s.ml === ml ? s : { ml, checked: false }))} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: dosificador virtual para 5 litros" data-notebook-interactive>
+                  <Dispenser  value={state.ml} change={(ml) => setState((s) => s.ml === ml ? s : { ml, checked: false })} />
                 </svg>
               </div>
             </div>

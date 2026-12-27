@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, PointOnCurve, Tag } from "../kit";
@@ -164,7 +164,7 @@ export default function A59FuncionTablaGrafica() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · método en 4 pasos">De la fórmula a la gráfica</PageHeading>
+              <PageHeading eyebrow="Explicar; método en 4 pasos">De la fórmula a la gráfica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -221,7 +221,7 @@ export default function A59FuncionTablaGrafica() {
           const symX = 4 - state.parX;
           return (
             <>
-              <PageHeading eyebrow="Explorar · simetría respecto al vértice">Una parábola: y = x² − 4x</PageHeading>
+              <PageHeading eyebrow="Explorar; simetría respecto al vértice">Una parábola: y = x² − 4x</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -291,7 +291,7 @@ export default function A59FuncionTablaGrafica() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · variación porcentual en tabla">Un coche que se deprecia</PageHeading>
+              <PageHeading eyebrow="Explicar; variación porcentual en tabla">Un coche que se deprecia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -300,7 +300,7 @@ export default function A59FuncionTablaGrafica() {
                   </p>
                   <Reveal at={1} beat={beat}>
                     <Note tone="blue">
-                      <strong>t = 0:</strong> 12 000 € · <strong>t = 1:</strong> 9 600 € · <strong>t = 2:</strong> 7 680 € ·{" "}
+                      <strong>t = 0:</strong> 12 000 €; <strong>t = 1:</strong> 9 600 €; <strong>t = 2:</strong> 7 680 € ·{" "}
                       <strong>t = 3:</strong> 12 000 · 0,8³ = <strong>6 144 €</strong>.
                     </Note>
                   </Reveal>
@@ -348,7 +348,7 @@ export default function A59FuncionTablaGrafica() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Tabla y gráfica de y = x² − 4x</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Tabla y gráfica de y = x² − 4x</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -360,9 +360,7 @@ export default function A59FuncionTablaGrafica() {
                   Tabla actual: (0, {es(state.y0)}), (1, {es(state.y1)}), (2, {es(state.y2)}), (3, {es(state.y3)}), (4, {es(state.y4)}).
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

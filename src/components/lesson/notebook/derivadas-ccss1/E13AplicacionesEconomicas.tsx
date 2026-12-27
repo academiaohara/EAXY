@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve, Tag } from "../kit";
@@ -164,7 +164,7 @@ export default function E13AplicacionesEconomicas() {
             b = ix - cx;
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos curvas y su diferencia">
+              <PageHeading eyebrow="Explicar; dos curvas y su diferencia">
                 Ingresos, costes y beneficio
               </PageHeading>
               <div className="nb-columns">
@@ -214,7 +214,7 @@ export default function E13AplicacionesEconomicas() {
             m = dProfit(p);
           return (
             <>
-              <PageHeading eyebrow="Explicar · la pendiente del beneficio">Beneficio marginal</PageHeading>
+              <PageHeading eyebrow="Explicar; la pendiente del beneficio">Beneficio marginal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -261,7 +261,7 @@ export default function E13AplicacionesEconomicas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Atención · el dominio">Con capacidad limitada</PageHeading>
+              <PageHeading eyebrow="Atención; el dominio">Con capacidad limitada</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">La fábrica solo puede producir hasta 12 unidades.</p>
@@ -307,7 +307,7 @@ export default function E13AplicacionesEconomicas() {
           const best = Math.abs(q - 10) < 1e-9;
           return (
             <>
-              <PageHeading eyebrow="Ver · el coste medio es una pendiente">Coste medio mínimo</PageHeading>
+              <PageHeading eyebrow="Ver; el coste medio es una pendiente">Coste medio mínimo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -354,7 +354,7 @@ export default function E13AplicacionesEconomicas() {
           cc = cost2(c);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               La producción óptima
             </PageHeading>
             <div className="nb-columns">
@@ -369,9 +369,7 @@ export default function E13AplicacionesEconomicas() {
                   Con {es(c)} unidades, B = {es(ic)} − {es(cc)} = {es(ic - cc)} €.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

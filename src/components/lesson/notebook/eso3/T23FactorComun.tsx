@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const PAQUETE_SRC = "/lesson/notebook/algebra-3eso/lote-paquetes.png";
 
 function PaqueteFallback({ x, y }: { x: number; y: number }) {
@@ -163,7 +164,7 @@ export default function T23FactorComun() {
           const gap = beat >= 1 ? 0 : 26;
           return (
             <>
-              <PageHeading eyebrow="Explicar · recoger el factor repetido">La propiedad distributiva al revés</PageHeading>
+              <PageHeading eyebrow="Explicar; recoger el factor repetido">La propiedad distributiva al revés</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -219,7 +220,7 @@ export default function T23FactorComun() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · menor exponente y el 1 que queda">Con varias letras</PageHeading>
+              <PageHeading eyebrow="Explicar; menor exponente y el 1 que queda">Con varias letras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -290,7 +291,7 @@ export default function T23FactorComun() {
                           x : x = 1 (¡nunca desaparece!)
                         </text>
                         <text x={240} y={276} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.ink}>
-                          xy + x² + x = x(y + x + 1)
+                          {hsub("xy + x² + x = x(y + x + 1)")}
                         </text>
                       </g>
                     )}
@@ -304,7 +305,7 @@ export default function T23FactorComun() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · simplificar operaciones">Para calcular con facilidad</PageHeading>
+              <PageHeading eyebrow="Explicar; simplificar operaciones">Para calcular con facilidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -381,7 +382,7 @@ export default function T23FactorComun() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Factoriza 6x²y + 9xy² + 3xy</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Factoriza 6x²y + 9xy² + 3xy</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -392,9 +393,7 @@ export default function T23FactorComun() {
                   {dividesAll ? `${factorTxt}(${q1} + ${q2} + ${q3})` : "no divide exactamente a los tres términos"}
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

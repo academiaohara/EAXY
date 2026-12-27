@@ -1,0 +1,33 @@
+import { renglones } from "@/components/lesson/notebook/uni-emp/tema7";
+import type { DoubtSection } from "@/lib/tutor/doubts";
+import { duda, type TestDoubts } from "../maquinas-electricas/duda";
+
+const r = String.raw;
+const en = (at: number, id: string, question: string, pasos: [string, string][], result: string): DoubtSection => ({
+  at,
+  doubts: [duda(id, question, pasos.map(([say, tex]) => ({ say, tex })), result)],
+});
+
+/** Tema 7. La dirección de la empresa: «¿por qué?» de los pasos, por id de pregunta. */
+export const DUDAS_TEMA_7: TestDoubts = {
+  "e7-ambito-funciones": [en(2, "e7-am-igual", "¿Entonces todos los niveles hacen lo mismo?", [["Hacemos las mismas cuatro funciones.", renglones("planificar; organizar; personas; controlar")], ["Lo que cambiamos es el tiempo que dedicamos a cada una.", renglones("arriba: más planificar", "abajo: más controlar")]], "Las funciones son las mismas; el reparto, no.")],
+  "e7-eficaz": [en(2, "e7-ef-dato", "¿Qué dato la haría eficiente?", [["Necesitamos los recursos y otro año con el que comparar.", renglones("año 2: 900 000 €", "año 3: 700 000 €")], ["Si logramos lo mismo con menos, hay más eficiencia.", renglones("mismo resultado, menos dinero")]], "Haberlo logrado con menos recursos.")],
+  "e7-eficiencia-cuentas": [en(2, "e7-ec-horas", "¿Se puede comparar solo con las horas?", [["Aquí sí, porque los dos hacen los mismos muebles.", r`60 < 80`], ["Si el resultado fuera distinto, tendríamos que dividir.", r`\dfrac{\text{muebles}}{\text{horas}}`]], "Solo cuando el resultado es el mismo.")],
+  "e7-control": [en(2, "e7-co-corregir", "¿Corregir no es ya planificar otra vez?", [["Controlamos cuando medimos, comparamos y ajustamos.", renglones("medir; comparar; corregir")], ["Si cambiamos el objetivo del año, volvemos a planificar.", renglones("nuevo objetivo: nuevo plan")]], "El ajuste es parte del control, y cierra el ciclo.")],
+  "e7-especializar": [en(2, "e7-es-mas", "¿Hay más inconvenientes?", [["Al repetir lo mismo todo el día nos aburrimos.", renglones("desmotivación; estrés")], ["Y eso lo notamos en faltas y retrasos.", renglones("más bajas")]], "Sí: la monotonía.")],
+  "e7-cadena": [en(1, "e7-ca-suma", "¿Por qué no se suman los tres tiempos?", [["Una unidad concreta tarda la suma en recorrer la cadena.", r`5 + 8 + 6 = 19`], ["Pero mientras tanto trabajamos en otras a la vez.", renglones("puesto 1: unidad 3", "puesto 2: unidad 2", "puesto 3: unidad 1")]], "La suma dice cuánto tarda una; el máximo, cada cuánto sale una.")],
+  "e7-enriquecer": [en(1, "e7-en-ampliar", "¿Y ampliar el puesto qué sería?", [["Le daríamos más tareas parecidas a las suyas.", renglones("montar y además embalar")], ["Al enriquecer le damos decisiones.", renglones("cuándo, cómo y si está bien")]], "Ampliar es más cantidad; enriquecer, más responsabilidad.")],
+  "e7-divisiones": [en(1, "e7-di-producto", "¿Cómo distingo cliente de producto?", [["Preguntamos qué nombra cada división.", renglones("Camas; Mesas: lo que se vende")], ["Si nombra a quien paga, es por cliente.", renglones("Hospitales: quien compra")]], "Producto es lo vendido; cliente, quien lo compra.")],
+  "e7-funcional": [en(2, "e7-fu-crecer", "¿Qué pasa si la empresa se diversifica?", [["Cada departamento tendría que atender cosas muy distintas.", renglones("marketing: coches y yogures")], ["Tardaríamos más en decidir sobre cada una.", renglones("mejor: una división por producto")]], "La estructura funcional se queda corta.")],
+  "e7-matricial": [en(2, "e7-ma-ventaja", "¿Qué se gana con dos jefes?", [["Movemos a los especialistas entre proyectos.", renglones("marzo: tren; abril: barco")], ["Y siguen aprendiendo con los de su oficio.", renglones("departamento de Diseño")]], "Flexibilidad, a cambio de posibles choques.")],
+  "e7-falsa-organizacion": [en(3, "e7-fa-utilidad", "¿Para qué conviene conocer la informal?", [["Descubrimos a quién acude la gente cuando algo falla.", renglones("todos preguntan a Sol")], ["Si queremos que un cambio funcione, contamos antes con esa persona.", renglones("primero, Sol")]], "Porque influye en el trabajo aunque no esté dibujada.")],
+  "e7-jefes": [en(1, "e7-je-niveles", "¿Cuántos niveles hay?", [["Contamos los de jefes.", renglones("6 jefes; 1 directora: 2 niveles")], ["Y sumamos el de los operarios.", r`2 + 1 = 3`]], "Tres, contando a los operarios.")],
+  "e7-descentralizar": [en(2, "e7-de-arreglo", "¿Cómo se reduce ese problema?", [["Fijamos en la sede unos límites comunes.", renglones("entre 70 € y 110 €")], ["Dentro de ellos dejamos decidir a cada hotel.", renglones("hoy: 85 €")]], "Con reglas comunes y libertad dentro de ellas.")],
+  "e7-perfil": [en(2, "e7-pe-actitud", "¿El perfil es solo formación?", [["Incluimos también habilidades y actitudes.", renglones("saber; saber hacer; querer")], ["Las sacamos todas de las tareas.", renglones("atender quejas: paciencia")]], "No: conocimientos, habilidades y actitudes.")],
+  "e7-externo": [en(1, "e7-ex-interno", "¿Qué medios usa el interno?", [["Avisamos a quienes ya trabajan en la empresa.", renglones("tablón; boletín; reuniones")], ["Y ascendemos o trasladamos a alguien.", renglones("de técnica a encargada")]], "Los que solo llegan a la plantilla.")],
+  "e7-fiable": [en(2, "e7-fi-ambas", "¿Una prueba válida tiene que ser fiable?", [["Si la nota cambia cada vez, no sabemos cuál usar.", renglones("8; 4; 6")], ["Y con una nota al azar no predecimos nada.", renglones("sin fiabilidad no hay validez")]], "Sí: la fiabilidad hace falta, aunque no basta.")],
+  "e7-desarrollo": [en(2, "e7-ds-capacitar", "¿Cuándo sería capacitación?", [["Si le enseñamos algo que necesita ya en su puesto.", renglones("nuevo programa de averías")], ["Buscamos que haga mejor lo que hace hoy.", renglones("puesto actual")]], "Cuando la mejora es para el puesto actual.")],
+  "e7-objetiva": [en(1, "e7-ob-siempre", "¿Es siempre mejor la objetiva?", [["Evitamos discutir sobre el número.", renglones("184 piezas")], ["Pero dejamos fuera lo que no se cuenta.", renglones("ayudar a un compañero")]], "No: por eso se combinan las dos.")],
+  "e7-retribucion": [en(2, "e7-re-total", "¿Y la retribución extrínseca completa?", [["Sumamos la directa y la indirecta.", r`27\,000 + 800 = 27\,800 \text{ €}`], ["La intrínseca no la podemos poner en euros.", renglones("orgullo; satisfacción")]], "27 800 €, más lo que no se mide en dinero.")],
+  "e7-comision": [en(2, "e7-cm-tanto", "¿De dónde sale el 0,02?", [["Dividimos el tanto por ciento entre 100.", r`\dfrac{2}{100} = 0{,}02`], ["Comprobamos: de cada 100 € vendidos cobramos 2.", r`250 \cdot 2 = 500`]], "Es el 2 % escrito en tanto por uno.")],
+};

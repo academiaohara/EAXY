@@ -37,7 +37,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Tecnología 1.º ESO · 09 Digitalización del entorno personal", () => {
+describe("Tecnología 1.º ESO; 09 Digitalización del entorno personal", () => {
   it("las siete lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("dispositivos-hardware-software")).toBe("tec1-59");
     expect(notebookTopicForLesson("sistema-operativo-almacenamiento-copias")).toBe("tec1-60");
@@ -57,9 +57,9 @@ describe("Tecnología 1.º ESO · 09 Digitalización del entorno personal", () =
     expect(alphabet([true, true, true, true])).toBe(94);
     expect(crackSeconds([true, false, false, false], 12)).toBeGreaterThan(YEAR);
     expect(crackSeconds([true, false, false, false], 11)).toBeLessThan(YEAR);
-    expect(describeTime(26 ** 6 / 1e9)).toBe("≈ 0,3 s");
-    expect(describeTime(3600)).toBe("= 1 hora");
-    expect(describeTime(3 * YEAR)).toBe("= 3 años");
+    expect(describeTime(26 ** 6 / 1e9)).toBe("≈\u00A00,3 s");
+    expect(describeTime(3600)).toBe("=\u00A01 hora");
+    expect(describeTime(3 * YEAR)).toBe("=\u00A03 años");
     expect(license(false, 1)).toBe("CC BY-NC-SA");
     expect(license(true, 2)).toBe("CC BY-ND");
   });
@@ -69,10 +69,10 @@ describe("Tecnología 1.º ESO · 09 Digitalización del entorno personal", () =
     expect(checkLayers([1, 2, 0]).message).toMatch(/Abajo está aplicaciones/);
     expect(checkLayers([1, 0, 2]).message).toMatch(/sistema operativo/);
     expect(checkUsb(50).ok).toBe(true);
-    expect(checkUsb(60).message).toMatch(/No cabe: .* = 9000 MB/);
+    expect(checkUsb(60).message).toMatch(/No\scabe:\s.*\s=\s9000\sMB/);
     expect(checkUsb(10).message).toMatch(/quedan 4000 MB libres/);
     expect(checkDownload(3).ok).toBe(true);
-    expect(checkDownload(2).message).toMatch(/600 · 8 ÷ 50 = 96 s, más de un minuto/);
+    expect(checkDownload(2).message).toMatch(/600\s·\s8\s÷\s50\s=\s96\ss,\smás\sde\sun\sminuto/);
     expect(checkDownload(4).message).toMatch(/hay una conexión más lenta/);
     expect(checkSearch([true, true, true]).ok).toBe(true);
     expect(checkSearch([true, true, false]).message).toMatch(/«Blog: mi casa con energía solar» no es un documento PDF/);
@@ -162,5 +162,50 @@ describe("Tecnología 1.º ESO · 09 Digitalización del entorno personal", () =
     press(control(/^uso comercial: /), "Enter");
     press(control(/^modificar: /), "Enter");
     expect(check()).toBe("true");
+  });
+
+  it("ninguna página de reto contiene campos textbox", () => {
+    for (const [id, Lesson, pages] of WITH_RETO) {
+      openAt(id, pages - 1);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+    }
+  });
+
+  it("las exploraciones interactivas de L59 y L64 responden y actualizan su estado", () => {
+    openAt("tec1-59", 1);
+    render(<L59 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const ramBtn = screen.getByRole("button", { name: "Simular corte de corriente en RAM y disco" });
+    expect(ramBtn.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(ramBtn);
+    expect(ramBtn.getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByText("RAM: trabajo activo")).toBeTruthy();
+    cleanup();
+
+    openAt("tec1-64", 1);
+    render(<L64 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 3" }));
+    const linkBtn = screen.getByRole("button", { name: "Mostrar u ocultar el enlace real al pasar el ratón" });
+    expect(linkBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(linkBtn);
+    expect(linkBtn.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText(/roba-claves\.top/)).toBeTruthy();
+  });
+
+  it("ningún path ni polygon del Tema 09 contiene NaN ni Infinity", () => {
+    for (const [id, Lesson, pages] of LESSONS) {
+      for (let page = 0; page < pages; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of container.querySelectorAll("path, polygon")) {
+          const d = el.getAttribute("d") ?? "";
+          const points = el.getAttribute("points") ?? "";
+          expect(`${d} ${points}`).not.toMatch(/NaN|Infinity/);
+        }
+        cleanup();
+      }
+    }
   });
 });

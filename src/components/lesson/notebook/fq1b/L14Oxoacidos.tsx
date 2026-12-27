@@ -1,12 +1,15 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Control } from "../fq4/laboratorio";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Rail } from "../fq2/atomo";
+
 import { Arrow } from "../fq2/fuerzas";
+import { MatrazAcidoSketch } from "./tema4-sketches";
 
 /** Física y Química 1.º Bachillerato · 04 Formulación inorgánica · 2. Hidróxidos y oxoácidos. */
 
@@ -36,9 +39,17 @@ const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 
 export function checkPerchloric(h: number, o: number) {
   const x = chlorineOx(h, o);
-  if (h !== TARGET.h) return { ok: false, message: `Los oxoácidos del cloro tienen un solo hidrógeno: HClO, HClO₂, HClO₃ y HClO₄. Con ${h} queda ${acidFormula(h, o)}, que no es ninguno de ellos.` };
+  if (h !== TARGET.h)
+    return {
+      ok: false,
+      message: `Los oxoácidos del cloro tienen un solo hidrógeno: HClO, HClO₂, HClO₃ y HClO₄. Con ${h} queda ${acidFormula(h, o)}, que no es ninguno de ellos.`,
+    };
   if (x > 7) return { ok: false, message: `Con ${o} oxígenos el cloro tendría ${signed(x)}, y su máximo es +7 (siete electrones de valencia).` };
-  if (x !== 7) return { ok: false, message: `${acidFormula(h, o)}: 1 + x − ${2 * o} = 0, así que x = ${signed(x)}. Es el ${chlorineAcid(x)}. «Per-…-ico» corresponde al número más alto, +7.` };
+  if (x !== 7)
+    return {
+      ok: false,
+      message: `${acidFormula(h, o)}: 1 + x − ${2 * o} = 0, así que x = ${signed(x)}. Es el ${chlorineAcid(x)}. «Per-…-ico» corresponde al número más alto, +7.`,
+    };
   return { ok: true, message: "Conseguido: HClO₄, 1 + 7 − 8 = 0. Ácido perclórico, del óxido Cl₂O₇ más agua: Cl₂O₇ + H₂O → 2 HClO₄." };
 }
 
@@ -72,7 +83,13 @@ export default function L14Oxoacidos() {
       beats: 2,
       tutor: {
         say: ["Un oxoácido tiene hidrógeno, un no metal y oxígeno. Su nombre tradicional depende del número de oxidación del no metal."],
-        doubts: [{ id: "iupac", label: "¿Y el nombre de la IUPAC?", message: "Es de adición: el H₂SO₄ es dihidrogeno(tetraoxidosulfato). En la práctica se sigue aceptando «ácido sulfúrico»." }],
+        doubts: [
+          {
+            id: "iupac",
+            label: "¿Y el nombre de la IUPAC?",
+            message: "Es de adición: el H₂SO₄ es dihidrogeno(tetraoxidosulfato). En la práctica se sigue aceptando «ácido sulfúrico».",
+          },
+        ],
       },
     },
     {
@@ -80,18 +97,30 @@ export default function L14Oxoacidos() {
       done: solved,
       tutor: {
         say: ["Monta el ácido perclórico eligiendo cuántos hidrógenos y oxígenos acompañan al cloro."],
-        doubts: [{ id: "pista", label: "Dame una pista", message: "«Per-…-ico» es el número de oxidación más alto del cloro, +7. Usa la neutralidad: 1 + 7 − 2 · (oxígenos) = 0." }],
+        doubts: [
+          {
+            id: "pista",
+            label: "Dame una pista",
+            message: "«Per-…-ico» es el número de oxidación más alto del cloro, +7. Usa la neutralidad: 1 + 7 − 2 · (oxígenos) = 0.",
+          },
+        ],
       },
     },
   ];
 
   return (
-    <Notebook lessonId="fq1b-14" title="Hidróxidos y oxoácidos" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook
+      lessonId="fq1b-14"
+      title="Hidróxidos y oxoácidos"
+      level="Física y Química; 1.º Bachillerato"
+      pages={pages}
+      onReset={() => setState(INITIAL)}
+    >
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · óxido básico más agua">Hidróxidos</PageHeading>
+              <PageHeading eyebrow="Explicar; óxido básico más agua">Hidróxidos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -105,26 +134,39 @@ export default function L14Oxoacidos() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Catión hierro(III) rodeado de tres iones hidróxido">
-                    <circle cx={240} cy={160} r={26} fill={`${C.derivative}33`} stroke={C.derivative} />
-                    <text x={240} y={165} textAnchor="middle" fontSize={14} fill={C.ink}>
-                      Fe³⁺
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <rect x={32} y={24} width={186} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={125} y={39} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      {hsub("Coordinación de OH⁻ en torno al Fe³⁺")}
                     </text>
+
                     {beat >= 1 &&
                       [0, 120, 240].map((a) => {
                         const r = (a * Math.PI) / 180;
+                        const ox = 240 + 76 * Math.sin(r);
+                        const oy = 148 - 76 * Math.cos(r);
                         return (
                           <g key={a}>
-                            <circle cx={240 + 80 * Math.sin(r)} cy={160 - 80 * Math.cos(r)} r={22} fill={`${C.curve}33`} stroke={C.curve} />
-                            <text x={240 + 80 * Math.sin(r)} y={165 - 80 * Math.cos(r)} textAnchor="middle" fontSize={13} fill={C.ink}>
-                              OH⁻
+                            <line x1={240} y1={148} x2={ox} y2={oy} stroke="#d9d0be" strokeWidth={2} strokeDasharray="4 3" />
+                            <circle cx={ox} cy={oy} r={22} fill="#fffef7" stroke={C.curve} strokeWidth={2} />
+                            <text x={ox} y={oy + 5} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.ink}>
+                              <tspan style={{ fontFamily: "system-ui" }}>OH⁻</tspan>
                             </text>
                           </g>
                         );
                       })}
+                    <circle cx={240} cy={148} r={26} fill={`${C.derivative}33`} stroke={C.derivative} strokeWidth={2} />
+                    <text x={240} y={153} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.ink}>
+                      {hsub("Fe³⁺")}
+                    </text>
+
                     {beat >= 1 && (
-                      <text x={240} y={295} textAnchor="middle" fontSize={18} fill={C.ink}>
-                        Fe(OH)₃
-                      </text>
+                      <g>
+                        <rect x={86} y={252} width={308} height={36} rx={11} fill="#fffef7" stroke={C.derivative} strokeWidth={1.4} />
+                        <text x={240} y={275} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
+                          {hsub("Fe(OH)₃ · +3 + 3 · (−1) = 0")}
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -134,7 +176,7 @@ export default function L14Oxoacidos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · óxido ácido más agua">Oxoácidos y sus nombres</PageHeading>
+              <PageHeading eyebrow="Explicar; óxido ácido más agua">Oxoácidos y sus nombres</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -148,23 +190,41 @@ export default function L14Oxoacidos() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Oxoácidos del cloro ordenados por número de oxidación">
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <rect x={32} y={24} width={196} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={130} y={39} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      Oxoácidos del cloro (n.º ox.)
+                    </text>
+                    <MatrazAcidoSketch x={416} y={54} w={50} />
+
                     {LADDER.map((l, i) => {
-                      const y = 250 - i * 55;
+                      const y = 232 - i * 52;
+                      const show = beat >= 1 || i === 2;
                       return (
-                        <g key={l.x} opacity={beat >= 1 || i === 2 ? 1 : 0.25}>
-                          <text x={110} y={y} textAnchor="end" fontSize={16} fill={C.derivative}>
+                        <g key={l.x} opacity={show ? 1 : 0.25}>
+                          <rect
+                            x={86}
+                            y={y - 16}
+                            width={286}
+                            height={36}
+                            rx={9}
+                            fill="#fffef7"
+                            stroke={i === 3 && beat >= 1 ? C.derivative : "#d9d0be"}
+                          />
+                          <rect x={96} y={y - 10} width={42} height={24} rx={7} fill={`${C.derivative}18`} />
+                          <text x={117} y={y + 6} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.derivative}>
                             {signed(l.x)}
                           </text>
-                          <text x={150} y={y} fontSize={18} fill={C.ink}>
-                            {l.f}
+                          <text x={160} y={y + 6} fontSize={17} fontWeight={700} fill={C.ink}>
+                            {hsub(l.f)}
                           </text>
-                          <text x={260} y={y} fontSize={14} fill={C.muted}>
+                          <text x={250} y={y + 6} fontSize={13.5} fill={C.muted}>
                             {l.n}
                           </text>
                         </g>
                       );
                     })}
-                    <Arrow x1={60} y1={265} x2={60} y2={70} color={C.derivative} />
+                    <Arrow x1={54} y1={266} x2={54} y2={70} color={C.derivative} />
                   </svg>
                 </div>
               </div>
@@ -172,57 +232,133 @@ export default function L14Oxoacidos() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye el ácido perclórico</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye el ácido perclórico</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Monta la fórmula del ácido perclórico: elige cuántos átomos de hidrógeno y de oxígeno lleva el cloro.</p>
-                <p className="nb-caption">Arrastra el punto de cada carril. Debajo se calcula el número de oxidación del cloro.</p>
+                <p className="nb-caption">
+                  Añade átomos para construir el oxoácido. Pulsa un H o un O del dibujo para retirarlo. Debe quedar al menos uno de cada tipo.
+                </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: hidrógenos y oxígenos del ácido perclórico">
-                  <circle cx={240} cy={100} r={22} fill={`${C.secant}33`} stroke={solved ? C.tangent : C.secant} />
-                  <text x={240} y={105} textAnchor="middle" fontSize={14} fill={C.ink}>
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: hidrógenos y oxígenos del ácido perclórico">
+                  <rect x={14} y={10} width={250} height={218} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.3} />
+                  <circle cx={139} cy={118} r={20} fill={`${C.secant}33`} stroke={solved ? C.tangent : C.secant} strokeWidth={1.8} />
+                  <text x={139} y={123} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.ink}>
                     Cl
                   </text>
+                  {Array.from({ length: state.h }, (_, i) => {
+                    /** Cada H va unido a un O (H–O–Cl); si hay más H que O, se reparten. */
+                    const parent = ((i % state.o) * 2 * Math.PI) / state.o + Math.PI / 4;
+                    const a = parent + Math.floor(i / state.o) * 0.5;
+                    const direction = Math.atan2(85 * Math.sin(a) - 54 * Math.sin(parent), 85 * Math.cos(a) - 54 * Math.cos(parent));
+                    return (
+                      <Control key={`h${i}`} label={`Retirar hidrógeno ${i + 1}`} act={() => set("h")(state.h - 1)}>
+                        <line
+                          x1={139 + 54 * Math.cos(parent)}
+                          y1={118 + 54 * Math.sin(parent)}
+                          x2={139 + 85 * Math.cos(a) - 9.5 * Math.cos(direction)}
+                          y2={118 + 85 * Math.sin(a) - 9.5 * Math.sin(direction)}
+                          stroke={C.muted}
+                          strokeWidth={1.6}
+                          pointerEvents="none"
+                        />
+                        <circle cx={139 + 85 * Math.cos(a)} cy={118 + 85 * Math.sin(a)} r={9.5} fill="#fffef7" stroke={C.curve} strokeWidth={1.5} />
+                        <text x={139 + 85 * Math.cos(a)} y={122 + 85 * Math.sin(a)} textAnchor="middle" fontSize={10} fontWeight={700} fill={C.ink}>
+                          H
+                        </text>
+                      </Control>
+                    );
+                  })}
                   {Array.from({ length: state.o }, (_, i) => {
                     const a = (i * 2 * Math.PI) / state.o + Math.PI / 4;
                     return (
-                      <g key={`o${i}`}>
-                        <line x1={240 + 22 * Math.cos(a)} y1={100 + 22 * Math.sin(a)} x2={240 + 46 * Math.cos(a)} y2={100 + 46 * Math.sin(a)} stroke={C.ink} />
-                        <circle cx={240 + 60 * Math.cos(a)} cy={100 + 60 * Math.sin(a)} r={14} fill={`${C.derivative}33`} stroke={C.derivative} />
-                        <text x={240 + 60 * Math.cos(a)} y={104 + 60 * Math.sin(a)} textAnchor="middle" fontSize={11} fill={C.ink}>
+                      <Control key={`o${i}`} label={`Retirar oxígeno ${i + 1}`} act={() => set("o")(state.o - 1)}>
+                        <path
+                          transform={`translate(139 118) rotate(${(a * 180) / Math.PI})`}
+                          d={state.h === 1 && i > 0 && state.o <= 4 ? "M20 -2H42M20 2H42" : "M20 0H42"}
+                          stroke={C.ink}
+                          strokeWidth={1.6}
+                        />
+                        <circle
+                          cx={139 + 54 * Math.cos(a)}
+                          cy={118 + 54 * Math.sin(a)}
+                          r={12.5}
+                          fill={`${C.derivative}33`}
+                          stroke={C.derivative}
+                          strokeWidth={1.4}
+                        />
+                        <text x={139 + 54 * Math.cos(a)} y={122 + 54 * Math.sin(a)} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.ink}>
                           O
                         </text>
-                      </g>
+                      </Control>
                     );
                   })}
-                  {Array.from({ length: state.h }, (_, i) => {
-                    /** Cada H va unido a un O (H–O–Cl); si hay más H que O, se reparten. */
-                    const a = ((i % state.o) * 2 * Math.PI) / state.o + Math.PI / 4 + (i >= state.o ? 0.5 : 0);
+
+                  <rect x={272} y={10} width={194} height={218} rx={12} fill="#faf6ec" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.5} />
+                  <MatrazAcidoSketch x={436} y={42} w={38} />
+                  <text x={286} y={32} fontSize={11} fontWeight={600} fill={C.muted}>
+                    Oxoácido actual
+                  </text>
+
+                  <rect x={284} y={44} width={126} height={36} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                  <text x={347} y={69} textAnchor="middle" fontSize={21} fontWeight={700} fill={ink}>
+                    {hsub(acidFormula(state.h, state.o))}
+                  </text>
+
+                  <rect x={284} y={88} width={170} height={46} rx={9} fill="#fffef7" stroke={x === 7 && state.h === 1 ? C.tangent : "#d9d0be"} />
+                  <text x={369} y={107} textAnchor="middle" fontSize={12} fontWeight={700} fill={x > 7 ? C.curve : C.ink}>
+                    {`Cl: ${state.h} + x − ${2 * state.o} = 0 → x = ${signed(x)}`}
+                  </text>
+                  <text x={369} y={125} textAnchor="middle" fontSize={11} fontWeight={600} fill={solved ? C.tangent : C.muted}>
+                    {name ?? (state.h !== 1 ? "el Cl solo lleva 1 H" : "Cl no supera +7")}
+                  </text>
+
+                  {LADDER.map((step, idx) => {
+                    const bx = 284 + idx * 44;
+                    const active = state.h === 1 && x === step.x;
                     return (
-                      <g key={`h${i}`}>
-                        <line x1={240 + 74 * Math.cos(a)} y1={100 + 74 * Math.sin(a)} x2={240 + 84 * Math.cos(a)} y2={100 + 84 * Math.sin(a)} stroke={C.ink} />
-                        <circle cx={240 + 94 * Math.cos(a)} cy={100 + 94 * Math.sin(a)} r={10} fill="#fffef7" stroke={C.curve} />
-                        <text x={240 + 94 * Math.cos(a)} y={104 + 94 * Math.sin(a)} textAnchor="middle" fontSize={10} fill={C.ink}>
-                          H
+                      <g key={step.x}>
+                        <rect
+                          x={bx}
+                          y={146}
+                          width={38}
+                          height={34}
+                          rx={7}
+                          fill={active ? `${C.derivative}22` : "#fffef7"}
+                          stroke={active ? C.derivative : "#d9d0be"}
+                          strokeWidth={active ? 1.6 : 1}
+                        />
+                        <text x={bx + 19} y={162} textAnchor="middle" fontSize={11} fontWeight={700} fill={active ? C.derivative : C.ink}>
+                          {signed(step.x)}
+                        </text>
+                        <text x={bx + 19} y={175} textAnchor="middle" fontSize={8.5} fill={C.muted}>
+                          {hsub(step.f)}
                         </text>
                       </g>
                     );
                   })}
-                  <text x={240} y={196} textAnchor="middle" fontSize={22} fill={ink}>
-                    {acidFormula(state.h, state.o)}
+
+                  <text x={369} y={208} textAnchor="middle" fontSize={10.5} fill={C.muted}>
+                    per-…-ico = valencia máxima (+7)
                   </text>
-                  <text x={240} y={220} textAnchor="middle" fontSize={13} fill={C.muted}>
-                    {`Cl: ${state.h} + x − ${2 * state.o} = 0 → x = ${signed(x)}${name ? ` · ${name}` : ""}`}
-                  </text>
-                  <Rail x0={190} y={256} width={120} value={state.h} max={MAX_H} label="hidrógenos" color={C.curve} onChange={set("h")} />
-                  <Rail x0={190} y={292} width={200} value={state.o} max={MAX_O} label="oxígenos" color={C.derivative} onChange={set("o")} />
+
+                  <Control label="Añadir hidrógeno" act={() => set("h")(state.h + 1)} disabled={state.h >= MAX_H}>
+                    <rect x={28} y={250} width={200} height={42} rx={12} fill={C.curve + "14"} stroke={C.curve} />
+                    <text x={128} y={276} textAnchor="middle" fill={C.curve} fontSize={14} fontWeight={650}>
+                      Añadir hidrógeno
+                    </text>
+                  </Control>
+                  <Control label="Añadir oxígeno" act={() => set("o")(state.o + 1)} disabled={state.o >= MAX_O}>
+                    <rect x={252} y={250} width={200} height={42} rx={12} fill={C.derivative + "14"} stroke={C.derivative} />
+                    <text x={352} y={276} textAnchor="middle" fill={C.derivative} fontSize={14} fontWeight={650}>
+                      Añadir oxígeno
+                    </text>
+                  </Control>
                 </svg>
               </div>
             </div>

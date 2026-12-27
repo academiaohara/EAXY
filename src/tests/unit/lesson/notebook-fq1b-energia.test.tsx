@@ -30,7 +30,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Física y Química 1.º Bachillerato · 11 Trabajo, energía y potencia", () => {
+describe("Física y Química 1.º Bachillerato; 11 Trabajo, energía y potencia", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("trabajo-fuerza-fb1")).toBe("fq1b-46");
     expect(notebookTopicForLesson("energia-cinetica-teorema-fb1")).toBe("fq1b-47");
@@ -93,6 +93,38 @@ describe("Física y Química 1.º Bachillerato · 11 Trabajo, energía y potenci
       expect(check()).toBe("false");
       cleanup();
       localStorage.clear();
+    }
+  });
+
+  it("ninguna hoja de práctica tiene campos de texto para responder", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("los gráficos SVG no contienen NaN ni Infinity en ningún paso", () => {
+    const geomAttrs = ["d", "x1", "y1", "x2", "y2", "points", "cx", "cy", "r", "width", "height"];
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (let k = 0; k < 6; k += 1) {
+          for (const el of container.querySelectorAll("svg *")) {
+            for (const attr of geomAttrs) {
+              const val = el.getAttribute(attr);
+              if (val !== null) expect(val).not.toMatch(/NaN|Infinity/);
+            }
+          }
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
     }
   });
 

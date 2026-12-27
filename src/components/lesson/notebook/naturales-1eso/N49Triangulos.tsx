@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -126,7 +126,7 @@ export default function N49Triangulos() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · lados y ángulos">Clasificar triángulos</PageHeading>
+              <PageHeading eyebrow="Explicar; lados y ángulos">Clasificar triángulos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -176,7 +176,7 @@ export default function N49Triangulos() {
           const G: P = [(T[0][0] + T[1][0] + T[2][0]) / 3, (T[0][1] + T[1][1] + T[2][1]) / 3];
           return (
             <>
-              <PageHeading eyebrow="Explicar · rectas notables">Medianas y baricentro</PageHeading>
+              <PageHeading eyebrow="Explicar; rectas notables">Medianas y baricentro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -223,7 +223,7 @@ export default function N49Triangulos() {
           const H: P = [6, 4];
           return (
             <>
-              <PageHeading eyebrow="Explicar · perpendiculares">Alturas y ortocentro</PageHeading>
+              <PageHeading eyebrow="Explicar; perpendiculares">Alturas y ortocentro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -256,15 +256,13 @@ export default function N49Triangulos() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Isósceles y rectángulo</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Isósceles y rectángulo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La base AB está fija. Mueve C hasta que el triángulo sea isósceles y rectángulo.</p>
                 <p className="nb-caption">C salta de cuadrícula en cuadrícula.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -278,7 +276,7 @@ export default function N49Triangulos() {
                     C
                   </text>
                   <text x={240} y={314} textAnchor="middle" fontSize={14} fill={C.muted}>
-                    ahora: {cls.sides} · {cls.angles}
+                    ahora: {cls.sides}; {cls.angles}
                   </text>
                   <DraggablePoint
                     x={px(x)}

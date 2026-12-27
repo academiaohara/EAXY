@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 export type RootPos = number | "no";
 
 type RootItem = {
@@ -171,7 +172,7 @@ export default function A19RaicesRadicales() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · inversa de la potencia">La raíz n-ésima</PageHeading>
+              <PageHeading eyebrow="Explicar; inversa de la potencia">La raíz n-ésima</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -205,7 +206,7 @@ export default function A19RaicesRadicales() {
                     <path d="M276,88 H204" stroke={C.point} strokeWidth={2} />
                     <path d="M204,88 l7,-4 v8 z" fill={C.point} />
                     <text x={240} y={108} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.point}>
-                      ← raíz ⁵√
+                      {hsub("← raíz ⁵√")}
                     </text>
 
                     <rect x={286} y={42} width={150} height={60} rx={10} fill={`${C.tangent}16`} stroke={C.tangent} strokeWidth={1.8} />
@@ -217,10 +218,10 @@ export default function A19RaicesRadicales() {
                       <g>
                         <rect x={44} y={136} width={392} height={62} rx={10} fill="#f7f8fd" stroke="#d9deef" />
                         <text x={240} y={162} textAnchor="middle" fontSize={14} fill={C.muted}>
-                          Índice n = 4 · Radicando a = 81
+                          Índice n = 4; Radicando a = 81
                         </text>
                         <text x={240} y={186} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.curve}>
-                          ⁴√81 = 3   ⟺   3⁴ = 81
+                          {hsub("⁴√81 = 3   ⟺   3⁴ = 81")}
                         </text>
                       </g>
                     )}
@@ -232,7 +233,7 @@ export default function A19RaicesRadicales() {
                           Índice impar con radicando negativo
                         </text>
                         <text x={240} y={270} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.point}>
-                          ³√(−8) = −2   ⟺   (−2)³ = −8
+                          {hsub("³√(−8) = −2   ⟺   (−2)³ = −8")}
                         </text>
                       </g>
                     )}
@@ -246,7 +247,7 @@ export default function A19RaicesRadicales() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · paridad del índice">Cuándo existe y por qué √25 = 5</PageHeading>
+              <PageHeading eyebrow="Explicar; paridad del índice">Cuándo existe y por qué √25 = 5</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -293,7 +294,7 @@ export default function A19RaicesRadicales() {
                           a &lt; 0 → no existe en ℝ
                         </text>
                         <text x={133} y={236} textAnchor="middle" fontSize={15} fontWeight={600} fill={INK.red}>
-                          √(−9) · ⁴√(−16) ∄
+                          {hsub("√(−9) · ⁴√(−16) ∄")}
                         </text>
                       </g>
                     )}
@@ -307,7 +308,7 @@ export default function A19RaicesRadicales() {
                       a ≥ 0 → resultado ≥ 0
                     </text>
                     <text x={347} y={128} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.tangent}>
-                      ³√27 = 3
+                      {hsub("³√27 = 3")}
                     </text>
 
                     {beat >= 1 && (
@@ -317,7 +318,7 @@ export default function A19RaicesRadicales() {
                           a &lt; 0 → existe (negativa)
                         </text>
                         <text x={347} y={236} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.point}>
-                          ³√(−27) = −3
+                          {hsub("³√(−27) = −3")}
                         </text>
                       </g>
                     )}
@@ -331,7 +332,7 @@ export default function A19RaicesRadicales() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · cálculo mental">Raíces de potencias y decimales</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; cálculo mental">Raíces de potencias y decimales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -351,10 +352,10 @@ export default function A19RaicesRadicales() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Ejemplos de raíz quinta negativa, raíz sexta de un millón y raíz cuarta decimal">
                     <rect x={40} y={40} width={400} height={66} rx={10} fill={`${C.point}12`} stroke={C.point} strokeWidth={1.5} />
                     <text x={240} y={66} textAnchor="middle" fontSize={13} fill={C.muted}>
-                      3⁵ = 243 · signo impar conserva el menos
+                      {hsub("3⁵ = 243 · signo impar conserva el menos")}
                     </text>
                     <text x={240} y={92} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.point}>
-                      ⁵√(−243) = −3
+                      {hsub("⁵√(−243) = −3")}
                     </text>
 
                     {beat >= 1 && (
@@ -364,7 +365,7 @@ export default function A19RaicesRadicales() {
                           6 ceros repartidos en índice 6 → 1 cero
                         </text>
                         <text x={240} y={178} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.curve}>
-                          ⁶√1 000 000 = 10
+                          {hsub("⁶√1 000 000 = 10")}
                         </text>
                       </g>
                     )}
@@ -376,7 +377,7 @@ export default function A19RaicesRadicales() {
                           4 cifras decimales repartidas en índice 4 → 1 cifra decimal
                         </text>
                         <text x={240} y={264} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.tangent}>
-                          ⁴√0,0016 = 0,2
+                          {hsub("⁴√0,0016 = 0,2")}
                         </text>
                       </g>
                     )}
@@ -389,7 +390,7 @@ export default function A19RaicesRadicales() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Sitúa o descarta cada raíz</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Sitúa o descarta cada raíz</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -398,9 +399,7 @@ export default function A19RaicesRadicales() {
                 <Formula tex="A = \sqrt{16} \quad B = \sqrt[3]{-27} \quad C = \sqrt[5]{-32} \quad D = \sqrt[4]{-16}" />
                 <Note tone="blue">Cada marca vale 1 unidad. Cuidado con el signo de √16 y con el índice par de negativos.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

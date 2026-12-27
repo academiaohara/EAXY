@@ -52,7 +52,7 @@ export function RegresionCuadraticaExplorador({ block }: { block: ToolBlock }) {
       </Readout>
       <p className="text-sm text-[color:var(--stage-ink,#fff)]" data-testid="tool-rc-ecuaciones">{`${eq(lin.coef)}   ·   ${eq(cua.coef)}`}</p>
       <p className="text-sm text-[color:var(--stage-ink,#fff)]" data-testid="tool-rc-prediccion">
-        {`Predicción para ${D.x} = ${v.x0}: recta ${m(yl, 2)} · parábola ${m(yc, 2)}${fuera ? " (extrapolación: poco fiable)" : ""}`}
+        {`Predicción para ${D.x} = ${v.x0}: recta ${m(yl, 2)}; parábola ${m(yc, 2)}${fuera ? " (extrapolación: poco fiable)" : ""}`}
       </p>
       <Svg w={W} h={H} testId="tool-rc-grafica">
         <line x1={30} y1={H - 24} x2={W - 20} y2={H - 24} stroke={MANIM.grid} strokeWidth={2} />

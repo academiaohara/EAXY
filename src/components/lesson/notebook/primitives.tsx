@@ -1,7 +1,9 @@
 "use client";
 
 import {
+  useEffect,
   useId,
+  useRef,
   useState,
   type ReactNode,
   type PointerEvent,
@@ -10,6 +12,11 @@ import {
 import { MathRenderer } from "@/components/lesson/MathRenderer";
 import { useSprite } from "@/components/lesson/anim/sprite";
 import { useNotebookState } from "./state";
+import { useSheetSteps } from "./notebook";
+import { useNotebookCourse } from "./course";
+import { HandMath } from "./ejercicios/hand-math";
+import { hasEquationRelation, splitFormula } from "./formula-split";
+import "./ejercicios/ejercicios.css";
 
 export const INK = {
   blue: "#264e82",
@@ -21,11 +28,123 @@ export const INK = {
 };
 
 export function Formula({ tex }: { tex: string }) {
+  // Varias fórmulas en una línea (`a = b,\quad c = d`) van separadas con «;» y, si no caben, saltan de línea: nunca
+  // queda una fórmula cortada con desplazamiento lateral, que parece incompleta.
+  const parts = splitFormula(tex);
+  // En University las fórmulas van con la misma letra a mano que la pizarra de los problemas.
+  const hand = useNotebookCourse()?.handFormulas;
+  // A mano (University), varias relaciones seguidas son restricciones o ecuaciones: cada una en su fila, sin el «;».
+  const rows = hand && parts.length > 1 && parts.every((part) => hasEquationRelation(part));
   return (
-    <div className="nb-formula">
-      <MathRenderer text={tex} display className="nb-math" />
+    <div
+      className={hand ? "nb-formula nb-formula-hand" : "nb-formula"}
+      data-parts={parts.length > 1 || undefined}
+      data-rows={rows || undefined}
+    >
+      {parts.map((part, index) =>
+        hand ? (
+          <HandMath key={index} tex={rows ? part.replace(/;\s*$/, "") : part} />
+        ) : (
+          <MathRenderer key={index} text={part} display className="nb-math" />
+        ),
+      )}
     </div>
   );
+}
+
+/** Relaciones por las que se alinean las filas de un modelo lineal. */
+const MODEL_RELATIONS = /^\\(?:le|leq|ge|geq|in|notin)(?![a-zA-Z])|^[=<>]/;
+
+/** Parte una restricción por su primera relación del nivel de arriba: `\sum_j x_{ij} \le a_i` → izquierda, ≤, derecha. */
+export function splitModelRow(tex: string): [string, string, string] {
+  let depth = 0;
+  for (let i = 0; i < tex.length; i++) {
+    const ch = tex[i]!;
+    if (ch === "{") depth += 1;
+    else if (ch === "}") depth -= 1;
+    else if (depth === 0) {
+      const rel = MODEL_RELATIONS.exec(tex.slice(i))?.[0];
+      if (rel) return [tex.slice(0, i).trim(), rel, tex.slice(i + rel.length).trim()];
+      if (ch === "\\") i += /^[a-zA-Z]+/.exec(tex.slice(i + 1))?.[0].length ?? 1;
+    }
+  }
+  return [tex.trim(), "", ""];
+}
+
+function hasTopLevelComma(tex: string): boolean {
+  let depth = 0;
+  for (let i = 0; i < tex.length; i++) {
+    const ch = tex[i]!;
+    if (ch === "\\") i += 1;
+    else if (ch === "{") depth += 1;
+    else if (ch === "}") depth -= 1;
+    else if (ch === "," && depth === 0) return true;
+  }
+  return false;
+}
+
+export type ModelRow = {
+  /** La restricción entera, con una relación (≤, ≥, =, ∈): por ella se alinean las filas. */
+  tex: string;
+  /** Índices para los que vale: `"i"` escribe «∀ i»; `"i, j"`, «∀ i, j». */
+  forall?: string;
+  /** Qué limita, a la derecha y entre paréntesis: «horas de horno». */
+  note?: string;
+};
+
+/** TeX de un modelo lineal: `min z = …`, `s.a.` y las restricciones en columna, alineadas por el signo. */
+export function linearModelTex({
+  sense,
+  objective,
+  constraints,
+}: {
+  sense: "min" | "max";
+  objective: string | string[];
+  constraints: ModelRow[];
+}): string {
+  // Columnas de `alignedat` (derecha, izquierda…, sin hueco entre ellas): rótulo | lado izquierdo | signo y lado
+  // derecho | índices. El rótulo va a la izquierda en una caja del ancho de «s.a.».
+  const label = (text: string) => String.raw`\mathrlap{${text}}\phantom{\text{s.a.}}\quad`;
+  const row = (head: string, r: ModelRow) => {
+    const [lhs, rel, rhs] = splitModelRow(r.tex);
+    const forall = (r.forall ? String.raw`\quad\forall\, ${r.forall}` : "") + (r.note ? String.raw`\quad\text{(${r.note})}` : "");
+    // Signo de una lista de variables (`W_t, I_t, H_t \ge 0`): empieza a la izquierda y no ensancha la columna del
+    // lado izquierdo, que empujaría todas las demás filas.
+    if (hasTopLevelComma(lhs)) return String.raw`${head} & \mathrlap{${r.tex}} &&&& ${forall}`;
+    return `${head} && ${lhs} & {}${rel} ${rhs} && ${forall}`;
+  };
+  // Un objetivo largo va en varios renglones: el segundo empieza bajo el primero, tras el «=».
+  const [first, ...rest] = Array.isArray(objective) ? objective : [objective];
+  const rows = [
+    `${label("\\" + sense)} && z & {}= ${first} &&`,
+    ...rest.map((more) => String.raw`${label("")} && & {}\mathrel{\phantom{=}} ${more} &&`),
+    ...constraints.map((c, k) => row(label(k === 0 ? String.raw`\text{s.a.}` : ""), c)),
+  ];
+  return String.raw`\begin{alignedat}{3}` + rows.join(String.raw` \\[0.3em] `) + String.raw`\end{alignedat}`;
+}
+
+/**
+ * Modelo lineal completo, como se escribe en el examen: objetivo arriba, «s.a.» (sujeto a) en la primera restricción
+ * y todas en columna con el signo alineado; a la derecha, para qué índices vale cada una. La última fila suele ser el
+ * signo y tipo de las variables (`x_{ij} \ge 0`, `y_j \in \{0, 1\}`).
+ */
+export function LinearModel(props: { sense: "min" | "max"; objective: string | string[]; constraints: ModelRow[] }) {
+  const tex = linearModelTex(props);
+  const hand = useNotebookCourse()?.handFormulas;
+  return (
+    <div className={hand ? "nb-formula nb-formula-hand nb-model" : "nb-formula nb-model"}>
+      {hand ? <HandMath tex={tex} /> : <MathRenderer text={tex} display className="nb-math" />}
+    </div>
+  );
+}
+
+/**
+ * Ecuación dentro de una frase: `<p>Reducimos el secundario: <M tex="U'_2 = r_t\cdot U_2" />.</p>`. Así los
+ * subíndices, primas y fracciones salen bien colocados y legibles, en vez de mezclar «₂» Unicode con `<sub>`. Siempre
+ * con la letra de fórmulas de KaTeX (no la manuscrita), también en University.
+ */
+export function M({ tex }: { tex: string }) {
+  return <MathRenderer text={`$${tex}$`} className="nb-m" />;
 }
 
 export function Note({
@@ -142,6 +261,12 @@ export function WorkedSteps({
   id: string;
   steps: { tex: string; reason: string }[];
 }) {
+  // En una hoja sin pasos propios, el desarrollo avanza con el reproductor de la hoja.
+  const sheet = useSheetSteps();
+  const register = sheet?.register;
+  useEffect(() => {
+    register?.(steps.length);
+  }, [register, steps.length]);
   const [state, setState] = useNotebookState(
     `worked:${id}`,
     { step: 0 },
@@ -154,7 +279,12 @@ export function WorkedSteps({
       };
     },
   );
-  const current = Math.min(state.step, steps.length - 1);
+  const current = Math.min(sheet ? sheet.beat : state.step, steps.length - 1);
+  // Si el desarrollo no cabe en la hoja, el paso nuevo se desplaza a la vista.
+  const currentRef = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    if (current > 0) currentRef.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+  }, [current]);
   return (
     <section
       className="nb-worked"
@@ -163,41 +293,51 @@ export function WorkedSteps({
     >
       <ol>
         {steps.slice(0, current + 1).map((step, index) => (
-          <li key={index} aria-current={index === current ? "step" : undefined}>
+          <li
+            key={index}
+            ref={index === current ? currentRef : undefined}
+            aria-current={index === current ? "step" : undefined}
+          >
+            <p className="nb-worked-say">
+              <span className="nb-worked-n">Paso {index + 1}.</span> {step.reason}
+            </p>
             <Formula tex={step.tex} />
-            <p>{step.reason}</p>
           </li>
         ))}
       </ol>
-      <div className="nb-controls">
-        <button
-          disabled={current === 0}
-          onClick={() => setState({ step: current - 1 })}
-        >
-          Paso anterior
-        </button>
-        <span>
-          {current + 1} / {steps.length}
-        </span>
-        <button
-          disabled={current === steps.length - 1}
-          onClick={() => setState({ step: current + 1 })}
-        >
-          Siguiente paso
-        </button>
-        {current < steps.length - 1 && (
-          <button onClick={() => setState({ step: steps.length - 1 })}>
-            Ver todo
+      {!sheet && (
+        <div className="nb-controls">
+          <button
+            disabled={current === 0}
+            onClick={() => setState({ step: current - 1 })}
+          >
+            Paso anterior
           </button>
-        )}
-      </div>
+          <span>
+            {current + 1} / {steps.length}
+          </span>
+          <button
+            disabled={current === steps.length - 1}
+            onClick={() => setState({ step: current + 1 })}
+          >
+            Siguiente paso
+          </button>
+          {current < steps.length - 1 && (
+            <button onClick={() => setState({ step: steps.length - 1 })}>
+              Ver todo
+            </button>
+          )}
+        </div>
+      )}
     </section>
   );
 }
 
 /** Números de los ejes como en un libro: coma decimal y signo menos tipográfico. */
 const axisNumber = (v: number) =>
-  v.toLocaleString("es-ES", { maximumFractionDigits: 4, useGrouping: false }).replace("-", "−");
+  v
+    .toLocaleString("es-ES", { maximumFractionDigits: 4, useGrouping: false })
+    .replace("-", "−");
 
 export type Plot = {
   x: (value: number) => number;
@@ -219,6 +359,7 @@ export function CartesianPlane({
   yMax,
   xLabel = "x",
   yLabel = "y",
+  equalScale = false,
   children,
 }: {
   label: string;
@@ -229,13 +370,19 @@ export function CartesianPlane({
   /** Nombre de los ejes (por ejemplo, t y e en un problema de movimiento). */
   xLabel?: string;
   yLabel?: string;
+  equalScale?: boolean;
   children: (plot: Plot) => ReactNode;
 }) {
   const clip = useId().replace(/:/g, "");
-  const left = 48,
-    right = 456,
-    top = 26,
-    bottom = 280;
+  const width = 408;
+  const height = 254;
+  const unit = Math.min(width / (xMax - xMin), height / (yMax - yMin));
+  const padX = equalScale ? (width - unit * (xMax - xMin)) / 2 : 0;
+  const padY = equalScale ? (height - unit * (yMax - yMin)) / 2 : 0;
+  const left = 48 + padX,
+    right = 456 - padX,
+    top = 26 + padY,
+    bottom = 280 - padY;
   const x = (v: number) => left + ((v - xMin) / (xMax - xMin)) * (right - left);
   const y = (v: number) =>
     bottom - ((v - yMin) / (yMax - yMin)) * (bottom - top);
@@ -297,6 +444,7 @@ export function CartesianPlane({
       {ticks(xMin, xMax).map((v) => (
         <g key={`x${v}`}>
           <line
+            data-label-weight="0.1"
             x1={x(v)}
             y1={top}
             x2={x(v)}
@@ -318,6 +466,7 @@ export function CartesianPlane({
       {ticks(yMin, yMax).map((v) => (
         <g key={`y${v}`}>
           <line
+            data-label-weight="0.1"
             x1={left}
             y1={y(v)}
             x2={right}
@@ -367,6 +516,7 @@ export function DraggablePoint({
   y,
   label,
   onMove,
+  hitArea,
   color = INK.purple,
   step = 1,
 }: {
@@ -374,6 +524,8 @@ export function DraggablePoint({
   y: number;
   label: string;
   onMove: (x: number, y: number) => void;
+  /** Amplía el agarre al objeto que se desplaza junto con el punto. */
+  hitArea?: { x: number; y: number; width: number; height: number };
   color?: string;
   step?: number;
 }) {
@@ -437,6 +589,7 @@ export function DraggablePoint({
         );
       }}
     >
+      {hitArea && <rect {...hitArea} fill="transparent" />}
       <circle cx={x} cy={y} r="19" fill="transparent" />
       <circle
         className="nb-point-ring"

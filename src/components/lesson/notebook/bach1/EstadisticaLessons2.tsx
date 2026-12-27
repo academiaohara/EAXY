@@ -32,7 +32,7 @@ export function E109Dispersion() {
       check={(s) => checkDispersion(s.xs)}
       theory={[
         {
-          eyebrow: "Explicar · dispersión",
+          eyebrow: "Explicar; dispersión",
           title: "La media no lo cuenta todo",
           say: "Dos clases con media 5: en A las notas están juntas y en B repartidas. Hace falta medir cuánto se separan de la media.",
           doubt: ["¿Qué es el rango?", "Máximo menos mínimo: 7 − 3 = 4 en A y 9 − 1 = 8 en B."],
@@ -48,7 +48,7 @@ export function E109Dispersion() {
           ),
         },
         {
-          eyebrow: "Explicar · varianza",
+          eyebrow: "Explicar; varianza",
           title: "Varianza y desviación típica",
           say: "La varianza es la media de los cuadrados de las desviaciones a la media. Su raíz, la desviación típica, tiene las mismas unidades que los datos.",
           doubt: ["¿Por qué al cuadrado?", "Porque las desviaciones sin elevar suman siempre 0: las de un lado anulan las del otro."],
@@ -68,7 +68,7 @@ export function E109Dispersion() {
           ),
         },
         {
-          eyebrow: "Explicar · fórmula práctica",
+          eyebrow: "Explicar; fórmula práctica",
           title: "Otra forma de calcularla",
           say: "Desarrollando el cuadrado sale una fórmula más cómoda: media de los cuadrados menos el cuadrado de la media.",
           doubt: ["¿Entre n o entre n − 1?", "En este curso, entre n. La varianza muestral divide entre n − 1."],
@@ -98,7 +98,7 @@ export function E109Dispersion() {
               <g pointerEvents="none">
                 <line x1={SX(m)} x2={SX(m)} y1={50} y2={250} stroke={C.point} strokeDasharray="5 4" strokeWidth={2} />
                 <rect x={SX(m - sd)} y={226} width={SX(m + sd) - SX(m - sd)} height={14} fill={`${C.secant}44`} stroke={C.secant} />
-                <T x={240} y={300} size={13} bold color={ink}>{`x̄ = ${es(m)} · s = ${es(sd)}`}</T>
+                <T x={240} y={300} size={13} bold color={ink}>{`x̄ = ${es(m)}; s = ${es(sd)}`}</T>
               </g>
               {s.xs.map((v, i) => (
                 <DraggablePoint key={i} x={SX(v)} y={80 + i * 40} label={`Nota ${i + 1}`} color={ink} step={40} onMove={(mx) => set((q) => ({ ...q, xs: q.xs.map((w, k) => (k === i ? clamp((mx - 50) / 40, w, 0, 10) : w)) }))} />
@@ -149,7 +149,7 @@ export function E110Variacion() {
       check={(s) => checkIntervalo95(s.lo, s.hi)}
       theory={[
         {
-          eyebrow: "Explicar · CV",
+          eyebrow: "Explicar; CV",
           title: "Comparar la dispersión",
           say: "El coeficiente de variación divide la desviación típica entre la media: es un porcentaje sin unidades.",
           doubt: ["¿Para qué sirve?", "Para comparar dispersiones de datos con medias o unidades distintas, como peso y estatura."],
@@ -161,7 +161,7 @@ export function E110Variacion() {
           ),
         },
         {
-          eyebrow: "Explicar · campana",
+          eyebrow: "Explicar; campana",
           title: "La regla 68-95-99",
           say: "En una distribución en forma de campana, a una desviación típica de la media está el 68 % de los datos; a dos, el 95 %; a tres, más del 99 %.",
           doubt: ["¿Vale siempre?", "Solo para distribuciones con forma de campana, simétricas."],
@@ -174,7 +174,7 @@ export function E110Variacion() {
           ),
         },
         {
-          eyebrow: "Explicar · cambio de variable",
+          eyebrow: "Explicar; cambio de variable",
           title: "Sumar y multiplicar los datos",
           say: "Si yᵢ = a + b·xᵢ, la media se transforma igual, pero la desviación solo se multiplica por |b|: sumar no dispersa.",
           doubt: ["¿Y el CV?", "Cambia si cambia la media, aunque la dispersión sea la misma."],
@@ -263,7 +263,7 @@ export function E111DobleEntrada() {
       check={(s) => checkMarginal(s.bars)}
       theory={[
         {
-          eyebrow: "Explicar · conjunta",
+          eyebrow: "Explicar; conjunta",
           title: "Una tabla de doble entrada",
           say: "Se anotan dos variables a la vez: impresoras vendidas del modelo A (X) y del B (Y) en 25 días. Cada casilla cuenta los días con ese par.",
           doubt: ["¿Qué es la frecuencia conjunta?", "La de un par (xᵢ, yⱼ): nᵢⱼ, o fᵢⱼ = nᵢⱼ/n."],
@@ -275,7 +275,7 @@ export function E111DobleEntrada() {
           ),
         },
         {
-          eyebrow: "Explicar · marginales",
+          eyebrow: "Explicar; marginales",
           title: "Distribuciones marginales",
           say: "Sumando cada fila se obtiene la distribución de X sola; sumando cada columna, la de Y.",
           doubt: ["¿Por qué «marginal»?", "Porque se escribe en el margen de la tabla."],
@@ -287,7 +287,7 @@ export function E111DobleEntrada() {
           ),
         },
         {
-          eyebrow: "Explicar · condicionadas",
+          eyebrow: "Explicar; condicionadas",
           title: "Distribuciones condicionadas",
           say: "Si se fija un valor de Y y se mira cómo se reparte X solo en esos días, se tiene la distribución de X condicionada a ese valor.",
           doubt: ["¿Entre qué se divide?", "Entre el total de la columna fijada, no entre 25."],
@@ -341,7 +341,7 @@ export function E112Independencia() {
       check={(s) => checkIndependiente(s.n11)}
       theory={[
         {
-          eyebrow: "Explicar · independencia",
+          eyebrow: "Explicar; independencia",
           title: "Variables independientes",
           say: "X e Y son independientes si en todas las casillas la frecuencia conjunta es el producto de las marginales.",
           doubt: ["¿Hay que mirar todas?", "Para ser independientes, sí. Para ser dependientes basta una que falle."],
@@ -353,7 +353,7 @@ export function E112Independencia() {
           ),
         },
         {
-          eyebrow: "Explicar · nube",
+          eyebrow: "Explicar; nube",
           title: "Diagrama de dispersión",
           say: "Cada par (xᵢ, yᵢ) es un punto. La forma de la nube dice si la relación es directa, inversa o si no hay.",
           doubt: ["¿Ejemplos?", "Estatura y peso: directa. Distancia a la canasta y aciertos: inversa. Talla de zapato y nota: ninguna."],
@@ -365,7 +365,7 @@ export function E112Independencia() {
           ),
         },
         {
-          eyebrow: "Explicar · funcional",
+          eyebrow: "Explicar; funcional",
           title: "Funcional o estadística",
           say: "Una relación funcional es exacta: cada x da una y. Una estadística es aproximada: los puntos se reúnen alrededor de una curva.",
           doubt: ["¿El peso según la estatura?", "Estadística: dos personas con la misma estatura pesan distinto."],
@@ -445,7 +445,7 @@ export function E113Correlacion() {
       check={(s) => checkCorrelacion(s.ys)}
       theory={[
         {
-          eyebrow: "Explicar · covarianza",
+          eyebrow: "Explicar; covarianza",
           title: "Covarianza",
           say: "Se parte el plano por el punto medio (x̄, ȳ). Los puntos de los cuadrantes 1.º y 3.º suman a la covarianza; los del 2.º y 4.º, restan.",
           doubt: ["¿Por qué no basta la covarianza?", "Porque depende de las unidades: en centímetros sale 100 veces mayor que en metros."],
@@ -469,7 +469,7 @@ export function E113Correlacion() {
           ),
         },
         {
-          eyebrow: "Explicar · r",
+          eyebrow: "Explicar; r",
           title: "Coeficiente de correlación lineal",
           say: "Dividiendo la covarianza entre las dos desviaciones típicas sale r, entre −1 y 1 y sin unidades.",
           doubt: ["¿r = 0 significa que no hay relación?", "Que no hay relación lineal. Puede haber una curva."],
@@ -488,7 +488,7 @@ export function E113Correlacion() {
           },
         },
         {
-          eyebrow: "Explicar · interpretar",
+          eyebrow: "Explicar; interpretar",
           title: "Notas de teoría y práctica",
           say: "Con las notas de nueve alumnos sale r ≈ 0,76: correlación positiva fuerte, pero no perfecta.",
           doubt: ["¿Cuándo es fuerte?", "Como orientación, |r| por encima de 0,7."],
@@ -557,7 +557,7 @@ export function E114Regresion() {
       check={(s) => checkRegresion(s.y0, s.y6)}
       theory={[
         {
-          eyebrow: "Explicar · recta",
+          eyebrow: "Explicar; recta",
           title: "La recta de regresión de Y sobre X",
           say: "Es la recta que mejor se ajusta a la nube para predecir y a partir de x. Pasa por el punto medio (x̄, ȳ).",
           doubt: ["¿Y la de X sobre Y?", "Sirve para predecir x a partir de y: b' = Sxy/sy². Las dos se cortan en (x̄, ȳ)."],
@@ -574,7 +574,7 @@ export function E114Regresion() {
           ),
         },
         {
-          eyebrow: "Explicar · predicción",
+          eyebrow: "Explicar; predicción",
           title: "Interpolar y extrapolar",
           say: "Para predecir se sustituye x en la recta. Es más fiable cuanto mayor es |r| y cuanto más dentro del rango de los datos está x.",
           doubt: ["¿Por qué extrapolar es peligroso?", "Supone que la relación sigue siendo lineal donde no hay datos: un muelle acaba deformándose."],
@@ -592,7 +592,7 @@ export function E114Regresion() {
           ),
         },
         {
-          eyebrow: "Explicar · causalidad",
+          eyebrow: "Explicar; causalidad",
           title: "Correlación no es causalidad",
           say: "Que dos variables estén muy correladas no prueba que una cause la otra: puede haber una tercera detrás.",
           doubt: ["¿Un ejemplo?", "Las ventas de helados y los ahogamientos crecen juntos: los dos dependen del calor."],

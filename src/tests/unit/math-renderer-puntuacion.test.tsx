@@ -5,7 +5,7 @@ import { MathRenderer } from "@/components/lesson/MathRenderer";
 
 afterEach(cleanup);
 
-describe("MathRenderer · puntuación pegada a la fórmula", () => {
+describe("MathRenderer; puntuación pegada a la fórmula", () => {
   it("el punto o la coma que siguen a una fórmula van dentro del mismo bloque sin salto", () => {
     const { container } = render(<MathRenderer text="Une $A'$, luego $B'$. Fin" />);
     const bloques = container.querySelectorAll('span[style*="nowrap"]');

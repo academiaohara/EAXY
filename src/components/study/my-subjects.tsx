@@ -112,11 +112,10 @@ function ResumeStrip({ state }: { state: RowState }) {
 
   return (
     <section
-      className="bg-night-sky relative isolate flex items-center gap-5 overflow-hidden rounded-[1.75rem] px-7 py-5 text-white"
+      className="flex items-center gap-5 rounded-2xl border border-indigo-brand/15 bg-white px-6 py-5"
       data-testid="resume-strip"
       aria-label={started ? "Continúa donde lo dejaste" : "Tu siguiente lección"}
     >
-      <div className="ohara-stars pointer-events-none absolute inset-0 -z-10 opacity-60" aria-hidden />
       <span
         className={cn(
           "flex size-12 shrink-0 items-center justify-center rounded-2xl",
@@ -127,14 +126,14 @@ function ResumeStrip({ state }: { state: RowState }) {
         <Icon className="size-5" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-sky">
+        <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-indigo-brand">
           {started ? "Continúa donde lo dejaste" : "Tu siguiente lección"}
         </p>
-        <p className="mt-1 truncate font-brand text-2xl font-medium">
+        <p className="mt-1 truncate font-brand text-2xl font-medium text-ink">
           {stripLessonNumber(next.lesson.title)}
         </p>
-        <p className="truncate text-sm text-white/55">
-          {subject?.label} · Tema {next.moduleNumber}: {next.module.title}
+        <p className="truncate text-sm text-ink-muted">
+          {subject?.label}; Tema {next.moduleNumber}: {next.module.title}
         </p>
       </div>
       <Button
@@ -216,7 +215,7 @@ function SubjectRow({ state, first, pending, selectedSlug, onPickVariant }: Subj
                 className="group block min-w-0"
               >
                 <p className="text-xs text-ink-muted">
-                  {next.isReview ? "Curso completado · repasa" : "Ahora"}: Tema {next.moduleNumber}
+                  {next.isReview ? "Curso completado; repasa" : "Ahora"}: Tema {next.moduleNumber}
                 </p>
                 <p className="truncate font-semibold text-ink transition group-hover:text-indigo-brand">
                   {next.module.title}

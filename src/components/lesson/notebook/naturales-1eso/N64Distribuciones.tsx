@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -115,7 +115,7 @@ export default function N64Distribuciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar y ordenar">Del dato a la tabla</PageHeading>
+              <PageHeading eyebrow="Explicar; contar y ordenar">Del dato a la tabla</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -182,7 +182,7 @@ export default function N64Distribuciones() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · qué valores toma">Cualitativa y cuantitativa</PageHeading>
+              <PageHeading eyebrow="Explicar; qué valores toma">Cualitativa y cuantitativa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -226,7 +226,7 @@ export default function N64Distribuciones() {
           const starts = fPets.map((_, k) => fPets.slice(0, k).reduce((a, b) => a + b, 0));
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar y repartir">Frecuencias</PageHeading>
+              <PageHeading eyebrow="Explicar; contar y repartir">Frecuencias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -285,7 +285,7 @@ export default function N64Distribuciones() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Hermanos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Hermanos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Número de hermanos de 20 alumnos. Arrastra cada barra hasta su frecuencia absoluta.</p>
@@ -293,9 +293,7 @@ export default function N64Distribuciones() {
                   {SIBLINGS.join(", ")}
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

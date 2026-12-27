@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Scale, num } from "../fq2/movimiento";
 import { Arrow, Block } from "../fq2/fuerzas";
+import { hsub } from "../svg-sub";
+import { AscensorCabinaSketch, BalanzaEquilibrioSketch, PersonaAscensorSketch } from "./tema10-sketches";
 
 /** Física y Química 1.º Bachillerato · 10 Estática y dinámica · 1. Fuerzas y leyes de Newton. */
 
@@ -65,13 +67,16 @@ export default function L41Newton() {
     },
   ];
 
+  const liftDir = state.a > 0 ? "a hacia arriba" : state.a < 0 ? "a hacia abajo" : "v constante / reposo";
+
   return (
-    <Notebook lessonId="fq1b-41" title="Fuerzas y leyes de Newton" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-41" title="Fuerzas y leyes de Newton" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
+        const lawTag = beat === 0 ? "1.ª ley · Inercia" : beat === 1 ? "2.ª ley · ΣF = m·a" : "3.ª ley · Acción y reacción";
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · inercia, dinámica, acción y reacción">Las leyes de Newton</PageHeading>
+              <PageHeading eyebrow="Explicar; inercia, dinámica, acción y reacción">Las leyes de Newton</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -87,27 +92,50 @@ export default function L41Newton() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Fuerzas sobre un bloque y entre dos bloques">
-                    <line x1={20} x2={460} y1={beat < 2 ? 200 : 260} y2={beat < 2 ? 200 : 260} stroke={C.ink} />
-                    {beat < 2 && <Block x={240} y={200} label="m" />}
-                    {beat === 0 && <Arrow x1={280} y1={172} x2={360} y2={172} color={C.curve} label="F" />}
-                    {beat === 0 && <Arrow x1={200} y1={172} x2={120} y2={172} color={C.curve} label="F" />}
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={228} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={142} y={40} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
+                      {lawTag}
+                    </text>
+                    <rect x={28} y={56} width={424} height={236} rx={12} fill="#fffef7" stroke="#ddd0b8" />
+                    <line x1={48} x2={432} y1={beat < 2 ? 204 : 230} y2={beat < 2 ? 204 : 230} stroke={C.ink} strokeWidth={1.8} />
+                    {Array.from({ length: 13 }, (_, i) => (
+                      <line key={i} x1={56 + i * 30} x2={46 + i * 30} y1={beat < 2 ? 204 : 230} y2={beat < 2 ? 212 : 238} stroke={C.muted} />
+                    ))}
+                    {beat < 2 && <Block x={240} y={204} label="m" />}
                     {beat === 0 && (
-                      <text x={240} y={240} textAnchor="middle" fontSize={14} fill={C.tangent}>
-                        ΣF = 0 → v constante
-                      </text>
+                      <g>
+                        <Arrow x1={278} y1={176} x2={364} y2={176} color={C.curve} label="F" />
+                        <Arrow x1={202} y1={176} x2={116} y2={176} color={C.curve} label="F" />
+                        <rect x={128} y={240} width={224} height={32} rx={9} fill={`${C.tangent}1c`} stroke={`${C.tangent}66`} />
+                        <text x={240} y={261} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.tangent}>
+                          ΣF = 0 → v constante
+                        </text>
+                      </g>
                     )}
-                    {beat === 1 && <Arrow x1={280} y1={172} x2={400} y2={172} color={C.curve} label="F₁" />}
-                    {beat === 1 && <Arrow x1={200} y1={172} x2={150} y2={172} color={C.curve} label="F₂" />}
-                    {beat === 1 && <Arrow x1={210} y1={110} x2={290} y2={110} color={C.derivative} label="a" width={2} />}
                     {beat === 1 && (
-                      <text x={240} y={240} textAnchor="middle" fontSize={14} fill={C.derivative}>
-                        a = (F₁ − F₂) / m
-                      </text>
+                      <g>
+                        <Arrow x1={278} y1={176} x2={398} y2={176} color={C.curve} label="F₁" />
+                        <Arrow x1={202} y1={176} x2={148} y2={176} color={C.curve} label="F₂" />
+                        <Arrow x1={206} y1={108} x2={290} y2={108} color={C.derivative} label="a" width={2.4} />
+                        <rect x={124} y={240} width={232} height={32} rx={9} fill={`${C.derivative}1c`} stroke={`${C.derivative}66`} />
+                        <text x={240} y={261} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.derivative}>
+                          {hsub("a = (F₁ − F₂) / m")}
+                        </text>
+                      </g>
                     )}
-                    {beat >= 2 && <Block x={190} y={260} label="A" />}
-                    {beat >= 2 && <Block x={270} y={260} label="B" />}
-                    {beat >= 2 && <Arrow x1={234} y1={190} x2={300} y2={190} color={C.curve} label="F de A sobre B" width={2} />}
-                    {beat >= 2 && <Arrow x1={226} y1={190} x2={160} y2={190} color={C.derivative} label="F de B sobre A" width={2} />}
+                    {beat >= 2 && (
+                      <g>
+                        <Block x={198} y={230} label="A" />
+                        <Block x={282} y={230} label="B" />
+                        <Arrow x1={242} y1={142} x2={322} y2={142} color={C.curve} label="F de A sobre B" width={2.2} />
+                        <Arrow x1={236} y1={102} x2={156} y2={102} color={C.derivative} label="F de B sobre A" width={2.2} />
+                        <rect x={88} y={250} width={304} height={30} rx={9} fill={`${C.curve}16`} stroke={`${C.curve}55`} />
+                        <text x={240} y={269} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                          {hsub("Mismo módulo y dirección, distinto cuerpo (F_AB = −F_BA)")}
+                        </text>
+                      </g>
+                    )}
                   </svg>
                 </div>
               </div>
@@ -116,7 +144,7 @@ export default function L41Newton() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ΣF = 0 y ΣM = 0">Equilibrio y momentos</PageHeading>
+              <PageHeading eyebrow="Explicar; ΣF = 0 y ΣM = 0">Equilibrio y momentos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -133,24 +161,39 @@ export default function L41Newton() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Palanca en equilibrio con una carga y una fuerza">
-                    <polygon points="160,200 145,230 175,230" fill={`${C.muted}55`} stroke={C.ink} />
-                    <line x1={100} x2={400} y1={196} y2={196} stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
-                    <rect x={92} y={150} width={36} height={40} fill={`${C.secant}33`} stroke={C.ink} />
-                    <Arrow x1={110} y1={196} x2={110} y2={270} color={C.curve} label="200 N" />
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={224} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={140} y={40} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      Palanca en equilibrio (ΣM = 0)
+                    </text>
+                    <BalanzaEquilibrioSketch x={432} y={42} w={42} />
+                    <rect x={28} y={56} width={424} height={236} rx={12} fill="#fffef7" stroke="#ddd0b8" />
+                    <polygon points="170,180 154,212 186,212" fill="#efe6d2" stroke={C.ink} strokeWidth={1.6} />
+                    <line x1={96} x2={394} y1={176} y2={176} stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
+                    <rect x={94} y={132} width={36} height={38} rx={4} fill={`${C.secant}33`} stroke={C.ink} strokeWidth={1.5} />
+                    <text x={112} y={155} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.ink}>
+                      carga
+                    </text>
+                    <Arrow x1={112} y1={176} x2={112} y2={242} color={C.curve} label="200 N" />
                     {beat >= 1 && (
                       <g>
-                        <line x1={110} x2={160} y1={290} y2={290} stroke={C.curve} />
-                        <text x={135} y={306} textAnchor="middle" fontSize={12} fill={C.curve}>
+                        <line x1={112} x2={170} y1={256} y2={256} stroke={C.curve} strokeWidth={1.8} />
+                        <text x={141} y={271} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.curve}>
                           0,3 m
                         </text>
                       </g>
                     )}
-                    {beat >= 2 && <Arrow x1={400} y1={196} x2={400} y2={246} color={C.derivative} label="50 N" />}
                     {beat >= 2 && (
                       <g>
-                        <line x1={160} x2={400} y1={290} y2={290} stroke={C.derivative} />
-                        <text x={280} y={306} textAnchor="middle" fontSize={12} fill={C.derivative}>
+                        <Arrow x1={170} y1={174} x2={170} y2={112} color={C.tangent} label="250 N" width={2.2} />
+                        <Arrow x1={394} y1={176} x2={394} y2={222} color={C.derivative} label="50 N" />
+                        <line x1={170} x2={394} y1={256} y2={256} stroke={C.derivative} strokeWidth={1.8} />
+                        <text x={282} y={271} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.derivative}>
                           1,2 m
+                        </text>
+                        <rect x={208} y={68} width={228} height={24} rx={7} fill={`${C.derivative}18`} stroke={`${C.derivative}66`} />
+                        <text x={322} y={84} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.derivative}>
+                          200 · 0,3 = 50 · 1,2 = 60 N·m
                         </text>
                       </g>
                     )}
@@ -161,31 +204,39 @@ export default function L41Newton() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">La báscula del ascensor</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">La báscula del ascensor</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Una persona de 60 kg está de pie sobre una báscula dentro de un ascensor. Elige la aceleración del ascensor para que la báscula marque 720 N (g = 10 m/s²).</p>
                 <p className="nb-caption">Arrastra el punto de la escala de aceleración: positiva hacia arriba y negativa hacia abajo.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: aceleración del ascensor para que la báscula marque 720 newtons">
-                  <line x1={225} x2={225} y1={0} y2={40} stroke={C.muted} strokeWidth={2} />
-                  <rect x={100} y={40} width={250} height={200} rx={6} fill="#fffef7" stroke={C.ink} strokeWidth={2} />
-                  <rect x={160} y={222} width={80} height={14} rx={3} fill={solved ? `${C.tangent}55` : `${C.muted}55`} stroke={C.ink} />
-                  <circle cx={200} cy={96} r={14} fill="none" stroke={C.ink} strokeWidth={2} />
-                  <line x1={200} x2={200} y1={110} y2={170} stroke={C.ink} strokeWidth={2} />
-                  <line x1={200} x2={180} y1={170} y2={222} stroke={C.ink} strokeWidth={2} />
-                  <line x1={200} x2={220} y1={170} y2={222} stroke={C.ink} strokeWidth={2} />
-                  <line x1={176} x2={224} y1={130} y2={130} stroke={C.ink} strokeWidth={2} />
-                  <Arrow x1={250} y1={150} x2={250} y2={210} color={C.curve} label="P = 600 N" width={2.5} />
-                  <Arrow x1={250} y1={140} x2={250} y2={140 - n / 10} color={solved ? C.tangent : C.derivative} label={`N = ${n} N`} width={2.5} />
-                  {state.a !== 0 && <Arrow x1={400} y1={140} x2={400} y2={140 - state.a * 14} color={C.point} label="a" width={2} />}
+                  <rect x={14} y={8} width={452} height={250} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                  <line x1={184} x2={184} y1={14} y2={42} stroke={C.ink} strokeWidth={2.4} />
+                  <rect x={68} y={42} width={232} height={198} rx={10} fill="#fffef7" stroke={C.ink} strokeWidth={2} />
+                  <rect x={122} y={220} width={86} height={16} rx={4} fill={solved ? `${C.tangent}55` : "#efe6d2"} stroke={C.ink} />
+                  <text x={165} y={232} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.ink}>
+                    {`${n} N`}
+                  </text>
+                  <PersonaAscensorSketch x={165} y={182} w={52} />
+                  <Arrow x1={232} y1={142} x2={232} y2={202} color={C.curve} label="P = 600 N" width={2.4} />
+                  <Arrow x1={232} y1={134} x2={232} y2={134 - n / 10} color={solved ? C.tangent : C.derivative} label={`N = ${n} N`} width={2.4} />
+
+                  <rect x={312} y={18} width={142} height={224} rx={11} fill="#fffef7" stroke="#ddd0b8" />
+                  <AscensorCabinaSketch x={383} y={48} w={42} />
+                  <text x={383} y={86} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.muted}>
+                    Objetivo: 720 N
+                  </text>
+                  <rect x={324} y={96} width={118} height={26} rx={7} fill={solved ? `${C.tangent}22` : "#faf6ec"} stroke={solved ? C.tangent : "#d8ccb4"} />
+                  <text x={383} y={113} textAnchor="middle" fontSize={11} fontWeight={700} fill={solved ? C.tangent : C.ink}>
+                    {liftDir}
+                  </text>
+                  {state.a !== 0 && <Arrow x1={383} y1={180} x2={383} y2={180 - state.a * 10} color={C.point} label={`a = ${state.a}`} width={2.4} />}
                   <Scale x0={150} y={292} width={200} min={-5} max={5} step={1} value={state.a} label="aceleración" unit="m/s²" color={C.point} onChange={(v) => setState((s) => (s.a === v ? s : { a: v, checked: false }))} />
                 </svg>
               </div>

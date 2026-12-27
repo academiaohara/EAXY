@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -146,7 +146,7 @@ export default function N57AreasCuadrilateros() {
           const g = board(32, 48, 280);
           return (
             <>
-              <PageHeading eyebrow="Explicar · contorno y superficie">Área y perímetro</PageHeading>
+              <PageHeading eyebrow="Explicar; contorno y superficie">Área y perímetro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -191,7 +191,7 @@ export default function N57AreasCuadrilateros() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · base por altura">Rectángulo y cuadrado</PageHeading>
+              <PageHeading eyebrow="Explicar; base por altura">Rectángulo y cuadrado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -235,7 +235,7 @@ export default function N57AreasCuadrilateros() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cortar y pegar">Paralelogramo</PageHeading>
+              <PageHeading eyebrow="Explicar; cortar y pegar">Paralelogramo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -279,7 +279,7 @@ export default function N57AreasCuadrilateros() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · las diagonales">Rombo</PageHeading>
+              <PageHeading eyebrow="Explicar; las diagonales">Rombo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -312,7 +312,7 @@ export default function N57AreasCuadrilateros() {
         if (page === 4)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos trapecios">Trapecio</PageHeading>
+              <PageHeading eyebrow="Explicar; dos trapecios">Trapecio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -360,15 +360,13 @@ export default function N57AreasCuadrilateros() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La mayor área</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La mayor área</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra la esquina E para conseguir el rectángulo de 16 cm de perímetro que tenga más área.</p>
                 <p className="nb-caption">Cada cuadrícula es 1 cm.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

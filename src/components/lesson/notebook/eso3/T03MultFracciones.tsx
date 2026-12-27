@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -179,7 +179,7 @@ export default function T03MultFracciones() {
           const y0 = 46;
           return (
             <>
-              <PageHeading eyebrow="Explicar · parte de una parte">Regla y modelo de área</PageHeading>
+              <PageHeading eyebrow="Explicar; parte de una parte">Regla y modelo de área</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Se multiplican los numeradores entre sí y los denominadores entre sí. No hace falta común denominador.</p>
@@ -221,7 +221,7 @@ export default function T03MultFracciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · factorizar primero">Simplificar antes de multiplicar</PageHeading>
+              <PageHeading eyebrow="Explicar; factorizar primero">Simplificar antes de multiplicar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Es más rápido tachar factores comunes entre cualquier numerador y cualquier denominador antes de multiplicar.</p>
@@ -272,7 +272,7 @@ export default function T03MultFracciones() {
           const nx = (v: number) => 60 + ((v + 2) / 4) * 360;
           return (
             <>
-              <PageHeading eyebrow="Explicar · regla de los signos y enteros">Signos y enteros</PageHeading>
+              <PageHeading eyebrow="Explicar; regla de los signos y enteros">Signos y enteros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Signos iguales dan producto positivo; signos distintos, negativo.</p>
@@ -324,7 +324,7 @@ export default function T03MultFracciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Factores y signo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Factores y signo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -333,9 +333,7 @@ export default function T03MultFracciones() {
                 </p>
                 <Formula tex="\left(-\dfrac{10}{9}\right) \cdot \dfrac{12}{25} = \pm \dfrac{2 \cdot 5}{3 \cdot 3} \cdot \dfrac{2 \cdot 2 \cdot 3}{5 \cdot 5}" />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                   <button type="button" onClick={() => setState(INITIAL)}>
                     Reiniciar fichas
                   </button>
@@ -343,7 +341,7 @@ export default function T03MultFracciones() {
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: elegir signo y tachar factores en (−10/9) · (12/25)">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: elegir signo y tachar factores en (−10/9); (12/25)">
                   <g pointerEvents="none">
                     <line x1={62} y1={156} x2={166} y2={156} stroke={C.ink} strokeWidth={2} />
                     <line x1={214} y1={156} x2={362} y2={156} stroke={C.ink} strokeWidth={2} />

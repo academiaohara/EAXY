@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -140,7 +140,7 @@ export default function T33NumeroSoluciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sistema compatible determinado">Rectas secantes: solución única</PageHeading>
+              <PageHeading eyebrow="Explicar; sistema compatible determinado">Rectas secantes: solución única</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Considera dos ecuaciones con distinta inclinación:</p>
@@ -171,7 +171,7 @@ export default function T33NumeroSoluciones() {
                         {beat >= 2 && (
                           <>
                             <circle cx={plot.x(2)} cy={plot.y(2)} r={6} fill={C.tangent} />
-                            <Tag plot={plot} x={2} y={2} text="(2, 2) · 1 solución" color={C.tangent} side={1} />
+                            <Tag plot={plot} x={2} y={2} text="(2, 2); 1 solución" color={C.tangent} side={1} />
                           </>
                         )}
                       </g>
@@ -186,7 +186,7 @@ export default function T33NumeroSoluciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sistema incompatible">Rectas paralelas: sistema incompatible</PageHeading>
+              <PageHeading eyebrow="Explicar; sistema incompatible">Rectas paralelas: sistema incompatible</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Observa estas dos ecuaciones:</p>
@@ -231,7 +231,7 @@ export default function T33NumeroSoluciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sistema compatible indeterminado">Rectas coincidentes: infinitas soluciones</PageHeading>
+              <PageHeading eyebrow="Explicar; sistema compatible indeterminado">Rectas coincidentes: infinitas soluciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Ahora multiplicamos toda la primera ecuación por 2:</p>
@@ -291,7 +291,7 @@ export default function T33NumeroSoluciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Paralela y coincidente</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Paralela y coincidente</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -307,9 +307,7 @@ export default function T33NumeroSoluciones() {
                   P({es(state.px)}, {es(state.py)}) · Q({es(state.qx)}, {es(state.qy)})
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -473,7 +473,7 @@ export const DUDAS_E1B_LIMITES: ExerciseDoubts[] = [
   {
     id: "e1b-limites-conjugado",
     setId: "e1b-limites",
-    index: 4,
+    index: 7,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -589,7 +589,7 @@ export const DUDAS_E1B_LIMITES: ExerciseDoubts[] = [
   {
     id: "e1b-limites-bolzano",
     setId: "e1b-limites",
-    index: 5,
+    index: 8,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -692,6 +692,181 @@ export const DUDAS_E1B_LIMITES: ExerciseDoubts[] = [
               { say: "Sumamos dos funciones crecientes y nos sale otra creciente, que solo puede cruzar el eje una vez." },
             ],
             result: { say: "No: la función siempre crece, así que la raíz entre 0 y 1 es la única." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-limites-raiz",
+    setId: "e1b-limites",
+    index: 4,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lib1-raiz-1a",
+            question: "¿Por qué 0/0?",
+            steps: [
+              { say: "Sustituimos x = 4: arriba 2 − 2 y abajo 4 − 4." },
+            ],
+            result: { say: "Hay que transformar." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lib1-raiz-2a",
+            question: "¿Por qué el conjugado?",
+            steps: [
+              { say: "Usamos suma por diferencia: la raíz desaparece del numerador." },
+            ],
+            result: { say: "x − 4 arriba." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lib1-raiz-3a",
+            question: "¿Por qué ahora sí?",
+            steps: [
+              { say: "Tachamos x − 4, que era lo que daba cero abajo." },
+            ],
+            result: { say: "1/(2 + 2)." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-limites-oblicua",
+    setId: "e1b-limites",
+    index: 5,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lib1-oblicua-1a",
+            question: "¿Por qué vertical?",
+            steps: [
+              { say: "Sustituimos x = 1: arriba da 2 y abajo 0, así que la función se dispara." },
+            ],
+            result: { say: "x = 1." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lib1-oblicua-2a",
+            question: "¿Por qué dividir?",
+            steps: [
+              { say: "Separamos la parte que crece como una recta de la que se hace pequeña." },
+            ],
+            result: { say: "Cociente x + 1, resto 2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lib1-oblicua-3a",
+            question: "¿Y horizontal?",
+            steps: [
+              { say: "Comprobamos que la función crece sin límite: no puede tener asíntota horizontal." },
+            ],
+            result: { say: "Solo la oblicua." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-limites-numero-e",
+    setId: "e1b-limites",
+    index: 6,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lib1-numero-e-1a",
+            question: "¿Por qué no es 1?",
+            steps: [
+              { say: "Comprobamos que la base nunca es exactamente 1 y el exponente crece: los dos efectos compiten." },
+            ],
+            result: { say: "Indeterminación." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lib1-numero-e-2a",
+            question: "¿De dónde sale la fórmula?",
+            steps: [
+              { say: "Recordamos que (1 + 1/n) elevado a n tiende a e, y lo adaptamos." },
+            ],
+            result: { say: "e elevado a 2x · 3/x." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lib1-numero-e-3a",
+            question: "¿Cuánto vale?",
+            steps: [
+              { say: "Calculamos e elevado a 6 con la calculadora: unos 403." },
+            ],
+            result: { say: "e elevado a 6." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-limites-continua",
+    setId: "e1b-limites",
+    index: 9,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lib1-continua-1a",
+            question: "¿Por qué solo en 2?",
+            steps: [
+              { say: "Comprobamos que cada trozo es un polinomio, continuo; el único punto dudoso es la unión." },
+            ],
+            result: { say: "Límites laterales." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lib1-continua-2a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sustituimos a = 5: por la izquierda 4 + 5 = 9 y por la derecha 10 − 1 = 9." },
+            ],
+            result: { say: "Se juntan." },
           },
         ],
       },

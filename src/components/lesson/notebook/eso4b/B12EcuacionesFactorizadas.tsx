@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -10,6 +10,7 @@ import { RuffiniTable } from "./RuffiniTable";
 import { checkSoluciones } from "./ecuaciones";
 import { es } from "./polinomios";
 
+import { hsub } from "../svg-sub";
 export { checkSoluciones };
 
 const POINTS = Array.from({ length: 13 }, (_, i) => i - 6);
@@ -69,7 +70,7 @@ export default function B12EcuacionesFactorizadas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · producto nulo">Un producto igualado a cero</PageHeading>
+              <PageHeading eyebrow="Explicar; producto nulo">Un producto igualado a cero</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x − 4)(x − 6) = 0</p>
@@ -100,7 +101,7 @@ export default function B12EcuacionesFactorizadas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar soluciones">Soluciones repetidas</PageHeading>
+              <PageHeading eyebrow="Explicar; contar soluciones">Soluciones repetidas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x²(x + 1)(x − 3) = 0</p>
@@ -131,7 +132,7 @@ export default function B12EcuacionesFactorizadas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · factorizar primero">Si no está factorizada, se factoriza</PageHeading>
+              <PageHeading eyebrow="Explicar; factorizar primero">Si no está factorizada, se factoriza</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x³ − 2x² − 5x + 6 = 0</p>
@@ -158,16 +159,14 @@ export default function B12EcuacionesFactorizadas() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Las soluciones de x³ − 7x + 6 = 0</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Las soluciones de x³ − 7x + 6 = 0</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Pulsa en la recta <strong>todas las soluciones</strong> de x³ − 7x + 6 = 0 (son enteras). Vuelve a pulsar para quitar una.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -188,7 +187,7 @@ export default function B12EcuacionesFactorizadas() {
                     );
                   })}
                   <text x={240} y={90} textAnchor="middle" fontSize={22} fontFamily="Georgia, serif" fill={C.ink} pointerEvents="none">
-                    x³ − 7x + 6 = 0
+                    {hsub("x³ − 7x + 6 = 0")}
                   </text>
                 </svg>
               </div>

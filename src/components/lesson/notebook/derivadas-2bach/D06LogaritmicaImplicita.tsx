@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve, Tag } from "../kit";
@@ -183,7 +183,7 @@ export default function D06LogaritmicaImplicita() {
             m = dxx(a);
           return (
             <>
-              <PageHeading eyebrow="Explicar · bajar el exponente">La derivada de xˣ</PageHeading>
+              <PageHeading eyebrow="Explicar; bajar el exponente">La derivada de xˣ</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Mueve P por y = xˣ.</p>
@@ -221,7 +221,7 @@ export default function D06LogaritmicaImplicita() {
           const slope = vertical ? NaN : -x / y;
           return (
             <>
-              <PageHeading eyebrow="Explicar · derivar la ecuación">Derivación implícita</PageHeading>
+              <PageHeading eyebrow="Explicar; derivar la ecuación">Derivación implícita</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Mueve P por la circunferencia x² + y² = 25.</p>
@@ -267,7 +267,7 @@ export default function D06LogaritmicaImplicita() {
             m = -fh / h;
           return (
             <>
-              <PageHeading eyebrow="Practicar · el mismo método">Otra curva: xy = 1</PageHeading>
+              <PageHeading eyebrow="Practicar; el mismo método">Otra curva: xy = 1</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Mueve P por la hipérbola xy = 1.</p>
@@ -300,7 +300,7 @@ export default function D06LogaritmicaImplicita() {
         const vertical = Math.abs(py) < 1e-9;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               Una tangente paralela a y = 3x/4
             </PageHeading>
             <div className="nb-columns">
@@ -311,9 +311,7 @@ export default function D06LogaritmicaImplicita() {
                 </p>
                 <p className="nb-caption">P se mueve de 0,5 en 0,5 en horizontal.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

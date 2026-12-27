@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { FractionBar, nat, natTex, PrimeChips } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 const ESPIGA_SRC = "/lesson/notebook/enteros-racionales-2-4esoa/espiga-trigo.png";
 
 function EspigaFallback({ x, y }: { x: number; y: number }) {
@@ -212,7 +213,7 @@ export default function A05SimplificarOperador() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · mismo número, distinta escritura">Equivalentes y productos cruzados</PageHeading>
+              <PageHeading eyebrow="Explicar; mismo número, distinta escritura">Equivalentes y productos cruzados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -274,7 +275,7 @@ export default function A05SimplificarOperador() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · m.c.d. y signos">Simplificar hasta la irreducible</PageHeading>
+              <PageHeading eyebrow="Explicar; m.c.d. y signos">Simplificar hasta la irreducible</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -338,7 +339,7 @@ export default function A05SimplificarOperador() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · directo e inverso">Operador y cálculo del total</PageHeading>
+              <PageHeading eyebrow="Explicar; directo e inverso">Operador y cálculo del total</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -412,7 +413,7 @@ export default function A05SimplificarOperador() {
                           fallback={<EspigaFallback x={68} y={248} />}
                         />
                         <text x={106} y={222} fontSize={14} fontWeight={600} fill={C.tangent}>
-                          Parcela: 4/5 trigo + 1/5 maíz (100 m²) = 500 m²
+                          {hsub("Parcela: 4/5 trigo + 1/5 maíz (100 m²) = 500 m²")}
                         </text>
                         {[0, 1, 2, 3, 4].map((i) => (
                           <g key={i}>
@@ -426,7 +427,7 @@ export default function A05SimplificarOperador() {
                               strokeWidth={1.4}
                             />
                             <text x={139 + i * 66} y={258} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
-                              100 m²
+                              {hsub("100 m²")}
                             </text>
                           </g>
                         ))}
@@ -446,7 +447,7 @@ export default function A05SimplificarOperador() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Simplifica y calcula el resto</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Simplifica y calcula el resto</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -461,9 +462,7 @@ export default function A05SimplificarOperador() {
                   Marcado: G = {nat(state.gasto)} € · R = {nat(state.resto)} € (pasos de 170 €).
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                   <button type="button" onClick={() => setState(INITIAL_SIMPLIFICAR_OPERADOR)}>
                     Reiniciar
                   </button>

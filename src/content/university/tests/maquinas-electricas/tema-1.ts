@@ -6,7 +6,7 @@ export const TEMA_1: TestQuestion[] = [
     id: "t1-frecuencia",
     lesson: "flujo-tension-espiras",
     q: "Un transformador de 50 Hz se conecta a su tensión nominal, pero a una red de 40 Hz. ¿Qué le pasa al flujo del núcleo?",
-    options: ["Se mantiene: lo fija la tensión", "Baja un 20 %", "Sube un 25 % y el núcleo se acerca a la saturación", "Depende solo de la carga"],
+    options: ["Se mantiene igual: lo fija la tensión de la red", "Baja un 20 % y el núcleo trabaja más descargado", "Sube un 25 % y el núcleo se acerca a la saturación", "Depende solo de la carga que tenga conectada"],
     answer: 2,
     steps: [
       {
@@ -33,9 +33,9 @@ export const TEMA_1: TestQuestion[] = [
     q: "¿Por qué el núcleo de un transformador es de material ferromagnético?",
     options: [
       "Para aislar eléctricamente el primario del secundario",
-      "Para crear el flujo con poca corriente magnetizante y guiarlo de un devanado al otro",
-      "Para reducir las pérdidas en el cobre",
-      "Para aumentar la tensión de cortocircuito",
+      "Para crear el flujo con poca corriente y guiarlo entre los devanados",
+      "Para reducir las pérdidas en el cobre de los dos devanados",
+      "Para aumentar la tensión de cortocircuito y limitar las corrientes de falta",
     ],
     answer: 1,
     steps: [
@@ -67,28 +67,67 @@ I_{Fe} = \frac{\Phi \cdot l}{N \cdot 3\,000 \cdot \mu_0 \cdot S} = \frac{I_{aire
     lesson: "flujo-tension-espiras",
     q: "La corriente de conexión de un transformador en vacío es mayor cuando…",
     options: [
-      "se conecta con la carga nominal puesta",
-      "la red tiene poca potencia de cortocircuito",
-      "se cierra en el máximo de la tensión",
-      "se cierra cuando la tensión pasa por cero y el remanente tiene el mismo sentido que el flujo que va a crecer",
+      "se conecta con la carga nominal puesta en el secundario",
+      "la red tiene poca potencia de cortocircuito y su tensión cae",
+      "se cierra en el máximo de la tensión, con el núcleo totalmente desmagnetizado",
+      "se cierra cuando la tensión pasa por cero y el remanente suma con el flujo",
     ],
     answer: 3,
     steps: [
       {
-        say: "Contamos el tiempo desde que la tensión pasa por cero. La tensión es N por la derivada del flujo, así que el flujo es su integral entre N y va 90° por detrás:",
-        tex: String.raw`u = U_{\text{máx}} \cdot \operatorname{sen}(\omega t) \paso{Integro y divido entre N} \Phi = -\Phi_{\text{máx}} \cdot \cos(\omega t)`,
+        say: "Conectar el transformador es cerrar el interruptor que lo une a la red. La tensión de la red es una senoide que a 50 Hz pasa por cero 100 veces por segundo, y el interruptor puede cerrarse en cualquier punto de la onda. «Cerrar en el paso por cero» es que, justo al cerrar, la tensión instantánea vale 0. Empezamos a contar el tiempo, t = 0, en ese instante, con la tensión a punto de subir:",
+        tex: String.raw`u = U_{\text{máx}} \cdot \operatorname{sen}(\omega t) \paso{En t = 0} u = U_{\text{máx}} \cdot \operatorname{sen} 0 = 0`,
       },
       {
-        say: "En ese instante el flujo de régimen estaría en su mínimo, −Φmáx. Pero al conectar el flujo no puede saltar: parte del remanente Φr. La tensión le impone la misma subida que en régimen, así que toda la senoide queda desplazada hacia arriba. Medio ciclo después llega al pico:",
-        tex: String.raw`\Phi = \Phi_r + \Phi_{\text{máx}} - \Phi_{\text{máx}} \cdot \cos(\omega t)
-\omega t = 180^\circ \paso{El coseno vale menos uno} \Phi_{\text{pico}} = \Phi_r + 2 \cdot \Phi_{\text{máx}}`,
+        say: "Despreciamos la resistencia y la dispersión del primario. Entonces la tensión de la red es la que induce el flujo: N por la derivada del flujo respecto al tiempo (ley de Faraday). Despejamos esa derivada:",
+        tex: String.raw`u = N \cdot \frac{d\Phi}{dt} \paso{Paso N dividiendo} \frac{d\Phi}{dt} = \frac{u}{N}`,
+      },
+      {
+        say: "Pasamos dt multiplicando y nos queda el diferencial del flujo, dΦ: el pequeño cambio del flujo en un instante dt. Integramos los dos lados entre la conexión y un instante t cualquiera. A la izquierda, sumar todos los pequeños cambios del flujo da lo que ha cambiado en total. A la derecha, la variable de integración la llamamos s para no confundirla con el límite t:",
+        tex: String.raw`\frac{d\Phi}{dt} = \frac{U_{\text{máx}}}{N} \cdot \operatorname{sen}(\omega t) \paso{Paso dt multiplicando} d\Phi = \frac{U_{\text{máx}}}{N} \cdot \operatorname{sen}(\omega t) \, dt
+\int_{\Phi(0)}^{\Phi(t)} d\Phi = \frac{U_{\text{máx}}}{N} \int_0^t \operatorname{sen}(\omega s) \, ds
+\Phi(t) - \Phi(0) = \frac{U_{\text{máx}}}{N} \int_0^t \operatorname{sen}(\omega s) \, ds`,
+      },
+      {
+        say: "La primitiva de sen(ωs) es −cos(ωs) entre ω. Aplicamos la regla de Barrow, valor arriba menos valor abajo, y recordamos que cos 0 = 1:",
+        tex: String.raw`\Phi(t) - \Phi(0) = \frac{U_{\text{máx}}}{N \cdot \omega} \cdot \big[-\cos(\omega s)\big]_0^t
+\Phi(t) - \Phi(0) = \frac{U_{\text{máx}}}{N \cdot \omega} \cdot \big(-\cos(\omega t) + \cos 0\big) \paso{cos 0 = 1} \Phi(t) - \Phi(0) = \frac{U_{\text{máx}}}{N \cdot \omega} \cdot \big(1 - \cos(\omega t)\big)`,
+      },
+      {
+        say: "El cociente U_máx entre N · ω es la amplitud del flujo en régimen, Φ_máx: es la fórmula del 4,44 escrita con valores máximos. Lo sustituimos:",
+        tex: String.raw`\Phi_{\text{máx}} = \frac{U_{\text{máx}}}{N \cdot \omega} \paso{Sustituyo} \Phi(t) - \Phi(0) = \Phi_{\text{máx}} - \Phi_{\text{máx}} \cdot \cos(\omega t)`,
+      },
+      {
+        say: "Falta Φ(0), el flujo justo al conectar. El hierro guarda algo de magnetismo de la última vez que funcionó: el remanente Φ_r. Y el flujo no puede saltar de golpe, porque haría falta una tensión infinita. Así que el flujo arranca del remanente:",
+        tex: String.raw`\Phi(0) = \Phi_r \paso{Sustituyo} \Phi(t) = \Phi_r + \Phi_{\text{máx}} - \Phi_{\text{máx}} \cdot \cos(\omega t)`,
+      },
+      {
+        say: "Comparamos con el régimen permanente. Ahí el flujo oscila centrado en cero, entre −Φ_máx y +Φ_máx, y en t = 0 valdría −Φ_máx. El flujo real es ese mismo más una constante, Φ_r + Φ_máx: toda la senoide queda desplazada hacia arriba.",
+        tex: String.raw`\Phi_{\text{rég}} = -\Phi_{\text{máx}} \cdot \cos(\omega t)
+\Phi(t) = \Phi_{\text{rég}} + \big(\Phi_r + \Phi_{\text{máx}}\big)`,
+      },
+      {
+        say: "Medio ciclo después de conectar, ωt = 180° y el coseno vale −1. Ahí el flujo llega a su pico:",
+        tex: String.raw`\omega t = 180^\circ \paso{cos 180° = -1} \Phi_{\text{pico}} = \Phi_r + \Phi_{\text{máx}} - \Phi_{\text{máx}} \cdot (-1)
+\Phi_{\text{pico}} = \Phi_r + 2 \cdot \Phi_{\text{máx}}`,
         figure: "flujo-conexion",
       },
       {
-        say: "Casi el doble de flujo lleva el núcleo muy por encima del codo: la corriente de conexión llega a muchas veces la nominal y se amortigua en unos ciclos.",
+        say: "¿De dónde sale el 2? Es lo que sube el flujo durante medio ciclo de tensión positiva: el área de media onda entre N. En régimen esa subida va de −Φ_máx a +Φ_máx. Al conectar en el cero empieza en Φ_r en vez de en −Φ_máx, así que termina en Φ_r + 2 · Φ_máx:",
+        tex: String.raw`\Delta\Phi = \frac{1}{N} \int_0^{T/2} U_{\text{máx}} \cdot \operatorname{sen}(\omega t) \, dt = \frac{U_{\text{máx}}}{N \cdot \omega} \cdot \big[-\cos(\omega t)\big]_0^{T/2}
+\Delta\Phi = \frac{U_{\text{máx}}}{N \cdot \omega} \cdot \big(1 + 1\big) = 2 \cdot \Phi_{\text{máx}}`,
       },
       {
-        say: "Si se cierra en el máximo de tensión, el flujo de régimen vale cero justo en ese instante: el flujo arranca donde debe y entra directamente en régimen, sin pico.",
+        say: "El sentido del remanente cuenta. Si tiene el mismo sentido que el flujo que va a crecer, se suma: es el peor caso, el de la respuesta correcta. Si va al revés, se resta y el pico es menor:",
+        tex: String.raw`\text{mismo sentido: } \Phi_{\text{pico}} = 2 \cdot \Phi_{\text{máx}} + |\Phi_r|
+\text{sentido contrario: } \Phi_{\text{pico}} = 2 \cdot \Phi_{\text{máx}} - |\Phi_r|`,
+      },
+      {
+        say: "El codo es el punto donde se dobla la curva de magnetización. Por debajo, el flujo crece en proporción a la corriente. Por encima, el hierro se satura y cada poco de flujo cuesta muchísima corriente. El transformador trabaja con Φ_máx justo por debajo del codo, así que casi el doble de flujo lo lleva muy lejos: la corriente de conexión llega a muchas veces la nominal. Se amortigua en unos ciclos por la resistencia del devanado.",
+      },
+      {
+        say: "Si se cierra en el máximo de tensión, contamos el tiempo desde ahí. La primitiva del coseno es el seno, que vale 0 en t = 0: no aparece ninguna constante que desplace la senoide. Con un remanente pequeño, el flujo entra directamente en régimen, sin pico.",
+        tex: String.raw`u = U_{\text{máx}} \cdot \cos(\omega t) \paso{Integro igual} \Phi(t) = \Phi_r + \Phi_{\text{máx}} \cdot \operatorname{sen}(\omega t)`,
       },
     ],
   },
@@ -97,26 +136,34 @@ I_{Fe} = \frac{\Phi \cdot l}{N \cdot 3\,000 \cdot \mu_0 \cdot S} = \frac{I_{aire
     lesson: "circuito-equivalente-ensayos",
     q: "¿Qué se obtiene del ensayo de vacío?",
     options: [
-      "Las pérdidas en el hierro y la rama de magnetización",
-      "Las pérdidas en el cobre",
-      "La tensión de cortocircuito",
-      "La resistencia de los devanados",
+      "Las pérdidas en el hierro y la rama magnetizante",
+      "Las pérdidas en el cobre a plena carga y a carga parcial",
+      "La tensión y la impedancia de cortocircuito",
+      "La resistencia de los dos devanados",
     ],
     answer: 0,
     steps: [
       {
-        say: "Se alimenta el primario a tensión nominal con el secundario abierto y se miden la tensión, la corriente de vacío y la potencia.",
+        say: "Se alimenta el primario a tensión nominal con el secundario abierto y se miden la tensión, la corriente de vacío y la potencia. En el circuito equivalente, por el secundario abierto no pasa corriente: toda la corriente de vacío I₀ atraviesa R₁ y X₁ y llega a la rama de vacío, donde se reparte entre R_Fe y X_μ.",
+        figure: "circuito-vacio",
       },
       {
-        say: "La corriente de vacío es muy pequeña y las pérdidas en el cobre van con su cuadrado: casi toda la potencia medida es del hierro.",
-        tex: String.raw`P_0 = P_{Fe} + R_1 \cdot I_0^2 \paso{I0 es un pequeño porcentaje de la nominal} P_0 \approx P_{Fe}`,
+        say: "La corriente de vacío es muy pequeña. Las pérdidas en el cobre son las de I₀ al pasar por R₁, y van con su cuadrado: casi toda la potencia medida es del hierro, la que se consume en R_Fe.",
+        tex: String.raw`P_0 = P_{Fe} + R_1 \cdot I_0^2 \paso{I_0 es un pequeño porcentaje de la nominal} P_0 \approx P_{Fe}`,
       },
       {
-        say: "Con la potencia sale el ángulo de la corriente de vacío, que se reparte en una parte activa y otra magnetizante:",
+        say: "Las pérdidas en el hierro, en cambio, no se desprecian: dependen del flujo, no de la corriente, y el flujo lo fija la tensión. El ensayo se hace a tensión nominal, así que el flujo es el nominal y el hierro pierde lo mismo que en carga. Son la histéresis más las corrientes de Foucault; en el circuito, la potencia que se consume en R_Fe:",
+        tex: String.raw`P_{Fe} = P_h + P_F = k_h \cdot f \cdot B_m^{\alpha} + k_F \cdot e^2 \cdot f^2 \cdot B_m^2
+B_m \sim \frac{U_1}{f} \paso{A frecuencia fija} P_{Fe} \sim U_1^2
+P_{Fe} = \frac{U_1^2}{R_{Fe}}`,
+      },
+      {
+        say: "La segunda parte de la respuesta es la rama de magnetización. Con la potencia sale el ángulo φ₀ que I₀ va por detrás de U₁. Se reparte en una parte en fase con la tensión, I_Fe, y otra 90° por detrás, I_μ:",
         tex: String.raw`\cos\varphi_0 = \frac{P_0}{U_1 \cdot I_0}; \quad I_{Fe} = I_0 \cdot \cos\varphi_0; \quad I_\mu = I_0 \cdot \operatorname{sen}\varphi_0`,
+        figure: "fasorial-vacio",
       },
       {
-        say: "Cada parte define una rama del circuito equivalente:",
+        say: "Cada parte es la corriente de una rama. I_Fe pasa por R_Fe, que representa las pérdidas en el hierro, e I_μ pasa por X_μ, la que magnetiza el núcleo. Las dos ramas tienen la tensión U₁ (la caída en R₁ y X₁ es despreciable):",
         tex: String.raw`R_{Fe} = \frac{U_1}{I_{Fe}}; \quad X_\mu = \frac{U_1}{I_\mu}`,
       },
     ],
@@ -126,15 +173,16 @@ I_{Fe} = \frac{\Phi \cdot l}{N \cdot 3\,000 \cdot \mu_0 \cdot S} = \frac{I_{aire
     lesson: "circuito-equivalente-ensayos",
     q: "¿Por qué en el ensayo de cortocircuito se miden casi solo pérdidas en el cobre?",
     options: [
-      "Porque el secundario está abierto",
-      "Porque se hace con tensión reducida: el flujo es pequeño y las pérdidas en el hierro son despreciables",
-      "Porque se hace a frecuencia reducida",
-      "Porque el núcleo está saturado",
+      "Porque el secundario está abierto y no circula corriente por él",
+      "Porque con tensión reducida el flujo es pequeño y el hierro apenas pierde",
+      "Porque se hace a frecuencia reducida y así el hierro apenas tiene pérdidas",
+      "Porque el núcleo está saturado y ya no admite más pérdidas",
     ],
     answer: 1,
     steps: [
       {
-        say: "Con el secundario en cortocircuito se sube poco a poco la tensión del primario hasta que circula la corriente nominal.",
+        say: "Con el secundario en cortocircuito se sube poco a poco la tensión del primario hasta que circula la corriente nominal. En el circuito equivalente, esa corriente pasa por R_cc y X_cc y vuelve por el puente del secundario. La rama de vacío casi no lleva corriente, como vemos ahora.",
+        figure: "circuito-cortocircuito",
       },
       {
         say: "Basta un pequeño porcentaje de la tensión nominal, la tensión de cortocircuito:",
@@ -144,9 +192,31 @@ I_{Fe} = \frac{\Phi \cdot l}{N \cdot 3\,000 \cdot \mu_0 \cdot S} = \frac{I_{aire
         say: "El flujo es proporcional a la tensión, y las pérdidas en el hierro, más o menos a su cuadrado. Con un 5 % de la tensión, el hierro pierde un 0,25 % de lo que pierde a tensión nominal:",
         tex: String.raw`\frac{P_{Fe,cc}}{P_{Fe,n}} = \left(\frac{U_{cc}}{U_{1n}}\right)^2 = 0{,}05^2 = 0{,}0025`,
       },
+    ],
+  },
+  {
+    id: "t1-cc-obtiene",
+    lesson: "circuito-equivalente-ensayos",
+    q: "¿Qué se obtiene del ensayo de cortocircuito?",
+    options: [
+      "Las pérdidas en el hierro y la rama de magnetización a tensión nominal",
+      "$R_{cc}$, $X_{cc}$ y las pérdidas en el cobre a corriente nominal",
+      "La relación de transformación",
+      "La corriente de vacío",
+    ],
+    answer: 1,
+    steps: [
       {
-        say: "Lo que se mide es el cobre a corriente nominal, y de ahí sale la resistencia de cortocircuito:",
+        say: "Se cortocircuita el secundario y se sube la tensión del primario hasta que circula la corriente nominal. Se miden esa tensión, U_cc, la corriente y la potencia, P_cc.",
+        figure: "circuito-cortocircuito",
+      },
+      {
+        say: "Con tan poca tensión el hierro casi no pierde: la potencia medida es la del cobre a corriente nominal. De ella sale R_cc:",
         tex: String.raw`P_{cc} \approx R_{cc} \cdot I_{1n}^2 \paso{Despejo} R_{cc} = \frac{P_{cc}}{I_{1n}^2}`,
+      },
+      {
+        say: "La tensión entre la corriente da la impedancia de cortocircuito, y con R_cc sale X_cc:",
+        tex: String.raw`Z_{cc} = \frac{U_{cc}}{I_{1n}} \paso{Z_cc es la hipotenusa} X_{cc} = \sqrt{Z_{cc}^2 - R_{cc}^2}`,
       },
     ],
   },
@@ -155,10 +225,10 @@ I_{Fe} = \frac{\Phi \cdot l}{N \cdot 3\,000 \cdot \mu_0 \cdot S} = \frac{I_{aire
     lesson: "circuito-equivalente-ensayos",
     q: "El núcleo se hace de chapas finas aisladas entre sí. ¿Qué se consigue?",
     options: [
-      "Reducir la histéresis",
-      "Aumentar la permeabilidad",
-      "Cortar los caminos de las corrientes de Foucault y reducir sus pérdidas",
-      "Reducir el flujo de dispersión",
+      "Reducir la histéresis del material del núcleo",
+      "Aumentar la permeabilidad del núcleo y bajar la corriente de vacío",
+      "Cortar el paso a las corrientes de Foucault y a sus pérdidas",
+      "Reducir el flujo de dispersión entre los dos devanados",
     ],
     answer: 2,
     steps: [
@@ -172,9 +242,6 @@ I_{Fe} = \frac{\Phi \cdot l}{N \cdot 3\,000 \cdot \mu_0 \cdot S} = \frac{I_{aire
         say: "Sus pérdidas crecen con el cuadrado del espesor de la chapa:",
         tex: String.raw`P_F \sim e^2 \cdot f^2 \cdot B_m^2`,
       },
-      {
-        say: "La histéresis no depende del espesor sino del material: se reduce con acero al silicio de grano orientado.",
-      },
     ],
   },
   {
@@ -182,27 +249,31 @@ I_{Fe} = \frac{\Phi \cdot l}{N \cdot 3\,000 \cdot \mu_0 \cdot S} = \frac{I_{aire
     lesson: "caida-tension-ferranti",
     q: "Con una carga capacitiva, la tensión del secundario sube por encima de la de vacío. ¿Por qué?",
     options: [
-      "Porque bajan las pérdidas en el hierro",
-      "Porque aumenta la relación de transformación",
-      "Porque la corriente de vacío se anula",
-      "Porque el término de la reactancia en la caída de tensión es negativo y supera al resistivo",
+      "Porque bajan las pérdidas en el hierro al aumentar la carga",
+      "Porque la relación de transformación efectiva aumenta al conectar la carga capacitiva",
+      "Porque la corriente de vacío se anula al conectar la carga",
+      "Porque el término reactivo de la caída es negativo y supera al resistivo",
     ],
     answer: 3,
     steps: [
       {
-        say: "La caída de tensión relativa, con la aproximación de Kapp, es:",
-        tex: String.raw`\varepsilon_c = c \cdot (\varepsilon_{Rcc} \cdot \cos\varphi + \varepsilon_{Xcc} \cdot \operatorname{sen}\varphi)`,
+        say: "U_20 es la tensión del secundario en vacío, sin carga: la de la red pasada al secundario, U_1 entre la relación de transformación. Con carga, y despreciando la rama de vacío, el transformador es esa fuente con R_cc y X_cc en serie, pasadas al secundario. La corriente I_2 de la carga pasa por las dos y en cada una cae una tensión. U_20 es la suma de U_2 y esas dos caídas, sumadas como fasores:",
+        tex: String.raw`\vec U_{20} = \vec U_2 + R_{cc} \cdot \vec I_2 + j \cdot X_{cc} \cdot \vec I_2`,
+        figure: "circuito-carga",
       },
       {
-        say: "Con carga capacitiva el ángulo es negativo y el seno cambia de signo:",
+        say: "La caída relativa es lo que baja la tensión al cargar, en tanto por uno de la de vacío. Como las caídas son pequeñas frente a U_2, Kapp se queda solo con la parte de cada una en la dirección de U_2: la de R_cc va con el coseno y la de X_cc con el seno:",
+        tex: String.raw`\varepsilon_c = \frac{U_{20} - U_2}{U_{20}}
+U_{20} - U_2 \approx R_{cc} \cdot I_2 \cdot \cos\varphi + X_{cc} \cdot I_2 \cdot \operatorname{sen}\varphi \paso{Divido entre U_20} \varepsilon_c = c \cdot (\varepsilon_{Rcc} \cdot \cos\varphi + \varepsilon_{Xcc} \cdot \operatorname{sen}\varphi)`,
+      },
+      {
+        say: "Con carga capacitiva la corriente va por delante de la tensión: el ángulo es negativo y el seno cambia de signo. En el dibujo, la caída en X_cc va 90° por delante de I_2 y apunta hacia atrás:",
         tex: String.raw`\varphi < 0 \paso{El seno es negativo} \varepsilon_c = c \cdot (\varepsilon_{Rcc} \cdot \cos\varphi - \varepsilon_{Xcc} \cdot \operatorname{sen}|\varphi|)`,
+        figure: "fasorial-ferranti",
       },
       {
-        say: "En un transformador la reactancia de dispersión pesa más que la resistencia; si gana el término reactivo, la caída sale negativa:",
+        say: "En un transformador la reactancia de dispersión pesa más que la resistencia. Si gana el término reactivo, la caída sale negativa y la tensión en carga sube por encima de la de vacío: es el efecto Ferranti.",
         tex: String.raw`\varepsilon_{Xcc} \cdot \operatorname{sen}|\varphi| > \varepsilon_{Rcc} \cdot \cos\varphi \paso{Caída negativa} U_2 > U_{20}`,
-      },
-      {
-        say: "La tensión en carga sube por encima de la de vacío: es el efecto Ferranti.",
       },
     ],
   },
@@ -211,10 +282,10 @@ I_{Fe} = \frac{\Phi \cdot l}{N \cdot 3\,000 \cdot \mu_0 \cdot S} = \frac{I_{aire
     lesson: "caida-tension-ferranti",
     q: "El flujo de dispersión de un transformador…",
     options: [
-      "limita la corriente de cortocircuito, pero aumenta la caída de tensión en carga",
-      "aumenta la corriente de cortocircuito",
-      "no influye en su funcionamiento",
-      "reduce las pérdidas en el hierro",
+      "limita la corriente de cortocircuito, pero aumenta la caída en carga",
+      "aumenta la corriente de cortocircuito y reduce la caída en carga",
+      "no influye en su funcionamiento, porque se cierra por el aire y no por el núcleo",
+      "reduce las pérdidas en el hierro al desviar parte del flujo",
     ],
     answer: 0,
     steps: [
@@ -223,7 +294,7 @@ I_{Fe} = \frac{\Phi \cdot l}{N \cdot 3\,000 \cdot \mu_0 \cdot S} = \frac{I_{aire
         tex: String.raw`X_{cc} = X_1 + X^{\,\prime}_2`,
       },
       {
-        say: "En un cortocircuito en bornes, solo la impedancia de cortocircuito limita la corriente. La escribimos con la tensión de cortocircuito y sustituimos:",
+        say: "En un cortocircuito en bornes, la corriente solo atraviesa R_cc y X_cc: solo la impedancia de cortocircuito la limita. La escribimos con la tensión de cortocircuito y sustituimos:",
         tex: String.raw`Z_{cc} = \frac{\varepsilon_{cc} \cdot U_{1n}}{I_n}
 I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \cancel{U_{1n}} / I_n} = \frac{I_n}{\varepsilon_{cc}}`,
       },
@@ -255,16 +326,13 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
         say: "Con la tensión por espira de siempre, el secundario vuelve a su tensión nominal:",
         tex: String.raw`U_2 = U_{red} \cdot \frac{N_2}{N^{\,\prime}_1} \paso{Sustituyo las nuevas espiras} U_2 = U_{1n} \cdot \frac{N_2}{N_1}`,
       },
-      {
-        say: "Con una toma negativa sería al revés: menos espiras, más tensión por espira, más flujo y más tensión en el secundario.",
-      },
     ],
   },
   {
     id: "t1-rend-max",
     lesson: "rendimiento",
     q: "El rendimiento de un transformador es máximo cuando…",
-    options: ["trabaja a plena carga", "está en vacío", "las pérdidas en el cobre igualan a las del hierro", "el factor de potencia es 0,8"],
+    options: ["trabaja a plena carga, con su potencia nominal", "está en vacío, sin pérdidas en el cobre", "las pérdidas en el cobre igualan a las del hierro", "el factor de potencia de la carga es 0,8"],
     answer: 2,
     steps: [
       {
@@ -280,8 +348,8 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
         tex: String.raw`-\frac{P_0}{c^2} + P_{cc} = 0 \paso{Despejo c} c_{opt} = \sqrt{\frac{P_0}{P_{cc}}}`,
       },
       {
-        say: "Elevamos al cuadrado y pasamos Pcc al otro lado. A la izquierda quedan las pérdidas en el cobre con ese índice de carga, y a la derecha, las del hierro: son iguales.",
-        tex: String.raw`c_{opt}^2 = \frac{P_0}{P_{cc}} \paso{Paso Pcc al otro lado} c_{opt}^2 \cdot P_{cc} = P_0`,
+        say: "Elevamos al cuadrado y pasamos P_cc al otro lado. A la izquierda quedan las pérdidas en el cobre con ese índice de carga, y a la derecha, las del hierro: son iguales.",
+        tex: String.raw`c_{opt}^2 = \frac{P_0}{P_{cc}} \paso{Paso P_cc al otro lado} c_{opt}^2 \cdot P_{cc} = P_0`,
       },
     ],
   },
@@ -314,19 +382,17 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
     answer: 3,
     steps: [
       {
-        say: "En triángulo, cada bobina está conectada entre dos fases: su tensión es la de línea.",
-        tex: String.raw`U_{bob} = U_L`,
+        say: "En estrella, el cable de cada línea sigue por una sola bobina hasta el punto común N: la corriente de la bobina es la de línea. Pero la bobina solo va de una fase a N, no de una fase a otra: su tensión es la de línea entre √3. En triángulo es al revés: cada bobina está conectada entre dos fases, así que su tensión es la de línea; y en cada vértice la línea se reparte entre dos bobinas, así que la corriente cambia.",
+        figure: "estrella-triangulo",
       },
       {
-        say: "En cada vértice se juntan dos bobinas, así que la corriente de línea es la diferencia de dos corrientes de bobina desfasadas 120°:",
+        say: "En cada vértice se juntan dos bobinas: por una sale corriente y por la otra entra. Lo que entra en el vértice es igual a lo que sale, así que la corriente de línea es la diferencia de dos corrientes de bobina desfasadas 120°:",
         tex: String.raw`\vec I_L = \vec I_{ab} - \vec I_{ca} \paso{Restar dos fasores iguales a 120°} I_L = \sqrt{3} \cdot I_{bob}`,
+        figure: "nudo-triangulo",
       },
       {
         say: "Despejando, cada bobina lleva la de línea entre raíz de tres:",
         tex: String.raw`I_{bob} = \frac{I_L}{\sqrt{3}}`,
-      },
-      {
-        say: "En el lado en estrella es al revés: la corriente de bobina es la de línea, y la tensión, la de línea entre raíz de tres.",
       },
     ],
   },
@@ -361,20 +427,50 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
     answer: 0,
     steps: [
       {
-        say: "Una impedancia de baja se pasa a alta multiplicándola por el cuadrado de la relación de transformación:",
-        tex: String.raw`Z^{\,\prime}_{cc} = m^2 \cdot Z_{cc}`,
+        say: "Una impedancia de baja se pasa a alta multiplicándola por el cuadrado de la relación de transformación. La prima (Z′_cc) indica que es la misma impedancia, vista desde alta:",
+        tex: String.raw`r_t = \frac{U_{1n}}{U_{2n}}; \quad Z^{\,\prime}_{cc} = r_t^2 \cdot Z_{cc}`,
       },
       {
-        say: "La impedancia base de cada lado es su tensión nominal al cuadrado entre la potencia nominal, que es la misma en los dos lados:",
-        tex: String.raw`Z_b = \frac{U_n^2}{S_n} \paso{U1n es m veces U2n} Z_{b1} = m^2 \cdot Z_{b2}`,
+        say: "La impedancia base de cada lado es su tensión nominal al cuadrado entre su potencia nominal:",
+        tex: String.raw`Z_{b1} = \frac{U_{1n}^2}{S_{1n}}; \quad Z_{b2} = \frac{U_{2n}^2}{S_{2n}}`,
       },
       {
-        say: "Calculamos el por unidad desde alta: la m al cuadrado aparece arriba y abajo y se va. Queda lo mismo que si lo calculamos desde baja.",
-        tex: String.raw`z_{cc} = \frac{\cancel{m^2} \cdot Z_{cc}}{\cancel{m^2} \cdot Z_{b2}} \paso{Simplifico} z_{cc} = \frac{Z_{cc}}{Z_{b2}}`,
+        say: "La potencia nominal es la misma en los dos lados. Despejamos S_n en las dos e igualamos:",
+        tex: String.raw`S_{1n} = S_{2n} = S_n
+                S_n = \frac{U_{1n}^2}{Z_{b1}} = \frac{U_{2n}^2}{Z_{b2}} \paso{Despejo Z_b1} Z_{b1} = \frac{U_{1n}^2}{U_{2n}^2} \cdot Z_{b2}`,
       },
       {
-        say: "Y vale justo la tensión de cortocircuito relativa, porque la impedancia base es la tensión nominal entre la corriente nominal:",
-        tex: String.raw`z_{cc} = \frac{Z_{cc}}{U_n / I_n} = \frac{Z_{cc} \cdot I_n}{U_n} = \frac{U_{cc}}{U_n} = \varepsilon_{cc}`,
+        say: "Como U_1n / U_2n es r_t, ese cociente al cuadrado es r_t²:",
+        tex: String.raw`Z_{b1} = \left(\frac{U_{1n}}{U_{2n}}\right)^2 \cdot Z_{b2} = r_t^2 \cdot Z_{b2}`,
+      },
+      {
+        say: "Calculamos el por unidad desde baja: la impedancia de baja entre la base de baja.",
+        tex: String.raw`z_{cc,2} = \frac{Z_{cc}}{Z_{b2}}`,
+      },
+      {
+        say: "Calculamos el por unidad desde alta: la impedancia vista desde alta entre la base de alta. r_t al cuadrado aparece arriba y abajo y se va:",
+        tex: String.raw`z_{cc,1} = \frac{Z^{\,\prime}_{cc}}{Z_{b1}} = \frac{\cancel{r_t^2} \cdot Z_{cc}}{\cancel{r_t^2} \cdot Z_{b2}} \paso{Simplifico} z_{cc,1} = \frac{Z_{cc}}{Z_{b2}}`,
+      },
+      {
+        say: "Comparamos: las dos dan Z_cc / Z_b2, el mismo número.",
+        tex: String.raw`z_{cc,1} = z_{cc,2}`,
+      },
+    ],
+  },
+  {
+    id: "t1-pu-valor",
+    lesson: "valores-por-unidad",
+    q: "¿Cuánto vale por unidad la impedancia de cortocircuito de un transformador?",
+    options: ["1", "La tensión de cortocircuito relativa, $\\varepsilon_{cc}$", "La relación de transformación al cuadrado", "Depende de la carga"],
+    answer: 1,
+    steps: [
+      {
+        say: "Por unidad es la impedancia entre la impedancia base, y la base es la tensión nominal entre la corriente nominal:",
+        tex: String.raw`z_{cc} = \frac{Z_{cc}}{Z_b}; \quad Z_b = \frac{U_n}{I_n}`,
+      },
+      {
+        say: "Dividir entre una fracción es multiplicar por su inversa. Z_cc por la corriente nominal es la tensión que hace circular la nominal en cortocircuito, U_cc:",
+        tex: String.raw`z_{cc} = \frac{Z_{cc} \cdot I_n}{U_n} \paso{Z_cc · I_n = U_cc} z_{cc} = \frac{U_{cc}}{U_n} = \varepsilon_{cc}`,
       },
     ],
   },
@@ -383,10 +479,10 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
     lesson: "calentamiento",
     q: "Un transformador refrigerado por aire se instala a 2 000 m de altitud. ¿Qué pasa?",
     options: [
-      "Admite más carga porque el aire es más frío",
-      "Nada: la potencia nominal no depende del lugar",
+      "Admite más carga: el aire de montaña es más frío y refrigera mejor",
+      "Nada: la potencia nominal no depende del lugar de instalación",
       "Debe trabajar con menos carga: el aire, menos denso, refrigera peor",
-      "Solo cambia su tensión de cortocircuito",
+      "Solo cambia su tensión de cortocircuito, que sube un poco",
     ],
     answer: 2,
     steps: [
@@ -428,7 +524,7 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
     id: "t1-indice",
     lesson: "grupos-conexion",
     q: "¿Qué indica el número de un grupo de conexión como Dy11?",
-    options: ["Las espiras de baja", "El desfase entre las tensiones de alta y baja, en múltiplos de 30°", "La relación de transformación", "La tensión de cortocircuito en %"],
+    options: ["El número de espiras del devanado de baja tensión", "El desfase entre las tensiones de alta y baja, en pasos de 30°", "La relación de transformación entre las tensiones de línea de alta y baja", "La tensión de cortocircuito en %, redondeada a la unidad"],
     answer: 1,
     steps: [
       {
@@ -438,8 +534,21 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
         say: "El número es el índice horario: el retraso de la tensión de baja respecto a la de alta, en múltiplos de 30°, como las horas de un reloj.",
         tex: String.raw`\theta = 11 \cdot 30^\circ = 330^\circ`,
       },
+    ],
+  },
+  {
+    id: "t1-dy11-desfase",
+    lesson: "grupos-conexion",
+    q: "En un transformador Dy11, la tensión de baja respecto a la de alta…",
+    options: ["va 330° por delante", "va 30° por delante", "está en fase", "va 11° por detrás"],
+    answer: 1,
+    steps: [
       {
-        say: "Un retraso de 330° es lo mismo que un adelanto de 30°: en un Dy11 la tensión de baja va 30° por delante de la de alta.",
+        say: "El índice horario es el retraso de la tensión de baja respecto a la de alta, en múltiplos de 30°:",
+        tex: String.raw`\theta = 11 \cdot 30^\circ = 330^\circ`,
+      },
+      {
+        say: "Un retraso de 330° es casi una vuelta entera: le faltan 30° para completarla. Es lo mismo que un adelanto de 30°:",
         tex: String.raw`-330^\circ \paso{Sumo una vuelta} -330^\circ + 360^\circ = 30^\circ`,
       },
     ],
@@ -448,7 +557,7 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
     id: "t1-paralelo-indice",
     lesson: "grupos-conexion",
     q: "¿Qué condición es imprescindible para conectar en paralelo dos transformadores trifásicos?",
-    options: ["La misma potencia", "La misma refrigeración", "La misma tensión de cortocircuito exacta", "El mismo índice horario"],
+    options: ["Igual potencia nominal", "Igual sistema de refrigeración", "Igual tensión de cortocircuito, exacta", "Igual índice horario"],
     answer: 3,
     steps: [
       {
@@ -462,9 +571,6 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
         say: "Esa diferencia solo la limitan las dos impedancias de cortocircuito, que son pequeñas:",
         tex: String.raw`I_c = \frac{\Delta U}{Z_{ccA} + Z_{ccB}} \paso{Con un 6 % cada una} I_c \approx \frac{0{,}52}{0{,}12} \cdot I_n \approx 4 \cdot I_n`,
       },
-      {
-        say: "La potencia puede ser distinta, y las tensiones de cortocircuito conviene que sean parecidas, pero no tienen que ser iguales.",
-      },
     ],
   },
   {
@@ -472,25 +578,25 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
     lesson: "grupos-conexion",
     q: "¿Por qué la conexión Dyn es la habitual en los transformadores de distribución?",
     options: [
-      "Porque el triángulo de alta da el neutro",
-      "Porque es la que tiene menos pérdidas",
-      "Porque la estrella de baja da el neutro y el triángulo de alta reparte los desequilibrios y deja circular los terceros armónicos",
-      "Porque su índice horario es 0",
+      "Porque el triángulo de alta da el neutro que necesitan las cargas monofásicas de baja tensión",
+      "Porque es la que tiene menos pérdidas en el hierro y en el cobre",
+      "Porque la estrella de baja da neutro y el triángulo reparte desequilibrios y armónicos",
+      "Porque su índice horario es 0 y se acopla con cualquier otro",
     ],
     answer: 2,
     steps: [
       {
         say: "La estrella de baja tiene un punto común, el neutro (la n): así se dan las dos tensiones, entre fase y neutro y entre fases.",
         tex: String.raw`U_{fase} = \frac{U_L}{\sqrt{3}} = \frac{400}{\sqrt{3}} \approx 230 \text{ V}`,
+        figure: "dyn-neutro",
       },
       {
         say: "El triángulo de alta deja circular por dentro los terceros armónicos de la corriente magnetizante: el flujo y las tensiones salen senoidales.",
+        figure: "triangulo-armonicos",
       },
       {
         say: "Una carga entre fase y neutro en baja carga una bobina, y la bobina de alta de su misma columna la compensa: no queda flujo sin equilibrar. En la red de alta esa carga se reparte entre dos líneas.",
-      },
-      {
-        say: "Su índice horario no es 0: es Dyn11 o Dyn5, según cómo se conecte.",
+        figure: "dyn-desequilibrio",
       },
     ],
   },
@@ -502,19 +608,17 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
       "Para soportar bien cargas desequilibradas y disponer de neutro",
       "Para ahorrar cobre",
       "Para eliminar el flujo de dispersión",
-      "Para poder ponerlo en paralelo con cualquier grupo",
+      "Para poder ponerlo en paralelo con cualquier otro transformador, sea cual sea su grupo",
     ],
     answer: 0,
     steps: [
       {
         say: "En zigzag, cada fase se forma con dos medias bobinas puestas en columnas distintas, y tiene neutro.",
+        figure: "zigzag",
       },
       {
         say: "Una carga entre fase y neutro reparte su fuerza magnetomotriz entre dos columnas, donde se compensa con la de alta: soporta bien los desequilibrios.",
-      },
-      {
-        say: "Las dos medias bobinas están desfasadas 60°, así que suman menos que su suma aritmética:",
-        tex: String.raw`U_{fase} = \sqrt{3} \cdot U_{1/2} \quad \text{en vez de} \quad 2 \cdot U_{1/2} \paso{Cuánto cobre de más} \frac{2}{\sqrt{3}} \approx 1{,}15`,
+        figure: "zigzag-carga",
       },
     ],
   },
@@ -522,7 +626,7 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
     id: "t1-banco-v",
     lesson: "grupos-conexion",
     q: "Un banco de tres monofásicos de 100 kVA en triángulo pierde uno y queda en V. ¿Cuánta potencia puede dar sin sobrecargar los otros dos?",
-    options: ["200 kVA", "150 kVA", "Unos 173 kVA", "300 kVA"],
+    options: ["200 kVA", "150 kVA", "173 kVA", "300 kVA"],
     answer: 2,
     steps: [
       {
@@ -537,10 +641,6 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
         say: "La potencia trifásica es entonces:",
         tex: String.raw`S = \sqrt{3} \cdot U_L \cdot I_L \paso{Sustituyo la corriente} S = \sqrt{3} \cdot S_1 = \sqrt{3} \cdot 100 \approx 173 \text{ kVA}`,
       },
-      {
-        say: "Es un 58 % de los 300 kVA del banco completo, no dos tercios:",
-        tex: String.raw`\frac{173}{300} \approx 0{,}58`,
-      },
     ],
   },
   {
@@ -548,10 +648,10 @@ I_{cc} = \frac{U_{1n}}{Z_{cc}} = \frac{\cancel{U_{1n}}}{\varepsilon_{cc} \cdot \
     lesson: "grupos-conexion",
     q: "Frente a un transformador de dos devanados de la misma potencia, el autotransformador…",
     options: [
-      "aísla mejor los dos lados",
-      "es más económico, sobre todo si las dos tensiones son parecidas, pero no los aísla",
-      "tiene más impedancia de cortocircuito",
-      "solo compensa con relaciones de transformación muy grandes",
+      "aísla mejor los dos lados, porque los une un solo devanado",
+      "es más barato si las tensiones son parecidas, pero no aísla los lados",
+      "tiene más impedancia de cortocircuito y limita mejor las faltas",
+      "solo compensa con relaciones de transformación muy grandes, como 10 a 1 o más",
     ],
     answer: 1,
     steps: [

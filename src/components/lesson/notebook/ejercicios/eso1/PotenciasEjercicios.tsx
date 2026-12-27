@@ -4,6 +4,7 @@ import { C } from "../../kit";
 import { useTween } from "../../tween";
 import { ExerciseNotebook, Show, type ExerciseFigure, type ExerciseSpec } from "../ExerciseSheet";
 
+import { hsub } from "../../svg-sub";
 /** 1.º ESO · 02 Potencias y raíces: ejercicios resueltos en pizarra. */
 const EXERCISES: ExerciseSpec[] = [
   {
@@ -221,7 +222,7 @@ function Jardin({ beat }: { beat: number }) {
     <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Jardín cuadrado de 15 metros de lado">
       <rect x={x} y={y} width={s} height={s} fill={`${C.tangent}33`} stroke={C.tangent} strokeWidth={2} />
       <text x={x + s / 2} y={y + s / 2 + 6} textAnchor="middle" fontSize={20} fill={C.tangent}>
-        225 m²
+        {hsub("225 m²")}
       </text>
       <Show at={2} beat={beat}>
         <text x={x + s / 2} y={y - 10} textAnchor="middle" fontSize={18} fill={C.ink}>

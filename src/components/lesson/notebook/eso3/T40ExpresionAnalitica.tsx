@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, PointOnCurve, Tag } from "../kit";
@@ -166,7 +166,7 @@ export default function T40ExpresionAnalitica() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · del enunciado a la ecuación">De la tabla a la fórmula</PageHeading>
+              <PageHeading eyebrow="Explicar; del enunciado a la ecuación">De la tabla a la fórmula</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -219,7 +219,7 @@ export default function T40ExpresionAnalitica() {
           const yVal = 40 - state.baseX;
           return (
             <>
-              <PageHeading eyebrow="Explorar · sustituir y despejar">Calcular y despejar con una fórmula</PageHeading>
+              <PageHeading eyebrow="Explorar; sustituir y despejar">Calcular y despejar con una fórmula</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Con la expresión analítica podemos operar con precisión:</p>
@@ -291,7 +291,7 @@ export default function T40ExpresionAnalitica() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · área constante">Relaciones de producto constante</PageHeading>
+              <PageHeading eyebrow="Explicar; área constante">Relaciones de producto constante</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -357,7 +357,7 @@ export default function T40ExpresionAnalitica() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye y = 12 / x</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye y = 12 / x</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -369,9 +369,7 @@ export default function T40ExpresionAnalitica() {
                   hasta su altura exacta.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

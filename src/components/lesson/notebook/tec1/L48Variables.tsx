@@ -1,13 +1,13 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
+import { useState } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
-import { Card } from "./piezas";
+import { Badge, CadBackdrop, ForceArrow, IsoBlock, TPAL, TecDefs, ToggleChip, q, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 07 Pensamiento computacional · 4. Variables y datos. */
 
@@ -43,15 +43,45 @@ export const raise = (order: readonly number[], k: number) => {
   return order.map((v, i) => (i === k - 1 ? order[k] : i === k ? order[k - 1] : v));
 };
 
-/** Caja de una variable: nombre arriba y valor dentro. */
-function VarBox({ x, y, name, value, color = C.curve }: { x: number; y: number; name: string; value: string; color?: string }) {
+/** Caja 2.5D de una variable en memoria. */
+function VarBox({
+  x,
+  y,
+  name,
+  value,
+  color = TPAL.blueprint,
+  w = 88,
+  h = 44,
+}: {
+  x: number;
+  y: number;
+  name: string;
+  value: string;
+  color?: string;
+  w?: number;
+  h?: number;
+}) {
   return (
     <g>
-      <text x={x} y={y - 30} textAnchor="middle" fontSize={12} fill={color}>
-        {name}
-      </text>
-      <path d={`M${x - 40},${y - 22} L${x - 40},${y + 22} L${x + 40},${y + 22} L${x + 40},${y - 22}`} fill={`${color}18`} stroke={color} strokeWidth={2} />
-      <text x={x} y={y + 7} textAnchor="middle" fontSize={20} fill={C.ink}>
+      {name && (
+        <text x={q(x)} y={q(y - h / 2 - 10)} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={color}>
+          {name}
+        </text>
+      )}
+      <IsoBlock
+        x={q(x - w / 2)}
+        y={q(y - h / 2)}
+        w={w}
+        h={h}
+        dx={5}
+        dy={-4}
+        frontFill="#ffffff"
+        topFill={TPAL.steelLight}
+        sideFill={TPAL.steelMid}
+        stroke={color}
+      />
+      <rect x={q(x - w / 2 + 2)} y={q(y - h / 2 + 2)} width={q(w - 4)} height={q(h - 4)} rx={3} fill={color} fillOpacity={0.1} />
+      <text x={q(x)} y={q(y + 6)} textAnchor="middle" fontSize={17} fontWeight={700} fill={TPAL.ink}>
         {value}
       </text>
     </g>
@@ -61,15 +91,195 @@ function VarBox({ x, y, name, value, color = C.curve }: { x: number; y: number; 
 const onKey = (fn: () => void) => (e: KeyboardEvent) => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
+    e.stopPropagation();
     fn();
   }
 };
 
-export default function L48Variables() {
-  const [state, setState] = useNotebookState("tec1-48", INITIAL, validate);
+function L48Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const [stepPlus, setStepPlus] = useState(0);
+
+  if (page === 0) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; nombre, valor y tipo">Cajas con nombre</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Una variable tiene un nombre (puntos, vidas, jugador) y guarda un valor que puede cambiar mientras el programa se ejecuta.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>El valor tiene un tipo: número (12, 3,5), texto («Ana») o lógico (verdadero o falso).</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tres variables: un número, un texto y un valor lógico">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="REGISTROS DE MEMORIA · NOMBRE, VALOR Y TIPO" />
+
+              <rect x={22} y={46} width={436} height={246} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <VarBox x={96} y={134} name="puntos" value="12" color={TPAL.blueprint} w={94} h={52} />
+              <VarBox x={240} y={134} name="jugador" value="«Ana»" color={TPAL.accent} w={94} h={52} />
+              <VarBox x={384} y={134} name="hay_pared" value="falso" color={TPAL.ok} w={94} h={52} />
+
+              {beat >= 1 && (
+                <g>
+                  <Badge x={96} y={224} text="tipo: número" tone="blue" w={104} />
+                  <Badge x={240} y={224} text="tipo: texto" tone="accent" w={104} />
+                  <Badge x={384} y={224} text="tipo: lógico" tone="ok" w={104} />
+                  <text x={240} y={268} textAnchor="middle" fontSize={11} fill={TPAL.muted}>
+                    cada caja conserva un único valor actual
+                  </text>
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const beforeVal = 5 + stepPlus * 10;
+    const afterVal = beforeVal + 10;
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; primero la derecha, luego se guarda">Guardar en, no «es igual»</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>«puntos = 5» guarda 5 en la caja puntos.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>«puntos = puntos + 10» lee el valor actual (5), le suma 10 y guarda el resultado (15) en la misma caja. El 5 se pierde.</p>
+              <Note tone="blue">En matemáticas «x = x + 10» no tiene solución; en un programa es la forma de sumar puntos.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="La variable puntos pasa de 5 a 15">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="ASIGNACIÓN · LEER, CALCULAR Y GUARDAR" />
+
+              <rect x={24} y={44} width={432} height={248} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              <Badge x={240} y={70} text={beat >= 1 ? "puntos = puntos + 10" : "puntos = 5"} tone={beat >= 1 ? "warn" : "blue"} w={196} />
+
+              {beat === 0 ? (
+                <>
+                  <VarBox x={240} y={162} name="puntos" value="5" color={TPAL.blueprint} w={104} h={54} />
+                  <Badge x={240} y={244} text="después: 5" tone="blue" w={116} />
+                </>
+              ) : (
+                <>
+                  <VarBox x={118} y={162} name="antes" value={num(beforeVal)} color={TPAL.muted} w={92} h={52} />
+                  <ForceArrow x1={174} y1={162} x2={300} y2={162} color={TPAL.warn} width={2.8} label="+ 10" />
+                  <VarBox x={362} y={162} name="después" value={num(afterVal)} color={TPAL.ok} w={92} h={52} />
+                  <ToggleChip
+                    x={124}
+                    y={238}
+                    w={232}
+                    h={26}
+                    label={`Ejecutar +10 otra vez (ahora ${num(afterVal)})`}
+                    ariaLabel="Aplicar puntos = puntos + 10 una vez más"
+                    active={stepPlus > 0}
+                    color={TPAL.warn}
+                    onClick={() => setStepPlus((n) => (n + 1) % 3)}
+                  />
+                </>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkScore(state.order) : null;
   const solved = result?.ok === true;
   const t = trace(state.order);
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ordena el marcador</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">El programa empieza con «puntos = 0». Ordena las tres líneas siguientes para que puntos acabe valiendo 16.</p>
+          <p className="nb-caption">Pulsa una línea para subirla un puesto; la primera pasa al final.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: orden de tres asignaciones a la variable puntos">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="TRAZA DE VARIABLE · META: puntos = 16" />
+
+            <rect x={28} y={40} width={246} height={36} rx={6} fill={TPAL.panel} stroke={TPAL.panelBorder} />
+            <text x={151} y={63} textAnchor="middle" fontSize={13} fontWeight={600} fill={TPAL.ink}>
+              puntos = 0
+            </text>
+            <ForceArrow x1={278} y1={58} x2={326} y2={58} color={TPAL.muted} width={2} />
+            <VarBox x={384} y={62} name="puntos" value="0" color={TPAL.muted} w={84} h={38} />
+
+            {state.order.map((line, k) => {
+              const y = 104 + k * 66;
+              const color = solved ? TPAL.ok : TPAL.blueprint;
+              const isFinal = k === 2;
+              const boxColor = isFinal ? (t[3] === TARGET ? TPAL.ok : TPAL.warn) : TPAL.blueprint;
+              const press = () => setState((s) => ({ order: raise(s.order, k), checked: false }));
+              return (
+                <g key={line}>
+                  <g
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`línea ${k + 2}: ${LINES[line].text}`}
+                    data-notebook-interactive="true"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      press();
+                    }}
+                    onKeyDown={onKey(press)}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <rect x={28} y={y} width={246} height={38} rx={6} fill="#ffffff" stroke={color} strokeWidth={1.4} />
+                    <rect x={28} y={y} width={246} height={38} rx={6} fill={color} fillOpacity={0.1} pointerEvents="none" />
+                    <text x={144} y={y + 24} textAnchor="middle" fontSize={13} fontWeight={600} fill={TPAL.ink} pointerEvents="none">
+                      {LINES[line].text}
+                    </text>
+                    <text x={262} y={y + 24} textAnchor="end" fontSize={12} fontWeight={700} fill={color} pointerEvents="none">
+                      ↑
+                    </text>
+                  </g>
+                  <ForceArrow x1={278} y1={y + 19} x2={326} y2={y + 19} color={boxColor} width={2} />
+                  <VarBox x={384} y={y + 20} name="" value={num(t[k + 1])} color={boxColor} w={84} h={38} />
+                </g>
+              );
+            })}
+
+            <text x={384} y={298} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={TPAL.muted}>
+              valor tras cada línea
+            </text>
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L48Variables() {
+  const [state, setState] = useNotebookState("tec1-48", INITIAL, validate);
+  const solved = state.checked && checkScore(state.order).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -99,120 +309,8 @@ export default function L48Variables() {
   ];
 
   return (
-    <Notebook lessonId="tec1-48" title="Variables y datos" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · nombre, valor y tipo">Cajas con nombre</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Una variable tiene un nombre (puntos, vidas, jugador) y guarda un valor que puede cambiar mientras el programa se ejecuta.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>El valor tiene un tipo: número (12, 3,5), texto («Ana») o lógico (verdadero o falso).</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tres variables: un número, un texto y un valor lógico">
-                    <VarBox x={100} y={120} name="puntos" value="12" />
-                    <VarBox x={240} y={120} name="jugador" value="«Ana»" color={C.secant} />
-                    <VarBox x={380} y={120} name="hay_pared" value="falso" color={C.tangent} />
-                    {beat >= 1 && <Card x={100} y={220} w={110} h={40} label="número" color={C.curve} />}
-                    {beat >= 1 && <Card x={240} y={220} w={110} h={40} label="texto" color={C.secant} />}
-                    {beat >= 1 && <Card x={380} y={220} w={110} h={40} label="lógico" color={C.tangent} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · primero la derecha, luego se guarda">Guardar en, no «es igual»</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>«puntos = 5» guarda 5 en la caja puntos.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>«puntos = puntos + 10» lee el valor actual (5), le suma 10 y guarda el resultado (15) en la misma caja. El 5 se pierde.</p>
-                    <Note tone="blue">En matemáticas «x = x + 10» no tiene solución; en un programa es la forma de sumar puntos.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="La variable puntos pasa de 5 a 15">
-                    <text x={240} y={60} textAnchor="middle" fontSize={14} fill={C.ink}>
-                      {beat >= 1 ? "puntos = puntos + 10" : "puntos = 5"}
-                    </text>
-                    <VarBox x={beat >= 1 ? 140 : 240} y={170} name="antes" value={beat >= 1 ? "5" : "—"} color={C.muted} />
-                    {beat >= 1 && <path d="M190,170 L282,170" stroke={C.derivative} strokeWidth={2} markerEnd="url(#var-arrow)" />}
-                    {beat >= 1 && (
-                      <text x={236} y={160} textAnchor="middle" fontSize={12} fill={C.derivative}>
-                        + 10
-                      </text>
-                    )}
-                    <defs>
-                      <marker id="var-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                        <path d="M0,0 L10,5 L0,10 z" fill={C.derivative} />
-                      </marker>
-                    </defs>
-                    {beat >= 1 ? <VarBox x={340} y={170} name="después" value="15" /> : <text x={240} y={250} textAnchor="middle" fontSize={12} fill={C.curve}>después: 5</text>}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ordena el marcador</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">El programa empieza con «puntos = 0». Ordena las tres líneas siguientes para que puntos acabe valiendo 16.</p>
-                <p className="nb-caption">Pulsa una línea para subirla un puesto; la primera pasa al final.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: orden de tres asignaciones a la variable puntos">
-                  <rect x={30} y={30} width={250} height={36} rx={6} fill={`${C.muted}18`} stroke={C.muted} />
-                  <text x={155} y={53} textAnchor="middle" fontSize={13} fill={C.ink}>
-                    puntos = 0
-                  </text>
-                  <VarBox x={380} y={56} name="puntos" value="0" color={C.muted} />
-                  {state.order.map((line, k) => {
-                    const y = 100 + k * 70;
-                    const color = solved ? C.tangent : C.curve;
-                    const press = () => setState((s) => ({ order: raise(s.order, k), checked: false }));
-                    return (
-                      <g key={line}>
-                        <g role="button" tabIndex={0} aria-label={`línea ${k + 2}: ${LINES[line].text}`} onClick={press} onKeyDown={onKey(press)} style={{ cursor: "pointer" }}>
-                          <rect x={30} y={y} width={250} height={36} rx={6} fill={`${color}18`} stroke={color} />
-                          <text x={155} y={y + 23} textAnchor="middle" fontSize={13} fill={C.ink}>
-                            {LINES[line].text}
-                          </text>
-                          <text x={268} y={y + 23} textAnchor="end" fontSize={12} fill={C.muted}>
-                            ↑
-                          </text>
-                        </g>
-                        <VarBox x={380} y={y + 26} name="" value={num(t[k + 1])} color={k === 2 ? (t[3] === TARGET ? C.tangent : C.derivative) : C.curve} />
-                      </g>
-                    );
-                  })}
-                  <text x={380} y={312} textAnchor="middle" fontSize={11} fill={C.muted}>
-                    valor tras cada línea
-                  </text>
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-48" title="Variables y datos" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L48Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

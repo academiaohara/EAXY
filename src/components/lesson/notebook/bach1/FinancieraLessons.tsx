@@ -99,7 +99,7 @@ export function Fi115Tasas() {
       check={(st) => checkIPC(st.y1, st.y2)}
       theory={[
         {
-          eyebrow: "Explicar · tasas",
+          eyebrow: "Explicar; tasas",
           title: "Una cantidad respecto a una referencia",
           say: "Una tasa compara lo que interesa con una cantidad de referencia: por cada 100 (%) o por cada 1 000 (‰). Así se comparan poblaciones de distinto tamaño.",
           doubt: ["¿Cómo paso de la tasa a la cantidad?", "Se divide la población entre 100 (o 1 000) y se multiplica por la tasa."],
@@ -113,7 +113,7 @@ export function Fi115Tasas() {
           ),
         },
         {
-          eyebrow: "Explicar · número índice",
+          eyebrow: "Explicar; número índice",
           title: "Número índice",
           say: "Un número índice divide la medida actual entre la antigua. Por encima de 1 indica subida; por debajo, bajada.",
           doubt: ["¿Qué es el IPC?", "El índice de precios al consumo: compara el precio de una cesta de la compra con el de otra fecha."],
@@ -131,7 +131,7 @@ export function Fi115Tasas() {
           },
         },
         {
-          eyebrow: "Explicar · encadenar",
+          eyebrow: "Explicar; encadenar",
           title: "Las variaciones no se suman",
           say: "Si los precios suben un 3 % y luego un 2 %, la subida total no es un 5 %: se multiplican los índices.",
           doubt: ["¿Por qué no se suman?", "Porque el 2 % se calcula sobre el precio ya subido."],
@@ -188,7 +188,7 @@ export function Fi116Simple() {
       check={(st) => checkSimple(st.t)}
       theory={[
         {
-          eyebrow: "Explicar · interés",
+          eyebrow: "Explicar; interés",
           title: "Capital, rédito e interés",
           say: "Al depositar un capital C se le presta al banco, que paga un porcentaje R anual: el rédito. En interés simple los intereses se cobran y no se reinvierten.",
           doubt: ["¿Qué es r?", "El rédito en tanto por uno: r = R/100."],
@@ -204,7 +204,7 @@ export function Fi116Simple() {
           },
         },
         {
-          eyebrow: "Explicar · recta",
+          eyebrow: "Explicar; recta",
           title: "El interés crece en línea recta",
           say: "Cada año produce exactamente lo mismo, así que el interés es proporcional al tiempo: sus puntos están en una recta.",
           doubt: ["¿Y el capital total?", "C + I: también crece en línea recta, empezando en C."],
@@ -218,7 +218,7 @@ export function Fi116Simple() {
           ),
         },
         {
-          eyebrow: "Explicar · meses",
+          eyebrow: "Explicar; meses",
           title: "El tiempo en meses",
           say: "El rédito es anual. Si el tiempo está en meses, se divide entre 12: en la fórmula aparece 1 200.",
           doubt: ["¿Y en días?", "Se divide entre 360 (año comercial): 36 000 en la fórmula."],
@@ -270,7 +270,7 @@ export function Fi117Compuesto() {
       check={(st) => checkDuplica(st.t)}
       theory={[
         {
-          eyebrow: "Explicar · capitalizar",
+          eyebrow: "Explicar; capitalizar",
           title: "Intereses sobre intereses",
           say: "En interés compuesto los intereses de cada periodo se suman al capital y producen intereses a su vez. Cada año se multiplica por 1 + r.",
           doubt: ["¿Qué es el montante?", "El capital que hay en cada momento, con los intereses ya sumados."],
@@ -286,7 +286,7 @@ export function Fi117Compuesto() {
           },
         },
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "El montante",
           say: "Tras t años, M = C(1 + r)^t. Si se capitaliza n veces al año, el rédito de cada periodo es r/n y hay T periodos.",
           doubt: ["¿Simple o compuesto da más?", "A partir del primer año, el compuesto: la curva se separa de la recta."],
@@ -305,7 +305,7 @@ export function Fi117Compuesto() {
           },
         },
         {
-          eyebrow: "Explicar · tiempo",
+          eyebrow: "Explicar; tiempo",
           title: "Calcular el tiempo",
           say: "Para despejar el tiempo, que está en el exponente, se toman logaritmos.",
           doubt: ["¿Y si sale decimal?", "Se redondea hacia arriba si se pregunta cuándo se alcanza."],
@@ -336,7 +336,7 @@ export function Fi117Compuesto() {
             <line x1={s.x0} x2={s.x1} y1={s.Y(36)} y2={s.Y(36)} stroke={C.secant} strokeDasharray="6 4" strokeWidth={2} pointerEvents="none" />
             <T x={s.x0 + 6} y={s.Y(36) - 6} anchor="start" size={11} color={C.secant}>36 €</T>
             {Array.from({ length: 21 }, (_, t) => <Dot key={t} x={s.X(t)} y={s.Y(precio117(t))} />)}
-            <T x={260} y={36} bold color={ink}>{`t = ${st.t} · precio ≈ ${euro(precio117(st.t), 2)}`}</T>
+            <T x={260} y={36} bold color={ink}>{`t = ${st.t}; precio ≈ ${euro(precio117(st.t), 2)}`}</T>
             <DraggablePoint x={s.X(st.t)} y={s.Y(precio117(st.t))} label="Año" color={ink} step={s.X(1) - s.X(0)} onMove={(mx) => set((q) => ({ ...q, t: clamp((mx - s.x0) / (s.X(1) - s.X(0)), q.t, 0, 20) }))} />
           </Svg>
         ),
@@ -362,7 +362,7 @@ export function Fi118Capitalizacion() {
       check={(st) => checkAportacion(st.a)}
       theory={[
         {
-          eyebrow: "Explicar · aportaciones",
+          eyebrow: "Explicar; aportaciones",
           title: "Ahorrar con aportaciones fijas",
           say: "Al principio de cada año se aporta la misma cantidad a. Cada aportación crece a interés compuesto el tiempo que le queda.",
           doubt: ["¿Cuánto crece la primera?", "Está t años: a(1 + r)^t. La última solo un año: a(1 + r)."],
@@ -384,7 +384,7 @@ export function Fi118Capitalizacion() {
           },
         },
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "El capital reunido",
           say: "Sumar los montantes es sumar una progresión geométrica de razón 1 + r: de ahí sale la fórmula.",
           doubt: ["¿Y si se aporta cada mes?", "Se usa r/n por periodo y T aportaciones."],
@@ -401,7 +401,7 @@ export function Fi118Capitalizacion() {
           },
         },
         {
-          eyebrow: "Explicar · despejar",
+          eyebrow: "Explicar; despejar",
           title: "¿Cuánto hay que aportar?",
           say: "Si se conoce el capital que se quiere reunir, se despeja la aportación a de la misma fórmula.",
           doubt: ["¿Ahorran mucho los intereses?", "Para 18 000 € en 12 años al 3 %, la anualidad es 1 231 € en vez de 1 500 €."],
@@ -439,7 +439,7 @@ export function Fi118Capitalizacion() {
               <g pointerEvents="none">
                 <rect x={30} y={aY(st.a)} width={36} height={260 - aY(st.a)} fill={`${ink}44`} stroke={ink} strokeWidth={2} />
                 <T x={48} y={278} size={11} bold color={ink}>a</T>
-                <T x={290} y={34} bold color={ink}>{`a = ${euro(st.a)} · capital ≈ ${euro(capital118(st.a))}`}</T>
+                <T x={290} y={34} bold color={ink}>{`a = ${euro(st.a)}; capital ≈ ${euro(capital118(st.a))}`}</T>
               </g>
               <DraggablePoint x={48} y={aY(st.a)} label="Aportación anual" color={ink} step={(100 / 1500) * 180} onMove={(_, my) => set((q) => ({ ...q, a: Math.round(clamp(((260 - my) / 180) * 1500, q.a, 500, 1500) / 100) * 100 }))} />
             </Svg>
@@ -462,7 +462,7 @@ export function Fi119TAE() {
       check={(st) => checkTAE(st.h)}
       theory={[
         {
-          eyebrow: "Explicar · nominal",
+          eyebrow: "Explicar; nominal",
           title: "El rédito nominal engaña",
           say: "Si se capitaliza varias veces al año, los intereses del primer periodo ya producen intereses en el siguiente: se gana algo más que el rédito nominal.",
           doubt: ["¿Cuánto más?", "Con 600 € al 2 % trimestral, 12,09 € en vez de 12 €."],
@@ -480,7 +480,7 @@ export function Fi119TAE() {
           },
         },
         {
-          eyebrow: "Explicar · TAE",
+          eyebrow: "Explicar; TAE",
           title: "La tasa anual equivalente",
           say: "La TAE es el rédito que, con un solo pago al año, da el mismo montante. Sirve para comparar productos con distinta periodicidad.",
           doubt: ["¿Puede ser menor que el nominal?", "No: con n = 1 coinciden y con n > 1 la TAE es mayor."],
@@ -496,7 +496,7 @@ export function Fi119TAE() {
           },
         },
         {
-          eyebrow: "Explicar · comparar",
+          eyebrow: "Explicar; comparar",
           title: "Comparar dos cuentas",
           say: "A paga un 3 % anual; B, un 2,95 % nominal con capitalización mensual. Para compararlas, se calcula la TAE de B.",
           doubt: ["¿Entonces gana A?", "Sí, por poco: 3 % frente a 2,99 %."],
@@ -506,8 +506,8 @@ export function Fi119TAE() {
             return (
               <Svg label="TAE de dos cuentas">
                 <Frame s={q} xs={[]} ys={[2.9, 2.95, 3, 3.05]} fmt={(v) => `${es(v)} %`} xLabel="" />
-                <Bar s={q} t={0.8} v={3} w={70} base={2.9} label="A · 3 %" />
-                <Bar s={q} t={1.8} v={tae(2.95, 12)} w={70} base={2.9} color={RED} label={`B · ${es(tae(2.95, 12))} %`} />
+                <Bar s={q} t={0.8} v={3} w={70} base={2.9} label="A; 3 %" />
+                <Bar s={q} t={1.8} v={tae(2.95, 12)} w={70} base={2.9} color={RED} label={`B; ${es(tae(2.95, 12))} %`} />
               </Svg>
             );
           },
@@ -528,8 +528,8 @@ export function Fi119TAE() {
           return (
             <Svg label="Reto: tasa anual equivalente" group>
               <Frame s={q} xs={[]} ys={[2.8, 2.9, 3, 3.1]} fmt={(v) => `${es(v)} %`} xLabel="" />
-              <Bar s={q} t={0.8} v={3} w={70} base={2.8} label="A · TAE 3 %" />
-              <Bar s={q} t={1.8} v={t} w={70} base={2.8} color={ink} label={`B · TAE ${es(t, 3)} %`} />
+              <Bar s={q} t={0.8} v={3} w={70} base={2.8} label="A; TAE 3 %" />
+              <Bar s={q} t={1.8} v={t} w={70} base={2.8} color={ink} label={`B; TAE ${es(t, 3)} %`} />
               <T x={240} y={276} size={13} bold color={ink}>{`Nominal de B: ${es(st.h / 100)} %`}</T>
               <Slider min={280} max={310} value={st.h} label="Rédito nominal de B" color={ink} show={(v) => `${es(v / 100)} %`} onChange={(h) => set((s0) => ({ ...s0, h }))} />
             </Svg>
@@ -556,7 +556,7 @@ export function Fi120Amortizacion() {
       check={(st) => checkCuota(st.a)}
       theory={[
         {
-          eyebrow: "Explicar · amortizar",
+          eyebrow: "Explicar; amortizar",
           title: "Devolver una deuda con cuotas iguales",
           say: "Se paga una cuota fija al final de cada año. Cada año la deuda crece con los intereses y baja con la cuota, hasta quedar en 0.",
           doubt: ["¿Por qué baja cada vez más deprisa?", "Porque al deber menos, los intereses son menores y la cuota amortiza más."],
@@ -569,7 +569,7 @@ export function Fi120Amortizacion() {
           ),
         },
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "La cuota de amortización",
           say: "Se iguala lo que crece la deuda, D(1 + r)^t, con lo que suman las cuotas capitalizadas. Despejando sale la cuota.",
           doubt: ["¿Y al revés?", "Conocida la cuota, D = a[(1 + r)^t − 1] / [r(1 + r)^t]."],
@@ -582,7 +582,7 @@ export function Fi120Amortizacion() {
           ),
         },
         {
-          eyebrow: "Explicar · hipoteca",
+          eyebrow: "Explicar; hipoteca",
           title: "Lo que se paga de más",
           say: "En una hipoteca larga, los intereses suman mucho: se devuelve bastante más de lo que se pidió.",
           doubt: ["¿Cómo se calcula?", "Cuota por número de cuotas, menos la deuda."],
@@ -615,7 +615,7 @@ export function Fi120Amortizacion() {
               <Frame s={s} xs={[0, 1, 2, 3, 4, 5]} ys={[-2000, 0, 2500, 5000, 7500, 10000]} fmt={(v) => euro(v)} />
               <line x1={s.x0} x2={s.x1} y1={s.Y(0)} y2={s.Y(0)} stroke={C.ink} strokeWidth={1.6} pointerEvents="none" />
               {sal.map((v, t) => <Bar key={t} s={s} t={t} v={v} w={30} color={v < 0 ? GREEN : t === 5 ? ink : RED} />)}
-              <T x={270} y={34} bold color={ink}>{`cuota ${euro(st.a)} · tras 5 años: ${euro(sal[5]!, 0)}`}</T>
+              <T x={270} y={34} bold color={ink}>{`cuota ${euro(st.a)}; tras 5 años: ${euro(sal[5]!, 0)}`}</T>
               <Slider min={0} max={12} y={300} value={(st.a - 2000) / 50} label="Cuota anual" color={ink} show={(v) => euro(2000 + v * 50)} onChange={(v) => set((q) => ({ ...q, a: 2000 + v * 50 }))} />
             </Svg>
           );
@@ -644,7 +644,7 @@ export function Fi121Problemas() {
       check={(st) => checkTasa(st.r)}
       theory={[
         {
-          eyebrow: "Explicar · modelos",
+          eyebrow: "Explicar; modelos",
           title: "¿Qué fórmula uso?",
           say: "Hay cuatro modelos: un solo capital a interés simple o compuesto, y pagos iguales para reunir un capital o para devolver una deuda.",
           doubt: ["¿Cómo distingo capitalización y amortización?", "En la capitalización se ahorra y se paga al principio; en la amortización se devuelve una deuda y se paga al final."],
@@ -662,7 +662,7 @@ export function Fi121Problemas() {
           ),
         },
         {
-          eyebrow: "Explicar · método",
+          eyebrow: "Explicar; método",
           title: "Tres preguntas",
           say: "¿Los intereses se cobran o se reinvierten? ¿Hay un ingreso único o pagos periódicos? Si hay pagos, ¿son al principio o al final?",
           doubt: ["¿Un precio que sube un 5 % al año?", "Es interés compuesto: cada subida actúa sobre el precio anterior."],
@@ -680,7 +680,7 @@ export function Fi121Problemas() {
           ),
         },
         {
-          eyebrow: "Explicar · duplicar",
+          eyebrow: "Explicar; duplicar",
           title: "¿Cuándo se duplica un capital?",
           say: "Con interés compuesto, el tiempo para duplicar no depende del capital, solo del rédito: t = log 2 / log(1 + r).",
           doubt: ["¿Hay un truco rápido?", "La regla del 72: unos 72/R años. Al 2 %, unos 36 (exacto: 35)."],

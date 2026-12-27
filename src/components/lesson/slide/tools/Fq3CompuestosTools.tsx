@@ -314,7 +314,7 @@ export function PropiedadesEnlaceFq3Explorador({ block }: { block: ToolBlock }) 
       <Readout>
         <Stat color={MANIM.yellow} label="Ejemplo">{t.ejemplo}</Stat>
         <Stat color={MANIM.orange} label="Punto de fusión aprox.">{`${t.fusion} °C`}</Stat>
-        <Stat color={MANIM.blue} label="Conduce la electricidad">{`${t.conductorSolido ? "sólido: sí" : "sólido: no"}${t.conductorDisuelto === null ? "" : t.conductorDisuelto ? " · disuelto: sí" : " · disuelto: no"}`}</Stat>
+        <Stat color={MANIM.blue} label="Conduce la electricidad">{`${t.conductorSolido ? "sólido: sí" : "sólido: no"}${t.conductorDisuelto === null ? "" : t.conductorDisuelto ? "; disuelto: sí" : "; disuelto: no"}`}</Stat>
         <Stat color={MANIM.green} label="Aspecto">{t.aspecto}</Stat>
         <Stat color={MANIM.purple} label="Solubilidad">{t.solubilidad}</Stat>
       </Readout>

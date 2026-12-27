@@ -195,7 +195,7 @@ export function PlanoInclinadoFisicoTool({ block }: Props) {
     ? "El bloque ha llegado al pie del plano."
     : playing
       ? slowMotion
-        ? "En movimiento · cámara lenta"
+        ? "En movimiento; cámara lenta"
         : "En movimiento"
       : forces.slides
         ? "Listo para deslizar"
@@ -284,7 +284,7 @@ export function PlanoInclinadoFisicoTool({ block }: Props) {
                 />
               ) : null}
             </g>
-            <text x="682" y="330" textAnchor="end" fill="#665d51" fontSize="13">P: peso · N: normal · Fᵣ: rozamiento</text>
+            <text x="682" y="330" textAnchor="end" fill="#665d51" fontSize="13">P: peso · N: normal; Fᵣ: rozamiento</text>
           </svg>
         </div>
 

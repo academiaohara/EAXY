@@ -111,7 +111,7 @@ export function TensionExplorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.blue} label="Tensión σ = F / A">{f1(sig)} MPa</Stat>
         <Stat color={MANIM.orange} label={`Resistencia del ${MATERIALES[s.m]!.nombre.toLowerCase()} (orient.)`}>{lim} MPa</Stat>
-        <Stat color={color} label="Coeficiente de seguridad">{f1(cs)} · {estado}</Stat>
+        <Stat color={color} label="Coeficiente de seguridad">{f1(cs)}; {estado}</Stat>
       </Readout>
       <Note>La tensión es la fuerza repartida por cada milímetro cuadrado (1 N/mm² = 1 MPa). Una sección mayor reparte la fuerza y baja la tensión; los proyectos reales exigen un coeficiente de seguridad claramente superior a 1.</Note>
     </Frame>

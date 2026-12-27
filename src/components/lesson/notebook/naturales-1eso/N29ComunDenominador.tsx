@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -114,7 +114,7 @@ export default function N29ComunDenominador() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar trozos iguales">Trozos del mismo tamaño</PageHeading>
+              <PageHeading eyebrow="Explicar; contar trozos iguales">Trozos del mismo tamaño</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -153,7 +153,7 @@ export default function N29ComunDenominador() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el método">Con el m.c.m.</PageHeading>
+              <PageHeading eyebrow="Explicar; el método">Con el m.c.m.</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">1/4 y 1/6</p>
@@ -187,7 +187,7 @@ export default function N29ComunDenominador() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · un solo denominador">Ordenar varias fracciones</PageHeading>
+              <PageHeading eyebrow="Explicar; un solo denominador">Ordenar varias fracciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">5/8, 3/4 y 7/12</p>
@@ -220,7 +220,7 @@ export default function N29ComunDenominador() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Iguala los trozos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Iguala los trozos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -236,9 +236,7 @@ export default function N29ComunDenominador() {
                   </button>
                 </div>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

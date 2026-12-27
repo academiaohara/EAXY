@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const SOBRE_SRC = "/lesson/notebook/algebra-2eso/sobre-x.png";
 const CALENDARIO_SRC = "/lesson/notebook/algebra-2eso/calendario-edad.png";
 
@@ -184,7 +185,7 @@ export default function E28LenguajeAlgebraico() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · números y letras">Expresiones algebraicas</PageHeading>
+              <PageHeading eyebrow="Explicar; números y letras">Expresiones algebraicas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -264,7 +265,7 @@ export default function E28LenguajeAlgebraico() {
           const xm1 = AGE_X - AGE_ONE;
           return (
             <>
-              <PageHeading eyebrow="Explicar · de dentro hacia fuera">Traducir por trozos</PageHeading>
+              <PageHeading eyebrow="Explicar; de dentro hacia fuera">Traducir por trozos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -329,7 +330,7 @@ export default function E28LenguajeAlgebraico() {
           const h = 3 * FIELD_M;
           return (
             <>
-              <PageHeading eyebrow="Explicar · sustituir letras por números">Fórmulas y valor numérico</PageHeading>
+              <PageHeading eyebrow="Explicar; sustituir letras por números">Fórmulas y valor numérico</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -384,7 +385,7 @@ export default function E28LenguajeAlgebraico() {
                     )}
                     {beat >= 2 && (
                       <text x={FIELD_X0 + w / 2} y={FIELD_Y0 + h + 34} textAnchor="middle" fontSize={15} fill={C.tangent}>
-                        15 cuadrados de 1 m²
+                        {hsub("15 cuadrados de 1 m²")}
                       </text>
                     )}
                   </svg>
@@ -402,7 +403,7 @@ export default function E28LenguajeAlgebraico() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Las medidas del huerto</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Las medidas del huerto</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -410,9 +411,7 @@ export default function E28LenguajeAlgebraico() {
                 </p>
                 <p>Traduce las dos frases y arrastra la esquina del huerto hasta que cumpla las dos.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

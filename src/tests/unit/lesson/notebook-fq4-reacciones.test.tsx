@@ -24,7 +24,7 @@ const LESSONS = [
   ["fq4-22", L22],
 ] as const;
 
-describe("Física y Química 4.º ESO · 05 Reacciones químicas", () => {
+describe("Física y Química 4.º ESO; 05 Reacciones químicas", () => {
   it("las seis lecciones del tema abren su libreta", () => {
     const slugs = ["mol-masa-molar-gases", "estequiometria", "reactivo-limitante-rendimiento", "tipos-reacciones-combustion", "acidos-bases-neutralizacion", "oxidacion-reduccion"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq4`)).toBe(`fq4-${17 + i}`));
@@ -92,6 +92,65 @@ describe("Física y Química 4.º ESO · 05 Reacciones químicas", () => {
     }
   });
 
+  it("permite corregir las cantidades en la bomba, la balanza y la mezcla", () => {
+    const click = (name:string) => fireEvent.click(screen.getByRole("button", { name }));
+    const verify = () => {
+      click("Comprobar construcción");
+      expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+      cleanup();
+    };
+    openAt("fq4-17", 2);
+    render(<L17 />);
+    for (let i=0;i<3;i++) click("Bombear oxígeno");
+    click("Liberar una dosis");
+    verify();
+    openAt("fq4-18", 2);
+    render(<L18 />);
+    for (const n of [3,4,5]) click(`Pesar pieza ${n} de magnesio`);
+    click("Retirar pieza 5");
+    verify();
+    openAt("fq4-19", 2);
+    render(<L19 />);
+    click("Añadir un mol de hidrógeno");
+    expect(screen.getByText("50%")).toBeInTheDocument();
+    for(let i=0;i<4;i++) click("Añadir un mol de hidrógeno");
+    click("Retirar hidrógeno 7");
+    verify();
+  });
+
+  it("el triángulo necesita las tres condiciones", () => {
+    openAt("fq4-20", 0);
+    render(<L20 />);
+    for (const factor of ["Calor","Oxígeno","Combustible"]) {
+      fireEvent.click(screen.getByRole("button", { name: "Quitar "+factor }));
+      expect(screen.getByText("Sin llama")).toBeInTheDocument();
+      fireEvent.click(screen.getByRole("button", { name: "Reponer "+factor }));
+      expect(screen.queryByText("Sin llama")).toBeNull();
+    }
+  });
+
+  it("la llave de la bureta permite volver a empezar y llegar al punto neutro", () => {
+    openAt("fq4-21", 2);
+    render(<L21 />);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Añadir 5 mL de NaOH");
+    click("Reiniciar valoración");
+    for (let i = 0; i < 4; i++) click("Añadir 5 mL de NaOH");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+  });
+
+  it("se retiran los iones plata sobrantes", () => {
+    openAt("fq4-22", 2);
+    render(<L22 />);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Añadir ion plata 2");
+    click("Añadir ion plata 3");
+    click("Retirar ion plata 3");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+  });
+
   it("la combustión del eteno se ajusta pulsando el banco", () => {
     openAt("fq4-20", 2);
     render(<L20 />);
@@ -102,5 +161,38 @@ describe("Física y Química 4.º ESO · 05 Reacciones químicas", () => {
     add("H₂O");
     fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
     expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("los retos no usan cuadros de texto para teclear respuestas", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("las geometrías SVG de todas las hojas carecen de NaN o Infinity", () => {
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (let k = 0; k < 6; k += 1) {
+          for (const el of container.querySelectorAll("path, line, polygon, polyline")) {
+            for (const attr of ["d", "x1", "y1", "x2", "y2", "points"]) {
+              const v = el.getAttribute(attr);
+              if (v !== null) {
+                expect(v).not.toMatch(/NaN|Infinity/);
+              }
+            }
+          }
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
+    }
   });
 });

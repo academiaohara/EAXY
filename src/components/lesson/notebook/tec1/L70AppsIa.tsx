@@ -1,12 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { Note, PageHeading } from "../primitives";
-import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { useState } from "react";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
-import { Card, Link } from "./piezas";
+import { CheckButton, Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Note, PageHeading } from "../primitives";
+import { useNotebookState } from "../state";
+import { Badge, CadBackdrop, TPAL, TecDefs, q, useLiveClock, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 10 Comunicación y difusión de ideas · 5. Aplicaciones sencillas e inteligencia artificial. */
 
@@ -59,24 +59,63 @@ export function checkClassifier(train: readonly boolean[]) {
   return { ok: true, message: `Conseguido. ${line}: acierta las ocho frutas.` };
 }
 
-/** Color de los plátanos. */
-const BANANA = "#c99a06";
+/** Color de manzana y plátano. */
+const APPLE = "#dc2626";
+const BANANA = "#ca8a04";
 
-/** Eje de longitudes del reto: 4 a 20 cm. */
-const AX = { x0: 40, x1: 440, min: 4, max: 20, y: 170 };
-const xOf = (cm: number) => AX.x0 + ((cm - AX.min) / (AX.max - AX.min)) * (AX.x1 - AX.x0);
+/** Eje de longitudes: 4 a 20 cm. */
+const AX = { x0: 42, x1: 438, min: 4, max: 20, y: 170 };
+const xOf = (cm: number) => q(AX.x0 + ((cm - AX.min) / (AX.max - AX.min)) * (AX.x1 - AX.x0));
 
-function Fruit({ x, y, kind, filled, wrong }: { x: number; y: number; kind: "manzana" | "plátano"; filled: boolean; wrong: boolean }) {
-  const color = kind === "manzana" ? C.derivative : BANANA;
+function FruitGlyph({
+  x,
+  y,
+  kind,
+  filled,
+  wrong,
+  halo = false,
+}: {
+  x: number;
+  y: number;
+  kind: "manzana" | "plátano";
+  filled: boolean;
+  wrong: boolean;
+  halo?: boolean;
+}) {
+  if (kind === "manzana") {
+    return (
+      <g>
+        {halo && filled && <circle cx={x} cy={y} r={16} fill={APPLE} fillOpacity={0.14} stroke={APPLE} strokeWidth={1} strokeDasharray="2 2" />}
+        <path
+          d={`M${x},${q(y - 7)} c-4,-4 -11,-1 -11,6 c0,7 5,11 11,9 c6,2 11,-2 11,-9 c0,-7 -7,-10 -11,-6 z`}
+          fill={filled ? "#fca5a5" : "#ffffff"}
+          stroke={APPLE}
+          strokeWidth={1.7}
+          strokeLinejoin="round"
+        />
+        <line x1={x} y1={q(y - 7)} x2={q(x + 1.5)} y2={q(y - 13)} stroke={TPAL.woodStroke} strokeWidth={1.6} strokeLinecap="round" />
+        <ellipse cx={q(x + 4)} cy={q(y - 12)} rx={3.5} ry={1.8} fill={TPAL.ok} />
+        {wrong && (
+          <text x={x} y={q(y - 17)} textAnchor="middle" fontSize={13} fontWeight={700} fill={TPAL.warn}>
+            ✗
+          </text>
+        )}
+      </g>
+    );
+  }
   return (
     <g>
-      {kind === "manzana" ? (
-        <circle cx={x} cy={y} r={11} fill={filled ? `${color}66` : "#fffef7"} stroke={color} strokeWidth={1.8} />
-      ) : (
-        <path d={`M${x - 16},${y - 7} q16,26 32,0 q-16,11 -32,0 z`} fill={filled ? `${color}88` : "#fffef7"} stroke={color} strokeWidth={1.8} />
-      )}
+      {halo && filled && <ellipse cx={x} cy={q(y + 1)} rx={20} ry={13} fill={BANANA} fillOpacity={0.14} stroke={BANANA} strokeWidth={1} strokeDasharray="2 2" />}
+      <path
+        d={`M${q(x - 16)},${q(y - 6)} q16,25 32,0 q-15,9 -32,0 z`}
+        fill={filled ? "#fde047" : "#ffffff"}
+        stroke={BANANA}
+        strokeWidth={1.7}
+        strokeLinejoin="round"
+      />
+      <path d={`M${q(x - 9)},${q(y + 1)} q9,7 18,0`} fill="none" stroke="#ffffff" strokeWidth={1.1} strokeOpacity={filled ? 0.8 : 0} strokeLinecap="round" />
       {wrong && (
-        <text x={x} y={y - 16} textAnchor="middle" fontSize={14} fill={C.derivative}>
+        <text x={x} y={q(y - 14)} textAnchor="middle" fontSize={13} fontWeight={700} fill={TPAL.warn}>
           ✗
         </text>
       )}
@@ -84,12 +123,331 @@ function Fruit({ x, y, kind, filled, wrong }: { x: number; y: number; kind: "man
   );
 }
 
+function EventsScene({ beat }: { beat: number }) {
+  const id = useTecId();
+  const [taps, setTaps] = useState(0);
+  const t = useLiveClock(beat >= 1, 1.3);
+  const p1 = (t * 0.65) % 1;
+  const count = (beat >= 2 ? 1 : 0) + taps;
+
+  const fireTap = () => setTaps((n) => n + 1);
+
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Al pulsar el botón, la app suma un punto y lo muestra">
+      <TecDefs id={id} />
+      <CadBackdrop id={id} title="Arquitectura de app · evento y acción" />
+
+      {/* Teléfono / interfaz */}
+      <rect x={36} y={38} width={144} height={246} rx={18} fill={TPAL.ink} stroke={TPAL.steelStroke} strokeWidth={1.4} />
+      <rect x={44} y={50} width={128} height={222} rx={12} fill="#ffffff" />
+      <rect x={86} y={54} width={44} height={5} rx={2.5} fill={TPAL.steelMid} />
+
+      <text x={108} y={84} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={TPAL.muted}>
+        MARCADOR
+      </text>
+      <rect x={68} y={92} width={80} height={50} rx={8} fill={TPAL.okSoft} stroke={TPAL.ok} strokeWidth={1.3} />
+      <text x={108} y={128} textAnchor="middle" fontSize={28} fontWeight={700} fill={TPAL.ink}>
+        {count}
+      </text>
+
+      {/* Botón interactivo real dentro del móvil */}
+      <g
+        role="button"
+        tabIndex={0}
+        aria-label="Probar botón de la app"
+        data-notebook-interactive="true"
+        style={{ cursor: "pointer" }}
+        onClick={(e) => {
+          e.stopPropagation();
+          fireTap();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            e.stopPropagation();
+            fireTap();
+          }
+        }}
+      >
+        <rect x={64} y={186} width={88} height={38} rx={9} fill={beat >= 1 || taps > 0 ? TPAL.blueprint : TPAL.blueprintSoft} stroke={TPAL.blueprint} strokeWidth={1.6} />
+        <text x={108} y={209} textAnchor="middle" fontSize={13} fontWeight={700} fill={beat >= 1 || taps > 0 ? "#ffffff" : TPAL.blueprint} pointerEvents="none">
+          pulsar
+        </text>
+      </g>
+      <text x={108} y={248} textAnchor="middle" fontSize={9.5} fill={TPAL.muted}>
+        pulsa para probar
+      </text>
+
+      {beat >= 1 && (
+        <g>
+          {/* Enlace evento */}
+          <line x1={182} y1={205} x2={236} y2={205} stroke={TPAL.blueprint} strokeWidth={2} strokeDasharray="4 3" />
+          <circle cx={q(182 + p1 * 54)} cy={205} r={4.2} fill={TPAL.blueprint} />
+          <polygon points="238,205 230,201 230,209" fill={TPAL.blueprint} />
+
+          <rect x={240} y={180} width={212} height={54} rx={8} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.5} />
+          <Badge x={286} y={198} text="EVENTO" tone="blue" w={72} />
+          <text x={346} y={221} textAnchor="middle" fontSize={12} fontWeight={700} fill={TPAL.ink}>
+            al pulsar el botón
+          </text>
+        </g>
+      )}
+
+      {beat >= 2 && (
+        <g>
+          {/* Subida hacia acción */}
+          <line x1={346} y1={178} x2={346} y2={146} stroke={TPAL.ok} strokeWidth={2} strokeDasharray="4 3" />
+          <circle cx={346} cy={q(178 - p1 * 32)} r={4.2} fill={TPAL.ok} />
+          <polygon points="346,144 342,152 350,152" fill={TPAL.ok} />
+
+          <rect x={240} y={84} width={212} height={58} rx={8} fill="#ffffff" stroke={TPAL.ok} strokeWidth={1.5} />
+          <Badge x={286} y={102} text="ACCIÓN" tone="ok" w={72} />
+          <text x={346} y={126} textAnchor="middle" fontSize={12} fontWeight={700} fill={TPAL.ink}>
+            puntos + 1, mostrar
+          </text>
+
+          {/* Retorno a la pantalla */}
+          <line x1={238} y1={115} x2={182} y2={115} stroke={TPAL.ok} strokeWidth={2} strokeDasharray="4 3" />
+          <circle cx={q(238 - p1 * 56)} cy={115} r={4.2} fill={TPAL.ok} />
+          <polygon points="180,115 188,111 188,119" fill={TPAL.ok} />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function LearningScene({ beat }: { beat: number }) {
+  const id = useTecId();
+
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Manzanas cortas y plátanos largos separados por una frontera">
+      <TecDefs id={id} />
+      <CadBackdrop id={id} title="Aprendizaje automático · frontera" />
+
+      {/* Zonas sombreadas cuando ya está calculada la frontera (beat >= 1) */}
+      {beat >= 1 && (
+        <g>
+          <rect x={AX.x0} y={66} width={q(xOf(11.5) - AX.x0)} height={140} fill={APPLE} fillOpacity={0.07} />
+          <rect x={xOf(11.5)} y={66} width={q(AX.x1 - xOf(11.5))} height={140} fill={BANANA} fillOpacity={0.09} />
+        </g>
+      )}
+
+      {/* Eje graduado */}
+      <line x1={AX.x0} x2={AX.x1} y1={206} y2={206} stroke={TPAL.steelStroke} strokeWidth={1.6} />
+      {[4, 6, 8, 10, 12, 14, 16, 18, 20].map((cm) => (
+        <g key={cm}>
+          <line x1={xOf(cm)} x2={xOf(cm)} y1={202} y2={210} stroke={TPAL.steelStroke} strokeWidth={1.1} />
+          {cm % 4 === 0 && (
+            <text x={xOf(cm)} y={226} textAnchor="middle" fontSize={10.5} fill={TPAL.muted}>
+              {`${cm} cm`}
+            </text>
+          )}
+        </g>
+      ))}
+
+      {[6, 7, 8].map((cm) => (
+        <FruitGlyph key={`m${cm}`} x={xOf(cm)} y={182} kind="manzana" filled wrong={false} />
+      ))}
+      {[14, 16, 18].map((cm) => (
+        <FruitGlyph key={`p${cm}`} x={xOf(cm)} y={182} kind="plátano" filled wrong={false} />
+      ))}
+
+      {beat >= 1 && (
+        <g>
+          <line x1={xOf(11.5)} x2={xOf(11.5)} y1={72} y2={212} stroke={TPAL.ink} strokeDasharray="5 4" strokeWidth={1.8} />
+          <Badge x={q(xOf(11.5) - 52)} y={84} text="manzana" tone="warn" w={76} />
+          <Badge x={q(xOf(11.5) + 52)} y={84} text="plátano" tone="neutral" w={76} />
+
+          <FruitGlyph x={xOf(9.5)} y={128} kind="manzana" filled={false} wrong={false} />
+          <line x1={xOf(9.5)} x2={xOf(9.5)} y1={144} y2={170} stroke={TPAL.ok} strokeWidth={1.5} strokeDasharray="3 2" />
+          <Badge x={xOf(9.5)} y={266} text="nueva: 9,5 cm → predicción: manzana" tone="ok" w={238} />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function ResponsibleScene({ beat }: { beat: number }) {
+  const id = useTecId();
+
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Uso responsable de la inteligencia artificial">
+      <TecDefs id={id} />
+      <CadBackdrop id={id} title="IA responsable · cuatro principios" />
+
+      {/* 1. Sesgos */}
+      <g>
+        <rect x={28} y={38} width={202} height={116} rx={8} fill="#ffffff" stroke={TPAL.warn} strokeWidth={1.3} />
+        <Badge x={80} y={54} text="SESGOS" tone="warn" w={78} />
+        <line x1={62} x2={114} y1={102} y2={88} stroke={TPAL.warn} strokeWidth={2.2} strokeLinecap="round" />
+        <polygon points="88,102 82,118 94,118" fill={TPAL.steelStroke} />
+        <circle cx={62} cy={102} r={4} fill={TPAL.warn} />
+        <circle cx={114} cy={88} r={4} fill={TPAL.muted} />
+        <text x={128} y={98} fontSize={11} fontWeight={700} fill={TPAL.ink}>
+          datos parciales
+        </text>
+        <text x={128} y={114} fontSize={10} fill={TPAL.muted}>
+          trata peor a unos
+        </text>
+      </g>
+
+      {/* 2. Errores */}
+      <g>
+        <rect x={250} y={38} width={202} height={116} rx={8} fill="#ffffff" stroke={TPAL.warn} strokeWidth={1.3} />
+        <Badge x={306} y={54} text="ERRORES" tone="warn" w={84} />
+        <circle cx={292} cy={98} r={14} fill={TPAL.warnSoft} stroke={TPAL.warn} strokeWidth={1.5} />
+        <line x1={302} y1={108} x2={312} y2={118} stroke={TPAL.warn} strokeWidth={2.4} strokeLinecap="round" />
+        <text x={292} y={103} textAnchor="middle" fontSize={14} fontWeight={700} fill={TPAL.warn}>
+          !
+        </text>
+        <text x={324} y={98} fontSize={11} fontWeight={700} fill={TPAL.ink}>
+          puede inventar
+        </text>
+        <text x={324} y={114} fontSize={10} fill={TPAL.muted}>
+          verifica siempre
+        </text>
+      </g>
+
+      {beat >= 1 && (
+        <>
+          {/* 3. Privacidad */}
+          <g>
+            <rect x={28} y={172} width={202} height={118} rx={8} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+            <Badge x={88} y={188} text="PRIVACIDAD" tone="blue" w={92} />
+            <path d="M72,216 l14,-5 l14,5 v13 c0,10 -14,16 -14,16 s-14,-6 -14,-16 z" fill={TPAL.blueprintSoft} stroke={TPAL.blueprint} strokeWidth={1.4} />
+            <rect x={81} y={224} width={10} height={8} rx={1.5} fill={TPAL.blueprint} />
+            <text x={118} y={228} fontSize={11} fontWeight={700} fill={TPAL.ink}>
+              protege datos
+            </text>
+            <text x={118} y={244} fontSize={10} fill={TPAL.muted}>
+              lo enviado se guarda
+            </text>
+          </g>
+
+          {/* 4. Trabajo propio */}
+          <g>
+            <rect x={250} y={172} width={202} height={118} rx={8} fill="#ffffff" stroke={TPAL.ok} strokeWidth={1.3} />
+            <Badge x={320} y={188} text="TRABAJO PROPIO" tone="ok" w={116} />
+            <rect x={274} y={214} width={28} height={34} rx={3} fill={TPAL.okSoft} stroke={TPAL.ok} strokeWidth={1.3} />
+            <path d="M282,232 l4,4 l9,-10" fill="none" stroke={TPAL.ok} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+            <text x={314} y={228} fontSize={11} fontWeight={700} fill={TPAL.ink}>
+              autoría honesta
+            </text>
+            <text x={314} y={244} fontSize={10} fill={TPAL.muted}>
+              no copies su texto
+            </text>
+          </g>
+        </>
+      )}
+    </svg>
+  );
+}
+
+function ClassifierChallengeScene({
+  state,
+  solved,
+  onToggle,
+}: {
+  state: State;
+  solved: boolean;
+  onToggle: (index: number) => void;
+}) {
+  const id = useTecId();
+  const b = boundary(state.train);
+  const only = b.bananas.length > 0 ? "plátano" : "manzana";
+  const okCount = FRUITS.filter((f) => predict(f.length, b.at, only) === f.kind).length;
+
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: ejemplos de entrenamiento de un clasificador de frutas">
+      <TecDefs id={id} />
+      <CadBackdrop id={id} title="Laboratorio de IA · clasificador" />
+
+      <Badge x={402} y={24} text={`Aciertos: ${okCount}/8`} tone={okCount === 8 ? "ok" : "warn"} w={96} />
+
+      {/* Zonas de decisión */}
+      {b.at !== null ? (
+        <g>
+          <rect x={AX.x0} y={76} width={q(xOf(b.at) - AX.x0)} height={124} fill={APPLE} fillOpacity={0.07} />
+          <rect x={xOf(b.at)} y={76} width={q(AX.x1 - xOf(b.at))} height={124} fill={BANANA} fillOpacity={0.09} />
+          <line x1={xOf(b.at)} x2={xOf(b.at)} y1={72} y2={204} stroke={solved ? TPAL.ok : TPAL.ink} strokeDasharray="5 4" strokeWidth={1.8} />
+          <Badge x={xOf(b.at)} y={60} text={`frontera: ${num(b.at)} cm`} tone={solved ? "ok" : "blue"} w={122} />
+        </g>
+      ) : (
+        <g>
+          <rect x={AX.x0} y={76} width={AX.x1 - AX.x0} height={124} fill={TPAL.warnSoft} fillOpacity={0.55} />
+          <Badge x={240} y={60} text={b.apples.length + b.bananas.length === 0 ? "sin ejemplos" : `solo conoce ${only}: todo es ${only}`} tone="warn" w={218} />
+        </g>
+      )}
+
+      {/* Eje graduado */}
+      <line x1={AX.x0} x2={AX.x1} y1={200} y2={200} stroke={TPAL.steelStroke} strokeWidth={1.6} />
+      {[4, 6, 8, 10, 12, 14, 16, 18, 20].map((cm) => (
+        <g key={cm}>
+          <line x1={xOf(cm)} x2={xOf(cm)} y1={196} y2={204} stroke={TPAL.steelStroke} strokeWidth={1.1} />
+          {cm % 4 === 0 && (
+            <text x={xOf(cm)} y={220} textAnchor="middle" fontSize={10.5} fill={TPAL.muted}>
+              {`${cm} cm`}
+            </text>
+          )}
+        </g>
+      ))}
+
+      {/* Marcadores de medias */}
+      {b.apples.length > 0 && (
+        <g>
+          <polygon points={`${xOf(mean(b.apples))},206 ${q(xOf(mean(b.apples)) - 5)},214 ${q(xOf(mean(b.apples)) + 5)},214`} fill={APPLE} />
+        </g>
+      )}
+      {b.bananas.length > 0 && (
+        <g>
+          <polygon points={`${xOf(mean(b.bananas))},206 ${q(xOf(mean(b.bananas)) - 5)},214 ${q(xOf(mean(b.bananas)) + 5)},214`} fill={BANANA} />
+        </g>
+      )}
+
+      {FRUITS.map((f, i) => {
+        const x = xOf(f.length);
+        const y = f.kind === "manzana" ? 130 : 172;
+        const wrong = predict(f.length, b.at, only) !== f.kind;
+        return (
+          <g
+            key={i}
+            role="button"
+            tabIndex={0}
+            aria-label={`${f.kind} de ${f.length} cm: ${state.train[i] ? "ejemplo" : "no es ejemplo"}`}
+            data-notebook-interactive="true"
+            onClick={(e) => {
+              e.stopPropagation();
+              onToggle(i);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                e.stopPropagation();
+                onToggle(i);
+              }
+            }}
+            style={{ cursor: "pointer" }}
+          >
+            <rect x={q(x - 18)} y={q(y - 22)} width={36} height={38} fill="transparent" />
+            <FruitGlyph x={x} y={y} kind={f.kind} filled={state.train[i]} wrong={wrong} halo />
+          </g>
+        );
+      })}
+
+      {/* Telemetría inferior */}
+      <Badge x={136} y={262} text={b.apples.length ? `media manzanas: ${num(mean(b.apples))} cm` : "media manzanas: —"} tone="warn" w={172} />
+      <Badge x={344} y={262} text={b.bananas.length ? `media plátanos: ${num(mean(b.bananas))} cm` : "media plátanos: —"} tone="neutral" w={172} />
+      <text x={240} y={294} textAnchor="middle" fontSize={10} fill={TPAL.muted}>
+        rellena = ejemplo de entrenamiento · vacía = solo evaluación
+      </text>
+    </svg>
+  );
+}
+
 export default function L70AppsIa() {
   const [state, setState] = useNotebookState("tec1-70", INITIAL, validate);
   const result = state.checked ? checkClassifier(state.train) : null;
   const solved = result?.ok === true;
-  const b = boundary(state.train);
-  const only = b.bananas.length > 0 ? "plátano" : "manzana";
   const toggle = (i: number) => setState((s) => ({ train: s.train.map((v, k) => (k === i ? !v : v)) as Train, checked: false }));
 
   const pages: NotebookPage[] = [
@@ -128,12 +486,12 @@ export default function L70AppsIa() {
   ];
 
   return (
-    <Notebook lessonId="tec1-70" title="Aplicaciones sencillas e inteligencia artificial" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="tec1-70" title="Aplicaciones sencillas e inteligencia artificial" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · interfaz y lógica">Eventos y acciones</PageHeading>
+              <PageHeading eyebrow="Explicar; interfaz y lógica">Eventos y acciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -147,29 +505,7 @@ export default function L70AppsIa() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Al pulsar el botón, la app suma un punto y lo muestra">
-                    <rect x={40} y={40} width={130} height={240} rx={18} fill="#fffef7" stroke={C.ink} strokeWidth={1.6} />
-                    <text x={105} y={110} textAnchor="middle" fontSize={28} fill={C.ink}>
-                      {beat >= 2 ? "1" : "0"}
-                    </text>
-                    <rect x={65} y={190} width={80} height={36} rx={8} fill={beat >= 1 ? `${C.curve}55` : `${C.curve}22`} stroke={C.curve} />
-                    <text x={105} y={213} textAnchor="middle" fontSize={13} fill={C.curve}>
-                      pulsar
-                    </text>
-                    {beat >= 1 && (
-                      <>
-                        <Link x1={170} y1={208} x2={230} y2={208} color={C.curve} />
-                        <Card x={330} y={208} w={190} h={44} label="evento: al pulsar" color={C.curve} />
-                      </>
-                    )}
-                    {beat >= 2 && (
-                      <>
-                        <Link x1={330} y1={186} x2={330} y2={140} color={C.tangent} />
-                        <Card x={330} y={110} w={190} h={52} label="acción" sub="puntos + 1, mostrar" color={C.tangent} />
-                        <Link x1={235} y1={106} x2={172} y2={106} color={C.tangent} />
-                      </>
-                    )}
-                  </svg>
+                  <EventsScene beat={beat} />
                 </div>
               </div>
             </>
@@ -177,7 +513,7 @@ export default function L70AppsIa() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · patrones en los datos">Aprender de ejemplos</PageHeading>
+              <PageHeading eyebrow="Explicar; patrones en los datos">Aprender de ejemplos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -188,35 +524,7 @@ export default function L70AppsIa() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Manzanas cortas y plátanos largos separados por una frontera">
-                    <line x1={AX.x0} x2={AX.x1} y1={200} y2={200} stroke={C.muted} />
-                    {[4, 8, 12, 16, 20].map((cm) => (
-                      <text key={cm} x={xOf(cm)} y={220} textAnchor="middle" fontSize={11} fill={C.muted}>
-                        {`${cm} cm`}
-                      </text>
-                    ))}
-                    {[6, 7, 8].map((cm) => (
-                      <Fruit key={`m${cm}`} x={xOf(cm)} y={180} kind="manzana" filled wrong={false} />
-                    ))}
-                    {[14, 16, 18].map((cm) => (
-                      <Fruit key={`p${cm}`} x={xOf(cm)} y={180} kind="plátano" filled wrong={false} />
-                    ))}
-                    {beat >= 1 && (
-                      <>
-                        <line x1={xOf(11.5)} x2={xOf(11.5)} y1={110} y2={206} stroke={C.ink} strokeDasharray="5 4" />
-                        <text x={xOf(11.5) - 10} y={124} textAnchor="end" fontSize={12} fill={C.derivative}>
-                          manzana
-                        </text>
-                        <text x={xOf(11.5) + 10} y={124} fontSize={12} fill={BANANA}>
-                          plátano
-                        </text>
-                        <Fruit x={xOf(9.5)} y={80} kind="manzana" filled={false} wrong={false} />
-                        <text x={xOf(9.5)} y={58} textAnchor="middle" fontSize={11} fill={C.muted}>
-                          nueva: 9,5 cm
-                        </text>
-                      </>
-                    )}
-                  </svg>
+                  <LearningScene beat={beat} />
                 </div>
               </div>
             </>
@@ -224,7 +532,7 @@ export default function L70AppsIa() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sesgos, errores y trabajo propio">Uso responsable</PageHeading>
+              <PageHeading eyebrow="Explicar; sesgos, errores y trabajo propio">Uso responsable</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -236,81 +544,25 @@ export default function L70AppsIa() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Riesgos de la inteligencia artificial">
-                    <Card x={130} y={90} w={190} h={56} label="sesgos" sub="datos que no representan" color={C.derivative} />
-                    <Card x={350} y={90} w={190} h={56} label="errores" sub="verifica lo que dice" color={C.derivative} />
-                    {beat >= 1 && <Card x={130} y={210} w={190} h={56} label="privacidad" sub="cuidado con tus datos" color={C.secant} />}
-                    {beat >= 1 && <Card x={350} y={210} w={190} h={56} label="trabajo propio" sub="no copiar" color={C.secant} />}
-                  </svg>
+                  <ResponsibleScene beat={beat} />
                 </div>
               </div>
             </>
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Entrena el clasificador</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Entrena el clasificador</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El programa calcula la longitud media de las manzanas y de los plátanos de ejemplo y pone la frontera a mitad de camino. Elige los ejemplos para que acierte las ocho frutas.</p>
                 <p className="nb-caption">Pulsa una fruta para usarla o no como ejemplo (rellena = ejemplo). Las que fallan se marcan con ✗.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: ejemplos de entrenamiento de un clasificador de frutas">
-                  <line x1={AX.x0} x2={AX.x1} y1={AX.y + 26} y2={AX.y + 26} stroke={C.muted} />
-                  {[4, 8, 12, 16, 20].map((cm) => (
-                    <text key={cm} x={xOf(cm)} y={AX.y + 44} textAnchor="middle" fontSize={11} fill={C.muted}>
-                      {`${cm} cm`}
-                    </text>
-                  ))}
-                  {b.at !== null ? (
-                    <>
-                      <line x1={xOf(b.at)} x2={xOf(b.at)} y1={80} y2={AX.y + 30} stroke={solved ? C.tangent : C.ink} strokeDasharray="5 4" strokeWidth={1.6} />
-                      <text x={xOf(b.at)} y={70} textAnchor="middle" fontSize={12} fill={C.ink}>
-                        {`frontera: ${num(b.at)} cm`}
-                      </text>
-                    </>
-                  ) : (
-                    <text x={240} y={70} textAnchor="middle" fontSize={12} fill={C.derivative}>
-                      {b.apples.length + b.bananas.length === 0 ? "sin ejemplos" : `solo conoce ${only}: todo es ${only}`}
-                    </text>
-                  )}
-                  {FRUITS.map((f, i) => {
-                    const x = xOf(f.length);
-                    const y = f.kind === "manzana" ? AX.y - 40 : AX.y;
-                    const wrong = predict(f.length, b.at, only) !== f.kind;
-                    return (
-                      <g
-                        key={i}
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`${f.kind} de ${f.length} cm: ${state.train[i] ? "ejemplo" : "no es ejemplo"}`}
-                        onClick={() => toggle(i)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            toggle(i);
-                          }
-                        }}
-                        style={{ cursor: "pointer" }}
-                      >
-                        <rect x={x - 17} y={y - 22} width={34} height={36} fill="transparent" />
-                        <Fruit x={x} y={y} kind={f.kind} filled={state.train[i]} wrong={wrong} />
-                      </g>
-                    );
-                  })}
-                  <text x={AX.x0} y={270} fontSize={12} fill={C.derivative}>
-                    {b.apples.length ? `media manzanas: ${num(mean(b.apples))} cm` : "media manzanas: —"}
-                  </text>
-                  <text x={AX.x1} y={270} textAnchor="end" fontSize={12} fill={BANANA}>
-                    {b.bananas.length ? `media plátanos: ${num(mean(b.bananas))} cm` : "media plátanos: —"}
-                  </text>
-                </svg>
+                <ClassifierChallengeScene state={state} solved={solved} onToggle={toggle} />
               </div>
             </div>
           </>

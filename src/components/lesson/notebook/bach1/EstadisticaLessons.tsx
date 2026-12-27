@@ -107,7 +107,7 @@ export function E103Conceptos() {
       check={(s) => checkMuestra(s.sel)}
       theory={[
         {
-          eyebrow: "Explicar · población y muestra",
+          eyebrow: "Explicar; población y muestra",
           title: "Población y muestra",
           say: "La población es todo el conjunto que se quiere estudiar. Como no se puede preguntar a todos, se toman datos de una parte: la muestra.",
           doubt: ["¿Qué es n?", "El tamaño muestral: cuántas observaciones tiene la muestra."],
@@ -122,7 +122,7 @@ export function E103Conceptos() {
           ),
         },
         {
-          eyebrow: "Explicar · variables",
+          eyebrow: "Explicar; variables",
           title: "Tipos de variables",
           say: "La variable es lo que se mide. Si no es un número, es cualitativa; si lo es, cuantitativa: discreta si toma valores sueltos, continua si puede tomar cualquiera de un intervalo.",
           doubt: ["¿La edad es continua?", "Medida con precisión, sí; contada en años cumplidos, se trata como discreta."],
@@ -130,8 +130,8 @@ export function E103Conceptos() {
           draw: (beat) => (
             <Svg label="Tres tipos de variables">
               {[
-                ["Cualitativa", "voto · marca", C.secant],
-                ["Discreta", "hijos · correos", BLUE],
+                ["Cualitativa", "voto; marca", C.secant],
+                ["Discreta", "hijos; correos", BLUE],
                 ["Continua", "altura · temperatura", C.tangent],
               ].map(([t, e, c], i) => (
                 <g key={t} opacity={beat >= i ? 1 : 0.15} pointerEvents="none">
@@ -148,7 +148,7 @@ export function E103Conceptos() {
           ),
         },
         {
-          eyebrow: "Explicar · método",
+          eyebrow: "Explicar; método",
           title: "El método estadístico",
           say: "Se plantea el problema, se recogen datos con un muestreo, se organizan y resumen, se elige un modelo y se sacan conclusiones.",
           doubt: ["¿Qué parte es este tema?", "La estadística descriptiva: organizar y resumir los datos."],
@@ -195,7 +195,7 @@ export function E103Conceptos() {
                 );
               })}
               <T x={240} y={312} size={13} bold color={ink}>
-                {`Muestra: n = ${s.sel.length} · azules ${blue} · rojos ${s.sel.length - blue}`}
+                {`Muestra: n = ${s.sel.length}; azules ${blue}; rojos ${s.sel.length - blue}`}
               </T>
             </Svg>
           );
@@ -220,7 +220,7 @@ export function E104Frecuencias() {
       check={(s) => checkAbsolutas(s.n)}
       theory={[
         {
-          eyebrow: "Explicar · frecuencias",
+          eyebrow: "Explicar; frecuencias",
           title: "Cuatro tipos de frecuencia",
           say: "La absoluta nᵢ cuenta las veces que sale cada valor; la relativa fᵢ la divide entre n. Las acumuladas suman todas las anteriores.",
           doubt: ["¿Cuánto suman las relativas?", "Siempre 1. Y la última acumulada vale n (o 1, la relativa)."],
@@ -229,13 +229,13 @@ export function E104Frecuencias() {
             <Svg label="Número de hijos de 50 familias">
               <BarChart labels={["0", "1", "2", "3", "4", "5", "6"]} values={HIJOS} u={9} x0={46} w={44} gap={60} />
               <T x={240} y={300} size={12} color={C.muted}>
-                número de hijos · 50 familias
+                número de hijos; 50 familias
               </T>
             </Svg>
           ),
         },
         {
-          eyebrow: "Explicar · tabla",
+          eyebrow: "Explicar; tabla",
           title: "La tabla de los 50 hogares",
           say: "En la tabla se leen a la vez los valores, sus frecuencias y las acumuladas.",
           doubt: ["¿Para qué la acumulada?", "Para responder «como máximo» sin sumar cada vez."],
@@ -266,7 +266,7 @@ export function E104Frecuencias() {
           ),
         },
         {
-          eyebrow: "Explicar · leer",
+          eyebrow: "Explicar; leer",
           title: "Leer con las acumuladas",
           say: "«Como máximo 2 hijos» es N de 2. «Más de 3» es el total menos N de 3.",
           doubt: ["¿Y «más de 1 y como máximo 3»?", "N(3) − N(1) = 42 − 6 = 36."],
@@ -333,7 +333,7 @@ export function E105Agrupados() {
       check={(s) => checkHistograma(s.h)}
       theory={[
         {
-          eyebrow: "Explicar · intervalos",
+          eyebrow: "Explicar; intervalos",
           title: "Cuando hay muchos valores distintos",
           say: "Con una variable continua casi no se repiten valores. Se agrupan en intervalos de clase [l, L[ que no se solapan.",
           doubt: ["¿Por qué [l, L[?", "Para que un dato que cae justo en un borde vaya a una sola clase."],
@@ -351,7 +351,7 @@ export function E105Agrupados() {
           ),
         },
         {
-          eyebrow: "Explicar · cuántas clases",
+          eyebrow: "Explicar; cuántas clases",
           title: "El precio de 40 habitaciones",
           say: "Se suelen tomar unas √n clases. Con 40 hoteles, 6 clases; recorrido 28, así que amplitud 5.",
           doubt: ["¿Y si sale 4,67?", "Se redondea a un número cómodo y se ajustan los extremos."],
@@ -363,7 +363,7 @@ export function E105Agrupados() {
           ),
         },
         {
-          eyebrow: "Explicar · leer",
+          eyebrow: "Explicar; leer",
           title: "Leer la tabla agrupada",
           say: "Al agrupar se pierde el dato exacto: solo se sabe en qué clase cae.",
           doubt: ["¿Y si el corte cae dentro de una clase?", "Hay que suponer cómo se reparten los datos dentro: se estima."],
@@ -437,7 +437,7 @@ export function E106Graficos() {
       check={(s) => checkSectores(s.c1, s.c2)}
       theory={[
         {
-          eyebrow: "Explicar · barras",
+          eyebrow: "Explicar; barras",
           title: "Diagrama de barras",
           say: "Para variables cuantitativas sin agrupar o cualitativas: una barra por valor, separadas, de altura su frecuencia.",
           doubt: ["¿Por qué separadas?", "Porque entre 1 y 2 hijos no hay valores intermedios."],
@@ -449,7 +449,7 @@ export function E106Graficos() {
           ),
         },
         {
-          eyebrow: "Explicar · sectores",
+          eyebrow: "Explicar; sectores",
           title: "Diagrama de sectores",
           say: "Para variables cualitativas: cada sector tiene un ángulo proporcional a su frecuencia, fᵢ · 360°.",
           doubt: ["¿Por qué 360?", "Porque la circunferencia completa representa el 100 % de los datos."],
@@ -470,7 +470,7 @@ export function E106Graficos() {
           ),
         },
         {
-          eyebrow: "Explicar · histograma",
+          eyebrow: "Explicar; histograma",
           title: "Histograma y polígono",
           say: "Para datos agrupados: rectángulos unidos, uno por clase. El polígono de frecuencias une los puntos (marca de clase, frecuencia).",
           doubt: ["¿Y si las clases tienen distinta anchura?", "Entonces lo proporcional a la frecuencia es el área, no la altura."],
@@ -550,7 +550,7 @@ export function E107Centrales() {
       check={(s) => checkCentrales(s.media, s.mediana, s.moda)}
       theory={[
         {
-          eyebrow: "Explicar · media",
+          eyebrow: "Explicar; media",
           title: "La media, punto de equilibrio",
           say: "La media es la suma de los datos entre cuántos hay. Si los datos fueran pesos sobre una regla, sería el punto donde se equilibra.",
           doubt: ["¿Y con tabla de frecuencias?", "Se multiplica cada valor por su frecuencia: Σ xᵢ nᵢ / n."],
@@ -563,7 +563,7 @@ export function E107Centrales() {
           ),
         },
         {
-          eyebrow: "Explicar · mediana y moda",
+          eyebrow: "Explicar; mediana y moda",
           title: "Mediana y moda",
           say: "La mediana es el dato central con los datos ordenados; si n es par, la media de los dos centrales. La moda es el valor más repetido.",
           doubt: ["¿Puede haber dos modas?", "Sí: la distribución es bimodal."],
@@ -577,7 +577,7 @@ export function E107Centrales() {
           ),
         },
         {
-          eyebrow: "Explicar · extremos",
+          eyebrow: "Explicar; extremos",
           title: "Un valor extremo",
           say: "Si el 8 pasa a 18, la media sube a 6, pero la mediana sigue en 3: no depende de cuánto valen los extremos, solo del orden.",
           doubt: ["¿Cuál uso entonces?", "Con valores extremos, la mediana representa mejor el centro."],
@@ -615,7 +615,7 @@ export function E107Centrales() {
               <DraggablePoint x={SX107(s.mediana)} y={90} label="Mediana" color={C.tangent} step={step} onMove={mv("mediana")} />
               <DraggablePoint x={SX107(s.moda)} y={60} label="Moda" color={C.secant} step={step} onMove={mv("moda")} />
               <T x={240} y={290} size={13} bold color={ink}>
-                {`Media ${s.media} · Mediana ${s.mediana} · Moda ${s.moda}`}
+                {`Media ${s.media}; Mediana ${s.mediana}; Moda ${s.moda}`}
               </T>
             </Svg>
           );
@@ -655,7 +655,7 @@ export function E108Cuartiles() {
       check={(s) => checkCaja(s.q1, s.me, s.q3)}
       theory={[
         {
-          eyebrow: "Explicar · percentil",
+          eyebrow: "Explicar; percentil",
           title: "El percentil p",
           say: "El percentil p es un valor que deja a su izquierda el p % de los datos ordenados.",
           doubt: ["¿Y si la posición no es entera?", "Se toma el lugar siguiente: 4,5 → el 5.º dato."],
@@ -672,7 +672,7 @@ export function E108Cuartiles() {
           ),
         },
         {
-          eyebrow: "Explicar · cuartiles",
+          eyebrow: "Explicar; cuartiles",
           title: "Cuartiles",
           say: "Los percentiles 25, 50 y 75 son los cuartiles Q₁, Q₂ y Q₃. El segundo es la mediana.",
           doubt: ["¿Qué tienen de especial?", "Parten los datos ordenados en cuatro grupos con el mismo número de datos."],
@@ -694,7 +694,7 @@ export function E108Cuartiles() {
           ),
         },
         {
-          eyebrow: "Explicar · caja",
+          eyebrow: "Explicar; caja",
           title: "Diagrama de caja",
           say: "La caja va de Q₁ a Q₃ y contiene el 50 % central de los datos; la línea interior es la mediana y los bigotes llegan a los extremos.",
           doubt: ["¿Qué mide la anchura de la caja?", "El rango intercuartílico, RIC = Q₃ − Q₁: la dispersión del 50 % central."],
@@ -727,7 +727,7 @@ export function E108Cuartiles() {
               <DraggablePoint x={SX108(s.me * 2.5)} y={196} label="Mediana" color={C.tangent} step={Q} onMove={mv("me")} />
               <DraggablePoint x={SX108(s.q3 * 2.5)} y={262} label="Q3" color={ink} step={Q} onMove={mv("q3")} />
               <T x={240} y={306} size={13} bold color={ink}>
-                {`Q₁ = ${es(s.q1 * 2.5)} · Me = ${es(s.me * 2.5)} · Q₃ = ${es(s.q3 * 2.5)}`}
+                {`Q₁ = ${es(s.q1 * 2.5)}; Me = ${es(s.me * 2.5)}; Q₃ = ${es(s.q3 * 2.5)}`}
               </T>
             </Svg>
           );

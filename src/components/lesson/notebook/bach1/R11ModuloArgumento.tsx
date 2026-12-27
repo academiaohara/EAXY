@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -79,7 +79,7 @@ export default function R11ModuloArgumento() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · módulo y argumento">Distancia y dirección</PageHeading>
+              <PageHeading eyebrow="Explicar; módulo y argumento">Distancia y dirección</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">z = 3 + 4i</p>
@@ -107,7 +107,7 @@ export default function R11ModuloArgumento() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · elegir el ángulo">El argumento no es único</PageHeading>
+              <PageHeading eyebrow="Explicar; elegir el ángulo">El argumento no es único</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">z = −1 − i</p>
@@ -135,7 +135,7 @@ export default function R11ModuloArgumento() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · r_α">Forma polar</PageHeading>
+              <PageHeading eyebrow="Explicar; r_α">Forma polar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">z = 4₁₅₀°</p>
@@ -164,16 +164,14 @@ export default function R11ModuloArgumento() {
         const m = Math.hypot(state.z[0], state.z[1]);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Módulo 5, segundo cuadrante</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Módulo 5, segundo cuadrante</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra z (cae en coordenadas enteras) hasta que tenga <strong>módulo 5</strong> y argumento entre <strong>90° y 180°</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

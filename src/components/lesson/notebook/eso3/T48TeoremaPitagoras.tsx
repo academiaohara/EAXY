@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { decimalNumber, plainRelation, texRelation } from "../format";
 import { es, Feedback, num, tx } from "../derivadas-1bach/shared";
 import { useTween } from "../tween";
 
+import { hsub } from "../svg-sub";
 const snapExplore = (v: number) => Math.round(num(v, 3, 2, 6) * 2) / 2;
 const snapGridX = (v: number) => Math.round(num(v, 3, 0, 12));
 const snapGridY = (v: number) => Math.round(num(v, 4, 1, 8));
@@ -157,22 +158,22 @@ function SquaresExplore({
             strokeWidth={1.7}
           />
           <text x={px(b / 2)} y={py(-b / 2) + 5} textAnchor="middle" fontSize={15} fill={C.curve}>
-            b²
+            {hsub("b²")}
           </text>
           <text x={px(-c / 2)} y={py(c / 2) + 5} textAnchor="middle" fontSize={15} fill={C.tangent}>
-            c²
+            {hsub("c²")}
           </text>
           <text x={px((b + c) / 2)} y={py((b + c) / 2) + 5} textAnchor="middle" fontSize={15} fill={C.point}>
-            a²
+            {hsub("a²")}
           </text>
           <text x={82} y={322} textAnchor="middle" fontSize={15} fill={C.curve}>
-            b² {plainRelation(b * b)}
+            {hsub("b² ")}{plainRelation(b * b)}
           </text>
           <text x={240} y={322} textAnchor="middle" fontSize={15} fill={C.tangent}>
-            c² {plainRelation(c * c)}
+            {hsub("c² ")}{plainRelation(c * c)}
           </text>
           <text x={398} y={322} textAnchor="middle" fontSize={15} fill={C.point}>
-            a² {plainRelation(b * b + c * c)}
+            {hsub("a² ")}{plainRelation(b * b + c * c)}
           </text>
         </g>
       )}
@@ -289,10 +290,10 @@ function DissectionProof({ beat }: { beat: number }) {
           <rect x={s1x} y={s1y} width={b} height={b} fill={`${C.curve}2b`} stroke={C.curve} strokeWidth={1.8} />
           <rect x={s1x + b} y={s1y + b} width={c} height={c} fill={`${C.tangent}2b`} stroke={C.tangent} strokeWidth={1.8} />
           <text x={s1x + b / 2} y={s1y + b / 2 + 5} textAnchor="middle" fontSize={16} fill={C.curve}>
-            b²
+            {hsub("b²")}
           </text>
           <text x={s1x + b + c / 2} y={s1y + b + c / 2 + 5} textAnchor="middle" fontSize={16} fill={C.tangent}>
-            c²
+            {hsub("c²")}
           </text>
 
           {/* Cuadrado 1: 4 triángulos T en las esquinas libres */}
@@ -311,7 +312,7 @@ function DissectionProof({ beat }: { beat: number }) {
             strokeWidth={2}
           />
           <text x={s2x + L / 2} y={s2y + L / 2 + 6} textAnchor="middle" fontSize={17} fill={C.point}>
-            a²
+            {hsub("a²")}
           </text>
 
           {/* Cuadrado 2: 4 triángulos T */}
@@ -340,7 +341,7 @@ function DissectionProof({ beat }: { beat: number }) {
 
       {beat >= 2 && (
         <text x={240} y={288} textAnchor="middle" fontSize={15} fill={C.point}>
-          Sin los 4 triángulos T, queda exactamente: b² + c² = a²
+          {hsub("Sin los 4 triángulos T, queda exactamente: b² + c² = a²")}
         </text>
       )}
     </svg>
@@ -538,7 +539,7 @@ export default function T48TeoremaPitagoras() {
           const areaA = state.b * state.b + state.c * state.c;
           return (
             <>
-              <PageHeading eyebrow="Explicar · igualdad de áreas">
+              <PageHeading eyebrow="Explicar; igualdad de áreas">
                 Teorema de Pitágoras y áreas
               </PageHeading>
               <div className="nb-columns">
@@ -577,7 +578,7 @@ export default function T48TeoremaPitagoras() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Demostrar · disección de cuadrados">
+              <PageHeading eyebrow="Demostrar; disección de cuadrados">
                 Una demostración con áreas
               </PageHeading>
               <div className="nb-columns">
@@ -604,7 +605,7 @@ export default function T48TeoremaPitagoras() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · lados y clasificación">
+              <PageHeading eyebrow="Explicar; lados y clasificación">
                 Lado desconocido y tipo de triángulo
               </PageHeading>
               <div className="nb-columns">
@@ -646,7 +647,7 @@ export default function T48TeoremaPitagoras() {
                         13
                       </text>
                       <text x={114} y={176} textAnchor="middle" fontSize={13} fill={C.tangent}>
-                        5² + 12² = 13² → rectángulo
+                        {hsub("5² + 12² = 13² → rectángulo")}
                       </text>
                     </g>
 
@@ -664,7 +665,7 @@ export default function T48TeoremaPitagoras() {
                           7
                         </text>
                         <text x={338} y={176} textAnchor="middle" fontSize={13} fill={C.curve}>
-                          7² + 12² = 193 &gt; 13² → acutángulo
+                          {hsub("7² + 12² = 193 > 13² → acutángulo")}
                         </text>
                       </g>
                     )}
@@ -683,7 +684,7 @@ export default function T48TeoremaPitagoras() {
                           3
                         </text>
                         <text x={240} y={308} textAnchor="middle" fontSize={13} fill={INK.red}>
-                          3² + 12² = 153 &lt; 13² → obtusángulo
+                          {hsub("3² + 12² = 153 < 13² → obtusángulo")}
                         </text>
                       </g>
                     )}
@@ -696,7 +697,7 @@ export default function T48TeoremaPitagoras() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Triángulo rectángulo de hipotenusa 13
             </PageHeading>
             <div className="nb-columns">
@@ -709,9 +710,7 @@ export default function T48TeoremaPitagoras() {
                 />
                 <Note tone="blue">Cada paso mueve C una unidad entera sobre la cuadrícula.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

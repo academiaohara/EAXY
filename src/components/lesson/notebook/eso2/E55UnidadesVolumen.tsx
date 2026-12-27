@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { IsoCube } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 const BRICK_SRC = "/lesson/notebook/volumen-2eso/brick-leche.png";
 
 function BrickFallback({ x, y }: { x: number; y: number }) {
@@ -287,7 +288,7 @@ export default function E55UnidadesVolumen() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar cubitos">Un decímetro cúbico, en cubitos</PageHeading>
+              <PageHeading eyebrow="Explicar; contar cubitos">Un decímetro cúbico, en cubitos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -311,7 +312,7 @@ export default function E55UnidadesVolumen() {
                           1 dm = 10 cm
                         </text>
                         <text x={378} y={145} fontSize={16} fontWeight={600} fill={C.ink}>
-                          1 dm³
+                          {hsub("1 dm³")}
                         </text>
                       </g>
                     )}
@@ -320,7 +321,7 @@ export default function E55UnidadesVolumen() {
                         <IsoCube x={135} y={95} n={1} u={150} color={C.muted} />
                         <IsoSlab x={135} yb={245} n={10} layers={1} u={15} color={C.secant} />
                         <text x={240} y={280} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.secant}>
-                          1 capa = 10 × 10 = 100 cubitos de 1 cm³
+                          {hsub("1 capa = 10 × 10 = 100 cubitos de 1 cm³")}
                         </text>
                       </g>
                     )}
@@ -328,7 +329,7 @@ export default function E55UnidadesVolumen() {
                       <g>
                         <IsoCube x={135} y={95} n={10} u={15} color={C.curve} />
                         <text x={240} y={280} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.tangent}>
-                          10 capas × 100 = 1 000 cm³
+                          {hsub("10 capas × 100 = 1 000 cm³")}
                         </text>
                       </g>
                     )}
@@ -346,7 +347,7 @@ export default function E55UnidadesVolumen() {
           const activeComma = beat === 0 ? 2 : beat === 1 ? 4 : 5;
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres cifras por columna">Las unidades: de mil en mil</PageHeading>
+              <PageHeading eyebrow="Explicar; tres cifras por columna">Las unidades: de mil en mil</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -399,7 +400,7 @@ export default function E55UnidadesVolumen() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · relación con el litro">Volumen y capacidad</PageHeading>
+              <PageHeading eyebrow="Explicar; relación con el litro">Volumen y capacidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -426,7 +427,7 @@ export default function E55UnidadesVolumen() {
                         <IsoCube x={72} y={162.4} n={1} u={9.6} color={C.tangent} />
                         <line x1={76.8} y1={175} x2={76.8} y2={226} stroke={C.tangent} strokeWidth={1.3} />
                         <text x={84} y={240} fontSize={14} fontWeight={600} fill={C.tangent}>
-                          1 cm³ = 1 ml
+                          {hsub("1 cm³ = 1 ml")}
                         </text>
                         {beat >= 2 && (
                           <text x={84} y={260} fontSize={14} fontWeight={600} fill={C.tangent}>
@@ -436,7 +437,7 @@ export default function E55UnidadesVolumen() {
                       </g>
                     )}
                     <text x={120} y={200} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.curve}>
-                      1 dm³
+                      {hsub("1 dm³")}
                     </text>
                     <text x={248} y={132} textAnchor="middle" fontSize={26} fontWeight={700} fill={C.ink}>
                       =
@@ -470,7 +471,7 @@ export default function E55UnidadesVolumen() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">2,5 m³ en litros</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">2,5 m³ en litros</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -479,9 +480,7 @@ export default function E55UnidadesVolumen() {
                 </p>
                 <Note tone="blue">Cada columna ocupa tres cifras. Los huecos se rellenan con ceros, en gris.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

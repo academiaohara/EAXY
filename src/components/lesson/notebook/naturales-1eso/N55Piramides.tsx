@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -97,7 +97,7 @@ export default function N55Piramides() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · base y cúspide">Qué es una pirámide</PageHeading>
+              <PageHeading eyebrow="Explicar; base y cúspide">Qué es una pirámide</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -131,7 +131,7 @@ export default function N55Piramides() {
           const base = regular(4, 240, 160, 60);
           return (
             <>
-              <PageHeading eyebrow="Explicar · abrir el cuerpo">El desarrollo</PageHeading>
+              <PageHeading eyebrow="Explicar; abrir el cuerpo">El desarrollo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -164,7 +164,7 @@ export default function N55Piramides() {
           const rows = [3, 4, 5, 6];
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar">Caras, vértices y aristas</PageHeading>
+              <PageHeading eyebrow="Explicar; contar">Caras, vértices y aristas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -211,7 +211,7 @@ export default function N55Piramides() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">10 aristas</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">10 aristas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Cambia la base de la pirámide hasta que tenga 10 aristas.</p>
@@ -224,9 +224,7 @@ export default function N55Piramides() {
                   </button>
                 </div>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

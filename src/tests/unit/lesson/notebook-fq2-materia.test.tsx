@@ -1,6 +1,9 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import L06, { checkBlock, volumeOf } from "@/components/lesson/notebook/fq2/L06Densidad";
+import {
+  EMPTY_LAB, checkLab, moveSample, readLab,
+} from "@/components/lesson/notebook/interactivos/LaboratorioDensidad";
 import L07, { checkSyringes } from "@/components/lesson/notebook/fq2/L07Estados";
 import L08, { checkThermometer, toKelvin } from "@/components/lesson/notebook/fq2/L08Cinetico";
 import L09, { changeName, checkArrows } from "@/components/lesson/notebook/fq2/L09CambiosEstado";
@@ -45,9 +48,53 @@ describe("Física y Química 2.º ESO · 02 La materia y sus propiedades", () =>
     expect(checkCurve(60, 120).message).toMatch(/ebullición, está a 120/);
   });
 
+  it("compara dos piezas de igual masa y conserva las medidas de cada una al cambiar de instrumento", () => {
+    let lab = moveSample(EMPTY_LAB, "A", "scale");
+    lab = moveSample(lab, "A", "cylinder");
+    expect(lab.scale).toBeNull();
+    lab = moveSample(lab, "C", "scale");
+    expect(checkLab(lab).ok).toBe(false);
+    lab = moveSample(lab, "C", "cylinder");
+    expect(lab.cylinder).toBe("C");
+    expect(lab.scale).toBeNull();
+    expect(lab.immersed).toEqual(["A", "C"]);
+    lab = moveSample(lab, "A", "scale");
+    expect(checkLab(lab).message).toContain("4,5");
+    lab = moveSample(lab, "C", "scale");
+    expect(checkLab(lab).ok).toBe(true);
+    expect(readLab(JSON.parse(JSON.stringify(lab)))).toEqual(lab);
+    expect(checkLab(moveSample(lab, "C", "tray")).ok).toBe(false);
+    expect(checkLab(readLab({ scale: "X", weighed: ["X"], immersed: "C", checked: true })).ok).toBe(false);
+  });
+
+  it("se puede medir en cualquier orden, comprobar, volver a la hoja y restablecer el laboratorio", () => {
+    openAt("fq2-06", 5);
+    render(<L06 />);
+    const piece = () => screen.getByRole("button", { name: /^Pieza C/ });
+    const check = () => fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+    fireEvent.keyDown(piece(), { key: "Enter" });
+    fireEvent.keyDown(screen.getByRole("button", { name: /Probeta/ }), { key: " " });
+    expect(screen.getByText(/150 − 100/)).toBeInTheDocument();
+    check();
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "false");
+    fireEvent.click(piece());
+    fireEvent.click(screen.getByRole("button", { name: /Balanza/ }));
+    check();
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+    cleanup();
+    openAt("fq2-06", 5);
+    render(<L06 />);
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Restablecer" }));
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(screen.queryByRole("slider")).toBeNull();
+    check();
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "false");
+  });
+
   it("cada hoja se dibuja en todos sus pasos y su título coincide con la pestaña", () => {
     for (const [id, Lesson, sheets] of [
-      ["fq2-06", L06, 5],
+      ["fq2-06", L06, 6],
       ["fq2-07", L07, 3],
       ["fq2-08", L08, 4],
       ["fq2-09", L09, 4],
@@ -71,6 +118,7 @@ describe("Física y Química 2.º ESO · 02 La materia y sus propiedades", () =>
   it("ningún reto se aprueba sin mover el dibujo", () => {
     for (const [id, Lesson, page] of [
       ["fq2-06", L06, 4],
+      ["fq2-06", L06, 5],
       ["fq2-07", L07, 2],
       ["fq2-08", L08, 3],
       ["fq2-09", L09, 3],
@@ -79,7 +127,9 @@ describe("Física y Química 2.º ESO · 02 La materia y sus propiedades", () =>
       openAt(id, page);
       render(<Lesson />);
       fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
-      expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
+      const feedback = screen.getAllByRole("status").filter(el => el.hasAttribute("data-correct"));
+      expect(feedback).toHaveLength(1);
+      expect(feedback[0]).toHaveAttribute("data-correct", "false");
       cleanup();
       localStorage.clear();
     }

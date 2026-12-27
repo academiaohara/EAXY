@@ -88,7 +88,7 @@ export function CirculoTrigExplorador({ block }: { block: ToolBlock }) {
       controls={<Slider label="Ángulo θ" value={v.d} min={0} max={360} step={15} color={MANIM.yellow} unit="°" onChange={(d) => setV({ d })} />}
     >
       <div className={`flex flex-col gap-1 ${ink}`} data-testid="tool-readout">
-        <p className="text-lg" data-testid="tool-ct-cuadrante">{`${piFrac(v.d)} rad · ${q === 0 ? "sobre un eje" : `cuadrante ${q}`} · referencia ${reference(v.d)}°`}</p>
+        <p className="text-lg" data-testid="tool-ct-cuadrante">{`${piFrac(v.d)} rad · ${q === 0 ? "sobre un eje" : `cuadrante ${q}`}; referencia ${reference(v.d)}°`}</p>
         <p className="text-xl font-bold" style={{ color: MANIM.orange }} data-testid="tool-ct-sen">{`sen ${v.d}° = ${g(s)}${exS ? `  (${exS})` : ""}`}</p>
         <p className="text-xl font-bold" style={{ color: MANIM.green }} data-testid="tool-ct-cos">{`cos ${v.d}° = ${g(c)}${exC ? `  (${exC})` : ""}`}</p>
         <p className="text-xl font-bold" style={{ color: MANIM.purple }} data-testid="tool-ct-tg">{`tg ${v.d}° = ${g(t)}${exT ? `  (${exT})` : ""}`}</p>

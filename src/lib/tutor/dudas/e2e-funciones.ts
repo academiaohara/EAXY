@@ -172,7 +172,7 @@ export const DUDAS_E2E_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e2e-funciones-pendiente-ordenada",
     setId: "e2e-funciones",
-    index: 2,
+    index: 3,
     course: "2.º de ESO",
     sections: [
       {
@@ -251,7 +251,7 @@ export const DUDAS_E2E_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e2e-funciones-leer-grafica",
     setId: "e2e-funciones",
-    index: 3,
+    index: 4,
     course: "2.º de ESO",
     sections: [
       {
@@ -340,7 +340,7 @@ export const DUDAS_E2E_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e2e-funciones-taxi",
     setId: "e2e-funciones",
-    index: 4,
+    index: 7,
     course: "2.º de ESO",
     sections: [
       {
@@ -419,7 +419,7 @@ export const DUDAS_E2E_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e2e-funciones-recta-dibujada",
     setId: "e2e-funciones",
-    index: 5,
+    index: 8,
     course: "2.º de ESO",
     sections: [
       {
@@ -499,6 +499,211 @@ export const DUDAS_E2E_FUNCIONES: ExerciseDoubts[] = [
               { say: "Sumamos 4 a los dos lados.", tex: String.raw`n = 2` },
             ],
             result: { say: "Sí: n = 2 con cualquiera de los dos puntos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-funciones-baja",
+    setId: "e2e-funciones",
+    index: 2,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fun2-baj-n",
+            question: "¿Por qué la recta pasa por (0, 1)?",
+            steps: [
+              { say: "Sustituimos x = 0: el término con x se anula y nos queda y = 1." },
+            ],
+            result: { say: "El número suelto, n, es donde la recta corta al eje Y." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fun2-baj-tres",
+            question: "¿Por qué x = 3 y no x = 1?",
+            steps: [
+              { say: "Probamos x = 1: nos sale y = −1/3, un punto difícil de dibujar." },
+              { say: "Con x = 3 simplificamos el denominador y nos sale un número entero." },
+            ],
+            result: { say: "Elegimos valores de x que den puntos de la cuadrícula." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fun2-baj-pendiente",
+            question: "¿Qué me dice el signo menos?",
+            steps: [
+              { say: "Leemos la pendiente: cuánto sube o baja y por cada paso a la derecha." },
+              { say: "Con signo menos, vemos que cuando x aumenta, y disminuye." },
+            ],
+            result: { say: "Pendiente negativa: la recta es decreciente." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-funciones-margarita",
+    setId: "e2e-funciones",
+    index: 5,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fun2-mar-restar",
+            question: "¿Por qué restamos para hace una hora?",
+            steps: [
+              { say: "Vamos hacia atrás en el tiempo: hace una hora estaba más cerca del pueblo." },
+              { say: "Le quitamos los 2 km que ha andado en esa hora." },
+            ],
+            result: { say: "Hace una hora estaba a 2 km." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fun2-mar-pendiente",
+            question: "¿Por qué la velocidad es la pendiente?",
+            steps: [
+              { say: "Vemos que por cada hora (x sube 1) la distancia sube 2." },
+              { say: "Eso es justo lo que medimos con la pendiente." },
+            ],
+            result: { say: "Pendiente = 2 km por hora." },
+          },
+          {
+            id: "fun2-mar-ordenada",
+            question: "¿Y el 4?",
+            steps: [
+              { say: "Sustituimos x = 0, que es ahora: nos da y = 4." },
+            ],
+            result: { say: "Es la distancia en el momento en que empezamos a contar." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fun2-mar-negativo",
+            question: "¿Un tiempo negativo tiene sentido?",
+            steps: [
+              { say: "Tomamos ahora como x = 0: lo que pasó antes queda a la izquierda, con x negativo." },
+            ],
+            result: { say: "x = −1 significa hace una hora." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-funciones-bebe",
+    setId: "e2e-funciones",
+    index: 6,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fun2-beb-creciente",
+            question: "¿Qué significa creciente?",
+            steps: [
+              { say: "Miramos la gráfica de izquierda a derecha: si al avanzar en x el valor de y sube, la función crece." },
+            ],
+            result: { say: "Aquí, a más meses, más estatura: creciente." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fun2-beb-tramos",
+            question: "¿Por qué restamos medidas seguidas?",
+            steps: [
+              { say: "Restamos la estatura de un mes a la de tres meses después: 64 − 54 = 10." },
+              { say: "Así vemos cuánto ha crecido en cada tramo." },
+            ],
+            result: { say: "Lo que crece en cada tramo nos dice si la gráfica sube rápido o despacio." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fun2-beb-recta",
+            question: "¿Por qué no es una recta?",
+            steps: [
+              { say: "Comprobamos que en una recta los tramos iguales suben lo mismo." },
+              { say: "Aquí vemos que sube 10, luego 7, luego 4 y 5: no es constante." },
+            ],
+            result: { say: "Los puntos no están alineados: la gráfica es una curva." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-funciones-dos-puntos",
+    setId: "e2e-funciones",
+    index: 9,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fun2-dos-orden",
+            question: "¿Importa el orden al restar?",
+            steps: [
+              { say: "Restamos en el mismo orden arriba y abajo: B menos A en los dos." },
+              { say: "Si hacemos A menos B en los dos, nos da 6 / −3 = −2, lo mismo." },
+            ],
+            result: { say: "Lo que importa es usar el mismo orden arriba y abajo." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fun2-dos-sustituir",
+            question: "¿Por qué sustituimos el punto?",
+            steps: [
+              { say: "Sabemos que A está en la recta: sus coordenadas cumplen la ecuación." },
+              { say: "Ponemos x = 1, y = 2 y nos queda una ecuación con n." },
+            ],
+            result: { say: "La única incógnita que queda es n." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fun2-dos-comprobar",
+            question: "¿Por qué comprobamos con B?",
+            steps: [
+              { say: "Usamos A para calcular n; B no lo hemos usado todavía." },
+              { say: "Si B cumple la ecuación, sabemos que no nos hemos equivocado." },
+            ],
+            result: { say: "Los dos puntos están en y = −2x + 4." },
           },
         ],
       },

@@ -33,6 +33,30 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`F(x) = x^2 + x + 3`,
   },
   {
+    title: "La regla de Barrow",
+    level: "basico",
+    lesson: 11,
+    statement: String.raw`Calcula $$\int_0^2 (3x^2 - 2x)\,dx$$`,
+    steps: [
+      { tex: String.raw`\int (3x^2 - 2x)\,dx = x^3 - x^2`, say: "Buscamos una primitiva." },
+      { tex: String.raw`\left[x^3 - x^2\right]_0^2 = (8 - 4) - 0 = 4`, say: "Restamos su valor en los extremos." },
+    ],
+    answer: "4",
+    answerTex: String.raw`4`,
+  },
+  {
+    title: "Una exponencial con su derivada",
+    level: "basico",
+    lesson: 5,
+    statement: String.raw`Calcula $$\int 2x\,e^{x^2}\,dx$$`,
+    steps: [
+      { tex: String.raw`(x^2)' = 2x`, say: "Vemos que lo de fuera es la derivada del exponente." },
+      { tex: String.raw`\int 2x\,e^{x^2}\,dx = e^{x^2} + C`, say: "Es la regla de la cadena al revés." },
+    ],
+    answer: "e elevado a x² + C",
+    answerTex: String.raw`e^{x^2} + C`,
+  },
+  {
     title: "Cambio de variable",
     level: "medio",
     lesson: 6,
@@ -59,6 +83,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\int x\,e^x\,dx = e^x (x - 1) + C`,
   },
   {
+    title: "Integral racional",
+    level: "medio",
+    lesson: 8,
+    statement: String.raw`Calcula $$\int \frac{dx}{x^2 - 1}$$`,
+    steps: [
+      { tex: String.raw`\frac{1}{x^2 - 1} = \frac{A}{x - 1} + \frac{B}{x + 1}`, say: "Descomponemos en fracciones simples: el denominador tiene raíces 1 y −1." },
+      { tex: String.raw`1 = A\,(x + 1) + B\,(x - 1) \;\Rightarrow\; A = \frac{1}{2},\ B = -\frac{1}{2}`, say: "Damos a x los valores 1 y −1." },
+      { tex: String.raw`\frac{1}{2}\ln|x - 1| - \frac{1}{2}\ln|x + 1| + C`, say: "Cada fracción da un logaritmo." },
+    ],
+    answer: "½ ln|x − 1| − ½ ln|x + 1| + C",
+    answerTex: String.raw`\frac{1}{2}\ln\left|\frac{x - 1}{x + 1}\right| + C`,
+  },
+  {
     title: "Área bajo una parábola",
     level: "reto",
     statement: "Calcula el área entre $y = x^2$, el eje $X$ y las rectas $x = 0$ y $x = 3$.",
@@ -80,6 +117,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "El área es 1/6 u²",
     answerTex: String.raw`A = \frac{1}{6}\ \text{u}^2`,
+  },
+  {
+    title: "Volumen de revolución",
+    level: "reto",
+    lesson: 12,
+    statement: String.raw`Calcula el volumen que genera la curva $y = \sqrt{x}$, entre $x = 0$ y $x = 4$, al girar alrededor del eje $X$.`,
+    steps: [
+      { tex: String.raw`V = \pi \int_0^4 \left(\sqrt{x}\right)^2 dx`, say: "Cada corte es un círculo de radio y: sumamos sus áreas." },
+      { tex: String.raw`= \pi \int_0^4 x\,dx = \pi \left[\frac{x^2}{2}\right]_0^4`, say: "El cuadrado quita la raíz." },
+      { tex: String.raw`= 8\pi \approx 25{,}13`, say: "Aplicamos Barrow." },
+    ],
+    answer: "8 pi, unas 25,13 unidades cúbicas",
+    answerTex: String.raw`V = 8\pi`,
   },
 ];
 
@@ -150,7 +200,18 @@ function EntreCurvas({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, Familia, null, null, Barrow, EntreCurvas];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  Familia,
+  null,
+  null,
+  null,
+  null,
+  null,
+  Barrow,
+  EntreCurvas,
+  null,
+];
 
 export default function IntegralesEjercicios() {
   return <ExerciseNotebook id="e2b-integrales" title="Integrales" level="2.º de Bachillerato" exercises={EXERCISES} figures={FIGURES} />;

@@ -133,7 +133,7 @@ export function VectoresMovimientoFq4Explorador({ block }: { block: ToolBlock })
       <Readout>
         <Stat color={MANIM.blue} label="Desplazamiento Δr">{`(${f1(d.dx)}, ${f1(d.dy)}) m · |Δr| = ${f2(d.modulo)} m`}</Stat>
         <Stat color={MANIM.orange} label="Distancia recorrida">{`${f2(L)} m`}</Stat>
-        <Stat color={MANIM.purple} label="Velocidad media (vector)">{`(${f2(d.dx / s.t)}, ${f2(d.dy / s.t)}) m/s · ${f2(d.modulo / s.t)} m/s`}</Stat>
+        <Stat color={MANIM.purple} label="Velocidad media (vector)">{`(${f2(d.dx / s.t)}, ${f2(d.dy / s.t)}) m/s; ${f2(d.modulo / s.t)} m/s`}</Stat>
         <Stat color={MANIM.green} label="Rapidez media">{`${f2(L / s.t)} m/s`}</Stat>
       </Readout>
       <Note>El <b>vector de posición</b> r va del origen al móvil. El <b>desplazamiento</b> Δr = r₂ − r₁ es el vector de la posición inicial a la final (línea azul discontinua); la <b>distancia recorrida</b> es la longitud del <b>camino</b> (naranja) y nunca es menor que |Δr|; solo coinciden si el movimiento es rectilíneo sin cambiar de sentido. La <b>velocidad media</b> es el vector Δr/Δt; la <b>rapidez media</b> es distancia/Δt. La <b>velocidad instantánea</b> es tangente a la trayectoria y la <b>aceleración</b> mide cómo cambia el vector velocidad (módulo <i>o</i> dirección).</Note>
@@ -276,7 +276,7 @@ export function McuFq4Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.orange} label="Velocidad angular ω = 2π/T">{`${fin(m.omega, f2)} rad/s`}</Stat>
         <Stat color={MANIM.green} label="Rapidez lineal v = ω·R">{`${fin(m.v, f2)} m/s`}</Stat>
-        <Stat color={MANIM.blue} label="Frecuencia · rpm">{`${fin(m.f, f2)} Hz · ${fin(m.rpm, f1)} rpm`}</Stat>
+        <Stat color={MANIM.blue} label="Frecuencia; rpm">{`${fin(m.f, f2)} Hz; ${fin(m.rpm, f1)} rpm`}</Stat>
         <Stat color={MANIM.red} label="Aceleración centrípeta a = v²/R">{`${fin(m.ac, f2)} m/s²`}</Stat>
         <Stat color={MANIM.purple} label="Ángulo recorrido">{`${f1(((ang * 180) / Math.PI) % 360)}° (${f2(ang)} rad)`}</Stat>
       </Readout>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -147,7 +147,7 @@ export default function T43FuncionConstante() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · y = k">Cuando y no depende de x</PageHeading>
+              <PageHeading eyebrow="Explicar; y = k">Cuando y no depende de x</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -198,7 +198,7 @@ export default function T43FuncionConstante() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · signo de k">Altura positiva, cero o negativa</PageHeading>
+              <PageHeading eyebrow="Explicar; signo de k">Altura positiva, cero o negativa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -248,7 +248,7 @@ export default function T43FuncionConstante() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · horizontal frente a vertical">No confundir y = k con x = k</PageHeading>
+              <PageHeading eyebrow="Comparar; horizontal frente a vertical">No confundir y = k con x = k</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -312,7 +312,7 @@ export default function T43FuncionConstante() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye y = −2</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye y = −2</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -324,9 +324,7 @@ export default function T43FuncionConstante() {
                 </Note>
                 <Formula tex={texCurrentEq(state.ax, state.ay, state.bx, state.by)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

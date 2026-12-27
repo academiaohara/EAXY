@@ -32,6 +32,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`AB = \begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix} \neq BA = \begin{pmatrix} 3 & 4 \\ 1 & 2 \end{pmatrix}`,
   },
   {
+    title: "La potencia 50",
+    level: "basico",
+    lesson: 6,
+    statement: String.raw`Calcula $A^{50}$ para $A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$.`,
+    steps: [
+      { tex: String.raw`A^2 = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix} = -I`, say: "Calculamos las primeras potencias buscando una pauta." },
+      { tex: String.raw`A^4 = (A^2)^2 = (-I)^2 = I`, say: "Al llegar a la identidad, las potencias se repiten cada 4." },
+      { tex: String.raw`A^{50} = A^{48} \cdot A^2 = I \cdot (-I) = -I`, say: "Dividimos 50 entre 4: sobra 2." },
+    ],
+    answer: "A⁵⁰ = −I",
+    answerTex: String.raw`A^{50} = \begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}`,
+  },
+  {
     title: "Potencias de una matriz",
     level: "medio",
     lesson: 6,
@@ -58,13 +71,39 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}`,
   },
   {
+    title: "Matrices que conmutan",
+    level: "medio",
+    lesson: 5,
+    statement: String.raw`Halla todas las matrices $X$ de orden 2 que conmutan con $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$.`,
+    steps: [
+      { tex: String.raw`X = \begin{pmatrix} a & b \\ c & d \end{pmatrix}`, say: "Escribimos X con cuatro incógnitas." },
+      { tex: String.raw`AX = \begin{pmatrix} a + c & b + d \\ c & d \end{pmatrix} \qquad XA = \begin{pmatrix} a & a + b \\ c & c + d \end{pmatrix}`, say: "Multiplicamos en los dos órdenes." },
+      { tex: String.raw`a + c = a,\ \ b + d = a + b \;\Rightarrow\; c = 0,\ d = a`, say: "Igualamos término a término." },
+      { tex: String.raw`X = \begin{pmatrix} a & b \\ 0 & a \end{pmatrix}`, say: "Quedan dos números libres." },
+    ],
+    answer: "Las de la forma (a b; 0 a), con a y b cualesquiera",
+    answerTex: String.raw`X = \begin{pmatrix} a & b \\ 0 & a \end{pmatrix}`,
+  },
+  {
+    title: "Un sistema de matrices",
+    level: "medio",
+    lesson: 10,
+    statement: String.raw`Halla $X$ e $Y$ sabiendo que $X + Y = \begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}$ y $X - Y = \begin{pmatrix} 1 & -1 \\ 0 & 2 \end{pmatrix}$.`,
+    steps: [
+      { tex: String.raw`2X = \begin{pmatrix} 4 & 0 \\ 2 & 6 \end{pmatrix} \;\Rightarrow\; X = \begin{pmatrix} 2 & 0 \\ 1 & 3 \end{pmatrix}`, say: "Sumamos las dos ecuaciones: Y se va." },
+      { tex: String.raw`Y = \begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix} - X = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}`, say: "Despejamos Y de la primera." },
+    ],
+    answer: "X = (2 0; 1 3) e Y = (1 1; 1 1)",
+    answerTex: String.raw`X = \begin{pmatrix} 2 & 0 \\ 1 & 3 \end{pmatrix} \quad Y = \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}`,
+  },
+  {
     title: "Ecuación matricial",
     level: "reto",
     lesson: 10,
     statement: String.raw`Resuelve $AX = B$ con $$A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix} \qquad B = \begin{pmatrix} 1 \\ 2 \end{pmatrix}$$`,
     steps: [
       { tex: String.raw`X = A^{-1} B`, say: "Multiplicamos por la inversa por la izquierda.", note: "El orden importa: el producto de matrices no es conmutativo." },
-      { tex: String.raw`X = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}\begin{pmatrix} 1 \\ 2 \end{pmatrix}`, say: "Usamos la inversa del ejercicio anterior." },
+      { tex: String.raw`X = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}\begin{pmatrix} 1 \\ 2 \end{pmatrix}`, say: "Usamos la inversa de A, que calculamos en el ejercicio «Matriz inversa»." },
       { tex: String.raw`X = \begin{pmatrix} 1 \\ -1 \end{pmatrix}`, say: "Operamos: 3 − 2 = 1 y −5 + 4 = −1." },
     ],
     answer: "X = (1 ; −1)",
@@ -82,6 +121,20 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "El rango es 2",
     answerTex: String.raw`\operatorname{rg}(A) = 2`,
+  },
+  {
+    title: "Inversa por Gauss-Jordan",
+    level: "reto",
+    lesson: 9,
+    statement: String.raw`Calcula la inversa de $A = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 2 \end{pmatrix}$ por Gauss-Jordan.`,
+    steps: [
+      { tex: String.raw`\left(\begin{array}{ccc|ccc} 1 & 0 & 1 & 1 & 0 & 0 \\ 0 & 1 & 0 & 0 & 1 & 0 \\ 1 & 0 & 2 & 0 & 0 & 1 \end{array}\right)`, say: "Ponemos A y la identidad lado a lado." },
+      { tex: String.raw`F_3 - F_1: \quad (0\ \ 0\ \ 1 \mid -1\ \ 0\ \ 1)`, say: "Hacemos cero debajo del primer 1." },
+      { tex: String.raw`F_1 - F_3: \quad (1\ \ 0\ \ 0 \mid 2\ \ 0\ \ -1)`, say: "Hacemos cero encima del último 1." },
+      { tex: String.raw`A^{-1} = \begin{pmatrix} 2 & 0 & -1 \\ 0 & 1 & 0 \\ -1 & 0 & 1 \end{pmatrix}`, say: "A la izquierda ya está la identidad: a la derecha queda la inversa." },
+    ],
+    answer: "A⁻¹ = (2 0 −1; 0 1 0; −1 0 1)",
+    answerTex: String.raw`A^{-1} = \begin{pmatrix} 2 & 0 & -1 \\ 0 & 1 & 0 \\ -1 & 0 & 1 \end{pmatrix}`,
   },
 ];
 
@@ -125,7 +178,18 @@ function FilaColumna({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, FilaColumna, null, null, null, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  FilaColumna,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+];
 
 export default function MatricesEjercicios() {
   return <ExerciseNotebook id="e2b-matrices" title="Matrices" level="2.º de Bachillerato" exercises={EXERCISES} figures={FIGURES} />;

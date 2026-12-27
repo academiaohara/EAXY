@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -131,7 +131,7 @@ export default function T34MetodoSustitucion() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · evitar fracciones">Elegir qué incógnita despejar</PageHeading>
+              <PageHeading eyebrow="Explicar; evitar fracciones">Elegir qué incógnita despejar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Para empezar sin fracciones, busca una incógnita con coeficiente <strong>1</strong> o <strong>−1</strong>:</p>
@@ -190,7 +190,7 @@ export default function T34MetodoSustitucion() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · los cinco pasos">Ejemplo completo en 5 pasos</PageHeading>
+              <PageHeading eyebrow="Explicar; los cinco pasos">Ejemplo completo en 5 pasos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\begin{cases} 3x + 2y = 18 \\ x - 3y = -5 \end{cases}" />
@@ -253,7 +253,7 @@ export default function T34MetodoSustitucion() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuidado con el signo">Signo menos delante del paréntesis</PageHeading>
+              <PageHeading eyebrow="Explicar; cuidado con el signo">Signo menos delante del paréntesis</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\begin{cases} 5x + y = 1 \\ 3x - 2y = 11 \end{cases}" />
@@ -332,7 +332,7 @@ export default function T34MetodoSustitucion() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Sustituye y resuelve</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Sustituye y resuelve</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -340,12 +340,10 @@ export default function T34MetodoSustitucion() {
                 </p>
                 <Formula tex="\begin{cases} 5x + y = 1 \\ 3x - 2y = 11 \end{cases}" />
                 <Note tone="blue">
-                  Valores actuales: x = {es(state.x)} · y = {es(state.y)}
+                  Valores actuales: x = {es(state.x)}; y = {es(state.y)}
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

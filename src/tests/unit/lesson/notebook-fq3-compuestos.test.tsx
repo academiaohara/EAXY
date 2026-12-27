@@ -25,7 +25,7 @@ const LESSONS = [
   ["fq3-15", L15],
 ] as const;
 
-describe("Física y Química 3.º ESO · 03 Elementos y compuestos químicos", () => {
+describe("Física y Química 3.º ESO; 03 Elementos y compuestos químicos", () => {
   it("las seis lecciones del tema abren su libreta", () => {
     const slugs = ["elementos-sustancias", "enlace-ionico", "enlace-covalente", "propiedades-enlace-metalico", "formulas-masa-molecular-mol", "nomenclatura-compuestos"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq3`)).toBe(`fq3-${10 + i}`));
@@ -78,6 +78,38 @@ describe("Física y Química 3.º ESO · 03 Elementos y compuestos químicos", (
     expect(checkName(0, 3).message).toMatch(/necesita átomos/);
   });
 
+  it("monta la molécula y permite retirar un átomo del modelo resuelto", () => {
+    openAt("fq3-10", 2);
+    render(<L10 />);
+    const press = (name: string) => fireEvent.click(screen.getByRole("button", {name}));
+    press("Añadir hidrógeno");
+    for (let i = 0; i < 3; i++) press("Añadir oxígeno");
+    press("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+    press("Devolver oxígeno 4");
+    expect(screen.queryByRole("status")).toBeNull();
+    press("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "false");
+  });
+
+  it.each([
+    ["fq3-11", L11, ["Añadir ion de aluminio", "Añadir ion de óxido", "Añadir ion de óxido"], ["Retirar ion de óxido 3"]],
+    ["fq3-13", L13, Array(6).fill(["Calentar", "Pausar"]).flat(), ["Enfriar", "Pausar"]],
+    ["fq3-14", L14, ["Vaciar vaso", "Verter 18 g", "Verter 9 g"], ["Vaciar vaso"]],
+    ["fq3-15", L15, ["2 átomos de nitrógeno", "5 átomos de oxígeno"], ["5 átomos de oxígeno"]],
+  ] as const)("resuelve y modifica el reto %s", (id, Lesson, solve, undo) => {
+    openAt(id, 2);
+    render(<Lesson />);
+    const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    solve.forEach(press);
+    press("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+    undo.forEach(press);
+    expect(screen.queryByRole("status")).toBeNull();
+    press("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "false");
+  });
+
   it("cada hoja se dibuja en todos sus pasos y su título coincide con la pestaña", () => {
     for (const [id, Lesson] of LESSONS) {
       for (let page = 0; page < 3; page += 1) {
@@ -103,6 +135,47 @@ describe("Física y Química 3.º ESO · 03 Elementos y compuestos químicos", (
       expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
       cleanup();
       localStorage.clear();
+    }
+  });
+
+  it("en las hojas de reto no existen campos de texto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("ningún path, line ni polygon dibujado en las 18 hojas contiene NaN ni Infinity", () => {
+    const assertCleanSvg = (container: HTMLElement) => {
+      for (const p of container.querySelectorAll("path")) {
+        expect(p.getAttribute("d") ?? "").not.toMatch(/NaN|Infinity/);
+      }
+      for (const l of container.querySelectorAll("line")) {
+        for (const attr of ["x1", "y1", "x2", "y2"]) {
+          expect(l.getAttribute(attr) ?? "").not.toMatch(/NaN|Infinity/);
+        }
+      }
+      for (const poly of container.querySelectorAll("polygon")) {
+        expect(poly.getAttribute("points") ?? "").not.toMatch(/NaN|Infinity/);
+      }
+    };
+
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        assertCleanSvg(container);
+        for (let k = 0; k < 6; k += 1) {
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+          assertCleanSvg(container);
+        }
+        cleanup();
+      }
     }
   });
 });

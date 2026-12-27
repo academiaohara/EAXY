@@ -164,21 +164,71 @@
   max-width: 46em;
 }
 
-/* Franja sobre la pizarra: progreso y reiniciar, a la vista. */
+/* Franja sobre la pizarra: progreso, recuento, resumen y reiniciar, a la vista. */
 .qz-bar {
   /* Fuera de la pizarra: los colores de la pizarra no llegan aquí. */
   --pz-blue: #1d4fa8;
   --pz-red: #c0392b;
+  --pz-ok: #1f7a4a;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1em;
+  gap: 0.65em 1em;
   margin: 0 0 0.7em;
+}
+.qz-bar-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55em 0.85em;
 }
 .qz-progress {
   font-size: 0.9em;
   font-weight: 600;
   color: #6b7186;
+}
+.qz-tally-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.qz-tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.2em 0.65em;
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+.qz-tally[data-state="right"] {
+  background: color-mix(in srgb, var(--pz-ok) 12%, #fff);
+  color: var(--pz-ok);
+}
+.qz-tally[data-state="wrong"] {
+  background: color-mix(in srgb, var(--pz-red) 11%, #fff);
+  color: var(--pz-red);
+}
+.qz-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55em;
+}
+.nb-reader button.qz-summary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.45em 1em;
+  border-radius: 999px;
+  border: 1.5px solid var(--pz-blue);
+  background: var(--pz-blue);
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .nb-reader .qz-restart {
   display: inline-flex;
@@ -273,11 +323,15 @@
   justify-content: center;
   font-family: var(--font-caveat), cursive;
   line-height: 1;
+  /* Caveat deja mucho aire encima de las cifras: sin esto, la tinta queda unos 6 px por debajo del centro. */
+  padding-bottom: 12px;
 }
 .qz-ring-big {
   font-size: 3.4em;
   font-weight: 700;
   color: var(--pz-blue);
+  /* Las cifras de Caveat tienen la tinta desplazada a la derecha de su caja (≈ 0,11 em): se compensa. */
+  transform: translateX(-0.11em);
 }
 .qz-ring-small {
   margin-top: 0.15em;
@@ -455,6 +509,15 @@
 .qz-figure .qz-fig-note {
   color: var(--pz-say);
 }
+.qz-figure .qz-fig-ring {
+  stroke-width: 2.4;
+}
+.qz-figure path.qz-fig-core {
+  fill: color-mix(in srgb, var(--pz-ink) 9%, transparent);
+  fill-rule: evenodd;
+  stroke: color-mix(in srgb, var(--pz-ink) 45%, transparent);
+  stroke-width: 1.4;
+}
 .qz-figure path.qz-fig-zone-ok {
   fill: color-mix(in srgb, var(--pz-ok) 10%, transparent);
   stroke: none;
@@ -465,6 +528,11 @@
  * fuerza que las reglas de arriba: en los botones rellenos el texto blanco quedaba sobre casi blanco y las casillas
  * perdían su color. Aquí cada botón del test tiene su propio hover, con la misma fuerza o más.
  */
+.nb-reader button.qz-summary-btn:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--pz-blue) 82%, #000);
+  background: color-mix(in srgb, var(--pz-blue) 82%, #000);
+  color: #fff;
+}
 .nb-reader button.qz-restart:hover:not(:disabled) {
   background: color-mix(in srgb, var(--pz-blue) 8%, #fff);
 }
@@ -495,4 +563,9 @@
 }
 .nb-reader button.qz-cell:hover:not(:disabled) {
   background: var(--qz-fill, transparent);
+}
+
+/* Estrella y triángulo van en una fila, cada uno con sus ecuaciones: ocupa todo el ancho de la pizarra. */
+.qz-figure[data-figure="estrella-triangulo"] {
+  max-width: 720px;
 }

@@ -151,7 +151,7 @@ export const DUDAS_E4E_ANALITICA: ExerciseDoubts[] = [
   {
     id: "e4e-analitica-distancia",
     setId: "e4e-analitica",
-    index: 2,
+    index: 3,
     course: "4.º de ESO",
     sections: [
       {
@@ -235,7 +235,7 @@ export const DUDAS_E4E_ANALITICA: ExerciseDoubts[] = [
   {
     id: "e4e-analitica-recta",
     setId: "e4e-analitica",
-    index: 3,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -330,7 +330,7 @@ export const DUDAS_E4E_ANALITICA: ExerciseDoubts[] = [
   {
     id: "e4e-analitica-paralela",
     setId: "e4e-analitica",
-    index: 4,
+    index: 7,
     course: "4.º de ESO",
     sections: [
       {
@@ -419,7 +419,7 @@ export const DUDAS_E4E_ANALITICA: ExerciseDoubts[] = [
   {
     id: "e4e-analitica-circunferencia",
     setId: "e4e-analitica",
-    index: 5,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -505,6 +505,207 @@ export const DUDAS_E4E_ANALITICA: ExerciseDoubts[] = [
               { say: "Contamos: está 3 unidades justo encima del centro, en lo más alto de la circunferencia." },
             ],
             result: { say: "Sí: P es el punto más alto de la circunferencia." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-analitica-combinacion",
+    setId: "e4e-analitica",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ana4-combinacion-1a",
+            question: "¿Por separado x e y?",
+            steps: [
+              { say: "Sumamos las x con las x y las y con las y: no se mezclan." },
+            ],
+            result: { say: "(1, 4)." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ana4-combinacion-2a",
+            question: "¿Qué hace el 3?",
+            steps: [
+              { say: "Estiramos el vector al triple: multiplicamos las dos coordenadas." },
+            ],
+            result: { say: "(9, −3)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ana4-combinacion-3a",
+            question: "¿Por qué 9 + 4?",
+            steps: [
+              { say: "Restamos −4, que es sumar 4." },
+            ],
+            result: { say: "(13, −13)." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-analitica-paralelogramo",
+    setId: "e4e-analitica",
+    index: 5,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ana4-paralelogramo-1a",
+            question: "¿Por qué AD = BC?",
+            steps: [
+              { say: "Recordamos que los lados opuestos de un paralelogramo son paralelos e iguales: tienen el mismo vector." },
+            ],
+            result: { say: "AD = BC = (5, 2)." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ana4-paralelogramo-2a",
+            question: "¿Por qué sumamos a A?",
+            steps: [
+              { say: "Partimos de A y nos movemos lo mismo que de B a C." },
+            ],
+            result: { say: "D = A + BC." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ana4-paralelogramo-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos el punto medio de AC, (4; 3,5), y el de BD, (4; 3,5)." },
+            ],
+            result: { say: "Las diagonales se cortan en su punto medio." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-analitica-mediana",
+    setId: "e4e-analitica",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ana4-mediana-1a",
+            question: "¿Por qué la media?",
+            steps: [
+              { say: "Buscamos el punto que está justo en medio: sumamos y dividimos entre 2 cada coordenada." },
+            ],
+            result: { say: "M(−2, 1)." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ana4-mediana-2a",
+            question: "¿Qué es una mediana?",
+            steps: [
+              { say: "Unimos un vértice con el punto medio del lado de enfrente." },
+            ],
+            result: { say: "Pasa por B y por M." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ana4-mediana-3a",
+            question: "¿Puedo usar M en vez de B?",
+            steps: [
+              { say: "Probamos con M: y − 1 = (x + 2)/7, y al despejar sale la misma recta." },
+            ],
+            result: { say: "Cualquier punto de la recta sirve." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-analitica-mediatriz",
+    setId: "e4e-analitica",
+    index: 9,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ana4-mediatriz-1a",
+            question: "¿Por qué el punto medio?",
+            steps: [
+              { say: "Recordamos que la mediatriz es la recta de puntos que están a la misma distancia de B y de C: el punto medio es uno." },
+            ],
+            result: { say: "M(4, 3)." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ana4-mediatriz-2a",
+            question: "¿Cómo sale −2?",
+            steps: [
+              { say: "Dividimos lo que sube entre lo que avanza: −4 entre 2." },
+            ],
+            result: { say: "m = −2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ana4-mediatriz-3a",
+            question: "¿Por qué 1/2?",
+            steps: [
+              { say: "Invertimos −2 y le cambiamos el signo: así el producto de pendientes da −1." },
+            ],
+            result: { say: "Perpendicular: m = 1/2." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ana4-mediatriz-4a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Tomamos un punto de la recta, (6, 4), y medimos: a B hay raíz de 10 y a C, también raíz de 10." },
+            ],
+            result: { say: "Equidista de los dos." },
           },
         ],
       },

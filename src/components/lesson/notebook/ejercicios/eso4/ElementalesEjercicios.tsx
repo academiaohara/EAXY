@@ -29,6 +29,18 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "Una rama de hipérbola que se acerca a los dos ejes",
   },
   {
+    title: "El alquiler que sube",
+    level: "basico",
+    statement: "Un alquiler de 600 € al mes sube un 4 % cada año. ¿Cuánto costará dentro de 5 años? Escribe la función que da el alquiler según los años.",
+    steps: [
+      { tex: String.raw`600 \cdot 1{,}04 \cdot 1{,}04 \cdot \ldots`, say: "Cada año multiplicamos el alquiler por 1,04." },
+      { tex: String.raw`600 \cdot 1{,}04^5 \approx 729{,}99 \text{ €}`, say: "Cinco subidas: elevamos a 5." },
+      { tex: String.raw`y = 600 \cdot 1{,}04^x`, say: "La x de los años va en el exponente: es una función exponencial." },
+    ],
+    answer: "Unos 730 €; y = 600 · 1,04ˣ",
+    answerTex: String.raw`y = 600 \cdot 1{,}04^x \qquad y(5) \approx 729{,}99`,
+  },
+  {
     title: "Bacterias",
     level: "medio",
     statement: <p>Un cultivo empieza con 100 bacterias y se duplica cada hora. ¿Cuántas habrá a las 5 horas?</p>,
@@ -51,6 +63,17 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "Se traslada 3 a la derecha y 1 hacia arriba; vértice (3, 1)",
   },
   {
+    title: "Fabricar sobres",
+    level: "medio",
+    statement: String.raw`El coste por sobre al fabricar $x$ sobres es $y = \frac{0{,}2x + 500}{x}$ euros. Calcula el coste por sobre y el total para 10 sobres y para 100 000. ¿A qué valor se acerca el coste por sobre si fabricamos muchísimos?`,
+    steps: [
+      { tex: String.raw`x = 10: \ y = \frac{502}{10} = 50{,}2 \text{ €} \quad \text{total } 502 \text{ €}`, say: "Sustituimos x = 10; el total es el coste por sobre por los sobres." },
+      { tex: String.raw`x = 100\,000: \ y = \frac{20\,500}{100\,000} = 0{,}205 \text{ €} \quad \text{total } 20\,500 \text{ €}`, say: "Con muchos sobres, el coste fijo se reparte." },
+      { tex: String.raw`y = 0{,}2 + \frac{500}{x} \to 0{,}2`, say: "Separamos la fracción: el segundo sumando se hace muy pequeño." },
+    ],
+    answer: "10 sobres: 50,20 € cada uno (502 €); 100 000: 0,205 € cada uno (20 500 €); se acerca a 0,20 €",
+  },
+  {
     title: "El lanzamiento",
     level: "reto",
     statement: "La altura de una pelota lanzada hacia arriba es $h = -5t^2 + 20t$ (metros y segundos). ¿Cuál es la altura máxima? ¿Cuándo cae?",
@@ -71,6 +94,18 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`20\,000 \cdot 0{,}85^3 = 12\,282{,}50`, say: "Sustituimos t = 3.", fig: { from: 0 } },
     ],
     answer: "Vale 12 282,50 €",
+  },
+  {
+    title: "¿Cuándo vale la mitad?",
+    level: "reto",
+    statement: "Una furgoneta costó 20 000 € y pierde un 12 % de su valor cada año. ¿Cuánto vale a los 4 años? ¿En qué año su valor baja de la mitad?",
+    steps: [
+      { tex: String.raw`y = 20\,000 \cdot 0{,}88^x`, say: "Perder un 12 % es multiplicar por 0,88 cada año." },
+      { tex: String.raw`y(4) = 20\,000 \cdot 0{,}88^4 \approx 11\,994 \text{ €}`, say: "Sustituimos x = 4." },
+      { tex: String.raw`0{,}88^5 \approx 0{,}53 \qquad 0{,}88^6 \approx 0{,}46`, say: "Buscamos cuándo el factor baja de 0,5 probando años." },
+      { say: "Entre el quinto y el sexto año baja de 10 000 €." },
+    ],
+    answer: "Unos 11 994 € a los 4 años; baja de la mitad durante el sexto año",
   },
 ];
 
@@ -185,7 +220,17 @@ function Coche({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Parabola, Hiperbola, Bacterias, Traslacion, Lanzamiento, Coche];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Parabola,
+  Hiperbola,
+  null,
+  Bacterias,
+  Traslacion,
+  null,
+  Lanzamiento,
+  Coche,
+  null,
+];
 
 export default function ElementalesEjercicios() {
   return (

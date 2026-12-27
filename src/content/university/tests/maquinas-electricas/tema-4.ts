@@ -7,10 +7,10 @@ export const TEMA_4: TestQuestion[] = [
     lesson: "diagrama-capacidad",
     q: "En el diagrama de capacidad de un generador síncrono, ¿qué forma tiene el límite del inducido?",
     options: [
-      "Una recta horizontal",
-      "Una circunferencia centrada en el origen, de radio la potencia nominal",
+      "Una recta horizontal en la potencia nominal",
+      "Una circunferencia centrada en el origen",
       "Una circunferencia centrada en $Q = -3U^2/X_s$",
-      "Una recta vertical",
+      "Una recta vertical en la reactiva nominal",
     ],
     answer: 1,
     steps: [
@@ -35,7 +35,7 @@ export const TEMA_4: TestQuestion[] = [
     id: "t4-poca-p",
     lesson: "diagrama-capacidad",
     q: "Un generador entrega poca potencia activa y quiere ceder mucha reactiva. ¿Qué lo limita?",
-    options: ["El inducido", "La turbina", "La corriente máxima del inductor, el rotor", "La frecuencia"],
+    options: ["La corriente máxima del inducido, el estátor", "La potencia máxima de la turbina", "La corriente máxima del inductor, el rotor", "La frecuencia de la red"],
     answer: 2,
     steps: [
       {
@@ -57,7 +57,7 @@ export const TEMA_4: TestQuestion[] = [
     id: "t4-subexcitado",
     lesson: "diagrama-capacidad",
     q: "Cuando el generador absorbe reactiva (subexcitado), ¿qué límite aparece?",
-    options: ["El de la turbina", "El calentamiento del rotor", "Ninguno", "El de estabilidad: $E_0$ pequeña y $\\delta$ cerca de 90°"],
+    options: ["El de la turbina: no puede dar más activa", "El calentamiento del rotor por exceso de excitación", "Ninguno: subexcitado la máquina va más holgada", "El de estabilidad: $E_0$ pequeña y $\\delta$ cerca de 90°"],
     answer: 3,
     steps: [
       {
@@ -83,9 +83,9 @@ export const TEMA_4: TestQuestion[] = [
     lesson: "potencia-factor-nominales",
     q: "Elegir para un generador un factor de potencia nominal más bajo (0,8 en vez de 0,9)…",
     options: [
-      "reduce el tamaño del rotor",
+      "reduce el tamaño del rotor, porque la máquina cede menos potencia activa",
       "permite más potencia activa con el mismo estátor",
-      "no cambia nada",
+      "no cambia nada: la potencia aparente es la misma",
       "permite ceder más reactiva, pero pide un rotor más grande y caro",
     ],
     answer: 3,
@@ -101,17 +101,13 @@ export const TEMA_4: TestQuestion[] = [
       {
         say: "Más corriente de excitación pide más cobre y más hierro en el rotor: un rotor más grande y caro.",
       },
-      {
-        say: "Y con el mismo estátor, la activa nominal es menor:",
-        tex: String.raw`P_n = S_n \cdot \cos\varphi_n \paso{0,8 frente a 0,9} 0{,}8 \cdot S_n < 0{,}9 \cdot S_n`,
-      },
     ],
   },
   {
     id: "t4-sn",
     lesson: "potencia-factor-nominales",
     q: "¿Qué fija sobre todo la potencia aparente nominal de un generador síncrono?",
-    options: ["La turbina", "El tamaño del estátor, el inducido", "La frecuencia", "El número de polos"],
+    options: ["La potencia máxima de la turbina", "El tamaño del estátor, el inducido", "La frecuencia de la red a la que se conecta", "El número de polos del rotor"],
     answer: 1,
     steps: [
       {
@@ -121,9 +117,6 @@ export const TEMA_4: TestQuestion[] = [
       {
         say: "La tensión la fija la red; la corriente máxima, la sección del cobre del estátor y su refrigeración.",
       },
-      {
-        say: "En el diagrama de capacidad es el radio de la circunferencia del inducido. La turbina fija la activa máxima y el rotor, la reactiva máxima.",
-      },
     ],
   },
   {
@@ -131,10 +124,10 @@ export const TEMA_4: TestQuestion[] = [
     lesson: "perder-una-linea",
     q: "Un generador llega a la red por dos líneas en paralelo y se abre una. ¿Qué ocurre?",
     options: [
-      "Baja el ángulo de carga",
-      "No cambia nada",
-      "Sube la reactancia hasta la red, baja la potencia máxima y sube el ángulo de carga",
-      "Sube la frecuencia",
+      "Baja el ángulo de carga, porque la línea que queda pierde menos potencia",
+      "No cambia nada: la otra línea lleva toda la potencia",
+      "Sube la reactancia hasta la red y, con ella, el ángulo de carga",
+      "Sube la frecuencia del generador y se acelera",
     ],
     answer: 2,
     steps: [
@@ -150,10 +143,6 @@ export const TEMA_4: TestQuestion[] = [
         say: "La turbina sigue dando la misma potencia, así que el ángulo de carga crece:",
         tex: String.raw`\operatorname{sen}\delta^{\,\prime} = \frac{P}{P^{\,\prime}_{\text{máx}}} > \operatorname{sen}\delta`,
       },
-      {
-        say: "La reactiva que consumen las líneas también crece: ahora toda la corriente pasa por una sola. Y si la potencia supera la nueva máxima, el generador pierde el sincronismo.",
-        tex: String.raw`2 \cdot X_L \cdot \left(\frac{I}{2}\right)^2 = \frac{X_L \cdot I^2}{2} \paso{Una sola línea} X_L \cdot I^2`,
-      },
     ],
   },
   {
@@ -161,10 +150,10 @@ export const TEMA_4: TestQuestion[] = [
     lesson: "perder-una-linea",
     q: "Un grupo electrógeno alimenta él solo una instalación aislada. ¿Quién fija la frecuencia y la tensión?",
     options: [
-      "Su regulador de velocidad fija la frecuencia y su excitación, la tensión",
-      "La carga",
-      "La red",
-      "La excitación fija las dos",
+      "La velocidad fija la frecuencia y la excitación, la tensión",
+      "La carga, según la potencia activa y reactiva que pide en cada momento",
+      "La red de distribución más cercana",
+      "La excitación fija las dos, frecuencia y tensión",
     ],
     answer: 0,
     steps: [
@@ -186,10 +175,10 @@ export const TEMA_4: TestQuestion[] = [
     lesson: "generador-jaula",
     q: "Un generador de inducción de jaula conectado a la red…",
     options: [
-      "puede ceder reactiva si se sobreexcita",
-      "regula la tensión de la red",
-      "no intercambia reactiva",
-      "siempre absorbe reactiva, y por eso se compensa con condensadores",
+      "puede ceder reactiva a la red si se sobreexcita su rotor",
+      "regula la tensión de la red como un alternador",
+      "no intercambia reactiva, solo entrega activa",
+      "siempre absorbe reactiva y se compensa con condensadores",
     ],
     answer: 3,
     steps: [
@@ -234,7 +223,7 @@ export const TEMA_4: TestQuestion[] = [
     id: "t4-genera",
     lesson: "generador-jaula",
     q: "Para que una máquina de inducción conectada a la red genere, ¿a qué velocidad tiene que girar?",
-    options: ["Por debajo del sincronismo", "Justo en sincronismo", "Por encima del sincronismo: deslizamiento negativo", "A cualquier velocidad"],
+    options: ["Por debajo del sincronismo: deslizamiento positivo", "Justo en sincronismo: deslizamiento nulo", "Por encima del sincronismo: deslizamiento negativo", "A cualquier velocidad, si se le da par"],
     answer: 2,
     steps: [
       {
@@ -258,11 +247,11 @@ export const TEMA_4: TestQuestion[] = [
     id: "t4-dfig-super",
     lesson: "doblemente-alimentado",
     q: "En un generador doblemente alimentado que gira por encima del sincronismo, el convertidor del rotor…",
-    options: ["absorbe potencia de la red", "también entrega potencia a la red", "no lleva potencia", "trabaja a 50 Hz"],
+    options: ["absorbe potencia de la red para magnetizar el rotor", "también entrega potencia a la red", "no lleva potencia", "trabaja a 50 Hz"],
     answer: 1,
     steps: [
       {
-        say: "Como en cualquier máquina de inducción, de la potencia del entrehierro la fracción s va al circuito del rotor. Llamamos Ps a la del estátor, casi igual que la del entrehierro, y contamos como positiva la que el rotor entrega:",
+        say: "Como en cualquier máquina de inducción, de la potencia del entrehierro la fracción s va al circuito del rotor. Llamamos P_s a la del estátor, casi igual que la del entrehierro, y contamos como positiva la que el rotor entrega:",
         tex: String.raw`P_r = -s \cdot P_s`,
       },
       {
@@ -280,9 +269,9 @@ export const TEMA_4: TestQuestion[] = [
     lesson: "doblemente-alimentado",
     q: "¿Por qué el convertidor de un DFIG puede ser mucho más pequeño que la potencia del aerogenerador?",
     options: [
-      "Porque trabaja a 50 Hz",
-      "Porque el rotor no lleva corriente",
-      "Porque el estátor también pasa por él",
+      "Porque trabaja a 50 Hz y con la tensión de la red",
+      "Porque el rotor no lleva corriente en régimen normal",
+      "Porque el estátor también pasa por él y así se reparte la carga entre los dos",
       "Porque solo lleva la potencia del rotor, $|s|$ veces la del estátor",
     ],
     answer: 3,
@@ -322,10 +311,10 @@ export const TEMA_4: TestQuestion[] = [
     lesson: "turbina-eolica",
     q: "Sobre el coeficiente de potencia $C_p$ de una turbina eólica:",
     options: [
-      "no pasa de 16/27 (límite de Betz) y su máximo se da con una velocidad específica concreta",
-      "puede llegar a 1 con buenas palas",
-      "no depende de la velocidad de las palas",
-      "es la relación de la multiplicadora",
+      "no pasa de 16/27 y es máximo a una velocidad específica concreta",
+      "puede llegar a 1 con unas palas bien diseñadas",
+      "no depende de la velocidad de las palas, solo de la velocidad del viento",
+      "es la relación de transmisión de la multiplicadora",
     ],
     answer: 0,
     steps: [
@@ -347,7 +336,7 @@ export const TEMA_4: TestQuestion[] = [
     id: "t4-multiplicadora",
     lesson: "turbina-eolica",
     q: "¿Para qué sirve la multiplicadora de un aerogenerador?",
-    options: ["Para cambiar la frecuencia de la red", "Para subir la lenta velocidad de las palas a la del generador", "Para compensar reactiva", "Para bajar la velocidad del generador"],
+    options: ["Para cambiar la frecuencia de la red a la que necesita el generador", "Para subir la lenta velocidad de las palas a la del generador", "Para compensar la reactiva que absorbe el generador", "Para bajar la velocidad del generador a la de las palas"],
     answer: 1,
     steps: [
       {

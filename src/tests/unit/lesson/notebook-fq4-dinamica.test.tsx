@@ -21,7 +21,7 @@ const LESSONS = [
   ["fq4-37", L37],
 ] as const;
 
-describe("Física y Química 4.º ESO · 08 Dinámica", () => {
+describe("Física y Química 4.º ESO; 08 Dinámica", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     const slugs = ["leyes-de-newton", "peso-normal-rozamiento", "plano-inclinado", "tension-poleas", "fuerza-elastica-centripeta"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq4`)).toBe(`fq4-${33 + i}`));
@@ -49,13 +49,13 @@ describe("Física y Química 4.º ESO · 08 Dinámica", () => {
     expect(checkPush(40).message).toMatch(/acelera a 1 m\/s²/);
     expect(checkPush(20).message).toMatch(/frenando a 1 m\/s²/);
     expect(checkRamp(30).ok).toBe(true);
-    expect(checkRamp(25).message).toMatch(/≈ 4,23 m\/s²/);
+    expect(checkRamp(25).message).toMatch(/≈\s4,23 m\/s²/);
     expect(checkAtwood(6).ok).toBe(true);
     expect(checkAtwood(2).message).toMatch(/equilibrio/);
     expect(checkAtwood(1).message).toMatch(/baja m₁/);
-    expect(checkAtwood(4).message).toMatch(/≈ 3,33/);
+    expect(checkAtwood(4).message).toMatch(/≈\s3,33/);
     expect(checkCurve(20).ok).toBe(true);
-    expect(checkCurve(25).message).toMatch(/= 12,5 m\/s².*derrapa/);
+    expect(checkCurve(25).message).toMatch(/=\s12,5 m\/s².*derrapa/);
     expect(checkCurve(15).message).toMatch(/más rápido/);
   });
 
@@ -96,5 +96,81 @@ describe("Física y Química 4.º ESO · 08 Dinámica", () => {
     expect(m2()).toHaveAccessibleName("m₂ (kg): 6");
     fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
     expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("la fuerza opuesta crece hacia la izquierda", () => {
+    openAt("fq4-33", 2);
+    render(<L33 />);
+    for (let i = 0; i < 2; i++) {
+      fireEvent.keyDown(screen.getByRole("button", { name: /^Fuerza izquierda/ }), { key: "ArrowLeft" });
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("se suman los empujes de los pistones", () => {
+    openAt("fq4-34", 2);
+    render(<L34 />);
+    fireEvent.click(screen.getByRole("button", { name: "Conectar pistón de 20 N" }));
+    fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("la rampa se levanta por el vértice", () => {
+    openAt("fq4-35", 2);
+    render(<L35 />);
+    for (let i = 0; i < 3; i++) {
+      fireEvent.keyDown(screen.getByRole("button", { name: /^Rampa a / }), { key: "ArrowUp" });
+    }
+    fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("se pueden colgar pesas y retirar un kilo de la polea", () => {
+    openAt("fq4-36", 2);
+    render(<L36 />);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Colgar 2 kg");
+    click("Colgar 2 kg");
+    click("m₂ (kg): 7");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("el coche derrapa por encima del límite y puede repetir la curva", () => {
+    openAt("fq4-37", 2);
+    render(<L37 />);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Entrar a 25 m/s");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
+    click("Entrar a 20 m/s");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("ninguna hoja de reto usa cuadros de texto", () => {
+    for (const [id, Comp] of LESSONS) {
+      openAt(id, 2);
+      render(<Comp />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+    }
+  });
+
+  it("ningún SVG genera NaN o Infinity en su geometría", () => {
+    for (const [id, Comp] of LESSONS) {
+      for (const page of [0, 1, 2]) {
+        openAt(id, page);
+        const { container } = render(<Comp />);
+        for (const el of container.querySelectorAll("svg [d], svg [x1], svg [y1], svg [x2], svg [y2], svg [points]")) {
+          for (const attr of ["d", "x1", "y1", "x2", "y2", "points"]) {
+            const val = el.getAttribute(attr);
+            if (val !== null) expect(val).not.toMatch(/NaN|Infinity/);
+          }
+        }
+        cleanup();
+      }
+    }
   });
 });

@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { checkArea, polyMul, polyText } from "./algebra";
 
+import { hsub } from "../svg-sub";
 export { checkArea };
 
 type State = { a: number; b: number; checked: boolean };
@@ -41,7 +42,7 @@ function AreaModel({ a, b, color = C.point, labels = true }: { a: number; b: num
       {labels && (
         <>
           <text x={X0 + XL / 2} y={Y0 + XL / 2 + 6} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.curve}>
-            x²
+            {hsub("x²")}
           </text>
           <text x={X0 + W / 2} y={Y0 - 8} textAnchor="middle" fontSize={14} fontWeight={700} fill={color}>
             {a ? `x + ${a}` : "x"}
@@ -101,7 +102,7 @@ export default function G16Polinomios() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · vocabulario">Polinomio, grado y valor numérico</PageHeading>
+              <PageHeading eyebrow="Explicar; vocabulario">Polinomio, grado y valor numérico</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">P(x) = 2x³ − x + 4</p>
@@ -142,7 +143,7 @@ export default function G16Polinomios() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · por grados">Sumar y restar</PageHeading>
+              <PageHeading eyebrow="Explicar; por grados">Sumar y restar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">P = 3x³ − 4x² + x − 3 y Q = x³ + 2x² − 5</p>
@@ -191,7 +192,7 @@ export default function G16Polinomios() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · distributiva">Multiplicar</PageHeading>
+              <PageHeading eyebrow="Explicar; distributiva">Multiplicar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x + 4)(x + 1) como un área:</p>
@@ -220,7 +221,7 @@ export default function G16Polinomios() {
         const H = XL + b * UL;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Área x² + 5x + 6</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Área x² + 5x + 6</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -228,9 +229,7 @@ export default function G16Polinomios() {
                 </p>
                 <p>Ahora: {polyText(polyMul([1, a], [1, b]))}</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

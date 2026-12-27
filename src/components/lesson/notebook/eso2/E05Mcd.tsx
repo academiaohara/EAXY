@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -69,7 +69,7 @@ export default function E05Mcd() {
           const piece = beat === 0 ? 5 : 10;
           return (
             <>
-              <PageHeading eyebrow="Explicar · trozos iguales">Divisores comunes</PageHeading>
+              <PageHeading eyebrow="Explicar; trozos iguales">Divisores comunes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -102,7 +102,7 @@ export default function E05Mcd() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el menor exponente">Con factores primos</PageHeading>
+              <PageHeading eyebrow="Explicar; el menor exponente">Con factores primos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -126,7 +126,7 @@ export default function E05Mcd() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un atajo">Cuando uno es múltiplo del otro</PageHeading>
+              <PageHeading eyebrow="Explicar; un atajo">Cuando uno es múltiplo del otro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>8 = 2³ cabe entero dentro de 24 = 2³ · 3.</p>
@@ -149,15 +149,13 @@ export default function E05Mcd() {
         const color = solved ? C.tangent : C.curve;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: baldosas para el suelo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: baldosas para el suelo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Un suelo de 60 × 84 cm se cubre con baldosas cuadradas iguales, sin cortar ninguna y lo más grandes posible. Arrastra la esquina de la baldosa.</p>
                 <p className="nb-caption">Rojo: lo que quedaría sin cubrir.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

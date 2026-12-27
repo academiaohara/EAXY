@@ -62,7 +62,7 @@ export function buildRectaSemirrecta(): AnimBuild {
             <Txt x={X1 - 190} y={Y + 70} size={26} color={MANIM.orange}>principio en A · sin fin</Txt>
           </Fade>
           <Fade show={beat === 0} dy={8}>
-            <Txt x={400} y={Y + 80} size={26} color={MANIM.muted}>infinitos puntos · sin principio ni fin</Txt>
+            <Txt x={400} y={Y + 80} size={26} color={MANIM.muted}>infinitos puntos; sin principio ni fin</Txt>
           </Fade>
         </Canvas>
       );

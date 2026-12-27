@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -115,7 +115,7 @@ export default function N25FraccionOperador() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dividir y multiplicar">Fracción de una cantidad</PageHeading>
+              <PageHeading eyebrow="Explicar; dividir y multiplicar">Fracción de una cantidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un bidón tiene 20 litros. Saca 2/5.</p>
@@ -152,7 +152,7 @@ export default function N25FraccionOperador() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la unidad fraccionaria">Primero una parte</PageHeading>
+              <PageHeading eyebrow="Explicar; la unidad fraccionaria">Primero una parte</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">5/6 de 24</p>
@@ -178,7 +178,7 @@ export default function N25FraccionOperador() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la fracción complementaria">Lo que queda</PageHeading>
+              <PageHeading eyebrow="Explicar; la fracción complementaria">Lo que queda</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">De una caja de 24 bombones se come 1/6.</p>
@@ -211,15 +211,13 @@ export default function N25FraccionOperador() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">3/5 de las canicas</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">3/5 de las canicas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Hay 15 canicas. Pulsa las canicas que forman 3/5 del total.</p>
                 <p className="nb-caption">Pulsar una canica la marca o la desmarca.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

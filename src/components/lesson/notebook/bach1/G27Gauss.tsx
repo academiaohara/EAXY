@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -108,7 +108,7 @@ export default function G27Gauss() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · forma escalonada">Escalonar un sistema</PageHeading>
+              <PageHeading eyebrow="Explicar; forma escalonada">Escalonar un sistema</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -141,7 +141,7 @@ export default function G27Gauss() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · qué se puede hacer">Transformaciones permitidas</PageHeading>
+              <PageHeading eyebrow="Explicar; qué se puede hacer">Transformaciones permitidas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -181,7 +181,7 @@ export default function G27Gauss() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo">Un ejemplo completo</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo">Un ejemplo completo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -222,19 +222,17 @@ export default function G27Gauss() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Escalona la matriz</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Escalona la matriz</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   x + y + z = 6, 2x + 3y + z = 11, x + 2y + 3z = 14. Toca las fichas para sumar o restar filas hasta que haya <strong>ceros bajo la diagonal</strong>.
                 </p>
                 <p>
-                  F₂ {op(state.c21, "F₁") || "(sin cambios)"} · F₃ {[op(state.c31, "F₁"), op(state.c32, "F₂")].filter(Boolean).join(" ") || "(sin cambios)"}
+                  F₂ {op(state.c21, "F₁") || "(sin cambios)"}; F₃ {[op(state.c31, "F₁"), op(state.c32, "F₂")].filter(Boolean).join(" ") || "(sin cambios)"}
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

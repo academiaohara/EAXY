@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { useTween } from "../tween";
@@ -111,7 +111,7 @@ export default function L06ProductoCociente() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Deducir · sin memorizar">
+              <PageHeading eyebrow="Deducir; sin memorizar">
                 El cociente, a partir del producto
               </PageHeading>
               <div className="nb-columns">
@@ -143,7 +143,7 @@ export default function L06ProductoCociente() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Ejemplos · paso a paso">Dos ejemplos resueltos</PageHeading>
+              <PageHeading eyebrow="Ejemplos; paso a paso">Dos ejemplos resueltos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">f(x) = (4x + 2)(3x⁷ + 2)</p>
@@ -169,7 +169,7 @@ export default function L06ProductoCociente() {
           );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               La tangente a h(x) = x/(x + 1) en x = 1
             </PageHeading>
             <div className="nb-columns">
@@ -180,9 +180,7 @@ export default function L06ProductoCociente() {
                 </p>
                 <p className="nb-caption">H se mueve de 0,05 en 0,05. Con H seleccionado sirven ↑ y ↓.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -220,14 +218,14 @@ function AreaSheet({ beat }: { beat: number }) {
     oy = 250;
   return (
     <>
-      <PageHeading eyebrow="Explicar · un área que crece">
+      <PageHeading eyebrow="Explicar; un área que crece">
         La derivada de un producto
       </PageHeading>
       <div className="nb-columns">
         <div>
           <Reveal at={0} beat={beat}>
             <p className="nb-lead">
-              f · g es el área de un rectángulo de base f y altura g.
+              f; g es el área de un rectángulo de base f y altura g.
             </p>
           </Reveal>
           <Reveal at={1} beat={beat}>
@@ -261,7 +259,7 @@ function AreaSheet({ beat }: { beat: number }) {
               g(x)
             </text>
             <text x={ox + (f * S) / 2} y={oy - (g * S) / 2 + 6} textAnchor="middle" fill={C.ink} fontSize={18}>
-              f · g
+              f; g
             </text>
             {h > 0.3 && (
               <>
@@ -275,7 +273,7 @@ function AreaSheet({ beat }: { beat: number }) {
             )}
           </svg>
           <p className="nb-caption">
-            Azul: Δf · g. Verde: f · Δg. Naranja: la esquina Δf · Δg, que se
+            Azul: Δf; g. Verde: f; Δg. Naranja: la esquina Δf; Δg, que se
             hace despreciable.
           </p>
         </div>

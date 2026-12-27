@@ -38,6 +38,12 @@ export const OPCIONES_TEMA_5: Record<string, OptionWhy> = {
     null,
     "29 Hz sale de dividir entre raíz de tres en vez de multiplicar.",
   ],
+  "t5-87hz-par": [
+    "La nominal la da a 50 Hz. A 87 Hz da el mismo par girando más deprisa: más potencia.",
+    null,
+    "Con el flujo y la corriente nominales el par no baja, y la velocidad sube.",
+    "La velocidad sube 87/50 veces, no el doble.",
+  ],
   "t5-ventilador": [
     "El caudal va con la velocidad, pero la potencia va con el cubo.",
     "Con el cuadrado va el par. La potencia es el par por la velocidad: va con el cubo.",
@@ -74,6 +80,12 @@ export const OPCIONES_TEMA_5: Record<string, OptionWhy> = {
     null,
     "Un transformador con tomas regula la tensión, pero no cede reactiva.",
   ],
+  "t5-condensador-banco": [
+    null,
+    "Sobreexcitado cede reactiva y subexcitado la absorbe: puede hacer las dos cosas.",
+    "Sin excitación no tendría tensión interna: es la excitación la que fija su reactiva.",
+    "Por escalones va el banco de condensadores. El síncrono la ajusta de forma continua.",
+  ],
   "t5-grupo-velocidad": [
     "El variador no puede imponer la velocidad: el síncrono está enganchado a la red.",
     null,
@@ -93,10 +105,10 @@ export const OPCIONES_TEMA_5: Record<string, OptionWhy> = {
     "La tensión se ajusta para que circulen las corrientes que se piden.",
   ],
   "t5-id": [
-    "Con imanes, la corriente del eje q da el par. Una Id negativa no aporta par y gasta corriente.",
+    "Con imanes, la corriente del eje q da el par. Una I_d negativa no aporta par y gasta corriente.",
     null,
     "Para arrancar hace falta par, que da la corriente del eje q.",
-    "A baja velocidad conviene Id = 0, para tener el máximo par por amperio.",
+    "A baja velocidad conviene I_d = 0, para tener el máximo par por amperio.",
   ],
   "t5-universal": [
     "Con imanes el campo no se invertiría al invertir la corriente: en alterna no daría par medio.",

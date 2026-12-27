@@ -65,7 +65,7 @@ export function D129Pascal() {
       check={(s) => checkPascal(s.row)}
       theory={[
         {
-          eyebrow: "Explicar · combinatorio",
+          eyebrow: "Explicar; combinatorio",
           title: "El número combinatorio",
           say: "C(m, n), «m sobre n», cuenta las combinaciones de m elementos tomados de n en n: de cuántas formas se eligen n sin importar el orden.",
           doubt: ["¿Cuánto vale 0!?", "1, por convenio. Así C(m, 0) = C(m, m) = 1."],
@@ -82,7 +82,7 @@ export function D129Pascal() {
           ),
         },
         {
-          eyebrow: "Explicar · propiedades",
+          eyebrow: "Explicar; propiedades",
           title: "Propiedades",
           say: "C(m, 0) = C(m, m) = 1, C(m, 1) = m y C(m, n) = C(m, m − n): elegir los que entran es lo mismo que elegir los que se quedan fuera.",
           doubt: ["¿Para qué sirve la simetría?", "Para calcular menos: C(10, 8) = C(10, 2)."],
@@ -94,7 +94,7 @@ export function D129Pascal() {
           ),
         },
         {
-          eyebrow: "Explicar · Pascal",
+          eyebrow: "Explicar; Pascal",
           title: "La regla de Pascal",
           say: "Cada número del triángulo es la suma de los dos que tiene encima.",
           doubt: ["¿Cuánto suma una fila?", "La fila m suma 2ᵐ: todos los subconjuntos de m elementos."],
@@ -151,7 +151,7 @@ export function D130Newton() {
       check={(s) => checkBinomio(s.c)}
       theory={[
         {
-          eyebrow: "Explicar · cuadrado",
+          eyebrow: "Explicar; cuadrado",
           title: "Potencias de un binomio",
           say: "(a + b)² = a² + 2ab + b²: en el cuadrado de lado a + b hay un cuadrado a², otro b² y dos rectángulos ab.",
           doubt: ["¿Y el cubo?", "Salen 1, 3, 3, 1: la fila 3 del triángulo de Pascal."],
@@ -176,7 +176,7 @@ export function D130Newton() {
           ),
         },
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "El binomio de Newton",
           say: "Los coeficientes de (a + b)ⁿ son la fila n del triángulo. Los exponentes de a bajan, los de b suben y siempre suman n.",
           doubt: ["¿Cómo es el término k + 1?", "C(n, k) · aⁿ⁻ᵏ · bᵏ."],
@@ -188,7 +188,7 @@ export function D130Newton() {
           ),
         },
         {
-          eyebrow: "Explicar · signos",
+          eyebrow: "Explicar; signos",
           title: "Signos alternados",
           say: "Con (a − b)ⁿ, el término k lleva (−b)ᵏ: positivo si k es par y negativo si es impar.",
           doubt: ["¿Cuánto suman los coeficientes?", "Se pone x = 1: (x + 1)⁶ suma 2⁶ = 64."],
@@ -244,7 +244,7 @@ export function D131Probabilidad() {
       check={(s) => checkUrnaCombinatoria(s.c)}
       theory={[
         {
-          eyebrow: "Explicar · Laplace",
+          eyebrow: "Explicar; Laplace",
           title: "Contar en vez de listar",
           say: "La regla de Laplace sigue valiendo, pero con muchos casos no se listan: se cuentan con combinatoria. Si se extrae a la vez, no importa el orden: combinaciones.",
           doubt: ["¿Y si importa el orden?", "Entonces variaciones, tanto en los favorables como en los posibles."],
@@ -261,7 +261,7 @@ export function D131Probabilidad() {
           ),
         },
         {
-          eyebrow: "Explicar · producto",
+          eyebrow: "Explicar; producto",
           title: "Un comité",
           say: "Si hay que elegir de dos grupos, se multiplican las combinaciones de cada uno.",
           doubt: ["¿Por qué multiplicar?", "Cada elección de chicas se combina con cada elección de chicos."],
@@ -275,7 +275,7 @@ export function D131Probabilidad() {
           ),
         },
         {
-          eyebrow: "Explicar · contrario",
+          eyebrow: "Explicar; contrario",
           title: "La primitiva y el contrario",
           say: "En la primitiva se eligen 6 de 49 sin orden: C(49, 6) casos. Para «al menos uno», se calcula el contrario.",
           doubt: ["¿Cuántas combinaciones?", "13 983 816: un boleto tiene probabilidad 1 entre casi 14 millones."],
@@ -355,7 +355,7 @@ export function D132Discreta() {
       check={(s) => checkDistribucion(s.f)}
       theory={[
         {
-          eyebrow: "Explicar · variable",
+          eyebrow: "Explicar; variable",
           title: "De los resultados a los números",
           say: "Una variable aleatoria asigna un número a cada resultado. Es discreta si toma valores sueltos, como el número de caras.",
           doubt: ["¿Por qué «aleatoria»?", "Porque su valor depende del azar del experimento."],
@@ -378,7 +378,7 @@ export function D132Discreta() {
           ),
         },
         {
-          eyebrow: "Explicar · cuantía",
+          eyebrow: "Explicar; cuantía",
           title: "Función de cuantía",
           say: "p(x) = P(X = x) da la probabilidad de cada valor. Nunca es negativa y suma 1.",
           doubt: ["¿Cómo se dibuja?", "Con barras: una por valor, de altura p(x)."],
@@ -390,7 +390,7 @@ export function D132Discreta() {
           ),
         },
         {
-          eyebrow: "Explicar · distribución",
+          eyebrow: "Explicar; distribución",
           title: "Función de distribución",
           say: "F(x) = P(X ≤ x) va acumulando probabilidades: es una escalera creciente que acaba en 1.",
           doubt: ["¿Dónde salta?", "En cada valor de X, y sube justo p(x)."],
@@ -439,7 +439,7 @@ export function D133Esperanza() {
       check={(s) => checkEsperanza(s.half)}
       theory={[
         {
-          eyebrow: "Explicar · esperanza",
+          eyebrow: "Explicar; esperanza",
           title: "Esperanza matemática",
           say: "μ = E(X) = Σ x · p(x) es una media teórica: lo que se obtiene en promedio si se repite el experimento muchas veces.",
           doubt: ["¿Qué es un juego justo?", "Uno cuya ganancia esperada es 0."],
@@ -452,7 +452,7 @@ export function D133Esperanza() {
           ),
         },
         {
-          eyebrow: "Explicar · juegos",
+          eyebrow: "Explicar; juegos",
           title: "Ganancia esperada",
           say: "Si X es la ganancia de un juego, E(X) dice cuánto se gana o se pierde por partida a la larga.",
           doubt: ["¿Y la ruleta?", "Apostando 10 € a impar: E = 10 · 18/37 − 10 · 19/37 ≈ −0,27 €. El cero es la ventaja del casino."],
@@ -464,7 +464,7 @@ export function D133Esperanza() {
           ),
         },
         {
-          eyebrow: "Explicar · dispersión",
+          eyebrow: "Explicar; dispersión",
           title: "Varianza y desviación típica",
           say: "σ² mide cuánto se separan los valores de μ, pesando cada separación por su probabilidad.",
           doubt: ["¿Por qué letras griegas?", "μ y σ son parámetros teóricos; x̄ y s, los de una muestra."],
@@ -521,7 +521,7 @@ export function D134Binomial() {
       check={(s) => checkBinomial(s.c)}
       theory={[
         {
-          eyebrow: "Explicar · modelo",
+          eyebrow: "Explicar; modelo",
           title: "El modelo binomial",
           say: "X sigue una B(n, p) si cuenta los éxitos en n pruebas independientes, cada una con éxito de probabilidad p constante.",
           doubt: ["¿Sacar bolas sin devolver es binomial?", "No: las pruebas dejan de ser independientes y p cambia."],
@@ -537,7 +537,7 @@ export function D134Binomial() {
           ),
         },
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "Probabilidad de x éxitos",
           say: "Cada orden concreto con x éxitos tiene probabilidad pˣ qⁿ⁻ˣ, y hay C(n, x) órdenes.",
           doubt: ["¿Por qué el combinatorio?", "Porque los x éxitos pueden estar en cualquiera de las n posiciones."],
@@ -549,7 +549,7 @@ export function D134Binomial() {
           ),
         },
         {
-          eyebrow: "Explicar · al menos uno",
+          eyebrow: "Explicar; al menos uno",
           title: "Ninguno y al menos uno",
           say: "P(X = 0) = qⁿ; para «al menos uno», el contrario: 1 − qⁿ.",
           doubt: ["¿Un ejemplo?", "5 % defectuosos, 10 ordenadores: P(ninguno) = 0,95¹⁰ ≈ 0,599."],
@@ -613,7 +613,7 @@ export function D135Parametros() {
       check={(s) => checkSigma(s.p)}
       theory={[
         {
-          eyebrow: "Explicar · parámetros",
+          eyebrow: "Explicar; parámetros",
           title: "Los parámetros de B(n, p)",
           say: "En una binomial, la media es np y la varianza npq. No hace falta sumar toda la distribución.",
           doubt: ["¿De dónde sale np?", "Cada prueba aporta p éxitos de media, y hay n."],
@@ -625,7 +625,7 @@ export function D135Parametros() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplos",
+          eyebrow: "Explicar; ejemplos",
           title: "Lo que se espera",
           say: "El 90 % de las bombillas son buenas: en 500 se esperan 450, con σ² = 45.",
           doubt: ["¿Y un tratamiento que cura al 80 %?", "En 1 000 enfermos, μ = 800 y σ ≈ 12,6."],
@@ -637,7 +637,7 @@ export function D135Parametros() {
           ),
         },
         {
-          eyebrow: "Explicar · dispersión",
+          eyebrow: "Explicar; dispersión",
           title: "¿Dónde hay más dispersión?",
           say: "Con n fijo, pq es máximo cuando p = q = ½: la binomial está más repartida.",
           doubt: ["¿Y con p muy pequeño?", "Casi todo se concentra en pocos valores: σ es pequeña."],
@@ -661,7 +661,7 @@ export function D135Parametros() {
         draw: (s, set, ink) => (
           <Svg label="Reto: parámetros de la binomial" group>
             <Hist p={s.p / 10} color={ink} />
-            <T x={240} y={294} size={13} bold color={ink}>{`p = ${es(s.p / 10)} · σ² = ${es(10 * (s.p / 10) * (1 - s.p / 10))}`}</T>
+            <T x={240} y={294} size={13} bold color={ink}>{`p = ${es(s.p / 10)}; σ² = ${es(10 * (s.p / 10) * (1 - s.p / 10))}`}</T>
             <g pointerEvents="none">
               <line x1={80} x2={400} y1={310} y2={310} stroke={C.muted} strokeWidth={4} strokeLinecap="round" />
             </g>

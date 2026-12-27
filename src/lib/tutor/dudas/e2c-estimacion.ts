@@ -131,7 +131,7 @@ export const DUDAS_E2C_ESTIMACION: ExerciseDoubts[] = [
   {
     id: "e2c-estimacion-probabilidad-media",
     setId: "e2c-estimacion",
-    index: 2,
+    index: 3,
     course: "2.º de Bachillerato CCSS",
     sections: [
       {
@@ -192,7 +192,7 @@ export const DUDAS_E2C_ESTIMACION: ExerciseDoubts[] = [
   {
     id: "e2c-estimacion-proporcion",
     setId: "e2c-estimacion",
-    index: 3,
+    index: 4,
     course: "2.º de Bachillerato CCSS",
     sections: [
       {
@@ -270,7 +270,7 @@ export const DUDAS_E2C_ESTIMACION: ExerciseDoubts[] = [
   {
     id: "e2c-estimacion-tamano",
     setId: "e2c-estimacion",
-    index: 4,
+    index: 8,
     course: "2.º de Bachillerato CCSS",
     sections: [
       {
@@ -339,7 +339,7 @@ export const DUDAS_E2C_ESTIMACION: ExerciseDoubts[] = [
   {
     id: "e2c-estimacion-contraste",
     setId: "e2c-estimacion",
-    index: 5,
+    index: 9,
     course: "2.º de Bachillerato CCSS",
     sections: [
       {
@@ -409,6 +409,241 @@ export const DUDAS_E2C_ESTIMACION: ExerciseDoubts[] = [
             question: "¿Y al 1 % de significación?",
             steps: [{ say: "Usamos el valor crítico 2,575: ahora 2,5 queda dentro de la región de aceptación." }],
             result: { say: "Al 1 % se aceptaría: la decisión depende del nivel elegido." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2c-estimacion-estratos",
+    setId: "e2c-estimacion",
+    index: 2,
+    course: "2.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "esc2-estratos-1a",
+            question: "¿Qué es proporcional?",
+            steps: [
+              { say: "Repartimos la muestra con el mismo peso que tiene cada etapa en el instituto." },
+            ],
+            result: { say: "Uno de cada 20." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "esc2-estratos-2a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos 25 + 20 + 15 = 60." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2c-estimacion-ic-media",
+    setId: "e2c-estimacion",
+    index: 5,
+    course: "2.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "esc2-ic-media-1a",
+            question: "¿De dónde sale 1,96?",
+            steps: [
+              { say: "Buscamos en la tabla el valor que deja un 2,5 % en cada cola." },
+            ],
+            result: { say: "95 % en el centro." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "esc2-ic-media-2a",
+            question: "¿Por qué raíz de 64?",
+            steps: [
+              { say: "Recordamos que la media muestral varía menos que los datos: su desviación es σ entre raíz de n." },
+            ],
+            result: { say: "8/8 = 1." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "esc2-ic-media-3a",
+            question: "¿Qué significa?",
+            steps: [
+              { say: "Interpretamos: con este método, el 95 % de las muestras dan un intervalo que contiene la media real." },
+            ],
+            result: { say: "No es seguro al 100 %." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2c-estimacion-tamano",
+    setId: "e2c-estimacion",
+    index: 6,
+    course: "2.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "esc2-tamano-1a",
+            question: "¿Por qué 2,575?",
+            steps: [
+              { say: "Buscamos el valor que deja un 0,5 % en cada cola." },
+            ],
+            result: { say: "99 % de confianza." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "esc2-tamano-2a",
+            question: "¿Cómo despejo n?",
+            steps: [
+              { say: "Pasamos raíz de n multiplicando y el 2 dividiendo, y elevamos al cuadrado." },
+            ],
+            result: { say: "238,7." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "esc2-tamano-3a",
+            question: "¿Por qué hacia arriba?",
+            steps: [
+              { say: "Comprobamos que n tiene que ser al menos 238,7: 238 se queda corto." },
+            ],
+            result: { say: "239." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2c-estimacion-proporcion",
+    setId: "e2c-estimacion",
+    index: 7,
+    course: "2.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "esc2-proporcion-1a",
+            question: "¿Por qué normal?",
+            steps: [
+              { say: "Comprobamos que n · p = 60 y n · (1 − p) = 90 son grandes." },
+            ],
+            result: { say: "Se aproxima por una normal." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "esc2-proporcion-2a",
+            question: "¿Qué mide 0,04?",
+            steps: [
+              { say: "Interpretamos: de una muestra a otra, la proporción suele moverse unos 4 puntos." },
+            ],
+            result: { say: "Desviación de la proporción." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "esc2-proporcion-3a",
+            question: "¿Por qué restar de 1?",
+            steps: [
+              { say: "Leemos que la tabla da el área a la izquierda y queremos la de la derecha." },
+            ],
+            result: { say: "0,0668." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2c-estimacion-contraste-p",
+    setId: "e2c-estimacion",
+    index: 10,
+    course: "2.º de Bachillerato (CCSS)",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "esc2-contraste-p-1a",
+            question: "¿Por qué distinto y no mayor?",
+            steps: [
+              { say: "Leemos la pregunta: si ha cambiado, en cualquier sentido." },
+            ],
+            result: { say: "Dos colas." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "esc2-contraste-p-2a",
+            question: "¿Por qué 0,3 en la raíz?",
+            steps: [
+              { say: "Suponemos cierta la hipótesis nula para calcular la desviación." },
+            ],
+            result: { say: "0,0324." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "esc2-contraste-p-3a",
+            question: "¿Por qué 1,96?",
+            steps: [
+              { say: "Repartimos el 5 % entre las dos colas: 2,5 % en cada una." },
+            ],
+            result: { say: "Zona de aceptación (−1,96; 1,96)." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "esc2-contraste-p-4a",
+            question: "¿Entonces sigue siendo el 30 %?",
+            steps: [
+              { say: "Distinguimos: no rechazar no es demostrar; solo que esta muestra no basta." },
+            ],
+            result: { say: "Conclusión prudente." },
           },
         ],
       },

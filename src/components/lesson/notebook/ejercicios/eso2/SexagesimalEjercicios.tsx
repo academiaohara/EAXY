@@ -32,6 +32,19 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "2,35 · 1,4 = 3,29",
   },
   {
+    title: "El salmón",
+    level: "basico",
+    lesson: 4,
+    statement: "Compramos $1{,}083$ kg de salmón a $9{,}75$ €/kg. ¿Cuánto pagamos?",
+    steps: [
+      { tex: String.raw`1{,}083 \cdot 9{,}75`, say: "El precio total es el peso por el precio de cada kilo." },
+      { tex: String.raw`1\,083 \cdot 975 = 1\,055\,925`, say: "Multiplicamos sin comas, como si fueran números naturales." },
+      { tex: String.raw`10{,}559\,25`, say: "Ponemos la coma: entre los dos factores hay 3 + 2 = 5 cifras decimales." },
+      { tex: String.raw`10{,}559\,25 \approx 10{,}56`, say: "Redondeamos a los céntimos: la cifra siguiente es un 9, así que subimos uno." },
+    ],
+    answer: "Pagamos 10,56 €",
+  },
+  {
     title: "Dividir entre un decimal",
     level: "medio",
     lesson: 4,
@@ -54,6 +67,30 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`7\,200 + 900 + 30 = 8\,130\ \text{s}`, say: "Sumamos todo.", fig: { from: 0 } },
     ],
     answer: "2 h 15 min 30 s son 8 130 segundos",
+  },
+  {
+    title: "Las dosis del medicamento",
+    level: "medio",
+    lesson: 4,
+    statement: "Para fabricar 3 500 dosis de un medicamento se necesitan $1{,}96$ kg de principio activo. ¿Cuántos gramos lleva cada dosis?",
+    steps: [
+      { tex: String.raw`1{,}96 \text{ kg} = 1\,960 \text{ g}`, say: "Pasamos los kilos a gramos, porque nos piden gramos: multiplicamos por 1 000." },
+      { tex: String.raw`1\,960 : 3\,500`, say: "Repartimos los gramos entre todas las dosis." },
+      { tex: String.raw`1\,960 : 3\,500 = 0{,}56`, say: "Como 1 960 es menor que 3 500, el cociente empieza por 0, coma." },
+    ],
+    answer: "Cada dosis lleva 0,56 g",
+  },
+  {
+    title: "Vueltas del autobús",
+    level: "medio",
+    lesson: 7,
+    statement: "Un autobús tarda 1 h 12 min en dar una vuelta a su recorrido. ¿Cuántas vueltas da en las 12 horas de servicio?",
+    steps: [
+      { tex: String.raw`1 \text{ h } 12 \text{ min} = 60 + 12 = 72 \text{ min}`, say: "Pasamos el tiempo de una vuelta a minutos, para tener una sola unidad." },
+      { tex: String.raw`12 \text{ h} = 12 \cdot 60 = 720 \text{ min}`, say: "Pasamos también las 12 horas a minutos." },
+      { tex: String.raw`720 : 72 = 10`, say: "Dividimos el tiempo total entre lo que dura una vuelta." },
+    ],
+    answer: "Da 10 vueltas",
   },
   {
     title: "Sumar ángulos",
@@ -85,6 +122,39 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "25° 21′ 36″",
     answerTex: String.raw`25{,}36^{\circ} = 25^{\circ}\,21'\,36''`,
+  },
+  {
+    title: "El camión en la autopista",
+    level: "reto",
+    lesson: 7,
+    statement: "Un camión va por la autopista a 90 km/h. ¿Cuánto tarda en recorrer 300 km? Da el tiempo en horas y minutos.",
+    steps: [
+      { tex: String.raw`300 : 90 = 3 \text{ h y sobran } 30 \text{ km}`, say: "Dividimos: cada hora recorre 90 km. Hacemos 3 horas enteras y nos quedan 30 km." },
+      { tex: String.raw`\frac{30}{90} = \frac{1}{3} \text{ de hora}`, say: "Los 30 km que faltan son un tercio de lo que hace en una hora." },
+      { tex: String.raw`\frac{1}{3} \cdot 60 = 20 \text{ min}`, say: "Pasamos ese tercio de hora a minutos." },
+      { say: "Ojo: 300 : 90 = 3,33… horas no son 3 h 33 min. Las 0,33 horas son 20 minutos." },
+    ],
+    answer: "Tarda 3 h 20 min",
+  },
+  {
+    title: "La fiesta de los trece amigos",
+    level: "reto",
+    lesson: 4,
+    statement: (
+      <p>
+        Trece amigos compran para una fiesta 6 botellas de refresco a 1,65 € cada una, 1,120 kg de jamón a 27,75 €/kg, 5
+        barras de pan a 0,85 €, 350 g de cacahuetes a 9,60 €/kg y 0,8 kg de patatas fritas a 5,80 €/kg. ¿Cuánto pone cada
+        uno?
+      </p>
+    ),
+    steps: [
+      { tex: String.raw`6 \cdot 1{,}65 = 9{,}90 \qquad 5 \cdot 0{,}85 = 4{,}25`, say: "Calculamos lo que cuestan las botellas y el pan." },
+      { tex: String.raw`1{,}12 \cdot 27{,}75 = 31{,}08`, say: "Calculamos el jamón: kilos por precio del kilo." },
+      { tex: String.raw`0{,}35 \cdot 9{,}60 = 3{,}36 \qquad 0{,}8 \cdot 5{,}80 = 4{,}64`, say: "Pasamos 350 g a 0,35 kg y calculamos cacahuetes y patatas." },
+      { tex: String.raw`9{,}90 + 4{,}25 + 31{,}08 + 3{,}36 + 4{,}64 = 53{,}23`, say: "Sumamos todo." },
+      { tex: String.raw`53{,}23 : 13 \approx 4{,}09`, say: "Repartimos entre los 13 amigos y redondeamos a los céntimos." },
+    ],
+    answer: "Unos 4,09 € cada uno (53,23 € en total)",
   },
 ];
 
@@ -189,7 +259,19 @@ function Angulos({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Zoom, null, null, Reloj, Angulos, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Zoom,
+  null,
+  null,
+  null,
+  Reloj,
+  null,
+  null,
+  Angulos,
+  null,
+  null,
+  null,
+];
 
 export default function SexagesimalEjercicios() {
   return (

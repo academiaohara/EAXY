@@ -48,7 +48,7 @@ export function In103Partes() {
       check={(s) => checkPartes(s.a)}
       theory={[
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "Derivar uno, integrar el otro",
           say: "Sale de la derivada de un producto: (uv)′ = u′v + uv′. Integrando y despejando queda la fórmula de partes.",
           doubt: ["¿Cómo se recuerda?", "«Un día vi una vaca vestida de uniforme»: ∫ u dv = uv − ∫ v du."],
@@ -56,7 +56,7 @@ export function In103Partes() {
           draw: () => <Graph label="x·eˣ" x0={-4} x1={2} y0={-1} y1={6} fns={[{ f: safe((x) => x * Math.exp(x)) }]} />,
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "∫ x·eˣ dx",
           say: "u = x (al derivar queda 1) y dv = eˣ dx (v = eˣ). Entonces x·eˣ − ∫ eˣ dx.",
           doubt: ["¿Y si elijo al revés?", "u = eˣ, dv = x dx: la nueva integral tiene x², es peor."],
@@ -64,7 +64,7 @@ export function In103Partes() {
           draw: () => <Graph label="(x − 1)eˣ" x0={-4} x1={2} y0={-2} y1={6} fns={[{ f: safe((x) => (x - 1) * Math.exp(x)) }]} />,
         },
         {
-          eyebrow: "Explicar · orden",
+          eyebrow: "Explicar; orden",
           title: "Qué elegir como u",
           say: "Orden práctico para u: logaritmos, inversas, polinomios, exponenciales, trigonométricas. ∫ ln x dx se hace con u = ln x y dv = dx.",
           doubt: ["¿∫ x cos x dx?", "u = x, dv = cos x dx: x sen x + cos x + C."],
@@ -113,7 +113,7 @@ export function In104Racionales() {
       check={(s) => checkFracciones(s.a, s.b)}
       theory={[
         {
-          eyebrow: "Explicar · fracciones simples",
+          eyebrow: "Explicar; fracciones simples",
           title: "Descomponer",
           say: "Si el denominador tiene raíces reales simples, la fracción se escribe como suma de fracciones A/(x − a); cada una se integra como un logaritmo.",
           doubt: ["¿Cómo se hallan A y B?", "Se quitan denominadores y se dan a x los valores de las raíces."],
@@ -121,7 +121,7 @@ export function In104Racionales() {
           draw: () => <Graph label="(3x + 5)/((x − 1)(x + 3))" y0={-6} y1={6} fns={[{ f: safe(f104) }]} />,
         },
         {
-          eyebrow: "Explicar · integrar",
+          eyebrow: "Explicar; integrar",
           title: "Cada trozo, un logaritmo",
           say: "Con A = 2 y B = 1, la integral es 2 ln|x − 1| + ln|x + 3| + C.",
           doubt: ["¿Y si hay raíces dobles?", "Aparecen términos A/(x − a)², que dan potencias."],
@@ -129,7 +129,7 @@ export function In104Racionales() {
           draw: () => <Graph label="Primitiva" y0={-6} y1={6} fns={[{ f: safe((x) => 2 * Math.log(Math.abs(x - 1)) + Math.log(Math.abs(x + 3))) }]} />,
         },
         {
-          eyebrow: "Explicar · dividir",
+          eyebrow: "Explicar; dividir",
           title: "Cuando hay que dividir",
           say: "Si el grado del numerador es mayor o igual que el del denominador, primero se divide. Y 1/(1 + x²) no se descompone: es arctg x.",
           doubt: ["¿x²/(x − 1)?", "Dividiendo: x + 1 + 1/(x − 1)."],
@@ -186,7 +186,7 @@ export function In105Riemann() {
       check={(s) => checkRiemann(s.n)}
       theory={[
         {
-          eyebrow: "Explicar · rectángulos",
+          eyebrow: "Explicar; rectángulos",
           title: "Aproximar con rectángulos",
           say: "Se divide [a, b] en n trozos de base Δx = (b − a)/n y se levantan rectángulos. Su suma aproxima el área.",
           doubt: ["¿Qué altura?", "La de f en un punto del trozo: extremo izquierdo, derecho o punto medio."],
@@ -198,7 +198,7 @@ export function In105Riemann() {
           ),
         },
         {
-          eyebrow: "Explicar · inferior y superior",
+          eyebrow: "Explicar; inferior y superior",
           title: "Por defecto y por exceso",
           say: "Si f crece, los rectángulos por la izquierda quedan por debajo (suma inferior s) y por la derecha por encima (suma superior S).",
           doubt: ["¿Con f = x en [0, 2] y n = 4?", "s = 0,5 · (0 + 0,5 + 1 + 1,5) = 1,5; S = 0,5 · (0,5 + 1 + 1,5 + 2) = 2,5."],
@@ -215,7 +215,7 @@ export function In105Riemann() {
           ),
         },
         {
-          eyebrow: "Explicar · límite",
+          eyebrow: "Explicar; límite",
           title: "La integral definida",
           say: "Cuando n → ∞, s y S se acercan al mismo valor: la integral definida de f entre a y b.",
           doubt: ["¿Siempre existe?", "Para funciones continuas en [a, b], sí."],
@@ -269,7 +269,7 @@ export function In106Barrow() {
       check={(s) => checkBarrow(s.b)}
       theory={[
         {
-          eyebrow: "Explicar · Barrow",
+          eyebrow: "Explicar; Barrow",
           title: "Calcular con una primitiva",
           say: "Si F es una primitiva de f en [a, b], la integral definida es F(b) − F(a). Ya no hacen falta rectángulos.",
           doubt: ["¿Y la constante C?", "Se cancela al restar: da igual cuál se use."],
@@ -281,7 +281,7 @@ export function In106Barrow() {
           ),
         },
         {
-          eyebrow: "Explicar · signo",
+          eyebrow: "Explicar; signo",
           title: "Integral con signo",
           say: "Donde f es negativa, la integral resta. Por eso la integral no siempre es un área.",
           doubt: ["¿∫₀² (x² − 4) dx?", "8/3 − 8 = −16/3 ≈ −5,33: negativa."],
@@ -293,7 +293,7 @@ export function In106Barrow() {
           ),
         },
         {
-          eyebrow: "Explicar · área",
+          eyebrow: "Explicar; área",
           title: "Área geométrica",
           say: "Para el área se separa en tramos según el signo de f y se suman los valores absolutos de las integrales.",
           doubt: ["¿x² − 4 en [0, 3]?", "|∫₀² | + ∫₂³ = 16/3 + 7/3 = 23/3 ≈ 7,67."],
@@ -357,7 +357,7 @@ export function In107Volumenes() {
       check={(s) => checkVolumen(s.b)}
       theory={[
         {
-          eyebrow: "Explicar · entre curvas",
+          eyebrow: "Explicar; entre curvas",
           title: "Área entre dos curvas",
           say: "Si f ≥ g en [a, b], el área entre ellas es la integral de f − g: la de arriba menos la de abajo.",
           doubt: ["¿Y los límites?", "Los puntos de corte: se igualan las dos funciones."],
@@ -369,7 +369,7 @@ export function In107Volumenes() {
           ),
         },
         {
-          eyebrow: "Explicar · volumen",
+          eyebrow: "Explicar; volumen",
           title: "Sólidos de revolución",
           say: "Al girar y = f(x) en [a, b] alrededor del eje X se obtiene un sólido. Cada corte es un círculo de radio f(x).",
           doubt: ["¿Por qué π f²?", "Es el área de cada círculo; se suman (integran) a lo largo de x."],
@@ -381,7 +381,7 @@ export function In107Volumenes() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un cono",
           say: "Girando y = x en [0, h] sale un cono de radio h y altura h: V = π h³/3, la fórmula de siempre.",
           doubt: ["¿Coincide con πr²h/3?", "Sí, con r = h."],
@@ -430,7 +430,7 @@ export function In108AreaCurvas() {
       check={(s) => checkAreaCurvas(s.m)}
       theory={[
         {
-          eyebrow: "Explicar · área",
+          eyebrow: "Explicar; área",
           title: "La de arriba menos la de abajo",
           say: "Si f ≥ g en [a, b], el área entre las dos curvas es la integral de f − g.",
           doubt: ["¿Y si se cruzan?", "Se separa en tramos y se suman los valores absolutos."],
@@ -442,7 +442,7 @@ export function In108AreaCurvas() {
           ),
         },
         {
-          eyebrow: "Explicar · cortes",
+          eyebrow: "Explicar; cortes",
           title: "Primero los cortes",
           say: "Los límites de integración son los puntos de corte: se igualan las dos funciones.",
           doubt: ["¿x² = x?", "x(x − 1) = 0: x = 0 y x = 1."],
@@ -450,7 +450,7 @@ export function In108AreaCurvas() {
           draw: () => <Graph label="Cortes de x y x²" x0={-0.5} x1={1.5} y0={-0.3} y1={1.5} fns={[{ f: (x) => x, color: C.secant }, { f: (x) => x * x }]} />,
         },
         {
-          eyebrow: "Explicar · parámetro",
+          eyebrow: "Explicar; parámetro",
           title: "Con un parámetro",
           say: "y = x² e y = mx se cortan en 0 y m. El área es ∫₀ᵐ (mx − x²) dx = m³/6.",
           doubt: ["¿Con m = 2?", "8/6 = 4/3 ≈ 1,33."],
@@ -499,7 +499,7 @@ export function In109Problemas() {
       check={(s) => checkEspacio(s.t)}
       theory={[
         {
-          eyebrow: "Explicar · contexto",
+          eyebrow: "Explicar; contexto",
           title: "De la tasa al total",
           say: "Cuando una magnitud se conoce por su tasa de variación, la integral recupera la magnitud total. Una condición inicial fija la constante.",
           doubt: ["¿Ingreso marginal 120 − 4x?", "I(x) = 120x − 2x² (sin ventas, ingreso 0): I(10) = 1000."],
@@ -507,7 +507,7 @@ export function In109Problemas() {
           draw: () => <Graph label="Ingreso 120x − 2x²" x0={0} x1={60} y0={-100} y1={2000} fns={[{ f: (x) => 120 * x - 2 * x * x }]} />,
         },
         {
-          eyebrow: "Explicar · espacio",
+          eyebrow: "Explicar; espacio",
           title: "Espacio recorrido",
           say: "El espacio recorrido entre t = a y t = b es el área bajo la gráfica de la velocidad.",
           doubt: ["¿v(t) = 3t² entre 0 y 4?", "[t³]₀⁴ = 64 m."],
@@ -519,7 +519,7 @@ export function In109Problemas() {
           ),
         },
         {
-          eyebrow: "Explicar · área",
+          eyebrow: "Explicar; área",
           title: "Área bajo una parábola",
           say: "y = 9 − x² corta al eje en ±3. El área encerrada es ∫₋₃³ (9 − x²) dx = 36.",
           doubt: ["¿Por qué no hay que separar?", "Entre −3 y 3 la parábola está por encima del eje."],

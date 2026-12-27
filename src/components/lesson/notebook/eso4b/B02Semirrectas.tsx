@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -87,7 +87,7 @@ export default function B02Semirrectas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · semirrectas">Tramos sin final</PageHeading>
+              <PageHeading eyebrow="Explicar; semirrectas">Tramos sin final</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">El signo de la desigualdad dice hacia dónde se abre el tramo.</p>
@@ -113,7 +113,7 @@ export default function B02Semirrectas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · notación">El infinito, con paréntesis</PageHeading>
+              <PageHeading eyebrow="Explicar; notación">El infinito, con paréntesis</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Las mismas semirrectas en notación de intervalo:</p>
@@ -141,7 +141,7 @@ export default function B02Semirrectas() {
           const s2: Interval = { a: null, b: 4, ca: false, cb: false };
           return (
             <>
-              <PageHeading eyebrow="Explicar · intersección">Dos semirrectas a la vez</PageHeading>
+              <PageHeading eyebrow="Explicar; intersección">Dos semirrectas a la vez</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x ≥ −1 y, a la vez, x &lt; 4.</p>
@@ -170,16 +170,14 @@ export default function B02Semirrectas() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La parte común</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La parte común</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   En la recta de abajo, construye los números que cumplen <strong>a la vez</strong> x &gt; −2 y x ≥ 1. Arrastra un extremo más allá del final de la recta para llevarlo al infinito.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -63,7 +63,7 @@ export function R49Recta() {
       check={(s) => checkParametro(s.t)}
       theory={[
         {
-          eyebrow: "Explicar · recta",
+          eyebrow: "Explicar; recta",
           title: "Un punto y un vector director",
           say: "Una recta queda determinada por un punto P y un vector director v paralelo a ella. Cada valor de t da un punto de la recta.",
           doubt: ["¿Y si me dan dos puntos?", "El vector director es el que los une: AB."],
@@ -77,7 +77,7 @@ export function R49Recta() {
           ),
         },
         {
-          eyebrow: "Explicar · paramétricas",
+          eyebrow: "Explicar; paramétricas",
           title: "Ecuaciones paramétricas",
           say: "Separando las coordenadas de la ecuación vectorial salen las tres paramétricas.",
           doubt: ["¿Qué es t?", "El parámetro: cuántas veces se avanza v desde P."],
@@ -92,7 +92,7 @@ export function R49Recta() {
           ),
         },
         {
-          eyebrow: "Explicar · dos puntos",
+          eyebrow: "Explicar; dos puntos",
           title: "Recta por dos puntos",
           say: "Si pasa por A y B, se toma A como punto y AB como vector director.",
           doubt: ["¿Puedo tomar B como punto?", "Sí: la recta es la misma, solo cambian los valores de t."],
@@ -145,7 +145,7 @@ export function R50Continua() {
       check={(s) => checkContinua(s.a)}
       theory={[
         {
-          eyebrow: "Explicar · continua",
+          eyebrow: "Explicar; continua",
           title: "Despejar t",
           say: "Si ninguna componente del vector director es 0, se despeja t en las tres paramétricas y se igualan.",
           doubt: ["¿Y si una componente es 0?", "Esa coordenada es constante: por ejemplo, y = 2."],
@@ -157,7 +157,7 @@ export function R50Continua() {
           ),
         },
         {
-          eyebrow: "Explicar · implícitas",
+          eyebrow: "Explicar; implícitas",
           title: "Dos planos que se cortan",
           say: "Cada igualdad de la continua es la ecuación de un plano: la recta es la intersección de dos planos.",
           doubt: ["¿Qué igualdades tomo?", "Dos cualesquiera de las tres: la tercera se deduce."],
@@ -171,7 +171,7 @@ export function R50Continua() {
           ),
         },
         {
-          eyebrow: "Explicar · comprobar",
+          eyebrow: "Explicar; comprobar",
           title: "¿Está un punto en la recta?",
           say: "Un punto está en la recta si, al sustituirlo en la continua, las tres razones valen lo mismo.",
           doubt: ["¿Y en las implícitas?", "Tiene que cumplir las dos ecuaciones."],
@@ -225,7 +225,7 @@ export function R51Plano() {
       check={(st) => checkPlanoParam(st.s, st.t)}
       theory={[
         {
-          eyebrow: "Explicar · plano",
+          eyebrow: "Explicar; plano",
           title: "Un punto y dos vectores",
           say: "Un plano queda determinado por un punto P y dos vectores u, v no paralelos contenidos en él.",
           doubt: ["¿Por qué no paralelos?", "Dos vectores paralelos solo marcan una dirección: darían una recta."],
@@ -240,7 +240,7 @@ export function R51Plano() {
           ),
         },
         {
-          eyebrow: "Explicar · paramétricas",
+          eyebrow: "Explicar; paramétricas",
           title: "Paramétricas del plano",
           say: "Cada coordenada es la del punto más s por la de u más t por la de v.",
           doubt: ["¿Y un punto concreto?", "Se eligen valores de s y t."],
@@ -253,7 +253,7 @@ export function R51Plano() {
           ),
         },
         {
-          eyebrow: "Explicar · general",
+          eyebrow: "Explicar; general",
           title: "De paramétricas a general",
           say: "La normal es u × v; con ella y el punto P se escribe la ecuación general.",
           doubt: ["¿u × v = ?", "(1, 1, 0) × (0, 1, 1) = (1, −1, 1)."],
@@ -308,7 +308,7 @@ export function R52General() {
       check={(s) => checkTerminoD(s.d)}
       theory={[
         {
-          eyebrow: "Explicar · general",
+          eyebrow: "Explicar; general",
           title: "Ax + By + Cz + D = 0",
           say: "La ecuación general de un plano es lineal en x, y, z. Sus coeficientes (A, B, C) forman un vector normal: perpendicular al plano.",
           doubt: ["¿Por qué es normal?", "Para dos puntos del plano, n · (X − P) = 0: n es perpendicular a todo vector del plano."],
@@ -321,7 +321,7 @@ export function R52General() {
           ),
         },
         {
-          eyebrow: "Explicar · punto y normal",
+          eyebrow: "Explicar; punto y normal",
           title: "Plano por un punto con su normal",
           say: "Si pasa por P con normal n, la ecuación es A(x − p₁) + B(y − p₂) + C(z − p₃) = 0.",
           doubt: ["¿Y el D?", "Sale al desarrollar, o sustituyendo P en Ax + By + Cz + D = 0."],
@@ -334,7 +334,7 @@ export function R52General() {
           ),
         },
         {
-          eyebrow: "Explicar · pertenecer",
+          eyebrow: "Explicar; pertenecer",
           title: "¿Pertenece un punto al plano?",
           say: "Se sustituye el punto en la ecuación: si da 0, está en el plano.",
           doubt: ["¿Y si no da 0?", "El signo indica a qué lado del plano está."],
@@ -391,7 +391,7 @@ export function R53TresPuntos() {
       check={(s) => checkCoplanario(s.m)}
       theory={[
         {
-          eyebrow: "Explicar · tres puntos",
+          eyebrow: "Explicar; tres puntos",
           title: "Del punto a la ecuación",
           say: "Tres puntos no alineados determinan un plano: se toma uno como punto y AB, AC como vectores.",
           doubt: ["¿Y si están alineados?", "Hay infinitos planos que los contienen: no determinan uno."],
@@ -407,7 +407,7 @@ export function R53TresPuntos() {
           ),
         },
         {
-          eyebrow: "Explicar · determinante",
+          eyebrow: "Explicar; determinante",
           title: "Con un determinante",
           say: "X(x, y, z) está en el plano si AX, AB y AC son coplanarios: su producto mixto es 0.",
           doubt: ["¿Por qué?", "Si los tres vectores están en el plano, el paralelepípedo es plano: volumen 0."],
@@ -419,7 +419,7 @@ export function R53TresPuntos() {
           ),
         },
         {
-          eyebrow: "Explicar · coplanarios",
+          eyebrow: "Explicar; coplanarios",
           title: "Cuatro puntos coplanarios",
           say: "Cuatro puntos son coplanarios si el cuarto cumple la ecuación del plano de los otros tres.",
           doubt: ["¿Otra forma?", "Producto mixto de AB, AC y AD igual a 0."],
@@ -474,7 +474,7 @@ export function R54DosPlanos() {
       check={(s) => checkParalelos(s.k, s.d)}
       theory={[
         {
-          eyebrow: "Explicar · rangos",
+          eyebrow: "Explicar; rangos",
           title: "Un sistema de dos ecuaciones",
           say: "Dos planos son un sistema de dos ecuaciones con tres incógnitas. Los rangos de M y M* dicen su posición.",
           doubt: ["¿Pueden cortarse en un punto?", "No: dos planos se cortan en una recta, o no se cortan, o coinciden."],
@@ -489,7 +489,7 @@ export function R54DosPlanos() {
           ),
         },
         {
-          eyebrow: "Explicar · normales",
+          eyebrow: "Explicar; normales",
           title: "Mirar las normales",
           say: "Si las normales son proporcionales, los planos son paralelos o coincidentes; si no, se cortan.",
           doubt: ["¿Cómo distingo paralelos de coincidentes?", "Si también los términos independientes guardan la proporción, coinciden."],
@@ -501,7 +501,7 @@ export function R54DosPlanos() {
           ),
         },
         {
-          eyebrow: "Explicar · recta de corte",
+          eyebrow: "Explicar; recta de corte",
           title: "La recta de corte",
           say: "Si son secantes, la recta común tiene como dirección n₁ × n₂: es perpendicular a las dos normales.",
           doubt: ["¿Y un punto de esa recta?", "Se da un valor a una incógnita y se resuelve el sistema 2 × 2 que queda."],

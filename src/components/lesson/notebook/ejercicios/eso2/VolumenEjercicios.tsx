@@ -30,6 +30,31 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "El volumen es 120 cm³",
   },
   {
+    title: "Botellas de tres cuartos",
+    level: "basico",
+    lesson: 1,
+    statement: String.raw`¿Cuántas botellas de $\frac{3}{4}$ de litro se pueden llenar con $0{,}45$ dam³ de agua?`,
+    steps: [
+      { tex: String.raw`0{,}45 \text{ dam}^3 = 450 \text{ m}^3`, say: "Pasamos a metros cúbicos: entre unidades de volumen se multiplica por 1 000." },
+      { tex: String.raw`450 \text{ m}^3 = 450\,000 \text{ dm}^3 = 450\,000 \text{ L}`, say: "Un decímetro cúbico es un litro." },
+      { tex: String.raw`450\,000 : 0{,}75 = 600\,000`, say: "Dividimos los litros entre lo que cabe en cada botella." },
+    ],
+    answer: "600 000 botellas",
+  },
+  {
+    title: "Prisma de base triangular",
+    level: "basico",
+    lesson: 2,
+    statement: "La base de un prisma recto es un triángulo rectángulo de catetos 12 cm y 15 cm. La altura del prisma es 2 dm. Halla su volumen.",
+    steps: [
+      { tex: String.raw`A_B = \frac{12 \cdot 15}{2} = 90 \text{ cm}^2`, say: "Calculamos el área de la base: en un triángulo rectángulo, los catetos son base y altura." },
+      { tex: String.raw`2 \text{ dm} = 20 \text{ cm}`, say: "Pasamos la altura a centímetros, como los catetos." },
+      { tex: String.raw`V = 90 \cdot 20 = 1\,800 \text{ cm}^3`, say: "Volumen del prisma: área de la base por altura." },
+    ],
+    answer: "El volumen es 1 800 cm³",
+    answerTex: String.raw`V = 1\,800 \text{ cm}^3`,
+  },
+  {
     title: "Volumen de un cilindro",
     level: "medio",
     lesson: 2,
@@ -53,6 +78,19 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`V = \frac{36 \cdot 10}{3} = 120\ \text{cm}^3`, say: "Sustituimos." },
     ],
     answer: "El volumen es 120 cm³",
+  },
+  {
+    title: "Un cono con dos unidades",
+    level: "medio",
+    lesson: 3,
+    statement: "Halla el volumen de un cono de 6 dm de radio de la base y 15 cm de altura.",
+    steps: [
+      { tex: String.raw`6 \text{ dm} = 60 \text{ cm}`, say: "Ojo: el radio está en decímetros y la altura en centímetros. Pasamos todo a centímetros." },
+      { tex: String.raw`A_B = \pi \cdot 60^2 = 3\,600\pi \text{ cm}^2`, say: "Calculamos el área del círculo de la base." },
+      { tex: String.raw`V = \frac{3\,600\pi \cdot 15}{3} = 18\,000\pi \approx 56\,548{,}67 \text{ cm}^3`, say: "El cono es un tercio del cilindro con la misma base y altura." },
+    ],
+    answer: "Unos 56 548,67 cm³ (unos 56,5 litros)",
+    answerTex: String.raw`V = 18\,000\pi \approx 56\,548{,}67 \text{ cm}^3`,
   },
   {
     title: "Volumen de una esfera",
@@ -81,6 +119,33 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`48\ \text{m}^3 = 48\,000\ \text{dm}^3 = 48\,000\ \text{L}`, say: "Pasamos a decímetros cúbicos, que son litros." },
     ],
     answer: "Tiene 48 000 L de agua",
+  },
+  {
+    title: "Cilindro, esfera y cono",
+    level: "reto",
+    lesson: 4,
+    statement: "Un cilindro de 10 cm de radio y 20 cm de altura contiene justo una esfera. Comprueba que el volumen del cilindro es la suma del de la esfera y el de un cono con la misma base y altura que el cilindro.",
+    steps: [
+      { tex: String.raw`V_{\text{cil}} = \pi \cdot 10^2 \cdot 20 = 2\,000\pi`, say: "Calculamos el volumen del cilindro." },
+      { tex: String.raw`V_{\text{esf}} = \frac{4}{3}\pi \cdot 10^3 = \frac{4\,000\pi}{3}`, say: "La esfera tiene el mismo radio, 10 cm." },
+      { tex: String.raw`V_{\text{cono}} = \frac{\pi \cdot 10^2 \cdot 20}{3} = \frac{2\,000\pi}{3}`, say: "El cono es un tercio del cilindro." },
+      { tex: String.raw`\frac{4\,000\pi}{3} + \frac{2\,000\pi}{3} = \frac{6\,000\pi}{3} = 2\,000\pi`, say: "Sumamos esfera y cono: coincide con el cilindro." },
+    ],
+    answer: "Esfera + cono = 2 000π cm³ = cilindro",
+    answerTex: String.raw`\frac{4\,000\pi}{3} + \frac{2\,000\pi}{3} = 2\,000\pi`,
+  },
+  {
+    title: "Canicas en el vaso",
+    level: "reto",
+    lesson: 5,
+    statement: "Un vaso mide por dentro 9 cm de diámetro y 10 cm de altura, y está medio lleno de agua. Echamos 50 canicas de 2 cm de diámetro. ¿Se derrama el agua?",
+    steps: [
+      { tex: String.raw`V_{\text{vaso}} = \pi \cdot 4{,}5^2 \cdot 10 = 202{,}5\pi \approx 636{,}17 \text{ cm}^3`, say: "Calculamos el volumen del vaso, un cilindro de radio 4,5 cm." },
+      { tex: String.raw`636{,}17 : 2 \approx 318{,}09 \text{ cm}^3`, say: "Está medio lleno: queda libre la mitad." },
+      { tex: String.raw`50 \cdot \frac{4}{3}\pi \cdot 1^3 = \frac{200\pi}{3} \approx 209{,}44 \text{ cm}^3`, say: "Calculamos el volumen de las 50 canicas, esferas de radio 1 cm." },
+      { tex: String.raw`209{,}44 < 318{,}09`, say: "Comparamos: las canicas ocupan menos que el hueco libre." },
+    ],
+    answer: "No se derrama: las canicas ocupan unos 209 cm³ y hay unos 318 cm³ libres",
   },
 ];
 
@@ -243,7 +308,19 @@ function Piscina({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [MetroCubico, Pisos, Bote, TresPiramides, null, Piscina];
+const FIGURES: (ExerciseFigure | null)[] = [
+  MetroCubico,
+  Pisos,
+  null,
+  null,
+  Bote,
+  TresPiramides,
+  null,
+  null,
+  Piscina,
+  null,
+  null,
+];
 
 export default function VolumenEjercicios() {
   return <ExerciseNotebook id="e2e-volumen" title="Medida del volumen" level="2.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -76,7 +76,7 @@ export default function R12Moivre() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar">Producto en forma polar</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar">Producto en forma polar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -106,7 +106,7 @@ export default function R12Moivre() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dividir">Cociente e inverso</PageHeading>
+              <PageHeading eyebrow="Explicar; dividir">Cociente e inverso</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">2 : (1 + √3 i)</p>
@@ -136,7 +136,7 @@ export default function R12Moivre() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · potencias">Potencias: fórmula de Moivre</PageHeading>
+              <PageHeading eyebrow="Explicar; potencias">Potencias: fórmula de Moivre</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -163,16 +163,14 @@ export default function R12Moivre() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">z² con z = 2₆₀°</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">z² con z = 2₆₀°</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra el punto (o usa ↑↓ para el módulo y ←→ para girar) hasta <strong>z²</strong>, con z = 2₆₀°.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

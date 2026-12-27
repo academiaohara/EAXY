@@ -6,6 +6,7 @@ import { ExerciseNotebook, Show, type ExerciseFigure, type ExerciseSpec } from "
 import { Curve, Dot, Ejes } from "../ejes";
 import { HandSvgGlyph } from "../hand-math";
 
+import { hsub } from "../../svg-sub";
 /** 2.º Bachillerato · 07 Límites y continuidad: ejercicios resueltos en pizarra. */
 const EXERCISES: ExerciseSpec[] = [
   {
@@ -32,6 +33,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\lim_{x \to +\infty} \frac{3x^3 - x}{2x^3 + 5} = \frac{3}{2}`,
   },
   {
+    title: "Infinito menos infinito con raíz",
+    level: "basico",
+    lesson: 8,
+    statement: String.raw`Calcula $$\lim_{x \to +\infty} \left(\sqrt{x^2 + 4x} - x\right)$$`,
+    steps: [
+      { tex: String.raw`\infty - \infty`, say: "Sustituyendo sale una indeterminación." },
+      { tex: String.raw`\frac{(x^2 + 4x) - x^2}{\sqrt{x^2 + 4x} + x} = \frac{4x}{\sqrt{x^2 + 4x} + x}`, say: "Multiplicamos y dividimos por el conjugado." },
+      { tex: String.raw`\lim_{x \to +\infty} \frac{4x}{\sqrt{x^2 + 4x} + x} = \frac{4}{1 + 1} = 2`, say: "Dividimos todo entre x: queda infinito entre infinito de igual grado." },
+    ],
+    answer: "2",
+    answerTex: String.raw`2`,
+  },
+  {
     title: "Indeterminación 1 elevado a infinito",
     level: "medio",
     statement: String.raw`Calcula: $$\lim_{x \to +\infty} \left(1 + \frac{2}{x}\right)^{x}$$`,
@@ -52,6 +66,19 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`\lim_{x \to 0^{\pm}} \frac{1}{x} = \pm\infty`, say: "Estudiamos g: tiene límites infinitos, discontinuidad inevitable de salto infinito." },
     ],
     answer: "f: evitable; g: de salto infinito",
+  },
+  {
+    title: "Uno elevado a infinito en cero",
+    level: "medio",
+    lesson: 7,
+    statement: String.raw`Calcula $$\lim_{x \to 0} (1 + 2x)^{1/x}$$`,
+    steps: [
+      { tex: String.raw`1^{\infty}`, say: "La base tiende a 1 y el exponente a infinito." },
+      { tex: String.raw`\lim_{x \to 0} (1 + 2x)^{1/x} = e^{\,\frac{1}{x} \cdot 2x}`, say: "Usamos e elevado al límite de exponente por lo que se suma a 1." },
+      { tex: String.raw`e^{2}`, say: "Simplificamos la x." },
+    ],
+    answer: "e²",
+    answerTex: String.raw`e^2`,
   },
   {
     title: "Continuidad con un parámetro",
@@ -77,6 +104,18 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "Hay solución en (0, π/2) por Bolzano",
     answerTex: String.raw`\text{Hay solución en }\left(0,\ \tfrac{\pi}{2}\right)\text{ por Bolzano}`,
   },
+  {
+    title: "Continuidad en dos puntos",
+    level: "reto",
+    lesson: 9,
+    statement: String.raw`Halla $a$ y $b$ para que sea continua en todo $\mathbb{R}$: $$f(x) = \begin{cases} x + a & x < 1 \\ b x^2 & 1 \le x \le 2 \\ 3x - 2 & x > 2 \end{cases}$$`,
+    steps: [
+      { tex: String.raw`x = 2: \quad 4b = 6 - 2 \;\Rightarrow\; b = 1`, say: "Igualamos los límites laterales en 2." },
+      { tex: String.raw`x = 1: \quad 1 + a = b \;\Rightarrow\; a = 0`, say: "Hacemos lo mismo en 1, ya con b = 1." },
+    ],
+    answer: "a = 0 y b = 1",
+    answerTex: String.raw`a = 0 \qquad b = 1`,
+  },
 ];
 
 function NumeroE2({ beat }: { beat: number }) {
@@ -87,7 +126,7 @@ function NumeroE2({ beat }: { beat: number }) {
         <>
           <line x1={a.X(0)} x2={a.X(42)} y1={a.Y(Math.E ** 2)} y2={a.Y(Math.E ** 2)} stroke={C.derivative} strokeDasharray="6 4" />
           <text x={a.X(42) - 4} y={a.Y(Math.E ** 2) - 6} textAnchor="end" fontSize={14} fill={C.derivative}>
-            e²
+            {hsub("e²")}
           </text>
           {Array.from({ length: n }, (_, i) => {
             const x = i + 1;
@@ -160,7 +199,17 @@ function Bolzano({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, null, NumeroE2, Evitable, Parametro, Bolzano];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  null,
+  null,
+  NumeroE2,
+  Evitable,
+  null,
+  Parametro,
+  Bolzano,
+  null,
+];
 
 export default function LimitesEjercicios() {
   return (

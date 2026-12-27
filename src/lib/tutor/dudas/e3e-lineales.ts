@@ -164,7 +164,7 @@ export const DUDAS_E3E_LINEALES: ExerciseDoubts[] = [
   {
     id: "e3e-lineales-dos-puntos",
     setId: "e3e-lineales",
-    index: 2,
+    index: 3,
     course: "3.º de ESO",
     sections: [
       {
@@ -259,7 +259,7 @@ export const DUDAS_E3E_LINEALES: ExerciseDoubts[] = [
   {
     id: "e3e-lineales-explicita",
     setId: "e3e-lineales",
-    index: 3,
+    index: 4,
     course: "3.º de ESO",
     sections: [
       {
@@ -338,7 +338,7 @@ export const DUDAS_E3E_LINEALES: ExerciseDoubts[] = [
   {
     id: "e3e-lineales-paralela",
     setId: "e3e-lineales",
-    index: 4,
+    index: 7,
     course: "3.º de ESO",
     sections: [
       {
@@ -417,7 +417,7 @@ export const DUDAS_E3E_LINEALES: ExerciseDoubts[] = [
   {
     id: "e3e-lineales-tarifas",
     setId: "e3e-lineales",
-    index: 5,
+    index: 8,
     course: "3.º de ESO",
     sections: [
       {
@@ -495,6 +495,284 @@ export const DUDAS_E3E_LINEALES: ExerciseDoubts[] = [
               { say: "Calculamos las dos.", tex: String.raw`10 + 0{,}05 \cdot 200 = 20 \qquad 0{,}10 \cdot 200 = 20` },
             ],
             result: { say: "Cuestan lo mismo: 20 €." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-lineales-divisas",
+    setId: "e3e-lineales",
+    index: 2,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lin3-div-pendiente",
+            question: "¿Por qué la pendiente es lo de un euro?",
+            steps: [
+              { say: "Vemos que la pendiente es lo que sube y cuando x aumenta 1: aquí, los dólares que ganamos por cada euro más." },
+            ],
+            result: { say: "m = 1,08 dólares por euro." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lin3-div-origen",
+            question: "¿Por qué no hay número suelto?",
+            steps: [
+              { say: "Comprobamos que sin euros no nos dan nada: la recta pasa por (0, 0)." },
+            ],
+            result: { say: "Ordenada en el origen 0: y = mx." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lin3-div-sustituir",
+            question: "¿Dónde pongo el 350?",
+            steps: [
+              { say: "Ponemos los euros en la x, porque los euros son lo que entregamos." },
+            ],
+            result: { say: "Nos dan 378 $." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "lin3-div-inversa",
+            question: "¿Por qué ahora se divide?",
+            steps: [
+              { say: "Conocemos el resultado y buscamos la x: deshacemos la multiplicación dividiendo." },
+            ],
+            result: { say: "270 : 1,08 = 250 €." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-lineales-tren",
+    setId: "e3e-lineales",
+    index: 5,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lin3-tre-orden",
+            question: "¿Importa el orden al restar?",
+            steps: [
+              { say: "Restamos en el mismo orden arriba y abajo: el segundo punto menos el primero." },
+            ],
+            result: { say: "Si cambiamos los dos, la pendiente sale igual." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lin3-tre-punto",
+            question: "¿Puedo usar el otro punto?",
+            steps: [
+              { say: "Probamos con (400, 45): y − 45 = 0,1(x − 400)." },
+              { say: "Despejamos y nos sale y = 0,1x + 5 igual." },
+            ],
+            result: { say: "Cualquier punto de la recta sirve." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lin3-tre-5",
+            question: "¿Qué significa el 5?",
+            steps: [
+              { say: "Sustituimos x = 0: pagaríamos 5 € sin viajar nada." },
+            ],
+            result: { say: "Es una parte fija del billete." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-lineales-depositos",
+    setId: "e3e-lineales",
+    index: 6,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lin3-dep-signo",
+            question: "¿Por qué −15x?",
+            steps: [
+              { say: "Restamos 15 litros cada minuto: en x minutos perdemos 15x." },
+            ],
+            result: { say: "Pendiente negativa: la recta baja." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lin3-dep-igualar",
+            question: "¿Por qué igualamos?",
+            steps: [
+              { say: "Buscamos el minuto en que las dos y coinciden: es donde se cortan las rectas." },
+            ],
+            result: { say: "Igualar es buscar el punto de corte." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lin3-dep-60",
+            question: "¿De dónde sale 60?",
+            steps: [
+              { say: "Sustituimos x = 6 en cualquiera: 10 · 6 = 60, o 150 − 90 = 60." },
+            ],
+            result: { say: "Los dos tienen 60 litros." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-lineales-sueldos",
+    setId: "e3e-lineales",
+    index: 9,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lin3-sue-constante",
+            question: "¿Por qué A no tiene x?",
+            steps: [
+              { say: "Vemos que A cobra lo mismo venda lo que venda: el sueldo no depende de x." },
+            ],
+            result: { say: "Es una función constante: una recta horizontal." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lin3-sue-015",
+            question: "¿Por qué 0,15x?",
+            steps: [
+              { say: "Calculamos el 15 % de las ventas multiplicando por 0,15." },
+            ],
+            result: { say: "Es la parte variable de B." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lin3-sue-dividir",
+            question: "¿Cómo se divide entre 0,15?",
+            steps: [
+              { say: "Multiplicamos arriba y abajo por 100: 30 000 : 15 = 2 000." },
+            ],
+            result: { say: "Ventas de 2 000 €." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "lin3-sue-conviene",
+            question: "¿Cómo sé cuál conviene?",
+            steps: [
+              { say: "Miramos la gráfica: a la derecha del corte, la recta de B está por encima." },
+              { say: "Probamos con 3 000 €: B da 900 + 450 = 1 350, más que 1 200." },
+            ],
+            result: { say: "Si vende más de 2 000 €, B." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-lineales-luz",
+    setId: "e3e-lineales",
+    index: 10,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lin3-luz-proporcional",
+            question: "¿Por qué es proporcional?",
+            steps: [
+              { say: "Comprobamos que si gastamos el doble, pagamos el doble: cada kWh cuesta lo mismo." },
+            ],
+            result: { say: "y = 0,15x pasa por el origen." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lin3-luz-traslacion",
+            question: "¿Qué le pasa a la recta al sumar 10?",
+            steps: [
+              { say: "Sumamos 10 a todas las y: la recta se desplaza 10 hacia arriba sin girar." },
+            ],
+            result: { say: "Misma pendiente, ordenada 10." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lin3-luz-iva",
+            question: "¿Por qué el IVA multiplica también los 10 €?",
+            steps: [
+              { say: "Aplicamos el impuesto a todo el recibo, contador incluido." },
+              { say: "Multiplicamos 1,21 · 0,15 = 0,1815 y 1,21 · 10 = 12,1." },
+            ],
+            result: { say: "Ahora la recta es más empinada y empieza más arriba." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "lin3-luz-otro-camino",
+            question: "¿Puedo calcularlo sin la fórmula final?",
+            steps: [
+              { say: "Calculamos la energía: 0,15 · 300 = 45 €, más 10 € son 55 €." },
+              { say: "Le sumamos el IVA: 55 · 1,21 = 66,55 €." },
+            ],
+            result: { say: "Sale lo mismo." },
           },
         ],
       },

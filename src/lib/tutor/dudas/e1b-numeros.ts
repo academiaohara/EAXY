@@ -255,7 +255,7 @@ export const DUDAS_E1B_NUMEROS: ExerciseDoubts[] = [
   {
     id: "e1b-numeros-cociente-complejos",
     setId: "e1b-numeros",
-    index: 2,
+    index: 3,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -373,7 +373,7 @@ export const DUDAS_E1B_NUMEROS: ExerciseDoubts[] = [
   {
     id: "e1b-numeros-forma-polar",
     setId: "e1b-numeros",
-    index: 3,
+    index: 4,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -485,7 +485,7 @@ export const DUDAS_E1B_NUMEROS: ExerciseDoubts[] = [
   {
     id: "e1b-numeros-raices-cubicas",
     setId: "e1b-numeros",
-    index: 4,
+    index: 8,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -606,7 +606,7 @@ export const DUDAS_E1B_NUMEROS: ExerciseDoubts[] = [
   {
     id: "e1b-numeros-logaritmos",
     setId: "e1b-numeros",
-    index: 5,
+    index: 9,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -716,6 +716,254 @@ export const DUDAS_E1B_NUMEROS: ExerciseDoubts[] = [
               },
             ],
             result: { say: "Sí: con el cambio de base comprobamos cada logaritmo." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-numeros-distancia",
+    setId: "e1b-numeros",
+    index: 2,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "nb1-distancia-1a",
+            question: "¿Por qué el valor absoluto?",
+            steps: [
+              { say: "Medimos la distancia sin signo: da igual a qué lado esté el número." },
+            ],
+            result: { say: "|x + 3| = 6." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "nb1-distancia-2a",
+            question: "¿Por qué dos casos?",
+            steps: [
+              { say: "Pensamos qué números tienen valor absoluto 6: el 6 y el −6." },
+            ],
+            result: { say: "Dos ecuaciones de primer grado." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "nb1-distancia-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Contamos en la recta: de −3 a 3 hay 6 pasos, y de −3 a −9, también." },
+            ],
+            result: { say: "Uno a cada lado." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-numeros-inverso",
+    setId: "e1b-numeros",
+    index: 5,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "nb1-inverso-1a",
+            question: "¿Por qué el conjugado?",
+            steps: [
+              { say: "Buscamos quitar la i del denominador, y un complejo por su conjugado da un número real." },
+            ],
+            result: { say: "Igual que racionalizar." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "nb1-inverso-2a",
+            question: "¿Por qué + 9?",
+            steps: [
+              { say: "Calculamos −(3i)² = −9i² = +9, porque i² = −1." },
+            ],
+            result: { say: "13." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "nb1-inverso-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Multiplicamos (2 + 3i)(2 − 3i) y dividimos entre 13: nos da 1." },
+            ],
+            result: { say: "Es el inverso." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-numeros-parte-real",
+    setId: "e1b-numeros",
+    index: 6,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "nb1-parte-real-1a",
+            question: "¿Cómo multiplico?",
+            steps: [
+              { say: "Multiplicamos cada término del primero por cada uno del segundo." },
+            ],
+            result: { say: "Cuatro productos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "nb1-parte-real-2a",
+            question: "¿Por qué −i² es +1?",
+            steps: [
+              { say: "Sustituimos i² por −1: menos por menos da más." },
+            ],
+            result: { say: "Parte real 2a + 1." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "nb1-parte-real-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sustituimos a = 1/3: la parte real es 5/3 y la imaginaria, 2 − 1/3 = 5/3." },
+            ],
+            result: { say: "Coinciden." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-numeros-richter",
+    setId: "e1b-numeros",
+    index: 7,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "nb1-richter-1a",
+            question: "¿Por qué 9 y 6?",
+            steps: [
+              { say: "Multiplicamos 1,5 por cada magnitud: 1,5 · 6 y 1,5 · 4." },
+            ],
+            result: { say: "20,4 y 17,4." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "nb1-richter-2a",
+            question: "¿Por qué restamos?",
+            steps: [
+              { say: "Usamos la propiedad log a − log b = log (a/b): así comparamos las energías." },
+            ],
+            result: { say: "Cociente con logaritmo 3." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "nb1-richter-3a",
+            question: "¿Qué significa?",
+            steps: [
+              { say: "Interpretamos: cada punto de magnitud multiplica la energía por unas 31 veces, y dos puntos, por mil." },
+            ],
+            result: { say: "10³ = 1 000." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-numeros-raices-cuartas",
+    setId: "e1b-numeros",
+    index: 10,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "nb1-raices-cuartas-1a",
+            question: "¿Por qué 180°?",
+            steps: [
+              { say: "Situamos −16 en el plano: está sobre el eje real negativo." },
+            ],
+            result: { say: "16 con argumento 180°." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "nb1-raices-cuartas-2a",
+            question: "¿Por qué raíz cuarta?",
+            steps: [
+              { say: "Recordamos que al elevar a 4 el módulo se eleva a 4: deshacemos con la raíz cuarta." },
+            ],
+            result: { say: "Módulo 2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "nb1-raices-cuartas-3a",
+            question: "¿Por qué sumamos 360° k?",
+            steps: [
+              { say: "Damos vueltas completas antes de dividir entre 4, para sacar las cuatro raíces." },
+            ],
+            result: { say: "k = 0, 1, 2, 3." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "nb1-raices-cuartas-4a",
+            question: "¿Por qué raíz de 2?",
+            steps: [
+              { say: "Calculamos 2 · cos 45°: dos por raíz de 2 entre 2." },
+            ],
+            result: { say: "Un cuadrado de vértices en las diagonales." },
           },
         ],
       },

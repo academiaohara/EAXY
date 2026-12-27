@@ -33,7 +33,7 @@ import { CARTABON_PTS, COMPAS_PATA, ESCUADRA_PTS, compasApertura, compasRadio, p
 const ANGLES = [-25, -10, 0, 12, 35];
 const DISTS = [40, 70, 100];
 
-describe("mesa de dibujo · paralela con escuadra y cartabón", () => {
+describe("mesa de dibujo; paralela con escuadra y cartabón", () => {
   it("el filo de la escuadra es siempre paralelo a r, deslice lo que deslice", () => {
     for (const th of ANGLES) {
       const setup = paralelaSetup([95, 55], th, 70);
@@ -92,7 +92,7 @@ describe("mesa de dibujo · paralela con escuadra y cartabón", () => {
   });
 });
 
-describe("mesa de dibujo · utilidades", () => {
+describe("mesa de dibujo; utilidades", () => {
   it("el compás: radio y abertura son inversos", () => {
     for (const r of [10, 30, 80, 150]) {
       expect(compasRadio(compasApertura(r))).toBeCloseTo(r, 6);
@@ -112,7 +112,7 @@ describe("mesa de dibujo · utilidades", () => {
   });
 });
 
-describe("mesa de dibujo · apoyar un triángulo sobre una arista", () => {
+describe("mesa de dibujo; apoyar un triángulo sobre una arista", () => {
   const casos: [string, [Pt, Pt, Pt], 0 | 1 | 2, 0 | 1 | 2][] = [
     ["escuadra por la hipotenusa", ESCUADRA_PTS, 1, 2],
     ["escuadra por un cateto", ESCUADRA_PTS, 0, 1],
@@ -137,7 +137,7 @@ describe("mesa de dibujo · apoyar un triángulo sobre una arista", () => {
   });
 });
 
-describe("mesa de dibujo · perpendicular con escuadra y cartabón", () => {
+describe("mesa de dibujo; perpendicular con escuadra y cartabón", () => {
   it("el cateto vertical pasa por P justo cuando la escuadra ha recorrido px − x0", () => {
     for (const dP of [50, 80, 120]) {
       const setup = perpSetup(dP);
@@ -163,7 +163,7 @@ describe("mesa de dibujo · perpendicular con escuadra y cartabón", () => {
   });
 });
 
-describe("mesa de dibujo · ángulos y circunferencias", () => {
+describe("mesa de dibujo; ángulos y circunferencias", () => {
   it("angDe y enCirculo son inversas (0° a la derecha, antihorario en pantalla)", () => {
     const c: Pt = [100, 200];
     for (const a of [0, 30, 90, 130, 180, -45]) {
@@ -244,7 +244,7 @@ describe("mesa de dibujo · giro", () => {
   });
 });
 
-describe("mesa de dibujo · simetría axial", () => {
+describe("mesa de dibujo; simetría axial", () => {
   it("reflejarPunto: el eje es la mediatriz del segmento entre un punto y su simétrico", () => {
     const e1: Pt = [260, 40];
     const e2: Pt = [320, 350];

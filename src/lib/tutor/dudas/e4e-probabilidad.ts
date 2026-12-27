@@ -145,7 +145,7 @@ export const DUDAS_E4E_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e4e-probabilidad-union",
     setId: "e4e-probabilidad",
-    index: 2,
+    index: 3,
     course: "4.º de ESO",
     sections: [
       {
@@ -220,7 +220,7 @@ export const DUDAS_E4E_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e4e-probabilidad-independientes",
     setId: "e4e-probabilidad",
-    index: 3,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -281,7 +281,7 @@ export const DUDAS_E4E_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e4e-probabilidad-sin-devolver",
     setId: "e4e-probabilidad",
-    index: 4,
+    index: 7,
     course: "4.º de ESO",
     sections: [
       {
@@ -356,7 +356,7 @@ export const DUDAS_E4E_PROBABILIDAD: ExerciseDoubts[] = [
   {
     id: "e4e-probabilidad-al-menos",
     setId: "e4e-probabilidad",
-    index: 5,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -414,6 +414,242 @@ export const DUDAS_E4E_PROBABILIDAD: ExerciseDoubts[] = [
             question: "¿Y con 10 monedas?",
             steps: [{ say: "Usamos el mismo truco: restamos de 1 la de diez cruces.", tex: String.raw`1 - \left(\frac{1}{2}\right)^{10} = 1 - \frac{1}{1\,024} = \frac{1\,023}{1\,024}` }],
             result: { say: "Casi seguro: el contrario ahorra contar muchísimos casos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-probabilidad-dos-dados",
+    setId: "e4e-probabilidad",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro4-dos-dados-1a",
+            question: "¿Por qué 36?",
+            steps: [
+              { say: "Dibujamos una tabla de 6 filas y 6 columnas: cada casilla es un resultado." },
+            ],
+            result: { say: "36 casos igual de probables." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro4-dos-dados-2a",
+            question: "¿Cuántos dobles hay?",
+            steps: [
+              { say: "Contamos la diagonal de la tabla: 6 casillas." },
+            ],
+            result: { say: "6/36 = 1/6." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro4-dos-dados-3a",
+            question: "¿Por qué 11 y no 12?",
+            steps: [
+              { say: "Contamos la fila del 6 y la columna del 6: comparten la casilla 6-6." },
+            ],
+            result: { say: "6 + 6 − 1 = 11." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "pro4-dos-dados-4a",
+            question: "¿Por qué el contrario?",
+            steps: [
+              { say: "Pensamos que si los dos números no son iguales, uno es mayor." },
+            ],
+            result: { say: "1 − 1/6 = 5/6." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-probabilidad-moneda",
+    setId: "e4e-probabilidad",
+    index: 5,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro4-moneda-1a",
+            question: "¿Por qué 8 casos?",
+            steps: [
+              { say: "Escribimos las secuencias: CCC, CCX, CXC, XCC, CXX, XCX, XXC, XXX." },
+            ],
+            result: { say: "Ocho, todas igual de probables." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro4-moneda-2a",
+            question: "¿No es un juego justo?",
+            steps: [
+              { say: "Comparamos: Elena gana en 2 casos y Matías en 6." },
+            ],
+            result: { say: "Matías tiene ventaja." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro4-moneda-3a",
+            question: "¿Por qué el contrario?",
+            steps: [
+              { say: "Vemos que siempre gana uno de los dos: sus probabilidades suman 1." },
+            ],
+            result: { say: "3/4." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-probabilidad-clase",
+    setId: "e4e-probabilidad",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro4-clase-1a",
+            question: "¿Por qué 11/29?",
+            steps: [
+              { say: "Quitamos el chico que ya hemos elegido: quedan 11 chicos entre 29 alumnos." },
+            ],
+            result: { say: "Experiencias dependientes." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro4-clase-2a",
+            question: "¿Cómo se simplifica?",
+            steps: [
+              { say: "Multiplicamos 18 · 17 = 306 y 30 · 29 = 870, y dividimos los dos entre 6." },
+            ],
+            result: { say: "51/145." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro4-clase-3a",
+            question: "¿Por qué restamos de 1?",
+            steps: [
+              { say: "Vemos que solo hay tres posibilidades: dos chicos, dos chicas o uno de cada." },
+            ],
+            result: { say: "72/145, casi la mitad." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-probabilidad-numero-121",
+    setId: "e4e-probabilidad",
+    index: 9,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro4-numero-121-1a",
+            question: "¿Por qué siempre 2/4?",
+            steps: [
+              { say: "Devolvemos la bola: la bolsa vuelve a tener dos unos y dos doses." },
+            ],
+            result: { say: "(1/2)³ = 1/8." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro4-numero-121-2a",
+            question: "¿Por qué 2/3 y luego 1/2?",
+            steps: [
+              { say: "Sacamos un 1: quedan tres bolas, dos de ellas con 2." },
+              { say: "Sacamos un 2: quedan dos bolas, una con 1." },
+            ],
+            result: { say: "1/2 · 2/3 · 1/2 = 1/6." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-probabilidad-dado-bolsas",
+    setId: "e4e-probabilidad",
+    index: 10,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro4-dado-bolsas-1a",
+            question: "¿Por qué 4/6 para B?",
+            steps: [
+              { say: "Contamos las caras que llevan a B: 3, 4, 5 y 6." },
+            ],
+            result: { say: "2/3." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro4-dado-bolsas-2a",
+            question: "¿Y la rama de A?",
+            steps: [
+              { say: "Comprobamos que en A no hay rojas: esa rama aporta 0." },
+            ],
+            result: { say: "Solo cuenta B." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro4-dado-bolsas-3a",
+            question: "¿Por qué se multiplica?",
+            steps: [
+              { say: "Seguimos un camino del árbol: primero sale B y después sale roja." },
+            ],
+            result: { say: "Las dos cosas a la vez: producto." },
           },
         ],
       },

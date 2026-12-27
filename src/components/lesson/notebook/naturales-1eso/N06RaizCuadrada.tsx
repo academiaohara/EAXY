@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const TILES = 50;
 
 type State = { side: number; checked: boolean };
@@ -154,7 +155,7 @@ export default function N06RaizCuadrada() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la operación inversa">Deshacer el cuadrado</PageHeading>
+              <PageHeading eyebrow="Explicar; la operación inversa">Deshacer el cuadrado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un suelo cuadrado está hecho con 25 baldosas. ¿Cuántas hay en cada lado?</p>
@@ -191,7 +192,7 @@ export default function N06RaizCuadrada() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · raíces exactas">Cuadrados perfectos</PageHeading>
+              <PageHeading eyebrow="Explicar; raíces exactas">Cuadrados perfectos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">1, 4, 9, 16, 25, 36… se pueden colocar formando un cuadrado completo.</p>
@@ -217,7 +218,7 @@ export default function N06RaizCuadrada() {
                           </text>
                           {beat >= 1 && (
                             <text x={x + (n * u) / 2} y={270} textAnchor="middle" fontSize={13} fill={C.secant}>
-                              {`${n}²`}
+                              {hsub(`${n}²`)}
                             </text>
                           )}
                         </g>
@@ -232,7 +233,7 @@ export default function N06RaizCuadrada() {
           const { root, rest } = integerRoot(30);
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuando no sale exacta">Raíz entera y resto</PageHeading>
+              <PageHeading eyebrow="Explicar; cuando no sale exacta">Raíz entera y resto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Con 30 baldosas no se forma un cuadrado completo.</p>
@@ -282,7 +283,7 @@ export default function N06RaizCuadrada() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El mayor cuadrado</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El mayor cuadrado</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -290,9 +291,7 @@ export default function N06RaizCuadrada() {
                 </p>
                 <p className="nb-caption">A la derecha, las baldosas que sobran.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
                 {solved && <Formula tex="50 = 7^2 + 1" />}

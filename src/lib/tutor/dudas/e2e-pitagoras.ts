@@ -195,7 +195,7 @@ export const DUDAS_E2E_PITAGORAS: ExerciseDoubts[] = [
   {
     id: "e2e-pitagoras-es-rectangulo",
     setId: "e2e-pitagoras",
-    index: 2,
+    index: 4,
     course: "2.º de ESO",
     sections: [
       {
@@ -288,7 +288,7 @@ export const DUDAS_E2E_PITAGORAS: ExerciseDoubts[] = [
   {
     id: "e2e-pitagoras-escalera",
     setId: "e2e-pitagoras",
-    index: 3,
+    index: 5,
     course: "2.º de ESO",
     sections: [
       {
@@ -377,7 +377,7 @@ export const DUDAS_E2E_PITAGORAS: ExerciseDoubts[] = [
   {
     id: "e2e-pitagoras-sombra",
     setId: "e2e-pitagoras",
-    index: 4,
+    index: 9,
     course: "2.º de ESO",
     sections: [
       {
@@ -457,7 +457,7 @@ export const DUDAS_E2E_PITAGORAS: ExerciseDoubts[] = [
   {
     id: "e2e-pitagoras-razon-areas",
     setId: "e2e-pitagoras",
-    index: 5,
+    index: 10,
     course: "2.º de ESO",
     sections: [
       {
@@ -527,6 +527,311 @@ export const DUDAS_E2E_PITAGORAS: ExerciseDoubts[] = [
               { say: "Lo vemos con cuadraditos: al doblar los lados caben 4 cuadrados como el original." },
             ],
             result: { say: "Doble de lado, cuatro veces de área." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-pitagoras-rombo",
+    setId: "e2e-pitagoras",
+    index: 2,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pit2-rom-mitad",
+            question: "¿Por qué la mitad de las diagonales?",
+            steps: [
+              { say: "Dibujamos el rombo con sus diagonales: se cortan en el centro, cada una por su mitad." },
+              { say: "En cada triángulo pequeño tomamos como catetos media diagonal de cada una." },
+            ],
+            result: { say: "Los catetos miden 0,5 dm y 1,2 dm." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pit2-rom-recto",
+            question: "¿Cómo sé que el ángulo es recto?",
+            steps: [
+              { say: "Recordamos que en un rombo las diagonales son perpendiculares." },
+            ],
+            result: { say: "Por eso los cuatro triángulos son rectángulos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pit2-rom-raiz",
+            question: "¿Cómo sé que la raíz de 1,69 es 1,3?",
+            steps: [
+              { say: "Comprobamos al revés: 1,3 · 1,3 = 1,69." },
+              { say: "También vemos que 169 = 13 · 13." },
+            ],
+            result: { say: "La raíz es exacta: 1,3." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-pitagoras-mapa",
+    setId: "e2e-pitagoras",
+    index: 3,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pit2-map-escala",
+            question: "¿Qué significa 1 : 9 000 000?",
+            steps: [
+              { say: "Leemos el primer número como la medida en el mapa y el segundo como la real." },
+              { say: "Usamos la misma unidad en los dos: 1 cm del mapa son 9 000 000 cm reales." },
+            ],
+            result: { say: "La realidad es 9 millones de veces mayor." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pit2-map-multiplicar",
+            question: "¿Por qué multiplicamos?",
+            steps: [
+              { say: "Pasamos del mapa, pequeño, a la realidad, grande: el número tiene que crecer." },
+            ],
+            result: { say: "Del mapa a la realidad se multiplica por la escala." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pit2-map-km",
+            question: "¿Por qué entre 100 000?",
+            steps: [
+              { say: "Contamos: 1 m son 100 cm y 1 km son 1 000 m." },
+              { say: "Multiplicamos: 100 · 1 000 = 100 000 cm en un kilómetro." },
+            ],
+            result: { say: "Quitamos cinco ceros para pasar de centímetros a kilómetros." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-pitagoras-diagonal",
+    setId: "e2e-pitagoras",
+    index: 6,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pit2-dia-hipotenusa",
+            question: "¿Por qué la diagonal es la hipotenusa?",
+            steps: [
+              { say: "Miramos el triángulo: los dos lados del rectángulo forman el ángulo recto." },
+              { say: "Vemos que la diagonal queda enfrente del ángulo recto." },
+            ],
+            result: { say: "El lado opuesto al ángulo recto es la hipotenusa." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pit2-dia-restar",
+            question: "¿Por qué ahora se resta?",
+            steps: [
+              { say: "Buscamos un cateto, no la hipotenusa." },
+              { say: "Pasamos el 4² restando al otro lado." },
+            ],
+            result: { say: "Cateto² = hipotenusa² − otro cateto²." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pit2-dia-raiz",
+            question: "¿Cómo compruebo la raíz?",
+            steps: [
+              { say: "Multiplicamos 4,2 · 4,2 = 17,64." },
+            ],
+            result: { say: "El otro lado mide 4,2 cm." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "pit2-dia-perimetro",
+            question: "¿Por qué dos veces cada lado?",
+            steps: [
+              { say: "Damos la vuelta al rectángulo: tiene dos lados de 4 cm y dos de 4,2 cm." },
+            ],
+            result: { say: "P = 8 + 8,4 = 16,4 cm." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-pitagoras-trapecio",
+    setId: "e2e-pitagoras",
+    index: 7,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pit2-tra-6",
+            question: "¿Por qué la base del triángulo es 19 − 13?",
+            steps: [
+              { say: "Partimos el trapecio en un rectángulo de base 13 y un triángulo." },
+              { say: "Restamos a la base grande lo que ocupa el rectángulo." },
+            ],
+            result: { say: "Al triángulo le quedan 6 dm de base." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pit2-tra-hipo",
+            question: "¿Por qué la altura es un cateto?",
+            steps: [
+              { say: "Vemos que la altura cae perpendicular a la base: forma el ángulo recto con ella." },
+            ],
+            result: { say: "Altura y base son los catetos; el lado oblicuo, la hipotenusa." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pit2-tra-terna",
+            question: "¿Hay un atajo?",
+            steps: [
+              { say: "Reconocemos la terna 6, 8, 10: es la 3, 4, 5 multiplicada por 2." },
+            ],
+            result: { say: "Si dos lados encajan en una terna conocida, el tercero sale solo." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-pitagoras-poste",
+    setId: "e2e-pitagoras",
+    index: 8,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pit2-pos-triangulo",
+            question: "¿Dónde está el ángulo recto?",
+            steps: [
+              { say: "Miramos la esquina entre el suelo y la pared del edificio: la pared es vertical." },
+            ],
+            result: { say: "El ángulo recto está al pie del edificio." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pit2-pos-cuadrado",
+            question: "¿Cómo sale 14,5² = 210,25?",
+            steps: [
+              { say: "Multiplicamos 145 · 145 = 21 025 y ponemos dos decimales." },
+            ],
+            result: { say: "14,5² = 210,25." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pit2-pos-raiz",
+            question: "¿Cómo encuentro la raíz de 110,25?",
+            steps: [
+              { say: "Probamos cerca de 10: 10² = 100 y 11² = 121, así que está entre 10 y 11." },
+              { say: "Probamos 10,5 · 10,5 = 110,25. Es exacta." },
+            ],
+            result: { say: "El poste toca la pared a 10,5 m." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-pitagoras-estatuas",
+    setId: "e2e-pitagoras",
+    index: 11,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pit2-est-por4",
+            question: "¿Por qué multiplicamos por 4?",
+            steps: [
+              { say: "Leemos 1 : 4: cada metro de la réplica son 4 metros de la original." },
+            ],
+            result: { say: "La original mide 4 veces más." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pit2-est-dividir",
+            question: "¿Por qué dividimos 46 entre 1,2?",
+            steps: [
+              { say: "Buscamos cuántas veces es mayor la original que la pequeña." },
+              { say: "Calculamos 46 : 1,2 = 38,33…; redondeamos a 38." },
+            ],
+            result: { say: "La original es unas 38 veces mayor." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pit2-est-escala",
+            question: "¿Por qué la escala empieza por 1?",
+            steps: [
+              { say: "Escribimos siempre la escala como 1 : n, para comparar fácilmente." },
+              { say: "Cuanto mayor es n, más pequeña nos sale la copia." },
+            ],
+            result: { say: "1 : 38 es más pequeña que 1 : 4." },
           },
         ],
       },

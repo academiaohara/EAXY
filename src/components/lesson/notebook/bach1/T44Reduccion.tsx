@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -65,7 +65,7 @@ export default function T44Reduccion() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · simetrías", "Explicar · reducir", "Explicar · completar"][page]}>{["Ángulos relacionados con α", "Reducir al primer cuadrante", "Hallar todas las razones"][page]}</PageHeading>
+              <PageHeading eyebrow={["Explicar; simetrías", "Explicar; reducir", "Explicar; completar"][page]}>{["Ángulos relacionados con α", "Reducir al primer cuadrante", "Hallar todas las razones"][page]}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 && (
@@ -135,16 +135,14 @@ export default function T44Reduccion() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Los relacionados con 40°</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Los relacionados con 40°</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   El radio naranja marca <strong>40°</strong>. Coloca los otros tres puntos en los ángulos cuyas razones son las de 40° salvo el signo.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

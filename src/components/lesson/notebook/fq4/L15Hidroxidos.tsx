@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { IonBench, checkBench, validBench, type Bench, type Ion } from "./formula";
-
+import { FormulaLab, Hydroxides } from "./formulacion";
+import { checkBench, validBench, type Bench, type Ion } from "./formula";
+import { hsub } from "../svg-sub";
 /** Física y Química 4.º ESO · 04 Formulación y nomenclatura · 5. Hidróxidos y oxoácidos. */
 
 export const CATIONS: Ion[] = [
@@ -66,12 +67,12 @@ export default function L15Hidroxidos() {
   ];
 
   return (
-    <Notebook lessonId="fq4-15" title="Hidróxidos y oxoácidos" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-15" title="Hidróxidos y oxoácidos" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · M(OH)ₙ">Hidróxidos</PageHeading>
+              <PageHeading eyebrow="Explicar; M(OH)ₙ">Hidróxidos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -83,14 +84,7 @@ export default function L15Hidroxidos() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Hidróxidos de sodio y de calcio">
-                    <text x={240} y={130} textAnchor="middle" fontSize={30} fill={C.ink}>
-                      NaOH · Ca(OH)₂
-                    </text>
-                    {beat >= 1 && (
-                      <text x={240} y={200} textAnchor="middle" fontSize={17} fill={C.derivative}>
-                        hidróxido de sodio · hidróxido de calcio
-                      </text>
-                    )}
+                    <Hydroxides show={beat >= 1} />
                   </svg>
                 </div>
               </div>
@@ -99,27 +93,52 @@ export default function L15Hidroxidos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · -oso, -ico">Oxoácidos</PageHeading>
+              <PageHeading eyebrow="Explicar; -oso, -ico">Oxoácidos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
-                    <p>Fórmula HₐXᵦO𝒸. En agua liberan H⁺: pH menor que 7.</p>
+                    <p>En agua ceden protones a las moléculas de H₂O y forman iones H₃O⁺.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
                     <p>Nombres tradicionales según el número de oxidación del no metal: hipo…oso, -oso, -ico, per…ico.</p>
-                    <Note tone="blue">H₂SO₄: sulfúrico · HNO₃: nítrico · H₂CO₃: carbónico.</Note>
+                    <Note tone="blue">H₂SO₄: sulfúrico; HNO₃: nítrico; H₂CO₃: carbónico.</Note>
                   </Reveal>
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Oxoácidos del cloro">
-                    <text x={240} y={130} textAnchor="middle" fontSize={30} fill={C.ink}>
-                      HClO · HClO₂ · HClO₃ · HClO₄
+                    <rect x={14} y={10} width={452} height={300} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                    <rect x={28} y={22} width={270} height={22} rx={11} fill={`${C.derivative}1a`} stroke={`${C.derivative}55`} />
+                    <text x={163} y={37} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.derivative}>
+                      OXOÁCIDOS DEL CLORO · cada punto es un O
                     </text>
-                    {beat >= 1 && (
-                      <text x={240} y={200} textAnchor="middle" fontSize={17} fill={C.derivative}>
-                        hipocloroso · cloroso · clórico · perclórico
-                      </text>
-                    )}
+
+                    {[
+                      { ox: "+1", f: "HClO", n: "ácido hipocloroso", tag: "hipo…oso", col: C.muted },
+                      { ox: "+3", f: "HClO₂", n: "ácido cloroso", tag: "…oso", col: C.curve },
+                      { ox: "+5", f: "HClO₃", n: "ácido clórico", tag: "…ico", col: C.secant },
+                      { ox: "+7", f: "HClO₄", n: "ácido perclórico", tag: "per…ico", col: C.derivative },
+                    ].map((row, i) => {
+                      const y = 58 + i * 60;
+                      return (
+                        <g key={row.f}>
+                          <rect x={24} y={y} width={432} height={50} rx={9} fill="#faf6ec" stroke={`${row.col}55`} strokeWidth={1.2} />
+                          <rect x={34} y={y + 11} width={42} height={28} rx={7} fill={`${row.col}22`} stroke={row.col} />
+                          <text x={55} y={y + 30} textAnchor="middle" fontSize={13} fontWeight={700} fill={row.col}>
+                            {row.ox}
+                          </text>
+                          <text x={118} y={y + 32} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.ink}>
+                            {hsub(row.f)}
+                          </text>
+                          {Array.from({ length: i + 1 }, (_, j) => <circle key={j} cx={168+j*12} cy={y+25} r={5} fill="#dc6445" />)}
+                          <text x={294} y={y + 30} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={beat >= 1 ? row.col : C.muted} opacity={beat >= 1 ? 1 : 0.2}>
+                            {row.n}
+                          </text>
+                          <text x={442} y={y + 30} textAnchor="end" fontSize={11} fontWeight={600} fill={C.muted} opacity={beat >= 1 ? 1 : 0.2}>
+                            {row.tag}
+                          </text>
+                        </g>
+                      );
+                    })}
                   </svg>
                 </div>
               </div>
@@ -127,21 +146,19 @@ export default function L15Hidroxidos() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Formula el hidróxido de hierro(III)</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Formula el hidróxido de hierro(III)</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Formula el hidróxido de hierro(III).</p>
-                <p className="nb-caption">Pulsa el rótulo de un ion para cambiarlo y su fila para añadir iones. La barra compara las cargas.</p>
+                <p className="nb-caption">Cada grupo OH se coloca entero. Fíjate en cuándo aparecen los paréntesis. Pulsa arriba para elegir o añadir una pieza. Pulsa una repetida para retirarla.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: formular el hidróxido de hierro(III)">
-                  <IonBench cations={CATIONS} anions={ANIONS} value={state.b} onChange={(b) => setState({ b, checked: false })} done={solved} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" data-notebook-interactive aria-label="Reto: formular el hidróxido de hierro(III)">
+                  <FormulaLab mode="hydroxide" cations={CATIONS} anions={ANIONS} value={state.b} onChange={(b) => setState({ b, checked: false })} done={solved} />
                 </svg>
               </div>
             </div>

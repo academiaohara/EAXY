@@ -62,7 +62,7 @@ export function Pb116Total() {
       check={(s) => checkTotal(s.n)}
       theory={[
         {
-          eyebrow: "Explicar · caminos",
+          eyebrow: "Explicar; caminos",
           title: "Sumar los caminos",
           say: "Si A₁, …, Aₙ forman un sistema completo (no se solapan y cubren todo), la probabilidad de B es la suma de los caminos que llegan a B.",
           doubt: ["¿Sistema completo?", "Sucesos incompatibles dos a dos cuya unión es E: por ejemplo, la urna elegida."],
@@ -76,7 +76,7 @@ export function Pb116Total() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Dos urnas",
           say: "Se elige una urna al azar y se saca una bola: P(negra) = ½ · 2/10 + ½ · 6/10 = 0,4.",
           doubt: ["¿Por qué ½?", "Cada urna se elige con la misma probabilidad."],
@@ -88,7 +88,7 @@ export function Pb116Total() {
           ),
         },
         {
-          eyebrow: "Explicar · tres caminos",
+          eyebrow: "Explicar; tres caminos",
           title: "Tres sastres",
           say: "A hace el 55 % de los arreglos (falla el 5 %), B el 30 % (8 %) y C el 15 % (10 %). Falla en total 0,55 · 0,05 + 0,3 · 0,08 + 0,15 · 0,1.",
           doubt: ["¿Cuánto?", "0,0275 + 0,024 + 0,015 = 0,0665: un 6,65 %."],
@@ -166,7 +166,7 @@ export function Pb117Bayes() {
       check={(s) => checkBayes(s.n)}
       theory={[
         {
-          eyebrow: "Explicar · dar la vuelta",
+          eyebrow: "Explicar; dar la vuelta",
           title: "Dar la vuelta a la condicionada",
           say: "Se conoce P(B | Aᵢ) y se pregunta por P(Aᵢ | B): de qué camino vino el resultado observado.",
           doubt: ["¿Ejemplo?", "Ha salido negra: ¿de qué urna es?"],
@@ -178,7 +178,7 @@ export function Pb117Bayes() {
           ),
         },
         {
-          eyebrow: "Explicar · frecuencias",
+          eyebrow: "Explicar; frecuencias",
           title: "Con frecuencias naturales",
           say: "En 100 extracciones: 50 de A con 10 negras y 50 de B con 30 negras. De las 40 negras, 30 son de B.",
           doubt: ["¿Por qué funciona?", "Es la misma cuenta que Bayes, con números enteros."],
@@ -190,7 +190,7 @@ export function Pb117Bayes() {
           ),
         },
         {
-          eyebrow: "Explicar · detector",
+          eyebrow: "Explicar; detector",
           title: "Un detector que se equivoca",
           say: "Si los defectuosos son pocos, incluso un buen detector marca muchos buenos: la mayoría de los marcados pueden ser buenos.",
           doubt: ["¿Por qué?", "Hay tantos buenos que un pequeño porcentaje de error es mucha gente."],
@@ -260,7 +260,7 @@ export function Pb118Conteo() {
       check={(s) => checkArbolConteo(s.a, s.b, s.c)}
       theory={[
         {
-          eyebrow: "Explicar · multiplicar",
+          eyebrow: "Explicar; multiplicar",
           title: "Principio multiplicativo",
           say: "Si una elección se hace en varias etapas, con n₁ opciones la primera, n₂ la segunda…, el total es n₁ · n₂ · …",
           doubt: ["¿Por qué multiplicar?", "Cada opción de una etapa se combina con todas las de la siguiente: es un árbol."],
@@ -272,7 +272,7 @@ export function Pb118Conteo() {
           ),
         },
         {
-          eyebrow: "Explicar · ordenar",
+          eyebrow: "Explicar; ordenar",
           title: "Permutaciones y variaciones",
           say: "Ordenar n elementos: n! formas. Elegir y ordenar k de n sin repetir: n · (n − 1) · … (k factores). Con repetición: nᵏ.",
           doubt: ["¿5 personas en fila?", "5! = 120."],
@@ -284,7 +284,7 @@ export function Pb118Conteo() {
           ),
         },
         {
-          eyebrow: "Explicar · con repetición",
+          eyebrow: "Explicar; con repetición",
           title: "Con y sin repetición",
           say: "Con los dígitos 1, 2, 3, 4 y cifras repetidas se pueden formar 4³ = 64 números de 3 cifras.",
           doubt: ["¿Y sin repetir?", "En cada etapa hay una opción menos."],
@@ -364,7 +364,7 @@ export function Pb119Combinaciones() {
       check={(s) => checkParejas(s.sel)}
       theory={[
         {
-          eyebrow: "Explicar · sin orden",
+          eyebrow: "Explicar; sin orden",
           title: "Cuando el orden no importa",
           say: "Elegir k de n sin importar el orden: son las variaciones divididas entre k!, porque cada grupo aparece en k! órdenes.",
           doubt: ["¿Una pareja Ana-Bea y Bea-Ana?", "Es la misma pareja: se cuenta una vez."],
@@ -376,7 +376,7 @@ export function Pb119Combinaciones() {
           ),
         },
         {
-          eyebrow: "Explicar · propiedades",
+          eyebrow: "Explicar; propiedades",
           title: "Propiedades",
           say: "Elegir k es lo mismo que dejar fuera n − k. Y C(n, 0) = C(n, n) = 1.",
           doubt: ["¿C(10, 7)?", "= C(10, 3) = 120."],
@@ -388,7 +388,7 @@ export function Pb119Combinaciones() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Comités",
           say: "De 10 personas se elige un comité de 3: C(10, 3) = 10 · 9 · 8 / 3! = 120.",
           doubt: ["¿Y si hay presidente, secretario y tesorero?", "Entonces importa el orden: V(10, 3) = 720."],
@@ -433,7 +433,7 @@ export function Pb120Newton() {
       check={(s) => checkNewton(s.n)}
       theory={[
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "Potencias de un binomio",
           say: "Los coeficientes de (a + b)ⁿ son los números combinatorios de la fila n del triángulo de Pascal.",
           doubt: ["¿(a + b)³?", "a³ + 3a²b + 3ab² + b³: fila 1, 3, 3, 1."],
@@ -451,7 +451,7 @@ export function Pb120Newton() {
           ),
         },
         {
-          eyebrow: "Explicar · un término",
+          eyebrow: "Explicar; un término",
           title: "Un término concreto",
           say: "En (x + 2)⁴, el término en x² es C(4, 2) · x² · 2². Se elige el número combinatorio y se multiplica por las potencias.",
           doubt: ["¿Y en x³?", "C(4, 1) · x³ · 2 = 8x³."],
@@ -465,7 +465,7 @@ export function Pb120Newton() {
           ),
         },
         {
-          eyebrow: "Explicar · suma",
+          eyebrow: "Explicar; suma",
           title: "Suma de coeficientes",
           say: "La suma de los coeficientes de un desarrollo es su valor en x = 1.",
           doubt: ["¿(2x − 1)³?", "(2 − 1)³ = 1."],
@@ -542,7 +542,7 @@ export function Pb121Probabilidad() {
       check={(s) => checkTresCaras(s.sel)}
       theory={[
         {
-          eyebrow: "Explicar · contar casos",
+          eyebrow: "Explicar; contar casos",
           title: "Favorables entre posibles",
           say: "Con resultados equiprobables, la combinatoria cuenta los casos sin listarlos: Laplace con números grandes.",
           doubt: ["¿La lotería 6 de 49?", "C(49, 6) = 13 983 816 apuestas."],
@@ -554,7 +554,7 @@ export function Pb121Probabilidad() {
           ),
         },
         {
-          eyebrow: "Explicar · binomial",
+          eyebrow: "Explicar; binomial",
           title: "Un primer vistazo a la binomial",
           say: "Al lanzar 5 monedas hay 2⁵ = 32 secuencias. Las de exactamente k caras son C(5, k): eligen dónde van las caras.",
           doubt: ["¿Dos seises en 4 dados?", "C(4, 2) · (1/6)² · (5/6)² ≈ 0,12."],
@@ -566,7 +566,7 @@ export function Pb121Probabilidad() {
           ),
         },
         {
-          eyebrow: "Explicar · no equiprobables",
+          eyebrow: "Explicar; no equiprobables",
           title: "Con probabilidades distintas",
           say: "Si los resultados no son equiprobables (un dado, sacar 6), cada secuencia con k éxitos tiene probabilidad pᵏ(1 − p)ⁿ⁻ᵏ, y hay C(n, k) secuencias.",
           doubt: ["¿Por qué multiplicar por C(n, k)?", "Todas esas secuencias tienen la misma probabilidad."],
@@ -615,7 +615,7 @@ export function Pb122Idiomas() {
       check={(s) => checkIdiomas(s.n * 10)}
       theory={[
         {
-          eyebrow: "Explicar · encuesta",
+          eyebrow: "Explicar; encuesta",
           title: "Una encuesta de idiomas",
           say: "200 estudiantes: 120 estudian inglés, 90 francés y 40 los dos. Con la tabla se ven todas las casillas.",
           doubt: ["¿Solo inglés?", "120 − 40 = 80."],
@@ -627,7 +627,7 @@ export function Pb122Idiomas() {
           ),
         },
         {
-          eyebrow: "Explicar · probabilidades",
+          eyebrow: "Explicar; probabilidades",
           title: "Leer probabilidades",
           say: "P(I ∪ F) = (120 + 90 − 40)/200 = 0,85, y P(ninguno) = 1 − 0,85 = 0,15.",
           doubt: ["¿P(F | I)?", "40/120 = 1/3: se mira solo la fila de inglés."],
@@ -639,7 +639,7 @@ export function Pb122Idiomas() {
           ),
         },
         {
-          eyebrow: "Explicar · independencia",
+          eyebrow: "Explicar; independencia",
           title: "¿Independientes?",
           say: "Serían independientes si P(I ∩ F) = P(I) · P(F) = 0,6 · 0,45 = 0,27. Aquí P(I ∩ F) = 0,2.",
           doubt: ["¿Entonces?", "Dependientes."],
@@ -696,7 +696,7 @@ export function Pb123Diagnostico() {
       check={(s) => checkDiagnostico(s.n * 5)}
       theory={[
         {
-          eyebrow: "Explicar · test",
+          eyebrow: "Explicar; test",
           title: "Un test que no es perfecto",
           say: "Una enfermedad afecta al 1 %. El test da positivo en el 95 % de los enfermos (sensibilidad) y en el 4 % de los sanos (falsos positivos).",
           doubt: ["¿P(+)?", "0,01 · 0,95 + 0,99 · 0,04 = 0,0491."],
@@ -708,7 +708,7 @@ export function Pb123Diagnostico() {
           ),
         },
         {
-          eyebrow: "Explicar · frecuencias",
+          eyebrow: "Explicar; frecuencias",
           title: "Con frecuencias naturales",
           say: "De 10 000 personas: 100 enfermas y 9 900 sanas. Dan positivo 95 enfermas y 396 sanas: de 491 positivos, solo 95 están enfermos.",
           doubt: ["¿Por qué tan pocos?", "Hay muchísimos sanos: un 4 % de ellos son muchos falsos positivos."],
@@ -720,7 +720,7 @@ export function Pb123Diagnostico() {
           ),
         },
         {
-          eyebrow: "Explicar · repetir",
+          eyebrow: "Explicar; repetir",
           title: "Repetir el test",
           say: "Si un positivo repite el test, la nueva probabilidad de partida ya no es el 1 %, sino la del primer resultado: Bayes se aplica otra vez.",
           doubt: ["¿Sube mucho?", "Sí: de ≈ 19 % a ≈ 85 % con un segundo positivo."],

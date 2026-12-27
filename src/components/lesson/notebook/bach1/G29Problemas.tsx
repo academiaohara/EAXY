@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -69,7 +69,7 @@ export default function G29Problemas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · plantear">Del enunciado al sistema</PageHeading>
+              <PageHeading eyebrow="Explicar; plantear">Del enunciado al sistema</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -107,7 +107,7 @@ export default function G29Problemas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · traducir">Un problema de edades</PageHeading>
+              <PageHeading eyebrow="Explicar; traducir">Un problema de edades</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Entre Ana, Luis y Marta suman 45 años. Ana tiene el doble que Luis y Marta, 5 más que Ana.</p>
@@ -147,7 +147,7 @@ export default function G29Problemas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · resolver">Resolver y comprobar</PageHeading>
+              <PageHeading eyebrow="Explicar; resolver">Resolver y comprobar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -188,16 +188,14 @@ export default function G29Problemas() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Los precios</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Los precios</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Tres tickets de la papelería. Mueve las <strong>etiquetas de precio</strong> (de 0,50 € en 0,50 €) hasta que cuadren los tres.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

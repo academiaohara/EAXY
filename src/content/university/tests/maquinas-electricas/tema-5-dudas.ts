@@ -18,7 +18,7 @@ export const DUDAS_TEMA_5: TestDoubts = {
       ],
     },
     {
-      at: 4,
+      at: 3,
       doubts: [
         duda(
           "t5-uf-par",
@@ -125,8 +125,10 @@ export const DUDAS_TEMA_5: TestDoubts = {
         ),
       ],
     },
+  ],
+  "t5-87hz-par": [
     {
-      at: 4,
+      at: 2,
       doubts: [
         duda(
           "t5-87hz-potencia",
@@ -181,7 +183,7 @@ export const DUDAS_TEMA_5: TestDoubts = {
       doubts: [
         duda(
           "t5-como-arranca-despacio",
-          "¿Por qué el ángulo avanza a s · ω1?",
+          "¿Por qué el ángulo avanza a s · ω_1?",
           [
             { say: "El ángulo δ es el que hay entre el campo y los polos del rotor." },
             { say: "Crece a la velocidad relativa entre los dos, que es s veces la de sincronismo.", tex: String.raw`\frac{d\delta}{dt} = \omega_1 - \omega = s \cdot \omega_1` },
@@ -241,7 +243,23 @@ export const DUDAS_TEMA_5: TestDoubts = {
   ],
   "t5-condensador": [
     {
-      at: 3,
+      at: 1,
+      doubts: [
+        duda(
+          "t5-condensador-delta",
+          "¿Por qué el ángulo de carga es casi cero?",
+          [
+            { say: "Sin carga en el eje, la activa que absorbe es solo la de sus pérdidas: muy poca." },
+            { say: "La potencia es proporcional al seno del ángulo. Con potencia casi nula, el seno, y el ángulo, son casi cero:", tex: String.raw`P = \frac{3 \cdot E_0 \cdot U}{X_s} \cdot \operatorname{sen}\delta \approx 0 \paso{El seno es casi 0} \delta \approx 0` },
+          ],
+          "En vacío, δ ≈ 0 y cos δ ≈ 1.",
+        ),
+      ],
+    },
+  ],
+  "t5-condensador-banco": [
+    {
+      at: 2,
       doubts: [
         duda(
           "t5-condensador-continuo",
@@ -299,7 +317,7 @@ export const DUDAS_TEMA_5: TestDoubts = {
             { say: "El par sale de la fuerza entre el flujo y la corriente, como en un conductor dentro de un campo." },
             { say: "La parte de corriente alineada con el flujo solo lo refuerza o lo debilita; la perpendicular es la que empuja.", tex: String.raw`M = k \cdot \Phi_d \cdot I_q` },
           ],
-          "Id da flujo e Iq da par.",
+          "I_d da flujo e I_q da par.",
         ),
       ],
     },
@@ -314,9 +332,9 @@ export const DUDAS_TEMA_5: TestDoubts = {
           [
             { say: "La tensión inducida crece con la velocidad. Llega un momento en que iguala a la máxima que puede dar el variador.", tex: String.raw`E = k \cdot \Phi \cdot \omega` },
             { say: "Sin margen de tensión, no puede meter corriente: el motor no da par." },
-            { say: "Bajando el flujo, bajamos la tensión inducida y recuperamos margen.", tex: String.raw`\Phi = \Phi_{im} + L_d \cdot I_d \paso{Con Id negativa} \Phi < \Phi_{im} \;\Rightarrow\; E \text{ baja}` },
+            { say: "Bajando el flujo, bajamos la tensión inducida y recuperamos margen.", tex: String.raw`\Phi = \Phi_{im} + L_d \cdot I_d \paso{Con I_d negativa} \Phi < \Phi_{im} \;\Rightarrow\; E \text{ baja}` },
           ],
-          "Id negativa: menos flujo, menos tensión, más velocidad.",
+          "I_d negativa: menos flujo, menos tensión, más velocidad.",
         ),
       ],
     },

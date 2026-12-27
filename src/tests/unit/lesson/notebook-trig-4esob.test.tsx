@@ -80,7 +80,7 @@ describe("4.º ESO B · 07 Trigonometría", () => {
       for (const page of [0, 1, 2, 3]) {
         openAt(id, page);
         render(<Lesson />);
-        if (page < 3) fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+        if (page < 3) fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
         else {
           expect(screen.queryByRole("textbox")).toBeNull();
           expect(screen.queryByRole("spinbutton")).toBeNull();

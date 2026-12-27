@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import {
   CartesianPlane,
   DraggablePoint,
@@ -204,7 +204,7 @@ export default function A61FuncionCrecimiento() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · lectura de izquierda a derecha">
+              <PageHeading eyebrow="Explicar; lectura de izquierda a derecha">
                 Creciente y decreciente
               </PageHeading>
               <div className="nb-columns">
@@ -330,7 +330,7 @@ export default function A61FuncionCrecimiento() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · entorno frente a dominio completo">
+              <PageHeading eyebrow="Comparar; entorno frente a dominio completo">
                 Máximos y mínimos relativos
               </PageHeading>
               <div className="nb-columns">
@@ -448,7 +448,7 @@ export default function A61FuncionCrecimiento() {
                 : "crece";
           return (
             <>
-              <PageHeading eyebrow="Explorar · parábola en [−2, 6]">
+              <PageHeading eyebrow="Explorar; parábola en [−2, 6]">
                 Extremos de una parábola
               </PageHeading>
               <div className="nb-columns">
@@ -561,7 +561,7 @@ export default function A61FuncionCrecimiento() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Construye los extremos y tramos
             </PageHeading>
             <div className="nb-columns">
@@ -582,12 +582,7 @@ export default function A61FuncionCrecimiento() {
                   <strong>(2, 4)</strong>.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button
-                    type="button"
-                    onClick={() => setState((s) => ({ ...s, checked: true }))}
-                  >
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

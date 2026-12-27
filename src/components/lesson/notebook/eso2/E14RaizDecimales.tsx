@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { dec } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 /** Reto: lado de un cuadrado de 12,25 m², en décimas de metro. */
 const AREA = 12.25;
 const U = 60,
@@ -65,7 +66,7 @@ export default function E14RaizDecimales() {
             L = 4.2 * u;
           return (
             <>
-              <PageHeading eyebrow="Explicar · el lado del cuadrado">Raíces exactas</PageHeading>
+              <PageHeading eyebrow="Explicar; el lado del cuadrado">Raíces exactas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -92,12 +93,12 @@ export default function E14RaizDecimales() {
                     {beat >= 1 && <rect x={x0} y={y0 + L - 4 * u} width={4 * u} height={4 * u} fill={`${C.secant}33`} stroke={C.secant} strokeWidth={2} />}
                     {beat === 1 && (
                       <text x={x0 + 2 * u} y={y0 + L - 2 * u + 6} textAnchor="middle" fontSize={18} fill={C.secant}>
-                        4² = 16
+                        {hsub("4² = 16")}
                       </text>
                     )}
                     {beat !== 1 && (
                       <text x={x0 + L / 2} y={y0 + L / 2 + 6} textAnchor="middle" fontSize={20} fill={C.ink}>
-                        17,64 dam²
+                        {hsub("17,64 dam²")}
                       </text>
                     )}
                     <text x={x0 + L / 2} y={y0 + L + 24} textAnchor="middle" fontSize={15} fontWeight={600} fill={beat >= 2 ? C.tangent : C.muted}>
@@ -117,7 +118,7 @@ export default function E14RaizDecimales() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · atrapar la raíz">Aproximar por tanteo</PageHeading>
+              <PageHeading eyebrow="Explicar; atrapar la raíz">Aproximar por tanteo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -167,7 +168,7 @@ export default function E14RaizDecimales() {
           const px = (v: number) => x0 + ((v - lo) / 0.1) * w;
           return (
             <>
-              <PageHeading eyebrow="Explicar · muchas cifras">Con la calculadora</PageHeading>
+              <PageHeading eyebrow="Explicar; muchas cifras">Con la calculadora</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -209,15 +210,13 @@ export default function E14RaizDecimales() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">El lado de 12,25 m²</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">El lado de 12,25 m²</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra la esquina para que el cuadrado tenga 12,25 m² de superficie.</p>
                 <p className="nb-caption">Cada cuadrícula grande es 1 m; la esquina se mueve de décima en décima.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

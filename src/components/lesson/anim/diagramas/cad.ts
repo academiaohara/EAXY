@@ -294,7 +294,7 @@ const colaboracion = (): Diagrama => ({
     },
     {
       texto: "Se trabaja con **control de versiones** y en la **nube**, para que todos usen el archivo actualizado. Para pasar modelos entre programas se usan **formatos neutros**: STEP o IGES (3D), DXF o DWG (2D) y STL (impresión 3D).",
-      items: [...caja(30, 320, 130, 46, "STEP · IGES", "modelos 3D", "azul"), ...caja(175, 320, 130, 46, "DXF · DWG", "dibujos 2D", "verde"), ...caja(320, 320, 130, 46, "STL", "impresión 3D", "naranja")],
+      items: [...caja(30, 320, 130, 46, "STEP; IGES", "modelos 3D", "azul"), ...caja(175, 320, 130, 46, "DXF; DWG", "dibujos 2D", "verde"), ...caja(320, 320, 130, 46, "STL", "impresión 3D", "naranja")],
     },
   ],
 });

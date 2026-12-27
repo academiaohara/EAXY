@@ -1,22 +1,25 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { EMPTY_MOLECULE, MoleculeBuilder, MoleculeDrawing, VALENCE, bondsOf, missing, moleculeStatus, template, validMolecule, type Molecule } from "../interactivos/Moleculas";
 
+import { hsub } from "../svg-sub";
+import { Atom } from "./laboratorio";
+import { arrange } from "./organica";
 /** Física y Química 4.º ESO · 06 Química del carbono · 1. El carbono y sus enlaces. */
 
-const METHANE = template([["C", 0, 0], ["H", -40, 0], ["H", 40, 0], ["H", 0, -36], ["H", 0, 36]], [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]]);
-const ETHYNE = template([["H", -70, 0], ["C", -22, 0], ["C", 22, 0], ["H", 70, 0]], [[0, 1, 1], [1, 2, 3], [2, 3, 1]]);
+const METHANE = template([["C", 0, 0], ["H", -57, 0], ["H", 57, 0], ["H", 0, -56], ["H", 0, 56]], [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]]);
+const ETHYNE = template([["H", -92, 0], ["C", -36, 0], ["C", 36, 0], ["H", 92, 0]], [[0, 1, 1], [1, 2, 3], [2, 3, 1]]);
 const BUTANE = template(
-  [["C", -75, 0], ["C", -25, 0], ["C", 25, 0], ["C", 75, 0]],
+  [["C", -101, 0], ["C", -34, 0], ["C", 34, 0], ["C", 101, 0]],
   [[0, 1, 1], [1, 2, 1], [2, 3, 1]],
 );
 const METHYLPROPANE = template(
-  [["C", -50, 10], ["C", 0, 10], ["C", 50, 10], ["C", 0, -38]],
+  [["C", -70, 20], ["C", 0, 20], ["C", 70, 20], ["C", 0, -40]],
   [[0, 1, 1], [1, 2, 1], [1, 3, 1]],
 );
 
@@ -78,12 +81,12 @@ export default function L23Carbono() {
   ];
 
   return (
-    <Notebook lessonId="fq4-23" title="El carbono y sus enlaces" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-23" title="El carbono y sus enlaces" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tetravalencia">Cuatro enlaces</PageHeading>
+              <PageHeading eyebrow="Explicar; tetravalencia">Cuatro enlaces</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -96,15 +99,40 @@ export default function L23Carbono() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Metano y etino">
-                    <MoleculeDrawing value={METHANE} x={beat >= 1 ? 120 : 240} y={150} scale={1.1} />
-                    {beat >= 1 && <MoleculeDrawing value={ETHYNE} x={340} y={150} scale={0.95} color={C.tangent} />}
-                    <text x={beat >= 1 ? 120 : 240} y={240} textAnchor="middle" fontSize={14} fill={C.ink}>
-                      CH₄
-                    </text>
-                    {beat >= 1 && (
-                      <text x={340} y={240} textAnchor="middle" fontSize={14} fill={C.ink}>
-                        C₂H₂
-                      </text>
+                    {beat === 0 ? (
+                      <g pointerEvents="none">
+                        <rect x={44} y={32} width={392} height={252} rx={14} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.6} />
+                        <rect x={286} y={48} width={132} height={24} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                        <text x={352} y={64} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.curve}>
+                          4 enlaces por C
+                        </text>
+                        <Atom x={102} y={88} w={54} h={54} />
+                        <MoleculeDrawing value={METHANE} x={240} y={146} scale={1.15} />
+                        <rect x={162} y={232} width={156} height={28} rx={14} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                        <text x={240} y={251} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
+                          {hsub("CH₄ · metano")}
+                        </text>
+                      </g>
+                    ) : (
+                      <g pointerEvents="none">
+                        <rect x={122} y={12} width={236} height={24} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                        <text x={240} y={28} textAnchor="middle" fontSize={11.5} fill={C.muted}>
+                          Siempre 4 enlaces alrededor de cada carbono
+                        </text>
+                        <rect x={22} y={46} width={206} height={238} rx={14} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                        <Atom x={62} y={84} w={42} h={42} />
+                        <MoleculeDrawing value={METHANE} x={125} y={150} scale={0.96} />
+                        <rect x={60} y={236} width={130} height={28} rx={14} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                        <text x={125} y={255} textAnchor="middle" fontSize={13.5} fontWeight={600} fill={C.ink}>
+                          {hsub("CH₄ · simple")}
+                        </text>
+                        <rect x={252} y={46} width={206} height={238} rx={14} fill="#fffef7" stroke={C.tangent} strokeOpacity={0.55} strokeWidth={1.6} />
+                        <MoleculeDrawing value={ETHYNE} x={355} y={150} scale={0.9} color={C.tangent} />
+                        <rect x={290} y={236} width={130} height={28} rx={14} fill="#faf6ec" stroke={C.tangent} strokeOpacity={0.45} strokeWidth={1.2} />
+                        <text x={355} y={255} textAnchor="middle" fontSize={13.5} fontWeight={600} fill={C.tangent}>
+                          {hsub("C₂H₂ · triple")}
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -114,7 +142,7 @@ export default function L23Carbono() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · misma fórmula, otra estructura">Isómeros</PageHeading>
+              <PageHeading eyebrow="Explicar; misma fórmula, otra estructura">Isómeros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -126,21 +154,37 @@ export default function L23Carbono() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Esqueletos del butano y del metilpropano">
-                    <MoleculeDrawing value={BUTANE} x={240} y={100} />
-                    <text x={240} y={140} textAnchor="middle" fontSize={13} fill={C.muted}>
-                      butano
-                    </text>
-                    {beat >= 1 && (
-                      <>
-                        <MoleculeDrawing value={METHYLPROPANE} x={240} y={220} color={C.tangent} />
-                        <text x={240} y={265} textAnchor="middle" fontSize={13} fill={C.muted}>
-                          metilpropano
-                        </text>
-                      </>
-                    )}
-                    <text x={240} y={300} textAnchor="middle" fontSize={12} fill={C.muted}>
-                      Solo se dibujan los carbonos; los hidrógenos completan los 4 enlaces.
-                    </text>
+                    <g pointerEvents="none">
+                      <rect x={120} y={10} width={240} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.2} />
+                      <text x={240} y={25} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                        {hsub("Isómeros con fórmula C₄H₁₀")}
+                      </text>
+                      <rect x={28} y={38} width={424} height={110} rx={14} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                      <rect x={338} y={48} width={100} height={20} rx={10} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.1} />
+                      <text x={388} y={62} textAnchor="middle" fontSize={11} fill={C.muted}>
+                        cadena lineal
+                      </text>
+                      <MoleculeDrawing value={BUTANE} x={228} y={88} />
+                      <text x={240} y={136} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink}>
+                        butano
+                      </text>
+                      {beat >= 1 && (
+                        <>
+                          <rect x={28} y={158} width={424} height={124} rx={14} fill="#fffef7" stroke={C.tangent} strokeOpacity={0.5} strokeWidth={1.6} />
+                          <rect x={320} y={168} width={118} height={20} rx={10} fill="#faf6ec" stroke={C.tangent} strokeOpacity={0.45} strokeWidth={1.1} />
+                          <text x={379} y={182} textAnchor="middle" fontSize={11} fill={C.tangent}>
+                            cadena ramificada
+                          </text>
+                          <MoleculeDrawing value={METHYLPROPANE} x={228} y={220} scale={0.88} color={C.tangent} />
+                          <text x={240} y={268} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.tangent}>
+                            metilpropano
+                          </text>
+                        </>
+                      )}
+                      <text x={240} y={304} textAnchor="middle" fontSize={11.5} fill={C.muted}>
+                        Solo se dibujan los carbonos; los hidrógenos completan los 4 enlaces.
+                      </text>
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -148,21 +192,19 @@ export default function L23Carbono() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye el eteno</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye el eteno</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Construye la molécula de eteno, C₂H₄.</p>
-                <p className="nb-caption">Pulsa un elemento de la bandeja para ponerlo. Pulsa dos átomos seguidos para unirlos; vuelve a pulsarlos para subir el enlace a doble o triple.</p>
+                <p className="nb-caption">Pulsa un elemento para colocarlo y dos átomos para unirlos. Repite una pareja para cambiar el enlace. Arrastra un átomo a la bandeja para quitarlo.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: construir el eteno">
-                  <MoleculeBuilder value={state.mol} onChange={(mol) => setState({ mol, checked: false })} palette={["C", "H", "O"]} maxAtoms={8} done={solved} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" data-notebook-interactive aria-label="Reto: construir el eteno">
+                  <MoleculeBuilder value={state.mol} onChange={(mol) => setState({ mol:arrange(state.mol,mol,"ethene"), checked: false })} palette={["C", "H", "O"]} maxAtoms={8} done={solved} />
                 </svg>
               </div>
             </div>

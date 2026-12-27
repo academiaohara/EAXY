@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -157,7 +157,7 @@ export default function A25ProporcionalidadSimple() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cociente constante">Directa: más… más</PageHeading>
+              <PageHeading eyebrow="Explicar; cociente constante">Directa: más… más</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -253,7 +253,7 @@ export default function A25ProporcionalidadSimple() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · producto constante">Inversa: más… menos</PageHeading>
+              <PageHeading eyebrow="Explicar; producto constante">Inversa: más… menos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -331,7 +331,7 @@ export default function A25ProporcionalidadSimple() {
 
           return (
             <>
-              <PageHeading eyebrow="Compara · antes de calcular, decide">Recta frente a hipérbola</PageHeading>
+              <PageHeading eyebrow="Compara; antes de calcular, decide">Recta frente a hipérbola</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -413,7 +413,7 @@ export default function A25ProporcionalidadSimple() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Cajas y operarios</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Cajas y operarios</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -425,9 +425,7 @@ export default function A25ProporcionalidadSimple() {
                   Pesas {es(state.grams3)} g para 3 cajas y marcas {es(state.mins3)} min para 3 operarios.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -493,7 +491,7 @@ export default function A25ProporcionalidadSimple() {
 
                   {/* Bloque 2: Operarios (Inversa) */}
                   <text x={36} y={182} fontSize={13} fontWeight={600} fill={C.point} pointerEvents="none">
-                    2) Operarios (inversa): 5 operarios → 45 min · ¿3 operarios?
+                    2) Operarios (inversa): 5 operarios → 45 min; ¿3 operarios?
                   </text>
                   {[0, 30, 60, 90, 120].map((v) => (
                     <g key={v} pointerEvents="none">

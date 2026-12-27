@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { Round } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const NARANJA_SRC = "/lesson/notebook/cuerpos-areas-3eso/naranja-casquete.png";
 
 function NaranjaFallback({ x, y }: { x: number; y: number }) {
@@ -146,7 +147,7 @@ export default function T61AreaEsfera() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · Arquímedes">La esfera y el cilindro que la envuelve</PageHeading>
+              <PageHeading eyebrow="Explicar; Arquímedes">La esfera y el cilindro que la envuelve</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -194,7 +195,7 @@ export default function T61AreaEsfera() {
 
                     {beat >= 2 && (
                       <text x={364} y={266} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                        R = 15 → 2 826 cm²
+                        {hsub("R = 15 → 2 826 cm²")}
                       </text>
                     )}
                   </svg>
@@ -207,7 +208,7 @@ export default function T61AreaEsfera() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · proyección cilíndrica">Casquete y zona esférica</PageHeading>
+              <PageHeading eyebrow="Explicar; proyección cilíndrica">Casquete y zona esférica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -261,7 +262,7 @@ export default function T61AreaEsfera() {
 
                     {beat >= 2 && (
                       <text x={254} y={304} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
-                        R = 15, h′ = 6 → 565,2 cm²
+                        {hsub("R = 15, h′ = 6 → 565,2 cm²")}
                       </text>
                     )}
                   </svg>
@@ -274,7 +275,7 @@ export default function T61AreaEsfera() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplo con Pitágoras">Altura del casquete desde la sección</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplo con Pitágoras">Altura del casquete desde la sección</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -327,7 +328,7 @@ export default function T61AreaEsfera() {
 
                     {beat >= 2 && (
                       <text x={240} y={302} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.ink}>
-                        A = 2 · 3,14 · 20 · 8 = 1 004,8 cm²
+                        {hsub("A = 2 · 3,14 · 20 · 8 = 1 004,8 cm²")}
                       </text>
                     )}
                   </svg>
@@ -349,7 +350,7 @@ export default function T61AreaEsfera() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Corta la esfera por su sección</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Corta la esfera por su sección</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -360,9 +361,7 @@ export default function T61AreaEsfera() {
                 </p>
                 <Note tone="blue">Cada paso mueve 1 cm en el radio R o en la distancia y al centro.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -70,7 +70,7 @@ describe("resultados de las herramientas de la unidad 1", () => {
   it("covalente: el oxígeno comparte dos pares (doble) y el nitrógeno tres (triple)", () => {
     render(<SlideTool block={{ kind: "tool", tool: "covalente-explorador", params: { a: 3 } }} />);
     expect(text()).toContain("O=O doble");
-    press(/^N · nitrógeno$/);
+    press(/^N; nitrógeno$/);
     expect(text()).toContain("N≡N triple");
   });
 

@@ -133,7 +133,7 @@ export const DUDAS_E2E_VOLUMEN: ExerciseDoubts[] = [
   {
     id: "e2e-volumen-cilindro",
     setId: "e2e-volumen",
-    index: 2,
+    index: 4,
     course: "2.º de ESO",
     sections: [
       {
@@ -202,7 +202,7 @@ export const DUDAS_E2E_VOLUMEN: ExerciseDoubts[] = [
   {
     id: "e2e-volumen-piramide",
     setId: "e2e-volumen",
-    index: 3,
+    index: 5,
     course: "2.º de ESO",
     sections: [
       {
@@ -265,7 +265,7 @@ export const DUDAS_E2E_VOLUMEN: ExerciseDoubts[] = [
   {
     id: "e2e-volumen-esfera",
     setId: "e2e-volumen",
-    index: 4,
+    index: 7,
     course: "2.º de ESO",
     sections: [
       {
@@ -334,7 +334,7 @@ export const DUDAS_E2E_VOLUMEN: ExerciseDoubts[] = [
   {
     id: "e2e-volumen-piscina",
     setId: "e2e-volumen",
-    index: 5,
+    index: 8,
     course: "2.º de ESO",
     sections: [
       {
@@ -389,6 +389,276 @@ export const DUDAS_E2E_VOLUMEN: ExerciseDoubts[] = [
             question: "¿A qué altura llega el agua?",
             steps: [{ say: "Calculamos el 80 % de la profundidad.", tex: String.raw`0{,}80 \cdot 1{,}5 = 1{,}2` }],
             result: { say: "A 1,2 m." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-volumen-botellas",
+    setId: "e2e-volumen",
+    index: 2,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "vol2-bot-mil",
+            question: "¿Por qué por 1 000 y no por 10?",
+            steps: [
+              { say: "Pensamos en un cubo de 1 dam de lado: cada lado mide 10 m." },
+              { say: "Contamos los cubitos de 1 m: 10 · 10 · 10 = 1 000." },
+            ],
+            result: { say: "En volumen, cada escalón es por 1 000." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "vol2-bot-litro",
+            question: "¿Por qué un decímetro cúbico es un litro?",
+            steps: [
+              { say: "Definimos el litro así: lo que cabe en un cubo de 1 dm de lado." },
+            ],
+            result: { say: "1 dm³ = 1 L; por eso 1 m³ = 1 000 L." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "vol2-bot-075",
+            question: "¿Por qué dividimos entre 0,75?",
+            steps: [
+              { say: "Escribimos 3/4 de litro como 0,75 L." },
+              { say: "Contamos cuántas veces cabe 0,75 en 450 000: eso es dividir." },
+            ],
+            result: { say: "Salen 600 000 botellas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-volumen-prisma",
+    setId: "e2e-volumen",
+    index: 3,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "vol2-pri-catetos",
+            question: "¿Por qué los catetos sirven de base y altura?",
+            steps: [
+              { say: "Vemos que los dos catetos forman el ángulo recto: uno es perpendicular al otro." },
+            ],
+            result: { say: "Área = cateto · cateto / 2." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "vol2-pri-unidad",
+            question: "¿Qué pasa si no cambio la unidad?",
+            steps: [
+              { say: "Multiplicamos 90 · 2 = 180 y nos sale un número sin sentido: mezcla cm² con dm." },
+            ],
+            result: { say: "Todas las medidas tienen que ir en la misma unidad." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "vol2-pri-formula",
+            question: "¿Por qué base por altura?",
+            steps: [
+              { say: "Apilamos capas iguales a la base, de 1 cm de grosor." },
+              { say: "Ponemos 20 capas de 90 cm³ cada una." },
+            ],
+            result: { say: "V = 90 · 20 = 1 800 cm³." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-volumen-cono",
+    setId: "e2e-volumen",
+    index: 6,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "vol2-con-trampa",
+            question: "¿Qué pasa si no me doy cuenta?",
+            steps: [
+              { say: "Usamos 6 y 15 tal cual: nos sale 180 pi, un número que no está ni en dm³ ni en cm³." },
+            ],
+            result: { say: "Antes de operar, comprobamos que todo está en la misma unidad." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "vol2-con-cuadrado",
+            question: "¿Por qué 60 al cuadrado?",
+            steps: [
+              { say: "Calculamos el área del círculo: pi por el radio al cuadrado." },
+              { say: "Multiplicamos 60 · 60 = 3 600." },
+            ],
+            result: { say: "La base mide 3 600 pi cm²." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "vol2-con-tercio",
+            question: "¿Por qué entre 3?",
+            steps: [
+              { say: "Llenamos el cono de agua y lo vaciamos en un cilindro de igual base y altura." },
+              { say: "Necesitamos 3 conos para llenar el cilindro." },
+            ],
+            result: { say: "V cono = área de la base · altura / 3." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-volumen-arquimedes",
+    setId: "e2e-volumen",
+    index: 9,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "vol2-arq-pi",
+            question: "¿Por qué dejamos pi sin calcular?",
+            steps: [
+              { say: "Vamos a comparar y sumar volúmenes: con pi en letra las cuentas salen exactas." },
+            ],
+            result: { say: "Redondear al principio estropearía la comprobación." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "vol2-arq-cubo",
+            question: "¿Por qué ahora el radio va al cubo?",
+            steps: [
+              { say: "Usamos la fórmula de la esfera: cuatro tercios de pi por el radio al cubo." },
+              { say: "Calculamos 10³ = 1 000 y multiplicamos por 4: 4 000." },
+            ],
+            result: { say: "La esfera mide 4 000 pi / 3 cm³." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "vol2-arq-cono",
+            question: "¿Por qué es un tercio del cilindro?",
+            steps: [
+              { say: "Comparamos sus fórmulas: el cono tiene la misma base y altura, y se divide entre 3." },
+            ],
+            result: { say: "2 000 pi / 3." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "vol2-arq-fracciones",
+            question: "¿Cómo sumo esas fracciones?",
+            steps: [
+              { say: "Vemos que tienen el mismo denominador: sumamos los numeradores." },
+              { say: "Dividimos 6 000 entre 3: 2 000." },
+            ],
+            result: { say: "La suma es 2 000 pi, igual que el cilindro." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-volumen-canicas",
+    setId: "e2e-volumen",
+    index: 10,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "vol2-can-radio",
+            question: "¿Por qué 4,5?",
+            steps: [
+              { say: "Nos dan el diámetro, 9 cm; dividimos entre 2 para tener el radio." },
+            ],
+            result: { say: "El radio del vaso es 4,5 cm." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "vol2-can-hueco",
+            question: "¿Por qué nos fijamos en la mitad vacía?",
+            steps: [
+              { say: "Al echar las canicas, vemos que el agua sube tanto como el volumen que ocupan." },
+              { say: "Comprobamos si ese volumen cabe en la parte vacía: si no cabe, se derrama." },
+            ],
+            result: { say: "El hueco libre es la mitad del vaso." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "vol2-can-esfera",
+            question: "¿Por qué radio 1?",
+            steps: [
+              { say: "Dividimos el diámetro de cada canica, 2 cm, entre 2." },
+              { say: "Calculamos una canica: 4/3 de pi, unos 4,19 cm³; y multiplicamos por 50." },
+            ],
+            result: { say: "Las 50 canicas ocupan unos 209,44 cm³." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "vol2-can-cuantas",
+            question: "¿Cuántas canicas caben sin que se derrame?",
+            steps: [
+              { say: "Dividimos el hueco entre lo que ocupa una canica: 318,09 : 4,19 da unas 75,9." },
+            ],
+            result: { say: "Caben 75 canicas; con la 76 ya se derrama." },
           },
         ],
       },

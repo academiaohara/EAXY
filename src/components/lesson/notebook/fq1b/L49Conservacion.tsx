@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Scale, num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
+import { hsub } from "../svg-sub";
+import { MontanaRusaSketch, PelotaEnergiaSketch } from "./tema11-sketches";
 
 /** Física y Química 1.º Bachillerato · 11 Trabajo, energía y potencia · 4. Conservación de la energía mecánica. */
 
@@ -37,9 +39,9 @@ export function checkLoop(h: number) {
   return { ok: false, message: `Desde ${num(h, 1)} m da la vuelta (v² = ${num(v2, 1)} > 50), pero puedes salir más bajo.` };
 }
 
-/** Montaña rusa a 10 px por metro, suelo en y = 270. */
-const Y = (h: number) => 270 - h * 10;
-const LOOP = { x: 320, y: Y(R), r: R * 10 };
+/** Montaña rusa a 9 px por metro, suelo en y = 250. */
+const Y = (h: number) => 250 - h * 9;
+const LOOP = { x: 316, y: Y(R), r: R * 9 };
 
 export default function L49Conservacion() {
   const [state, setState] = useNotebookState("fq1b-49", INITIAL, validate);
@@ -75,13 +77,15 @@ export default function L49Conservacion() {
     },
   ];
 
+  const loopStatus = v2 < 0 ? "No llega arriba (10 m)" : !ok ? "Se despega arriba" : solved ? "Altura mínima exacta" : "Da la vuelta (sobra h)";
+
   return (
-    <Notebook lessonId="fq1b-49" title="Conservación de la energía mecánica" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-49" title="Conservación de la energía mecánica" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · Ec + Ep constante">Energía mecánica</PageHeading>
+              <PageHeading eyebrow="Explicar; Ec + Ep constante">Energía mecánica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -97,25 +101,39 @@ export default function L49Conservacion() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Barras de energía potencial y cinética arriba, a media altura y abajo">
-                    <line x1={60} x2={440} y1={260} y2={260} stroke={C.muted} />
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={224} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={140} y={40} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      {hsub("Em = Ep + Ec constante")}
+                    </text>
+                    <PelotaEnergiaSketch x={432} y={42} w={40} />
+                    <rect x={28} y={56} width={424} height={236} rx={12} fill="#fffef7" stroke="#ddd0b8" />
+                    <line x1={68} x2={416} y1={102} y2={102} stroke={C.tangent} strokeDasharray="5 4" strokeWidth={1.5} />
+                    <text x={412} y={96} textAnchor="end" fontSize={11} fontWeight={700} fill={C.tangent}>
+                      {hsub("Em total")}
+                    </text>
+                    <line x1={68} x2={416} y1={246} y2={246} stroke={C.ink} strokeWidth={1.6} />
                     {[0, 1, 2].filter((k) => k <= beat).map((k) => {
-                      const x = 110 + k * 120;
-                      const ep = 160 * (1 - k / 2);
+                      const x = 104 + k * 116;
+                      const ep = 144 * (1 - k / 2);
+                      const ec = 144 - ep;
                       return (
                         <g key={k}>
-                          <rect x={x} y={260 - ep} width={30} height={ep} fill={`${C.curve}44`} stroke={C.curve} />
-                          <rect x={x + 34} y={260 - (160 - ep)} width={30} height={160 - ep} fill={`${C.derivative}44`} stroke={C.derivative} />
-                          <text x={x + 32} y={282} textAnchor="middle" fontSize={12} fill={C.ink}>
+                          {ep > 0 && <rect x={x} y={246 - ep} width={28} height={ep} rx={4} fill={`${C.curve}44`} stroke={C.curve} strokeWidth={1.8} />}
+                          {ec > 0 && <rect x={x + 32} y={246 - ec} width={28} height={ec} rx={4} fill={`${C.derivative}44`} stroke={C.derivative} strokeWidth={1.8} />}
+                          <text x={x + 30} y={268} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
                             {["arriba", "a mitad", "abajo"][k]}
                           </text>
                         </g>
                       );
                     })}
-                    <text x={110} y={70} fontSize={12} fill={C.curve}>
-                      Ep
+                    <rect x={76} y={70} width={34} height={18} rx={5} fill={`${C.curve}22`} stroke={C.curve} />
+                    <text x={93} y={83} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.curve}>
+                      {hsub("Ep")}
                     </text>
-                    <text x={140} y={70} fontSize={12} fill={C.derivative}>
-                      Ec
+                    <rect x={118} y={70} width={34} height={18} rx={5} fill={`${C.derivative}22`} stroke={C.derivative} />
+                    <text x={135} y={83} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.derivative}>
+                      {hsub("Ec")}
                     </text>
                   </svg>
                 </div>
@@ -125,7 +143,7 @@ export default function L49Conservacion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · energía que se va en calor">Con rozamiento</PageHeading>
+              <PageHeading eyebrow="Explicar; energía que se va en calor">Con rozamiento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -139,22 +157,34 @@ export default function L49Conservacion() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Energía al principio y al final de una rampa con rozamiento">
-                    <line x1={60} x2={440} y1={260} y2={260} stroke={C.muted} />
-                    <rect x={120} y={260 - 180} width={60} height={180} fill={`${C.curve}44`} stroke={C.curve} />
-                    <text x={150} y={72} textAnchor="middle" fontSize={13} fill={C.curve}>
-                      Ep = 60 J
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={224} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={140} y={40} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      Pérdida por rozamiento (Q)
                     </text>
-                    {beat >= 1 && <rect x={300} y={260 - 48} width={60} height={48} fill={`${C.derivative}44`} stroke={C.derivative} />}
-                    {beat >= 1 && <rect x={300} y={260 - 180} width={60} height={132} fill={`${C.secant}22`} stroke={C.secant} strokeDasharray="4 3" />}
+                    <rect x={28} y={56} width={424} height={236} rx={12} fill="#fffef7" stroke="#ddd0b8" />
+                    <line x1={68} x2={416} y1={250} y2={250} stroke={C.ink} strokeWidth={1.6} />
+                    <rect x={112} y={250 - 156} width={62} height={156} rx={5} fill={`${C.curve}44`} stroke={C.curve} strokeWidth={2} />
+                    <text x={143} y={84} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.curve}>
+                      {hsub("Ep = 60 J")}
+                    </text>
+                    <text x={143} y={270} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      inicio
+                    </text>
                     {beat >= 1 && (
-                      <text x={370} y={240} fontSize={13} fill={C.derivative}>
-                        Ec = 16 J
-                      </text>
-                    )}
-                    {beat >= 1 && (
-                      <text x={370} y={150} fontSize={13} fill={C.secant}>
-                        Q = 44 J
-                      </text>
+                      <g>
+                        <rect x={264} y={250 - 42} width={62} height={42} rx={5} fill={`${C.derivative}44`} stroke={C.derivative} strokeWidth={2} />
+                        <rect x={264} y={250 - 156} width={62} height={114} rx={5} fill={`${C.secant}24`} stroke={C.secant} strokeDasharray="4 3" strokeWidth={1.8} />
+                        <text x={338} y={234} fontSize={12.5} fontWeight={700} fill={C.derivative}>
+                          {hsub("Ec = 16 J")}
+                        </text>
+                        <text x={338} y={146} fontSize={12.5} fontWeight={700} fill={C.secant}>
+                          Q = 44 J (calor)
+                        </text>
+                        <text x={295} y={270} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                          final
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -163,34 +193,42 @@ export default function L49Conservacion() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Da el rizo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Da el rizo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Un vagón sale del reposo y entra en un rizo de 5 m de radio, sin rozamiento. Busca la menor altura de salida con la que da la vuelta sin despegarse (g = 10 m/s²).</p>
                 <p className="nb-caption">Arrastra el punto de la escala de altura de salida.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: altura mínima de salida para dar un rizo de 5 metros de radio">
-                  <line x1={20} x2={460} y1={270} y2={270} stroke={C.muted} />
-                  <path d={`M60,${Y(state.h)} Q110,270 200,270 L${LOOP.x},270`} fill="none" stroke={solved ? C.tangent : C.ink} strokeWidth={3} />
+                  <rect x={14} y={6} width={452} height={260} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                  <rect x={24} y={13} width={202} height={22} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                  <text x={125} y={28} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.ink}>
+                    {hsub("hace falta v² ≥ g·R = 50")}
+                  </text>
+                  <rect x={234} y={13} width={170} height={22} rx={8} fill={solved ? `${C.tangent}22` : !ok ? `${C.curve}1e` : "#fffef7"} stroke={solved ? C.tangent : !ok ? C.curve : "#d8ccb4"} />
+                  <text x={319} y={28} textAnchor="middle" fontSize={11} fontWeight={700} fill={solved ? C.tangent : !ok ? C.curve : C.ink}>
+                    {loopStatus}
+                  </text>
+                  <MontanaRusaSketch x={432} y={32} w={42} />
+
+                  <rect x={24} y={42} width={432} height={214} rx={11} fill="#fffef7" stroke="#ddd0b8" />
+                  <line x1={52} x2={442} y1={250} y2={250} stroke={C.muted} />
+                  <path d={`M74,${Y(state.h)} Q124,250 204,250 L${LOOP.x},250`} fill="none" stroke={solved ? C.tangent : C.ink} strokeWidth={3} strokeLinecap="round" />
                   <circle cx={LOOP.x} cy={LOOP.y} r={LOOP.r} fill="none" stroke={solved ? C.tangent : ok ? C.ink : C.curve} strokeWidth={3} />
-                  <line x1={LOOP.x} x2={440} y1={270} y2={270} stroke={C.ink} strokeWidth={3} />
-                  <circle cx={60} cy={Y(state.h) - 8} r={8} fill={C.point} />
-                  <line x1={40} x2={40} y1={270} y2={Y(state.h)} stroke={C.muted} />
-                  <text x={34} y={Y(state.h) + 4} textAnchor="end" fontSize={12} fill={C.ink}>
+                  <line x1={LOOP.x} x2={436} y1={250} y2={250} stroke={C.ink} strokeWidth={3} strokeLinecap="round" />
+                  <circle cx={74} cy={Y(state.h) - 8} r={8} fill={C.point} stroke="#fffef7" strokeWidth={1.5} />
+                  <line x1={52} x2={52} y1={250} y2={Y(state.h)} stroke={C.muted} strokeWidth={1.6} />
+                  <text x={48} y={Y(state.h) + 4} textAnchor="end" fontSize={11} fontWeight={700} fill={C.ink}>
                     {`${num(state.h, 1)} m`}
                   </text>
-                  <text x={LOOP.x} y={LOOP.y - LOOP.r - 12} textAnchor="middle" fontSize={12} fill={C.ink}>
-                    {v2 < 0 ? "no llega" : `v² arriba ${plainRelation(v2, 1)}`}
-                  </text>
-                  <text x={440} y={36} textAnchor="end" fontSize={12} fill={C.ink}>
-                    hace falta v² ≥ g·R = 50
+                  <rect x={LOOP.x - 66} y={LOOP.y - LOOP.r - 30} width={132} height={22} rx={7} fill="#faf6ec" stroke={solved ? C.tangent : ok ? C.ink : C.curve} />
+                  <text x={LOOP.x} y={LOOP.y - LOOP.r - 15} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={solved ? C.tangent : ok ? C.ink : C.curve}>
+                    {hsub(v2 < 0 ? "no llega" : `v² arriba ${plainRelation(v2, 1)}`)}
                   </text>
                   <Scale x0={150} y={300} width={210} min={H_MIN} max={H_MAX} step={0.5} value={state.h} label="altura de salida" unit="m" color={C.point} onChange={(v) => setState((s) => { const h = Math.round(v * 2) / 2; return s.h === h ? s : { h, checked: false }; })} />
                 </svg>

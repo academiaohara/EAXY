@@ -1,11 +1,11 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, SetStateAction } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Card, Link } from "./piezas";
+import { Badge, CadBackdrop, ForceArrow, TPAL, TecDefs, q, useLiveClock, useTecId } from "./dibujo-tec";
 import { Board, Strip, run, validProgram, type Cmd, type World } from "./robot";
 
 /** Tecnología 1.º ESO · 07 Pensamiento computacional · 7. Programación por bloques y depuración. */
@@ -30,11 +30,204 @@ export function checkDebug(program: readonly Cmd[]) {
   return { ok: true, message: `Conseguido: ${changed === 1 ? "cambiando un solo bloque" : `cambiando ${changed} bloques`}, el robot llega a la meta. Probar, localizar el fallo y corregirlo es depurar.` };
 }
 
-export default function L51Depuracion() {
-  const [state, setState] = useNotebookState("tec1-51", INITIAL, validate);
+function BlockCard({ x, y, title, sub, color }: { x: number; y: number; title: string; sub: string; color: string }) {
+  return (
+    <g>
+      <rect x={q(x)} y={q(y)} width={196} height={54} rx={7} fill="#ffffff" stroke={color} strokeWidth={1.4} />
+      <rect x={q(x)} y={q(y)} width={196} height={54} rx={7} fill={color} fillOpacity={0.09} />
+      <rect x={q(x + 16)} y={q(y)} width={26} height={4} rx={1.5} fill={color} />
+      <text x={q(x + 98)} y={q(y + 24)} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={color}>
+        {title}
+      </text>
+      <text x={q(x + 98)} y={q(y + 42)} textAnchor="middle" fontSize={10.5} fill={TPAL.muted}>
+        {sub}
+      </text>
+    </g>
+  );
+}
+
+function L51Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const t = useLiveClock(true, 1.2);
+
+  if (page === 0) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; piezas que encajan">Programar con bloques</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>En un entorno de bloques, como Scratch, las instrucciones están agrupadas por colores: movimiento, apariencia, sonido…</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Los bloques de control (repetir, si…, entonces) abrazan a otros: así se construyen bucles y condiciones. Las variables guardan datos.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Categorías de bloques: movimiento, apariencia, control y variables">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="CATEGORÍAS DE BLOQUES ENCAJABLES" />
+
+              <BlockCard x={32} y={48} title="movimiento" sub="avanzar, girar" color={TPAL.blueprint} />
+              <BlockCard x={252} y={48} title="apariencia" sub="decir, cambiar disfraz" color={TPAL.accent} />
+
+              {beat >= 1 && (
+                <g>
+                  <BlockCard x={32} y={118} title="control" sub="repetir, si…, entonces" color={TPAL.warn} />
+                  <BlockCard x={252} y={118} title="variables" sub="fijar, sumar" color={TPAL.ok} />
+
+                  {/* Bloque C encajado ejemplo */}
+                  <rect x={32} y={192} width={416} height={106} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+                  <path
+                    d="M52,206 L252,206 L252,230 L80,230 L80,266 L252,266 L252,284 L52,284 Z"
+                    fill={TPAL.warnSoft}
+                    stroke={TPAL.warn}
+                    strokeWidth={1.6}
+                    strokeLinejoin="round"
+                  />
+                  <text x={64} y={222} fontSize={11.5} fontWeight={700} fill={TPAL.warn}>
+                    repetir 4 veces
+                  </text>
+                  <rect x={86} y={236} width={140} height={24} rx={4} fill={TPAL.blueprintSoft} stroke={TPAL.blueprint} strokeWidth={1.3} />
+                  <text x={156} y={252} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={TPAL.blueprintDark}>
+                    ↑ avanzar
+                  </text>
+                  <Badge x={352} y={244} text="encaja sin errores" tone="ok" w={140} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    const phaseIdx = beat >= 1 ? Math.floor(t * 1.1) % 4 : Math.floor(t * 1.1) % 2;
+    const stages = [
+      { x: 240, y: 66, label: "1. probar", color: TPAL.blueprint, show: true },
+      { x: 374, y: 162, label: "2. localizar", color: TPAL.warn, show: true },
+      { x: 240, y: 266, label: "3. corregir una cosa", color: TPAL.ok, show: beat >= 1 },
+      { x: 106, y: 162, label: "4. volver a probar", color: TPAL.accent, show: beat >= 1 },
+    ];
+
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; probar, localizar, corregir">Depurar con método</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Primero se ejecuta el programa y se observa dónde se separa de lo esperado. El fallo suele estar justo antes de ese punto.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Se cambia una sola cosa y se vuelve a probar. Si no se arregla, se deshace el cambio y se busca otra causa.</p>
+              <Note tone="blue">Depurar es un ciclo: probar, localizar, corregir, volver a probar.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Ciclo de depuración: probar, localizar, corregir, volver a probar">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="CICLO DE DEPURACIÓN CON MÉTODO" />
+
+              <rect x={22} y={40} width={436} height={260} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+
+              <ForceArrow x1={314} y1={72} x2={364} y2={136} color={TPAL.steelStroke} width={2.2} />
+              {beat >= 1 && <ForceArrow x1={364} y1={186} x2={314} y2={252} color={TPAL.steelStroke} width={2.2} />}
+              {beat >= 1 && <ForceArrow x1={166} y1={252} x2={116} y2={186} color={TPAL.steelStroke} width={2.2} />}
+              {beat >= 1 && <ForceArrow x1={116} y1={136} x2={166} y2={72} color={TPAL.steelStroke} width={2.2} />}
+
+              {stages.map(
+                (st, idx) =>
+                  st.show && (
+                    <g key={st.label}>
+                      <rect
+                        x={st.x - 76}
+                        y={st.y - 20}
+                        width={152}
+                        height={40}
+                        rx={8}
+                        fill={phaseIdx === idx ? st.color : "#ffffff"}
+                        stroke={st.color}
+                        strokeWidth={phaseIdx === idx ? 2.2 : 1.5}
+                      />
+                      <text x={st.x} y={st.y + 4.5} textAnchor="middle" fontSize={12} fontWeight={700} fill={phaseIdx === idx ? "#ffffff" : st.color}>
+                        {st.label}
+                      </text>
+                    </g>
+                  ),
+              )}
+
+              <Badge x={240} y={162} text="1 cambio cada vez" tone="neutral" w={122} />
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkDebug(state.program) : null;
   const solved = result?.ok === true;
   const r = run(WORLD, state.program);
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Arregla el programa</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">Este programa debería llevar el robot a la meta, pero choca. Encuentra el bloque equivocado y cámbialo, sin añadir ni quitar bloques.</p>
+          <p className="nb-caption">Pulsa un bloque para cambiarlo: avanzar → girar a la izquierda → girar a la derecha. El recorrido se dibuja al momento.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: programa con un error que hace chocar al robot">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="DEPURACIÓN · LOCALIZA Y CORRIGE EL BUG" />
+
+            <Board world={WORLD} gx={120} gy={40} s={38} result={r} color={solved ? TPAL.ok : TPAL.blueprint} pulse={t} />
+
+            <rect x={22} y={208} width={436} height={90} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+            <Strip
+              program={state.program}
+              x0={32}
+              y0={224}
+              highlight={r.crashed ? r.trace.length - 2 : undefined}
+              onPick={(k) => setState((s) => ({ program: s.program.map((c, i) => (i === k ? NEXT[c] : c)), checked: false }))}
+            />
+            {Array.from({ length: BUGGY.length }, (_, k) => (
+              <text key={k} x={32 + k * 38 + 17} y={266} textAnchor="middle" fontSize={10} fontWeight={600} fill={k === r.trace.length - 2 && r.crashed ? TPAL.warn : TPAL.muted}>
+                {k + 1}
+              </text>
+            ))}
+            <Badge
+              x={240}
+              y={284}
+              text={r.crashed ? `choca en bloque ${r.trace.length - 1}: revisa el giro anterior` : r.atGoal ? "llega a la meta sin choques" : "sin choques, ajusta el camino"}
+              tone={r.crashed ? "warn" : r.atGoal ? "ok" : "blue"}
+              w={290}
+            />
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L51Depuracion() {
+  const [state, setState] = useNotebookState("tec1-51", INITIAL, validate);
+  const solved = state.checked && checkDebug(state.program).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -64,108 +257,8 @@ export default function L51Depuracion() {
   ];
 
   return (
-    <Notebook lessonId="tec1-51" title="Programación por bloques y depuración" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · piezas que encajan">Programar con bloques</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>En un entorno de bloques, como Scratch, las instrucciones están agrupadas por colores: movimiento, apariencia, sonido…</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Los bloques de control (repetir, si…, entonces) abrazan a otros: así se construyen bucles y condiciones. Las variables guardan datos.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Categorías de bloques: movimiento, apariencia, control y variables">
-                    <Card x={130} y={70} w={180} h={46} label="movimiento" sub="avanzar, girar" color={C.curve} />
-                    <Card x={350} y={70} w={180} h={46} label="apariencia" sub="decir, cambiar disfraz" color={C.point} />
-                    {beat >= 1 && <Card x={130} y={170} w={180} h={46} label="control" sub="repetir, si…, entonces" color={C.secant} />}
-                    {beat >= 1 && <Card x={350} y={170} w={180} h={46} label="variables" sub="fijar, sumar" color={C.tangent} />}
-                    {beat >= 1 && (
-                      <g>
-                        <path d="M60,230 L200,230 L200,246 L80,246 L80,276 L200,276 L200,292 L60,292 Z" fill={`${C.secant}22`} stroke={C.secant} strokeWidth={1.6} />
-                        <text x={70} y={243} fontSize={11} fill={C.secant}>
-                          repetir 4 veces
-                        </text>
-                        <rect x={86} y={250} width={100} height={22} rx={4} fill={`${C.curve}22`} stroke={C.curve} />
-                        <text x={136} y={265} textAnchor="middle" fontSize={11} fill={C.curve}>
-                          avanzar
-                        </text>
-                      </g>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · probar, localizar, corregir">Depurar con método</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Primero se ejecuta el programa y se observa dónde se separa de lo esperado. El fallo suele estar justo antes de ese punto.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Se cambia una sola cosa y se vuelve a probar. Si no se arregla, se deshace el cambio y se busca otra causa.</p>
-                    <Note tone="blue">Depurar es un ciclo: probar, localizar, corregir, volver a probar.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Ciclo de depuración: probar, localizar, corregir, volver a probar">
-                    <Card x={240} y={50} w={160} h={40} label="probar" color={C.curve} />
-                    <Link x1={320} y1={50} x2={380} y2={130} />
-                    <Card x={380} y={160} w={160} h={40} label="localizar" color={C.secant} />
-                    {beat >= 1 && <Link x1={380} y1={180} x2={320} y2={262} />}
-                    {beat >= 1 && <Card x={240} y={270} w={160} h={40} label="corregir una cosa" color={C.tangent} />}
-                    {beat >= 1 && <Link x1={160} y1={262} x2={100} y2={180} />}
-                    {beat >= 1 && <Card x={100} y={160} w={160} h={40} label="volver a probar" color={C.point} />}
-                    {beat >= 1 && <Link x1={100} y1={140} x2={160} y2={56} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Arregla el programa</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">Este programa debería llevar el robot a la meta, pero choca. Encuentra el bloque equivocado y cámbialo, sin añadir ni quitar bloques.</p>
-                <p className="nb-caption">Pulsa un bloque para cambiarlo: avanzar → girar a la izquierda → girar a la derecha. El recorrido se dibuja al momento.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: programa con un error que hace chocar al robot">
-                  <Board world={WORLD} gx={120} gy={20} s={40} result={r} color={solved ? C.tangent : C.curve} />
-                  <Strip
-                    program={state.program}
-                    x0={32}
-                    y0={220}
-                    highlight={r.crashed ? r.trace.length - 2 : undefined}
-                    onPick={(k) => setState((s) => ({ program: s.program.map((c, i) => (i === k ? NEXT[c] : c)), checked: false }))}
-                  />
-                  {Array.from({ length: BUGGY.length }, (_, k) => (
-                    <text key={k} x={32 + k * 38 + 17} y={262} textAnchor="middle" fontSize={10} fill={C.muted}>
-                      {k + 1}
-                    </text>
-                  ))}
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-51" title="Programación por bloques y depuración" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L51Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

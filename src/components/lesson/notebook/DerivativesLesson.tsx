@@ -1,6 +1,7 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "./notebook";
+import { SmartLabel } from "@/components/lesson/labels";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "./notebook";
 import { useNotebookState } from "./state";
 import {
   CartesianPlane,
@@ -126,16 +127,16 @@ function PointLabel({
   side?: 1 | -1;
 }) {
   return (
-    <text
-      x={plot.x(x) + side * 14}
-      y={plot.y(x * x) - 10}
+    <SmartLabel
+      at={[plot.x(x), plot.y(x * x)]}
+      dx={side * 14}
+      dy={-10}
       textAnchor={side < 0 ? "end" : "start"}
-      fill={color}
+      color={color}
       fontSize={15}
-      pointerEvents="none"
     >
       {name}
-    </text>
+    </SmartLabel>
   );
 }
 
@@ -378,7 +379,7 @@ function ExploreSheet({
   const s = derivativeSample(state.a, state.b);
   return (
     <>
-      <PageHeading eyebrow="Explorar · una tasa media">
+      <PageHeading eyebrow="Explorar; una tasa media">
         Entre dos puntos, una pendiente
       </PageHeading>
       <div className="nb-columns">
@@ -496,7 +497,7 @@ function ApproachSheet({
   const atLimit = beat === APPROACH.length - 1;
   return (
     <>
-      <PageHeading eyebrow="Comparar · promedio e instante">
+      <PageHeading eyebrow="Comparar; promedio e instante">
         Acercar Q no es hacerlo coincidir
       </PageHeading>
       <div className="nb-columns">
@@ -604,7 +605,7 @@ function LimitSheet({ beat }: { beat: number }) {
   ];
   return (
     <>
-      <PageHeading eyebrow="Desarrollar · una definición">
+      <PageHeading eyebrow="Desarrollar; una definición">
         Qué significa h → 0
       </PageHeading>
       <div className="nb-columns">
@@ -691,7 +692,7 @@ function DerivativeFunctionSheet({
     slope = 2 * a;
   return (
     <>
-      <PageHeading eyebrow="Relacionar · función y función derivada">
+      <PageHeading eyebrow="Relacionar; función y función derivada">
         La pendiente también es una función
       </PageHeading>
       <div className="nb-columns">
@@ -785,7 +786,7 @@ function ChallengeSheet({
 }) {
   return (
     <>
-      <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+      <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
         Haz que la recta sea tangente
       </PageHeading>
       <div className="nb-columns">
@@ -799,9 +800,7 @@ function ChallengeSheet({
             pendiente. Con H seleccionado también sirven las flechas ↑ ↓.
           </p>
           <div className="nb-controls" data-notebook-interactive>
-            <button type="button" onClick={onCheck}>
-              Comprobar construcción
-            </button>
+            <CheckButton onClick={onCheck} />
             <button type="button" onClick={onReset}>
               Reiniciar recta
             </button>

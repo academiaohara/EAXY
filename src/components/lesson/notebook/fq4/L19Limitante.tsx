@@ -1,13 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Rail } from "../fq2/atomo";
+import { Mixture } from "./reacciones";
 import { num } from "../fq2/movimiento";
 
+import { hsub } from "../svg-sub";
 /** Física y Química 4.º ESO · 05 Reacciones químicas · 3. Reactivo limitante y rendimiento. */
 
 /** Reto: 2 H₂ + O₂ → 2 H₂O con 3 mol de O₂. ¿Cuántos moles de H₂ hay que poner para que no sobre nada? */
@@ -95,12 +96,12 @@ export default function L19Limitante() {
   ];
 
   return (
-    <Notebook lessonId="fq4-19" title="Reactivo limitante y rendimiento" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-19" title="Reactivo limitante y rendimiento" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · limitante y exceso">El reactivo que se acaba</PageHeading>
+              <PageHeading eyebrow="Explicar; limitante y exceso">El reactivo que se acaba</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -112,21 +113,42 @@ export default function L19Limitante() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Hidrógeno limitante y oxígeno en exceso">
+                    <rect x={16} y={12} width={448} height={134} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                    <rect x={28} y={22} width={268} height={20} rx={10} fill={`${C.curve}1c`} stroke={`${C.curve}55`} />
+                    <text x={162} y={36} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.curve}>
+                      {hsub("MEZCLA INICIAL · 4 mol H₂ + 4 mol O₂")}
+                    </text>
+                    <text x={126} y={66} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.ink}>
+                      {hsub("4 H₂")}
+                    </text>
                     {[0, 1, 2, 3].map((i) => (
-                      <H2 key={`h${i}`} x={80 + i * 40} y={110} />
+                      <H2 key={`h${i}`} x={68 + i * 40} y={100} />
                     ))}
+                    <text x={346} y={66} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.derivative}>
+                      {hsub("4 O₂")}
+                    </text>
                     {[0, 1, 2, 3].map((i) => (
-                      <O2 key={`o${i}`} x={290 + i * 44} y={110} faded={beat >= 1 && i >= 2} />
+                      <O2 key={`o${i}`} x={282 + i * 44} y={100} faded={beat >= 1 && i >= 2} />
                     ))}
+
                     {beat >= 1 && (
-                      <>
-                        {[0, 1, 2, 3].map((i) => (
-                          <H2O key={`w${i}`} x={110 + i * 44} y={220} />
-                        ))}
-                        <text x={355} y={160} textAnchor="middle" fontSize={13} fill={C.muted}>
-                          sobran 2 O₂
+                      <g>
+                        <rect x={16} y={160} width={448} height={146} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                        <rect x={28} y={170} width={240} height={20} rx={10} fill={`${C.tangent}1c`} stroke={`${C.tangent}55`} />
+                        <text x={148} y={184} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.tangent}>
+                          {hsub("SE FORMAN 4 mol H₂O")}
                         </text>
-                      </>
+                        {[0, 1, 2, 3].map((i) => (
+                          <H2O key={`w${i}`} x={82 + i * 48} y={232} />
+                        ))}
+                        <rect x={290} y={208} width={154} height={68} rx={9} fill="#faf6ec" stroke="#d9d0be" />
+                        <text x={367} y={232} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.curve}>
+                          {hsub("H₂: limitante (se agota)")}
+                        </text>
+                        <text x={367} y={256} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.derivative}>
+                          {hsub("O₂: sobran 2 mol")}
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -136,7 +158,7 @@ export default function L19Limitante() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · real frente a teórico">Rendimiento</PageHeading>
+              <PageHeading eyebrow="Explicar; real frente a teórico">Rendimiento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -149,15 +171,55 @@ export default function L19Limitante() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Barra de rendimiento del 75 por ciento">
-                    <rect x={90} y={140} width={300} height={40} rx={6} fill="#fffef7" stroke={C.ink} />
-                    {beat >= 1 && <rect x={90} y={140} width={225} height={40} rx={6} fill={`${C.tangent}66`} />}
-                    <text x={90} y={125} fontSize={13} fill={C.ink}>
-                      teórico: 36 g
+                    <rect x={14} y={14} width={452} height={292} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                    <rect x={28} y={26} width={286} height={22} rx={11} fill={`${C.tangent}1c`} stroke={`${C.tangent}55`} />
+                    <text x={171} y={41} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.tangent}>
+                      RENDIMIENTO REAL FRENTE A TEÓRICO
                     </text>
+
+                    <text x={80} y={110} fontSize={13} fontWeight={700} fill={C.ink}>
+                      máximo teórico (100 %)
+                    </text>
+                    <text x={400} y={110} textAnchor="end" fontSize={13} fontWeight={700} fill={C.muted}>
+                      36 g
+                    </text>
+
+                    <rect x={80} y={124} width={320} height={44} rx={8} fill="#faf6ec" stroke={C.ink} strokeWidth={1.4} />
                     {beat >= 1 && (
-                      <text x={202} y={210} textAnchor="middle" fontSize={14} fill={C.tangent}>
-                        obtenido: 27 g · 75 %
-                      </text>
+                      <>
+                        <rect x={80} y={124} width={240} height={44} rx={8} fill={`${C.tangent}55`} stroke={C.tangent} strokeWidth={1.4} />
+                        <rect x={320} y={124} width={80} height={44} rx={4} fill={`${C.derivative}1e`} />
+                        <text x={200} y={151} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.tangent}>
+                          27 g · 75 %
+                        </text>
+                        <text x={360} y={150} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.derivative}>
+                          −9 g
+                        </text>
+                      </>
+                    )}
+
+                    {[0, 25, 50, 75, 100].map((p) => {
+                      const tx = 80 + (p / 100) * 320;
+                      return (
+                        <g key={p}>
+                          <line x1={tx} x2={tx} y1={170} y2={178} stroke={C.muted} />
+                          <text x={tx} y={192} textAnchor="middle" fontSize={10.5} fill={C.muted}>
+                            {`${p}%`}
+                          </text>
+                        </g>
+                      );
+                    })}
+
+                    {beat >= 1 && (
+                      <g>
+                        <rect x={60} y={222} width={360} height={54} rx={9} fill="#faf6ec" stroke="#d9d0be" />
+                        <text x={240} y={246} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.tangent}>
+                          rendimiento = 27 / 36 · 100 = 75 %
+                        </text>
+                        <text x={240} y={265} textAnchor="middle" fontSize={11} fill={C.muted}>
+                          las pérdidas se deben a impurezas o reacciones incompletas
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -166,36 +228,19 @@ export default function L19Limitante() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Mezcla sin que sobre nada</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Mezcla sin que sobre nada</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">En 2 H₂ + O₂ → 2 H₂O hay 3 mol de O₂. ¿Cuántos moles de H₂ hay que añadir para que reaccionen por completo los dos?</p>
-                <p className="nb-caption">Arrastra el punto del carril de H₂. Las moléculas apagadas son las que sobran.</p>
+                <p className="nb-caption">Pulsa +1 mol para añadir H₂. Pulsa una pareja de hidrógenos para retirarla. Cada dibujo representa 1 mol. El porcentaje indica cuánto se consume de cada mol de oxígeno.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: moles de hidrógeno para reaccionar con 3 moles de oxígeno">
-                  <text x={40} y={60} fontSize={13} fill={C.muted}>
-                    reactivos
-                  </text>
-                  {Array.from({ length: state.h }, (_, i) => (
-                    <H2 key={`h${i}`} x={60 + i * 34} y={90} faded={i >= r.water} />
-                  ))}
-                  {Array.from({ length: O2_MOL }, (_, i) => (
-                    <O2 key={`o${i}`} x={340 + i * 44} y={90} faded={i >= O2_MOL - r.leftO2} />
-                  ))}
-                  <text x={40} y={150} fontSize={13} fill={C.muted}>
-                    productos
-                  </text>
-                  {Array.from({ length: r.water }, (_, i) => (
-                    <H2O key={`w${i}`} x={70 + i * 44} y={185} />
-                  ))}
-                  <Rail x0={120} y={270} width={240} value={state.h} max={8} label="H₂ (mol)" color={solved ? C.tangent : C.ink} onChange={(h) => setState((s) => (s.h === h ? s : { h, checked: false }))} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" data-notebook-interactive aria-label="Reto: moles de hidrógeno para reaccionar con 3 moles de oxígeno">
+                  <Mixture h={state.h} {...r} change={(h) => setState({ h, checked: false })} />
                 </svg>
               </div>
             </div>

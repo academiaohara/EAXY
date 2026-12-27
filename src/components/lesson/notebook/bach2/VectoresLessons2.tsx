@@ -63,7 +63,7 @@ export function V43Vectorial() {
       check={(s) => checkVectorial(s.w as V3)}
       theory={[
         {
-          eyebrow: "Explicar · definición",
+          eyebrow: "Explicar; definición",
           title: "Un vector perpendicular a los dos",
           say: "u × v es un vector perpendicular a u y a v, con el sentido de la regla de la mano derecha y de módulo |u||v| sen α.",
           doubt: ["¿Qué dice la mano derecha?", "Dedos de u hacia v: el pulgar marca el sentido de u × v."],
@@ -78,7 +78,7 @@ export function V43Vectorial() {
           ),
         },
         {
-          eyebrow: "Explicar · cálculo",
+          eyebrow: "Explicar; cálculo",
           title: "Con un determinante",
           say: "Se calcula como un determinante con i, j, k en la primera fila y las componentes de u y v debajo.",
           doubt: ["¿Es un determinante de verdad?", "Es una regla para recordar las componentes: se desarrolla por la primera fila."],
@@ -93,7 +93,7 @@ export function V43Vectorial() {
           ),
         },
         {
-          eyebrow: "Explicar · propiedades",
+          eyebrow: "Explicar; propiedades",
           title: "Propiedades",
           say: "No es conmutativo: v × u = −(u × v). Si u y v son paralelos, u × v = 0.",
           doubt: ["¿u × u?", "Es el vector nulo: un vector es paralelo a sí mismo."],
@@ -148,7 +148,7 @@ export function V44Areas() {
       check={(s) => checkNormal(s.w as V3)}
       theory={[
         {
-          eyebrow: "Explicar · área",
+          eyebrow: "Explicar; área",
           title: "El módulo es un área",
           say: "|u × v| es el área del paralelogramo que forman u y v; la mitad, la del triángulo.",
           doubt: ["¿Por qué?", "Base |u| por altura |v| sen α."],
@@ -163,7 +163,7 @@ export function V44Areas() {
           ),
         },
         {
-          eyebrow: "Explicar · normal",
+          eyebrow: "Explicar; normal",
           title: "Un vector normal al plano",
           say: "u × v es perpendicular al plano que contiene a u y v: es un vector normal.",
           doubt: ["¿Para qué sirve?", "Para escribir la ecuación de un plano y para hallar perpendiculares."],
@@ -177,7 +177,7 @@ export function V44Areas() {
           ),
         },
         {
-          eyebrow: "Explicar · cálculo",
+          eyebrow: "Explicar; cálculo",
           title: "Área de un triángulo",
           say: "Con los vértices, se forman dos lados desde un mismo vértice, se multiplican vectorialmente y se divide el módulo entre 2.",
           doubt: ["¿Importa el vértice?", "No: cualquier par de lados desde un vértice común da el mismo área."],
@@ -212,7 +212,7 @@ export function V44Areas() {
               <Axes3 />
               <Poly pts={[A44, B44, C44]} color={C.secant} />
               <Arrow3 from={g} to={add(g, n.map((c) => c * 0.25) as V3)} color={ink} label="n" />
-              <T x={390} y={40} size={13} bold color={ink}>{`n·AB = ${es(dot(n, ab))} · n·AC = ${es(dot(n, ac))}`}</T>
+              <T x={390} y={40} size={13} bold color={ink}>{`n·AB = ${es(dot(n, ab))}; n·AC = ${es(dot(n, ac))}`}</T>
               <Sliders3 vals={s.w} min={-2} max={6} names={["Componente x de n", "Componente y de n", "Componente z de n"]} color={ink} onChange={(i, v) => set((q) => ({ ...q, w: q.w.map((x, t) => (t === i ? v : x)) }))} />
             </Svg>
           );
@@ -235,7 +235,7 @@ export function V45Mixto() {
       check={(s) => checkCoplanares(s.c)}
       theory={[
         {
-          eyebrow: "Explicar · definición",
+          eyebrow: "Explicar; definición",
           title: "Escalar por vectorial",
           say: "El producto mixto [u, v, w] = u · (v × w) es un número: el determinante de las tres filas de componentes.",
           doubt: ["¿Qué significa?", "Su valor absoluto es el volumen del paralelepípedo que forman los tres."],
@@ -251,7 +251,7 @@ export function V45Mixto() {
           ),
         },
         {
-          eyebrow: "Explicar · orden",
+          eyebrow: "Explicar; orden",
           title: "El orden importa al signo",
           say: "Intercambiar dos vectores cambia el signo del producto mixto (como permutar filas de un determinante).",
           doubt: ["¿Y si los rotamos?", "Rotar [u, v, w] → [v, w, u] no cambia el signo: son dos intercambios."],
@@ -266,7 +266,7 @@ export function V45Mixto() {
           ),
         },
         {
-          eyebrow: "Explicar · coplanares",
+          eyebrow: "Explicar; coplanares",
           title: "Coplanares: producto mixto 0",
           say: "Si los tres vectores están en un plano, el paralelepípedo se aplasta y el producto mixto vale 0.",
           doubt: ["¿Es lo mismo que dependientes?", "Sí: tres vectores coplanares son linealmente dependientes."],
@@ -317,7 +317,7 @@ export function V46Volumen() {
       check={(s) => checkTetraedro(s.h)}
       theory={[
         {
-          eyebrow: "Explicar · paralelepípedo",
+          eyebrow: "Explicar; paralelepípedo",
           title: "El valor absoluto del producto mixto",
           say: "El volumen del paralelepípedo es el valor absoluto del producto mixto de sus tres aristas desde un vértice.",
           doubt: ["¿Por qué valor absoluto?", "El producto mixto puede ser negativo según el orden; el volumen no."],
@@ -333,7 +333,7 @@ export function V46Volumen() {
           ),
         },
         {
-          eyebrow: "Explicar · tetraedro",
+          eyebrow: "Explicar; tetraedro",
           title: "El tetraedro es un sexto",
           say: "Un tetraedro con las mismas tres aristas tiene un sexto del volumen del paralelepípedo.",
           doubt: ["¿Por qué un sexto?", "Es un tercio de un prisma triangular, que es la mitad del paralelepípedo."],
@@ -347,7 +347,7 @@ export function V46Volumen() {
           ),
         },
         {
-          eyebrow: "Explicar · altura",
+          eyebrow: "Explicar; altura",
           title: "Despejar una altura",
           say: "Si se conoce el volumen y el área de la base, la altura sale de V = ⅓ · base · altura.",
           doubt: ["¿Y la distancia de un punto a un plano?", "Es la altura de un tetraedro: se calcula así en geometría métrica."],
@@ -400,7 +400,7 @@ export function V47Paralelogramo() {
       check={(s) => checkCuartoVertice(s.w as V3)}
       theory={[
         {
-          eyebrow: "Explicar · herramientas",
+          eyebrow: "Explicar; herramientas",
           title: "Tres herramientas",
           say: "Vector entre dos puntos, punto medio y baricentro: con ellos se resuelven muchos problemas de puntos.",
           doubt: ["¿Qué es el baricentro?", "La media de las coordenadas de los tres vértices del triángulo."],
@@ -414,7 +414,7 @@ export function V47Paralelogramo() {
           ),
         },
         {
-          eyebrow: "Explicar · paralelogramo",
+          eyebrow: "Explicar; paralelogramo",
           title: "El cuarto vértice",
           say: "En un paralelogramo ABCD, AB = DC. De ahí sale D = A + C − B.",
           doubt: ["¿Y si el orden es otro?", "Depende de qué vértices son consecutivos: hay tres paralelogramos posibles con tres puntos."],
@@ -427,7 +427,7 @@ export function V47Paralelogramo() {
           ),
         },
         {
-          eyebrow: "Explicar · comprobar",
+          eyebrow: "Explicar; comprobar",
           title: "Comprobar con vectores",
           say: "Para comprobar un paralelogramo basta ver que dos lados opuestos son el mismo vector.",
           doubt: ["¿Y las diagonales?", "Se cortan en su punto medio: también sirve para comprobar."],
@@ -483,7 +483,7 @@ export function V48Problemas() {
       check={(s) => checkPerp3(s.a)}
       theory={[
         {
-          eyebrow: "Explicar · elegir",
+          eyebrow: "Explicar; elegir",
           title: "Qué producto uso",
           say: "Escalar para ángulos y perpendicularidad; vectorial para áreas y normales; mixto para volúmenes y coplanaridad.",
           doubt: ["¿Y para paralelos?", "Componentes proporcionales, o producto vectorial nulo."],
@@ -500,7 +500,7 @@ export function V48Problemas() {
           ),
         },
         {
-          eyebrow: "Explicar · área",
+          eyebrow: "Explicar; área",
           title: "Área de un triángulo",
           say: "Con A(1,2,0), B(3,2,1), C(1,5,2): AB × AC = (−3, −4, 6), de módulo √61. El área es √61/2.",
           doubt: ["¿Puedo dejarlo con raíz?", "Sí: √61/2 es exacto; ≈ 3,9 si se pide aproximado."],
@@ -513,7 +513,7 @@ export function V48Problemas() {
           ),
         },
         {
-          eyebrow: "Explicar · perpendicular",
+          eyebrow: "Explicar; perpendicular",
           title: "Un ángulo recto",
           say: "Para que dos vectores sean perpendiculares se iguala su producto escalar a 0 y se despeja.",
           doubt: ["¿Y si hay dos incógnitas?", "Hace falta otra condición: por ejemplo, el módulo."],

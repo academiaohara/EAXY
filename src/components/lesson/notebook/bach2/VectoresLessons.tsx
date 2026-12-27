@@ -99,7 +99,7 @@ export function V37Puntos() {
       check={(s) => checkPuntoMedio(s.b as V3)}
       theory={[
         {
-          eyebrow: "Explicar · coordenadas",
+          eyebrow: "Explicar; coordenadas",
           title: "Coordenadas y componentes",
           say: "Un punto del espacio tiene tres coordenadas. El vector AB tiene por componentes «extremo menos origen».",
           doubt: ["¿Y un vector libre?", "Todos los vectores con las mismas componentes son el mismo vector libre, estén donde estén."],
@@ -113,7 +113,7 @@ export function V37Puntos() {
           ),
         },
         {
-          eyebrow: "Explicar · módulo",
+          eyebrow: "Explicar; módulo",
           title: "El módulo",
           say: "El módulo es la longitud del vector. Sale de aplicar Pitágoras dos veces.",
           doubt: ["¿Por qué dos veces?", "Primero en el suelo (x, y) y luego con la altura z."],
@@ -126,7 +126,7 @@ export function V37Puntos() {
           ),
         },
         {
-          eyebrow: "Explicar · punto medio",
+          eyebrow: "Explicar; punto medio",
           title: "El punto medio",
           say: "El punto medio de A y B es la media de sus coordenadas.",
           doubt: ["¿Y si conozco A y el punto medio?", "B = 2M − A: el punto medio está a mitad de camino."],
@@ -190,7 +190,7 @@ export function V38Combinaciones() {
       check={(s) => checkCombinacion(s.a, s.b)}
       theory={[
         {
-          eyebrow: "Explicar · operaciones",
+          eyebrow: "Explicar; operaciones",
           title: "Suma y producto por un número",
           say: "Se opera componente a componente. Geométricamente, la suma es la diagonal del paralelogramo y k·u alarga, acorta o invierte el vector.",
           doubt: ["¿Y la resta?", "u − v = u + (−v): de la punta de v a la punta de u."],
@@ -205,7 +205,7 @@ export function V38Combinaciones() {
           ),
         },
         {
-          eyebrow: "Explicar · paralelos",
+          eyebrow: "Explicar; paralelos",
           title: "Vectores paralelos",
           say: "Dos vectores son paralelos si uno es múltiplo del otro: sus componentes son proporcionales.",
           doubt: ["¿(2, 4, 6) y (1, 2, 3)?", "Sí: el primero es el doble del segundo."],
@@ -218,7 +218,7 @@ export function V38Combinaciones() {
           ),
         },
         {
-          eyebrow: "Explicar · combinación",
+          eyebrow: "Explicar; combinación",
           title: "Combinación lineal",
           say: "w es combinación lineal de u y v si w = a·u + b·v para ciertos números a y b.",
           doubt: ["¿Cómo se hallan a y b?", "Igualando componentes: un sistema de tres ecuaciones con dos incógnitas."],
@@ -273,7 +273,7 @@ export function V39Base() {
       check={(s) => checkDependientes(s.m)}
       theory={[
         {
-          eyebrow: "Explicar · base",
+          eyebrow: "Explicar; base",
           title: "Tres vectores que forman una base",
           say: "Tres vectores forman una base si son linealmente independientes: ninguno es combinación de los otros. Entonces todo vector se escribe de forma única con ellos.",
           doubt: ["¿Por qué tres?", "El espacio tiene dimensión 3: hacen falta tres direcciones independientes."],
@@ -287,7 +287,7 @@ export function V39Base() {
           ),
         },
         {
-          eyebrow: "Explicar · criterio",
+          eyebrow: "Explicar; criterio",
           title: "El criterio del determinante",
           say: "Con las componentes en filas, forman base si y solo si el determinante no es 0. Si vale 0, son coplanares.",
           doubt: ["¿Qué significa coplanares?", "Que los tres caben en un mismo plano: uno es combinación de los otros dos."],
@@ -299,7 +299,7 @@ export function V39Base() {
           ),
         },
         {
-          eyebrow: "Explicar · coplanares",
+          eyebrow: "Explicar; coplanares",
           title: "Cuando se aplastan en un plano",
           say: "Si el determinante es 0, el paralelepípedo que forman tiene volumen 0: los tres vectores están en un plano.",
           doubt: ["¿Y si dos son paralelos?", "Entonces también son dependientes: el determinante sale 0."],
@@ -373,7 +373,7 @@ export function V40Escalar() {
       check={(s) => checkAnguloEscalar(s.k * 15)}
       theory={[
         {
-          eyebrow: "Explicar · definición",
+          eyebrow: "Explicar; definición",
           title: "El producto escalar es un número",
           say: "u·v = |u| |v| cos α. Geométricamente, es |u| por la proyección de v sobre u.",
           doubt: ["¿Puede ser negativo?", "Sí, si el ángulo es obtuso: la proyección cae hacia atrás."],
@@ -385,7 +385,7 @@ export function V40Escalar() {
           ),
         },
         {
-          eyebrow: "Explicar · componentes",
+          eyebrow: "Explicar; componentes",
           title: "Expresión analítica",
           say: "Con componentes en una base ortonormal, se multiplican componente a componente y se suma.",
           doubt: ["¿Ortonormal?", "Vectores de la base perpendiculares y de módulo 1, como i, j, k."],
@@ -398,7 +398,7 @@ export function V40Escalar() {
           ),
         },
         {
-          eyebrow: "Explicar · propiedades",
+          eyebrow: "Explicar; propiedades",
           title: "Propiedades",
           say: "Es conmutativo, distributivo, y u·u = |u|². Si u·v = 0 con vectores no nulos, son perpendiculares.",
           doubt: ["¿u·u?", "Es el cuadrado del módulo: |u|² = u·u."],
@@ -443,7 +443,7 @@ export function V41Angulos() {
       check={(s) => checkAngulo(s.k * 15)}
       theory={[
         {
-          eyebrow: "Explicar · ángulo",
+          eyebrow: "Explicar; ángulo",
           title: "Despejar el coseno",
           say: "De la definición del producto escalar se despeja el coseno del ángulo.",
           doubt: ["¿Qué dice el signo?", "Positivo: agudo. Negativo: obtuso. Cero: perpendiculares."],
@@ -456,7 +456,7 @@ export function V41Angulos() {
           ),
         },
         {
-          eyebrow: "Explicar · directores",
+          eyebrow: "Explicar; directores",
           title: "Cosenos directores",
           say: "Son los cosenos de los ángulos que forma v con los tres ejes: cada componente entre el módulo.",
           doubt: ["¿Cuánto suman sus cuadrados?", "Siempre 1."],
@@ -469,7 +469,7 @@ export function V41Angulos() {
           ),
         },
         {
-          eyebrow: "Explicar · signo",
+          eyebrow: "Explicar; signo",
           title: "Agudo, recto u obtuso",
           say: "No hace falta calcular el ángulo para saber su tipo: basta el signo del producto escalar.",
           doubt: ["¿Y si es 0?", "Perpendiculares: 90°."],
@@ -494,7 +494,7 @@ export function V41Angulos() {
           <Svg label="Reto: ángulo entre vectores" group>
             <Ang deg={s.k * 15} color={ink} proj={false} />
             <T x={380} y={40} size={14} bold color={ink}>{`α = ${s.k * 15}°`}</T>
-            <T x={380} y={64} size={12} color={C.muted}>{`|u| = ${es(norm([1, 1, 0]), 3)} · u·v = ${dot([1, 1, 0], [0, 1, 1])}`}</T>
+            <T x={380} y={64} size={12} color={C.muted}>{`|u| = ${es(norm([1, 1, 0]), 3)}; u·v = ${dot([1, 1, 0], [0, 1, 1])}`}</T>
             <Slider x0={120} w={300} y={290} min={0} max={12} value={s.k} label="Transportador" color={ink} text="α" onChange={(k) => set((q) => ({ ...q, k }))} />
           </Svg>
         ),
@@ -517,7 +517,7 @@ export function V42Perpendicular() {
       check={(s) => checkPerpendicular(s.b)}
       theory={[
         {
-          eyebrow: "Explicar · proyección",
+          eyebrow: "Explicar; proyección",
           title: "Proyección de un vector sobre otro",
           say: "La proyección de v sobre u es la sombra de v sobre la recta de u: (u·v)/|u|. El vector proyección es esa longitud en la dirección de u.",
           doubt: ["¿Y si sale negativa?", "La sombra cae en sentido contrario a u."],
@@ -529,7 +529,7 @@ export function V42Perpendicular() {
           ),
         },
         {
-          eyebrow: "Explicar · unitario",
+          eyebrow: "Explicar; unitario",
           title: "Vector unitario",
           say: "Dividiendo un vector entre su módulo se obtiene un vector de módulo 1 con la misma dirección y sentido.",
           doubt: ["¿Para qué sirve?", "Para dar solo una dirección, sin longitud."],
@@ -542,7 +542,7 @@ export function V42Perpendicular() {
           ),
         },
         {
-          eyebrow: "Explicar · perpendicular",
+          eyebrow: "Explicar; perpendicular",
           title: "Vectores perpendiculares",
           say: "Dos vectores no nulos son perpendiculares si su producto escalar es 0.",
           doubt: ["¿Cómo encuentro uno perpendicular a (a, b)?", "En el plano, (−b, a) o (b, −a)."],

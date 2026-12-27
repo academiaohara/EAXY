@@ -91,7 +91,7 @@ function Salto({ x1, x2, y, h, color }: { x1: number; x2: number; y: number; h: 
   return (
     <g>
       <path d={`M ${x1} ${y} Q ${mid} ${y - h * 1.6} ${x2} ${y}`} fill="none" stroke={color} strokeWidth={3} />
-      <polygon points={quadArrowHead(mid, y - h * 0.8, x2, y, 11)} fill={color} />
+      <polygon points={quadArrowHead(mid, y - h * 1.6, x2, y, 11)} fill={color} />
     </g>
   );
 }

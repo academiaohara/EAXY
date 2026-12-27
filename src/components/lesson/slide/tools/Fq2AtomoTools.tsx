@@ -219,7 +219,7 @@ export function ConstruirAtomoFq2Explorador({ block }: { block: ToolBlock }) {
         <AtomoBohr cx={150} cy={110} p={s.p} n={s.n} e={s.e} />
         <text x={300} y={70} fill={MANIM.yellow} fontSize={34} fontWeight={700}>{notacion(s.p, A, carga)}</text>
         <text x={300} y={104} fill={MANIM.ink} fontSize={16}>{el ? `${el.nombre} (${el.tipo})` : "—"}</text>
-        <text x={300} y={134} fill={MANIM.muted} fontSize={14}>{`Capas: ${capas(s.e).join(" · ") || "—"}`}</text>
+        <text x={300} y={134} fill={MANIM.muted} fontSize={14}>{`Capas: ${capas(s.e).join("; ") || "—"}`}</text>
       </Svg>
       <Readout>
         <Stat color={MANIM.red} label="Número atómico Z (protones)">{`${s.p}`}</Stat>
@@ -306,7 +306,7 @@ export function TablaPeriodicaFq2Explorador({ block }: { block: ToolBlock }) {
         {Array.from({ length: 18 }, (_, g) => <text key={g} x={x0 + g * cw + 11} y={14} textAnchor="middle" fill={MANIM.muted} fontSize={9}>{g + 1}</text>)}
         {[1, 2, 3, 4].map((p) => <text key={p} x={8} y={y0 + (p - 1) * ch + 18} textAnchor="middle" fill={MANIM.muted} fontSize={9}>{p}</text>)}
         <text x={x0 + 4 * cw} y={y0 + 1 * ch + 14} fill={MANIM.yellow} fontSize={14} fontWeight={700}>{`${el.nombre} (${el.sim})`}</text>
-        <text x={x0 + 4 * cw} y={y0 + 2 * ch + 4} fill={MANIM.muted} fontSize={12}>{`Z = ${s.Z} · grupo ${pos.grupo} · periodo ${pos.periodo}`}</text>
+        <text x={x0 + 4 * cw} y={y0 + 2 * ch + 4} fill={MANIM.muted} fontSize={12}>{`Z = ${s.Z}; grupo ${pos.grupo}; periodo ${pos.periodo}`}</text>
         <Seg a={[x0, 154]} b={[x0 + 18 * cw, 154]} color={MANIM.grid} width={1} />
         {(Object.keys(COLOR_TIPO) as Tipo[]).map((t, i) => (
           <g key={t}>
@@ -318,7 +318,7 @@ export function TablaPeriodicaFq2Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.yellow} label="Elemento">{`${el.nombre} (${el.sim})`}</Stat>
         <Stat color={MANIM.green} label="Tipo">{el.tipo}</Stat>
-        <Stat color={MANIM.blue} label="Electrones por capas">{capas(s.Z).join(" · ")}</Stat>
+        <Stat color={MANIM.blue} label="Electrones por capas">{capas(s.Z).join("; ")}</Stat>
         <Stat color={MANIM.purple} label="Electrones de valencia">{`${electronesValencia(s.Z)}`}</Stat>
         <Stat color={MANIM.muted} label="Masa atómica">{`${f2(el.masa)} u`}</Stat>
       </Readout>

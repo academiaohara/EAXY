@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -180,7 +180,7 @@ export default function A12AproximacionesCifras() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · medida y cálculo">Medir es aproximar</PageHeading>
+              <PageHeading eyebrow="Explicar; medida y cálculo">Medir es aproximar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -245,7 +245,7 @@ export default function A12AproximacionesCifras() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · información fiable">Cifras significativas: cuántas decir</PageHeading>
+              <PageHeading eyebrow="Explicar; información fiable">Cifras significativas: cuántas decir</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -299,7 +299,7 @@ export default function A12AproximacionesCifras() {
                           <tspan fill={C.curve}>84</tspan>
                         </text>
                         <text x={240} y={254} textAnchor="middle" fontSize={13} fill={C.curve}>
-                          Los ceros iniciales solo sitúan la coma · 2 cifras significativas
+                          Los ceros iniciales solo sitúan la coma; 2 cifras significativas
                         </text>
                       </g>
                     )}
@@ -314,7 +314,7 @@ export default function A12AproximacionesCifras() {
           const xBig = (v: number) => 64 + ((v - 81000) / 1000) * 352;
           return (
             <>
-              <PageHeading eyebrow="Explicar · regla del 5">Redondear: cortar y mirar la siguiente cifra</PageHeading>
+              <PageHeading eyebrow="Explicar; regla del 5">Redondear: cortar y mirar la siguiente cifra</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -396,7 +396,7 @@ export default function A12AproximacionesCifras() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Redondeo y cifras significativas</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Redondeo y cifras significativas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -409,9 +409,7 @@ export default function A12AproximacionesCifras() {
                   3. Pulsa sobre las <strong>cifras significativas</strong> de <strong>0,0084</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,5 +1,7 @@
 # Tecnología e Ingeniería I (1.º Bachillerato)
 
+> **Aviso (27-12-2026):** `src/data/lessons/` y `interactive-lesson-page.tsx` ya solo sirven a Dibujo Técnico. Las lecciones de las demás asignaturas se escriben en libreta (`docs/cuaderno-libreta.md`); lo que diga lo contrario más abajo es histórico.
+
 Curso `tecnologia-ingenieria-1-bachillerato`: 7 temas y 69 lecciones, basadas en la especificación didáctica de la asignatura (Asturias, LOMLOE). La organización es una propuesta didáctica: contrastar con el Decreto 60/2022 y la programación del centro.
 
 | Tema | Carpeta (`src/data/lessons/tecnologia-ingenieria-1-bachillerato/`) | Lecciones |

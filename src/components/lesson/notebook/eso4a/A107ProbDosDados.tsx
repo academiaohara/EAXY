@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -64,7 +64,7 @@ export default function A107ProbDosDados() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · espacio muestral">36 casos igual de probables</PageHeading>
+              <PageHeading eyebrow="Explicar; espacio muestral">36 casos igual de probables</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Se lanzan un dado rojo y uno verde y se suman los puntos.</p>
@@ -91,7 +91,7 @@ export default function A107ProbDosDados() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · otra operación">La diferencia</PageHeading>
+              <PageHeading eyebrow="Explicar; otra operación">La diferencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Ahora se anota la diferencia: mayor menos menor.</p>
@@ -122,7 +122,7 @@ export default function A107ProbDosDados() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el contrario">La menor puntuación</PageHeading>
+              <PageHeading eyebrow="Explicar; el contrario">La menor puntuación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Se anota la menor de las dos puntuaciones.</p>
@@ -151,16 +151,14 @@ export default function A107ProbDosDados() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Diferencia mayor que 3</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Diferencia mayor que 3</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Pulsa las casillas del suceso <strong>«la diferencia de los dos dados es mayor que 3»</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -133,7 +133,7 @@ export default function T31EcuacionesDosIncognitas() {
           const pairs = beat >= 1 ? [[10, 40], [25, 25], [38, 12]] : [[10, 40]];
           return (
             <>
-              <PageHeading eyebrow="Explicar · ax + by = c">Ecuación lineal ax + by = c</PageHeading>
+              <PageHeading eyebrow="Explicar; ax + by = c">Ecuación lineal ax + by = c</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -201,7 +201,7 @@ export default function T31EcuacionesDosIncognitas() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · sustituir y tabular">Comprobar y tabular soluciones</PageHeading>
+              <PageHeading eyebrow="Explicar; sustituir y tabular">Comprobar y tabular soluciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -285,7 +285,7 @@ export default function T31EcuacionesDosIncognitas() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · representación gráfica">Una ecuación lineal es una recta</PageHeading>
+              <PageHeading eyebrow="Explicar; representación gráfica">Una ecuación lineal es una recta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -334,7 +334,7 @@ export default function T31EcuacionesDosIncognitas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Traza la recta 2x − 3y = 6</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Traza la recta 2x − 3y = 6</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -346,9 +346,7 @@ export default function T31EcuacionesDosIncognitas() {
                   Posición actual: A({es(state.ax)}, {es(state.ay)}) · B({es(state.bx)}, {es(state.by)})
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -184,7 +184,7 @@ export const DUDAS_E4E_EXPRESIONES: ExerciseDoubts[] = [
   {
     id: "e4e-expresiones-restar",
     setId: "e4e-expresiones",
-    index: 2,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -265,7 +265,7 @@ export const DUDAS_E4E_EXPRESIONES: ExerciseDoubts[] = [
   {
     id: "e4e-expresiones-producto",
     setId: "e4e-expresiones",
-    index: 3,
+    index: 5,
     course: "4.º de ESO",
     sections: [
       {
@@ -357,7 +357,7 @@ export const DUDAS_E4E_EXPRESIONES: ExerciseDoubts[] = [
   {
     id: "e4e-expresiones-factor-comun",
     setId: "e4e-expresiones",
-    index: 4,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -455,7 +455,7 @@ export const DUDAS_E4E_EXPRESIONES: ExerciseDoubts[] = [
   {
     id: "e4e-expresiones-jardin",
     setId: "e4e-expresiones",
-    index: 5,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -527,6 +527,241 @@ export const DUDAS_E4E_EXPRESIONES: ExerciseDoubts[] = [
               { say: "Lo comprobamos restando áreas.", tex: String.raw`12^2 - 10^2 = 144 - 100 = 44` },
             ],
             result: { say: "El camino ocupa 44 m²: la fórmula funciona.", tex: String.raw`A = 44 \text{ m}^2` },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-expresiones-ortoedro",
+    setId: "e4e-expresiones",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "exp4-ortoedro-1a",
+            question: "¿Por qué x · 2x es 2x²?",
+            steps: [
+              { say: "Multiplicamos los coeficientes, 1 · 2, y sumamos los exponentes de x, 1 + 1." },
+            ],
+            result: { say: "2x²; por 5, 10x³." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "exp4-ortoedro-2a",
+            question: "¿Por qué por 2?",
+            steps: [
+              { say: "Contamos las caras: dos de cada tamaño, delante y detrás, arriba y abajo, izquierda y derecha." },
+            ],
+            result: { say: "Tres tamaños, cada uno dos veces." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "exp4-ortoedro-3a",
+            question: "¿Por qué 5x + 10x = 15x?",
+            steps: [
+              { say: "Sumamos términos semejantes: tienen la misma parte con x." },
+            ],
+            result: { say: "Dentro queda 2x² + 15x." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-expresiones-diferencia-cuadrados",
+    setId: "e4e-expresiones",
+    index: 3,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "exp4-diferencia-cuadrados-1a",
+            question: "¿Por qué el grande primero?",
+            steps: [
+              { say: "Restamos el pequeño al grande para que la diferencia salga positiva." },
+            ],
+            result: { say: "(x + 3)² − x²." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "exp4-diferencia-cuadrados-2a",
+            question: "¿De dónde sale 6x?",
+            steps: [
+              { say: "Calculamos el doble producto: 2 · x · 3 = 6x." },
+            ],
+            result: { say: "Cuadrado del primero, doble producto y cuadrado del segundo." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "exp4-diferencia-cuadrados-3a",
+            question: "¿Se ve en un dibujo?",
+            steps: [
+              { say: "Dibujamos el cuadrado grande y quitamos el pequeño de una esquina: quedan dos tiras de x por 3 y un cuadradito de 3 por 3." },
+            ],
+            result: { say: "x · 3 + x · 3 + 9 = 6x + 9." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-expresiones-mcm",
+    setId: "e4e-expresiones",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "exp4-mcm-1a",
+            question: "¿Por qué 10?",
+            steps: [
+              { say: "Buscamos el menor número que se puede dividir entre 2 y entre 5." },
+            ],
+            result: { say: "10." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "exp4-mcm-2a",
+            question: "¿Por qué queda 5(x + 1)?",
+            steps: [
+              { say: "Dividimos 10 entre 2, que es 5, y lo multiplicamos por el numerador entero." },
+            ],
+            result: { say: "El paréntesis protege al numerador." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "exp4-mcm-3a",
+            question: "¿Es la misma expresión?",
+            steps: [
+              { say: "Comprobamos que no: la hemos multiplicado por 10, así que vale diez veces más." },
+            ],
+            result: { say: "Sirve para ecuaciones, donde multiplicamos los dos lados." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-expresiones-jardin",
+    setId: "e4e-expresiones",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "exp4-jardin-1a",
+            question: "¿Por qué 35?",
+            steps: [
+              { say: "Dividimos el perímetro entre 2: base y altura juntas suman la mitad." },
+            ],
+            result: { say: "h = 35 − x." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "exp4-jardin-2a",
+            question: "¿Por qué no pongo otra letra?",
+            steps: [
+              { say: "Escribimos la altura con x porque depende de la base: así nos queda una sola letra." },
+            ],
+            result: { say: "A = x(35 − x)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "exp4-jardin-3a",
+            question: "¿Qué base da más área?",
+            steps: [
+              { say: "Probamos valores: con x = 17,5 el jardín es un cuadrado y sale el área mayor, 306,25 m²." },
+            ],
+            result: { say: "Lo resolveremos con la parábola." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-expresiones-opera-factoriza",
+    setId: "e4e-expresiones",
+    index: 10,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "exp4-opera-factoriza-1a",
+            question: "¿Por qué no hay término con x?",
+            steps: [
+              { say: "Multiplicamos todo con todo: −3x y +3x se anulan." },
+            ],
+            result: { say: "Suma por diferencia = diferencia de cuadrados." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "exp4-opera-factoriza-2a",
+            question: "¿Cómo sale −50?",
+            steps: [
+              { say: "Sumamos los números: −9 − 16 − 25 = −50." },
+            ],
+            result: { say: "2x² − 50." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "exp4-opera-factoriza-3a",
+            question: "¿Cómo reconozco x² − 25?",
+            steps: [
+              { say: "Vemos un cuadrado menos otro cuadrado: x² y 5²." },
+            ],
+            result: { say: "Se factoriza como (x − 5)(x + 5)." },
           },
         ],
       },

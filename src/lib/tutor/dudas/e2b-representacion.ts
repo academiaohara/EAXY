@@ -399,7 +399,7 @@ export const DUDAS_E2B_REPRESENTACION: ExerciseDoubts[] = [
   {
     id: "e2b-representacion-racional",
     setId: "e2b-representacion",
-    index: 4,
+    index: 6,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -514,7 +514,7 @@ export const DUDAS_E2B_REPRESENTACION: ExerciseDoubts[] = [
   {
     id: "e2b-representacion-exponencial",
     setId: "e2b-representacion",
-    index: 5,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -613,6 +613,160 @@ export const DUDAS_E2B_REPRESENTACION: ExerciseDoubts[] = [
               { say: "Vemos el signo: negativa para x negativo y positiva para x positivo." },
             ],
             result: { say: "Solo corta en el origen; viene de abajo, sube al máximo y baja pegándose a y = 0." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-representacion-x-ln-x",
+    setId: "e2b-representacion",
+    index: 4,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rpr2-x-ln-x-1a",
+            question: "¿Por qué solo positivos?",
+            steps: [
+              { say: "Recordamos que no hay logaritmo de 0 ni de negativos." },
+            ],
+            result: { say: "(0, +∞)." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rpr2-x-ln-x-2a",
+            question: "¿Por qué ln x = −1?",
+            steps: [
+              { say: "Despejamos: ln x + 1 = 0, y x = e elevado a −1." },
+            ],
+            result: { say: "x = 1/e." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rpr2-x-ln-x-3a",
+            question: "¿Cómo sé el signo?",
+            steps: [
+              { say: "Probamos x = 0,1: ln 0,1 + 1 es negativo; y con x = 1 sale 1, positivo." },
+            ],
+            result: { say: "Decrece y luego crece." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "rpr2-x-ln-x-4a",
+            question: "¿Cómo sale −1/e?",
+            steps: [
+              { say: "Sustituimos: (1/e) · ln (1/e) = (1/e) · (−1)." },
+            ],
+            result: { say: "−1/e." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-representacion-inflexion",
+    setId: "e2b-representacion",
+    index: 5,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rpr2-inflexion-1a",
+            question: "¿Por qué la segunda derivada?",
+            steps: [
+              { say: "Recordamos que su signo dice si la curva abre hacia arriba o hacia abajo." },
+            ],
+            result: { say: "12x² − 12." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rpr2-inflexion-2a",
+            question: "¿Cómo sé el signo?",
+            steps: [
+              { say: "Probamos x = 0: −12, negativo; y x = 2: 36, positivo." },
+            ],
+            result: { say: "Cambia en ±1." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rpr2-inflexion-3a",
+            question: "¿Cómo sale −5?",
+            steps: [
+              { say: "Sustituimos x = 1: 1 − 6." },
+            ],
+            result: { say: "Y por simetría, también en −1." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-representacion-asintotas-exp",
+    setId: "e2b-representacion",
+    index: 8,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "rpr2-asintotas-exp-1a",
+            question: "¿Por qué vertical?",
+            steps: [
+              { say: "Sustituimos x = 1: arriba e, abajo 0." },
+            ],
+            result: { say: "x = 1." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "rpr2-asintotas-exp-2a",
+            question: "¿Por qué 0?",
+            steps: [
+              { say: "Pensamos en e elevado a −100: casi cero, y abajo un número grande negativo." },
+            ],
+            result: { say: "y = 0 por la izquierda." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "rpr2-asintotas-exp-3a",
+            question: "¿Por qué no oblicua?",
+            steps: [
+              { say: "Comparamos: la exponencial gana a cualquier potencia, así que f(x)/x no tiende a un número." },
+            ],
+            result: { say: "Sin oblicua." },
           },
         ],
       },

@@ -34,6 +34,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`M = (1,\ 1)`,
   },
   {
+    title: "Combinar dos vectores",
+    level: "basico",
+    lesson: 3,
+    statement: String.raw`Con $\vec u = (3,\ -1)$ y $\vec v = (-2,\ 5)$, calcula $\vec u + \vec v$ y $3\vec u - 2\vec v$.`,
+    steps: [
+      { tex: String.raw`\vec u + \vec v = (3 - 2,\ -1 + 5) = (1,\ 4)`, say: "Sumamos coordenada a coordenada." },
+      { tex: String.raw`3\vec u = (9,\ -3) \qquad 2\vec v = (-4,\ 10)`, say: "Multiplicamos cada coordenada por el número." },
+      { tex: String.raw`3\vec u - 2\vec v = (9 + 4,\ -3 - 10) = (13,\ -13)`, say: "Restamos coordenada a coordenada, con cuidado con los signos." },
+    ],
+    answer: "u + v = (1, 4); 3u − 2v = (13, −13)",
+    answerTex: String.raw`(1,\ 4) \qquad (13,\ -13)`,
+  },
+  {
     title: "Distancia entre dos puntos",
     level: "medio",
     lesson: 5,
@@ -58,6 +71,33 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`y = 2x - 1`,
   },
   {
+    title: "El cuarto vértice",
+    level: "medio",
+    lesson: 4,
+    statement: "Halla el punto D para que ABCD sea un paralelogramo, con A(2, 1), B(1, 4) y C(6, 6).",
+    datos: true,
+    steps: [
+      { tex: String.raw`\overrightarrow{BC} = (6 - 1,\ 6 - 4) = (5,\ 2)`, say: "En un paralelogramo, AD es igual que BC: calculamos ese vector." },
+      { tex: String.raw`D = A + \overrightarrow{BC} = (2 + 5,\ 1 + 2)`, say: "Trasladamos A con el mismo vector." },
+      { tex: String.raw`D = (7,\ 3)`, say: "Obtenemos el cuarto vértice.", fig: { from: 2 } },
+    ],
+    answer: "D(7, 3)",
+    answerTex: String.raw`D = (7,\ 3)`,
+  },
+  {
+    title: "La mediana desde B",
+    level: "medio",
+    lesson: 6,
+    statement: "En el triángulo de vértices A(−4, 5), B(5, 2) y C(0, −3), halla el punto medio de AC y la ecuación de la mediana que sale de B.",
+    steps: [
+      { tex: String.raw`M = \left(\frac{-4 + 0}{2},\ \frac{5 - 3}{2}\right) = (-2,\ 1)`, say: "El punto medio es la media de las coordenadas." },
+      { tex: String.raw`\overrightarrow{MB} = (7,\ 1) \;\Rightarrow\; m = \frac{1}{7}`, say: "La mediana une B con el punto medio del lado opuesto: sacamos su pendiente." },
+      { tex: String.raw`y - 2 = \frac{1}{7}\,(x - 5)`, say: "Escribimos la recta en forma punto-pendiente con B." },
+    ],
+    answer: "M(−2, 1); mediana y − 2 = (x − 5)/7",
+    answerTex: String.raw`y - 2 = \frac{1}{7}\,(x - 5)`,
+  },
+  {
     title: "Paralela y perpendicular",
     level: "reto",
     statement: "Por $P(2, 3)$, halla la paralela y la perpendicular a la recta $y = 3x - 1$.",
@@ -80,6 +120,20 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "(x − 2)² + (y + 1)² = 9; P sí está en ella",
     answerTex: String.raw`(x - 2)^2 + (y + 1)^2 = 9`,
+  },
+  {
+    title: "La mediatriz de un lado",
+    level: "reto",
+    lesson: 8,
+    statement: "Halla la mediatriz del segmento de extremos B(3, 5) y C(5, 1).",
+    steps: [
+      { tex: String.raw`M = (4,\ 3)`, say: "La mediatriz pasa por el punto medio del segmento." },
+      { tex: String.raw`\overrightarrow{BC} = (2,\ -4) \;\Rightarrow\; m_{BC} = -2`, say: "Calculamos la pendiente del segmento." },
+      { tex: String.raw`m = \frac{1}{2}`, say: "La mediatriz es perpendicular: su pendiente es la inversa cambiada de signo." },
+      { tex: String.raw`y - 3 = \frac{1}{2}\,(x - 4)`, say: "Escribimos la recta por M con esa pendiente." },
+    ],
+    answer: "y − 3 = (x − 4)/2",
+    answerTex: String.raw`y - 3 = \frac{1}{2}\,(x - 4)`,
   },
 ];
 
@@ -231,7 +285,44 @@ function Circunferencia({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Vector, Medio, Distancia, Recta, Perpendicular, Circunferencia];
+function Paralelogramo({ beat }: { beat: number }) {
+  const k = useTween(beat >= 3 ? 1 : 0, beat, 1200);
+  const P: [number, number][] = [
+    [2, 1],
+    [1, 4],
+    [6, 6],
+    [7, 3],
+  ];
+  return (
+    <Ejes x0={-1} x1={8} y0={-1} y1={7} label="Paralelogramo ABCD">
+      {(a) => (
+        <>
+          <polyline points={P.slice(0, 3).map(([x, y]) => `${a.X(x)},${a.Y(y)}`).join(" ")} fill="none" stroke={C.curve} strokeWidth={2.6} />
+          <g opacity={k}>
+            <polyline points={[P[2], P[3], P[0]].map(([x, y]) => `${a.X(x)},${a.Y(y)}`).join(" ")} fill="none" stroke={C.secant} strokeWidth={2.6} strokeDasharray="7 5" />
+            <Dot a={a} x={7} y={3} color={C.secant} label="D(7, 3)" />
+          </g>
+          <Dot a={a} x={2} y={1} label="A" />
+          <Dot a={a} x={1} y={4} label="B" />
+          <Dot a={a} x={6} y={6} label="C" />
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+const FIGURES: (ExerciseFigure | null)[] = [
+  Vector,
+  Medio,
+  null,
+  Distancia,
+  Recta,
+  Paralelogramo,
+  null,
+  Perpendicular,
+  Circunferencia,
+  null,
+];
 
 export default function AnaliticaEjercicios() {
   return <ExerciseNotebook id="e4e-analitica" title="Geometría analítica" level="4.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

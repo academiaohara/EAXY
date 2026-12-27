@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -72,7 +72,7 @@ export default function R08NumeroI() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un número nuevo">Una ecuación sin solución real</PageHeading>
+              <PageHeading eyebrow="Explicar; un número nuevo">Una ecuación sin solución real</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x² + 1 = 0</p>
@@ -101,7 +101,7 @@ export default function R08NumeroI() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · a + bi">Forma binómica</PageHeading>
+              <PageHeading eyebrow="Explicar; a + bi">Forma binómica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">z = 3 − 5i</p>
@@ -130,7 +130,7 @@ export default function R08NumeroI() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ciclo de 4">Las potencias de i se repiten</PageHeading>
+              <PageHeading eyebrow="Explicar; ciclo de 4">Las potencias de i se repiten</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -161,16 +161,14 @@ export default function R08NumeroI() {
         const label = (z: Z) => `(${bin(z)})² = ${bin(mul(z, z))}`;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">x² + 4 = 0</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">x² + 4 = 0</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra los dos puntos hasta las <strong>dos soluciones</strong> de x² + 4 = 0.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

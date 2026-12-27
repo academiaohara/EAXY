@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -111,7 +111,7 @@ export default function N48Poligonos() {
             aB = angleOf(...B, ...P);
           return (
             <>
-              <PageHeading eyebrow="Explicar · la paralela">Los ángulos de un triángulo suman 180°</PageHeading>
+              <PageHeading eyebrow="Explicar; la paralela">Los ángulos de un triángulo suman 180°</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -150,7 +150,7 @@ export default function N48Poligonos() {
           const pts = regular(n, 240, 160, 120);
           return (
             <>
-              <PageHeading eyebrow="Explicar · partir en triángulos">Ángulos de un polígono</PageHeading>
+              <PageHeading eyebrow="Explicar; partir en triángulos">Ángulos de un polígono</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -183,7 +183,7 @@ export default function N48Poligonos() {
           const pts = regular(6, 240, 150, 120);
           return (
             <>
-              <PageHeading eyebrow="Explicar · todos iguales">Polígonos regulares</PageHeading>
+              <PageHeading eyebrow="Explicar; todos iguales">Polígonos regulares</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -221,7 +221,7 @@ export default function N48Poligonos() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Ángulos de 140°</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Ángulos de 140°</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Añade o quita lados hasta que cada ángulo del polígono regular mida 140°.</p>
@@ -234,9 +234,7 @@ export default function N48Poligonos() {
                   </button>
                 </div>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

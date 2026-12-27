@@ -242,7 +242,7 @@ export const DUDAS_E1B_GEOMETRIA: ExerciseDoubts[] = [
   {
     id: "e1b-geometria-posicion",
     setId: "e1b-geometria",
-    index: 2,
+    index: 3,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -330,7 +330,7 @@ export const DUDAS_E1B_GEOMETRIA: ExerciseDoubts[] = [
   {
     id: "e1b-geometria-distancia",
     setId: "e1b-geometria",
-    index: 3,
+    index: 4,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -422,7 +422,7 @@ export const DUDAS_E1B_GEOMETRIA: ExerciseDoubts[] = [
   {
     id: "e1b-geometria-circunferencia",
     setId: "e1b-geometria",
-    index: 4,
+    index: 7,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -532,7 +532,7 @@ export const DUDAS_E1B_GEOMETRIA: ExerciseDoubts[] = [
   {
     id: "e1b-geometria-elipse",
     setId: "e1b-geometria",
-    index: 5,
+    index: 8,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -623,6 +623,220 @@ export const DUDAS_E1B_GEOMETRIA: ExerciseDoubts[] = [
               { say: "Dividimos c entre a y nos sale un número menor que 1." },
             ],
             result: { say: "No: en una elipse la excentricidad está entre 0 y 1." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-geometria-tres-partes",
+    setId: "e1b-geometria",
+    index: 2,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "geb1-tres-partes-1a",
+            question: "¿Por qué un tercio?",
+            steps: [
+              { say: "Partimos el camino de P a Q en tres pasos iguales." },
+            ],
+            result: { say: "(2, 3) cada paso." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "geb1-tres-partes-2a",
+            question: "¿Cómo sumo un vector a un punto?",
+            steps: [
+              { say: "Sumamos coordenada a coordenada: es trasladar el punto." },
+            ],
+            result: { say: "(3, 0)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "geb1-tres-partes-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Damos un tercer paso: (5, 3) + (2, 3) = (7, 6), que es Q." },
+            ],
+            result: { say: "Llegamos al final." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-geometria-diagonales",
+    setId: "e1b-geometria",
+    index: 5,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "geb1-diagonales-1a",
+            question: "¿Qué vectores tomo?",
+            steps: [
+              { say: "Unimos los vértices opuestos: A con C y B con D." },
+            ],
+            result: { say: "(4, 3) y (−4, 3)." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "geb1-diagonales-2a",
+            question: "¿Por qué el valor absoluto?",
+            steps: [
+              { say: "Comprobamos que sin él sale un coseno negativo, el ángulo obtuso; nos piden el agudo." },
+            ],
+            result: { say: "cos α = 7/25." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "geb1-diagonales-3a",
+            question: "¿Y el obtuso?",
+            steps: [
+              { say: "Restamos 180° − 73,74°." },
+            ],
+            result: { say: "106,26°." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-geometria-posicion",
+    setId: "e1b-geometria",
+    index: 6,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "geb1-posicion-1a",
+            question: "¿Por qué comparar coeficientes?",
+            steps: [
+              { say: "Comprobamos si las rectas tienen la misma dirección: si x e y fueran proporcionales, serían paralelas." },
+            ],
+            result: { say: "No lo son." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "geb1-posicion-2a",
+            question: "¿Cómo sale x = 1?",
+            steps: [
+              { say: "Juntamos 7x − 7 = 0." },
+            ],
+            result: { say: "Después y = 3." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "geb1-posicion-3a",
+            question: "¿Por qué los normales?",
+            steps: [
+              { say: "Usamos que el ángulo entre los normales es el mismo que entre las rectas." },
+            ],
+            result: { say: "1 entre raíz de 50." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "geb1-posicion-4a",
+            question: "¿Casi perpendiculares?",
+            steps: [
+              { say: "Comparamos con 90°: les faltan unos 8°." },
+            ],
+            result: { say: "81,87°." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-geometria-area-triangulo",
+    setId: "e1b-geometria",
+    index: 9,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "geb1-area-triangulo-1a",
+            question: "¿Por qué AB?",
+            steps: [
+              { say: "Elegimos cualquier lado como base; con AB el módulo sale exacto." },
+            ],
+            result: { say: "5." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "geb1-area-triangulo-2a",
+            question: "¿Cómo saco la recta?",
+            steps: [
+              { say: "Giramos el vector (4, 3) para tener un normal, (3, −4), y hacemos que pase por A: 3 − 4 + C = 0." },
+            ],
+            result: { say: "3x − 4y + 1 = 0." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "geb1-area-triangulo-3a",
+            question: "¿Por qué entre 5?",
+            steps: [
+              { say: "Dividimos entre el módulo del vector normal: raíz de 9 + 16." },
+            ],
+            result: { say: "17/5." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "geb1-area-triangulo-4a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos con los vectores AB = (4, 3) y AC = (1, 5): 4 · 5 − 3 · 1 = 17, y la mitad es 8,5." },
+            ],
+            result: { say: "Coincide." },
           },
         ],
       },

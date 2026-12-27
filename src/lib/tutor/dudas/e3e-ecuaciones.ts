@@ -175,7 +175,7 @@ export const DUDAS_E3E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e3e-ecuaciones-sin-c",
     setId: "e3e-ecuaciones",
-    index: 2,
+    index: 4,
     course: "3.º de ESO",
     sections: [
       {
@@ -249,7 +249,7 @@ export const DUDAS_E3E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e3e-ecuaciones-formula",
     setId: "e3e-ecuaciones",
-    index: 3,
+    index: 5,
     course: "3.º de ESO",
     sections: [
       {
@@ -341,7 +341,7 @@ export const DUDAS_E3E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e3e-ecuaciones-sin-solucion",
     setId: "e3e-ecuaciones",
-    index: 4,
+    index: 9,
     course: "3.º de ESO",
     sections: [
       {
@@ -402,7 +402,7 @@ export const DUDAS_E3E_ECUACIONES: ExerciseDoubts[] = [
   {
     id: "e3e-ecuaciones-rectangulo",
     setId: "e3e-ecuaciones",
-    index: 5,
+    index: 10,
     course: "3.º de ESO",
     sections: [
       {
@@ -490,6 +490,429 @@ export const DUDAS_E3E_ECUACIONES: ExerciseDoubts[] = [
               { say: "Multiplicamos.", tex: String.raw`6 \cdot 10 = 60` },
             ],
             result: { say: "Área 60 m² y el largo es 4 más que el ancho: correcto." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-ecuaciones-boligrafo",
+    setId: "e3e-ecuaciones",
+    index: 2,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu3-bol-barato",
+            question: "¿Por qué x al bolígrafo?",
+            steps: [
+              { say: "Elegimos lo más pequeño: así los demás precios salen como múltiplos de x, sin fracciones." },
+            ],
+            result: { say: "Bolígrafo x, cuaderno 2x, carpeta 10x." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu3-bol-suma",
+            question: "¿Por qué los sumamos?",
+            steps: [
+              { say: "Pagamos las tres cosas juntas: el total es la suma de los tres precios." },
+            ],
+            result: { say: "La ecuación sale del dato del total." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu3-bol-13",
+            question: "¿De dónde sale 13x?",
+            steps: [
+              { say: "Sumamos los coeficientes: 1 + 2 + 10 = 13." },
+            ],
+            result: { say: "13x = 16,90, y x = 1,30." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu3-bol-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos 1,30 + 2,60 + 13 = 16,90." },
+            ],
+            result: { say: "Coincide con lo pagado." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-ecuaciones-cuadrado-triple",
+    setId: "e3e-ecuaciones",
+    index: 3,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu3-cua-traducir",
+            question: "¿Cómo se traduce?",
+            steps: [
+              { say: "Escribimos «el cuadrado de un número» como x² y «su triple» como 3x." },
+              { say: "Restamos y lo igualamos a 40." },
+            ],
+            result: { say: "x² − 3x = 40." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu3-cua-cero",
+            question: "¿Por qué se iguala a cero?",
+            steps: [
+              { say: "Usamos la fórmula, que solo sirve con la ecuación en la forma ax² + bx + c = 0." },
+            ],
+            result: { say: "a = 1, b = −3 y c = −40." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu3-cua-discriminante",
+            question: "¿Por qué 9 + 160?",
+            steps: [
+              { say: "Calculamos b² − 4ac: (−3)² = 9, y −4 · 1 · (−40) = +160." },
+            ],
+            result: { say: "El discriminante es 169." },
+          },
+          {
+            id: "ecu3-cua-menos-b",
+            question: "¿Por qué arriba pone 3 y no −3?",
+            steps: [
+              { say: "Escribimos −b en la fórmula: el opuesto de −3 es 3." },
+            ],
+            result: { say: "−b = 3." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu3-cua-dos",
+            question: "¿Valen las dos?",
+            steps: [
+              { say: "Comprobamos 8: 64 − 24 = 40." },
+              { say: "Comprobamos −5: 25 + 15 = 40." },
+            ],
+            result: { say: "El enunciado no pide que sea positivo: valen las dos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-ecuaciones-edades",
+    setId: "e3e-ecuaciones",
+    index: 6,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu3-eda-x",
+            question: "¿Por qué sumamos x a todos?",
+            steps: [
+              { say: "Dejamos pasar el mismo tiempo para todos: cada uno cumple x años más." },
+            ],
+            result: { say: "Edades futuras: 8 + x, 10 + x y 40 + x." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu3-eda-dos-x",
+            question: "¿Por qué los hijos suman 2x y el padre solo x?",
+            steps: [
+              { say: "Contamos: son dos hijos y cada uno cumple x años, así que entre los dos ganan 2x." },
+              { say: "El padre, en cambio, solo cumple x: lo vemos en la ecuación." },
+            ],
+            result: { say: "Por eso la suma de los hijos alcanza al padre." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu3-eda-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos las edades dentro de 22 años: 30, 32 y 62." },
+              { say: "Sumamos las de los hijos: 30 + 32 = 62." },
+            ],
+            result: { say: "Coincide con el padre." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-ecuaciones-consecutivos",
+    setId: "e3e-ecuaciones",
+    index: 7,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu3-con-siguiente",
+            question: "¿Por qué x + 1?",
+            steps: [
+              { say: "Sumamos 1 al primero para tener el siguiente entero." },
+            ],
+            result: { say: "Consecutivos: x y x + 1." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu3-con-cuadrado",
+            question: "¿Por qué (x + 1)² no es x² + 1?",
+            steps: [
+              { say: "Aplicamos el cuadrado de una suma: x² + 2 · x · 1 + 1²." },
+            ],
+            result: { say: "Falta el doble producto si no lo desarrollamos bien." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu3-con-dividir",
+            question: "¿Se puede dividir entre 2?",
+            steps: [
+              { say: "Dividimos los dos lados entre 2: el otro lado es 0 y sigue siendo 0." },
+            ],
+            result: { say: "Las soluciones no cambian y los números son más pequeños." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu3-con-negativos",
+            question: "¿Valen los negativos?",
+            steps: [
+              { say: "Comprobamos: (−10)² + (−9)² = 100 + 81 = 181." },
+              { say: "Releemos el enunciado: pide enteros, no positivos." },
+            ],
+            result: { say: "Sí, hay dos parejas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-ecuaciones-rectangulo",
+    setId: "e3e-ecuaciones",
+    index: 8,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu3-rec-area",
+            question: "¿Por qué se multiplican?",
+            steps: [
+              { say: "Calculamos el área de un rectángulo multiplicando base por altura." },
+            ],
+            result: { say: "x(x + 7) = 408." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu3-rec-forma",
+            question: "¿Qué valen a, b y c?",
+            steps: [
+              { say: "Leemos los coeficientes en orden: a = 1, b = 7, c = −408." },
+            ],
+            result: { say: "Ya podemos usar la fórmula." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu3-rec-raiz",
+            question: "¿Cómo sé que la raíz de 1 681 es 41?",
+            steps: [
+              { say: "Probamos: 40² = 1 600, un poco menos; 41² = 1 681." },
+            ],
+            result: { say: "Es un cuadrado exacto." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu3-rec-negativa",
+            question: "¿Y la otra solución?",
+            steps: [
+              { say: "Calculamos (−7 − 41) : 2 = −24: un lado no puede medir −24 cm." },
+            ],
+            result: { say: "Descartamos la negativa por el contexto." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-ecuaciones-triangulo",
+    setId: "e3e-ecuaciones",
+    index: 11,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu3-tri-8",
+            question: "¿Por qué la hipotenusa es x + 8?",
+            steps: [
+              { say: "Partimos del cateto largo, x + 7, y le sumamos 1." },
+            ],
+            result: { say: "Hipotenusa = x + 8." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu3-tri-pitagoras",
+            question: "¿Qué lado va solo?",
+            steps: [
+              { say: "Dejamos la hipotenusa sola en un lado: es el lado mayor, frente al ángulo recto." },
+            ],
+            result: { say: "Cateto² + cateto² = hipotenusa²." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu3-tri-reducir",
+            question: "¿Cómo queda x² − 2x − 15?",
+            steps: [
+              { say: "Restamos x² + 16x + 64 a los dos lados." },
+              { say: "Nos queda 2x² − x² = x², 14x − 16x = −2x y 49 − 64 = −15." },
+            ],
+            result: { say: "x² − 2x − 15 = 0." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu3-tri-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos 5² + 12² = 25 + 144 = 169." },
+              { say: "Comparamos con 13² = 169." },
+            ],
+            result: { say: "Es el famoso triángulo 5, 12, 13." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-ecuaciones-mezcla",
+    setId: "e3e-ecuaciones",
+    index: 12,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "ecu3-mez-coste",
+            question: "¿Por qué multiplicamos kilos por precio?",
+            steps: [
+              { say: "Obtenemos los euros que cuesta cada ingrediente: kilos por euros cada kilo." },
+            ],
+            result: { say: "Azúcar 12 €; miel 4,5x €." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "ecu3-mez-peso",
+            question: "¿Por qué 10 + x?",
+            steps: [
+              { say: "Juntamos los dos ingredientes: los kilos se suman." },
+            ],
+            result: { say: "La mezcla pesa 10 + x kg." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "ecu3-mez-precios",
+            question: "¿Por qué no sumo los precios?",
+            steps: [
+              { say: "Sumamos costes, no precios: el precio por kilo de la mezcla es una media." },
+            ],
+            result: { say: "Coste de los ingredientes = coste de la mezcla." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "ecu3-mez-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos el coste: 12 + 4,5 · 3,75 = 28,875 €." },
+              { say: "Lo dividimos entre 13,75 kg: 2,10 €/kg." },
+            ],
+            result: { say: "Cuadra." },
           },
         ],
       },

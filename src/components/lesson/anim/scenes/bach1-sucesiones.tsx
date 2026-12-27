@@ -35,7 +35,7 @@ export function buildSerieGeometricaSaltos(params: { a?: number; b?: number; c?:
     return (
       <g key={i}>
         <path d={`M ${X(from)} ${Y} Q ${mid} ${Y - h * 1.6} ${X(to)} ${Y}`} fill="none" stroke={i % 2 ? MANIM.orange : MANIM.blue} strokeWidth={3} />
-        <polygon points={quadArrowHead(mid, Y - h * 1.6 * 0.5, X(to), Y, 11)} fill={i % 2 ? MANIM.orange : MANIM.blue} />
+        <polygon points={quadArrowHead(mid, Y - h * 1.6, X(to), Y, 11)} fill={i % 2 ? MANIM.orange : MANIM.blue} />
       </g>
     );
   };

@@ -1,12 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 /** Fichas de álgebra: cuadrado x² (lado TX), tira x (TX por TU) y cuadradito 1 (TU). */
 const TX = 44;
 const TU = 14;
@@ -231,7 +232,7 @@ export default function E31OperacionesPolinomios() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · alinear términos semejantes">Sumar polinomios en columna</PageHeading>
+              <PageHeading eyebrow="Explicar; alinear términos semejantes">Sumar polinomios en columna</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -289,7 +290,7 @@ export default function E31OperacionesPolinomios() {
           const cancel = beat >= 2 ? [1, 0, 1] : [0, 0, 0];
           return (
             <>
-              <PageHeading eyebrow="Explicar · cambiar todos los signos">Restar: sumar el opuesto</PageHeading>
+              <PageHeading eyebrow="Explicar; cambiar todos los signos">Restar: sumar el opuesto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -340,7 +341,7 @@ export default function E31OperacionesPolinomios() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · propiedad distributiva">Producto por un número</PageHeading>
+              <PageHeading eyebrow="Explicar; propiedad distributiva">Producto por un número</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Multiplicar un polinomio por 2 es ponerlo dos veces:</p>
@@ -415,7 +416,7 @@ export default function E31OperacionesPolinomios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Resta en columnas</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Resta en columnas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -425,9 +426,7 @@ export default function E31OperacionesPolinomios() {
                   1. Pulsa los grupos de fichas de B para cambiarlos de signo. 2. Pulsa una columna de A para retirar una pareja de fichas opuestas. Lo que queda sin tachar es el resultado.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -457,7 +456,7 @@ export default function E31OperacionesPolinomios() {
                   <TileRow coefs={COLS.map((c, i) => state.signsB[i]! * Math.abs(c.b))} y={ROW_B} cols={RETO_COLS} gone={state.pairs} />
                   {solved && (
                     <text x={240} y={290} textAnchor="middle" fontSize={20} fontWeight={700} fill={C.tangent} pointerEvents="none">
-                      A − B = x² + 2x + 3
+                      {hsub("A − B = x² + 2x + 3")}
                     </text>
                   )}
                 </svg>

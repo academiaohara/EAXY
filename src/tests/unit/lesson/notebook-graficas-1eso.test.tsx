@@ -14,7 +14,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("1.º ESO · Tablas y gráficas", () => {
+describe("1.º ESO; Tablas y gráficas", () => {
   it("las seis lecciones del tema abren su libreta", () => {
     const slugs = ["coordenadas-cartesianas", "informacion-puntos", "interpretacion-graficas", "distribuciones-estadisticas", "parametros-estadisticos", "graficos-estadisticos"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`tablas-graficas-${s}`)).toBe(`n1e-${61 + i}`));

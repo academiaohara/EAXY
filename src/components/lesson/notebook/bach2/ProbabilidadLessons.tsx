@@ -156,7 +156,7 @@ export function Pb110Sucesos() {
       check={(s) => checkMonedas(s.sel)}
       theory={[
         {
-          eyebrow: "Explicar · aleatorio",
+          eyebrow: "Explicar; aleatorio",
           title: "Experimento aleatorio",
           say: "Un experimento es aleatorio si, repitiéndolo en las mismas condiciones, no se puede predecir el resultado. El conjunto de resultados posibles es el espacio muestral E.",
           doubt: ["¿Calcular un precio es aleatorio?", "No: conocidos el peso y el precio, el resultado es fijo."],
@@ -168,7 +168,7 @@ export function Pb110Sucesos() {
           ),
         },
         {
-          eyebrow: "Explicar · sucesos",
+          eyebrow: "Explicar; sucesos",
           title: "Sucesos",
           say: "Un suceso es cualquier subconjunto de E. Elemental si tiene un solo resultado; seguro si es E; imposible si es ∅.",
           doubt: ["¿«Sacar tres caras»?", "Suceso elemental: {CCC}."],
@@ -180,7 +180,7 @@ export function Pb110Sucesos() {
           ),
         },
         {
-          eyebrow: "Explicar · cuántos",
+          eyebrow: "Explicar; cuántos",
           title: "Cuántos sucesos hay",
           say: "Si E tiene n resultados, hay 2ⁿ sucesos: cada resultado está dentro o fuera. Con un dado, 2⁶ = 64, incluidos ∅ y E.",
           doubt: ["¿Con tres monedas?", "2⁸ = 256 sucesos."],
@@ -223,7 +223,7 @@ export function Pb111Algebra() {
       check={(s) => checkDeMorgan(s.sel)}
       theory={[
         {
-          eyebrow: "Explicar · operaciones",
+          eyebrow: "Explicar; operaciones",
           title: "Unión, intersección y contrario",
           say: "A ∪ B: ocurre A o B. A ∩ B: ocurren los dos. Aᶜ: no ocurre A. A − B: ocurre A pero no B.",
           doubt: ["¿A − B?", "A ∩ Bᶜ: {2, 4} con A = {2, 4, 6} y B = {3, 6}."],
@@ -235,7 +235,7 @@ export function Pb111Algebra() {
           ),
         },
         {
-          eyebrow: "Explicar · incompatibles",
+          eyebrow: "Explicar; incompatibles",
           title: "Sucesos incompatibles",
           say: "A y B son incompatibles si A ∩ B = ∅. Un suceso y su contrario siempre lo son, y A ∪ Aᶜ = E.",
           doubt: ["¿A = par y B = {3, 6}?", "No: comparten el 6."],
@@ -247,7 +247,7 @@ export function Pb111Algebra() {
           ),
         },
         {
-          eyebrow: "Explicar · De Morgan",
+          eyebrow: "Explicar; De Morgan",
           title: "Leyes de De Morgan",
           say: "El contrario de una unión es la intersección de los contrarios, y al revés.",
           doubt: ["¿Cómo se lee?", "«No ocurre ni A ni B» es lo mismo que «no A y no B»."],
@@ -291,7 +291,7 @@ export function Pb112Laplace() {
       check={(s) => checkSuma7(s.sel)}
       theory={[
         {
-          eyebrow: "Explicar · Laplace",
+          eyebrow: "Explicar; Laplace",
           title: "Regla de Laplace",
           say: "Si todos los resultados son equiprobables, la probabilidad de A es el número de casos favorables entre el de posibles.",
           doubt: ["¿Una carta de oros?", "10 de 40: 0,25."],
@@ -303,7 +303,7 @@ export function Pb112Laplace() {
           ),
         },
         {
-          eyebrow: "Explicar · dos dados",
+          eyebrow: "Explicar; dos dados",
           title: "Contar en la cuadrícula",
           say: "Con dos dados hay 6 · 6 = 36 resultados equiprobables. Cada casilla es una pareja (primer dado, segundo dado).",
           doubt: ["¿Por qué no 11 sumas?", "Las sumas no son equiprobables: el 7 sale de más formas que el 2."],
@@ -315,7 +315,7 @@ export function Pb112Laplace() {
           ),
         },
         {
-          eyebrow: "Explicar · frecuencias",
+          eyebrow: "Explicar; frecuencias",
           title: "Frecuencia relativa",
           say: "Si los resultados no son equiprobables, se asigna la frecuencia relativa en muchas repeticiones: por la ley de los grandes números se estabiliza.",
           doubt: ["¿Una chincheta?", "No es simétrica: hay que lanzarla muchas veces."],
@@ -359,7 +359,7 @@ export function Pb113Axiomas() {
       check={(s) => checkInterseccion(s.i)}
       theory={[
         {
-          eyebrow: "Explicar · axiomas",
+          eyebrow: "Explicar; axiomas",
           title: "Los tres axiomas",
           say: "Una probabilidad cumple: P(A) ≥ 0; P(E) = 1; y si A y B son incompatibles, P(A ∪ B) = P(A) + P(B).",
           doubt: ["¿Para qué axiomas?", "Todo lo demás se deduce de ellos."],
@@ -371,7 +371,7 @@ export function Pb113Axiomas() {
           ),
         },
         {
-          eyebrow: "Explicar · propiedades",
+          eyebrow: "Explicar; propiedades",
           title: "Propiedades",
           say: "P(Aᶜ) = 1 − P(A), P(∅) = 0, y si A ⊂ B, P(A) ≤ P(B). Para la unión se resta lo que se cuenta dos veces.",
           doubt: ["¿P(A) = 3/8?", "P(Aᶜ) = 5/8 = 0,625."],
@@ -383,7 +383,7 @@ export function Pb113Axiomas() {
           ),
         },
         {
-          eyebrow: "Explicar · ninguno",
+          eyebrow: "Explicar; ninguno",
           title: "Ninguno de los dos",
           say: "P(Aᶜ ∩ Bᶜ) = P((A ∪ B)ᶜ) = 1 − P(A ∪ B), por De Morgan.",
           doubt: ["¿Con P(A ∪ B) = 0,55?", "1 − 0,55 = 0,45."],
@@ -460,7 +460,7 @@ export function Pb114Condicionada() {
       check={(s) => checkSinReemplazo(s.r, s.a)}
       theory={[
         {
-          eyebrow: "Explicar · condicionada",
+          eyebrow: "Explicar; condicionada",
           title: "Información que cambia la probabilidad",
           say: "La probabilidad de B sabiendo que ha ocurrido A es la parte de A en la que también ocurre B.",
           doubt: ["¿Y si P(A) = 0?", "No se define: no se puede condicionar a algo imposible."],
@@ -472,7 +472,7 @@ export function Pb114Condicionada() {
           ),
         },
         {
-          eyebrow: "Explicar · independencia",
+          eyebrow: "Explicar; independencia",
           title: "Sucesos independientes",
           say: "A y B son independientes si saber que ocurre A no cambia la probabilidad de B: P(B | A) = P(B), o P(A ∩ B) = P(A) P(B).",
           doubt: ["¿Independientes es incompatibles?", "No: incompatibles con probabilidad positiva nunca son independientes."],
@@ -484,7 +484,7 @@ export function Pb114Condicionada() {
           ),
         },
         {
-          eyebrow: "Explicar · reemplazamiento",
+          eyebrow: "Explicar; reemplazamiento",
           title: "Con y sin reemplazamiento",
           say: "Con reemplazamiento las extracciones son independientes; sin reemplazamiento, la segunda depende de lo que salió en la primera.",
           doubt: ["¿Con 3 rojas y 2 azules, devolviendo?", "P(roja) = 3/5 siempre."],
@@ -576,7 +576,7 @@ export function Pb115Tablas() {
       check={(s) => checkIndependientes(s.x * 10)}
       theory={[
         {
-          eyebrow: "Explicar · árbol",
+          eyebrow: "Explicar; árbol",
           title: "El árbol: multiplicar y sumar",
           say: "En un árbol, las probabilidades de cada camino se multiplican, y las de los caminos que llevan al mismo suceso se suman.",
           doubt: ["¿Cuánto suman las ramas de un nudo?", "1: son todas las posibilidades desde ese punto."],
@@ -607,7 +607,7 @@ export function Pb115Tablas() {
           ),
         },
         {
-          eyebrow: "Explicar · tabla",
+          eyebrow: "Explicar; tabla",
           title: "La tabla de contingencia",
           say: "Una tabla 2 × 2 recoge los casos de A, Aᶜ, B, Bᶜ y sus intersecciones. De ella se leen las probabilidades marginales, de intersección y condicionadas.",
           doubt: ["¿P(gafas | chico)?", "Se mira solo la fila de los chicos: 30/90 = 1/3."],
@@ -619,7 +619,7 @@ export function Pb115Tablas() {
           ),
         },
         {
-          eyebrow: "Explicar · independencia",
+          eyebrow: "Explicar; independencia",
           title: "¿Son independientes?",
           say: "En la tabla se comprueba si P(chica ∩ gafas) = P(chica) · P(gafas).",
           doubt: ["¿En esta tabla?", "0,2 frente a 0,55 · 0,35 = 0,1925: dependientes."],

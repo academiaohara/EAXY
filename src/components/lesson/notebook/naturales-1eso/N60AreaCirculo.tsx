@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -134,7 +134,7 @@ export default function N60AreaCirculo() {
           const L = r2(Math.PI * d);
           return (
             <>
-              <PageHeading eyebrow="Explicar · longitud de la circunferencia">El número π</PageHeading>
+              <PageHeading eyebrow="Explicar; longitud de la circunferencia">El número π</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -196,7 +196,7 @@ export default function N60AreaCirculo() {
           });
           return (
             <>
-              <PageHeading eyebrow="Explicar · cortar en sectores">Área del círculo</PageHeading>
+              <PageHeading eyebrow="Explicar; cortar en sectores">Área del círculo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -223,7 +223,7 @@ export default function N60AreaCirculo() {
                           <path key={`d${k}`} d={sectorStrip(r2(x0 + (k + 1) * s), r2(yt + rr * Math.cos(Math.PI / n)), rr, deg, false)} fill={`${C.secant}44`} stroke={C.secant} strokeWidth={1.4} />
                         ))}
                         <text x={x0 + 3.25 * s} y={yt + rr + 30} textAnchor="middle" fontSize={15} fill={C.ink}>
-                          π · r
+                          π; r
                         </text>
                         <text x={x0 - 10} y={yt + rr / 2 + 5} textAnchor="end" fontSize={15} fill={C.ink}>
                           r
@@ -244,7 +244,7 @@ export default function N60AreaCirculo() {
             ));
           return (
             <>
-              <PageHeading eyebrow="Explicar · longitud y área">Doble radio</PageHeading>
+              <PageHeading eyebrow="Explicar; longitud y área">Doble radio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -281,7 +281,7 @@ export default function N60AreaCirculo() {
           const k = 26;
           return (
             <>
-              <PageHeading eyebrow="Explicar · restar áreas">Corona circular</PageHeading>
+              <PageHeading eyebrow="Explicar; restar áreas">Corona circular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -324,15 +324,13 @@ export default function N60AreaCirculo() {
           ri = r * RU;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Corona de 16π</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Corona de 16π</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El radio exterior mide 5 cm. Arrastra el borde interior para que la corona mida 16π cm².</p>
                 <p className="nb-caption">La regla marca los centímetros desde el centro; el borde se mueve de medio en medio.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

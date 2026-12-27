@@ -43,7 +43,7 @@ export function In97Primitiva() {
       check={(s) => checkPrimitiva(s.a, s.n)}
       theory={[
         {
-          eyebrow: "Explicar · primitiva",
+          eyebrow: "Explicar; primitiva",
           title: "La derivada al revés",
           say: "Una primitiva de f es una función F con F′ = f. Integrar es deshacer la derivada.",
           doubt: ["¿Una primitiva de 2x?", "x², porque (x²)′ = 2x."],
@@ -51,7 +51,7 @@ export function In97Primitiva() {
           draw: () => <Graph label="2x y x²" x0={-3} x1={3} y0={-4} y1={6} fns={[{ f: (x) => 2 * x, color: C.secant }, { f: (x) => x * x }]} />,
         },
         {
-          eyebrow: "Explicar · familia",
+          eyebrow: "Explicar; familia",
           title: "Infinitas primitivas",
           say: "Si F es primitiva de f, también lo es F + C para cualquier constante C: la derivada de una constante es 0. Son la misma curva trasladada en vertical.",
           doubt: ["¿Cuál es la buena?", "Todas: hace falta un dato más para elegir una."],
@@ -59,7 +59,7 @@ export function In97Primitiva() {
           draw: () => <Graph label="Familia x² + C" x0={-3} x1={3} y0={-4} y1={6} fns={[-2, 0, 2].map((c) => ({ f: (x: number) => x * x + c }))} />,
         },
         {
-          eyebrow: "Explicar · comprobar",
+          eyebrow: "Explicar; comprobar",
           title: "Comprobar una primitiva",
           say: "Para saber si F es primitiva de f basta con derivar F y ver si sale f. El dx indica la variable de integración.",
           doubt: ["¿x³/3 es primitiva de x²?", "(x³/3)′ = 3x²/3 = x². Sí."],
@@ -105,7 +105,7 @@ export function In98Condicion() {
       check={(s) => checkCondicion(s.c)}
       theory={[
         {
-          eyebrow: "Explicar · linealidad",
+          eyebrow: "Explicar; linealidad",
           title: "Linealidad de la integral",
           say: "La integral de una suma es la suma de integrales, y las constantes salen fuera.",
           doubt: ["¿Y un producto?", "No: la integral de un producto no es el producto de integrales."],
@@ -113,7 +113,7 @@ export function In98Condicion() {
           draw: () => <Graph label="Suma de funciones" x0={-3} x1={3} y0={-4} y1={8} fns={[{ f: (x) => x * x, color: C.secant }, { f: (x) => 2 * x, color: C.tangent }, { f: (x) => x * x + 2 * x }]} />,
         },
         {
-          eyebrow: "Explicar · condición",
+          eyebrow: "Explicar; condición",
           title: "Fijar la constante",
           say: "Con una condición inicial F(x₀) = y₀ se elige, de todas las primitivas, la que pasa por un punto.",
           doubt: ["¿Coste marginal?", "Se integra y el coste fijo F(0) da la constante."],
@@ -125,7 +125,7 @@ export function In98Condicion() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un ejemplo",
           say: "f(x) = 5x⁴ + 2x. F(x) = x⁵ + x² + C, y con F(0) = 0, C = 0. Entonces F(1) = 2.",
           doubt: ["¿Por qué una condición basta?", "Solo falta una constante: una ecuación la fija."],
@@ -172,7 +172,7 @@ export function In99Potencias() {
       check={(s) => checkLogaritmo(s.c)}
       theory={[
         {
-          eyebrow: "Explicar · potencia",
+          eyebrow: "Explicar; potencia",
           title: "La regla de la potencia",
           say: "Se suma 1 al exponente y se divide entre el nuevo exponente. Raíces y denominadores se escriben antes como potencias.",
           doubt: ["¿∫ √x dx?", "x^(1/2) → x^(3/2)/(3/2) = (2/3)x^(3/2)."],
@@ -180,7 +180,7 @@ export function In99Potencias() {
           draw: () => <Graph label="x² y x³/3" x0={-3} x1={3} y0={-4} y1={6} fns={[{ f: (x) => x * x, color: C.secant }, { f: (x) => x ** 3 / 3 }]} />,
         },
         {
-          eyebrow: "Explicar · 1/x",
+          eyebrow: "Explicar; 1/x",
           title: "El caso n = −1",
           say: "Con n = −1 la regla daría una división entre 0. La primitiva de 1/x es el logaritmo.",
           doubt: ["¿Por qué no x⁰/0?", "No existe: el caso n = −1 es aparte."],
@@ -188,7 +188,7 @@ export function In99Potencias() {
           draw: () => <Graph label="1/x" y0={-5} y1={5} fns={[{ f: safe((x) => 1 / x), color: C.secant }]} />,
         },
         {
-          eyebrow: "Explicar · valor absoluto",
+          eyebrow: "Explicar; valor absoluto",
           title: "¿Por qué |x|?",
           say: "(ln x)′ = 1/x solo vale para x > 0. Para x < 0, (ln(−x))′ = 1/x también. Con ln|x| la primitiva sirve en todo el dominio.",
           doubt: ["¿Dos ramas?", "Sí: una a cada lado del 0, y cada una puede llevar su constante."],
@@ -239,7 +239,7 @@ export function In100Trig() {
       check={(s) => checkTrig(s.a, s.b)}
       theory={[
         {
-          eyebrow: "Explicar · tabla",
+          eyebrow: "Explicar; tabla",
           title: "Tabla de inmediatas",
           say: "Todas salen de invertir una derivada conocida: es la tabla de derivadas leída al revés.",
           doubt: ["¿∫ aˣ dx?", "aˣ / ln a + C."],
@@ -247,7 +247,7 @@ export function In100Trig() {
           draw: () => <Graph label="cos x y sen x" x0={-1} x1={7} y0={-2} y1={2} fns={[{ f: Math.cos, color: C.secant }, { f: Math.sin }]} />,
         },
         {
-          eyebrow: "Explicar · más",
+          eyebrow: "Explicar; más",
           title: "Tangente y arcotangente",
           say: "1/cos² x = 1 + tg² x es la derivada de tg x; 1/(1 + x²) es la de arctg x.",
           doubt: ["¿Y 1/√(1 − x²)?", "Es la derivada de arcsen x."],
@@ -255,7 +255,7 @@ export function In100Trig() {
           draw: () => <Graph label="1/(1 + x²) y arctg x" y0={-2} y1={2} fns={[{ f: (x) => 1 / (1 + x * x), color: C.secant }, { f: Math.atan }]} />,
         },
         {
-          eyebrow: "Explicar · combinar",
+          eyebrow: "Explicar; combinar",
           title: "Combinaciones",
           say: "Con la linealidad, cada término se integra por separado.",
           doubt: ["¿∫ (3eˣ − 2 sen x) dx?", "3eˣ + 2 cos x + C."],
@@ -301,7 +301,7 @@ export function In101Cadena() {
       check={(s) => checkCadena(s.d)}
       theory={[
         {
-          eyebrow: "Explicar · cadena",
+          eyebrow: "Explicar; cadena",
           title: "La regla de la cadena al revés",
           say: "Si en el integrando aparece una función y su derivada, la integral es inmediata.",
           doubt: ["¿∫ 4x(x² + 1)³ dx?", "u = x² + 1 y u′ = 2x: (x² + 1)⁴/2 + C."],
@@ -309,7 +309,7 @@ export function In101Cadena() {
           draw: () => <Graph label="(x² + 1)⁴/2" x0={-1.5} x1={1.5} y0={-1} y1={10} fns={[{ f: safe((x) => (x * x + 1) ** 4 / 2) }]} />,
         },
         {
-          eyebrow: "Explicar · completar",
+          eyebrow: "Explicar; completar",
           title: "Completar la derivada",
           say: "Se puede multiplicar y dividir por un número para completar la derivada, nunca por algo que dependa de x.",
           doubt: ["¿∫ 6x²/(x³ + 1) dx?", "u′ = 3x²: 2 · ∫ 3x²/(x³ + 1) dx = 2 ln|x³ + 1| + C."],
@@ -317,7 +317,7 @@ export function In101Cadena() {
           draw: () => <Graph label="2 ln|x³ + 1|" x0={-0.9} x1={3} y0={-4} y1={6} fns={[{ f: safe((x) => 2 * Math.log(Math.abs(x ** 3 + 1))) }]} />,
         },
         {
-          eyebrow: "Explicar · lineal",
+          eyebrow: "Explicar; lineal",
           title: "Argumento lineal",
           say: "Con ax + b dentro, se integra como si fuera x y se divide entre a.",
           doubt: ["¿∫ e^(5x) dx?", "e^(5x)/5 + C."],
@@ -362,7 +362,7 @@ export function In102Cambio() {
       check={(s) => checkCambio(s.i)}
       theory={[
         {
-          eyebrow: "Explicar · sustituir",
+          eyebrow: "Explicar; sustituir",
           title: "Sustituir para simplificar",
           say: "Se llama u a una parte del integrando, se calcula du y se reescribe todo en u. Al final se deshace el cambio.",
           doubt: ["¿Qué parte elijo?", "Una cuya derivada aparezca (casi) en el resto."],
@@ -370,7 +370,7 @@ export function In102Cambio() {
           draw: () => <Graph label="x e^(x²)" x0={-1.5} x1={1.5} y0={-5} y1={5} fns={[{ f: safe((x) => x * Math.exp(x * x)) }]} />,
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un ejemplo completo",
           say: "∫ x√(x + 1) dx con u = x + 1: x = u − 1 y dx = du. Queda ∫ (u − 1)√u du.",
           doubt: ["¿Resultado?", "(2/5)(x + 1)^(5/2) − (2/3)(x + 1)^(3/2) + C."],
@@ -378,7 +378,7 @@ export function In102Cambio() {
           draw: () => <Graph label="Primitiva de x√(x + 1)" x0={-1} x1={3} y0={-1} y1={8} fns={[{ f: safe((x) => 0.4 * (x + 1) ** 2.5 - (2 / 3) * (x + 1) ** 1.5) }]} />,
         },
         {
-          eyebrow: "Explicar · diferencial",
+          eyebrow: "Explicar; diferencial",
           title: "La diferencial",
           say: "Si u = 3x² + 1, du = 6x dx. Si en el integrando hay x dx, se sustituye por du/6.",
           doubt: ["¿∫ e^√x / √x dx?", "u = √x, du = dx/(2√x): 2e^√x + C."],

@@ -310,7 +310,7 @@ export function CurvaCalentamientoFq2Explorador({ block }: { block: ToolBlock })
       <Readout>
         <Stat color={MANIM.orange} label="Temperatura">{f1(cur.T)} °C</Stat>
         <Stat color={MANIM.yellow} label="Estado">{cur.estado}</Stat>
-        <Stat color={MANIM.muted} label="Fusión · ebullición">{`${sus.fusion} °C · ${sus.ebullicion} °C`}</Stat>
+        <Stat color={MANIM.muted} label="Fusión; ebullición">{`${sus.fusion} °C; ${sus.ebullicion} °C`}</Stat>
       </Readout>
       <Note>En una <b>gráfica de calentamiento</b> la temperatura <b>sube</b> mientras la sustancia está en un solo estado, y se queda en un <b>tramo horizontal</b> durante un <b>cambio de estado</b>: la energía que se aporta se emplea en <b>separar las partículas</b>, no en aumentar la temperatura. Esas temperaturas son el <b>punto de fusión</b> y el <b>punto de ebullición</b>, propiedades características de cada sustancia (por eso sirven para identificarla). Una sustancia pura mantiene la temperatura constante en el cambio; una mezcla, no. Las cifras son las de las sustancias a presión normal; los tiempos son <b>didácticos</b>.</Note>
     </Frame>

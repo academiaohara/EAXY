@@ -28,7 +28,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Física y Química 1.º Bachillerato · 05 Cantidad de sustancia", () => {
+describe("Física y Química 1.º Bachillerato; 05 Cantidad de sustancia", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("mol-masa-molar-avogadro-fb1")).toBe("fq1b-17");
     expect(notebookTopicForLesson("composicion-centesimal-fb1")).toBe("fq1b-18");
@@ -121,5 +121,32 @@ describe("Física y Química 1.º Bachillerato · 05 Cantidad de sustancia", () 
     press(control(/^caliza: /), "ArrowRight", 26);
     press(control(/^caliza: /), "ArrowLeft");
     expect(check()).toBe("true");
+  });
+
+  it("sin cuadros de texto en la página de reto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("geometría SVG libre de NaN e Infinity en todas las hojas", () => {
+    const attrs = ["d", "x1", "y1", "x2", "y2", "points"] as const;
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of Array.from(container.querySelectorAll("svg *"))) {
+          for (const attr of attrs) {
+            const v = el.getAttribute(attr);
+            if (v !== null) expect(v).not.toMatch(/NaN|Infinity/);
+          }
+        }
+        cleanup();
+      }
+    }
   });
 });

@@ -245,7 +245,7 @@ export const DUDAS_E1B_TRIGONOMETRIA: ExerciseDoubts[] = [
   {
     id: "e1b-trigonometria-seno-suma",
     setId: "e1b-trigonometria",
-    index: 2,
+    index: 4,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -360,7 +360,7 @@ export const DUDAS_E1B_TRIGONOMETRIA: ExerciseDoubts[] = [
   {
     id: "e1b-trigonometria-ecuacion",
     setId: "e1b-trigonometria",
-    index: 3,
+    index: 5,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -464,7 +464,7 @@ export const DUDAS_E1B_TRIGONOMETRIA: ExerciseDoubts[] = [
   {
     id: "e1b-trigonometria-coseno",
     setId: "e1b-trigonometria",
-    index: 4,
+    index: 7,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -567,7 +567,7 @@ export const DUDAS_E1B_TRIGONOMETRIA: ExerciseDoubts[] = [
   {
     id: "e1b-trigonometria-seno",
     setId: "e1b-trigonometria",
-    index: 5,
+    index: 8,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -653,6 +653,254 @@ export const DUDAS_E1B_TRIGONOMETRIA: ExerciseDoubts[] = [
               { say: "Recordamos que a mayor ángulo se opone mayor lado, así que b debe ser mayor que a." },
             ],
             result: { say: "Sí: 14,14 es mayor que 10, como corresponde." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-trigonometria-tercer-cuadrante",
+    setId: "e1b-trigonometria",
+    index: 2,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "trb1-tercer-cuadrante-1a",
+            question: "¿De dónde sale?",
+            steps: [
+              { say: "Despejamos el coseno al cuadrado de sen² + cos² = 1." },
+            ],
+            result: { say: "16/25." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "trb1-tercer-cuadrante-2a",
+            question: "¿Por qué negativo?",
+            steps: [
+              { say: "Situamos el ángulo en la circunferencia: en el tercer cuadrante el punto está abajo a la izquierda, con x negativa." },
+            ],
+            result: { say: "cos α = −4/5." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "trb1-tercer-cuadrante-3a",
+            question: "¿Por qué positiva?",
+            steps: [
+              { say: "Dividimos dos números negativos." },
+            ],
+            result: { say: "En el tercer cuadrante la tangente es positiva." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-trigonometria-pendiente",
+    setId: "e1b-trigonometria",
+    index: 3,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "trb1-pendiente-1a",
+            question: "¿Por qué la tangente?",
+            steps: [
+              { say: "Comparamos los dos catetos: lo que sube y lo que avanza." },
+            ],
+            result: { say: "Pendiente = tangente." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "trb1-pendiente-2a",
+            question: "¿Es mucho un 8 %?",
+            steps: [
+              { say: "Comparamos con el ángulo: no llega a 5°, aunque en coche se nota mucho." },
+            ],
+            result: { say: "4,57°." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-trigonometria-angulo-doble",
+    setId: "e1b-trigonometria",
+    index: 6,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "trb1-angulo-doble-1a",
+            question: "¿Qué es sen 2x?",
+            steps: [
+              { say: "Usamos la fórmula del ángulo doble: sen 2x = 2 sen x cos x." },
+            ],
+            result: { say: "Todo queda con x." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "trb1-angulo-doble-2a",
+            question: "¿Por qué no divido entre cos x?",
+            steps: [
+              { say: "Comprobamos que cos x puede valer cero: si dividimos, perdemos esas soluciones." },
+            ],
+            result: { say: "Factor común." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "trb1-angulo-doble-3a",
+            question: "¿Dónde vale cero el coseno?",
+            steps: [
+              { say: "Miramos la circunferencia: arriba y abajo del todo." },
+            ],
+            result: { say: "90° y 270°." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "trb1-angulo-doble-4a",
+            question: "¿Por qué 150°?",
+            steps: [
+              { say: "Buscamos el otro ángulo con el mismo seno: 180° − 30°." },
+            ],
+            result: { say: "30° y 150°." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-trigonometria-barcos",
+    setId: "e1b-trigonometria",
+    index: 9,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "trb1-barcos-1a",
+            question: "¿Por qué 40 y 60?",
+            steps: [
+              { say: "Multiplicamos velocidad por tiempo: 20 · 2 y 30 · 2." },
+            ],
+            result: { say: "Dos lados del triángulo." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "trb1-barcos-2a",
+            question: "¿Por qué el coseno?",
+            steps: [
+              { say: "Vemos que tenemos dos lados y el ángulo que forman: el teorema del coseno da el tercero." },
+            ],
+            result: { say: "Generaliza Pitágoras." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "trb1-barcos-3a",
+            question: "¿Por qué se suma?",
+            steps: [
+              { say: "Calculamos −2 · 40 · 60 · (−1/2) = +2 400." },
+            ],
+            result: { say: "Ángulo obtuso: el lado crece." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "trb1-barcos-4a",
+            question: "¿Tiene sentido?",
+            steps: [
+              { say: "Comparamos: si fueran perpendiculares serían 72 km; con 120° se separan más." },
+            ],
+            result: { say: "87,2 km." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-trigonometria-dos-angulos",
+    setId: "e1b-trigonometria",
+    index: 10,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "trb1-dos-angulos-1a",
+            question: "¿Por qué primero C?",
+            steps: [
+              { say: "Calculamos el ángulo que falta, que sale gratis." },
+            ],
+            result: { say: "55°." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "trb1-dos-angulos-2a",
+            question: "¿Qué dice el teorema del seno?",
+            steps: [
+              { say: "Recordamos que cada lado entre el seno de su ángulo opuesto da lo mismo." },
+            ],
+            result: { say: "b/sen B = a/sen A." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "trb1-dos-angulos-3a",
+            question: "¿Tiene sentido el orden?",
+            steps: [
+              { say: "Comparamos: el lado mayor, b, está frente al ángulo mayor, B." },
+            ],
+            result: { say: "b > c > a." },
           },
         ],
       },

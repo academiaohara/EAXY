@@ -1,13 +1,17 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { Note, PageHeading, WorkedSteps } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { M, Note, PageHeading, WorkedSteps } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Toggle } from "./dibujo";
-import { LEVEL4, Limits, PQAxes, pq, type PQFrame } from "./capacidad";
+import { LEVEL4 } from "./capacidad";
 import { W42, checkW2, excitation, w42Covers, w42Rated } from "./generadores2";
+import { W02_DOUBTS } from "./tema4-dudas";
+import {
+  AvrBlockFigure,
+  NameplateChoiceChallengeFigure,
+  NameplateLimitsFigure,
+} from "./tema4-figuras";
 import { es } from "./transformador";
 
 /** Máquinas Eléctricas · Tema 4 · 2. Elegir la potencia y el factor de potencia nominales. */
@@ -20,22 +24,21 @@ const validate = (raw: unknown): State => {
   return { size: idx(s.size, W42.sizes.length), fp: idx(s.fp, W42.fps.length), checked: s.checked === true };
 };
 
-const F: PQFrame = { ox: 190, oy: 270, s: 150 };
-
 export default function W02Placa() {
   const [state, setState] = useNotebookState("me4-02", INITIAL, validate);
   const size = W42.sizes[state.size]!;
   const fp = W42.fps[state.fp]!;
   const result = state.checked ? checkW2(size, fp) : null;
   const solved = result?.ok === true;
-  const need = pq(F, W42.q / size, W42.p / size);
   const ok = w42Covers(size, fp);
+  const eNeed = excitation(W42.p / size, W42.q / size, W42.xs);
+  const eRated = w42Rated(fp);
 
   const pages: NotebookPage[] = [
-    { title: "Lo que fija la placa", beats: 2 },
-    { title: "El regulador de tensión", beats: 2 },
-    { title: "Cómo se calcula: elegir la placa" },
-    { title: "Reto: la placa justa", done: solved },
+    { title: "Lo que fija la placa", beats: 2, tutor: { doubts: W02_DOUBTS[0] } },
+    { title: "El regulador de tensión", beats: 2, tutor: { doubts: W02_DOUBTS[1] } },
+    { title: "Cómo se calcula: elegir la placa", tutor: { doubts: W02_DOUBTS[2] } },
+    { title: "Reto: la placa justa", done: solved, tutor: { doubts: W02_DOUBTS[3] } },
   ];
 
   return (
@@ -44,24 +47,19 @@ export default function W02Placa() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dimensionar el generador">Lo que fija la placa</PageHeading>
+              <PageHeading eyebrow="Explicar; dimensionar el generador">Lo que fija la placa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
-                    <p>La potencia aparente nominal S<sub>n</sub> fija el tamaño del estátor: el círculo del inducido.</p>
+                    <p>La potencia aparente nominal S<sub>n</sub> <strong>fija el tamaño del estátor</strong>: el círculo del inducido.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
-                    <p>El factor de potencia nominal fija la excitación máxima, y con ella el rotor. Un fp nominal más bajo permite ceder más reactiva, pero pide un rotor más grande y caro.</p>
+                    <p>El factor de potencia nominal <strong>fija la excitación máxima</strong>, y con ella el rotor. Un fp nominal más bajo permite ceder más reactiva, pero pide un rotor más grande y caro.</p>
                     <Note tone="purple">Se escoge la máquina más pequeña y el fp nominal más alto que cubren todos los puntos que se le piden.</Note>
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Límites del inducido y del inductor para dos factores de potencia nominales">
-                    <PQAxes f={F} qMin={-0.9} qMax={1.1} pMax={1.1} />
-                    <Limits f={F} x={1.2} eMax={w42Rated(0.9)} />
-                    {beat >= 1 && <Limits f={F} x={1.2} eMax={w42Rated(0.8)} dim />}
-                    {beat >= 1 && <text x={pq(F, 0.62, 0.3).x} y={pq(F, 0.62, 0.3).y} fontSize={12} fill={C.derivative}>fp 0,8: más Q</text>}
-                  </svg>
+                  <NameplateLimitsFigure beat={beat} />
                 </div>
               </div>
             </>
@@ -69,7 +67,7 @@ export default function W02Placa() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · quién mueve la excitación">El regulador de tensión</PageHeading>
+              <PageHeading eyebrow="Explicar; quién mueve la excitación">El regulador de tensión</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -81,17 +79,7 @@ export default function W02Placa() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Lazo del regulador de tensión">
-                    <rect x={40} y={130} width={110} height={60} rx={8} fill={`${C.ink}0d`} stroke={C.ink} />
-                    <text x={95} y={165} textAnchor="middle" fontSize={13} fill={C.ink}>generador</text>
-                    <rect x={300} y={130} width={130} height={60} rx={8} fill={`${C.point}18`} stroke={C.point} />
-                    <text x={365} y={158} textAnchor="middle" fontSize={13} fill={C.point}>regulador</text>
-                    <text x={365} y={176} textAnchor="middle" fontSize={12} fill={C.point}>de tensión</text>
-                    <line x1={150} y1={160} x2={300} y2={160} stroke={C.muted} strokeWidth={2} />
-                    <text x={225} y={150} textAnchor="middle" fontSize={12} fill={C.muted}>mide U en bornes</text>
-                    {beat >= 1 && <path d="M365,190 V250 H95 V190" fill="none" stroke={C.derivative} strokeWidth={2} />}
-                    {beat >= 1 && <text x={230} y={270} textAnchor="middle" fontSize={12} fill={C.derivative}>corriente de excitación del rotor</text>}
-                  </svg>
+                  <AvrBlockFigure beat={beat} />
                 </div>
               </div>
             </>
@@ -99,7 +87,7 @@ export default function W02Placa() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Cómo se calcula · fórmula y proceso">Cómo se calcula: elegir la placa</PageHeading>
+              <PageHeading eyebrow="Cómo se calcula; fórmula y proceso">Cómo se calcula: elegir la placa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Datos: la potencia activa y reactiva que hay que entregar, la tensión de red y las máquinas disponibles. Se elige la potencia y el factor de potencia nominales.</p>
@@ -119,28 +107,28 @@ export default function W02Placa() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: la placa justa</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: la placa justa</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">Hay que entregar 80 MW con 45 Mvar a una red de 1 p.u. Los generadores disponibles tienen X<sub>s</sub> = 1,2 p.u. Escoge la potencia y el factor de potencia nominales: la máquina más pequeña y barata que lo cubra.</p>
+                <p className="nb-lead">Hay que entregar 80 MW con 45 Mvar a una red de 1 p.u. Los generadores disponibles tienen <M tex="X_s = 1{,}2" /> p.u. Escoge la potencia y el factor de potencia nominales: la máquina más pequeña y barata que lo cubra.</p>
                 <p className="nb-caption">Pulsa los selectores del dibujo. El punto es lo que se pide, en la base de la máquina.</p>
-                <p className="nb-caption">{`Hace falta E₀ ≈ ${es(excitation(W42.p / size, W42.q / size, W42.xs), 3)}; la nominal es ${es(w42Rated(fp), 3)}.`}</p>
+                <p className="nb-caption">{`Hace falta E₀\u00A0≈\u00A0${es(eNeed, 3)}; la nominal es ${es(eRated, 3)}.`}</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: límites de la máquina elegida y punto pedido">
-                  <PQAxes f={F} qMin={-0.9} qMax={1.1} pMax={1.1} />
-                  <Limits f={F} x={W42.xs} eMax={w42Rated(fp)} />
-                  <circle cx={need.x} cy={need.y} r={7} fill={ok ? C.tangent : C.derivative} />
-                  <text x={need.x + 10} y={need.y - 8} fontSize={12} fill={ok ? C.tangent : C.derivative}>80 MW + 45 Mvar</text>
-                  <Toggle x={300} y={20} w={150} label={`S nominal: ${size} MVA`} on color={C.curve} onPress={() => setState((s) => ({ ...s, size: (s.size + 1) % W42.sizes.length, checked: false }))} />
-                  <Toggle x={300} y={56} w={150} label={`fp nominal: ${es(fp, 2)}`} on color={C.derivative} onPress={() => setState((s) => ({ ...s, fp: (s.fp + 1) % W42.fps.length, checked: false }))} />
-                </svg>
+                <NameplateChoiceChallengeFigure
+                  size={size}
+                  fp={fp}
+                  ok={ok}
+                  solved={solved}
+                  eNeed={eNeed}
+                  eRated={eRated}
+                  onCycleSize={() => setState((s) => ({ ...s, size: (s.size + 1) % W42.sizes.length, checked: false }))}
+                  onCycleFp={() => setState((s) => ({ ...s, fp: (s.fp + 1) % W42.fps.length, checked: false }))}
+                />
               </div>
             </div>
           </>

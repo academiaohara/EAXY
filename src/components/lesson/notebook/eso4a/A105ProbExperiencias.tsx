@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -106,7 +106,7 @@ export default function A105ProbExperiencias() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · frecuencia relativa">Experiencias irregulares</PageHeading>
+              <PageHeading eyebrow="Explicar; frecuencia relativa">Experiencias irregulares</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una chincheta puede caer con la punta hacia arriba o de lado. ¿Con qué probabilidad cae punta arriba?</p>
@@ -132,7 +132,7 @@ export default function A105ProbExperiencias() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ley de Laplace">Experiencias regulares: Laplace</PageHeading>
+              <PageHeading eyebrow="Explicar; ley de Laplace">Experiencias regulares: Laplace</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una bolsa con 40 bolas idénticas salvo en el color: 15 rojas y 25 azules.</p>
@@ -166,7 +166,7 @@ export default function A105ProbExperiencias() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · comparar con la teoría">¿Es correcto este dado?</PageHeading>
+              <PageHeading eyebrow="Explicar; comparar con la teoría">¿Es correcto este dado?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Tras 1 000 tiradas, las frecuencias relativas de las caras son estas.</p>
@@ -215,7 +215,7 @@ export default function A105ProbExperiencias() {
         const throwMore = (k: number) => setState((s) => ({ ...s, n: Math.min(1000, s.n + k), checked: false }));
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La probabilidad de la chincheta</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La probabilidad de la chincheta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -228,9 +228,7 @@ export default function A105ProbExperiencias() {
                   <button type="button" onClick={() => throwMore(100)} disabled={state.n >= 1000}>
                     Lanzar 100 veces
                   </button>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <p className="nb-caption">Tiradas: {state.n}</p>
                 <Feedback result={result} />

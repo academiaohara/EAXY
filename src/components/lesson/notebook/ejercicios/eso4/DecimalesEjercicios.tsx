@@ -34,6 +34,30 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`0{,}004573 \approx 0{,}0046`,
   },
   {
+    title: "Virus y ballena",
+    level: "basico",
+    lesson: 7,
+    statement: String.raw`Un virus pesa unos $10^{-18}$ g y una ballena azul, unas 150 t. ¿Cuántos virus pesarían lo mismo que la ballena?`,
+    steps: [
+      { tex: String.raw`150 \text{ t} = 150 \cdot 10^6 \text{ g} = 1{,}5 \cdot 10^8 \text{ g}`, say: "Pasamos la ballena a gramos, como el virus: una tonelada es un millón de gramos." },
+      { tex: String.raw`\frac{1{,}5 \cdot 10^8}{10^{-18}} = 1{,}5 \cdot 10^{26}`, say: "Dividimos el peso de la ballena entre el de un virus: restamos exponentes, 8 − (−18) = 26." },
+    ],
+    answer: "Unos 1,5 · 10²⁶ virus",
+    answerTex: String.raw`1{,}5 \cdot 10^{26}`,
+  },
+  {
+    title: "Granos de arena",
+    level: "basico",
+    lesson: 7,
+    statement: String.raw`En 40 kg de arena hay unos $2 \cdot 10^6$ granos. ¿Cuántos granos habrá en una tonelada?`,
+    steps: [
+      { tex: String.raw`1\,000 : 40 = 25`, say: "Calculamos cuántas veces cabe 40 kg en una tonelada." },
+      { tex: String.raw`25 \cdot 2 \cdot 10^6 = 50 \cdot 10^6 = 5 \cdot 10^7`, say: "Multiplicamos los granos por 25 y ajustamos a notación científica." },
+    ],
+    answer: "Unos 5 · 10⁷ granos",
+    answerTex: String.raw`5 \cdot 10^7`,
+  },
+  {
     title: "Periódico mixto a fracción",
     level: "medio",
     lesson: 3,
@@ -60,6 +84,31 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`E_a = 0{,}002\ \text{m} \qquad E_r \approx 0{,}085\,\%`,
   },
   {
+    title: "Bacterias en una dosis",
+    level: "medio",
+    lesson: 8,
+    statement: String.raw`Una dosis de vacuna tiene 0,04 cm³ y en cada cm³ hay $2{,}5 \cdot 10^8$ bacterias. ¿Cuántas bacterias hay en una dosis?`,
+    steps: [
+      { tex: String.raw`0{,}04 = 4 \cdot 10^{-2}`, say: "Escribimos la dosis en notación científica." },
+      { tex: String.raw`4 \cdot 10^{-2} \cdot 2{,}5 \cdot 10^8 = 10 \cdot 10^{6}`, say: "Multiplicamos los números y sumamos los exponentes." },
+      { tex: String.raw`10 \cdot 10^6 = 10^7`, say: "Ajustamos: 10 es 10¹." },
+    ],
+    answer: "10⁷ bacterias, diez millones",
+    answerTex: String.raw`10^7`,
+  },
+  {
+    title: "Lo que crece el pelo",
+    level: "medio",
+    lesson: 8,
+    statement: String.raw`El cabello crece a unos $1{,}5 \cdot 10^{-8}$ km/h. ¿Cuántos centímetros crece en un año?`,
+    steps: [
+      { tex: String.raw`365 \cdot 24 = 8\,760 \text{ h}`, say: "Contamos las horas de un año." },
+      { tex: String.raw`8\,760 \cdot 1{,}5 \cdot 10^{-8} = 13\,140 \cdot 10^{-8} = 1{,}314 \cdot 10^{-4} \text{ km}`, say: "Multiplicamos velocidad por tiempo y ajustamos la coma." },
+      { tex: String.raw`1{,}314 \cdot 10^{-4} \text{ km} = 1{,}314 \cdot 10^{1} \text{ cm} \approx 13 \text{ cm}`, say: "Pasamos a centímetros: un kilómetro tiene cien mil centímetros." },
+    ],
+    answer: "Unos 13 cm al año",
+  },
+  {
     title: "Dividir en notación científica",
     level: "reto",
     lesson: 7,
@@ -83,6 +132,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Unos 9,45 · 10¹² km",
     answerTex: String.raw`9{,}45 \cdot 10^{12}\ \text{km}`,
+  },
+  {
+    title: "Una molécula de agua",
+    level: "reto",
+    lesson: 8,
+    statement: String.raw`En 18 g de agua hay $6{,}02 \cdot 10^{23}$ moléculas. ¿Cuánto pesa una molécula?`,
+    steps: [
+      { tex: String.raw`\frac{18}{6{,}02 \cdot 10^{23}}`, say: "Repartimos los 18 g entre todas las moléculas." },
+      { tex: String.raw`\frac{18}{6{,}02} \approx 2{,}99`, say: "Dividimos los números." },
+      { tex: String.raw`2{,}99 \cdot 10^{-23} \text{ g}`, say: "La potencia pasa al numerador con el exponente cambiado de signo." },
+    ],
+    answer: "Unos 2,99 · 10⁻²³ g",
+    answerTex: String.raw`\approx 2{,}99 \cdot 10^{-23} \text{ g}`,
   },
 ];
 
@@ -147,7 +209,19 @@ function Medida({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Division, null, null, Medida, null, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Division,
+  null,
+  null,
+  null,
+  null,
+  Medida,
+  null,
+  null,
+  null,
+  null,
+  null,
+];
 
 export default function DecimalesEjercicios() {
   return <ExerciseNotebook id="e4e-decimales" title="Números decimales" level="4.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

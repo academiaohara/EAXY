@@ -82,7 +82,7 @@ describe("4.º ESO A · 11 La semejanza", () => {
         openAt(id, page);
         render(<Lesson />);
         expect(screen.getByLabelText(/4\.º de ESO A/)).toBeInTheDocument();
-        fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+        fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
         cleanup();
       }
     }

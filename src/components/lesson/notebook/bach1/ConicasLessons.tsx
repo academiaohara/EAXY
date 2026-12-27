@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -92,14 +92,12 @@ function ConicLesson<S extends { checked: boolean }>({
           );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">{reto.title.charAt(0).toUpperCase() + reto.title.slice(1)}</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">{reto.title.charAt(0).toUpperCase() + reto.title.slice(1)}</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">{reto.lead}</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -131,7 +129,7 @@ export function G61Mediatriz() {
       check={(s) => checkMediatriz(s.P, s.Q)}
       theory={[
         {
-          eyebrow: "Explicar · traslaciones",
+          eyebrow: "Explicar; traslaciones",
           title: "Trasladar una recta",
           say: "Trasladar con el vector t = (a, b) es sumar t a cada punto: la recta cambia de sitio pero no de dirección.",
           doubt: ["¿Qué cambia en la ecuación?", "Solo el término independiente: la recta trasladada es paralela."],
@@ -149,7 +147,7 @@ export function G61Mediatriz() {
           ),
         },
         {
-          eyebrow: "Explicar · mediatriz",
+          eyebrow: "Explicar; mediatriz",
           title: "Mediatriz de un segmento",
           say: "La mediatriz de AB es el conjunto de puntos que están a la misma distancia de A y de B.",
           doubt: ["¿Cómo se calcula?", "Igualando d(P, A) = d(P, B) y simplificando: los cuadrados se van y queda una recta."],
@@ -169,7 +167,7 @@ export function G61Mediatriz() {
           ),
         },
         {
-          eyebrow: "Explicar · bisectriz",
+          eyebrow: "Explicar; bisectriz",
           title: "Bisectrices de dos rectas",
           say: "La bisectriz es el lugar de los puntos que equidistan de dos rectas. Hay dos, perpendiculares entre sí.",
           doubt: ["¿Por qué dos?", "Al quitar el valor absoluto aparecen dos signos: una bisectriz por cada par de ángulos."],
@@ -232,7 +230,7 @@ export function G62Circunferencia() {
       check={(s) => checkCircunferencia(s.c, s.r)}
       theory={[
         {
-          eyebrow: "Explicar · lugar geométrico",
+          eyebrow: "Explicar; lugar geométrico",
           title: "Los puntos a distancia r del centro",
           say: "La circunferencia de centro (a, b) y radio r son los puntos a distancia r del centro: (x − a)² + (y − b)² = r².",
           doubt: ["¿Y el círculo?", "Es la región de dentro: (x − a)² + (y − b)² ≤ r²."],
@@ -246,7 +244,7 @@ export function G62Circunferencia() {
           ),
         },
         {
-          eyebrow: "Explicar · forma general",
+          eyebrow: "Explicar; forma general",
           title: "Ecuación general",
           say: "Desarrollando los cuadrados sale x² + y² + Dx + Ey + F = 0, con D = −2a, E = −2b y F = a² + b² − r².",
           doubt: ["¿Siempre es una circunferencia?", "Solo si a² + b² − F > 0: si no, el radio no existe."],
@@ -254,7 +252,7 @@ export function G62Circunferencia() {
           draw: () => <Circle c={[1, -2]} r={3} />,
         },
         {
-          eyebrow: "Explicar · de vuelta",
+          eyebrow: "Explicar; de vuelta",
           title: "De la forma general al centro y el radio",
           say: "Se recupera el centro con a = −D/2, b = −E/2 y el radio con r = √(a² + b² − F).",
           doubt: ["¿Y completando cuadrados?", "Es otra forma de hacer lo mismo: x² + 6x = (x + 3)² − 9."],
@@ -305,7 +303,7 @@ export function G63Elipse() {
       check={(s) => checkFocosElipse(s.f1, s.f2)}
       theory={[
         {
-          eyebrow: "Explicar · definición",
+          eyebrow: "Explicar; definición",
           title: "Suma de distancias constante",
           say: "La elipse es el lugar de los puntos cuya suma de distancias a dos puntos fijos, los focos, es constante: 2a.",
           doubt: ["¿Cómo se dibuja?", "Con una cuerda de longitud 2a atada a los dos focos y un lápiz que la tense."],
@@ -321,7 +319,7 @@ export function G63Elipse() {
           ),
         },
         {
-          eyebrow: "Explicar · ecuación",
+          eyebrow: "Explicar; ecuación",
           title: "Ecuación reducida",
           say: "Con centro en el origen y focos en el eje X: x²/a² + y²/b² = 1, con a ≥ b y c² = a² − b².",
           doubt: ["¿Qué son a y b?", "Los semiejes: a, la mitad del eje mayor; b, la del menor."],
@@ -329,7 +327,7 @@ export function G63Elipse() {
           draw: () => <Ellipse a={5} b={4} />,
         },
         {
-          eyebrow: "Explicar · excentricidad",
+          eyebrow: "Explicar; excentricidad",
           title: "Excentricidad",
           say: "La excentricidad e = c/a mide lo achatada que está: entre 0 (circunferencia) y casi 1 (muy alargada).",
           doubt: ["¿Y si e = 0?", "c = 0: los focos coinciden con el centro y es una circunferencia."],
@@ -374,7 +372,7 @@ export function G64Hiperbola() {
       check={(s) => checkAsintota(s.P)}
       theory={[
         {
-          eyebrow: "Explicar · definición",
+          eyebrow: "Explicar; definición",
           title: "Diferencia de distancias constante",
           say: "La hipérbola es el lugar de los puntos cuya diferencia de distancias a los dos focos es constante, en valor absoluto: 2a.",
           doubt: ["¿Por qué dos ramas?", "Una rama está más cerca de un foco y la otra, del otro."],
@@ -388,7 +386,7 @@ export function G64Hiperbola() {
           ),
         },
         {
-          eyebrow: "Explicar · ecuación",
+          eyebrow: "Explicar; ecuación",
           title: "Ecuación reducida",
           say: "x²/a² − y²/b² = 1, con c² = a² + b². Aquí los focos están más lejos del centro que los vértices.",
           doubt: ["¿Por qué más?", "c² = a² + b² > a²: los focos quedan fuera de los vértices."],
@@ -396,7 +394,7 @@ export function G64Hiperbola() {
           draw: () => <Hyperbola a={3} b={4} />,
         },
         {
-          eyebrow: "Explicar · asíntotas",
+          eyebrow: "Explicar; asíntotas",
           title: "Asíntotas",
           say: "Las ramas se acercan a dos rectas sin tocarlas: las asíntotas y = ±(b/a)x.",
           doubt: ["¿Cómo se dibujan?", "Son las diagonales del rectángulo de lados 2a y 2b centrado en el origen."],
@@ -447,7 +445,7 @@ export function G65Parabola() {
       check={(s) => checkParabola(s.f, s.d)}
       theory={[
         {
-          eyebrow: "Explicar · definición",
+          eyebrow: "Explicar; definición",
           title: "Equidistar de un punto y de una recta",
           say: "La parábola es el lugar de los puntos que equidistan de un punto, el foco, y de una recta, la directriz.",
           doubt: ["¿Dónde está el vértice?", "A mitad de camino entre el foco y la directriz."],
@@ -463,7 +461,7 @@ export function G65Parabola() {
           ),
         },
         {
-          eyebrow: "Explicar · ecuación",
+          eyebrow: "Explicar; ecuación",
           title: "Ecuación reducida",
           say: "Con vértice en el origen y eje horizontal: y² = 4fx, foco (f, 0) y directriz x = −f.",
           doubt: ["¿Y si se escribe y² = 2px?", "Es lo mismo con p = 2f: foco (p/2, 0)."],
@@ -477,7 +475,7 @@ export function G65Parabola() {
           ),
         },
         {
-          eyebrow: "Explicar · orientación",
+          eyebrow: "Explicar; orientación",
           title: "Eje vertical",
           say: "Si el eje es vertical, se intercambian x e y: x² = 4fy, foco (0, f) y directriz y = −f.",
           doubt: ["¿Y si f < 0?", "La parábola se abre hacia el otro lado."],
@@ -529,7 +527,7 @@ export function G66Trasladadas() {
       check={(s) => checkCentro(s.c)}
       theory={[
         {
-          eyebrow: "Explicar · trasladar",
+          eyebrow: "Explicar; trasladar",
           title: "Trasladar una cónica",
           say: "Para llevar el centro (o el vértice) a (h, k) se cambia x por x − h e y por y − k.",
           doubt: ["¿Por qué menos?", "Porque el punto (h, k) tiene que hacer 0 los paréntesis."],
@@ -543,7 +541,7 @@ export function G66Trasladadas() {
           ),
         },
         {
-          eyebrow: "Explicar · otras cónicas",
+          eyebrow: "Explicar; otras cónicas",
           title: "Circunferencias, hipérbolas y parábolas",
           say: "Lo mismo vale para todas: (x − h)² + (y − k)² = r², (x − h)²/a² − (y − k)²/b² = 1, (y − k)² = 4f(x − h).",
           doubt: ["¿Cambian los focos?", "Se trasladan igual: se suman h y k a sus coordenadas."],
@@ -551,7 +549,7 @@ export function G66Trasladadas() {
           draw: () => <ParamCurve x={(t) => -2 + ((t - 1) * (t - 1)) / 4} y={(t) => t} t0={-5} t1={7} />,
         },
         {
-          eyebrow: "Explicar · reconocer",
+          eyebrow: "Explicar; reconocer",
           title: "¿Qué cónica es?",
           say: "En Ax² + Cy² + Dx + Ey + F = 0: A = C, circunferencia; mismo signo, elipse; signos distintos, hipérbola; si falta uno de los cuadrados, parábola.",
           doubt: ["¿Y el centro?", "Completando cuadrados."],

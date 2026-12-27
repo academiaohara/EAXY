@@ -16,7 +16,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("2.º ESO · Las fracciones", () => {
+describe("2.º ESO; Las fracciones", () => {
   it("las siete lecciones del tema abren su libreta", () => {
     const slugs = ["fracciones-equivalentes", "suma-resta-fracciones", "multiplicacion-fracciones", "division-fracciones", "operaciones-combinadas-fracciones", "problemas-fracciones", "fracciones-potencias"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-2eso`)).toBe(`n2e-${17 + i}`));

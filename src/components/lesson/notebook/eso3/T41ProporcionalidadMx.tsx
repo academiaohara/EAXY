@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -191,7 +191,7 @@ export default function T41ProporcionalidadMx() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · proporcionalidad directa">Magnitudes proporcionales: y = mx</PageHeading>
+              <PageHeading eyebrow="Explicar; proporcionalidad directa">Magnitudes proporcionales: y = mx</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -224,7 +224,7 @@ export default function T41ProporcionalidadMx() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · elegir puntos cómodos">Representar y = mx</PageHeading>
+              <PageHeading eyebrow="Explicar; elegir puntos cómodos">Representar y = mx</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -281,7 +281,7 @@ export default function T41ProporcionalidadMx() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · lectura de la gráfica">Pendiente desde la gráfica</PageHeading>
+              <PageHeading eyebrow="Explicar; lectura de la gráfica">Pendiente desde la gráfica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -357,7 +357,7 @@ export default function T41ProporcionalidadMx() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Recta y = −(3/4)x</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Recta y = −(3/4)x</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -372,9 +372,7 @@ export default function T41ProporcionalidadMx() {
                 </Note>
                 <Formula tex={texProp(slope)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

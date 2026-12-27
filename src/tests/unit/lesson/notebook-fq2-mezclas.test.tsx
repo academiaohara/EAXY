@@ -13,7 +13,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("Física y Química 2.º ESO · 03 Sustancias puras y mezclas", () => {
+describe("Física y Química 2.º ESO; 03 Sustancias puras y mezclas", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     const slugs = ["sustancias-puras-mezclas", "disoluciones-concentracion", "solubilidad-saturacion", "tecnicas-separacion-mezclas", "mezclas-vida-cotidiana"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq2`)).toBe(`fq2-${11 + i}`));
@@ -83,7 +83,9 @@ describe("Física y Química 2.º ESO · 03 Sustancias puras y mezclas", () => {
       openAt(id, 3);
       render(<Lesson />);
       fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
-      expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
+      const feedback = screen.getAllByRole("status").filter(el => el.hasAttribute("data-correct"));
+      expect(feedback).toHaveLength(1);
+      expect(feedback[0]).toHaveAttribute("data-correct", "false");
       cleanup();
       localStorage.clear();
     }

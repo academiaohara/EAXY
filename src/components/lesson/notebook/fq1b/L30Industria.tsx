@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Scale } from "../fq2/movimiento";
 import { plainRelation } from "../format";
+import { ChimeneaIndustriaSketch, CocheVelocidadSketch, TierraSketch } from "./tema7-sketches";
 
 /** Física y Química 1.º Bachillerato · 07 Reacciones químicas · 5. Aplicaciones industriales y ambientales. */
 
@@ -42,7 +44,8 @@ export default function L30Industria() {
   const solved = result?.ok === true;
   const y = state.y;
   const kg = realKg(y);
-  const PX = 160 / THEORETICAL_KG;
+  const exactY = y === TARGET_YIELD;
+  const PX = 148 / THEORETICAL_KG;
 
   const pages: NotebookPage[] = [
     {
@@ -72,12 +75,12 @@ export default function L30Industria() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-30" title="Aplicaciones industriales y ambientales" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-30" title="Aplicaciones industriales y ambientales" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · aprovechar los átomos">Rendimiento y economía atómica</PageHeading>
+              <PageHeading eyebrow="Explicar; aprovechar los átomos">Rendimiento y economía atómica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -93,18 +96,29 @@ export default function L30Industria() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Economía atómica del proceso Haber y de la calcinación de la caliza">
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <TierraSketch x={418} y={50} w={48} />
+                    <rect x={32} y={24} width={226} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={145} y={39} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      Economía atómica de dos procesos
+                    </text>
+
                     {[
-                      { name: "Haber · NH₃", ea: atomEconomy(34, 34) },
-                      { name: "caliza · CaO", ea: atomEconomy(56, 100) },
+                      { name: "Síntesis Haber · NH₃", ea: atomEconomy(34, 34), waste: "sin subproductos" },
+                      { name: "Caliza · CaO (+ CO₂)", ea: atomEconomy(56, 100), waste: "44 % sale como CO₂" },
                     ].map((r, i) => (
-                      <g key={r.name} opacity={beat >= 2 || (beat >= 1 && i === 0) ? 1 : 0.2}>
-                        <text x={40} y={110 + i * 80} fontSize={14} fill={C.ink}>
-                          {r.name}
+                      <g key={r.name} opacity={beat >= 2 || (beat >= 1 && i === 0) ? 1 : 0.25}>
+                        <rect x={34} y={76 + i * 98} width={412} height={82} rx={10} fill="#fffef7" stroke="#d9d0be" />
+                        <text x={50} y={98 + i * 98} fontSize={13.5} fontWeight={700} fill={C.ink}>
+                          {hsub(r.name)}
                         </text>
-                        <rect x={40} y={120 + i * 80} width={360} height={26} fill={`${C.muted}22`} stroke={C.muted} />
-                        <rect x={40} y={120 + i * 80} width={3.6 * r.ea} height={26} fill={`${C.tangent}55`} />
-                        <text x={410} y={138 + i * 80} fontSize={13} fill={C.ink}>
+                        <rect x={50} y={110 + i * 98} width={320} height={24} rx={5} fill={`${C.muted}22`} stroke={C.muted} />
+                        <rect x={50} y={110 + i * 98} width={3.2 * r.ea} height={24} rx={5} fill={`${C.tangent}55`} />
+                        <text x={382} y={127 + i * 98} fontSize={13.5} fontWeight={700} fill={C.tangent}>
                           {`${Math.round(r.ea)} %`}
+                        </text>
+                        <text x={50} y={149 + i * 98} fontSize={11} fill={C.muted}>
+                          {hsub(r.waste)}
                         </text>
                       </g>
                     ))}
@@ -116,7 +130,7 @@ export default function L30Industria() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · lo que sale por la chimenea">Química y medio ambiente</PageHeading>
+              <PageHeading eyebrow="Explicar; lo que sale por la chimenea">Química y medio ambiente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -131,18 +145,22 @@ export default function L30Industria() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Contaminantes que salen de una chimenea">
-                    <rect x={70} y={236} width={50} height={70} fill={`${C.muted}44`} stroke={C.ink} />
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <ChimeneaIndustriaSketch x={86} y={248} w={58} />
+                    <CocheVelocidadSketch x={414} y={258} w={54} />
+
                     {[
-                      { t: "CO₂ · efecto invernadero", y: 110 },
-                      { t: "SO₂ → H₂SO₄ · lluvia ácida", y: 160 },
-                      { t: "NOx → HNO₃ · smog", y: 210 },
+                      { t: "CO₂ · efecto invernadero", y: 84 },
+                      { t: "SO₂ → H₂SO₄ · lluvia ácida", y: 140 },
+                      { t: "NOx → HNO₃ · smog", y: 196 },
                     ]
                       .filter((_, i) => i <= beat)
                       .map((r) => (
                         <g key={r.t}>
-                          <line x1={95} y1={232} x2={180} y2={r.y - 5} stroke={C.muted} strokeDasharray="3 3" />
-                          <text x={186} y={r.y} fontSize={14} fill={C.derivative}>
-                            {r.t}
+                          <line x1={114} y1={222} x2={162} y2={r.y} stroke={C.muted} strokeDasharray="3 3" strokeWidth={1.5} />
+                          <rect x={164} y={r.y - 20} width={272} height={40} rx={10} fill="#fffef7" stroke={C.derivative} strokeWidth={1.4} />
+                          <text x={300} y={r.y + 5} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.derivative}>
+                            {hsub(r.t)}
                           </text>
                         </g>
                       ))}
@@ -153,37 +171,50 @@ export default function L30Industria() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ajusta la planta de amoníaco</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ajusta la planta de amoníaco</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Una planta Haber trata 1000 kg de N₂ con H₂ en exceso: N₂ + 3 H₂ → 2 NH₃. ¿Con qué rendimiento salen 850 kg de amoníaco? (N = 14, H = 1)</p>
                 <p className="nb-caption">Arrastra el punto de la escala de rendimiento. La barra gris es el amoníaco teórico; la de color, el real.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: rendimiento de la planta para obtener 850 kilos de amoníaco">
-                  <line x1={60} x2={420} y1={220} y2={220} stroke={C.muted} />
-                  <rect x={110} y={220 - THEORETICAL_KG * PX} width={90} height={THEORETICAL_KG * PX} fill={`${C.muted}33`} stroke={C.muted} />
-                  <text x={155} y={240} textAnchor="middle" fontSize={12} fill={C.ink}>
-                    teórico
+                  <rect x={14} y={10} width={452} height={244} rx={12} fill="#faf6ec" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.5} />
+                  <ChimeneaIndustriaSketch x={428} y={42} w={42} />
+                  <rect x={28} y={20} width={256} height={22} rx={10} fill="#fffef7" stroke="#d9d0be" />
+                  <text x={156} y={35} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.ink}>
+                    {hsub("1000 kg N₂ → máx. 1214 kg NH₃")}
                   </text>
-                  <text x={155} y={50} textAnchor="middle" fontSize={12} fill={C.muted}>
+
+                  <line x1={60} x2={394} y1={212} y2={212} stroke={C.muted} />
+                  <rect x={96} y={212 - THEORETICAL_KG * PX} width={88} height={THEORETICAL_KG * PX} rx={4} fill={`${C.muted}33`} stroke={C.muted} strokeWidth={1.5} />
+                  <text x={140} y={232} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                    teórico (100 %)
+                  </text>
+                  <text x={140} y={58} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.muted}>
                     ≈ 1214 kg
                   </text>
-                  <rect x={270} y={220 - kg * PX} width={90} height={kg * PX} fill={`${solved ? C.tangent : C.derivative}55`} stroke={solved ? C.tangent : C.derivative} />
-                  <line x1={250} x2={380} y1={220 - TARGET_KG * PX} y2={220 - TARGET_KG * PX} stroke={C.ink} strokeDasharray="4 4" />
-                  <text x={386} y={224 - TARGET_KG * PX} fontSize={11} fill={C.ink}>
+
+                  {kg > 0 && (
+                    <rect x={244} y={212 - kg * PX} width={88} height={kg * PX} rx={4} fill={`${solved ? C.tangent : C.derivative}55`} stroke={solved ? C.tangent : C.derivative} strokeWidth={1.6} />
+                  )}
+                  <line x1={226} x2={352} y1={212 - TARGET_KG * PX} y2={212 - TARGET_KG * PX} stroke={C.ink} strokeDasharray="4 4" strokeWidth={1.6} />
+                  <rect x={356} y={212 - TARGET_KG * PX - 11} width={66} height={22} rx={7} fill="#fffef7" stroke="#d9d0be" />
+                  <text x={389} y={212 - TARGET_KG * PX + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.ink}>
                     850 kg
                   </text>
-                  <text x={315} y={240} textAnchor="middle" fontSize={12} fill={C.ink}>
+                  <text x={288} y={232} textAnchor="middle" fontSize={12} fontWeight={700} fill={solved ? C.tangent : C.ink}>
                     {`real ${plainRelation(kg, 0)} kg`}
                   </text>
-                  <Scale x0={150} y={286} width={220} min={0} max={100} step={Y_STEP} value={y} label="rendimiento" unit="%" color={C.point} onChange={(v) => setState((s) => (s.y === v ? s : { y: v, checked: false }))} />
+                  <text x={288} y={248} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={exactY ? C.tangent : C.muted}>
+                    {exactY ? "850 kg exactos ✓" : kg < TARGET_KG ? "sube el rendimiento" : "baja el rendimiento"}
+                  </text>
+
+                  <Scale x0={150} y={288} width={220} min={0} max={100} step={Y_STEP} value={y} label="rendimiento" unit="%" color={C.point} onChange={(v) => setState((s) => (s.y === v ? s : { y: v, checked: false }))} />
                 </svg>
               </div>
             </div>

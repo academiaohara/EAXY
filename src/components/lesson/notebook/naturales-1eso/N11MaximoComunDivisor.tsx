@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -122,7 +122,7 @@ export default function N11MaximoComunDivisor() {
           const piece = beat === 0 ? 6 : 12;
           return (
             <>
-              <PageHeading eyebrow="Explicar · divisores comunes">Trozos iguales, lo más largos posible</PageHeading>
+              <PageHeading eyebrow="Explicar; divisores comunes">Trozos iguales, lo más largos posible</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Dos cintas de 24 m y 36 m se cortan en trozos iguales, sin que sobre nada.</p>
@@ -153,7 +153,7 @@ export default function N11MaximoComunDivisor() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el menor exponente">Con factores primos</PageHeading>
+              <PageHeading eyebrow="Explicar; el menor exponente">Con factores primos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">m.c.d.(24, 36)</p>
@@ -190,7 +190,7 @@ export default function N11MaximoComunDivisor() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · elegir">¿m.c.m. o m.c.d.?</PageHeading>
+              <PageHeading eyebrow="Explicar; elegir">¿m.c.m. o m.c.d.?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -239,7 +239,7 @@ export default function N11MaximoComunDivisor() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Corta las dos barras</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Corta las dos barras</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -247,9 +247,7 @@ export default function N11MaximoComunDivisor() {
                   sobrantes y lo más largos posible.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

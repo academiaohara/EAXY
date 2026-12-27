@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { nat, natTex } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 const PLANETA_SRC = "/lesson/notebook/decimales-2-4esoa/planeta-tierra.png";
 
 function PlanetaFallback({ x, y }: { x: number; y: number }) {
@@ -158,7 +159,7 @@ export default function A14NotacionCientifica() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · mantisa y exponente">Escribir lo muy grande y lo muy pequeño</PageHeading>
+              <PageHeading eyebrow="Explicar; mantisa y exponente">Escribir lo muy grande y lo muy pequeño</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -187,7 +188,7 @@ export default function A14NotacionCientifica() {
                     />
                     <rect x={36} y={40} width={316} height={58} rx={8} fill={`${C.curve}16`} stroke={C.curve} strokeWidth={1.6} />
                     <text x={52} y={66} fontSize={14} fontWeight={600} fill={C.curve}>
-                      A = 6,34 · 10¹⁰ = 63 400 000 000
+                      {hsub("A = 6,34 · 10¹⁰ = 63 400 000 000")}
                     </text>
                     <text x={52} y={86} fontSize={12} fill={C.ink}>
                       11 cifras en total (exponente 10)
@@ -197,7 +198,7 @@ export default function A14NotacionCientifica() {
                       <g>
                         <rect x={36} y={118} width={316} height={58} rx={8} fill={`${C.tangent}16`} stroke={C.tangent} strokeWidth={1.6} />
                         <text x={52} y={144} fontSize={14} fontWeight={600} fill={C.tangent}>
-                          B = 9,28 · 10⁹ = 9 280 000 000
+                          {hsub("B = 9,28 · 10⁹ = 9 280 000 000")}
                         </text>
                         <text x={52} y={164} fontSize={12} fill={C.ink}>
                           10 &gt; 9 ⇒ A &gt; B sin contar ceros
@@ -209,7 +210,7 @@ export default function A14NotacionCientifica() {
                       <g>
                         <rect x={36} y={196} width={408} height={68} rx={8} fill={`${C.point}16`} stroke={C.point} strokeWidth={1.6} />
                         <text x={52} y={224} fontSize={14} fontWeight={600} fill={C.point}>
-                          M = 9,8 · 10⁻¹¹ (exponente negativo → entre 0 y 1)
+                          {hsub("M = 9,8 · 10⁻¹¹ (exponente negativo → entre 0 y 1)")}
                         </text>
                         <text x={52} y={248} fontSize={12} fill={C.ink}>
                           11 ceros delante del 9 (contando el de la parte entera)
@@ -227,7 +228,7 @@ export default function A14NotacionCientifica() {
           const smallDigits = ["0", "0", "0", "0", "0", "0", "0", "0", "0", "1", "5", "9"];
           return (
             <>
-              <PageHeading eyebrow="Explicar · desplazamiento de la coma">Pasar a científica y comparar</PageHeading>
+              <PageHeading eyebrow="Explicar; desplazamiento de la coma">Pasar a científica y comparar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -296,11 +297,11 @@ export default function A14NotacionCientifica() {
                         })}
                         <circle cx={84 + 3 * 78} cy={222} r={6} fill={C.tangent} />
                         <text x={84 + 3 * 78} y={204} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.tangent}>
-                          7,5 · 10⁻⁸ (mayor)
+                          {hsub("7,5 · 10⁻⁸ (mayor)")}
                         </text>
                         <circle cx={84 + 2 * 78} cy={222} r={5.5} fill={INK.red} />
                         <text x={84 + 2 * 78} y={276} textAnchor="middle" fontSize={12} fill={INK.red}>
-                          9,9 · 10⁻⁹
+                          {hsub("9,9 · 10⁻⁹")}
                         </text>
                       </g>
                     )}
@@ -322,7 +323,7 @@ export default function A14NotacionCientifica() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · cambios de unidad">Órdenes de magnitud y prefijos</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; cambios de unidad">Órdenes de magnitud y prefijos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -368,10 +369,10 @@ export default function A14NotacionCientifica() {
                       <g>
                         <rect x={36} y={138} width={408} height={64} rx={8} fill={`${C.tangent}14`} stroke={C.tangent} strokeWidth={1.5} />
                         <text x={54} y={164} fontSize={13} fontWeight={600} fill={C.tangent}>
-                          Electrón: 1 kg = 10³ g ⇒ se suma +3 al exponente
+                          {hsub("Electrón: 1 kg = 10³ g ⇒ se suma +3 al exponente")}
                         </text>
                         <text x={54} y={188} fontSize={14} fill={C.ink}>
-                          9,10 · 10⁻³¹ kg = 9,10 · 10⁻³¹⁺³ g = 9,10 · 10⁻²⁸ g
+                          {hsub("9,10 · 10⁻³¹ kg = 9,10 · 10⁻³¹⁺³ g = 9,10 · 10⁻²⁸ g")}
                         </text>
                       </g>
                     )}
@@ -380,10 +381,10 @@ export default function A14NotacionCientifica() {
                       <g>
                         <rect x={36} y={220} width={408} height={64} rx={8} fill={`${C.curve}14`} stroke={C.curve} strokeWidth={1.5} />
                         <text x={54} y={246} fontSize={13} fontWeight={600} fill={C.curve}>
-                          Tierra: 5,974 · 10³ · 10¹⁸ · 10⁶ g
+                          {hsub("Tierra: 5,974 · 10³ · 10¹⁸ · 10⁶ g")}
                         </text>
                         <text x={54} y={270} fontSize={14} fill={C.ink}>
-                          Suma de exponentes: 3 + 18 + 6 = 27 ⇒ 5,974 · 10²⁷ g
+                          {hsub("Suma de exponentes: 3 + 18 + 6 = 27 ⇒ 5,974 · 10²⁷ g")}
                         </text>
                       </g>
                     )}
@@ -411,7 +412,7 @@ export default function A14NotacionCientifica() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Normaliza y cambia de unidad</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Normaliza y cambia de unidad</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -423,9 +424,7 @@ export default function A14NotacionCientifica() {
                 </p>
                 <Formula tex={`9{,}10 \\cdot 10^{${state.expElecG}}\\text{ g}`} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -501,7 +500,7 @@ export default function A14NotacionCientifica() {
                   <line x1={32} y1={182} x2={448} y2={182} stroke="#e3e5f3" strokeWidth={1.4} pointerEvents="none" />
 
                   <text x={EXP2_L} y={214} fontSize={12} fontWeight={600} fill={C.ink} pointerEvents="none">
-                    2. Electrón: 9,10 · 10⁻³¹ kg → 9,10 · 10ⁿ g (1 kg = 10³ g)
+                    {hsub("2. Electrón: 9,10 · 10⁻³¹ kg → 9,10 · 10ⁿ g (1 kg = 10³ g)")}
                   </text>
                   <line x1={EXP2_L} y1={256} x2={EXP2_R} y2={256} stroke={C.ink} strokeWidth={1.6} pointerEvents="none" />
                   {Array.from({ length: 11 }, (_, k) => {

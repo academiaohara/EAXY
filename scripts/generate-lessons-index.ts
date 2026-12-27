@@ -1,5 +1,5 @@
 /**
- * Regenerates src/data/lessons/index.ts from curriculum tree + _unlisted.
+ * Regenerates src/data/lessons/index.ts from curriculum tree (solo Dibujo Técnico).
  * Run: npx tsx scripts/generate-lessons-index.ts
  */
 import fs from "node:fs";
@@ -17,46 +17,32 @@ function relImportPath(interactiveSlug: string, courseSlug: string, moduleOrder:
   return `./${courseSlug}/${pad2(moduleOrder)}-${moduleSlug}/${pad2(lessonOrder)}-${interactiveSlug}`;
 }
 
-function exportNameFromSlug(slug: string): string {
-  const camel = slug
-    .split("-")
-    .map((part, i) => (i === 0 ? part : part.charAt(0).toUpperCase() + part.slice(1)))
-    .join("");
-  return `${camel}Lesson`;
+/** El nombre se lee del fichero: los números romanos no siguen una sola convención. */
+function exportNameOf(importPath: string): string {
+  const source = fs.readFileSync(path.join(LESSONS_ROOT, `${importPath}.ts`), "utf8");
+  const name = source.match(/export const (\w+Lesson)\b/)?.[1];
+  if (!name) throw new Error(`${importPath}: no exporta una lección`);
+  return name;
 }
 
 const entries: { slug: string; exportName: string; importPath: string }[] = [];
 
 for (const course of curriculum.courses) {
+  // Solo Dibujo Técnico conserva lecciones de datos; el resto está en libreta (`notebook/`).
+  if (!course.slug.startsWith("dibujo-tecnico")) continue;
   for (const courseModule of course.modules) {
     for (const lesson of courseModule.lessons) {
       const slug = lesson.interactiveSlug;
       if (!slug) continue;
-      entries.push({
-        slug,
-        exportName: exportNameFromSlug(slug),
-        importPath: relImportPath(
+      const importPath = relImportPath(
           slug,
           course.slug,
           courseModule.orderIndex,
           courseModule.slug,
           lesson.orderIndex,
-        ),
-      });
+        );
+      entries.push({ slug, exportName: exportNameOf(importPath), importPath });
     }
-  }
-}
-
-const unlistedDir = path.join(LESSONS_ROOT, "_unlisted");
-if (fs.existsSync(unlistedDir)) {
-  for (const file of fs.readdirSync(unlistedDir).filter((f) => f.endsWith(".ts"))) {
-    const slug = file.replace(/\.ts$/, "");
-    if (entries.some((e) => e.slug === slug)) continue;
-    entries.push({
-      slug,
-      exportName: exportNameFromSlug(slug),
-      importPath: `./_unlisted/${slug}`,
-    });
   }
 }
 

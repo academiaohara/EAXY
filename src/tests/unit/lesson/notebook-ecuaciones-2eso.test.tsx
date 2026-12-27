@@ -13,7 +13,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("2.º ESO · 06 Ecuaciones", () => {
+describe("2.º ESO; 06 Ecuaciones", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("ecuaciones-2eso")).toBe("n2e-33");
     expect(notebookTopicForLesson("resolucion-ecuaciones-2eso")).toBe("n2e-34");

@@ -8,6 +8,7 @@ import { VHandle } from "./FuncionesLessons2";
 import { HHandle, HLine, Hole, VLine, ci } from "./LimitesLessons";
 import { checkCeroCero, checkContinua, checkEvitable, checkGrados, checkRestaInfinitos, checkUnoInfinito } from "./limites";
 
+import { hsub } from "../svg-sub";
 const Dot = ({ plot, x, y, color = C.curve }: { plot: Plot; x: number; y: number; color?: string }) => <circle cx={plot.x(x)} cy={plot.y(y)} r={5} fill={color} pointerEvents="none" />;
 
 /** Botón dibujado en la esquina superior izquierda de la gráfica. */
@@ -29,13 +30,13 @@ export function L85RestaInfinitos() {
   return (
     <FnLesson<S85>
       id="n1b-85"
-      title="Indeterminaciones ∞ − ∞ y 0 · ∞"
+      title="Indeterminaciones ∞ − ∞ y 0; ∞"
       initial={{ m: 0, checked: false }}
       validate={(raw) => ({ m: ci((raw as Partial<S85>)?.m, 0, -5, 7), checked: (raw as Partial<S85>)?.checked === true })}
       check={(s) => checkRestaInfinitos(s.m)}
       theory={[
         {
-          eyebrow: "Explicar · ∞ − ∞",
+          eyebrow: "Explicar; ∞ − ∞",
           title: "Operar antes de calcular",
           say: "Si cada fracción tiende a infinito, su resta no se sabe a priori: se reduce a común denominador y se simplifica.",
           doubt: ["¿Por qué no da 0?", "Porque los dos infinitos pueden crecer a ritmos distintos."],
@@ -47,7 +48,7 @@ export function L85RestaInfinitos() {
           ),
         },
         {
-          eyebrow: "Explicar · laterales",
+          eyebrow: "Explicar; laterales",
           title: "Cuando la resta da infinito",
           say: "Si al operar queda un número entre 0, el límite es infinito y hay que mirar el signo a cada lado.",
           doubt: ["¿Y si los laterales no coinciden?", "Entonces el límite no existe."],
@@ -59,7 +60,7 @@ export function L85RestaInfinitos() {
           ),
         },
         {
-          eyebrow: "Explicar · 0 · ∞",
+          eyebrow: "Explicar; 0; ∞",
           title: "Pasar a una sola fracción",
           say: "Un producto 0 · ∞ se escribe como cociente y se simplifica, casi siempre factorizando.",
           doubt: ["¿Cuánto vale 0 · ∞?", "Depende: puede dar 0, un número o ∞."],
@@ -116,7 +117,7 @@ export function L86CeroCero() {
       check={(s) => checkCeroCero(s.a, s.l)}
       theory={[
         {
-          eyebrow: "Explicar · por qué",
+          eyebrow: "Explicar; por qué",
           title: "Un factor común escondido",
           say: "Si x = a anula numerador y denominador, los dos tienen el factor (x − a). Al quitarlo, la gráfica solo tiene un hueco.",
           doubt: ["¿0/0 vale 0?", "No: es una indeterminación; su valor depende de cada caso."],
@@ -128,7 +129,7 @@ export function L86CeroCero() {
           ),
         },
         {
-          eyebrow: "Explicar · factorizar",
+          eyebrow: "Explicar; factorizar",
           title: "Factorizar, simplificar, sustituir",
           say: "Se factorizan los dos polinomios, se simplifica (x − a) y se vuelve a sustituir.",
           doubt: ["¿Cómo factorizo?", "Con Ruffini, la fórmula de 2.º grado o identidades notables."],
@@ -140,7 +141,7 @@ export function L86CeroCero() {
           ),
         },
         {
-          eyebrow: "Explicar · conjugado",
+          eyebrow: "Explicar; conjugado",
           title: "Con raíces: el conjugado",
           say: "Si la raíz provoca el 0/0, se multiplica arriba y abajo por el conjugado: √A − s pasa a A − s².",
           doubt: ["¿Qué es el conjugado?", "El mismo binomio con el signo cambiado: √A + s."],
@@ -199,7 +200,7 @@ export function L87Grados() {
       check={(s) => checkGrados(s.n, s.a)}
       theory={[
         {
-          eyebrow: "Explicar · grados",
+          eyebrow: "Explicar; grados",
           title: "Manda el término de mayor grado",
           say: "Cuando x es muy grande, en un polinomio solo cuenta el término de mayor grado. Un cociente se compara por grados.",
           doubt: ["¿Y los demás términos?", "Se quedan pequeños a su lado: no cambian el límite."],
@@ -207,7 +208,7 @@ export function L87Grados() {
           draw: (beat) => <Graph label="Tres cocientes en el infinito" x0={-10} x1={10} y0={-2} y1={10} fns={[{ f: safe([(x: number) => (3 * x ** 3 - 2 * x + 3) / (x * x + 1), (x: number) => (8 * x * x - 2 * x + 4) / (x * x + 5), (x: number) => (8 * (x * x + 7)) / (4 * x ** 3 - 2 * x + 1)][Math.min(beat, 2)]!) }]} />,
         },
         {
-          eyebrow: "Explicar · −∞",
+          eyebrow: "Explicar; −∞",
           title: "El signo en −∞",
           say: "En −∞ se hace igual, pero el signo cambia cuando la diferencia de grados es impar.",
           doubt: ["¿Por qué?", "Porque una potencia impar de un número negativo es negativa."],
@@ -215,7 +216,7 @@ export function L87Grados() {
           draw: () => <Graph label="(x³ + 1)/(x² + 1)" x0={-10} x1={10} y0={-10} y1={10} fns={[{ f: safe((x) => (x ** 3 + 1) / (x * x + 1)) }]} />,
         },
         {
-          eyebrow: "Explicar · raíces",
+          eyebrow: "Explicar; raíces",
           title: "∞ − ∞ con raíces",
           say: "Con √A − B se multiplica y divide por el conjugado; queda un cociente que se resuelve comparando grados.",
           doubt: ["¿Grado de √(x² + x)?", "Se comporta como x: grado 1."],
@@ -265,7 +266,7 @@ export function L88UnoInfinito() {
       check={(s) => checkUnoInfinito(s.m)}
       theory={[
         {
-          eyebrow: "Explicar · e",
+          eyebrow: "Explicar; e",
           title: "El número e como límite",
           say: "En (1 + 1/n)ⁿ la base tiende a 1 y el exponente a ∞. No vale 1: se acerca a e ≈ 2,718.",
           doubt: ["¿De dónde sale?", "Del interés compuesto: un 100 % anual pagado en n plazos multiplica el capital por (1 + 1/n)ⁿ."],
@@ -277,7 +278,7 @@ export function L88UnoInfinito() {
           ),
         },
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "La fórmula del tipo e",
           say: "Si f → 1 y g → ∞, el límite de f elevado a g es e elevado al límite de g · (f − 1).",
           doubt: ["¿Y si la base no tiende a 1?", "Entonces no es 1^∞: (2/3)^∞ = 0 y (3/2)^∞ = ∞."],
@@ -289,7 +290,7 @@ export function L88UnoInfinito() {
           ),
         },
         {
-          eyebrow: "Explicar · ejemplo",
+          eyebrow: "Explicar; ejemplo",
           title: "Un ejemplo completo",
           say: "Se calcula f − 1, se multiplica por el exponente y se halla el límite de ese producto.",
           doubt: ["¿Puede salir negativo?", "Sí, si la base es menor que 1: el límite queda entre 0 y 1."],
@@ -312,7 +313,7 @@ export function L88UnoInfinito() {
               <>
                 <HLine plot={plot} y={Math.E ** s.m} color={ink} />
                 <text x={plot.right - 6} y={plot.y(Math.E ** s.m) - 8} textAnchor="end" fontSize={14} fontWeight={700} fill={ink} pointerEvents="none">
-                  {s.m === 0 ? "y = e⁰ = 1" : `y = e⁻${"⁰¹²³⁴"[-s.m]}`}
+                  {hsub(s.m === 0 ? "y = e⁰ = 1" : `y = e⁻${"⁰¹²³⁴"[-s.m]}`)}
                 </text>
                 <Chip plot={plot} i={0} width={80} label="Bajar el exponente" text="m − 1" onTap={() => set((q) => ({ ...q, m: Math.max(-4, q.m - 1) }))} />
                 <Chip plot={plot} i={1} width={80} label="Subir el exponente" text="m + 1" onTap={() => set((q) => ({ ...q, m: Math.min(0, q.m + 1) }))} />
@@ -340,7 +341,7 @@ export function L89Continuidad() {
       check={(s) => checkContinua(s.v, s.p)}
       theory={[
         {
-          eyebrow: "Explicar · definición",
+          eyebrow: "Explicar; definición",
           title: "Tres condiciones",
           say: "f es continua en a si existe f(a), existe el límite en a y los dos coinciden. Se dibuja sin levantar el lápiz.",
           doubt: ["¿Basta con que exista el límite?", "No: además f(a) tiene que valer lo mismo."],
@@ -358,7 +359,7 @@ export function L89Continuidad() {
           ),
         },
         {
-          eyebrow: "Explicar · conocidas",
+          eyebrow: "Explicar; conocidas",
           title: "Funciones continuas conocidas",
           say: "Polinomios, racionales, raíces, exponenciales, logaritmos y trigonométricas son continuas en todo su dominio.",
           doubt: ["¿Y 1/x?", "Es continua en su dominio; en x = 0 no está definida."],
@@ -370,7 +371,7 @@ export function L89Continuidad() {
           ),
         },
         {
-          eyebrow: "Explicar · parámetro",
+          eyebrow: "Explicar; parámetro",
           title: "Elegir k para que sea continua",
           say: "Se iguala el límite por un lado con el del otro (y con f(a)) y se despeja el parámetro.",
           doubt: ["¿Dónde miro?", "Solo en el punto donde cambia la fórmula."],
@@ -420,7 +421,7 @@ export function L90Discontinuidad() {
       check={(s) => checkEvitable(s.p)}
       theory={[
         {
-          eyebrow: "Explicar · evitable",
+          eyebrow: "Explicar; evitable",
           title: "Discontinuidad evitable",
           say: "Los dos laterales coinciden en un número, pero f(a) no existe o vale otra cosa. Se arregla redefiniendo un punto.",
           doubt: ["¿Por qué «evitable»?", "Porque basta con poner f(a) = límite."],
@@ -432,7 +433,7 @@ export function L90Discontinuidad() {
           ),
         },
         {
-          eyebrow: "Explicar · saltos",
+          eyebrow: "Explicar; saltos",
           title: "Salto finito y salto infinito",
           say: "Si los laterales son números distintos, hay un salto finito. Si alguno es ±∞, el salto es infinito. Ninguno se arregla con un punto.",
           doubt: ["¿Cuánto mide el salto?", "La diferencia entre los dos laterales."],
@@ -447,7 +448,7 @@ export function L90Discontinuidad() {
             ),
         },
         {
-          eyebrow: "Explicar · 2.ª especie",
+          eyebrow: "Explicar; 2.ª especie",
           title: "Cuando no existe algún lateral",
           say: "Si un lateral no existe, porque la función oscila sin acercarse a nada, la discontinuidad es de segunda especie.",
           doubt: ["¿Un ejemplo?", "sen(1/x) en x = 0: da infinitas vueltas entre −1 y 1."],

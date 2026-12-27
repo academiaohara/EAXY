@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -8,6 +8,7 @@ import { Feedback, num } from "../derivadas-1bach/shared";
 import { RuffiniTable } from "./RuffiniTable";
 import { checkFactores, es, evalPoly, P07 } from "./polinomios";
 
+import { hsub } from "../svg-sub";
 export { checkFactores };
 
 type State = { r: number[]; checked: boolean };
@@ -66,7 +67,7 @@ export default function B07Factorizacion() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el orden">Cómo se factoriza</PageHeading>
+              <PageHeading eyebrow="Explicar; el orden">Cómo se factoriza</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">2x³ − 8x</p>
@@ -100,7 +101,7 @@ export default function B07Factorizacion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · Ruffini repetido">Factorizar con Ruffini</PageHeading>
+              <PageHeading eyebrow="Explicar; Ruffini repetido">Factorizar con Ruffini</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">x³ − x² − 4x + 4</p>
@@ -126,7 +127,7 @@ export default function B07Factorizacion() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · coeficiente principal">Con coeficiente principal</PageHeading>
+              <PageHeading eyebrow="Explicar; coeficiente principal">Con coeficiente principal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">2x² − x − 1</p>
@@ -162,16 +163,14 @@ export default function B07Factorizacion() {
         const prod = (x: number) => state.r.reduce((acc, r) => acc * (x - r), 1);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Factoriza con las raíces</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Factoriza con las raíces</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   La curva azul es P(x) = x³ − 6x² + 11x − 6. Arrastra r₁, r₂ y r₃ por el eje hasta que la curva morada {state.r.map(factor).join("")} coincida con ella.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -186,7 +185,7 @@ export default function B07Factorizacion() {
                       {state.r.map((r, i) => (
                         <g key={i}>
                           <text x={plot.x(r)} y={plot.y(0) + 26 + i * 14} textAnchor="middle" fontSize={12} fontWeight={700} fill={ink} pointerEvents="none">
-                            r{["₁", "₂", "₃"][i]}
+                            r{hsub(["₁", "₂", "₃"][i])}
                           </text>
                           <DraggablePoint
                             x={plot.x(r)}

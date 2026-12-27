@@ -4,7 +4,11 @@ globs:
 alwaysApply: true
 ---
 
-# Git (secuencial, sin ramas viejas)
+# Trabajo local en EAXY
+
+Todos los agentes y subagentes locales trabajan directamente en la carpeta principal `eaxy` del escritorio y en la rama activa. Sigue la sección «Carpeta única» de `AGENTS.md`. No crees carpetas auxiliares en el escritorio ni otros worktrees, clones o copias del proyecto salvo petición expresa del usuario. Revisa el estado de Git y coordina las ediciones sin mover ni descartar cambios ajenos.
+
+# Git (solo Cloud Agents en entornos independientes)
 
 Trabajo **secuencial**: un agente / un PR a la vez. Los conflictos suelen venir de un `main` local desactualizado (snapshot del entorno) o de reutilizar ramas `cursor/*` antiguas.
 

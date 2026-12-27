@@ -34,6 +34,29 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\text{Me} = 8{,}5 \qquad Q_1 = 6 \qquad Q_3 = 11`,
   },
   {
+    title: "La nota con pesos",
+    level: "basico",
+    lesson: 3,
+    statement: "La nota de una asignatura se calcula así: examen, 60 %; trabajos, 30 %; actitud, 10 %. Lucía saca un 6,5 en el examen, un 8 en los trabajos y un 9 en actitud. ¿Qué nota final tiene?",
+    steps: [
+      { tex: String.raw`6{,}5 \cdot 0{,}6 = 3{,}9 \quad 8 \cdot 0{,}3 = 2{,}4 \quad 9 \cdot 0{,}1 = 0{,}9`, say: "Multiplicamos cada nota por su peso." },
+      { tex: String.raw`3{,}9 + 2{,}4 + 0{,}9 = 7{,}2`, say: "Sumamos: es la media ponderada." },
+    ],
+    answer: "Un 7,2",
+  },
+  {
+    title: "Del dato al diagrama de caja",
+    level: "basico",
+    lesson: 7,
+    statement: "Estas son las notas de 11 alumnos: 3, 4, 4, 5, 6, 6, 7, 7, 8, 9, 10. Halla los cuartiles y los extremos para dibujar el diagrama de caja.",
+    steps: [
+      { tex: String.raw`\text{Me} = 6`, say: "Con 11 datos ordenados, la mediana es el sexto." },
+      { tex: String.raw`Q_1 = 4 \qquad Q_3 = 8`, say: "Los cuartiles son las medianas de cada mitad: el tercero y el noveno dato." },
+      { tex: String.raw`\min = 3 \qquad \max = 10`, say: "Los bigotes llegan a los extremos." },
+    ],
+    answer: "Mín. 3; Q1 = 4; Me = 6; Q3 = 8; máx. 10",
+  },
+  {
     title: "Desviación típica",
     level: "medio",
     lesson: 4,
@@ -56,6 +79,18 @@ const EXERCISES: ExerciseSpec[] = [
       { say: "Comparamos: el de B es el doble, así que B está más disperso respecto a su media." },
     ],
     answer: "El grupo B (10 % frente a 20 %)",
+  },
+  {
+    title: "¿Qué varía más?",
+    level: "medio",
+    lesson: 5,
+    statement: "En un grupo, la estatura media es 160 cm con desviación típica de 8 cm, y el peso medio es 50 kg con desviación típica de 5 kg. ¿Qué varía más, la estatura o el peso?",
+    steps: [
+      { tex: String.raw`CV_{\text{estatura}} = \frac{8}{160} = 0{,}05 = 5\,\%`, say: "Dividimos la desviación típica entre la media." },
+      { tex: String.raw`CV_{\text{peso}} = \frac{5}{50} = 0{,}10 = 10\,\%`, say: "Hacemos lo mismo con el peso." },
+      { say: "Comparamos: el peso tiene el doble de dispersión relativa." },
+    ],
+    answer: "Varía más el peso (CV del 10 % frente al 5 %)",
   },
   {
     title: "Datos agrupados",
@@ -236,7 +271,17 @@ function Notas({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Barras, Caja, Desviacion, null, Histograma, Notas];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Barras,
+  Caja,
+  null,
+  null,
+  Desviacion,
+  null,
+  null,
+  Histograma,
+  Notas,
+];
 
 export default function EstadisticaEjercicios() {
   return <ExerciseNotebook id="e4e-estadistica" title="Estadística" level="4.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

@@ -1,12 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Scale, num } from "../fq2/movimiento";
 import { plainRelation } from "../format";
+import { hsub } from "../svg-sub";
+import { CocheCurvaSketch, CronometroCinematicaSketch, MotoArranqueSketch } from "./tema9-sketches";
 
 /** Física y Química 1.º Bachillerato · 09 Cinemática · 2. MRU y MRUA. */
 
@@ -37,8 +39,8 @@ export function checkChase(a: number) {
 }
 
 /** Ejes x–t del reto: t de 0 a 30 s, x de 0 a 800 m. */
-const TX = (t: number) => 70 + t * 12;
-const XY = (x: number) => 250 - x * 0.2625;
+const TX = (t: number) => 76 + t * 11.6;
+const XY = (x: number) => 240 - x * 0.22;
 const parabola = (a: number) =>
   Array.from({ length: 61 }, (_, i) => i / 2)
     .filter((t) => 0.5 * a * t * t <= 800)
@@ -81,12 +83,12 @@ export default function L37Mrua() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-37" title="MRU y MRUA" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-37" title="MRU y MRUA" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · pendiente y área">Las gráficas v–t</PageHeading>
+              <PageHeading eyebrow="Explicar; pendiente y área">Las gráficas v–t</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -102,34 +104,65 @@ export default function L37Mrua() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Gráfica velocidad-tiempo de un MRU y de un MRUA">
-                    <line x1={60} x2={440} y1={260} y2={260} stroke={C.muted} />
-                    <line x1={60} x2={60} y1={260} y2={40} stroke={C.muted} />
-                    <text x={436} y={280} textAnchor="end" fontSize={12} fill={C.muted}>
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={220} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={138} y={40} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      Gráficas v–t: pendiente y área
+                    </text>
+                    <CronometroCinematicaSketch x={432} y={42} w={42} />
+                    <rect x={28} y={56} width={424} height={236} rx={12} fill="#fffef7" stroke="#ddd0b8" />
+                    {[150, 240, 330].map((gx) => (
+                      <line key={gx} x1={gx} x2={gx} y1={76} y2={256} stroke="#efe8d8" />
+                    ))}
+                    {[120, 180].map((gy) => (
+                      <line key={gy} x1={70} x2={420} y1={gy} y2={gy} stroke="#efe8d8" />
+                    ))}
+                    <line x1={70} x2={424} y1={256} y2={256} stroke={C.ink} strokeWidth={1.6} />
+                    <line x1={70} x2={70} y1={256} y2={74} stroke={C.ink} strokeWidth={1.6} />
+                    <text x={422} y={276} textAnchor="end" fontSize={12} fill={C.muted}>
                       t
                     </text>
-                    <text x={44} y={50} fontSize={12} fill={C.muted}>
+                    <text x={54} y={84} fontSize={12} fill={C.muted}>
                       v
                     </text>
-                    {beat >= 2 && <polygon points="60,260 60,200 400,80 400,260" fill={`${C.tangent}33`} />}
-                    <line x1={60} x2={400} y1={200} y2={200} stroke={C.curve} strokeWidth={beat === 0 ? 3 : 1.5} strokeDasharray={beat === 0 ? undefined : "5 5"} />
-                    <text x={404} y={204} fontSize={12} fill={C.curve}>
+                    {beat >= 2 && (
+                      <g>
+                        <rect x={70} y={196} width={320} height={60} fill={`${C.curve}1e`} />
+                        <polygon points="70,196 390,94 390,196" fill={`${C.tangent}2b`} />
+                      </g>
+                    )}
+                    <line x1={70} x2={390} y1={196} y2={196} stroke={C.curve} strokeWidth={beat === 0 ? 3 : 1.6} strokeDasharray={beat === 0 ? undefined : "5 5"} strokeLinecap="round" />
+                    <text x={396} y={200} fontSize={11.5} fontWeight={700} fill={C.curve}>
                       MRU
                     </text>
-                    {beat >= 1 && <line x1={60} x2={400} y1={200} y2={80} stroke={C.derivative} strokeWidth={3} />}
                     {beat >= 1 && (
-                      <text x={404} y={84} fontSize={12} fill={C.derivative}>
-                        MRUA
-                      </text>
-                    )}
-                    {beat >= 1 && (
-                      <text x={54} y={204} textAnchor="end" fontSize={12} fill={C.ink}>
-                        v₀
-                      </text>
+                      <g>
+                        <line x1={70} x2={390} y1={196} y2={94} stroke={C.derivative} strokeWidth={3} strokeLinecap="round" />
+                        <text x={396} y={98} fontSize={11.5} fontWeight={700} fill={C.derivative}>
+                          MRUA
+                        </text>
+                        <text x={58} y={200} textAnchor="end" fontSize={12} fontWeight={600} fill={C.ink}>
+                          {hsub("v₀")}
+                        </text>
+                        <rect x={170} y={96} width={118} height={22} rx={7} fill={`${C.derivative}18`} stroke={`${C.derivative}66`} />
+                        <text x={229} y={111} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.derivative}>
+                          pendiente = a
+                        </text>
+                      </g>
                     )}
                     {beat >= 2 && (
-                      <text x={230} y={230} textAnchor="middle" fontSize={14} fill={C.tangent}>
-                        área = Δx
-                      </text>
+                      <g>
+                        <text x={230} y={232} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.curve}>
+                          {hsub("v₀·t")}
+                        </text>
+                        <text x={324} y={168} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.tangent}>
+                          ½·a·t²
+                        </text>
+                        <rect x={150} y={262} width={174} height={22} rx={7} fill={`${C.tangent}1e`} stroke={`${C.tangent}66`} />
+                        <text x={237} y={277} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.tangent}>
+                          área total = Δx
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -139,7 +172,7 @@ export default function L37Mrua() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · v = 0 y x₁ = x₂">Frenadas y encuentros</PageHeading>
+              <PageHeading eyebrow="Explicar; v = 0 y x₁ = x₂">Frenadas y encuentros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -156,35 +189,56 @@ export default function L37Mrua() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Gráfica posición-tiempo de una frenada y de un encuentro">
-                    <line x1={60} x2={440} y1={260} y2={260} stroke={C.muted} />
-                    <line x1={60} x2={60} y1={260} y2={40} stroke={C.muted} />
-                    <text x={436} y={280} textAnchor="end" fontSize={12} fill={C.muted}>
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={224} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={140} y={40} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      Gráficas x–t: frenada y cruce
+                    </text>
+                    <CocheCurvaSketch x={428} y={42} w={48} />
+                    <rect x={28} y={56} width={424} height={236} rx={12} fill="#fffef7" stroke="#ddd0b8" />
+                    {[150, 240, 330].map((gx) => (
+                      <line key={gx} x1={gx} x2={gx} y1={74} y2={256} stroke="#efe8d8" />
+                    ))}
+                    {[120, 188].map((gy) => (
+                      <line key={gy} x1={70} x2={420} y1={gy} y2={gy} stroke="#efe8d8" />
+                    ))}
+                    <line x1={70} x2={420} y1={256} y2={256} stroke={C.ink} strokeWidth={1.6} />
+                    <line x1={70} x2={70} y1={256} y2={74} stroke={C.ink} strokeWidth={1.6} />
+                    <text x={418} y={276} textAnchor="end" fontSize={12} fill={C.muted}>
                       t
                     </text>
-                    <text x={44} y={50} fontSize={12} fill={C.muted}>
+                    <text x={54} y={84} fontSize={12} fill={C.muted}>
                       x
                     </text>
-                    <path d="M60,260 Q160,80 260,80 L420,80" fill="none" stroke={C.curve} strokeWidth={3} />
-                    {beat < 2 && <circle cx={260} cy={80} r={6} fill={C.derivative} />}
+                    <path d="M70,256 Q165,98 260,98 L410,98" fill="none" stroke={C.curve} strokeWidth={3} strokeLinecap="round" />
                     {beat < 2 && (
-                      <text x={260} y={68} textAnchor="middle" fontSize={12} fill={C.derivative}>
-                        se para: v = 0
-                      </text>
+                      <g>
+                        <circle cx={260} cy={98} r={6} fill={C.derivative} />
+                        <rect x={198} y={66} width={124} height={22} rx={7} fill={`${C.derivative}1e`} stroke={`${C.derivative}66`} />
+                        <text x={260} y={81} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.derivative}>
+                          se para: v = 0
+                        </text>
+                      </g>
                     )}
                     {beat === 1 && (
                       <g>
-                        <line x1={66} x2={66} y1={260} y2={80} stroke={C.tangent} strokeWidth={2} />
-                        <text x={74} y={170} fontSize={12} fill={C.tangent}>
+                        <line x1={78} x2={78} y1={256} y2={98} stroke={C.tangent} strokeWidth={2.4} />
+                        <line x1={73} x2={83} y1={98} y2={98} stroke={C.tangent} strokeWidth={2} />
+                        <rect x={88} y={162} width={132} height={22} rx={7} fill={`${C.tangent}1e`} stroke={`${C.tangent}66`} />
+                        <text x={154} y={177} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.tangent}>
                           distancia de frenado
                         </text>
                       </g>
                     )}
-                    {beat >= 2 && <line x1={60} x2={420} y1={60} y2={200} stroke={C.derivative} strokeWidth={3} />}
-                    {beat >= 2 && <circle cx={182} cy={107} r={6} fill={C.tangent} />}
                     {beat >= 2 && (
-                      <text x={164} y={138} textAnchor="end" fontSize={12} fill={C.tangent}>
-                        encuentro
-                      </text>
+                      <g>
+                        <line x1={70} x2={410} y1={78} y2={212} stroke={C.derivative} strokeWidth={3} strokeLinecap="round" />
+                        <circle cx={190} cy={125} r={6.5} fill={C.tangent} stroke="#fffef7" strokeWidth={1.5} />
+                        <rect x={108} y={142} width={144} height={24} rx={7} fill={`${C.tangent}1e`} stroke={`${C.tangent}66`} />
+                        <text x={180} y={158} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.tangent}>
+                          {hsub("encuentro (x₁ = x₂)")}
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -193,46 +247,64 @@ export default function L37Mrua() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Alcanza al coche en la salida</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Alcanza al coche en la salida</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Un coche pasa a 20 m/s junto a una moto parada, que arranca en ese instante. Elige su aceleración para que lo alcance justo en la salida de la autovía, a 400 m.</p>
                 <p className="nb-caption">Arrastra el punto de la escala de aceleración. La recta es el coche y la parábola, la moto.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: aceleración de la moto para alcanzar al coche a 400 metros">
-                  <line x1={70} x2={440} y1={250} y2={250} stroke={C.muted} />
-                  <line x1={70} x2={70} y1={250} y2={34} stroke={C.muted} />
-                  <text x={440} y={282} textAnchor="end" fontSize={12} fill={C.muted}>
+                  <rect x={14} y={8} width={452} height={256} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                  <rect x={24} y={14} width={286} height={22} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                  <text x={167} y={29} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.ink}>
+                    {`a = ${num(state.a, 1)} m/s² · alcance x ${plainRelation(xc, 0)} m (${num(tc, 1)} s)`}
+                  </text>
+                  <MotoArranqueSketch x={430} y={34} w={44} />
+                  <rect x={24} y={44} width={432} height={212} rx={11} fill="#fffef7" stroke="#ddd0b8" />
+                  {[10, 20, 30].map((t) => (
+                    <g key={t}>
+                      <line x1={TX(t)} x2={TX(t)} y1={60} y2={240} stroke="#efe8d8" />
+                      <text x={TX(t)} y={253} textAnchor="middle" fontSize={10.5} fill={C.muted}>
+                        {t}
+                      </text>
+                    </g>
+                  ))}
+                  {[200, 400, 600].map((xx) => (
+                    <g key={xx}>
+                      <line x1={76} x2={434} y1={XY(xx)} y2={XY(xx)} stroke={xx === EXIT ? C.ink : "#efe8d8"} strokeDasharray={xx === EXIT ? "4 4" : undefined} />
+                      <text x={68} y={XY(xx) + 3.5} textAnchor="end" fontSize={10.5} fontWeight={xx === EXIT ? 700 : 400} fill={xx === EXIT ? C.ink : C.muted}>
+                        {xx}
+                      </text>
+                    </g>
+                  ))}
+                  <line x1={76} x2={434} y1={240} y2={240} stroke={C.ink} strokeWidth={1.5} />
+                  <line x1={76} x2={76} y1={240} y2={58} stroke={C.ink} strokeWidth={1.5} />
+                  <text x={442} y={253} textAnchor="end" fontSize={11} fill={C.muted}>
                     t (s)
                   </text>
-                  <text x={62} y={36} textAnchor="end" fontSize={12} fill={C.muted}>
+                  <text x={68} y={56} textAnchor="end" fontSize={11} fill={C.muted}>
                     x (m)
                   </text>
-                  {[10, 20, 30].map((t) => (
-                    <text key={t} x={TX(t)} y={266} textAnchor="middle" fontSize={11} fill={C.muted}>
-                      {t}
-                    </text>
-                  ))}
-                  <line x1={70} x2={440} y1={XY(EXIT)} y2={XY(EXIT)} stroke={C.ink} strokeDasharray="3 4" />
-                  <text x={62} y={XY(EXIT) + 4} textAnchor="end" fontSize={11} fill={C.ink}>
-                    400
-                  </text>
-                  <text x={438} y={XY(EXIT) - 6} textAnchor="end" fontSize={11} fill={C.ink}>
+                  <rect x={378} y={XY(EXIT) - 18} width={54} height={15} rx={5} fill="#faf6ec" stroke="#c8b896" />
+                  <text x={405} y={XY(EXIT) - 7} textAnchor="middle" fontSize={10} fontWeight={700} fill={C.ink}>
                     salida
                   </text>
-                  <line x1={TX(0)} y1={XY(0)} x2={TX(30)} y2={XY(600)} stroke={C.curve} strokeWidth={2.5} />
-                  <path d={parabola(state.a)} fill="none" stroke={solved ? C.tangent : C.derivative} strokeWidth={2.5} />
-                  {inside && <circle cx={TX(tc)} cy={XY(xc)} r={6} fill={solved ? C.tangent : C.point} />}
-                  <text x={TX(30)} y={XY(600) - 8} textAnchor="end" fontSize={12} fill={C.curve}>
-                    coche
+                  <line x1={TX(0)} y1={XY(0)} x2={TX(30)} y2={XY(600)} stroke={C.curve} strokeWidth={2.5} strokeLinecap="round" />
+                  <text x={TX(29)} y={XY(580) - 8} textAnchor="end" fontSize={11.5} fontWeight={700} fill={C.curve}>
+                    coche (20 m/s)
                   </text>
+                  <path d={parabola(state.a)} fill="none" stroke={solved ? C.tangent : C.derivative} strokeWidth={2.8} strokeLinecap="round" />
+                  {inside && (
+                    <g>
+                      <line x1={TX(tc)} x2={TX(tc)} y1={XY(xc)} y2={240} stroke={solved ? C.tangent : C.point} strokeDasharray="3 3" strokeWidth={1.2} />
+                      <circle cx={TX(tc)} cy={XY(xc)} r={6.5} fill={solved ? C.tangent : C.point} stroke="#fffef7" strokeWidth={1.6} />
+                    </g>
+                  )}
                   <Scale x0={180} y={294} width={180} min={A_MIN} max={A_MAX} step={A_STEP} value={state.a} label="aceleración moto" unit="m/s²" color={C.point} onChange={(v) => setState((s) => { const a = Math.round(v * 2) / 2; return s.a === a ? s : { a, checked: false }; })} />
                 </svg>
               </div>

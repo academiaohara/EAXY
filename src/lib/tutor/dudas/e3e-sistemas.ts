@@ -173,7 +173,7 @@ export const DUDAS_E3E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e3e-sistemas-reduccion",
     setId: "e3e-sistemas",
-    index: 2,
+    index: 4,
     course: "3.º de ESO",
     sections: [
       {
@@ -245,7 +245,7 @@ export const DUDAS_E3E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e3e-sistemas-paralelas",
     setId: "e3e-sistemas",
-    index: 3,
+    index: 5,
     course: "3.º de ESO",
     sections: [
       {
@@ -303,7 +303,7 @@ export const DUDAS_E3E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e3e-sistemas-misma-recta",
     setId: "e3e-sistemas",
-    index: 4,
+    index: 8,
     course: "3.º de ESO",
     sections: [
       {
@@ -364,7 +364,7 @@ export const DUDAS_E3E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e3e-sistemas-cafe",
     setId: "e3e-sistemas",
-    index: 5,
+    index: 9,
     course: "3.º de ESO",
     sections: [
       {
@@ -447,6 +447,420 @@ export const DUDAS_E3E_SISTEMAS: ExerciseDoubts[] = [
               { say: "Calculamos el dinero.", tex: String.raw`8 \cdot 12 + 12 \cdot 8 = 96 + 96 = 192` },
             ],
             result: { say: "Cumple las dos condiciones." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-sistemas-suma-diferencia",
+    setId: "e3e-sistemas",
+    index: 2,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis3-sd-mayor",
+            question: "¿Por qué x es el mayor?",
+            steps: [
+              { say: "Restamos el mayor menos el menor para que la diferencia salga positiva, 38." },
+            ],
+            result: { say: "x − y = 38 con x el mayor." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis3-sd-reduccion",
+            question: "¿Por qué se suman las ecuaciones?",
+            steps: [
+              { say: "Vemos que y lleva signos opuestos en las dos: al sumarlas se anula." },
+            ],
+            result: { say: "Es el método de reducción." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis3-sd-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos 94 + 56 = 150 y restamos 94 − 56 = 38." },
+            ],
+            result: { say: "Cumplen las dos condiciones." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-sistemas-librero",
+    setId: "e3e-sistemas",
+    index: 3,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis3-lib-dos",
+            question: "¿Por qué dos ecuaciones?",
+            steps: [
+              { say: "Tenemos dos incógnitas, así que necesitamos dos datos: el número de libros y el dinero." },
+            ],
+            result: { say: "Una ecuación por cada dato." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis3-lib-sustitucion",
+            question: "¿Por qué despejamos y en la primera?",
+            steps: [
+              { say: "Elegimos la ecuación más sencilla: en x + y = 40 despejamos sin fracciones." },
+            ],
+            result: { say: "Es el método de sustitución." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis3-lib-signo",
+            question: "¿Por qué −25x?",
+            steps: [
+              { say: "Multiplicamos 25 por cada término del paréntesis: 25 · 40 = 1 000 y 25 · (−x) = −25x." },
+            ],
+            result: { say: "30x − 25x = 5x." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sis3-lib-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos 18 · 30 + 22 · 25 = 540 + 550 = 1 090." },
+            ],
+            result: { say: "Coincide con lo que saca." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-sistemas-botellas",
+    setId: "e3e-sistemas",
+    index: 6,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis3-bot-litros",
+            question: "¿Por qué 1,5x?",
+            steps: [
+              { say: "Multiplicamos las botellas por los litros de cada una: x botellas de 1,5 L llevan 1,5x litros." },
+            ],
+            result: { say: "La segunda ecuación cuenta litros." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis3-bot-y",
+            question: "¿De dónde sale 1 000 − x?",
+            steps: [
+              { say: "Despejamos y en la primera ecuación: y = 1 000 − x." },
+            ],
+            result: { say: "Lo sustituimos en la segunda." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis3-bot-reducir",
+            question: "¿Por qué −0,5x?",
+            steps: [
+              { say: "Juntamos 1,5x − 2x = −0,5x." },
+              { say: "Pasamos el 1 700 y el 2 000: 0,5x = 300." },
+            ],
+            result: { say: "x = 300 : 0,5 = 600." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sis3-bot-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos los litros: 600 · 1,5 + 400 · 2 = 900 + 800 = 1 700." },
+            ],
+            result: { say: "Coincide." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-sistemas-instituto",
+    setId: "e3e-sistemas",
+    index: 7,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis3-ins-porcentaje",
+            question: "¿Por qué 0,45x?",
+            steps: [
+              { say: "Calculamos el 45 % de los x estudiantes de ESO: multiplicamos por 0,45." },
+            ],
+            result: { say: "0,45x son las chicas de ESO." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis3-ins-sustituir",
+            question: "¿Por qué sustituimos y?",
+            steps: [
+              { say: "Despejamos y en la ecuación sencilla y la llevamos a la otra: así nos queda solo x." },
+            ],
+            result: { say: "Una ecuación con una incógnita." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis3-ins-220",
+            question: "¿De dónde sale 220?",
+            steps: [
+              { say: "Multiplicamos 0,55 · 400 = 220." },
+              { say: "Juntamos 0,45x − 0,55x = −0,10x." },
+            ],
+            result: { say: "220 − 0,10x = 190." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sis3-ins-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos las chicas: 0,45 · 300 + 0,55 · 100 = 135 + 55 = 190." },
+            ],
+            result: { say: "Coincide." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-sistemas-madre-hijo",
+    setId: "e3e-sistemas",
+    index: 10,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis3-mad-menos10",
+            question: "¿Por qué los dos con −10?",
+            steps: [
+              { say: "Retrocedemos 10 años para los dos: cada uno tenía 10 años menos." },
+              { say: "Ponemos y − 10 entre paréntesis porque lo multiplicamos entero por 5." },
+            ],
+            result: { say: "x − 10 = 5(y − 10)." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis3-mad-40",
+            question: "¿Por qué −40?",
+            steps: [
+              { say: "Pasamos el −10 al otro lado sumando: −50 + 10 = −40." },
+            ],
+            result: { say: "x = 5y − 40." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis3-mad-sustituir",
+            question: "¿Dónde sustituimos?",
+            steps: [
+              { say: "Llevamos x = 5y − 40 a la otra ecuación, x + y = 62." },
+            ],
+            result: { say: "6y − 40 = 62, y = 17." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sis3-mad-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos las edades de hace 10 años: 35 y 7." },
+              { say: "Comprobamos 5 · 7 = 35." },
+            ],
+            result: { say: "Cumple la condición." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-sistemas-division",
+    setId: "e3e-sistemas",
+    index: 11,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis3-div-prueba",
+            question: "¿Por qué sirve esa igualdad?",
+            steps: [
+              { say: "Comprobamos una división así: el divisor por el cociente, más el resto, da el dividendo." },
+              { say: "Lo vemos con un ejemplo: 17 : 5 da 3 y resto 2, y 5 · 3 + 2 = 17." },
+            ],
+            result: { say: "La usamos como ecuación." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis3-div-cual",
+            question: "¿Cuál es el dividendo?",
+            steps: [
+              { say: "Leemos que dividimos el mayor entre el menor: el mayor es el dividendo." },
+            ],
+            result: { say: "x = 3y + 2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis3-div-4y",
+            question: "¿Por qué 4y?",
+            steps: [
+              { say: "Sumamos 3y + y = 4y y pasamos el 2 restando: 4y = 48." },
+            ],
+            result: { say: "y = 12." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sis3-div-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Dividimos 38 : 12: cabe 3 veces (36) y sobran 2." },
+              { say: "Sumamos 38 + 12 = 50." },
+            ],
+            result: { say: "Cumple las dos condiciones." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-sistemas-cazadora",
+    setId: "e3e-sistemas",
+    index: 12,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis3-caz-130",
+            question: "¿Por qué sumamos 108 y 22?",
+            steps: [
+              { say: "Separamos el precio original en dos partes: lo que pagamos y lo que nos ahorramos." },
+            ],
+            result: { say: "Sin rebaja, todo costaba 130 €." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis3-caz-ahorro",
+            question: "¿Por qué el ahorro es 0,20x + 0,10y?",
+            steps: [
+              { say: "Calculamos lo que nos rebajan de cada prenda: un 20 % de x y un 10 % de y." },
+            ],
+            result: { say: "Su suma es el ahorro, 22 €." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis3-caz-reducir",
+            question: "¿Cómo sale 0,10x = 9?",
+            steps: [
+              { say: "Multiplicamos 0,10 · 130 = 13 y juntamos 0,20x − 0,10x = 0,10x." },
+              { say: "Restamos 22 − 13 = 9." },
+            ],
+            result: { say: "x = 90." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sis3-caz-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos lo que pagamos: 90 · 0,8 + 40 · 0,9 = 72 + 36 = 108." },
+            ],
+            result: { say: "Coincide con lo pagado." },
           },
         ],
       },

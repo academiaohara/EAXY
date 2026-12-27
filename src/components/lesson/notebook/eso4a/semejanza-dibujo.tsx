@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
+import { SmartLabel } from "@/components/lesson/labels";
 import { C } from "../kit";
 import { board, GridLines } from "../naturales-1eso/geo";
 
@@ -129,17 +130,17 @@ export function Label({
   bold?: boolean;
 }) {
   return (
-    <text
-      x={b.px(at[0]) + dx}
-      y={b.py(at[1]) + dy}
+    <SmartLabel
+      at={[b.px(at[0]), b.py(at[1])]}
+      dx={dx}
+      dy={dy}
       textAnchor={anchor}
       fontSize={size}
       fontWeight={bold ? 700 : 500}
-      fill={color}
-      pointerEvents="none"
+      color={color}
     >
       {text}
-    </text>
+    </SmartLabel>
   );
 }
 
@@ -149,9 +150,9 @@ export function Pt({ b, at, color = C.ink, name, dx = 8, dy = -8 }: { b: B; at: 
     <g pointerEvents="none">
       <circle cx={b.px(at[0])} cy={b.py(at[1])} r={4} fill={color} />
       {name && (
-        <text x={b.px(at[0]) + dx} y={b.py(at[1]) + dy} fontSize={14} fontWeight={600} fill={color} textAnchor={dx < 0 ? "end" : "start"}>
+        <SmartLabel at={[b.px(at[0]), b.py(at[1])]} dx={dx} dy={dy} fontSize={14} fontWeight={600} color={color} textAnchor={dx < 0 ? "end" : "start"}>
           {name}
-        </text>
+        </SmartLabel>
       )}
     </g>
   );

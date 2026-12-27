@@ -36,6 +36,30 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`x = 4`,
   },
   {
+    title: "Tres números consecutivos",
+    level: "basico",
+    lesson: 4,
+    statement: "La suma de tres números consecutivos es 141. ¿Qué números son?",
+    steps: [
+      { tex: String.raw`x - 1,\quad x,\quad x + 1`, say: "Llamamos x al de en medio: el anterior es x − 1 y el siguiente, x + 1." },
+      { tex: String.raw`(x - 1) + x + (x + 1) = 141`, say: "Escribimos la ecuación: los tres suman 141." },
+      { tex: String.raw`3x = 141 \;\Rightarrow\; x = 47`, say: "El −1 y el +1 se anulan. Dividimos entre 3." },
+    ],
+    answer: "Son 46, 47 y 48",
+  },
+  {
+    title: "El precio sin rebaja",
+    level: "basico",
+    lesson: 4,
+    statement: "Hemos pagado 68 € por una prenda rebajada un 15 %. ¿Cuál era el precio sin rebaja?",
+    steps: [
+      { tex: String.raw`x - \frac{15}{100}\,x = 68`, say: "Llamamos x al precio de antes: le quitamos su 15 % y nos quedan 68 €." },
+      { tex: String.raw`0{,}85\,x = 68`, say: "Juntamos los términos con x: el 100 % menos el 15 % es el 85 %." },
+      { tex: String.raw`x = \frac{68}{0{,}85} = 80`, say: "Despejamos x dividiendo entre 0,85." },
+    ],
+    answer: "Costaba 80 €",
+  },
+  {
     title: "Con paréntesis",
     level: "medio",
     lesson: 2,
@@ -62,6 +86,45 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "x = 12",
     answerTex: String.raw`x = 12`,
+  },
+  {
+    title: "Las edades de tres hermanos",
+    level: "medio",
+    lesson: 4,
+    statement: "Teresa tiene siete años más que su hermano Antonio y dos años menos que su hermana Blanca. Entre los tres suman 37 años. ¿Cuántos años tiene cada uno?",
+    steps: [
+      { tex: String.raw`\text{Antonio: } x - 7 \qquad \text{Teresa: } x \qquad \text{Blanca: } x + 2`, say: "Llamamos x a la edad de Teresa, que es la que se compara con los otros dos." },
+      { tex: String.raw`(x - 7) + x + (x + 2) = 37`, say: "Escribimos la ecuación: las tres edades suman 37." },
+      { tex: String.raw`3x - 5 = 37 \;\Rightarrow\; 3x = 42 \;\Rightarrow\; x = 14`, say: "Juntamos términos, pasamos el −5 sumando y dividimos entre 3." },
+      { tex: String.raw`14 - 7 = 7 \qquad 14 + 2 = 16`, say: "Calculamos las edades de Antonio y de Blanca." },
+    ],
+    answer: "Antonio 7, Teresa 14 y Blanca 16 años",
+  },
+  {
+    title: "La huerta",
+    level: "medio",
+    lesson: 3,
+    statement: "Un hortelano siembra la mitad de su huerta de pimientos, la tercera parte de tomates y el resto, 150 m², de patatas. ¿Cuánto mide la huerta?",
+    steps: [
+      { tex: String.raw`\frac{x}{2} + \frac{x}{3} + 150 = x`, say: "Llamamos x a la huerta: las tres partes juntas forman la huerta entera." },
+      { tex: String.raw`3x + 2x + 900 = 6x`, say: "Quitamos denominadores multiplicando todo por 6, el m.c.m. de 2 y 3." },
+      { tex: String.raw`900 = 6x - 5x \;\Rightarrow\; x = 900`, say: "Pasamos las x a un lado." },
+    ],
+    answer: "La huerta mide 900 m²",
+    answerTex: String.raw`900 \text{ m}^2`,
+  },
+  {
+    title: "Dos ciclistas de frente",
+    level: "medio",
+    lesson: 4,
+    statement: "Dos ciclistas salen a la vez, uno de A hacia B a 24 km/h y otro de B hacia A a 16 km/h. A y B están a 50 km. ¿Cuánto tardan en encontrarse?",
+    steps: [
+      { tex: String.raw`24x \qquad 16x`, say: "Llamamos x a las horas hasta el encuentro: cada uno recorre su velocidad por x." },
+      { tex: String.raw`24x + 16x = 50`, say: "Cuando se encuentran, entre los dos han hecho los 50 km." },
+      { tex: String.raw`40x = 50 \;\Rightarrow\; x = 1{,}25 \text{ h}`, say: "Juntamos y dividimos entre 40." },
+      { tex: String.raw`0{,}25 \text{ h} = 15 \text{ min}`, say: "Pasamos la parte decimal a minutos." },
+    ],
+    answer: "Se encuentran a la 1 h 15 min",
   },
   {
     title: "El doble de la edad",
@@ -92,6 +155,18 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "x = 17",
     answerTex: String.raw`x = 17`,
+  },
+  {
+    title: "El motorista alcanza al ciclista",
+    level: "reto",
+    lesson: 4,
+    statement: "Un ciclista sale de un pueblo a 20 km/h. Hora y media después sale detrás de él un motorista a 50 km/h. ¿Cuánto tarda el motorista en alcanzarlo?",
+    steps: [
+      { tex: String.raw`20 \cdot 1{,}5 = 30 \text{ km}`, say: "Calculamos la ventaja del ciclista cuando sale el motorista." },
+      { tex: String.raw`50x = 30 + 20x`, say: "Llamamos x al tiempo del motorista: lo alcanza cuando los dos están en el mismo punto." },
+      { tex: String.raw`30x = 30 \;\Rightarrow\; x = 1`, say: "Pasamos las x a un lado y despejamos." },
+    ],
+    answer: "Tarda 1 hora en alcanzarlo",
   },
 ];
 
@@ -199,7 +274,20 @@ function Edades({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Balanza, null, null, Sextos, Edades, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Balanza,
+  null,
+  null,
+  null,
+  null,
+  Sextos,
+  null,
+  null,
+  null,
+  Edades,
+  null,
+  null,
+];
 
 export default function EcuacionesEjercicios() {
   return <ExerciseNotebook id="e2e-ecuaciones" title="Ecuaciones" level="2.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

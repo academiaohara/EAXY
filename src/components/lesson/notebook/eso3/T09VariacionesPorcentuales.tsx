@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const PORTATIL_SRC = "/lesson/notebook/decimales-porcentajes-3eso/portatil.png";
 
 function PortatilFallback({ x, y }: { x: number; y: number }) {
@@ -138,7 +139,7 @@ export default function T09VariacionesPorcentuales() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · en una sola multiplicación">Índice de variación</PageHeading>
+              <PageHeading eyebrow="Explicar; en una sola multiplicación">Índice de variación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -199,7 +200,7 @@ export default function T09VariacionesPorcentuales() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · deshacer la variación">Hallar la cantidad inicial</PageHeading>
+              <PageHeading eyebrow="Explicar; deshacer la variación">Hallar la cantidad inicial</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -260,7 +261,7 @@ export default function T09VariacionesPorcentuales() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar índices">Variaciones porcentuales encadenadas</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar índices">Variaciones porcentuales encadenadas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -316,7 +317,7 @@ export default function T09VariacionesPorcentuales() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Variaciones encadenadas en tienda</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Variaciones encadenadas en tienda</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -326,9 +327,7 @@ export default function T09VariacionesPorcentuales() {
                   Marcado: P₁ = {es(state.afterUp)} € · P₂ = {es(state.afterDown)} € (pasos de 2 €).
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -355,7 +354,7 @@ export default function T09VariacionesPorcentuales() {
                   {/* P1 (+20 %) */}
                   <g>
                     <text x={LEFT} y={134} fontSize={13} fill={C.ink} pointerEvents="none">
-                      P₁ tras +20 % sobre 150 €
+                      {hsub("P₁ tras +20 % sobre 150 €")}
                     </text>
                     <rect
                       x={LEFT}
@@ -369,7 +368,7 @@ export default function T09VariacionesPorcentuales() {
                       pointerEvents="none"
                     />
                     <text x={xEur(state.afterUp)} y={134} textAnchor="middle" fontSize={13} fill={colUp} pointerEvents="none">
-                      P₁: {es(state.afterUp)} €
+                      {hsub("P₁: ")}{es(state.afterUp)} €
                     </text>
                     <DraggablePoint
                       x={xEur(state.afterUp)}
@@ -390,7 +389,7 @@ export default function T09VariacionesPorcentuales() {
                   {/* P2 (-20 % sobre P1) */}
                   <g>
                     <text x={LEFT} y={206} fontSize={13} fill={C.ink} pointerEvents="none">
-                      P₂ tras −20 % sobre P₁
+                      {hsub("P₂ tras −20 % sobre P₁")}
                     </text>
                     <rect
                       x={LEFT}
@@ -404,7 +403,7 @@ export default function T09VariacionesPorcentuales() {
                       pointerEvents="none"
                     />
                     <text x={xEur(state.afterDown)} y={256} textAnchor="middle" fontSize={13} fill={colDown} pointerEvents="none">
-                      P₂: {es(state.afterDown)} €
+                      {hsub("P₂: ")}{es(state.afterDown)} €
                     </text>
                     <DraggablePoint
                       x={xEur(state.afterDown)}

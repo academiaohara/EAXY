@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { PrimeChips } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 type Chip = { b: number; gone: boolean };
 type State = { num: Chip[]; den: Chip[]; sel: number | null; checked: boolean };
 const INITIAL: State = {
@@ -108,7 +109,7 @@ export default function E08Potencias() {
           const vals = [1, 2, 3, 4, 5, 6].map((n) => (-2) ** n);
           return (
             <>
-              <PageHeading eyebrow="Explicar · el signo">Potencias de enteros</PageHeading>
+              <PageHeading eyebrow="Explicar; el signo">Potencias de enteros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -146,7 +147,7 @@ export default function E08Potencias() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · repartir el exponente">Potencia de un producto</PageHeading>
+              <PageHeading eyebrow="Explicar; repartir el exponente">Potencia de un producto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -171,10 +172,10 @@ export default function E08Potencias() {
                         <PrimeChips x={100} y={200} primes={[2, 2, 2]} r={18} />
                         <PrimeChips x={100} y={260} primes={[5, 5, 5]} r={18} />
                         <text x={300} y={206} fontSize={18} fill={C.ink}>
-                          2³
+                          {hsub("2³")}
                         </text>
                         <text x={300} y={266} fontSize={18} fill={C.ink}>
-                          5³
+                          {hsub("5³")}
                         </text>
                       </>
                     )}
@@ -186,7 +187,7 @@ export default function E08Potencias() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar fichas">Misma base</PageHeading>
+              <PageHeading eyebrow="Explicar; contar fichas">Misma base</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -217,7 +218,7 @@ export default function E08Potencias() {
                     )}
                     {beat >= 2 && (
                       <text x={40} y={290} fontSize={16} fill={C.ink}>
-                        7⁵ : 7⁵ = 7⁰ = 1
+                        {hsub("7⁵ : 7⁵ = 7⁰ = 1")}
                       </text>
                     )}
                   </svg>
@@ -228,7 +229,7 @@ export default function E08Potencias() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · grupos de grupos">Potencia de una potencia</PageHeading>
+              <PageHeading eyebrow="Explicar; grupos de grupos">Potencia de una potencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>(2³)⁴ son cuatro grupos de tres doses: doce doses.</p>
@@ -282,16 +283,14 @@ export default function E08Potencias() {
         const x0 = (n: number) => 240 - ((n - 1) * gap) / 2;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: simplificar 6⁴ : (2⁴ · 3²)</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: simplificar 6⁴ : (2⁴ · 3²)</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Simplifica tachando fichas iguales arriba y abajo.</p>
                 <Formula tex="\dfrac{6^4}{2^4 \cdot 3^2}" />
                 <p className="nb-caption">Pulsa un 6 para partirlo en 2 · 3. Para tachar, pulsa una ficha de arriba y otra igual de abajo.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

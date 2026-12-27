@@ -83,7 +83,7 @@ describe("resultados de las herramientas del libro", () => {
 
   it("pieza de peso mínimo: el aluminio gana con 50 kN y 300 mm", () => {
     render(<SlideTool block={{ kind: "tool", tool: "pieza-peso-minimo", params: { a: 50, b: 300 } }} />);
-    expect(text()).toContain("Aluminio · 147 g");
+    expect(text()).toContain("Aluminio; 147 g");
   });
 
   it("Griffith: con 2 mm y r = 10⁻⁴ mm el factor es 283", () => {

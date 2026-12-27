@@ -43,7 +43,7 @@ export function MonomioExplorador({ block }: { block: ToolBlock }) {
       <div className="flex flex-col gap-1 text-[color:var(--stage-ink,#fff)]" data-testid="tool-readout">
         <MathRenderer text={`$${monoTex(m)}$`} className="text-4xl" />
         <p className="text-lg" data-testid="tool-mono-datos">
-          Coeficiente {v.c} · parte literal {v.p + v.q === 0 ? "ninguna" : <MathRenderer text={`$${monoTex({ c: 1, p: v.p, q: v.q })}$`} className="inline" />} · grado {monoDegree(m)}
+          Coeficiente {v.c}; parte literal {v.p + v.q === 0 ? "ninguna" : <MathRenderer text={`$${monoTex({ c: 1, p: v.p, q: v.q })}$`} className="inline" />}; grado {monoDegree(m)}
         </p>
         <MathRenderer text={`Valor para $x = ${v.x},\\ y = ${v.y}$: $${v.c}${v.p === 0 ? "" : `\\cdot ${paren(v.x)}^{${v.p}}`}${v.q === 0 ? "" : `\\cdot ${paren(v.y)}^{${v.q}}`} = ${value}$`} />
         <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-mono-semejante">
@@ -239,7 +239,7 @@ export function ProductoPolinomiosExplorador({ block }: { block: ToolBlock }) {
         <MathRenderer text={`$(${polyTex(P)})(${polyTex(Q)})$`} className="text-2xl" />
         <MathRenderer text={`$= ${polyTex(R)}$`} className="text-3xl" />
         <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-prod-check">
-          Para x = {v.x}: factorizado {left} · desarrollado {right} {left === right ? "✓" : "✗"}
+          Para x = {v.x}: factorizado {left}; desarrollado {right} {left === right ? "✓" : "✗"}
         </p>
       </div>
     </Frame>

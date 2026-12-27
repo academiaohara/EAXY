@@ -86,17 +86,13 @@ export function PracticeSession({
         ]}
       />
 
-      <header className="relative space-y-3 overflow-hidden rounded-[2rem] bg-night-sky p-8 text-white shadow-[0_24px_64px_-44px_rgb(18_26_61/0.75)]">
-        <span
-          className="absolute -right-12 -top-20 size-56 rounded-full bg-[radial-gradient(closest-side,rgb(90_200_250/0.5),transparent)]"
-          aria-hidden
-        />
-        <div className="relative space-y-3">
-          <p className="text-sm font-semibold text-sky">
+      <header className="border-b border-ink/[0.08] pb-6">
+        <div className="space-y-2">
+          <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-indigo-brand">
             {moduleTitle} — {lessonTitle}
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-white">
+            <h1 className="font-brand text-[2.4rem] font-medium leading-[1.08] tracking-[-0.02em] text-ink">
               {conceptTitle}
             </h1>
             <MasteryBadge
@@ -107,14 +103,14 @@ export function PracticeSession({
           </div>
           {updatedMasteryLabel ? (
             <p
-              className="text-sm font-medium text-emerald-200"
+              className="text-sm font-medium text-emerald-700"
               role="status"
               data-testid="mastery-update"
             >
               {updatedMasteryLabel}
             </p>
           ) : null}
-          <p className="max-w-2xl text-white/70">{conceptDescription}</p>
+          <p className="max-w-2xl text-ink-muted">{conceptDescription}</p>
         </div>
       </header>
 

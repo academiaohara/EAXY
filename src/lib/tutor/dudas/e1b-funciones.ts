@@ -292,7 +292,7 @@ export const DUDAS_E1B_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e1b-funciones-inversa",
     setId: "e1b-funciones",
-    index: 2,
+    index: 3,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -413,7 +413,7 @@ export const DUDAS_E1B_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e1b-funciones-logaritmo",
     setId: "e1b-funciones",
-    index: 3,
+    index: 4,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -536,7 +536,7 @@ export const DUDAS_E1B_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e1b-funciones-valor-absoluto",
     setId: "e1b-funciones",
-    index: 4,
+    index: 7,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -652,7 +652,7 @@ export const DUDAS_E1B_FUNCIONES: ExerciseDoubts[] = [
   {
     id: "e1b-funciones-traslacion",
     setId: "e1b-funciones",
-    index: 5,
+    index: 8,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -745,6 +745,194 @@ export const DUDAS_E1B_FUNCIONES: ExerciseDoubts[] = [
               { say: "Buscamos el eje horizontal: necesitaríamos y = 0, pero siempre estamos por encima de 3." },
             ],
             result: { say: "Corta al eje Y en (0; 3,5) y no corta nunca al eje X." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-funciones-dominio-log",
+    setId: "e1b-funciones",
+    index: 2,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fub1-dominio-log-1a",
+            question: "¿Por qué mayor que cero?",
+            steps: [
+              { say: "Recordamos que ninguna potencia de e da cero ni un número negativo." },
+            ],
+            result: { say: "Argumento positivo." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fub1-dominio-log-2a",
+            question: "¿Para qué factorizar?",
+            steps: [
+              { say: "Buscamos dónde cambia de signo la expresión." },
+            ],
+            result: { say: "En 0 y en 4." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fub1-dominio-log-3a",
+            question: "¿Cómo sé los signos?",
+            steps: [
+              { say: "Probamos un valor en cada trozo: con x = 2 sale 2 · (−2) < 0, y con x = 5, 5 · 1 > 0." },
+            ],
+            result: { say: "Positivo fuera." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-funciones-lanzamiento",
+    setId: "e1b-funciones",
+    index: 5,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fub1-lanzamiento-1a",
+            question: "¿Por qué igualar a cero?",
+            steps: [
+              { say: "Pensamos que en el suelo la altura es 0." },
+            ],
+            result: { say: "Dos cortes." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fub1-lanzamiento-2a",
+            question: "¿Qué significa t = 0?",
+            steps: [
+              { say: "Interpretamos: es el momento del lanzamiento." },
+            ],
+            result: { say: "Vuelve en t = 6." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fub1-lanzamiento-3a",
+            question: "¿Por qué a la mitad?",
+            steps: [
+              { say: "Usamos la simetría de la parábola: sube y baja en el mismo tiempo." },
+            ],
+            result: { say: "h(3) = 45 m." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-funciones-mercado",
+    setId: "e1b-funciones",
+    index: 6,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fub1-mercado-1a",
+            question: "¿Por qué igualar?",
+            steps: [
+              { say: "Buscamos el precio en el que no sobra ni falta producto." },
+            ],
+            result: { say: "Oferta = demanda." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fub1-mercado-2a",
+            question: "¿Cómo sale 150?",
+            steps: [
+              { say: "Pasamos las p a un lado y los números al otro: 120 + 30 = 6p + 4p." },
+            ],
+            result: { say: "p = 15." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fub1-mercado-3a",
+            question: "¿Puedo usar la oferta?",
+            steps: [
+              { say: "Calculamos O(15) = 90 − 30 = 60: sale lo mismo." },
+            ],
+            result: { say: "60 unidades." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-funciones-inversa-racional",
+    setId: "e1b-funciones",
+    index: 9,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fub1-inversa-racional-1a",
+            question: "¿Por qué despejar x?",
+            steps: [
+              { say: "Buscamos la función que deshace f: a cada y le devuelve su x." },
+            ],
+            result: { say: "Despejamos x." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fub1-inversa-racional-2a",
+            question: "¿Para qué el factor común?",
+            steps: [
+              { say: "Juntamos las dos x en una sola para poder dividir." },
+            ],
+            result: { say: "x(y − 2)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fub1-inversa-racional-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos f(0) = −1/3 y metemos −1/3 en la inversa: arriba queda 3 · (−1/3) + 1 = 0." },
+            ],
+            result: { say: "Vuelve al 0." },
           },
         ],
       },

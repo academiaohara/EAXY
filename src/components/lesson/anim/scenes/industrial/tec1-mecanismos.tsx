@@ -35,12 +35,12 @@ export function buildTransmisionFlujo(): AnimBuild {
         ))}
         <Fade show={beat === 1}>
           <Txt x={110} y={90} size={18} color={MANIM.green}>
-            giro rápido · par bajo
+            giro rápido; par bajo
           </Txt>
         </Fade>
         <Fade show={beat === 2}>
           <Txt x={310} y={90} size={18} color={MANIM.blue}>
-            giro lento · par alto
+            giro lento; par alto
           </Txt>
         </Fade>
         <Fade show={beat === 3}>

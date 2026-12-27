@@ -133,4 +133,66 @@ describe("Tecnología 1.º ESO · 01 La tecnología y el proceso tecnológico", 
     press(control(/^ganchos: /), "ArrowRight", 25);
     expect(check()).toBe("true");
   });
+
+  it("ninguna página de reto contiene campos textbox", () => {
+    for (const [id, Lesson, , hasReto] of LESSONS) {
+      if (!hasReto) continue;
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryByRole("textbox")).toBeNull();
+      cleanup();
+    }
+  });
+
+  it("las exploraciones interactivas de L01, L02, L03 y L05 responden y actualizan su estado", () => {
+    openAt("tec1-01", 0);
+    render(<L01 />);
+    const sealBtn = control(/cinta termosellada/);
+    expect(sealBtn).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(sealBtn);
+    expect(sealBtn).toHaveAttribute("aria-pressed", "true");
+    cleanup();
+
+    openAt("tec1-02", 1);
+    render(<L02 />);
+    const neoBtn = control(/Neolítico/);
+    fireEvent.click(neoBtn);
+    expect(screen.getByText(/Neolítico · Agricultura/)).toBeInTheDocument();
+    cleanup();
+
+    openAt("tec1-03", 0);
+    render(<L03 />);
+    const keyBtn = control(/piedra clave central/);
+    expect(keyBtn).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(keyBtn);
+    expect(keyBtn).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Sin clave: el arco cede")).toBeInTheDocument();
+    cleanup();
+
+    openAt("tec1-05", 0);
+    render(<L05 />);
+    const failBtn = control(/Simular un fallo en la evaluación/);
+    expect(failBtn).toHaveAttribute("aria-pressed", "false");
+    fireEvent.click(failBtn);
+    expect(failBtn).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Iteración activa")).toBeInTheDocument();
+  });
+
+  it("ningún path ni polygon de las siete lecciones contiene NaN ni Infinity", () => {
+    for (const [id, Lesson, sheets] of LESSONS) {
+      for (let page = 0; page < sheets; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of container.querySelectorAll("path")) {
+          const d = el.getAttribute("d") ?? "";
+          expect(d).not.toMatch(/NaN|Infinity/);
+        }
+        for (const el of container.querySelectorAll("polygon")) {
+          const pts = el.getAttribute("points") ?? "";
+          expect(pts).not.toMatch(/NaN|Infinity/);
+        }
+        cleanup();
+      }
+    }
+  });
 });

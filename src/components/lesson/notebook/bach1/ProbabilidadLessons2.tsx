@@ -191,7 +191,7 @@ export function P97Arboles() {
       check={(s) => checkExactamenteUno(s.sel)}
       theory={[
         {
-          eyebrow: "Explicar · árbol",
+          eyebrow: "Explicar; árbol",
           title: "Cómo se usa un árbol",
           say: "Cada etapa abre ramas con su probabilidad. Se multiplica a lo largo de un camino y se suman los caminos que forman el suceso.",
           doubt: ["¿Cuánto suman las ramas de un nudo?", "Siempre 1: son todas las posibilidades desde ese punto."],
@@ -203,7 +203,7 @@ export function P97Arboles() {
           ),
         },
         {
-          eyebrow: "Explicar · contrario",
+          eyebrow: "Explicar; contrario",
           title: "«Al menos uno» con el árbol",
           say: "Tres de las cuatro hojas tienen algún intencionado. Es más rápido restar la que no.",
           doubt: ["¿Y con tres incendios?", "1 − 0,4³ = 0,936: el árbol tendría 8 hojas, pero el contrario sigue siendo una."],
@@ -215,7 +215,7 @@ export function P97Arboles() {
           ),
         },
         {
-          eyebrow: "Explicar · caminos largos",
+          eyebrow: "Explicar; caminos largos",
           title: "Lanzar hasta repetir lado",
           say: "Se lanza una moneda hasta que sale dos veces seguidas el mismo lado. Terminar en el lanzamiento n exige alternar antes.",
           doubt: ["¿Por qué ½ en el 2.º?", "El primero da igual; el segundo tiene que repetirlo: ½."],
@@ -284,7 +284,7 @@ export function P98Tablas() {
       check={(s) => checkTabla(s.vu, s.mc, s.mu)}
       theory={[
         {
-          eyebrow: "Explicar · tabla",
+          eyebrow: "Explicar; tabla",
           title: "Todas las probabilidades en una tabla",
           say: "Una tabla de contingencia tiene dentro las probabilidades de las intersecciones y en los márgenes las de cada suceso.",
           doubt: ["¿De dónde salen?", "De frecuencias relativas: aquí, 500 enfermos del hígado."],
@@ -296,7 +296,7 @@ export function P98Tablas() {
           ),
         },
         {
-          eyebrow: "Explicar · condicionada",
+          eyebrow: "Explicar; condicionada",
           title: "La condicionada se lee en una fila",
           say: "P(C/M) solo mira la fila de los malignos: la casilla entre su margen.",
           doubt: ["¿Son independientes?", "Casi: P(C/M) ≈ 0,945 y P(C) = 0,948."],
@@ -308,7 +308,7 @@ export function P98Tablas() {
           ),
         },
         {
-          eyebrow: "Explicar · completar",
+          eyebrow: "Explicar; completar",
           title: "Completar una tabla restando",
           say: "Con una casilla y los márgenes se rellena el resto restando.",
           doubt: ["¿Cómo sé si son independientes?", "Comparando P(V ∩ C) con P(V) · P(C)."],
@@ -375,7 +375,7 @@ export function P99ArbolTabla() {
       check={(s) => checkArbolDesdeTabla(s.a, s.ba, s.bn)}
       theory={[
         {
-          eyebrow: "Explicar · del árbol a la tabla",
+          eyebrow: "Explicar; del árbol a la tabla",
           title: "Cada hoja es una casilla",
           say: "Las hojas del árbol son las intersecciones: van dentro de la tabla. Los márgenes salen sumando.",
           doubt: ["¿Y P(B)?", "Es la suma de las hojas que acaban en B: 0,1 + 0,6."],
@@ -410,7 +410,7 @@ export function P99ArbolTabla() {
           ),
         },
         {
-          eyebrow: "Explicar · el otro árbol",
+          eyebrow: "Explicar; el otro árbol",
           title: "Dar la vuelta al árbol",
           say: "Con la tabla se construye el árbol que empieza en B. Así se obtiene P(A/B), que el primer árbol no daba.",
           doubt: ["¿Para qué sirve?", "Es el teorema de Bayes sin fórmula."],
@@ -444,7 +444,7 @@ export function P99ArbolTabla() {
           ),
         },
         {
-          eyebrow: "Explicar · mosaico",
+          eyebrow: "Explicar; mosaico",
           title: "El árbol dibujado como área",
           say: "Un cuadrado de área 1 se parte en A y Aᶜ (primera etapa); dentro de cada parte, la altura de B es la condicionada.",
           doubt: ["¿Qué es cada rectángulo?", "Una hoja del árbol: anchura por altura."],
@@ -520,7 +520,7 @@ export function P100Total() {
       check={(s) => checkTotal(s.r, s.b)}
       theory={[
         {
-          eyebrow: "Explicar · caminos",
+          eyebrow: "Explicar; caminos",
           title: "Un suceso que llega por varios caminos",
           say: "Si B puede ocurrir por varios caminos, su probabilidad es la suma de los caminos que acaban en B.",
           doubt: ["¿Es nuevo?", "No: es lo que ya se hace en un árbol, escrito como fórmula."],
@@ -543,9 +543,9 @@ export function P100Total() {
                   ],
                 ]}
                 leaves={[
-                  { id: "Ci", text: "C, impar · 3/10" },
+                  { id: "Ci", text: "C, impar; 3/10" },
                   { id: "Cp", text: "C, par · 3/10" },
-                  { id: "Xi", text: "X, impar · 1/5" },
+                  { id: "Xi", text: "X, impar; 1/5" },
                   { id: "Xp", text: "X, par · 1/5" },
                 ]}
                 show={beat >= 1 ? 2 : 1}
@@ -555,7 +555,7 @@ export function P100Total() {
           ),
         },
         {
-          eyebrow: "Explicar · sistema completo",
+          eyebrow: "Explicar; sistema completo",
           title: "Un sistema completo de sucesos",
           say: "Los sucesos A₁, …, Aₙ tienen que cubrir todo E sin solaparse: siempre ocurre uno y solo uno.",
           doubt: ["¿Y si se solapan?", "Entonces B se contaría dos veces."],
@@ -578,7 +578,7 @@ export function P100Total() {
           ),
         },
         {
-          eyebrow: "Explicar · tres cajas",
+          eyebrow: "Explicar; tres cajas",
           title: "Tres cajas",
           say: "Se elige una caja al azar y se saca una bola: se suman los tres caminos que dan negra.",
           doubt: ["¿Por qué 1/3?", "Las tres cajas tienen la misma probabilidad de ser elegidas."],
@@ -664,7 +664,7 @@ export function P101Bayes() {
       check={(s) => checkBayes(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · dar la vuelta",
+          eyebrow: "Explicar; dar la vuelta",
           title: "¿De qué urna salió?",
           say: "Se sabe el resultado y se pregunta por la causa. Se miran solo los caminos que dan ese resultado y qué parte viene de cada causa.",
           doubt: ["¿Por qué solo esos caminos?", "Porque ya sabemos que salió negra: el resto no puede haber pasado."],
@@ -684,7 +684,7 @@ export function P101Bayes() {
           ),
         },
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "El teorema de Bayes",
           say: "El numerador es una rama del árbol; el denominador, la probabilidad total.",
           doubt: ["¿Hay que memorizarla?", "No hace falta: árbol, tabla y el otro árbol."],
@@ -718,7 +718,7 @@ export function P101Bayes() {
           ),
         },
         {
-          eyebrow: "Explicar · sorpresa",
+          eyebrow: "Explicar; sorpresa",
           title: "Un buen detector… y un resultado sorprendente",
           say: "Un 2 % de los móviles es defectuoso. El detector marca el 90 % de los defectuosos y el 1 % de los correctos. Un marcado no es casi seguro defectuoso.",
           doubt: ["¿Por qué tantos correctos marcados?", "Porque hay muchísimos correctos: su 1 % pesa mucho."],
@@ -792,7 +792,7 @@ export function P102Famosos() {
       check={(s) => checkMere(s.n)}
       theory={[
         {
-          eyebrow: "Explicar · Galileo",
+          eyebrow: "Explicar; Galileo",
           title: "Galileo y los tres dados",
           say: "Con tres dados, la suma 9 y la suma 10 tienen seis descomposiciones cada una, pero la 10 sale más. Hay que contar resultados ordenados.",
           doubt: ["¿Por qué no basta con las descomposiciones?", "Porque 3 + 3 + 3 sale de una forma y 1 + 2 + 6, de seis."],
@@ -813,7 +813,7 @@ export function P102Famosos() {
           ),
         },
         {
-          eyebrow: "Explicar · Méré",
+          eyebrow: "Explicar; Méré",
           title: "El caballero de Méré",
           say: "Apostar a un 6 en 4 tiradas era favorable; a un 6 doble en 24 tiradas de dos dados, no. Las probabilidades no son proporcionales.",
           doubt: ["¿Por qué no 6 : 4 = 36 : 24?", "Porque «al menos uno» se calcula con el contrario, y eso es una potencia."],
@@ -835,7 +835,7 @@ export function P102Famosos() {
           ),
         },
         {
-          eyebrow: "Explicar · cumpleaños",
+          eyebrow: "Explicar; cumpleaños",
           title: "La paradoja del cumpleaños",
           say: "¿Cuántas personas hacen falta para que sea más probable que no que dos cumplan años el mismo día? Se calcula con el contrario: todos distintos.",
           doubt: ["¿Por qué tan pocas?", "Porque cuentan todas las parejas: con 23 personas hay 253."],

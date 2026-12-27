@@ -1,5 +1,7 @@
 # Lecciones interactivas (datos)
 
+> **Desde el 27-12-2026 aquí solo quedan las lecciones de Dibujo Técnico.** El resto de asignaturas está en libreta (`src/components/lesson/notebook/`) y sus versiones antiguas se retiraron (copia en `_archivo/lecciones-antiguas/`). No crear aquí lecciones de otros cursos.
+
 Árbol alineado con el catálogo en `src/content/curriculum.ts`:
 
 ```text

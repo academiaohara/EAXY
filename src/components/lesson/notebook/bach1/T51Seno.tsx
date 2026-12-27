@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -71,7 +71,7 @@ export default function T51Seno() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · teorema", "Explicar · ejemplo", "Explicar · ambigüedad"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
+              <PageHeading eyebrow={["Explicar; teorema", "Explicar; ejemplo", "Explicar; ambigüedad"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 && (
@@ -139,16 +139,14 @@ export default function T51Seno() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Los dos triángulos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Los dos triángulos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   A = 30° y b = 10 están fijos. Gira los dos lados <strong>a = 6</strong> alrededor de C hasta las <strong>dos posiciones</strong> en las que tocan la base.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

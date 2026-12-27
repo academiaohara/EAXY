@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { checkDivision, polyText } from "./polinomios";
 
+import { hsub } from "../svg-sub";
 export { checkDivision };
 
 type State = { q: number; r: number; checked: boolean };
@@ -85,7 +86,7 @@ export default function B03Division() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · división larga">Dividir paso a paso</PageHeading>
+              <PageHeading eyebrow="Explicar; división larga">Dividir paso a paso</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x² − 5x + 7) : (x − 2)</p>
@@ -125,7 +126,7 @@ export default function B03Division() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · D = d · c + r">La prueba de la división</PageHeading>
+              <PageHeading eyebrow="Explicar; D = d; c + r">La prueba de la división</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Se comprueba multiplicando:</p>
@@ -156,7 +157,7 @@ export default function B03Division() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · huecos">Términos que faltan</PageHeading>
+              <PageHeading eyebrow="Explicar; huecos">Términos que faltan</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x³ − 1) : (x − 1)</p>
@@ -187,7 +188,7 @@ export default function B03Division() {
                     ))}
                     {beat >= 2 && (
                       <text x={240} y={230} textAnchor="middle" fontSize={18} fontFamily="Georgia, serif" fill={C.tangent}>
-                        cociente x² + x + 1, resto 0
+                        {hsub("cociente x² + x + 1, resto 0")}
                       </text>
                     )}
                   </svg>
@@ -199,7 +200,7 @@ export default function B03Division() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Cociente y resto en la gráfica</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Cociente y resto en la gráfica</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -207,9 +208,7 @@ export default function B03Division() {
                 </p>
                 <Formula tex={`(x - 2)\\,(${polyText([1, state.q])}) + ${state.r < 0 ? `(${polyText([state.r])})` : polyText([state.r])}`} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

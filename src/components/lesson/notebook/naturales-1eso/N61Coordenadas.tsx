@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -153,7 +153,7 @@ export default function N61Coordenadas() {
           const mp = plane(26, 26, 300, 220);
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos números para cada punto">Descartes y el plano</PageHeading>
+              <PageHeading eyebrow="Explicar; dos números para cada punto">Descartes y el plano</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -209,7 +209,7 @@ export default function N61Coordenadas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · primero x, después y">Ejes y origen</PageHeading>
+              <PageHeading eyebrow="Explicar; primero x, después y">Ejes y origen</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -255,7 +255,7 @@ export default function N61Coordenadas() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · los signos">Cuadrantes y signos</PageHeading>
+              <PageHeading eyebrow="Explicar; los signos">Cuadrantes y signos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -295,7 +295,7 @@ export default function N61Coordenadas() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el orden importa">Intercambiar coordenadas</PageHeading>
+              <PageHeading eyebrow="Explicar; el orden importa">Intercambiar coordenadas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -320,15 +320,13 @@ export default function N61Coordenadas() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Coloca los puntos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Coloca los puntos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra cada punto a su sitio:</p>
                 <Formula tex="A = (-3,\, 2) \qquad B = (0,\, -4) \qquad C = (5,\, 0)" />
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

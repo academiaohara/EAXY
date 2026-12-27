@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -249,7 +249,7 @@ export default function T26EcuacionesPrimerGrado() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ecuaciones equivalentes">Transformaciones equivalentes</PageHeading>
+              <PageHeading eyebrow="Explicar; ecuaciones equivalentes">Transformaciones equivalentes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -303,7 +303,7 @@ export default function T26EcuacionesPrimerGrado() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · propiedad distributiva">Paréntesis y signos</PageHeading>
+              <PageHeading eyebrow="Explicar; propiedad distributiva">Paréntesis y signos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -378,7 +378,7 @@ export default function T26EcuacionesPrimerGrado() {
                           3
                         </text>
                         <text x={240} y={276} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.tangent}>
-                          x = 1 · Comprobación: 3 − 8 = 1 − 6 (−5 = −5)
+                          x = 1; Comprobación: 3 − 8 = 1 − 6 (−5 = −5)
                         </text>
                       </g>
                     )}
@@ -392,7 +392,7 @@ export default function T26EcuacionesPrimerGrado() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuando desaparece la x">Sin solución o infinitas soluciones</PageHeading>
+              <PageHeading eyebrow="Explicar; cuando desaparece la x">Sin solución o infinitas soluciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -445,7 +445,7 @@ export default function T26EcuacionesPrimerGrado() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Resuelve 4(x − 1) − 2(x + 1) = x − 3</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Resuelve 4(x − 1) − 2(x + 1) = x − 3</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -465,9 +465,7 @@ export default function T26EcuacionesPrimerGrado() {
                     Sumar 6 en ambos lados
                   </button>
                   <div style={{ display: "flex", gap: "0.5em", flexWrap: "wrap" }}>
-                    <button type="button" onClick={() => setState((s) => ({ ...s, checked: true, actionError: null }))}>
-                      Comprobar construcción
-                    </button>
+                    <CheckButton onClick={() => setState((s) => ({ ...s, checked: true, actionError: null }))} />
                     {state.history.length > 0 && (
                       <button
                         type="button"

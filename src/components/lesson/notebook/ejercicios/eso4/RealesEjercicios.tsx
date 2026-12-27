@@ -33,6 +33,32 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\sqrt{2} \approx 1{,}41`,
   },
   {
+    title: "¿Racional o irracional?",
+    level: "basico",
+    lesson: 1,
+    statement: String.raw`¿Es racional o irracional cada número? a) La diagonal de un cuadrado de lado $\sqrt{8}$ cm. b) El área de un círculo de radio 3 cm. c) El cateto de un triángulo rectángulo de hipotenusa 41 cm y otro cateto de 40 cm.`,
+    steps: [
+      { tex: String.raw`d = \sqrt{8} \cdot \sqrt{2} = \sqrt{16} = 4`, say: "La diagonal de un cuadrado es el lado por raíz de 2: sale 4, racional." },
+      { tex: String.raw`A = \pi \cdot 3^2 = 9\pi`, say: "Multiplicamos pi por 9: sigue teniendo infinitas cifras sin periodo, irracional." },
+      { tex: String.raw`c = \sqrt{41^2 - 40^2} = \sqrt{81} = 9`, say: "Aplicamos Pitágoras: la raíz es exacta, racional." },
+    ],
+    answer: "a) 4, racional; b) 9π, irracional; c) 9, racional",
+    answerTex: String.raw`4 \ (\mathbb{Q}) \qquad 9\pi \ (\text{irracional}) \qquad 9 \ (\mathbb{Q})`,
+  },
+  {
+    title: "Sacar factores de una raíz cúbica",
+    level: "basico",
+    lesson: 5,
+    statement: String.raw`Extrae todos los factores posibles: $$\sqrt[3]{54\,x^4}$$`,
+    steps: [
+      { tex: String.raw`54 = 2 \cdot 3^3 \qquad x^4 = x^3 \cdot x`, say: "Descomponemos buscando cubos." },
+      { tex: String.raw`\sqrt[3]{2 \cdot 3^3 \cdot x^3 \cdot x}`, say: "Reescribimos el radicando." },
+      { tex: String.raw`3x\,\sqrt[3]{2x}`, say: "Cada cubo sale fuera sin exponente; lo demás se queda dentro." },
+    ],
+    answer: "3x · ∛(2x)",
+    answerTex: String.raw`3x\,\sqrt[3]{2x}`,
+  },
+  {
     title: "Radicales como potencias",
     level: "medio",
     lesson: 4,
@@ -59,6 +85,30 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\sqrt{72} = 6\sqrt{2} \qquad \sqrt[3]{54} = 3\sqrt[3]{2}`,
   },
   {
+    title: "Un cuadrado de 50 cm²",
+    level: "medio",
+    lesson: 8,
+    statement: "Un cuadrado tiene 50 cm² de área. Calcula su lado y su diagonal, con los radicales simplificados.",
+    steps: [
+      { tex: String.raw`l = \sqrt{50} = \sqrt{25 \cdot 2} = 5\sqrt{2} \text{ cm}`, say: "El lado es la raíz del área; sacamos el 25, que es un cuadrado." },
+      { tex: String.raw`d = l\sqrt{2} = 5\sqrt{2} \cdot \sqrt{2} = 5 \cdot 2 = 10 \text{ cm}`, say: "La diagonal es el lado por raíz de 2." },
+    ],
+    answer: "Lado 5√2 cm y diagonal 10 cm",
+    answerTex: String.raw`l = 5\sqrt{2} \text{ cm} \qquad d = 10 \text{ cm}`,
+  },
+  {
+    title: "Reducir una suma de radicales",
+    level: "medio",
+    lesson: 6,
+    statement: String.raw`Simplifica: $$\sqrt{18} + \sqrt{50} - \sqrt{8} - \sqrt{32}$$`,
+    steps: [
+      { tex: String.raw`\sqrt{18} = 3\sqrt{2} \quad \sqrt{50} = 5\sqrt{2} \quad \sqrt{8} = 2\sqrt{2} \quad \sqrt{32} = 4\sqrt{2}`, say: "Extraemos factores de cada raíz: todas se quedan con raíz de 2." },
+      { tex: String.raw`(3 + 5 - 2 - 4)\sqrt{2} = 2\sqrt{2}`, say: "Son radicales semejantes: sumamos y restamos los números de delante." },
+    ],
+    answer: "2√2",
+    answerTex: String.raw`2\sqrt{2}`,
+  },
+  {
     title: "Sumar radicales",
     level: "reto",
     lesson: 6,
@@ -83,6 +133,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "2√3 y √5 + 2",
     answerTex: String.raw`\frac{6}{\sqrt{3}} = 2\sqrt{3} \qquad \frac{1}{\sqrt{5} - 2} = \sqrt{5} + 2`,
+  },
+  {
+    title: "Racionalizar una raíz cúbica",
+    level: "reto",
+    lesson: 7,
+    statement: String.raw`Racionaliza y simplifica: $$\frac{6}{\sqrt[3]{2}}$$`,
+    steps: [
+      { tex: String.raw`\sqrt[3]{2} \cdot \sqrt[3]{2^2} = \sqrt[3]{2^3} = 2`, say: "Buscamos con qué multiplicar para que dentro haya un cubo: por la raíz cúbica de 4." },
+      { tex: String.raw`\frac{6 \cdot \sqrt[3]{4}}{\sqrt[3]{2} \cdot \sqrt[3]{4}} = \frac{6\sqrt[3]{4}}{2}`, say: "Multiplicamos arriba y abajo por lo mismo." },
+      { tex: String.raw`3\sqrt[3]{4}`, say: "Simplificamos el 6 con el 2." },
+    ],
+    answer: "3∛4",
+    answerTex: String.raw`3\sqrt[3]{4}`,
   },
 ];
 
@@ -169,7 +232,19 @@ function Raiz2({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Conjuntos, Raiz2, null, null, null, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Conjuntos,
+  Raiz2,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+];
 
 export default function RealesEjercicios() {
   return <ExerciseNotebook id="e4e-reales" title="Números reales" level="4.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

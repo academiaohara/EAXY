@@ -171,7 +171,7 @@ export const DUDAS_E2B_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e2b-derivadas-normal",
     setId: "e2b-derivadas",
-    index: 2,
+    index: 3,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -267,7 +267,7 @@ export const DUDAS_E2B_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e2b-derivadas-lhopital",
     setId: "e2b-derivadas",
-    index: 3,
+    index: 4,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -351,7 +351,7 @@ export const DUDAS_E2B_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e2b-derivadas-curvatura",
     setId: "e2b-derivadas",
-    index: 4,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -452,7 +452,7 @@ export const DUDAS_E2B_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e2b-derivadas-lata",
     setId: "e2b-derivadas",
-    index: 5,
+    index: 8,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -582,6 +582,181 @@ export const DUDAS_E2B_DERIVADAS: ExerciseDoubts[] = [
               { say: "Sumamos.", tex: String.raw`S \approx 553{,}6 \text{ cm}^2` },
             ],
             result: { say: "Unos 553,6 cm² de chapa, la menor posible para un litro." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-derivadas-tangente-exp",
+    setId: "e2b-derivadas",
+    index: 2,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dvb2-tangente-exp-1a",
+            question: "¿Por qué 2e elevado a 2x?",
+            steps: [
+              { say: "Aplicamos la regla de la cadena: la derivada de 2x es 2." },
+            ],
+            result: { say: "Pendiente 2." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dvb2-tangente-exp-2a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sustituimos x = 0 en la recta: y = 1, que es el punto de la curva." },
+            ],
+            result: { say: "Pasa por (0, 1)." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-derivadas-x-elevado-x",
+    setId: "e2b-derivadas",
+    index: 5,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dvb2-x-elevado-x-1a",
+            question: "¿Por qué no es x · x elevado a x − 1?",
+            steps: [
+              { say: "Comprobamos que la x está en la base y en el exponente: no es una potencia ni una exponencial." },
+            ],
+            result: { say: "Hace falta el logaritmo." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dvb2-x-elevado-x-2a",
+            question: "¿Por qué y′/y?",
+            steps: [
+              { say: "Derivamos ln y con la cadena: uno entre y por la derivada de y." },
+            ],
+            result: { say: "Derivación implícita." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dvb2-x-elevado-x-3a",
+            question: "¿Por qué multiplicar por y?",
+            steps: [
+              { say: "Despejamos y′ y sustituimos y por x elevado a x." },
+            ],
+            result: { say: "y′ = x elevado a x por (ln x + 1)." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-derivadas-valor-medio",
+    setId: "e2b-derivadas",
+    index: 6,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dvb2-valor-medio-1a",
+            question: "¿Qué pide el teorema?",
+            steps: [
+              { say: "Comprobamos las dos hipótesis: continua en el cerrado y derivable en el abierto." },
+            ],
+            result: { say: "Los polinomios las cumplen." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dvb2-valor-medio-2a",
+            question: "¿Qué es la cuerda?",
+            steps: [
+              { say: "Unimos los puntos (1, 1) y (3, 9) con una recta." },
+            ],
+            result: { say: "Pendiente 4." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dvb2-valor-medio-3a",
+            question: "¿Está c dentro?",
+            steps: [
+              { say: "Comprobamos que 2 está entre 1 y 3." },
+            ],
+            result: { say: "Sí." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-derivadas-punto-cercano",
+    setId: "e2b-derivadas",
+    index: 9,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dvb2-punto-cercano-1a",
+            question: "¿Por qué el cuadrado?",
+            steps: [
+              { say: "Quitamos la raíz de la distancia: donde una es mínima, la otra también." },
+            ],
+            result: { say: "x² − 3x + 4." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dvb2-punto-cercano-2a",
+            question: "¿Es mínimo?",
+            steps: [
+              { say: "Comprobamos la segunda derivada: 2, positiva." },
+            ],
+            result: { say: "Mínimo." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dvb2-punto-cercano-3a",
+            question: "¿Cómo sale 7/4?",
+            steps: [
+              { say: "Sustituimos x = 3/2: 9/4 − 9/2 + 4 = 7/4." },
+            ],
+            result: { say: "Distancia raíz de 7 entre 2." },
           },
         ],
       },

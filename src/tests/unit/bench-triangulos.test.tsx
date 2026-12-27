@@ -114,7 +114,7 @@ function recta(t: Pantalla, V: Pt, P: Pt, Q: Pt, r1: number, r2: number) {
 }
 const sinArcos = () => screen.getByTestId("bench-arcos-practica").querySelectorAll("path").length === 0;
 
-describe("mesa de dibujo · rectas notables del triángulo", () => {
+describe("mesa de dibujo; rectas notables del triángulo", () => {
   it("mediatrices: tras la primera recta desaparecen sus arcos, y la segunda y el circuncentro cierran la práctica", () => {
     const t = pantalla("circuncentro-practica");
     const [c1, c2] = par(t, PN_A, PN_B, 160);
@@ -204,7 +204,7 @@ describe("mesa de dibujo · rectas notables del triángulo", () => {
   });
 });
 
-describe("mesa de dibujo · prácticas de construcción de triángulos", () => {
+describe("mesa de dibujo; prácticas de construcción de triángulos", () => {
   it("equilátero con el lado: dos arcos de radio a", async () => {
     const t = pantalla("equilatero-lado-practica");
     const { B, C, A, dato } = GEO.eqLado;

@@ -40,7 +40,7 @@ export function buildMol(): AnimBuild {
           <Muestra x={200} masa="12 g" nombre="1 mol de C" color={MANIM.blue} r={50} />
           <Muestra x={400} masa="18 g" nombre="1 mol de H₂O" color={MANIM.green} r={56} />
           <Muestra x={600} masa="58,5 g" nombre="1 mol de NaCl" color={MANIM.orange} r={64} />
-          <Txt x={400} y={90} size={24} color={MANIM.yellow}>mismo nº de partículas · distinta masa</Txt>
+          <Txt x={400} y={90} size={24} color={MANIM.yellow}>mismo nº de partículas; distinta masa</Txt>
         </Fade>
         <Fade show={beat >= 3}>
           <rect x={90} y={150} width={170} height={70} rx={10} fill="none" stroke={MANIM.blue} strokeWidth={3} />

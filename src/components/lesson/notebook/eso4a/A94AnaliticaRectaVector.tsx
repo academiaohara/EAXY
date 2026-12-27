@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -67,7 +67,7 @@ export default function A94AnaliticaRectaVector() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · vector dirección">El vector dirección</PageHeading>
+              <PageHeading eyebrow="Explicar; vector dirección">El vector dirección</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">La recta pasa por A(−2, 1) y B(6, 5).</p>
@@ -107,7 +107,7 @@ export default function A94AnaliticaRectaVector() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · pendiente">De la dirección a la pendiente</PageHeading>
+              <PageHeading eyebrow="Explicar; pendiente">De la dirección a la pendiente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Con vector dirección d = (2, 1):</p>
@@ -147,7 +147,7 @@ export default function A94AnaliticaRectaVector() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ecuación punto-pendiente">La ecuación de la recta</PageHeading>
+              <PageHeading eyebrow="Explicar; ecuación punto-pendiente">La ecuación de la recta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Recta por A(−2, 1) con pendiente 1/2:</p>
@@ -186,16 +186,14 @@ export default function A94AnaliticaRectaVector() {
         const d = sub(state.b, A94);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Una recta con dirección (3, 2)</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Una recta con dirección (3, 2)</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra B para que la recta AB tenga como vector dirección <strong>d = (3, 2)</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

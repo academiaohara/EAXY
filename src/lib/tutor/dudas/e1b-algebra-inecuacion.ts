@@ -7,7 +7,7 @@ import type { ExerciseDoubts } from "../doubts";
 export const DUDAS_E1B_ALGEBRA_INECUACION: ExerciseDoubts = {
   id: "e1b-algebra-inecuacion",
   setId: "e1b-algebra",
-  index: 2,
+  index: 3,
   course: "1.º de Bachillerato",
   sections: [
     {

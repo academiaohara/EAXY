@@ -2,6 +2,7 @@
 
 import type { KeyboardEvent } from "react";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 
 /**
  * Banco de iones para formular (tema 04 de Física y Química 4.º ESO), en el
@@ -53,13 +54,19 @@ const press = (fn: () => void) => ({
   },
 });
 
+/** La etiqueta conserva los índices Unicode para los lectores de pantalla. */
+export function IonFormula({ formula }: { formula: string }) {
+  return <tspan role="img" aria-label={formula}>{hsub(formula)}</tspan>;
+}
+
 function IonBall({ x, y, ion, color }: { x: number; y: number; ion: Ion; color: string }) {
   const r = ion.poly ? 24 : 19;
   return (
     <g>
-      <circle cx={x} cy={y} r={r} fill={`${color}33`} stroke={color} strokeWidth={1.8} />
-      <text x={x} y={y + 5} textAnchor="middle" fontSize={ion.poly ? 11 : 13} fill={C.ink}>
-        {ionLabel(ion)}
+      <circle cx={x} cy={y} r={r} fill="#fffef7" />
+      <circle cx={x} cy={y} r={r} fill={`${color}2c`} stroke={color} strokeWidth={1.8} />
+      <text x={x} y={y + 4.5} textAnchor="middle" fontSize={ion.poly ? 11.5 : 13} fontWeight={700} fill={C.ink}>
+        {hsub(ionLabel(ion))}
       </text>
     </g>
   );
@@ -83,42 +90,50 @@ export function IonBench({
   const st = benchStatus(cat, an, value.nc, value.na);
   const set = (patch: Partial<Bench>) => onChange({ ...value, ...patch });
   const rows = [
-    { ion: cat, list: cations, n: value.nc, y: 70, color: C.derivative, label: "catión", next: () => set({ ci: (value.ci + 1) % cations.length }), add: () => set({ nc: (value.nc % 4) + 1 }) },
-    { ion: an, list: anions, n: value.na, y: 160, color: C.curve, label: "anión", next: () => set({ ai: (value.ai + 1) % anions.length }), add: () => set({ na: (value.na % 4) + 1 }) },
+    { ion: cat, list: cations, n: value.nc, y: 62, color: C.derivative, label: "catión", next: () => set({ ci: (value.ci + 1) % cations.length }), add: () => set({ nc: (value.nc % 4) + 1 }) },
+    { ion: an, list: anions, n: value.na, y: 144, color: C.curve, label: "anión", next: () => set({ ai: (value.ai + 1) % anions.length }), add: () => set({ na: (value.na % 4) + 1 }) },
   ];
   const plus = cat.q * value.nc;
   const minus = -an.q * value.na;
   return (
     <g>
+      <rect x={8} y={8} width={464} height={304} rx={12} fill="#fffef7" stroke={done ? C.tangent : "#d9d0be"} strokeWidth={done ? 1.5 : 1.2} pointerEvents="none" />
       {rows.map((r) => (
         <g key={r.label}>
           <g {...press(r.next)} aria-label={`${r.label}: ${r.ion.name} (${ionLabel(r.ion)})${r.list.length > 1 ? ". Pulsa para cambiarlo" : ""}`}>
-            <rect x={14} y={r.y - 20} width={104} height={40} rx={10} fill="#efe6d2" stroke={done ? C.tangent : "#b9a988"} />
-            <text x={66} y={r.y - 2} textAnchor="middle" fontSize={11} fill={C.muted}>
-              {r.label}
+            <rect x={16} y={r.y - 24} width={108} height={48} rx={10} fill="#efe6d2" stroke={done ? C.tangent : "#b9a988"} strokeWidth={1.2} />
+            <text x={70} y={r.y - 4} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.muted}>
+              {`${r.label}${r.list.length > 1 ? " ⇄" : ""}`}
             </text>
-            <text x={66} y={r.y + 13} textAnchor="middle" fontSize={r.ion.name.length > 14 ? 9 : 11} fill={C.ink}>
+            <text x={70} y={r.y + 14} textAnchor="middle" fontSize={r.ion.name.length > 14 ? 9 : 11} fontWeight={600} fill={C.ink}>
               {r.ion.name}
             </text>
           </g>
           <g {...press(r.add)} aria-label={`${r.n} ${r.n === 1 ? "ion" : "iones"} ${ionLabel(r.ion)}. Pulsa para añadir uno`}>
-            <rect x={130} y={r.y - 30} width={340} height={60} fill="transparent" />
+            <rect x={132} y={r.y - 28} width={330} height={56} rx={10} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1} />
             {Array.from({ length: r.n }, (_, i) => (
-              <IonBall key={i} x={160 + i * 56} y={r.y} ion={r.ion} color={done ? C.tangent : r.color} />
+              <IonBall key={i} x={166 + i * 58} y={r.y} ion={r.ion} color={done ? C.tangent : r.color} />
             ))}
+            <text x={450} y={r.y + 4} textAnchor="end" fontSize={11.5} fontWeight={700} fill={r.color}>
+              {`×${r.n}`}
+            </text>
           </g>
         </g>
       ))}
       {/* Balanza de cargas */}
-      <line x1={240} x2={240} y1={206} y2={250} stroke={C.ink} />
-      <rect x={240} y={210} width={plus * 12} height={14} fill={`${C.derivative}66`} />
-      <rect x={240 - minus * 12} y={230} width={minus * 12} height={14} fill={`${C.curve}66`} />
-      <text x={240} y={268} textAnchor="middle" fontSize={12} fill={st.neutral ? C.tangent : C.muted}>
-        {`cargas: +${plus} y −${minus}`}
-      </text>
-      <text x={240} y={300} textAnchor="middle" fontSize={24} fill={done ? C.tangent : C.ink}>
-        {formulaOf(cat, an, value.nc, value.na)}
-      </text>
+      <g pointerEvents="none">
+        <rect x={72} y={194} width={336} height={44} rx={8} fill="#faf6ec" stroke="#d9d0be" />
+        <line x1={240} x2={240} y1={194} y2={238} stroke={C.ink} strokeWidth={1.4} />
+        <rect x={240} y={200} width={Math.min(plus, 12) * 13} height={13} rx={4} fill={`${C.derivative}88`} />
+        <rect x={240 - Math.min(minus, 12) * 13} y={219} width={Math.min(minus, 12) * 13} height={13} rx={4} fill={`${C.curve}88`} />
+        <text x={240} y={258} textAnchor="middle" fontSize={12} fontWeight={600} fill={st.neutral ? (st.minimal ? C.tangent : C.secant) : C.muted}>
+          {`cargas: +${plus} y −${minus}${st.neutral ? (st.minimal ? " · neutro" : " · simplificable") : ""}`}
+        </text>
+        <rect x={116} y={268} width={248} height={36} rx={9} fill={done ? `${C.tangent}18` : "#faf6ec"} stroke={done ? C.tangent : "#d9d0be"} />
+        <text x={240} y={292} textAnchor="middle" fontSize={22} fontWeight={700} fill={done ? C.tangent : C.ink}>
+          <IonFormula formula={formulaOf(cat, an, value.nc, value.na)} />
+        </text>
+      </g>
     </g>
   );
 }

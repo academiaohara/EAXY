@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -108,7 +108,7 @@ export default function N14ParentesisEnteros() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ganancias y deudas">Sumar o restar un entero</PageHeading>
+              <PageHeading eyebrow="Explicar; ganancias y deudas">Sumar o restar un entero</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Tienes 8 €.</p>
@@ -154,7 +154,7 @@ export default function N14ParentesisEnteros() {
           const terms = [7, -12];
           return (
             <>
-              <PageHeading eyebrow="Explicar · quitar un bloque">Con − delante, todos cambian</PageHeading>
+              <PageHeading eyebrow="Explicar; quitar un bloque">Con − delante, todos cambian</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">20 − (7 − 12)</p>
@@ -214,7 +214,7 @@ export default function N14ParentesisEnteros() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · paréntesis anidados">De dentro hacia fuera</PageHeading>
+              <PageHeading eyebrow="Explicar; paréntesis anidados">De dentro hacia fuera</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">10 − [3 − (5 − 9)]</p>
@@ -254,16 +254,14 @@ export default function N14ParentesisEnteros() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Quita el paréntesis</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Quita el paréntesis</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   15 − (6 − 9 + 4). Abajo están los términos ya sin paréntesis. Pulsa los que tienen que cambiar de signo.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

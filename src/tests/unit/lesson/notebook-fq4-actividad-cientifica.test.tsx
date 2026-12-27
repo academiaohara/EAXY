@@ -67,6 +67,21 @@ describe("Física y Química 4.º ESO · 01 La actividad científica: magnitudes
     }
   });
 
+  it("la pesa parte de 52,0 g y permite calibrar en vacío y comprobar con carga", () => {
+    openAt("fq4-02", 2);
+    render(<L02 />);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    expect(screen.getByText("52,0 g")).toBeInTheDocument();
+    click("Retirar pesa patrón");
+    expect(screen.getByText("2,0 g")).toBeInTheDocument();
+    for (let i = 0; i < 4; i++) click("Bajar el cero medio gramo");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "false");
+    click("Colocar pesa patrón");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+  });
+
   it("ningún reto se aprueba sin mover el dibujo", () => {
     for (const [id, Lesson] of LESSONS) {
       openAt(id, 2);
@@ -75,6 +90,39 @@ describe("Física y Química 4.º ESO · 01 La actividad científica: magnitudes
       expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
       cleanup();
       localStorage.clear();
+    }
+  });
+
+  it("los retos no usan cuadros de texto para teclear respuestas", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("las geometrías SVG de todas las hojas carecen de NaN o Infinity", () => {
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (let k = 0; k < 6; k += 1) {
+          for (const el of container.querySelectorAll("path, line, polygon, polyline")) {
+            for (const attr of ["d", "x1", "y1", "x2", "y2", "points"]) {
+              const v = el.getAttribute(attr);
+              if (v !== null) {
+                expect(v).not.toMatch(/NaN|Infinity/);
+              }
+            }
+          }
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
     }
   });
 });

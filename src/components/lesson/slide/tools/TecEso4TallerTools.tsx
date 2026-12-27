@@ -186,7 +186,7 @@ export function Impresion3dFlujoExplorador({ block }: { block: ToolBlock }) {
     >
       <Readout>
         <Stat color={MANIM.blue} label="Caudal (ancho·alto·velocidad)">{f1(q)} mm³/s</Stat>
-        <Stat color={MANIM.purple} label="Material depositado">{f1(mat / 1000)} cm³ · {f1(masa)} g</Stat>
+        <Stat color={MANIM.purple} label="Material depositado">{f1(mat / 1000)} cm³; {f1(masa)} g</Stat>
         <Stat color={MANIM.orange} label="Tiempo estimado">{Number.isFinite(t) ? `${f0(t)} min` : "—"}</Stat>
         <Stat color={MANIM.muted} label="Capas en 40 mm de alto">{capas}</Stat>
       </Readout>

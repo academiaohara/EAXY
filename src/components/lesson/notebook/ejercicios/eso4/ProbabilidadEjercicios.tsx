@@ -63,6 +63,20 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`P(\text{no roja}) = \frac{1}{2}`,
   },
   {
+    title: "Tres preguntas con dos dados",
+    level: "basico",
+    lesson: 3,
+    statement: "Tiramos dos dados. ¿Qué probabilidad hay de sacar la misma puntuación en los dos? ¿Y de que salga algún 6? ¿Y de que uno saque más que el otro?",
+    steps: [
+      { tex: String.raw`6 \cdot 6 = 36 \text{ casos}`, say: "Contamos los resultados posibles: cada cara de un dado con cada cara del otro." },
+      { tex: String.raw`P(\text{iguales}) = \frac{6}{36} = \frac{1}{6}`, say: "Los dobles son 1-1, 2-2… hasta 6-6." },
+      { tex: String.raw`P(\text{algún } 6) = \frac{11}{36}`, say: "Un 6 en el primero da 6 casos y en el segundo otros 6, pero el 6-6 lo contamos una vez." },
+      { tex: String.raw`P(\text{distintos}) = 1 - \frac{1}{6} = \frac{5}{6}`, say: "Si no son iguales, uno saca más: es el contrario de sacar dobles." },
+    ],
+    answer: "1/6; 11/36; 5/6",
+    answerTex: String.raw`\frac{1}{6} \qquad \frac{11}{36} \qquad \frac{5}{6}`,
+  },
+  {
     title: "Unión de sucesos",
     level: "medio",
     lesson: 2,
@@ -112,6 +126,31 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "P = 1/12",
     answerTex: String.raw`P(\text{cara y } 6) = \frac{1}{12}`,
+  },
+  {
+    title: "Matías contra Elena",
+    level: "medio",
+    lesson: 5,
+    statement: "Matías y Elena lanzan una moneda tres veces. Si salen tres caras o tres cruces, gana Elena; en otro caso, gana Matías. ¿Qué probabilidad tiene cada uno?",
+    steps: [
+      { tex: String.raw`2^3 = 8 \text{ casos}`, say: "Cada lanzamiento tiene dos resultados: 2 · 2 · 2." },
+      { tex: String.raw`P(\text{Elena}) = \frac{2}{8} = \frac{1}{4}`, say: "Solo CCC y XXX dan la victoria a Elena." },
+      { tex: String.raw`P(\text{Matías}) = 1 - \frac{1}{4} = \frac{3}{4}`, say: "El resto de casos son para Matías." },
+    ],
+    answer: "Elena 1/4 y Matías 3/4",
+  },
+  {
+    title: "Dos alumnos al azar",
+    level: "medio",
+    lesson: 6,
+    statement: "En una clase hay 12 chicos y 18 chicas. Elegimos dos alumnos al azar. ¿Qué probabilidad hay de que sean dos chicos? ¿Y dos chicas? ¿Y un chico y una chica?",
+    steps: [
+      { tex: String.raw`P(HH) = \frac{12}{30} \cdot \frac{11}{29} = \frac{22}{145}`, say: "Para el segundo queda un chico menos y un alumno menos." },
+      { tex: String.raw`P(MM) = \frac{18}{30} \cdot \frac{17}{29} = \frac{51}{145}`, say: "Lo mismo con las chicas." },
+      { tex: String.raw`P(\text{mixto}) = 1 - \frac{22}{145} - \frac{51}{145} = \frac{72}{145}`, say: "Lo que falta para 1." },
+    ],
+    answer: "22/145; 51/145; 72/145",
+    answerTex: String.raw`\frac{22}{145} \qquad \frac{51}{145} \qquad \frac{72}{145}`,
   },
   {
     title: "Sin devolver la bola",
@@ -164,6 +203,31 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "P = 7/8",
     answerTex: String.raw`P(\text{al menos una cara}) = \frac{7}{8}`,
+  },
+  {
+    title: "Formar el número 121",
+    level: "reto",
+    lesson: 6,
+    statement: "En una bolsa hay 4 bolas: dos con un 1 y dos con un 2. Sacamos tres bolas seguidas y escribimos los números en orden. ¿Qué probabilidad hay de formar el 121 si devolvemos cada bola? ¿Y si no la devolvemos?",
+    steps: [
+      { tex: String.raw`\frac{2}{4} \cdot \frac{2}{4} \cdot \frac{2}{4} = \frac{1}{8}`, say: "Con devolución, la bolsa es siempre igual: cada extracción es independiente." },
+      { tex: String.raw`\frac{2}{4} \cdot \frac{2}{3} \cdot \frac{1}{2} = \frac{1}{6}`, say: "Sin devolución, cada vez hay una bola menos: tras un 1 y un 2 quedan un 1 y un 2." },
+    ],
+    answer: "1/8 con devolución y 1/6 sin devolución",
+    answerTex: String.raw`\frac{1}{8} \qquad \frac{1}{6}`,
+  },
+  {
+    title: "El dado elige la bolsa",
+    level: "reto",
+    lesson: 7,
+    statement: "La bolsa A tiene 6 bolas blancas y 4 negras; la B, 2 blancas, 3 negras y 5 rojas. Tiramos un dado: con 1 o 2 sacamos de A; si no, de B. ¿Qué probabilidad hay de sacar bola roja?",
+    steps: [
+      { tex: String.raw`P(A) = \frac{2}{6} = \frac{1}{3} \qquad P(B) = \frac{4}{6} = \frac{2}{3}`, say: "Calculamos la probabilidad de cada bolsa con el dado." },
+      { tex: String.raw`P(\text{roja}) = P(B) \cdot P(\text{roja} \mid B)`, say: "Solo hay rojas en B: seguimos esa rama del árbol." },
+      { tex: String.raw`\frac{2}{3} \cdot \frac{5}{10} = \frac{1}{3}`, say: "Multiplicamos a lo largo de la rama." },
+    ],
+    answer: "1/3",
+    answerTex: String.raw`\frac{1}{3}`,
   },
 ];
 
@@ -466,9 +530,14 @@ function Bolas({ beat }: { beat: number }) {
 const FIGURES: (ExerciseFigure | null)[] = [
   Dado,
   Urna,
+  null,
   Baraja,
   MonedaDado,
+  null,
+  null,
   Bolas,
+  null,
+  null,
   null,
 ];
 

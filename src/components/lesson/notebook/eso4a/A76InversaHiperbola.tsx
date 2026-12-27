@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -171,7 +171,7 @@ export default function A76InversaHiperbola() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explorar · producto constante">Cuando una sube, la otra baja</PageHeading>
+              <PageHeading eyebrow="Explorar; producto constante">Cuando una sube, la otra baja</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -261,7 +261,7 @@ export default function A76InversaHiperbola() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Analizar · comportamiento límite">Asíntotas vertical y horizontal</PageHeading>
+              <PageHeading eyebrow="Analizar; comportamiento límite">Asíntotas vertical y horizontal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -340,7 +340,7 @@ export default function A76InversaHiperbola() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Comparar · signo de k y divisores">Signo de k y valores exactos</PageHeading>
+              <PageHeading eyebrow="Comparar; signo de k y divisores">Signo de k y valores exactos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -395,7 +395,7 @@ export default function A76InversaHiperbola() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Reto: construye la hipérbola y = 6/x
             </PageHeading>
             <div className="nb-columns">
@@ -413,9 +413,7 @@ export default function A76InversaHiperbola() {
                 </Note>
                 <Formula tex={`k = 1 \\cdot (${es(kPreview)}) = ${es(kPreview)}`} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

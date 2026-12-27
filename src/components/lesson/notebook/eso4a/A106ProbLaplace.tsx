@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -106,7 +106,7 @@ export default function A106ProbLaplace() {
           const on = beat === 0 ? [8] : beat === 1 ? [1, 2] : [1, 3, 5, 7, 9, 11];
           return (
             <>
-              <PageHeading eyebrow="Explicar · casos favorables">Un dado de 12 caras</PageHeading>
+              <PageHeading eyebrow="Explicar; casos favorables">Un dado de 12 caras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un dodecaedro perfecto con las caras numeradas del 1 al 12.</p>
@@ -134,7 +134,7 @@ export default function A106ProbLaplace() {
           const on = beat === 0 ? [3, 6] : beat === 1 ? [1, 2, 3, 4] : [2, 3, 5, 7];
           return (
             <>
-              <PageHeading eyebrow="Explicar · otro dado">Un dado de 8 caras</PageHeading>
+              <PageHeading eyebrow="Explicar; otro dado">Un dado de 8 caras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un octaedro con caras del 1 al 8.</p>
@@ -161,7 +161,7 @@ export default function A106ProbLaplace() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · P[no S] = 1 − P[S]">El suceso contrario</PageHeading>
+              <PageHeading eyebrow="Explicar; P[no S] = 1 − P[S]">El suceso contrario</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En el octaedro, «no múltiplo de 3»:</p>
@@ -186,16 +186,14 @@ export default function A106ProbLaplace() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Los primos del dodecaedro</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Los primos del dodecaedro</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Pulsa las caras del dodecaedro que forman el suceso <strong>«sale un número primo»</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

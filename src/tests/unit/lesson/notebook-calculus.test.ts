@@ -240,7 +240,7 @@ describe("cuaderno: manipulación del cálculo", () => {
 
   it("muestra incrementos no nulos muy pequeños y avisa solo si P y Q coinciden", () => {
     render(createElement(DerivativesLesson));
-    fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+    fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
     const q = screen.getByLabelText("Abscisa de Q");
     fireEvent.change(q, { target: { value: "1,0001" } });
     fireEvent.keyDown(q, { key: "Enter" });
@@ -264,28 +264,33 @@ describe("cuaderno: manipulación del cálculo", () => {
   });
 
   it("la explicación avanza por pasos con → antes de pasar de hoja y se reproduce con espacio", () => {
+    const expectStep = (step: number, total: number) => {
+      const steps = screen.getAllByRole("button", { name: /^Ir al paso/ });
+      expect(steps).toHaveLength(total);
+      expect(steps[step - 1]).toHaveAttribute("aria-current", "step");
+    };
     vi.useFakeTimers();
     render(createElement(DerivativesLesson));
-    expect(screen.getByText("1 / 3")).toBeInTheDocument();
+    expectStep(1, 3);
     fireEvent.keyDown(window, { key: "ArrowRight" });
-    expect(screen.getByText("2 / 3")).toBeInTheDocument();
+    expectStep(2, 3);
     fireEvent.keyDown(window, { key: "ArrowRight" });
     fireEvent.keyDown(window, { key: "ArrowRight" });
     expect(
       screen.getByRole("heading", { name: "Acercar Q no es hacerlo coincidir" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("1 / 4")).toBeInTheDocument();
+    expectStep(1, 4);
     fireEvent.keyDown(window, { key: " " });
     act(() => {
       vi.advanceTimersByTime(3000);
     });
-    expect(screen.getByText("2 / 4")).toBeInTheDocument();
+    expectStep(2, 4);
     fireEvent.keyDown(window, { key: "ArrowLeft" });
     fireEvent.keyDown(window, { key: "ArrowLeft" });
     expect(
       screen.getByRole("heading", { name: "Entre dos puntos, una pendiente" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("3 / 3")).toBeInTheDocument();
+    expectStep(3, 3);
     vi.useRealTimers();
   });
 

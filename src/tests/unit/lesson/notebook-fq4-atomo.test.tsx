@@ -29,6 +29,7 @@ describe("Física y Química 4.º ESO · 02 El átomo y la tabla periódica", ()
     expect(unpaired(6, 5)).toBe(4);
     expect(unpaired(10, 5)).toBe(0);
     expect(configText({ "4s": 2, "3d": 6, "4p": 0 })).toBe("[Ar] 4s² 3d⁶");
+    expect(checkPlace(1, 18).message).toContain("bloque s");
     expect(blockOf(8)).toBe("d");
     expect(blockOf(16)).toBe("p");
     expect(exists(3, 8)).toBe(false);
@@ -77,6 +78,16 @@ describe("Física y Química 4.º ESO · 02 El átomo y la tabla periódica", ()
     }
   });
 
+  it("conserva las mediciones del periodo al comparar dos elementos", () => {
+    openAt("fq4-06", 2);
+    render(<L06 />);
+    for (const el of ["Mg", "Al", "Cl"]) fireEvent.click(screen.getByRole("button", { name: "Medir " + el }));
+    expect(screen.getByText("738")).toBeInTheDocument();
+    expect(screen.getByText("578")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+  });
+
   it("los orbitales del hierro se llenan pulsando", () => {
     openAt("fq4-04", 2);
     render(<L04 />);
@@ -87,5 +98,38 @@ describe("Física y Química 4.º ESO · 02 El átomo y la tabla periódica", ()
     expect(row("3d")).toHaveAccessibleName(/6 de 10/);
     fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
     expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("los retos no usan cuadros de texto para teclear respuestas", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("las geometrías SVG de todas las hojas carecen de NaN o Infinity", () => {
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (let k = 0; k < 6; k += 1) {
+          for (const el of container.querySelectorAll("path, line, polygon, polyline")) {
+            for (const attr of ["d", "x1", "y1", "x2", "y2", "points"]) {
+              const v = el.getAttribute(attr);
+              if (v !== null) {
+                expect(v).not.toMatch(/NaN|Infinity/);
+              }
+            }
+          }
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
+    }
   });
 });

@@ -61,7 +61,7 @@ const PLANOS: [BenchSceneId, string][] = [
   ["rectas-cruzan-practica", "Q"],
 ];
 
-describe("ayudas por fallos · prácticas de planos y rectas", () => {
+describe("ayudas por fallos; prácticas de planos y rectas", () => {
   it.each(PLANOS)("%s: guía, sitio y se quita al acertar", (scene, k) => {
     const m = montar(scene);
     recorreAyuda(m, [60, 336], [45, 62], `pert-guia-${k}`, `pert-asa-${k}`);
@@ -75,7 +75,7 @@ describe("ayudas por fallos · prácticas de planos y rectas", () => {
   });
 });
 
-describe("ayudas por fallos · punto en los diedros", () => {
+describe("ayudas por fallos; punto en los diedros", () => {
   it("A'': tras fallar se marca el tramo de la línea de referencia y después el sitio", () => {
     const m = montar("punto-diedros-practica");
     fireEvent.click(screen.getByTestId("punto-vista-perfil"));
@@ -84,14 +84,14 @@ describe("ayudas por fallos · punto en los diedros", () => {
   });
 });
 
-describe("ayudas por fallos · trazas de la recta", () => {
+describe("ayudas por fallos; trazas de la recta", () => {
   it("H'' (en la L.T.): guía, sitio y se quita al acertar", () => {
     const m = montar("recta-trazas-practica");
     recorreAyuda(m, [80, 336], [60, 70], "traza-guia-Hv", "traza-asa-Hv");
   });
 });
 
-describe("ayudas por fallos · trazas del plano", () => {
+describe("ayudas por fallos; trazas del plano", () => {
   it("traza oblicua en el lado equivocado: tras dos fallos sale un abanico de opciones", () => {
     const m = montar("plano-trazas-practica");
     m.arrastrar([90, 335], [450, 100]);

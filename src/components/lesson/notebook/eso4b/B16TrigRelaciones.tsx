@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -63,7 +63,7 @@ export default function B16TrigRelaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · relación fundamental">sen² α + cos² α = 1</PageHeading>
+              <PageHeading eyebrow="Explicar; relación fundamental">sen² α + cos² α = 1</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">P está en la circunferencia de radio 1.</p>
@@ -90,7 +90,7 @@ export default function B16TrigRelaciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tangente">tg α = sen α / cos α</PageHeading>
+              <PageHeading eyebrow="Explicar; tangente">tg α = sen α / cos α</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En el triángulo de la circunferencia:</p>
@@ -116,7 +116,7 @@ export default function B16TrigRelaciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · una razón da las otras">Calcular el coseno</PageHeading>
+              <PageHeading eyebrow="Explicar; una razón da las otras">Calcular el coseno</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">sen α = 0,28 con α agudo.</p>
@@ -141,16 +141,14 @@ export default function B16TrigRelaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">cos α = 0,8</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">cos α = 0,8</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra <strong>P</strong> por la circunferencia de radio 1 hasta que <strong>cos α = 0,8</strong>. Mira cuánto vale entonces el seno.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

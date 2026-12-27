@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -177,7 +177,7 @@ export default function E68MediaMedianaModa() {
           const fulcrum = barX(3);
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres medidas de centro">Los tres promedios</PageHeading>
+              <PageHeading eyebrow="Explicar; tres medidas de centro">Los tres promedios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -273,7 +273,7 @@ export default function E68MediaMedianaModa() {
           const shown = beat >= 2 ? withOutlier : EVEN_SIX;
           return (
             <>
-              <PageHeading eyebrow="Explicar · número par y valores extremos">Mediana par y extremos</PageHeading>
+              <PageHeading eyebrow="Explicar; número par y valores extremos">Mediana par y extremos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -374,7 +374,7 @@ export default function E68MediaMedianaModa() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar por la frecuencia">Con tabla de frecuencias</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar por la frecuencia">Con tabla de frecuencias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -524,7 +524,7 @@ export default function E68MediaMedianaModa() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Tres condiciones</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Tres condiciones</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -533,9 +533,7 @@ export default function E68MediaMedianaModa() {
                 </p>
                 <Formula tex="\bar{x} = 7 \qquad Me = 6 \qquad Mo = 5\text{ (única)}" />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

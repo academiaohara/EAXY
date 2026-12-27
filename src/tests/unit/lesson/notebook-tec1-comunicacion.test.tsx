@@ -31,7 +31,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Tecnología 1.º ESO · 10 Comunicación y difusión de ideas", () => {
+describe("Tecnología 1.º ESO; 10 Comunicación y difusión de ideas", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("comunicacion-tecnica-netiqueta")).toBe("tec1-66");
     expect(notebookTopicForLesson("cad-2d-iniciacion")).toBe("tec1-67");
@@ -135,5 +135,95 @@ describe("Tecnología 1.º ESO · 10 Comunicación y difusión de ideas", () => 
     render(<L70 />);
     for (const name of [/^manzana de 6 cm/, /^manzana de 7 cm/, /^manzana de 10 cm/, /^plátano de 11 cm/]) press(control(name), "Enter");
     expect(check()).toBe("true");
+  });
+
+  it("ningún reto usa campos de texto (solo manipulación del dibujo)", () => {
+    for (const [id, Lesson, pages] of LESSONS) {
+      openAt(id, pages - 1);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox").length).toBe(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("exploraciones interactivas en hojas de explicación", () => {
+    openAt("tec1-66", 1);
+    render(<L66 />);
+    const shoutBtn = control("Simular tono en mayúsculas");
+    expect(shoutBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(shoutBtn);
+    expect(shoutBtn.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("se lee como un grito")).toBeTruthy();
+    cleanup();
+    localStorage.clear();
+
+    openAt("tec1-67", 1);
+    render(<L67 />);
+    fireEvent.click(screen.getByRole("button", { name: "Paso siguiente" }));
+    const dimLayerBtn = control("Capa cotas");
+    expect(dimLayerBtn.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(dimLayerBtn);
+    expect(dimLayerBtn.getAttribute("aria-pressed")).toBe("false");
+    cleanup();
+    localStorage.clear();
+
+    openAt("tec1-69", 2);
+    render(<L69 />);
+    fireEvent.click(screen.getByRole("button", { name: "Paso siguiente" }));
+    const readerBtn = control("Simular lector de pantalla");
+    expect(readerBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(readerBtn);
+    expect(readerBtn.getAttribute("aria-pressed")).toBe("true");
+    cleanup();
+    localStorage.clear();
+
+    openAt("tec1-70", 0);
+    render(<L70 />);
+    expect(screen.getByText("0")).toBeTruthy();
+    fireEvent.click(control("Probar botón de la app"));
+    expect(screen.getByText("1")).toBeTruthy();
+  });
+
+  it("todos los controles interactivos de los retos bloquean la navegación del lector", () => {
+    const controlsByLesson: Array<[string, (typeof LESSONS)[number][1], number, Array<RegExp | string>]> = [
+      ["tec1-66", L66, 2, [/^asunto: /, /^saludo: /, /^pregunta: /]],
+      ["tec1-67", L67, 2, [/^columnas: /, /^filas: /, /^paso: /]],
+      ["tec1-68", L68, 3, [/^material: /, /^lado: /, /^altura: /]],
+      ["tec1-69", L69, 3, [/^texto: /, /^color: /, /^letra: /]],
+      ["tec1-70", L70, 3, [/^manzana de 6 cm/, /^plátano de 11 cm/]],
+    ];
+    for (const [id, Lesson, page, patterns] of controlsByLesson) {
+      openAt(id, page);
+      render(<Lesson />);
+      for (const pat of patterns) {
+        expect(control(pat).getAttribute("data-notebook-interactive")).toBe("true");
+      }
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("ningún trazado SVG contiene NaN o Infinity", () => {
+    for (const [id, Lesson, pages] of LESSONS) {
+      for (let page = 0; page < pages; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (let k = 0; k < 6; k += 1) {
+          container.querySelectorAll("path").forEach((el) => {
+            const d = el.getAttribute("d") ?? "";
+            expect(d).not.toMatch(/NaN|Infinity/);
+          });
+          container.querySelectorAll("polygon").forEach((el) => {
+            const pts = el.getAttribute("points") ?? "";
+            expect(pts).not.toMatch(/NaN|Infinity/);
+          });
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
+    }
   });
 });

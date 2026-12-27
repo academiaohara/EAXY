@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,8 @@ import { Feedback } from "../derivadas-1bach/shared";
 import { Scale } from "../fq2/movimiento";
 import { Arrow } from "../fq2/fuerzas";
 import { plainRelation } from "../format";
+import { hsub } from "../svg-sub";
+import { CamionMomentoSketch, CocheImpulsoSketch } from "./tema10-sketches";
 
 /** Física y Química 1.º Bachillerato · 10 Estática y dinámica · 5. Momento lineal e impulso. */
 
@@ -41,10 +43,10 @@ export function checkCoupling(m: number) {
 function Wagon({ x, y, w, label, color }: { x: number; y: number; w: number; label: string; color: string }) {
   return (
     <g>
-      <rect x={x} y={y - 40} width={w} height={34} rx={4} fill={`${color}33`} stroke={color} strokeWidth={1.6} />
-      <circle cx={x + 12} cy={y - 4} r={5} fill="#fffef7" stroke={C.ink} />
-      <circle cx={x + w - 12} cy={y - 4} r={5} fill="#fffef7" stroke={C.ink} />
-      <text x={x + w / 2} y={y - 18} textAnchor="middle" fontSize={11} fill={C.ink}>
+      <rect x={x} y={y - 38} width={w} height={32} rx={5} fill={`${color}33`} stroke={color} strokeWidth={1.8} />
+      <circle cx={x + 12} cy={y - 4} r={5} fill="#fffef7" stroke={C.ink} strokeWidth={1.5} />
+      <circle cx={x + w - 12} cy={y - 4} r={5} fill="#fffef7" stroke={C.ink} strokeWidth={1.5} />
+      <text x={x + w / 2} y={y - 17} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.ink}>
         {label}
       </text>
     </g>
@@ -56,7 +58,7 @@ export default function L45Momento() {
   const result = state.checked ? checkCoupling(state.m) : null;
   const solved = result?.ok === true;
   const v = finalSpeed(state.m);
-  const w2 = 30 + state.m / 100;
+  const w2 = 44 + state.m / 90;
 
   const pages: NotebookPage[] = [
     {
@@ -86,12 +88,12 @@ export default function L45Momento() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-45" title="Momento lineal e impulso" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-45" title="Momento lineal e impulso" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · p = m·v e I = F·Δt">Momento lineal e impulso</PageHeading>
+              <PageHeading eyebrow="Explicar; p = m·v e I = F·Δt">Momento lineal e impulso</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -107,30 +109,55 @@ export default function L45Momento() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Gráfica fuerza-tiempo de un golpe corto y uno largo con la misma área">
-                    <line x1={60} x2={440} y1={260} y2={260} stroke={C.muted} />
-                    <line x1={60} x2={60} y1={260} y2={40} stroke={C.muted} />
-                    <text x={440} y={280} textAnchor="end" fontSize={12} fill={C.muted}>
-                      t
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={224} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={140} y={40} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      Impulso mecánico: I = F·Δt = Δp
                     </text>
-                    <text x={44} y={50} fontSize={12} fill={C.muted}>
-                      F
-                    </text>
-                    {beat >= 1 && <rect x={100} y={60} width={40} height={200} fill={`${C.curve}44`} stroke={C.curve} strokeWidth={2} />}
-                    {beat >= 1 && (
-                      <text x={120} y={52} textAnchor="middle" fontSize={12} fill={C.curve}>
-                        sin airbag
-                      </text>
-                    )}
-                    {beat >= 2 && <rect x={200} y={210} width={160} height={50} fill={`${C.tangent}44`} stroke={C.tangent} strokeWidth={2} />}
-                    {beat >= 2 && (
-                      <text x={280} y={202} textAnchor="middle" fontSize={12} fill={C.tangent}>
-                        con airbag · misma área
-                      </text>
-                    )}
+                    <rect x={28} y={56} width={424} height={236} rx={12} fill="#fffef7" stroke="#ddd0b8" />
                     {beat === 0 && (
-                      <text x={250} y={160} textAnchor="middle" fontSize={16} fill={C.derivative}>
-                        p = m · v
-                      </text>
+                      <g>
+                        <CamionMomentoSketch x={154} y={150} w={74} />
+                        <CocheImpulsoSketch x={326} y={152} w={68} />
+                        <text x={154} y={208} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
+                          m grande · v baja
+                        </text>
+                        <text x={326} y={208} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.curve}>
+                          m menor · v alta
+                        </text>
+                        <rect x={128} y={236} width={224} height={32} rx={9} fill={`${C.derivative}1a`} stroke={`${C.derivative}66`} />
+                        <text x={240} y={257} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.derivative}>
+                          p = m · v (kg·m/s)
+                        </text>
+                      </g>
+                    )}
+                    {beat >= 1 && (
+                      <g>
+                        <line x1={74} x2={420} y1={248} y2={248} stroke={C.ink} strokeWidth={1.6} />
+                        <line x1={74} x2={74} y1={248} y2={76} stroke={C.ink} strokeWidth={1.6} />
+                        <text x={420} y={268} textAnchor="end" fontSize={11.5} fill={C.muted}>
+                          t
+                        </text>
+                        <text x={60} y={84} fontSize={11.5} fill={C.muted}>
+                          F
+                        </text>
+                        <rect x={110} y={88} width={40} height={160} rx={4} fill={`${C.curve}44`} stroke={C.curve} strokeWidth={2} />
+                        <text x={130} y={80} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.curve}>
+                          sin airbag
+                        </text>
+                      </g>
+                    )}
+                    {beat >= 2 && (
+                      <g>
+                        <rect x={208} y={208} width={160} height={40} rx={4} fill={`${C.tangent}44`} stroke={C.tangent} strokeWidth={2} />
+                        <text x={288} y={198} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.tangent}>
+                          con airbag; misma área
+                        </text>
+                        <rect x={144} y={260} width={192} height={22} rx={7} fill={`${C.tangent}1c`} stroke={`${C.tangent}66`} />
+                        <text x={240} y={275} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.tangent}>
+                          Área = Δp → más Δt, menos F
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -140,7 +167,7 @@ export default function L45Momento() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · Σp antes = Σp después">Conservación del momento</PageHeading>
+              <PageHeading eyebrow="Explicar; Σp antes = Σp después">Conservación del momento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -157,22 +184,32 @@ export default function L45Momento() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Dos carros antes y después de quedar unidos">
-                    <line x1={20} x2={460} y1={120} y2={120} stroke={C.ink} />
-                    <Wagon x={60} y={120} w={70} label="2 kg" color={C.curve} />
-                    <Wagon x={260} y={120} w={70} label="2 kg" color={C.derivative} />
-                    <Arrow x1={135} y1={60} x2={195} y2={60} color={C.curve} label="4 m/s" width={2} />
+                    <rect x={14} y={14} width={452} height={292} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                    <rect x={28} y={24} width={228} height={24} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                    <text x={142} y={40} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                      Choque inelástico (quedan unidos)
+                    </text>
+                    <rect x={28} y={56} width={424} height={236} rx={12} fill="#fffef7" stroke="#ddd0b8" />
+                    <line x1={44} x2={436} y1={132} y2={132} stroke={C.ink} strokeWidth={1.8} />
+                    <Wagon x={68} y={132} w={74} label="2 kg" color={C.curve} />
+                    <Wagon x={262} y={132} w={74} label="2 kg" color={C.derivative} />
+                    <Arrow x1={148} y1={84} x2={208} y2={84} color={C.curve} label="4 m/s" width={2.2} />
                     {beat >= 1 && (
                       <g>
-                        <Arrow x1={130} y1={150} x2={86} y2={150} color={C.derivative} label="−F" width={2} />
-                        <Arrow x1={260} y1={150} x2={304} y2={150} color={C.curve} label="F" width={2} />
+                        <Arrow x1={144} y1={154} x2={100} y2={154} color={C.derivative} label="−F" width={2.2} />
+                        <Arrow x1={262} y1={154} x2={306} y2={154} color={C.curve} label="F" width={2.2} />
                       </g>
                     )}
                     {beat >= 2 && (
                       <g>
-                        <line x1={20} x2={460} y1={260} y2={260} stroke={C.ink} />
-                        <Wagon x={160} y={260} w={70} label="2 kg" color={C.curve} />
-                        <Wagon x={232} y={260} w={70} label="2 kg" color={C.derivative} />
-                        <Arrow x1={310} y1={200} x2={340} y2={200} color={C.tangent} label="2 m/s" width={2} />
+                        <line x1={44} x2={436} y1={246} y2={246} stroke={C.ink} strokeWidth={1.8} />
+                        <Wagon x={156} y={246} w={74} label="2 kg" color={C.curve} />
+                        <Wagon x={232} y={246} w={74} label="2 kg" color={C.derivative} />
+                        <Arrow x1={314} y1={200} x2={346} y2={200} color={C.tangent} label="2 m/s" width={2.2} />
+                        <rect x={106} y={258} width={268} height={24} rx={7} fill={`${C.tangent}1e`} stroke={`${C.tangent}66`} />
+                        <text x={240} y={274} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.tangent}>
+                          p = 2·4 = 4·2 = 8 kg·m/s (se conserva)
+                        </text>
                       </g>
                     )}
                   </svg>
@@ -182,34 +219,46 @@ export default function L45Momento() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Engancha los vagones</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Engancha los vagones</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Un vagón de 2000 kg a 3 m/s choca con otro parado y quedan enganchados. Elige la masa del vagón parado para que los dos sigan juntos a 1 m/s.</p>
                 <p className="nb-caption">Arrastra el punto de la escala de masa. Arriba, antes del choque; abajo, después.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: masa del vagón parado para que sigan juntos a 1 metro por segundo">
-                  <text x={20} y={40} fontSize={12} fill={C.muted}>
-                    antes
+                  <rect x={14} y={6} width={452} height={252} rx={14} fill="#faf6ec" stroke="#d8ccb4" strokeWidth={1.4} />
+                  <rect x={24} y={13} width={174} height={22} rx={8} fill="#efe6d2" stroke="#c8b896" />
+                  <text x={111} y={28} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.ink}>
+                    p total = 6000 kg·m/s
                   </text>
-                  <line x1={20} x2={460} y1={120} y2={120} stroke={C.ink} />
-                  <Wagon x={40} y={120} w={50} label="2000 kg" color={C.curve} />
-                  <Arrow x1={40} y1={66} x2={130} y2={66} color={C.curve} label="3 m/s" width={2} />
-                  {state.m > 0 && <Wagon x={250} y={120} w={w2} label={`${state.m} kg`} color={C.derivative} />}
-                  <text x={20} y={160} fontSize={12} fill={C.muted}>
-                    después
+                  <rect x={208} y={13} width={248} height={22} rx={8} fill={solved ? `${C.tangent}22` : "#fffef7"} stroke={solved ? C.tangent : "#d8ccb4"} />
+                  <text x={332} y={28} textAnchor="middle" fontSize={11} fontWeight={700} fill={solved ? C.tangent : C.ink}>
+                    {hsub(`v ${plainRelation(v)} m/s · pérdida ${Math.round(lostEnergy(state.m))} J`)}
                   </text>
-                  <line x1={20} x2={460} y1={240} y2={240} stroke={C.ink} />
-                  <Wagon x={150} y={240} w={50} label="2000 kg" color={solved ? C.tangent : C.curve} />
-                  {state.m > 0 && <Wagon x={202} y={240} w={w2} label={`${state.m} kg`} color={solved ? C.tangent : C.derivative} />}
-                  <Arrow x1={150} y1={186} x2={150 + v * 30} y2={186} color={solved ? C.tangent : C.point} label={`v ${plainRelation(v)} m/s`} width={2} />
+
+                  <rect x={24} y={42} width={432} height={96} rx={10} fill="#fffef7" stroke="#ddd0b8" />
+                  <text x={36} y={60} fontSize={11} fontWeight={700} fill={C.muted}>
+                    ANTES
+                  </text>
+                  <line x1={38} x2={442} y1={122} y2={122} stroke={C.ink} strokeWidth={1.6} />
+                  <Wagon x={52} y={122} w={62} label="2000 kg" color={C.curve} />
+                  <Arrow x1={52} y1={72} x2={136} y2={72} color={C.curve} label="3 m/s" width={2.2} />
+                  {state.m > 0 && <Wagon x={260} y={122} w={w2} label={`${state.m} kg`} color={C.derivative} />}
+
+                  <rect x={24} y={146} width={432} height={102} rx={10} fill="#fffef7" stroke={solved ? C.tangent : "#ddd0b8"} />
+                  <text x={36} y={164} fontSize={11} fontWeight={700} fill={C.muted}>
+                    DESPUÉS
+                  </text>
+                  <line x1={38} x2={442} y1={232} y2={232} stroke={C.ink} strokeWidth={1.6} />
+                  <Wagon x={144} y={232} w={62} label="2000 kg" color={solved ? C.tangent : C.curve} />
+                  {state.m > 0 && <Wagon x={208} y={232} w={w2} label={`${state.m} kg`} color={solved ? C.tangent : C.derivative} />}
+                  <Arrow x1={144} y1={182} x2={144 + v * 28} y2={182} color={solved ? C.tangent : C.point} label={`v ${plainRelation(v)} m/s`} width={2.2} />
+
                   <Scale x0={180} y={290} width={180} min={0} max={M_MAX} step={500} value={state.m} label="vagón parado" unit="kg" color={C.point} onChange={(val) => setState((s) => (s.m === val ? s : { m: val, checked: false }))} />
                 </svg>
               </div>

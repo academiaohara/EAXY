@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -95,7 +95,7 @@ export default function S39NumeroE() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · capitalizar más veces">Repartir el crecimiento en más ciclos</PageHeading>
+              <PageHeading eyebrow="Explicar; capitalizar más veces">Repartir el crecimiento en más ciclos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">1 € al 100 % durante un año:</p>
@@ -121,7 +121,7 @@ export default function S39NumeroE() {
         if (page === 1 || page === 2)
           return (
             <>
-              <PageHeading eyebrow={page === 1 ? "Explicar · definición" : "Explicar · más general"}>{page === 1 ? "Definición del número e" : "Generalización"}</PageHeading>
+              <PageHeading eyebrow={page === 1 ? "Explicar; definición" : "Explicar; más general"}>{page === 1 ? "Definición del número e" : "Generalización"}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 1 ? (
@@ -163,7 +163,7 @@ export default function S39NumeroE() {
         const v = eSeq(n);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">e con dos decimales</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">e con dos decimales</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -173,9 +173,7 @@ export default function S39NumeroE() {
                   (1 + 1/{n})<sup>{n}</sup> ≈ {es(v, 4)}
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

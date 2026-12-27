@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { texRelation as rel } from "../format";
@@ -128,7 +128,7 @@ export default function L05FuncionDerivada() {
           const p = state.p;
           return (
             <>
-              <PageHeading eyebrow="Explorar · de puntos a una función">
+              <PageHeading eyebrow="Explorar; de puntos a una función">
                 La pendiente también es una función
               </PageHeading>
               <div className="nb-columns">
@@ -168,7 +168,7 @@ export default function L05FuncionDerivada() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Reglas · derivar es lineal">
+              <PageHeading eyebrow="Reglas; derivar es lineal">
                 Sumas y constantes
               </PageHeading>
               <div className="nb-columns">
@@ -220,7 +220,7 @@ export default function L05FuncionDerivada() {
           );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               Dibuja la derivada de x³ − 3x
             </PageHeading>
             <div className="nb-columns">
@@ -234,9 +234,7 @@ export default function L05FuncionDerivada() {
                   tangente a la curva azul en esa x. Se mueven de 0,5 en 0,5.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -288,7 +286,7 @@ function PowersSheet({ beat }: { beat: number }) {
   const curve = curves[beat]!;
   return (
     <>
-      <PageHeading eyebrow="Reglas · potencias">
+      <PageHeading eyebrow="Reglas; potencias">
         La derivada de una potencia
       </PageHeading>
       <div className="nb-columns">

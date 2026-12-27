@@ -5,7 +5,7 @@ import L32, { checkLever, torqueGap } from "@/components/lesson/notebook/tec1/L3
 import L33, { checkHoist, pull, rope } from "@/components/lesson/notebook/tec1/L33Poleas";
 import L34, { checkWinch, crankForce } from "@/components/lesson/notebook/tec1/L34Ruedas";
 import L35, { checkGear, drivenSpeed } from "@/components/lesson/notebook/tec1/L35Engranajes";
-import L36, { checkTrain, middle, output } from "@/components/lesson/notebook/tec1/L36Transmision";
+import L36, { checkReductor, checkTrain, middle, output } from "@/components/lesson/notebook/tec1/L36Transmision";
 import L37, { BEST, checkGearing, turns } from "@/components/lesson/notebook/tec1/L37Bicicleta";
 import { notebookTopicForLesson } from "@/components/lesson/notebook/registry";
 import { notebookKey } from "@/components/lesson/notebook/state";
@@ -44,7 +44,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Tecnología 1.º ESO · 05 Mecanismos básicos", () => {
+describe("Tecnología 1.º ESO; 05 Mecanismos básicos", () => {
   it("las siete lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("maquinas-mecanismos-movimientos")).toBe("tec1-31");
     expect(notebookTopicForLesson("palancas-ley-generos")).toBe("tec1-32");
@@ -72,17 +72,21 @@ describe("Tecnología 1.º ESO · 05 Mecanismos básicos", () => {
     expect(checkLever(1).message).toMatch(/Acerca el apoyo/);
     expect(checkLever(0.25).message).toMatch(/de sobra/);
     expect(checkHoist(4).ok).toBe(true);
-    expect(checkHoist(3).message).toMatch(/≈ 66,7 kg/);
+    expect(checkHoist(3).message).toMatch(/≈\s66,7\skg/);
     expect(checkHoist(5).message).toMatch(/10 m de cuerda/);
     expect(checkWinch(40).ok).toBe(true);
-    expect(checkWinch(30).message).toMatch(/≈ 13,3 kg/);
+    expect(checkWinch(30).message).toMatch(/≈\s13,3\skg/);
     expect(checkWinch(50).message).toMatch(/más larga/);
     expect(checkGear(36).ok).toBe(true);
-    expect(checkGear(24).message).toMatch(/= 60 rpm: demasiado rápido/);
+    expect(checkGear(24).message).toMatch(/=\s60\srpm:\sdemasiado\srápido/);
     expect(checkGear(48).message).toMatch(/demasiado despacio/);
     expect(checkTrain(40, 40).ok).toBe(true);
-    expect(checkTrain(20, 40).message).toMatch(/= 200 rpm: la salida va demasiado rápida/);
+    expect(checkTrain(20, 40).message).toMatch(/=\s200\srpm:\sla\ssalida\sva\sdemasiado\srápida/);
     expect(checkTrain(50, 40).message).toMatch(/despacio/);
+    expect(checkReductor([6, 48, 18, 36]).ok).toBe(true);
+    expect(checkReductor([18, 36, 6, 48]).ok).toBe(true);
+    expect(checkReductor([18, 36, 18, 36]).message).toMatch(/400 rpm/);
+    expect(checkReductor([12, 36, 18, 36]).message).toMatch(/separadas/);
     expect(checkGearing(48, 32).ok).toBe(true);
     expect(checkGearing(48, 30).message).toMatch(/demasiado dura/);
     expect(checkGearing(38, 26).message).toMatch(/otra combinación/);
@@ -145,14 +149,21 @@ describe("Tecnología 1.º ESO · 05 Mecanismos básicos", () => {
 
     openAt("tec1-35", 2);
     render(<L35 />);
-    press(control(/^dientes: /), "ArrowRight", 5);
+    fireEvent.click(control(/^Rueda de 36 dientes$/));
+    fireEvent.click(control(/^Puesto B: vacío$/));
     expect(check()).toBe("true");
     cleanup();
 
     openAt("tec1-36", 2);
     render(<L36 />);
-    press(control(/^z2: /), "ArrowRight", 2);
-    press(control(/^z4: /), "ArrowRight", 2);
+    fireEvent.click(control(/^Rueda de 6 dientes$/));
+    fireEvent.click(control(/^Puesto A: vacío$/));
+    fireEvent.click(control(/^Rueda de 48 dientes$/));
+    fireEvent.click(control(/^Puesto B: vacío$/));
+    fireEvent.click(control(/^Rueda de 18 dientes$/));
+    fireEvent.click(control(/^Puesto C: vacío$/));
+    fireEvent.click(control(/^Rueda de 36 dientes$/));
+    fireEvent.click(control(/^Puesto D: vacío$/));
     expect(check()).toBe("true");
     cleanup();
 
@@ -160,5 +171,60 @@ describe("Tecnología 1.º ESO · 05 Mecanismos básicos", () => {
     render(<L37 />);
     press(control(/^piñón: /), "ArrowRight", 10);
     expect(check()).toBe("true");
+  });
+
+  it("ninguna página de reto contiene campos textbox", () => {
+    for (const [id, Lesson, page] of WITH_RETO) {
+      openAt(id, page);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+    }
+  });
+
+  it("las exploraciones interactivas de L31, L35 y L37 responden y actualizan su estado", () => {
+    openAt("tec1-31", 1);
+    render(<L31 />);
+    const toggleSim = screen.getByRole("button", { name: "Activar o pausar la simulación de movimientos" });
+    expect(toggleSim.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(toggleSim);
+    expect(toggleSim.getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByText("Reanudar")).toBeTruthy();
+    cleanup();
+
+    openAt("tec1-35", 0);
+    render(<L35 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const toggleChain = screen.getByRole("button", { name: "Alternar entre engranaje directo y transmisión por cadena" });
+    expect(toggleChain.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(toggleChain);
+    expect(toggleChain.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText(/con cadena → giran en el mismo sentido/)).toBeTruthy();
+    cleanup();
+
+    openAt("tec1-37", 1);
+    render(<L37 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const toggleGear = screen.getByRole("button", { name: "Alternar entre desarrollo de llano y desarrollo de cuesta" });
+    expect(toggleGear.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(toggleGear);
+    expect(toggleGear.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("plato · 22")).toBeTruthy();
+    expect(screen.getByText("piñón · 22")).toBeTruthy();
+  });
+
+  it("ningún path ni polygon del Tema 05 contiene NaN ni Infinity", () => {
+    for (const [id, Lesson, pages] of LESSONS) {
+      for (let page = 0; page < pages; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of container.querySelectorAll("path, polygon")) {
+          const d = el.getAttribute("d") ?? "";
+          const points = el.getAttribute("points") ?? "";
+          expect(`${d} ${points}`).not.toMatch(/NaN|Infinity/);
+        }
+        cleanup();
+      }
+    }
   });
 });

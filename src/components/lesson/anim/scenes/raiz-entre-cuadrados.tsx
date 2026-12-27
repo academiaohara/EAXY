@@ -42,7 +42,7 @@ export function buildRaizEntreCuadrados(params: { a?: number }): AnimBuild {
           <Txt x={pos(n)} y={340} size={28} color={MANIM.green}>{`√${n} está entre ${k} y ${k + 1}`}</Txt>
         </Fade>
         <Fade show={beat >= 3} dy={10}>
-          <Txt x={400} y={392} size={30} color={MANIM.orange}>{`raíz entera = ${k} · resto = ${n - lo}`}</Txt>
+          <Txt x={400} y={392} size={30} color={MANIM.orange}>{`raíz entera = ${k}; resto = ${n - lo}`}</Txt>
         </Fade>
       </Canvas>
     ),

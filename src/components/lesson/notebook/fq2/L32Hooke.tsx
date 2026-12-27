@@ -1,17 +1,19 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { Formula, Note, PageHeading } from "../primitives";
+import { Agarre } from "../interactivos/Agarre";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "./movimiento";
+import { hsub } from "../svg-sub";
 
 /** Física y Química 2.º ESO · 07 Las fuerzas · 3. La fuerza elástica y la ley de Hooke. */
 
-/** Regla vertical: 0 cm arriba (y = 40), 12 px por cm. */
-const TOP = 40;
-const PX = 12;
+/** Regla vertical: 0 cm arriba (y = 36), 11,5 px por cm. */
+const TOP = 36;
+const PX = 11.5;
 const Y = (cm: number) => TOP + cm * PX;
 export const NATURAL = 10;
 export const K = 2;
@@ -36,34 +38,52 @@ export function checkSpring(length: number) {
   return { ok: false, message: `Has estirado el muelle hasta ${num(length)} cm: se alarga ${num(length - NATURAL)} cm, y eso supone una fuerza de ${num((length - NATURAL) * K)} N, no de 6 N.` };
 }
 
-function Spring({ x, length, load }: { x: number; length: number; load?: string }) {
+/** Muelle helicoidal suave con pesa colgada opcional. */
+function Spring({ x, length, load, color = C.ink }: { x: number; length: number; load?: string; color?: string }) {
   const end = Y(length);
-  const pts = Array.from({ length: 13 }, (_, i) => `${i === 0 || i === 12 ? x : i % 2 ? x + 12 : x - 12},${Y(0) + 10 + ((end - Y(0) - 20) * i) / 12}`).join(" L");
+  const top = Y(0) + 8;
+  const span = Math.max(24, end - top - 8);
+  const turns = 7;
+  let d = `M${x},${Y(0)} V${top}`;
+  for (let i = 0; i < turns; i++) {
+    const pitch = span / turns;
+    const y = top + i * pitch;
+    d += ` C${x - 18} ${y + pitch * 0.3},${x - 18} ${y + pitch * 0.55},${x} ${y + pitch * 0.6}`;
+    d += ` C${x + 18} ${y + pitch * 0.65},${x + 18} ${y + pitch * 0.8},${x} ${y + pitch}`;
+  }
+  d += ` V${end}`;
+
   return (
     <g>
-      <line x1={x - 40} x2={x + 40} y1={Y(0)} y2={Y(0)} stroke={C.ink} strokeWidth={3} />
-      <path d={`M${x},${Y(0)} L${pts} L${x},${end}`} stroke={C.ink} strokeWidth={1.6} fill="none" />
+      <line x1={x - 26} x2={x + 26} y1={Y(0)} y2={Y(0)} stroke={C.ink} strokeWidth={2.8} strokeLinecap="round" />
+      {[-18, -6, 6, 18].map((dx) => (
+        <line key={dx} x1={x + dx} x2={x + dx + 5} y1={Y(0) - 6} y2={Y(0)} stroke={C.muted} strokeWidth={1.1} />
+      ))}
+      <path d={d} stroke={color} strokeWidth={1.9} fill="none" strokeLinecap="round" />
       {load && (
-        <>
-          <rect x={x - 20} y={end} width={40} height={30} rx={4} fill={`${C.secant}33`} stroke={C.secant} />
-          <text x={x} y={end + 20} textAnchor="middle" fontSize={12} fill={C.ink}>
+        <g>
+          <path d={`M${x},${end} v5 a3,3 0 1,1 -4,2`} stroke={C.ink} strokeWidth={1.4} fill="none" />
+          <rect x={x - 20} y={end + 8} width={40} height={27} rx={5} fill="#f7dfbd" stroke={C.secant} strokeWidth={1.5} />
+          <text x={x} y={end + 25} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
             {load}
           </text>
-        </>
+        </g>
       )}
     </g>
   );
 }
 
+/** Regla vertical limpia con marcas a la derecha y números a la izquierda. */
 function Ruler({ x }: { x: number }) {
   return (
     <g>
-      <line x1={x} x2={x} y1={Y(0)} y2={Y(20)} stroke={C.ink} />
+      <rect x={x - 6} y={Y(0) - 6} width={14} height={Y(20) - Y(0) + 12} rx={3} fill="#fffef7" stroke={`${C.ink}44`} />
+      <line x1={x + 8} x2={x + 8} y1={Y(0)} y2={Y(20)} stroke={C.ink} strokeWidth={1.4} />
       {Array.from({ length: 21 }, (_, cm) => (
         <g key={cm}>
-          <line x1={x} x2={x + (cm % 5 === 0 ? 12 : 6)} y1={Y(cm)} y2={Y(cm)} stroke={C.ink} />
+          <line x1={x + 8} x2={x + (cm % 5 === 0 ? -1 : 3)} y1={Y(cm)} y2={Y(cm)} stroke={C.ink} strokeWidth={cm % 5 === 0 ? 1.4 : 1} />
           {cm % 5 === 0 && (
-            <text x={x + 16} y={Y(cm) + 4} fontSize={11} fill={C.muted}>
+            <text x={x - 10} y={Y(cm) + 4} textAnchor="end" fontSize={11} fontWeight={600} fill={C.muted}>
               {`${cm} cm`}
             </text>
           )}
@@ -105,12 +125,12 @@ export default function L32Hooke() {
   ];
 
   return (
-    <Notebook lessonId="fq2-32" title="La fuerza elástica y la ley de Hooke" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-32" title="La fuerza elástica y la ley de Hooke" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fuerza y alargamiento">Muelles que se alargan</PageHeading>
+              <PageHeading eyebrow="Explicar; fuerza y alargamiento">Muelles que se alargan</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -122,12 +142,46 @@ export default function L32Hooke() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Muelles con distintas pesas colgadas">
-                    <Spring x={100} length={10} />
-                    <Spring x={200} length={11} load="2 N" />
-                    <g opacity={beat >= 1 ? 1 : 0.15}>
+                    {/* Línea de referencia sin carga */}
+                    <line x1={82} x2={446} y1={Y(10)} y2={Y(10)} stroke={C.muted} strokeDasharray="5 4" strokeWidth={1.4} />
+                    <rect x={8} y={Y(10) - 11} width={74} height={22} rx={6} fill="#fffef7" stroke={`${C.muted}88`} />
+                    <text x={45} y={Y(10) + 4} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.muted}>
+                      {hsub("L_0 = 10 cm")}
+                    </text>
+
+                    <Spring x={124} length={10} />
+                    <text x={124} y={258} textAnchor="middle" fontSize={12} fill={C.muted}>
+                      sin carga
+                    </text>
+
+                    <Spring x={212} length={11} load="2 N" />
+                    <path d={`M238,${Y(10)} V${Y(11)}`} stroke={C.tangent} strokeWidth={2.5} />
+                    <text x={212} y={258} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.tangent}>
+                      +1 cm
+                    </text>
+
+                    <g opacity={beat >= 1 ? 1 : 0.2}>
                       <Spring x={300} length={12} load="4 N" />
-                      <Spring x={400} length={14} load="8 N" />
+                      <path d={`M326,${Y(10)} V${Y(12)}`} stroke={C.tangent} strokeWidth={2.5} />
+                      <text x={300} y={258} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.tangent}>
+                        +2 cm
+                      </text>
+
+                      <Spring x={388} length={14} load="8 N" />
+                      <path d={`M414,${Y(10)} V${Y(14)}`} stroke={C.tangent} strokeWidth={2.5} />
+                      <text x={388} y={258} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.tangent}>
+                        +4 cm
+                      </text>
                     </g>
+
+                    {beat >= 1 && (
+                      <g>
+                        <rect x={92} y={278} width={296} height={28} rx={14} fill="#e7f5ec" stroke={`${C.tangent}66`} />
+                        <text x={240} y={297} textAnchor="middle" fontSize={13} fill={C.ink}>
+                          Doble fuerza → doble alargamiento (Δx)
+                        </text>
+                      </g>
+                    )}
                   </svg>
                 </div>
               </div>
@@ -136,7 +190,7 @@ export default function L32Hooke() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · una fórmula">La ley de Hooke</PageHeading>
+              <PageHeading eyebrow="Explicar; una fórmula">La ley de Hooke</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -151,14 +205,39 @@ export default function L32Hooke() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Alargamiento de un muelle">
-                    <Ruler x={330} />
-                    <Spring x={200} length={beat >= 1 ? 16 : 10} load={beat >= 1 ? "F" : undefined} />
-                    <path d={`M250,${Y(10)} h60`} stroke={C.muted} strokeDasharray="5 4" />
+                    <Ruler x={62} />
+                    <path d={`M72,${Y(10)} h182`} stroke={C.muted} strokeDasharray="5 4" />
+                    <Spring x={196} length={beat >= 1 ? 16 : 10} load={beat >= 1 ? "F" : undefined} />
+
+                    {/* Rótulo L_0 a la izquierda del muelle, sin tocar espiras */}
+                    <rect x={80} y={Y(10) - 24} width={72} height={20} rx={5} fill="#fffef7" stroke={`${C.muted}66`} />
+                    <text x={116} y={Y(10) - 10} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.muted}>
+                      {hsub("L_0 = 10 cm")}
+                    </text>
+
                     {beat >= 1 && (
                       <>
-                        <path d={`M270,${Y(10)} V${Y(16)}`} stroke={C.tangent} strokeWidth={2.4} />
-                        <text x={264} y={Y(13) + 4} textAnchor="end" fontSize={14} fill={C.tangent}>
+                        <path d={`M196,${Y(16)} h58`} stroke={C.tangent} strokeDasharray="5 4" />
+                        <path d={`M246,${Y(10)} V${Y(16)}`} stroke={C.tangent} strokeWidth={2.5} />
+                        <path d={`M242,${Y(10) + 5} L246,${Y(10)} L250,${Y(10) + 5}`} fill="none" stroke={C.tangent} strokeWidth={2} />
+                        <path d={`M242,${Y(16) - 5} L246,${Y(16)} L250,${Y(16) - 5}`} fill="none" stroke={C.tangent} strokeWidth={2} />
+                        <rect x={256} y={Y(13) - 12} width={38} height={24} rx={6} fill="#e7f5ec" stroke={`${C.tangent}88`} />
+                        <text x={275} y={Y(13) + 4} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.tangent}>
                           Δx
+                        </text>
+
+                        <rect x={306} y={56} width={160} height={134} rx={10} fill="#fffef7" stroke={`${C.curve}55`} />
+                        <text x={386} y={82} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={C.curve}>
+                          Alargamiento
+                        </text>
+                        <text x={386} y={108} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.ink}>
+                          {hsub("Δx = L − L_0")}
+                        </text>
+                        <text x={386} y={136} textAnchor="middle" fontSize={12} fill={C.muted}>
+                          Solo lo que crece
+                        </text>
+                        <text x={386} y={154} textAnchor="middle" fontSize={12} fill={C.muted}>
+                          al colgar la carga
                         </text>
                       </>
                     )}
@@ -168,42 +247,67 @@ export default function L32Hooke() {
             </>
           );
         const solved = result?.ok === true;
+        const delta = state.length - NATURAL;
+        const stretch = (value: number) => {
+          const length = Math.max(5, Math.min(20, Math.round(value * 2) / 2));
+          setState((s) => s.length === length ? s : { length, checked: false });
+        };
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Estira el muelle</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Estira el muelle</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Un muelle mide 10 cm sin carga y su constante es k = 2 N/cm. Le colgamos una pesa de 6 N. ¿Cuánto medirá?</p>
-                <p className="nb-caption">Arrastra el extremo del muelle junto a la regla.</p>
+                <p className="nb-caption">Agarra la pesa de 6 N y muévela hasta la posición de equilibrio. La línea discontinua señala la longitud sin carga.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: longitud del muelle con una pesa de 6 newtons">
-                  <Ruler x={300} />
-                  <path d={`M180,${Y(NATURAL)} h110`} stroke={C.muted} strokeDasharray="5 4" />
-                  <text x={176} y={Y(NATURAL) + 4} textAnchor="end" fontSize={11} fill={C.muted}>
-                    sin carga
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: longitud del muelle con una pesa de 6 newtons">
+                  <Ruler x={62} />
+                  <path d={`M72,${Y(NATURAL)} h182`} stroke={C.muted} strokeDasharray="5 4" />
+                  <Spring x={196} length={state.length} load="6 N" color={solved ? C.tangent : C.ink} />
+
+                  {/* Etiqueta L_0 completamente a la izquierda del muelle */}
+                  <rect x={78} y={Y(NATURAL) - 24} width={76} height={20} rx={5} fill="#fffef7" stroke={`${C.muted}66`} />
+                  <text x={116} y={Y(NATURAL) - 10} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.muted}>
+                    {hsub("sin carga: L_0")}
                   </text>
-                  <Spring x={240} length={state.length} load="6 N" />
-                  <text x={360} y={Y(20) + 22} fontSize={14} fill={solved ? C.tangent : C.ink}>
-                    {`${num(state.length)} cm`}
+
+                  {/* Cota verde limpia sin invadir la tarjeta */}
+                  {delta !== 0 && (
+                    <g>
+                      <path d={`M242,${Y(NATURAL)} V${Y(state.length)}`} stroke={delta > 0 ? C.tangent : C.derivative} strokeWidth={2.4} />
+                      <rect x={250} y={(Y(NATURAL) + Y(state.length)) / 2 - 11} width={44} height={22} rx={6} fill={delta > 0 ? "#e7f5ec" : "#fdf2f0"} stroke={`${delta > 0 ? C.tangent : C.derivative}88`} />
+                      <text x={272} y={(Y(NATURAL) + Y(state.length)) / 2 + 4} textAnchor="middle" fontSize={12} fontWeight={700} fill={delta > 0 ? C.tangent : C.derivative}>
+                        Δx
+                      </text>
+                    </g>
+                  )}
+
+                  {/* Tarjeta de lectura derecha */}
+                  <rect x={306} y={58} width={160} height={134} rx={10} fill={solved ? "#e7f5ec" : "#fffef7"} stroke={solved ? C.tangent : C.curve} strokeWidth={1.6} />
+                  <text x={386} y={84} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={C.ink}>
+                    Tu muelle
                   </text>
-                  <DraggablePoint
-                    x={262}
-                    y={Y(state.length)}
-                    label={`Extremo del muelle: ${num(state.length)} cm`}
-                    color={solved ? C.tangent : C.point}
-                    step={PX / 2}
-                    onMove={(_, my) => {
-                      const cm = Math.max(5, Math.min(20, Math.round(((my - TOP) / PX) * 2) / 2));
-                      setState((s) => (s.length === cm ? s : { length: cm, checked: false }));
-                    }}
-                  />
+                  <text x={386} y={114} textAnchor="middle" fontSize={16} fontWeight={700} fill={solved ? C.tangent : C.curve}>
+                    {`L = ${num(state.length)} cm`}
+                  </text>
+                  <text x={386} y={142} textAnchor="middle" fontSize={13} fontWeight={600} fill={delta > 0 ? C.tangent : C.muted}>
+                    {`Δx = ${num(delta)} cm`}
+                  </text>
+                  <text x={386} y={170} textAnchor="middle" fontSize={11} fill={C.muted}>
+                    Carga: 6 N · k = 2 N/cm
+                  </text>
+
+                  <Agarre x={196} y={Y(state.length) + 21} label={`Pesa de 6 N, longitud ${num(state.length)} cm`}
+                    onMove={(_, y) => stretch((y - 21 - TOP) / PX)}
+                    onStep={(d) => stretch(state.length - d / 2)}>
+                    <rect x={-23} y={-15} width={46} height={31} rx={6} fill="transparent" stroke={solved ? C.tangent : C.secant} />
+                    <path d="M-17 -5 v10 M17 -5 v10" stroke={C.secant} strokeWidth={2} strokeLinecap="round" />
+                  </Agarre>
                 </svg>
               </div>
             </div>

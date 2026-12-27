@@ -144,7 +144,7 @@ const FIGURES: (ExerciseFigure | null)[] = [null, Concentracion, null, Dilucion,
 
 export default function MezclasEjercicios() {
   return (
-    <ExerciseNotebook id="f2e-mezclas" title="Sustancias puras y mezclas" level="Física y Química · 2.º ESO" exercises={EXERCISES} figures={FIGURES} />
+    <ExerciseNotebook id="f2e-mezclas" title="Sustancias puras y mezclas" level="Física y Química; 2.º ESO" exercises={EXERCISES} figures={FIGURES} />
   );
 }
 

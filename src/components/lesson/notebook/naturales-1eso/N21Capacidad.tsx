@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { dec, readTable, UnitTable } from "./shared";
 
+import { hsub } from "../svg-sub";
 export const CAPACITY = ["kl", "hl", "dal", "l", "dl", "cl", "ml"];
 
 type State = { cl: number; checked: boolean };
@@ -105,7 +106,7 @@ export default function N21Capacidad() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la unidad de capacidad">El litro</PageHeading>
+              <PageHeading eyebrow="Explicar; la unidad de capacidad">El litro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -122,7 +123,7 @@ export default function N21Capacidad() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cubo de un litro vertiendo agua en una botella y tabla de capacidad">
                     <image href="/lesson/notebook/cubo-litro.png" x={115} y={4} width={250} height={184} preserveAspectRatio="xMidYMid meet" />
                     <text x={112} y={96} textAnchor="end" fontSize={14} fontWeight={600} fill={C.curve}>
-                      1 dm³
+                      {hsub("1 dm³")}
                     </text>
                     <text x={358} y={96} fontSize={16} fontWeight={600} fill={C.curve}>
                       = 1 l
@@ -138,7 +139,7 @@ export default function N21Capacidad() {
           const b: (string | null)[] = [null, null, null, null, "7", "5", "0"];
           return (
             <>
-              <PageHeading eyebrow="Explicar · mover la coma">Cambios de unidad</PageHeading>
+              <PageHeading eyebrow="Explicar; mover la coma">Cambios de unidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -167,7 +168,7 @@ export default function N21Capacidad() {
           const d: (string | null)[] = [null, "8", "0", "7", "4", null, null];
           return (
             <>
-              <PageHeading eyebrow="Explicar · juntar y separar">Forma compleja e incompleja</PageHeading>
+              <PageHeading eyebrow="Explicar; juntar y separar">Forma compleja e incompleja</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">807,4 l</p>
@@ -197,15 +198,13 @@ export default function N21Capacidad() {
         const yOf = (v: number) => bottom - (v / 200) * (bottom - top);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Llena la probeta</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Llena la probeta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra N para que la probeta tenga 1 l 3 dl 5 cl.</p>
                 <p className="nb-caption">Marcas: grandes cada medio litro, medianas cada decilitro, pequeñas cada 5 cl.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

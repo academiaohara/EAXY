@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -111,7 +111,7 @@ export default function N15MultDivEnteros() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · repetir o anular">De dónde sale el signo</PageHeading>
+              <PageHeading eyebrow="Explicar; repetir o anular">De dónde sale el signo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Llegan 3 facturas de 5 €. Cada factura es −5.</p>
@@ -164,7 +164,7 @@ export default function N15MultDivEnteros() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · iguales o distintos">La regla de los signos</PageHeading>
+              <PageHeading eyebrow="Explicar; iguales o distintos">La regla de los signos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -214,7 +214,7 @@ export default function N15MultDivEnteros() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · deshacer el producto">Dividir: la operación inversa</PageHeading>
+              <PageHeading eyebrow="Explicar; deshacer el producto">Dividir: la operación inversa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -246,7 +246,7 @@ export default function N15MultDivEnteros() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Reparte la deuda</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Reparte la deuda</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -254,9 +254,7 @@ export default function N15MultDivEnteros() {
                   juntos tienen que llegar a −24.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -23,7 +23,7 @@ import {
   PredictStepView,
   RevealStepView,
 } from "@/components/lesson/steps/StageSteps";
-import type { LessonStageTheme, LessonStep } from "@/lib/lesson/types";
+import type { LessonStageTheme, LessonStep, SlideArrange } from "@/lib/lesson/types";
 
 type InteractiveQuestionProps = {
   step: LessonStep;
@@ -34,6 +34,8 @@ type InteractiveQuestionProps = {
   compact?: boolean;
   savedAttempt?: PracticeStepSnapshot | null;
   stageTheme?: LessonStageTheme;
+  /** Colocación por defecto de las diapositivas de la lección (`lesson.stage.slideArrange`). */
+  slideArrange?: SlideArrange;
   /** Paso ya superado en la sesión: no bloquear Continuar por animaciones intro. */
   presentationUnlocked?: boolean;
 };
@@ -86,6 +88,7 @@ export function InteractiveQuestion({
   compact = false,
   savedAttempt = null,
   stageTheme = "paper",
+  slideArrange,
   presentationUnlocked = false,
 }: InteractiveQuestionProps) {
   if (step.type === "narrate") {
@@ -106,6 +109,7 @@ export function InteractiveQuestion({
         step={step}
         theme={stageTheme}
         onContinue={(meta) => onContinue?.(meta)}
+        lessonArrange={slideArrange}
       />
     );
   }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -62,7 +62,7 @@ export default function E20DivFracciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · trozos dentro de una cinta">Cuántas veces cabe</PageHeading>
+              <PageHeading eyebrow="Explicar; trozos dentro de una cinta">Cuántas veces cabe</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -99,7 +99,7 @@ export default function E20DivFracciones() {
             tw = 30;
           return (
             <>
-              <PageHeading eyebrow="Explicar · la regla">Producto en cruz</PageHeading>
+              <PageHeading eyebrow="Explicar; la regla">Producto en cruz</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -150,7 +150,7 @@ export default function E20DivFracciones() {
             L = 84;
           return (
             <>
-              <PageHeading eyebrow="Explicar · un caso real">Un problema</PageHeading>
+              <PageHeading eyebrow="Explicar; un caso real">Un problema</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -198,15 +198,13 @@ export default function E20DivFracciones() {
         const k = Math.floor(WHOLE / q);
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: seis trozos iguales</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: seis trozos iguales</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La cinta mide 3/4 de metro. Arrastra el extremo del trozo hasta que quepa exactamente 6 veces.</p>
                 <p className="nb-caption">La regla está partida en veinticuatroavos de metro.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

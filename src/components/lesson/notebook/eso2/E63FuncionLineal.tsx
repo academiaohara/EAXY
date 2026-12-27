@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -119,7 +119,7 @@ export default function E63FuncionLineal() {
           const hours = [1, 2, 3, 4];
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuota fija + variación">Una cuota fija y un precio por hora</PageHeading>
+              <PageHeading eyebrow="Explicar; cuota fija + variación">Una cuota fija y un precio por hora</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -177,7 +177,7 @@ export default function E63FuncionLineal() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · y = mx + n">Pendiente y ordenada en el origen</PageHeading>
+              <PageHeading eyebrow="Explicar; y = mx + n">Pendiente y ordenada en el origen</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -238,7 +238,7 @@ export default function E63FuncionLineal() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · misma pendiente">Rectas paralelas</PageHeading>
+              <PageHeading eyebrow="Explicar; misma pendiente">Rectas paralelas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -301,7 +301,7 @@ export default function E63FuncionLineal() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye la paralela</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye la paralela</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -315,9 +315,7 @@ export default function E63FuncionLineal() {
                 </Note>
                 <Formula tex={texLine(state.m, state.n)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -159,7 +159,7 @@ export function OndaFq4Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.green} label="Velocidad v = λ·f">{`${fin(o.v, f2)} m/s`}</Stat>
         <Stat color={MANIM.blue} label="Periodo T = 1/f">{`${fin(o.T, f2)} s`}</Stat>
-        <Stat color={MANIM.purple} label="Frecuencia angular ω · nº de onda k">{`${fin(o.omega, f2)} rad/s · ${fin(o.k, f2)} rad/m`}</Stat>
+        <Stat color={MANIM.purple} label="Frecuencia angular ω; nº de onda k">{`${fin(o.omega, f2)} rad/s; ${fin(o.k, f2)} rad/m`}</Stat>
         <Stat color={MANIM.yellow} label="Elongación del punto marcado">{`${f2(Math.abs(elongacion(s.A, s.lambda, s.f, 4, s.t)) < 0.005 ? 0 : elongacion(s.A, s.lambda, s.f, 4, s.t))} m`}</Stat>
       </Readout>
       <Note>Una <b>onda</b> es una perturbación que se propaga transportando <b>energía</b> pero <b>no materia</b>. Sus magnitudes: <b>amplitud A</b> (elongación máxima), <b>longitud de onda λ</b> (distancia entre dos puntos en fase), <b>periodo T</b> (tiempo de una oscilación), <b>frecuencia f = 1/T</b> (Hz) y <b>velocidad de propagación v = λ·f = λ/T</b>. La velocidad depende del <b>medio</b>, no de la fuente. Ecuación de la onda armónica: <b>y = A·sen[2π·(x/λ − f·t)]</b>. En una onda <b>transversal</b> las partículas vibran perpendicularmente a la propagación (cuerda, luz); en una <b>longitudinal</b>, paralelamente (sonido, muelle).</Note>
@@ -192,7 +192,7 @@ export function EspectroFq4Explorador({ block }: { block: ToolBlock }) {
         <polygon points={`${x},26 ${x - 6},12 ${x + 6},12`} fill={MANIM.ink} />
         <text x={40} y={84} fill={MANIM.muted} fontSize={11}>gamma</text>
         <text x={480} y={84} textAnchor="end" fill={MANIM.muted} fontSize={11}>radio</text>
-        <text x={260} y={102} textAnchor="middle" fill={MANIM.muted} fontSize={11}>← menor λ (más energía) · mayor λ →</text>
+        <text x={260} y={102} textAnchor="middle" fill={MANIM.muted} fontSize={11}>← menor λ (más energía); mayor λ →</text>
       </Svg>
       <Readout>
         <Stat color={banda.color} label="Banda">{banda.nombre}</Stat>
@@ -241,7 +241,7 @@ export function SonidoFq4Explorador({ block }: { block: ToolBlock }) {
         <Stat color={MANIM.blue} label={`Velocidad en ${m.nombre.toLowerCase()}`}>{`${f0(m.v)} m/s`}</Stat>
         <Stat color={MANIM.green} label="Longitud de onda λ = v/f">{`${fmtEs(lambda, lambda < 1 ? 3 : 2)} m`}</Stat>
         <Stat color={audible ? MANIM.yellow : MANIM.red} label="Tipo de sonido">{`${tipo}${audible ? " (audible)" : " (fuera del rango audible)"}`}</Stat>
-        <Stat color={MANIM.orange} label="Nivel a esa distancia">{`${fin(nivel, f1)} dB · ${categoriaRuido(nivel)}`}</Stat>
+        <Stat color={MANIM.orange} label="Nivel a esa distancia">{`${fin(nivel, f1)} dB; ${categoriaRuido(nivel)}`}</Stat>
         <Stat color={MANIM.purple} label="Eco (ida y vuelta)">{`${fin(eco, f2)} s${eco >= 0.1 ? " (se percibe separado)" : " (se confunde con el sonido original)"}`}</Stat>
       </Readout>
       <Note>El <b>sonido</b> es una onda <b>mecánica longitudinal</b>: necesita un medio material y <b>no se propaga en el vacío</b>. Es más rápido en <b>sólidos</b> que en líquidos y en gases (aire ≈ 343 m/s a 20 °C; v ≈ 331 + 0,6·T). Oímos entre <b>20 Hz y 20 000 Hz</b>: por debajo, <b>infrasonidos</b>; por encima, <b>ultrasonidos</b>. La <b>frecuencia</b> determina el <b>tono</b> (grave/agudo) y la <b>amplitud</b>, la <b>intensidad</b> (el volumen), que se mide en <b>decibelios (dB)</b>. Cada vez que se duplica la distancia, el nivel baja unos 6 dB. El <b>eco</b> se percibe si el obstáculo está a más de ≈ 17 m (tiempo ≥ 0,1 s); si es menor, se produce <b>reverberación</b>.</Note>

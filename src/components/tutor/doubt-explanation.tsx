@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { HandMath, HandText } from "@/components/lesson/notebook/ejercicios/hand-math";
+import { HandMath, HandText, renderHandKatex } from "@/components/lesson/notebook/ejercicios/hand-math";
 import { StepNote } from "@/components/lesson/notebook/ejercicios/step-note";
 import type { Doubt, DoubtAnchor } from "@/lib/tutor/doubts";
 import "./doubt-explanation.css";
@@ -22,6 +22,28 @@ export function texLines(tex: string): string[] {
     .split(/\r?\n/)
     .map((line) => line.trim())
     .filter(Boolean);
+}
+
+/**
+ * Frase a mano que puede llevar fórmulas entre `$…$` (las dudas de las lecciones): el texto con `HandText` y cada
+ * fórmula en línea con la letra manuscrita de las cuentas. Sin `$`, es lo mismo que `HandText`.
+ */
+export function HandRich({ text }: { text: string }) {
+  if (!text.includes("$")) return <HandText text={text} />;
+  return (
+    <>
+      {text.split(/(\$[^$]+\$)/g).map((part, index) =>
+        part.length > 2 && part.startsWith("$") && part.endsWith("$") ? (
+          <span key={index} className="pz-math pz-math-inline">
+            <span className="sr-only">{part.slice(1, -1)}</span>
+            <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: renderHandKatex(part.slice(1, -1), false) }} />
+          </span>
+        ) : part ? (
+          <HandText key={index} text={part} />
+        ) : null,
+      )}
+    </>
+  );
 }
 
 /** Cuenta de un paso: una HandMath por línea de desarrollo. */
@@ -48,9 +70,12 @@ export function DoubtHeading({
   say,
   tex,
   question,
+  topic,
   children,
 }: {
   at: DoubtAnchor;
+  /** Lo que se lee en lugar de «Paso n» (la hoja de la lección, por ejemplo). */
+  topic?: string;
   say?: string;
   tex?: string;
   question: string;
@@ -61,14 +86,14 @@ export function DoubtHeading({
     <div className="tz-heading">
       <div className="tz-anchor" data-testid="doubt-anchor">
         <p className="tz-topic">
-          {anchorLabel(at)}
-          {say && <span className="tz-anchor-say"> · <HandText text={say} /></span>}
+          {topic ?? anchorLabel(at)}
+          {say && <span className="tz-anchor-say">; <HandRich text={say} /></span>}
         </p>
         {children}
         {tex && <HandMathLines tex={tex} />}
       </div>
       <p className="tz-question-text" data-testid="doubt-question-text">
-        <HandText text={question} />
+        <HandRich text={question} />
       </p>
     </div>
   );
@@ -114,7 +139,7 @@ export function DoubtExplanation({ doubt, instant = false }: { doubt: Doubt; /**
             >
               <div className="pz-text pz-line">
                 <p className="pz-lead">
-                  <span className="pz-lead-n">{index + 1}.</span> <span className="pz-lead-say"><HandText text={step.say} /></span>
+                  <span className="pz-lead-n">{index + 1}.</span> <span className="pz-lead-say"><HandRich text={step.say} /></span>
                   {step.note && <StepNote note={step.note} />}
                 </p>
                 {step.tex && <HandMathLines tex={step.tex} />}
@@ -125,7 +150,7 @@ export function DoubtExplanation({ doubt, instant = false }: { doubt: Doubt; /**
       </ol>
       {done && (
         <div className="tz-result" data-testid="doubt-result" ref={(node) => void (latest.current = node)}>
-          <p className="tz-result-say"><HandText text={result.say} /></p>
+          <p className="tz-result-say"><HandRich text={result.say} /></p>
           {result.tex && (
             <div className="pz-answer tz-answer">
               <HandMathLines tex={result.tex} />

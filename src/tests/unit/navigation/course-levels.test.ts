@@ -16,11 +16,11 @@ type CourseFixture = {
 describe("course levels", () => {
   it("compone contexto profundo sin recuperar ordinales antiguos", () => {
     expect(formatCourseContext("Matemáticas 4º ESO (A)", "Matemáticas")).toBe(
-      "Matemáticas · 4 ESO · Opción A",
+      "Matemáticas; 4 ESO; Opción A",
     );
     expect(
       formatCourseContext("Física y Química 2º ESO", "Física y Química"),
-    ).toBe("Física y Química · 2 ESO");
+    ).toBe("Física y Química; 2 ESO");
   });
 
   it.each([
@@ -60,7 +60,7 @@ describe("course levels", () => {
     ["Tecnología Industrial II 2º Bachillerato", "Tecnología Industrial II"],
     [
       "Tecnología e Ingeniería II 2º Bachillerato (ampliación)",
-      "Tecnología e Ingeniería II · ampliación",
+      "Tecnología e Ingeniería II; ampliación",
     ],
   ])("describe la variante de %s", (title, label) => {
     expect(getCourseVariantLabel(title)).toBe(label);

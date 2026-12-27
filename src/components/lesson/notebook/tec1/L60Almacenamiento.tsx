@@ -1,12 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import type { Dispatch, KeyboardEvent, SetStateAction } from "react";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
-import { Card, Link } from "./piezas";
+import { num } from "../fq2/movimiento";
+import { Badge, CadBackdrop, ForceArrow, IsoBlock, TPAL, TecDefs, q, useLiveClock, useTecId } from "./dibujo-tec";
 
 /** Tecnología 1.º ESO · 09 Digitalización del entorno personal · 2. Sistema operativo, almacenamiento y copias. */
 
@@ -34,13 +34,372 @@ export function checkUsb(minutes: number) {
 
 const UNITS = ["byte", "KB", "MB", "GB", "TB"];
 
-export default function L60Almacenamiento() {
-  const [state, setState] = useNotebookState("tec1-60", INITIAL, validate);
+function L60Body({
+  page,
+  beat,
+  state,
+  setState,
+}: {
+  page: number;
+  beat: number;
+  state: State;
+  setState: Dispatch<SetStateAction<State>>;
+}) {
+  const id = useTecId();
+  const t = useLiveClock(page === 0 || page === 2, 1.3);
+
+  if (page === 0) {
+    const pulse = (t * 24) % 44;
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; el que organiza el equipo">Qué hace el sistema operativo</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Gestiona archivos y carpetas: crear, copiar, mover, renombrar y borrar. Controla los programas, la memoria y los periféricos.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Permite instalar y desinstalar aplicaciones, solo de fuentes fiables, y se actualiza para corregir fallos de seguridad.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tareas del sistema operativo">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="GESTIÓN DEL SISTEMA OPERATIVO" />
+
+              <rect x={22} y={42} width={436} height={254} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+
+              {/* Enlaces animados */}
+              <ForceArrow x1={206} y1={144} x2={150} y2={98} color={TPAL.warn} width={2} />
+              <ForceArrow x1={274} y1={144} x2={330} y2={98} color={TPAL.warn} width={2} />
+              <circle cx={q(206 - pulse * 1.1)} cy={q(144 - pulse * 0.9)} r={3} fill={TPAL.warn} />
+
+              {beat >= 1 && (
+                <g>
+                  <ForceArrow x1={206} y1={188} x2={150} y2={236} color={TPAL.ok} width={2} />
+                  <ForceArrow x1={274} y1={188} x2={330} y2={236} color={TPAL.ok} width={2} />
+                </g>
+              )}
+
+              {/* Núcleo central SO */}
+              <IsoBlock x={156} y={144} w={168} h={46} dx={5} dy={-4} frontFill={TPAL.blueprintSoft} topFill="#eff6ff" sideFill="#bfdbfe" stroke={TPAL.blueprint} />
+              <text x={240} y={171} textAnchor="middle" fontSize={13} fontWeight={700} fill={TPAL.blueprintDark}>
+                sistema operativo
+              </text>
+
+              <Badge x={116} y={76} text="archivos" tone="warn" w={120} />
+              <Badge x={364} y={76} text="programas y memoria" tone="warn" w={164} />
+
+              {beat >= 1 && (
+                <g>
+                  <Badge x={116} y={256} text="instalar apps" tone="ok" w={132} />
+                  <Badge x={364} y={256} text="actualizaciones" tone="ok" w={144} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 1) {
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; de bit a terabyte">Medir la información</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>1 byte = 8 bits. Desde ahí, cada unidad es unas 1000 veces la anterior: KB, MB, GB, TB.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Una foto ocupa unos 4 MB, una canción unos 5 MB y un minuto de vídeo en alta definición unos 100 MB.</p>
+              <Note tone="blue">16 GB = 16 000 MB: caben 16 000 ÷ 4 = 4000 fotos.</Note>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Escalera de unidades de almacenamiento">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="ESCALERA DE CAPACIDAD (× 1000)" />
+
+              <rect x={22} y={42} width={436} height={254} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+              {UNITS.map((u, k) => {
+                const bx = 34 + k * 84;
+                const by = 186 - k * 30;
+                return (
+                  <g key={u}>
+                    <IsoBlock
+                      x={bx}
+                      y={by}
+                      w={72}
+                      h={36}
+                      dx={5}
+                      dy={-4}
+                      frontFill={TPAL.blueprintSoft}
+                      topFill="#eff6ff"
+                      sideFill="#bfdbfe"
+                      stroke={TPAL.blueprint}
+                    />
+                    <text x={bx + 36} y={by + 22} textAnchor="middle" fontSize={13} fontWeight={700} fill={TPAL.blueprintDark}>
+                      {u}
+                    </text>
+                    {k > 0 && (
+                      <text x={bx - 8} y={by + 28} textAnchor="middle" fontSize={9.5} fontWeight={700} fill={TPAL.warn}>
+                        ×1000
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
+              <Badge x={70} y={244} text="8 bits" tone="neutral" w={68} />
+              {beat >= 1 && <Badge x={240} y={276} text="foto ≈ 4 MB · canción ≈ 5 MB · 1 min vídeo ≈ 100 MB" tone="blue" w={374} />}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 2) {
+    const syncX = 240 + ((t * 48) % 108);
+    return (
+      <>
+        <PageHeading eyebrow="Explicar; la regla 3-2-1">Copias de seguridad</PageHeading>
+        <div className="nb-columns">
+          <div>
+            <Reveal at={0} beat={beat}>
+              <p>Tres copias de los archivos importantes, en dos soportes distintos, por ejemplo el portátil y un disco externo.</p>
+            </Reveal>
+            <Reveal at={1} beat={beat}>
+              <p>Y una de ellas fuera de casa: en la nube o en otro lugar. Así un robo o un incendio no se lleva todas.</p>
+            </Reveal>
+          </div>
+          <div>
+            <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Regla 3-2-1: tres copias, dos soportes, una fuera de casa">
+              <TecDefs id={id} />
+              <CadBackdrop id={id} title="REGLA 3-2-1 DE COPIAS DE SEGURIDAD" />
+
+              {/* Zona casa */}
+              <rect x={24} y={48} width={286} height={192} rx={10} fill="#ffffff" stroke={TPAL.blueprint} strokeDasharray="5 4" strokeWidth={1.5} />
+              <Badge x={64} y={66} text="casa" tone="neutral" w={60} />
+
+              <IsoBlock x={42} y={108} w={106} h={58} dx={5} dy={-4} frontFill={TPAL.blueprintSoft} topFill="#eff6ff" sideFill="#bfdbfe" stroke={TPAL.blueprint} />
+              <text x={95} y={134} textAnchor="middle" fontSize={12} fontWeight={700} fill={TPAL.blueprintDark}>
+                portátil
+              </text>
+              <text x={95} y={152} textAnchor="middle" fontSize={10} fill={TPAL.muted}>
+                original (1)
+              </text>
+
+              <ForceArrow x1={154} y1={137} x2={182} y2={137} color={TPAL.warn} width={2} />
+
+              <IsoBlock x={186} y={108} w={108} h={58} dx={5} dy={-4} frontFill={`url(#${id}-steel)`} topFill={TPAL.steelLight} sideFill={TPAL.steelDark} stroke={TPAL.warn} />
+              <text x={240} y={134} textAnchor="middle" fontSize={12} fontWeight={700} fill={TPAL.ink}>
+                disco externo
+              </text>
+              <text x={240} y={152} textAnchor="middle" fontSize={10} fill={TPAL.warn}>
+                copia 2
+              </text>
+
+              {/* Zona fuera de casa */}
+              {beat >= 1 && (
+                <g>
+                  <line x1={296} x2={346} y1={137} y2={137} stroke={TPAL.ok} strokeWidth={2} strokeDasharray="4 3" />
+                  <circle cx={q(syncX)} cy={137} r={4} fill={TPAL.ok} />
+                  <rect x={324} y={48} width={132} height={192} rx={10} fill="#ffffff" stroke={TPAL.ok} strokeWidth={1.4} />
+                  <Badge x={390} y={66} text="fuera de casa" tone="ok" w={104} />
+                  <IsoBlock x={340} y={108} w={100} h={58} dx={5} dy={-4} frontFill={TPAL.okSoft} topFill="#d1fae5" sideFill="#a7f3d0" stroke={TPAL.ok} />
+                  <text x={390} y={134} textAnchor="middle" fontSize={12} fontWeight={700} fill={TPAL.ok}>
+                    nube
+                  </text>
+                  <text x={390} y={152} textAnchor="middle" fontSize={10} fill={TPAL.muted}>
+                    copia 3
+                  </text>
+                  <Badge x={240} y={272} text="3 copias · 2 soportes · 1 fuera de casa" tone="ok" w={276} />
+                </g>
+              )}
+            </svg>
+          </div>
+        </div>
+      </>
+    );
+  }
+
   const result = state.checked ? checkUsb(state.minutes) : null;
   const solved = result?.ok === true;
-  const px = 380 / CAPACITY_MB;
+  const totalUsed = used(state.minutes);
+  const px = 360 / CAPACITY_MB;
   const video = state.minutes * VIDEO_MB_PER_MIN;
-  const over = used(state.minutes) > CAPACITY_MB;
+  const over = totalUsed > CAPACITY_MB;
+
+  const changeMinutes = (next: number) => {
+    const clamped = Math.max(0, Math.min(80, Math.round(next / 5) * 5));
+    setState((s) => (s.minutes === clamped ? s : { minutes: clamped, checked: false }));
+  };
+  const onMinutesKey = (e: KeyboardEvent<SVGGElement>) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeMinutes(state.minutes + 5);
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeMinutes(state.minutes - 5);
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeMinutes(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      e.stopPropagation();
+      changeMinutes(80);
+    }
+  };
+
+  return (
+    <>
+      <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Llena el USB</PageHeading>
+      <div className="nb-columns">
+        <div>
+          <p className="nb-lead">En un USB de 8 GB guardas 500 fotos de 4 MB y 200 canciones de 5 MB. ¿Cuántos minutos de vídeo, a 100 MB el minuto, caben como máximo?</p>
+          <p className="nb-caption">Ajusta los minutos de vídeo y mira cómo se llena la barra.</p>
+          <div className="nb-controls" data-notebook-interactive>
+            <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
+          </div>
+          <Feedback result={result} />
+        </div>
+        <div>
+          <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: espacio ocupado en un USB de 8 GB">
+            <TecDefs id={id} />
+            <CadBackdrop id={id} title="PENDRIVE 8 GB (8000 MB) · CAPACIDAD" />
+
+            <rect x={22} y={40} width={436} height={206} rx={8} fill="#ffffff" stroke={TPAL.panelBorder} />
+            <Badge
+              x={240}
+              y={62}
+              text={`USB de 8 GB = 8000 MB · ocupado: ${num(totalUsed)} MB`}
+              tone={over ? "warn" : solved || totalUsed === CAPACITY_MB ? "ok" : "blue"}
+              w={316}
+            />
+
+            {/* Carcasa del pendrive */}
+            <rect x={402} y={96} width={28} height={34} rx={3} fill={`url(#${id}-steel)`} stroke={TPAL.steelStroke} strokeWidth={1.4} />
+            <rect x={42} y={88} width={360} height={50} rx={6} fill="#f8fafc" stroke={TPAL.ink} strokeWidth={1.8} />
+            <rect x={44} y={90} width={q(PHOTOS_MB * px)} height={46} fill={TPAL.warn} fillOpacity={0.35} />
+            <rect x={q(44 + PHOTOS_MB * px)} y={90} width={q(SONGS_MB * px)} height={46} fill={TPAL.accent} fillOpacity={0.35} />
+            <rect
+              x={q(44 + (PHOTOS_MB + SONGS_MB) * px)}
+              y={90}
+              width={q(Math.min(video, CAPACITY_MB - PHOTOS_MB - SONGS_MB) * px)}
+              height={46}
+              fill={solved || totalUsed === CAPACITY_MB ? TPAL.ok : TPAL.blueprint}
+              fillOpacity={0.45}
+            />
+            {over && (
+              <rect
+                x={402}
+                y={88}
+                width={q(Math.min((totalUsed - CAPACITY_MB) * px, 42))}
+                height={50}
+                rx={3}
+                fill={TPAL.warn}
+                fillOpacity={0.6}
+                stroke={TPAL.warn}
+                strokeWidth={1.4}
+              />
+            )}
+
+            <Badge x={90} y={160} text="fotos 2000 MB" tone="warn" w={106} />
+            <Badge x={208} y={160} text="canciones 1000 MB" tone="accent" w={122} />
+            <Badge x={342} y={160} text={`vídeo ${num(video)} MB`} tone={over ? "warn" : "blue"} w={118} />
+            {over && <Badge x={392} y={206} text="¡no cabe!" tone="warn" w={86} />}
+
+            {/* Barra de control de minutos de vídeo */}
+            <g>
+              <rect x={64} y={264} width={352} height={34} rx={9} fill="#ffffff" stroke={TPAL.panelBorder} strokeWidth={1.2} />
+              <g
+                role="button"
+                tabIndex={state.minutes > 0 ? 0 : -1}
+                aria-label="Restar 5 minutos de vídeo"
+                aria-disabled={state.minutes <= 0}
+                data-notebook-interactive="true"
+                style={{ cursor: state.minutes > 0 ? "pointer" : "default", opacity: state.minutes > 0 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.minutes > 0) changeMinutes(state.minutes - 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.minutes > 0) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeMinutes(state.minutes - 5);
+                  }
+                }}
+              >
+                <rect x={68} y={268} width={88} height={26} rx={6} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+                <text x={112} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprintDark} pointerEvents="none">
+                  − 5 min
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={0}
+                aria-label={`vídeo: ${state.minutes} min`}
+                data-notebook-interactive="true"
+                style={{ cursor: "ew-resize" }}
+                onKeyDown={onMinutesKey}
+              >
+                <rect
+                  x={164}
+                  y={268}
+                  width={152}
+                  height={26}
+                  rx={6}
+                  fill={over ? TPAL.warnSoft : solved || totalUsed === CAPACITY_MB ? TPAL.okSoft : TPAL.blueprintSoft}
+                  stroke={over ? TPAL.warn : solved || totalUsed === CAPACITY_MB ? TPAL.ok : TPAL.blueprint}
+                  strokeWidth={1.3}
+                />
+                <text x={240} y={285} textAnchor="middle" fontSize={11} fontWeight={700} fill={TPAL.ink} pointerEvents="none">
+                  {`vídeo: ${state.minutes} min`}
+                </text>
+              </g>
+
+              <g
+                role="button"
+                tabIndex={state.minutes < 80 ? 0 : -1}
+                aria-label="Sumar 5 minutos de vídeo"
+                aria-disabled={state.minutes >= 80}
+                data-notebook-interactive="true"
+                style={{ cursor: state.minutes < 80 ? "pointer" : "default", opacity: state.minutes < 80 ? 1 : 0.45 }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (state.minutes < 80) changeMinutes(state.minutes + 5);
+                }}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && state.minutes < 80) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    changeMinutes(state.minutes + 5);
+                  }
+                }}
+              >
+                <rect x={324} y={268} width={88} height={26} rx={6} fill="#ffffff" stroke={TPAL.blueprint} strokeWidth={1.3} />
+                <text x={368} y={285} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={TPAL.blueprintDark} pointerEvents="none">
+                  + 5 min
+                </text>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export default function L60Almacenamiento() {
+  const [state, setState] = useNotebookState("tec1-60", INITIAL, validate);
+  const solved = state.checked && checkUsb(state.minutes).ok;
 
   const pages: NotebookPage[] = [
     {
@@ -78,156 +437,8 @@ export default function L60Almacenamiento() {
   ];
 
   return (
-    <Notebook lessonId="tec1-60" title="Sistema operativo, almacenamiento y copias de seguridad" level="Tecnología · 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
-      {(page, beat) => {
-        if (page === 0)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · el que organiza el equipo">Qué hace el sistema operativo</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Gestiona archivos y carpetas: crear, copiar, mover, renombrar y borrar. Controla los programas, la memoria y los periféricos.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Permite instalar y desinstalar aplicaciones, solo de fuentes fiables, y se actualiza para corregir fallos de seguridad.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Tareas del sistema operativo">
-                    <Card x={240} y={160} w={170} h={50} label="sistema operativo" color={C.curve} />
-                    <Card x={110} y={60} w={160} h={40} label="archivos" color={C.secant} />
-                    <Card x={370} y={60} w={160} h={40} label="programas y memoria" color={C.secant} />
-                    <Link x1={140} y1={80} x2={200} y2={135} />
-                    <Link x1={340} y1={80} x2={280} y2={135} />
-                    {beat >= 1 && <Card x={110} y={265} w={160} h={40} label="instalar apps" color={C.tangent} />}
-                    {beat >= 1 && <Card x={370} y={265} w={160} h={40} label="actualizaciones" color={C.tangent} />}
-                    {beat >= 1 && <Link x1={200} y1={185} x2={140} y2={245} />}
-                    {beat >= 1 && <Link x1={280} y1={185} x2={340} y2={245} />}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 1)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · de bit a terabyte">Medir la información</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>1 byte = 8 bits. Desde ahí, cada unidad es unas 1000 veces la anterior: KB, MB, GB, TB.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Una foto ocupa unos 4 MB, una canción unos 5 MB y un minuto de vídeo en alta definición unos 100 MB.</p>
-                    <Note tone="blue">16 GB = 16 000 MB: caben 16 000 ÷ 4 = 4000 fotos.</Note>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Escalera de unidades de almacenamiento">
-                    {UNITS.map((u, k) => (
-                      <g key={u}>
-                        <rect x={30 + k * 88} y={200 - k * 36} width={76} height={36} rx={5} fill={`${C.curve}18`} stroke={C.curve} />
-                        <text x={68 + k * 88} y={223 - k * 36} textAnchor="middle" fontSize={13} fill={C.curve}>
-                          {u}
-                        </text>
-                        {k > 0 && (
-                          <text x={24 + k * 88} y={194 - k * 36} textAnchor="middle" fontSize={10} fill={C.muted}>
-                            × 1000
-                          </text>
-                        )}
-                      </g>
-                    ))}
-                    <text x={68} y={260} textAnchor="middle" fontSize={11} fill={C.muted}>
-                      8 bits
-                    </text>
-                    {beat >= 1 && (
-                      <text x={240} y={300} textAnchor="middle" fontSize={12} fill={C.ink}>
-                        foto ≈ 4 MB · canción ≈ 5 MB · 1 min de vídeo ≈ 100 MB
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        if (page === 2)
-          return (
-            <>
-              <PageHeading eyebrow="Explicar · la regla 3-2-1">Copias de seguridad</PageHeading>
-              <div className="nb-columns">
-                <div>
-                  <Reveal at={0} beat={beat}>
-                    <p>Tres copias de los archivos importantes, en dos soportes distintos, por ejemplo el portátil y un disco externo.</p>
-                  </Reveal>
-                  <Reveal at={1} beat={beat}>
-                    <p>Y una de ellas fuera de casa: en la nube o en otro lugar. Así un robo o un incendio no se lleva todas.</p>
-                  </Reveal>
-                </div>
-                <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Regla 3-2-1: tres copias, dos soportes, una fuera de casa">
-                    <rect x={20} y={40} width={290} height={200} rx={10} fill="none" stroke={C.muted} strokeDasharray="5 4" />
-                    <text x={34} y={62} fontSize={12} fill={C.muted}>
-                      casa
-                    </text>
-                    <Card x={100} y={140} w={120} h={50} label="portátil" sub="original" color={C.curve} />
-                    <Card x={230} y={140} w={120} h={50} label="disco externo" sub="copia 2" color={C.secant} />
-                    {beat >= 1 && <Card x={395} y={140} w={130} h={50} label="nube" sub="copia 3, fuera" color={C.tangent} />}
-                    {beat >= 1 && (
-                      <text x={240} y={280} textAnchor="middle" fontSize={13} fill={C.ink}>
-                        3 copias · 2 soportes · 1 fuera de casa
-                      </text>
-                    )}
-                  </svg>
-                </div>
-              </div>
-            </>
-          );
-        return (
-          <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Llena el USB</PageHeading>
-            <div className="nb-columns">
-              <div>
-                <p className="nb-lead">En un USB de 8 GB guardas 500 fotos de 4 MB y 200 canciones de 5 MB. ¿Cuántos minutos de vídeo, a 100 MB el minuto, caben como máximo?</p>
-                <p className="nb-caption">Mueve la escala de minutos y mira cómo se llena la barra.</p>
-                <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
-                </div>
-                <Feedback result={result} />
-              </div>
-              <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: espacio ocupado en un USB de 8 GB">
-                  <text x={50} y={60} fontSize={12} fill={C.ink}>
-                    {`USB de 8 GB = 8000 MB · ocupado: ${num(used(state.minutes))} MB`}
-                  </text>
-                  <rect x={50} y={80} width={380} height={50} fill="#fffef7" stroke={C.ink} strokeWidth={1.5} />
-                  <rect x={50} y={80} width={PHOTOS_MB * px} height={50} fill={`${C.secant}55`} />
-                  <rect x={50 + PHOTOS_MB * px} y={80} width={SONGS_MB * px} height={50} fill={`${C.point}55`} />
-                  <rect x={50 + (PHOTOS_MB + SONGS_MB) * px} y={80} width={Math.min(video, CAPACITY_MB - PHOTOS_MB - SONGS_MB) * px} height={50} fill={`${solved ? C.tangent : C.curve}55`} />
-                  {over && <rect x={430} y={80} width={Math.min((used(state.minutes) - CAPACITY_MB) * px, 40)} height={50} fill={`${C.derivative}66`} stroke={C.derivative} />}
-                  <text x={50 + (PHOTOS_MB * px) / 2} y={150} textAnchor="middle" fontSize={11} fill={C.secant}>
-                    fotos 2000 MB
-                  </text>
-                  <text x={50 + (PHOTOS_MB + SONGS_MB / 2) * px} y={168} textAnchor="middle" fontSize={11} fill={C.point}>
-                    canciones 1000 MB
-                  </text>
-                  <text x={50 + (PHOTOS_MB + SONGS_MB) * px + 4} y={186} fontSize={11} fill={C.curve}>
-                    {`vídeo ${num(video)} MB`}
-                  </text>
-                  {over && (
-                    <text x={430} y={200} textAnchor="end" fontSize={12} fill={C.derivative}>
-                      ¡no cabe!
-                    </text>
-                  )}
-                  <Scale x0={130} y={270} width={260} min={0} max={80} step={5} value={state.minutes} label="vídeo" unit="min" color={C.curve} onChange={(minutes) => setState((s) => (s.minutes === minutes ? s : { minutes, checked: false }))} />
-                </svg>
-              </div>
-            </div>
-          </>
-        );
-      }}
+    <Notebook lessonId="tec1-60" title="Sistema operativo, almacenamiento y copias de seguridad" level="Tecnología; 1.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+      {(page, beat) => <L60Body page={page} beat={beat} state={state} setState={setState} />}
     </Notebook>
   );
 }

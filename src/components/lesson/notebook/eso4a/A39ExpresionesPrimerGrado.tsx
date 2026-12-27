@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -164,7 +164,7 @@ export default function A39ExpresionesPrimerGrado() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · paréntesis y signos">Quitar paréntesis y reducir</PageHeading>
+              <PageHeading eyebrow="Explicar; paréntesis y signos">Quitar paréntesis y reducir</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -226,7 +226,7 @@ export default function A39ExpresionesPrimerGrado() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · común múltiplo">Quitar denominadores con el m.c.m.</PageHeading>
+              <PageHeading eyebrow="Explicar; común múltiplo">Quitar denominadores con el m.c.m.</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -298,7 +298,7 @@ export default function A39ExpresionesPrimerGrado() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sustitución y variaciones">Sustituir expresiones y porcentajes</PageHeading>
+              <PageHeading eyebrow="Explicar; sustitución y variaciones">Sustituir expresiones y porcentajes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -383,7 +383,7 @@ export default function A39ExpresionesPrimerGrado() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Quita denominadores y simplifica
             </PageHeading>
             <div className="nb-columns">
@@ -394,12 +394,10 @@ export default function A39ExpresionesPrimerGrado() {
                 </p>
                 <Formula tex="\dfrac{3(x - 2)}{4} - \dfrac{2x - 4}{5} + 1" />
                 <Note tone="blue">
-                  m = {es(state.m)} · Tu expresión: <strong>{polyTxt}</strong>
+                  m = {es(state.m)}; Tu expresión: <strong>{polyTxt}</strong>
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

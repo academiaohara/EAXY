@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -75,7 +75,7 @@ export default function A99EstadisticaMedia() {
           const level = beat >= 1 ? 5 : null;
           return (
             <>
-              <PageHeading eyebrow="Explicar · media aritmética">La media reparte por igual</PageHeading>
+              <PageHeading eyebrow="Explicar; media aritmética">La media reparte por igual</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Seis datos: 2, 3, 3, 5, 7 y 10.</p>
@@ -123,7 +123,7 @@ export default function A99EstadisticaMedia() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · media ponderada">Media con una tabla</PageHeading>
+              <PageHeading eyebrow="Explicar; media ponderada">Media con una tabla</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Número de hermanos de 16 alumnos.</p>
@@ -181,7 +181,7 @@ export default function A99EstadisticaMedia() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · marcas de clase">Media de datos agrupados</PageHeading>
+              <PageHeading eyebrow="Explicar; marcas de clase">Media de datos agrupados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Los 16 tiempos, agrupados en intervalos de 5 minutos.</p>
@@ -226,16 +226,14 @@ export default function A99EstadisticaMedia() {
         const beamY = 200;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El punto de equilibrio</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El punto de equilibrio</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Los datos 2, 3, 3, 5, 7 y 10 son pesas iguales sobre una regla. Arrastra el <strong>apoyo</strong> hasta que la regla quede en equilibrio.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -182,7 +182,7 @@ export function buildPlanoRevision(): AnimBuild {
       <Txt x={400} y={35} size={24} color={MANIM.blue} weight={800}>FORMA</Txt>
       <Fade show={beat >= 1}>
         <line x1="250" y1="260" x2="550" y2="260" stroke={MANIM.orange} strokeWidth="3" />
-        <Txt x={400} y={290} size={22} color={MANIM.orange} weight={800}>TAMAÑO · 120 mm · 1:2</Txt>
+        <Txt x={400} y={290} size={22} color={MANIM.orange} weight={800}>TAMAÑO · 120 mm; 1:2</Txt>
       </Fade>
       <Fade show={beat >= 2}>
         <circle cx="400" cy="325" r="16" fill="none" stroke={MANIM.green} strokeWidth="3" />

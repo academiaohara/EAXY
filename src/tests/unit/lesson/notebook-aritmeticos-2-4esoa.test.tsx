@@ -94,7 +94,7 @@ describe("4.º ESO A · 04 Problemas aritméticos (lecciones 5–8)", () => {
       for (const page of [0, 1, 2]) {
         openAt(id, page);
         render(<Lesson />);
-        expect(screen.getByRole("button", { name: "Ver todo" })).toBeInTheDocument();
+        expect(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!).toBeInTheDocument();
         cleanup();
       }
     }

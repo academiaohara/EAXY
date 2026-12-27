@@ -197,7 +197,7 @@ export function Balanza2DPreview() {
       <div className="overflow-hidden rounded-[1.7rem] border border-[#ddd2bc] bg-[#faf7ef] shadow-[0_18px_48px_-32px_rgba(57,42,20,0.45)]">
         <div className="flex items-center justify-between border-b border-[#e9e1d2] px-6 py-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8c7552]">Modelo interactivo · SVG</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8c7552]">Modelo interactivo; SVG</p>
             <p className="mt-1 text-sm text-[#786d5d]">Arrastra una pieza o haz clic para quitarla</p>
           </div>
           <span aria-live="polite" className={`rounded-full px-3 py-1.5 text-xs font-bold ${diferencia === 0 ? "bg-[#e4f1e8] text-[#2d7047]" : "bg-[#f6e9d9] text-[#8b5425]"}`}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -98,7 +98,7 @@ export default function A109ProbIndependientes() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · P[S₁ y S₂] = P[S₁] · P[S₂]">Se multiplican</PageHeading>
+              <PageHeading eyebrow="Explicar; P[S₁ y S₂] = P[S₁]; P[S₂]">Se multiplican</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Dado rojo y dado verde: «3 en el rojo y 5 en el verde».</p>
@@ -125,7 +125,7 @@ export default function A109ProbIndependientes() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sucesos compuestos">Sucesos con varios casos</PageHeading>
+              <PageHeading eyebrow="Explicar; sucesos compuestos">Sucesos con varios casos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">«Par en el rojo y mayor que 2 en el verde».</p>
@@ -154,7 +154,7 @@ export default function A109ProbIndependientes() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres monedas">Tres monedas y el contrario</PageHeading>
+              <PageHeading eyebrow="Explicar; tres monedas">Tres monedas y el contrario</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Se lanzan tres monedas.</p>
@@ -180,16 +180,14 @@ export default function A109ProbIndependientes() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Exactamente dos caras</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Exactamente dos caras</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Pulsa los resultados de tres monedas en los que salen <strong>exactamente dos caras</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

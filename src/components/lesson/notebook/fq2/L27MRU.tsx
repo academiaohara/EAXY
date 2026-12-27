@@ -1,13 +1,15 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { arrowHeadPath, C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Car, Scale } from "./movimiento";
+import { Car } from "./movimiento";
+import { Agarre } from "../interactivos/Agarre";
 
+import { hsub } from "../svg-sub";
 /** Física y Química 2.º ESO · 06 El movimiento · 3. El movimiento rectilíneo uniforme. */
 
 /** Carretera de 0 a 100 m. */
@@ -40,18 +42,21 @@ export function checkCar(x0: number, v: number) {
 function Road({ children }: { children?: ReactNode }) {
   return (
     <>
-      <line x1={X(0)} x2={X(100) + 10} y1={ROAD_Y} y2={ROAD_Y} stroke={C.ink} strokeWidth={1.6} />
+      <rect x={X(0) - 6} y={ROAD_Y - 5} width={X(100) - X(0) + 18} height={11} rx={3} fill="#e2e8f0" />
+      <line x1={X(0) - 6} x2={X(100) + 12} y1={ROAD_Y - 5} y2={ROAD_Y - 5} stroke={C.ink} strokeWidth={1.2} />
+      <line x1={X(0) - 6} x2={X(100) + 12} y1={ROAD_Y + 6} y2={ROAD_Y + 6} stroke={C.ink} strokeWidth={1.2} />
+      <line x1={X(0)} x2={X(100) + 8} y1={ROAD_Y} y2={ROAD_Y} stroke="#ffffff" strokeWidth={1.2} strokeDasharray="8 6" />
       {Array.from({ length: 11 }, (_, i) => i * 10).map((m) => (
         <g key={m}>
-          <line x1={X(m)} x2={X(m)} y1={ROAD_Y - 4} y2={ROAD_Y + 4} stroke={C.ink} />
+          <line x1={X(m)} x2={X(m)} y1={ROAD_Y + 6} y2={ROAD_Y + (m % 20 === 0 ? 12 : 9)} stroke={m % 20 === 0 ? C.ink : C.muted} strokeWidth={m % 20 === 0 ? 1.4 : 1} />
           {m % 20 === 0 && (
-            <text x={X(m)} y={ROAD_Y + 20} textAnchor="middle" fontSize={12} fill={C.muted}>
+            <text x={X(m)} y={ROAD_Y + 26} textAnchor="middle" fontSize={12} fill={C.muted}>
               {m}
             </text>
           )}
         </g>
       ))}
-      <text x={X(100) + 14} y={ROAD_Y + 20} fontSize={12} fill={C.muted}>
+      <text x={X(100) + 18} y={ROAD_Y + 26} fontSize={12} fill={C.muted}>
         m
       </text>
       {children}
@@ -66,11 +71,14 @@ function Strobe({ x0, v, color }: { x0: number; v: number; color: string }) {
       {[0, 1, 2, 3, 4].map((t) => {
         const x = position(x0, v, t);
         if (x > 100) return null;
+        const px = X(x);
+        const ly = ROAD_Y - 40 - (t % 2) * 16;
         return (
           <g key={t}>
-            <Car x={X(x)} y={ROAD_Y} color={color} opacity={0.35 + t * 0.15} />
-            <circle cx={X(x)} cy={ROAD_Y} r={3} fill={color} />
-            <text x={X(x)} y={ROAD_Y - 40 - (t % 2) * 14} textAnchor="middle" fontSize={11} fill={color}>
+            <Car x={px} y={ROAD_Y - 5} color={color} opacity={0.32 + t * 0.16} />
+            <circle cx={px} cy={ROAD_Y - 5} r={3} fill={color} />
+            <line x1={px} x2={px} y1={ROAD_Y - 26} y2={ly + 6} stroke={color} strokeWidth={1} strokeDasharray="2 3" opacity={0.6} />
+            <text x={px} y={ly} textAnchor="middle" fontSize={11} fontWeight={600} fill={color}>
               {`${t} s`}
             </text>
           </g>
@@ -112,12 +120,12 @@ export default function L27MRU() {
   ];
 
   return (
-    <Notebook lessonId="fq2-27" title="El movimiento rectilíneo uniforme" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-27" title="El movimiento rectilíneo uniforme" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fotos cada segundo">Velocidad constante</PageHeading>
+              <PageHeading eyebrow="Explicar; fotos cada segundo">Velocidad constante</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -131,15 +139,28 @@ export default function L27MRU() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Fotos de un coche cada segundo">
                     <Road>
                       <Strobe x0={0} v={20} color={C.curve} />
-                      {beat >= 1 &&
-                        [0, 1, 2, 3].map((t) => (
-                          <g key={t}>
-                            <path d={`M${X(t * 20) + 4},${ROAD_Y + 40} H${X(t * 20 + 20) - 4}`} stroke={C.tangent} strokeWidth={2} />
-                            <text x={X(t * 20 + 10)} y={ROAD_Y + 58} textAnchor="middle" fontSize={11} fill={C.tangent}>
-                              20 m
-                            </text>
-                          </g>
-                        ))}
+                      {beat >= 1 && (
+                        <>
+                          {[0, 1, 2, 3].map((t) => {
+                            const xL = X(t * 20) + 4;
+                            const xR = X(t * 20 + 20) - 4;
+                            const ay = ROAD_Y + 46;
+                            return (
+                              <g key={t}>
+                                <line x1={xL} x2={xR - 5} y1={ay} y2={ay} stroke={C.tangent} strokeWidth={1.8} />
+                                <path d={arrowHeadPath(xL, ay, xR, ay, 6.5)} fill={C.tangent} />
+                                <text x={(xL + xR) / 2} y={ay + 18} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.tangent}>
+                                  +20 m
+                                </text>
+                              </g>
+                            );
+                          })}
+                          <rect x={78} y={248} width={324} height={32} rx={8} fill={`${C.tangent}14`} stroke={C.tangent} strokeWidth={1.1} />
+                          <text x={240} y={269} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.tangent}>
+                            misma distancia cada segundo → v = 20 m/s constante
+                          </text>
+                        </>
+                      )}
                     </Road>
                   </svg>
                 </div>
@@ -149,7 +170,7 @@ export default function L27MRU() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dónde está en cada instante">La ecuación del MRU</PageHeading>
+              <PageHeading eyebrow="Explicar; dónde está en cada instante">La ecuación del MRU</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -166,13 +187,22 @@ export default function L27MRU() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Coche que sale de 20 metros a 10 metros por segundo">
                     <Road>
                       <Strobe x0={20} v={10} color={C.curve} />
-                      <text x={X(20)} y={ROAD_Y + 50} textAnchor="middle" fontSize={13} fill={C.ink}>
-                        x₀ = 20 m
+                      <line x1={X(20)} x2={X(20)} y1={ROAD_Y + 6} y2={ROAD_Y + 46} stroke={C.ink} strokeWidth={1.1} strokeDasharray="3 3" />
+                      <text x={X(20)} y={ROAD_Y + 60} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.ink}>
+                        {hsub("x₀ = 20 m")}
                       </text>
                       {beat >= 1 && (
-                        <text x={X(60)} y={ROAD_Y + 50} textAnchor="middle" fontSize={13} fill={C.tangent}>
-                          x = 60 m
-                        </text>
+                        <>
+                          <line x1={X(60)} x2={X(60)} y1={ROAD_Y + 6} y2={ROAD_Y + 46} stroke={C.tangent} strokeWidth={1.1} strokeDasharray="3 3" />
+                          <text x={X(60)} y={ROAD_Y + 60} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.tangent}>
+                            x = 60 m (t = 4 s)
+                          </text>
+                          <line x1={X(20) + 4} x2={X(60) - 10} y1={ROAD_Y + 80} y2={ROAD_Y + 80} stroke={C.tangent} strokeWidth={2} />
+                          <path d={arrowHeadPath(X(20) + 4, ROAD_Y + 80, X(60) - 4, ROAD_Y + 80, 7.5)} fill={C.tangent} />
+                          <text x={(X(20) + X(60)) / 2} y={ROAD_Y + 98} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.tangent}>
+                            + v · t = +40 m
+                          </text>
+                        </>
                       )}
                     </Road>
                   </svg>
@@ -181,35 +211,67 @@ export default function L27MRU() {
             </>
           );
         const solved = result?.ok === true;
+        const photoX = (m: number) => 82 + 2.46 * m;
+        const changePhoto = (time: number, meters: number) => {
+          setState((s) => {
+            const x0 = time === 0 ? Math.max(0, Math.min(50, Math.round(meters / 5) * 5)) : s.x0;
+            const v = time === 2 ? Math.max(0, Math.min(25, Math.round((meters - x0) / 10) * 5)) : s.v;
+            return s.x0 === x0 && s.v === v ? s : { x0, v, checked: false };
+          });
+        };
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ajusta el coche</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ajusta el coche</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El coche va con velocidad constante y pasa por la bandera de 40 m a los 2 s y por la de 70 m a los 4 s. ¿Dónde estaba al empezar y a qué velocidad va?</p>
-                <p className="nb-caption">Arrastra los puntos de las dos escalas. Las fotos del coche se colocan solas.</p>
+                <p className="nb-caption">Mueve el coche de 0 s para cambiar la salida. Mueve el de 2 s para cambiar la velocidad. La foto de 4 s se calcula sola. Haz coincidir el frontal con las dos banderas.</p>
+                <p className="nb-caption" role="status">Salida · {state.x0} m. Velocidad · {state.v} m/s.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: posición inicial y velocidad del coche">
-                  <Road>
-                    {FLAGS.map((f) => (
-                      <g key={f.t}>
-                        <path d={`M${X(f.x)},${ROAD_Y} v-90 l18,7 l-18,7`} fill={`${C.secant}44`} stroke={C.secant} />
-                        <text x={X(f.x) + 4} y={ROAD_Y - 96} fontSize={12} fill={C.secant}>
-                          {`${f.t} s`}
-                        </text>
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Fotografías del coche a los 0, 2 y 4 segundos">
+                  {[0, 2, 4].map((time, i) => {
+                    const meters = position(state.x0, state.v, time);
+                    const x = photoX(meters);
+                    const y = 73 + i * 95;
+                    const flag = FLAGS.find((f) => f.t === time);
+                    const hit = flag?.x === meters;
+                    const color = hit ? C.tangent : C.curve;
+                    return (
+                      <g key={time}>
+                        <rect x={8} y={y - 63} width={464} height={87} rx={10} fill={hit ? "#eef8f1" : "#f2f6fa"} />
+                        <text x={21} y={y - 40} fontSize={16} fontWeight={700} fill={C.ink}>{time} s</text>
+                        <text x={454} y={y - 40} textAnchor="end" fontSize={15} fill={color}>{meters} m</text>
+                        <path d={`M27 ${y + 3} H458`} stroke="#64758a" strokeWidth={6} strokeLinecap="round" />
+                        {Array.from({ length: 16 }, (_, j) => (
+                          <g key={j} transform={`translate(${photoX(10 * j)} ${y + 3})`}>
+                            <path d="M0 -3 V3" stroke="#fff" />
+                            {j % 3 === 0 && <text y={17} textAnchor="middle" fill={C.muted} fontSize={11}>{10 * j}</text>}
+                          </g>
+                        ))}
+                        {flag && (
+                          <g transform={`translate(${photoX(flag.x)} ${y})`} fill={hit ? C.tangent : C.secant}>
+                            <path d="M0 0 V-49" stroke={hit ? C.tangent : C.secant} strokeWidth={2} />
+                            <path d="M0 -50 l23 8 -23 8 Z" />
+                            <text x={28} y={-38} fontSize={14}>{flag.x} m{hit ? " ✓" : ""}</text>
+                          </g>
+                        )}
+                        {time === 4 ? <Car x={x} y={y} color={solved ? C.tangent : C.ink} /> : (
+                          <Agarre x={x} y={y} label={`Coche a los ${time} s, ${meters} m`}
+                            onMove={(px) => changePhoto(time, (px - 82) / 2.46)}
+                            onStep={(d) => changePhoto(time, meters + d * (time ? 10 : 5))}>
+                            <rect x={-47} y={-30} width={54} height={33} fill="transparent" />
+                            <Car x={0} y={0} color={color} />
+                          </Agarre>
+                        )}
                       </g>
-                    ))}
-                    <Strobe x0={state.x0} v={state.v} color={solved ? C.tangent : C.curve} />
-                  </Road>
-                  <Scale x0={110} y={240} width={250} min={0} max={50} step={5} value={state.x0} label="x₀" unit="m" color={C.ink} onChange={(x0) => setState((s) => (s.x0 === x0 ? s : { ...s, x0, checked: false }))} />
-                  <Scale x0={110} y={290} width={250} min={0} max={25} step={5} value={state.v} label="v" unit="m/s" color={C.curve} onChange={(v) => setState((s) => (s.v === v ? s : { ...s, v, checked: false }))} />
+                    );
+                  })}
+                  <text x={240} y={311} textAnchor="middle" fontSize={14} fill={C.muted}>Posición en metros</text>
                 </svg>
               </div>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -189,7 +189,7 @@ export default function T65CoordenadasGeograficas() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · geometría de la Tierra">Polos, meridianos y paralelos</PageHeading>
+              <PageHeading eyebrow="Explicar; geometría de la Tierra">Polos, meridianos y paralelos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -259,7 +259,7 @@ export default function T65CoordenadasGeograficas() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos ángulos sobre la esfera">Latitud, longitud y antípodas</PageHeading>
+              <PageHeading eyebrow="Explicar; dos ángulos sobre la esfera">Latitud, longitud y antípodas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -319,7 +319,7 @@ export default function T65CoordenadasGeograficas() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · rotación terrestre">Husos horarios (15° por hora)</PageHeading>
+              <PageHeading eyebrow="Explicar; rotación terrestre">Husos horarios (15° por hora)</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -400,7 +400,7 @@ export default function T65CoordenadasGeograficas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Antípodas y hora mundial</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Antípodas y hora mundial</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -410,12 +410,10 @@ export default function T65CoordenadasGeograficas() {
                   2. Si en Greenwich (0°) son las <strong>12 h</strong>, arrastra el marcador horario hasta la hora que es en <strong>Tokio (135° E)</strong>.
                 </p>
                 <Note tone="blue">
-                  P = ({fmtLon(state.lon)}, {fmtLat(state.lat)}) · Hora marcada = {state.hour} h.
+                  P = ({fmtLon(state.lon)}, {fmtLat(state.lat)}); Hora marcada = {state.hour} h.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

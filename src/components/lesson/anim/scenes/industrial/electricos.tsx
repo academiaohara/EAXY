@@ -43,7 +43,7 @@ export function buildOersted(): AnimBuild {
             <circle cx={0} cy={0} r={5} fill={MANIM.ink} />
           </g>
           <Txt x={cx} y={cy + 100} size={18} color={MANIM.muted}>
-            aguja imantada (N rojo · S azul)
+            aguja imantada (N rojo; S azul)
           </Txt>
           <Txt x={640} y={cy} size={22} color={beat === 0 ? MANIM.muted : MANIM.green} anchor="middle">
             {beat === 0 ? "sin corriente: paralela" : "con corriente: perpendicular"}

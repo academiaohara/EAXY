@@ -29,6 +29,30 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "El área es 30 cm²",
   },
   {
+    title: "Del área al lado",
+    level: "basico",
+    lesson: 1,
+    statement: <p>Un cuadrado tiene 196 cm² de área. ¿Cuánto mide su lado y cuál es su perímetro?</p>,
+    steps: [
+      { tex: String.raw`l \cdot l = 196`, say: "Recordamos que el área de un cuadrado es el lado multiplicado por sí mismo.", fig: { from: 0 } },
+      { tex: String.raw`l = \sqrt{196} = 14`, say: "Buscamos el número que multiplicado por sí mismo da 196.", fig: { from: 1 } },
+      { tex: String.raw`P = 4 \cdot 14 = 56`, say: "Calculamos el perímetro sumando los cuatro lados iguales.", fig: { from: 2 } },
+    ],
+    answer: "Lado 14 cm y perímetro 56 cm",
+  },
+  {
+    title: "La altura de un solar",
+    level: "basico",
+    lesson: 1,
+    statement: <p>Un solar rectangular tiene 54 m² de superficie y su base mide 4,5 m. ¿Cuánto mide su altura?</p>,
+    steps: [
+      { tex: String.raw`A = b \cdot h`, say: "Escribimos la fórmula del área del rectángulo.", fig: { from: 0 } },
+      { tex: String.raw`54 = 4{{,}}5 \cdot h`, say: "Sustituimos el área y la base, y nos queda la altura como incógnita." },
+      { tex: String.raw`h = \frac{54}{4{{,}}5} = 12`, say: "Despejamos la altura dividiendo el área entre la base.", fig: { from: 1 } },
+    ],
+    answer: "La altura mide 12 m",
+  },
+  {
     title: "El romboide",
     level: "medio",
     lesson: 1,
@@ -52,6 +76,52 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "El área es 45 cm²",
   },
   {
+    title: "El rombo",
+    level: "medio",
+    lesson: 1,
+    statement: <p>Un rombo tiene diagonales de 16 cm y 12 cm, y su lado mide 10 cm. Calcula su área y su perímetro.</p>,
+    steps: [
+      { tex: String.raw`A = \frac{D \cdot d}{2} = \frac{16 \cdot 12}{2} = 96`, say: "Calculamos el área: el rombo es la mitad del rectángulo que forman sus diagonales.", fig: { from: 0 } },
+      { tex: String.raw`P = 4 \cdot 10 = 40`, say: "Calculamos el perímetro sumando los cuatro lados, que son iguales.", fig: { from: 1 } },
+    ],
+    answer: "Área 96 cm² y perímetro 40 cm",
+  },
+  {
+    title: "Un trapecio isósceles",
+    level: "medio",
+    lesson: 1,
+    statement: <p>Un trapecio isósceles tiene bases de 26 cm y 14 cm, altura de 8 cm y lados no paralelos de 10 cm. Calcula su perímetro y su área.</p>,
+    steps: [
+      { tex: String.raw`P = 26 + 14 + 10 + 10 = 60`, say: "Calculamos el perímetro sumando los cuatro lados.", fig: { from: 0 } },
+      { tex: String.raw`A = \frac{(26 + 14) \cdot 8}{2} = \frac{320}{2} = 160`, say: "Calculamos el área con las dos bases y la altura.", fig: { from: 1 } },
+    ],
+    answer: "Perímetro 60 cm y área 160 cm²",
+  },
+  {
+    title: "Triángulo rectángulo",
+    level: "medio",
+    lesson: 2,
+    statement: <p>Los lados de un triángulo rectángulo miden 9 dm, 12 dm y 15 dm. Calcula su área y la altura sobre la hipotenusa.</p>,
+    steps: [
+      { tex: String.raw`A = \frac{9 \cdot 12}{2} = 54`, say: "Calculamos el área tomando los dos catetos como base y altura.", fig: { from: 0 } },
+      { tex: String.raw`\frac{15 \cdot a}{2} = 54`, say: "Calculamos el área otra vez, ahora con la hipotenusa como base y la altura a que buscamos.", fig: { from: 1 } },
+      { tex: String.raw`15 \cdot a = 108`, say: "Pasamos el 2 multiplicando al otro lado." },
+      { tex: String.raw`a = \frac{108}{15} = 7{{,}}2`, say: "Despejamos la altura dividiendo entre 15." },
+    ],
+    answer: "Área 54 dm² y altura 7,2 dm",
+  },
+  {
+    title: "Un hexágono regular",
+    level: "medio",
+    lesson: 3,
+    statement: <p>Calcula el perímetro y el área de un hexágono regular de 8 cm de lado y 6,9 cm de apotema.</p>,
+    steps: [
+      { tex: String.raw`P = 6 \cdot 8 = 48`, say: "Calculamos el perímetro: el hexágono tiene seis lados iguales.", fig: { from: 0 } },
+      { tex: String.raw`A = \frac{P \cdot a}{2} = \frac{48 \cdot 6{{,}}9}{2} = 165{{,}}6`, say: "Calculamos el área: seis triángulos iguales de base el lado y altura la apotema.", fig: { from: 1 } },
+    ],
+    answer: "Perímetro 48 cm y área 165,6 cm²",
+  },
+  {
     title: "El círculo",
     level: "reto",
     lesson: 4,
@@ -73,6 +143,33 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`80 - 12 = 68`, say: "Restamos la esquina al rectángulo." },
     ],
     answer: "La habitación tiene 68 m²",
+  },
+  {
+    title: "Una corona circular",
+    level: "reto",
+    lesson: 4,
+    statement: String.raw`Una pista tiene forma de corona circular entre dos circunferencias del mismo centro, de 7 m y 4 m de radio. Calcula su área y la longitud de sus dos bordes (usa $\pi = 3{,}14$).`,
+    steps: [
+      { tex: String.raw`A = \pi \cdot 7^2 - \pi \cdot 4^2 = 33\pi`, say: "Restamos al área del círculo grande la del círculo pequeño.", fig: { from: 0 } },
+      { tex: String.raw`33 \cdot 3{{,}}14 = 103{{,}}62`, say: "Sustituimos pi por 3,14 y calculamos el área." },
+      { tex: String.raw`P = 2\pi \cdot 7 + 2\pi \cdot 4 = 22\pi`, say: "Sumamos las longitudes de las dos circunferencias.", fig: { from: 2 } },
+      { tex: String.raw`22 \cdot 3{{,}}14 = 69{{,}}08`, say: "Sustituimos pi por 3,14 y calculamos el perímetro." },
+    ],
+    answer: "Área 103,62 m² y perímetro 69,08 m",
+  },
+  {
+    title: "Una ventana con arco",
+    level: "reto",
+    statement: String.raw`Una ventana es un rectángulo de 6 dm de ancho y 4 dm de alto, rematado arriba por un semicírculo cuyo diámetro es el ancho. Calcula la superficie del cristal y la longitud del marco (usa $\pi = 3{,}14$).`,
+    steps: [
+      { tex: String.raw`6 \cdot 4 = 24`, say: "Calculamos el área de la parte rectangular.", fig: { from: 0 } },
+      { tex: String.raw`\frac{3{{,}}14 \cdot 3^2}{2} = 14{{,}}13`, say: "Calculamos el área del semicírculo, que tiene 3 dm de radio: la mitad de un círculo.", fig: { from: 1 } },
+      { tex: String.raw`24 + 14{{,}}13 = 38{{,}}13`, say: "Sumamos las dos partes para obtener el cristal completo." },
+      { tex: String.raw`6 + 4 + 4 = 14`, say: "Calculamos el marco: primero los tres lados rectos (el de arriba ya no existe).", fig: { from: 3 } },
+      { tex: String.raw`3{{,}}14 \cdot 3 = 9{{,}}42`, say: "Calculamos el arco, que es media circunferencia: pi por el radio.", fig: { from: 4 } },
+      { tex: String.raw`14 + 9{{,}}42 = 23{{,}}42`, say: "Sumamos los lados rectos y el arco." },
+    ],
+    answer: "Cristal 38,13 dm² y marco 23,42 dm",
   },
 ];
 
@@ -252,7 +349,277 @@ function PlantaL({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Rectangulo, Triangulo, Romboide, Trapecio, Circulo, PlantaL];
+/** Cuadrado de 196 cm²: se nombra el lado y se recorre el borde. */
+function Cuadrado({ beat }: { beat: number }) {
+  const t = useTween(beat >= 3 ? 1 : 0, beat, 1400);
+  const s = 180,
+    x = 150,
+    y = 30;
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 280" role="img" aria-label="Cuadrado de 196 centímetros cuadrados">
+      <rect x={x} y={y} width={s} height={s} fill={`${C.curve}44`} stroke={C.ink} strokeWidth={2} />
+      <rect x={x} y={y} width={s} height={s} fill="none" stroke={C.derivative} strokeWidth={4} strokeDasharray={`${4 * s * t} ${4 * s}`} />
+      <text x={x + s / 2} y={y + s / 2 + 6} textAnchor="middle" fontSize={20} fill={C.ink}>
+        196 cm²
+      </text>
+      <Show at={1} beat={beat}>
+        <text x={x + s / 2} y={y + s + 28} textAnchor="middle" fontSize={18} fill={C.secant}>
+          {beat >= 2 ? "l = 14 cm" : "l"}
+        </text>
+        <text x={x + s + 10} y={y + s / 2 + 6} fontSize={18} fill={C.secant}>
+          {beat >= 2 ? "14" : "l"}
+        </text>
+      </Show>
+    </svg>
+  );
+}
+
+/** Rectángulo de 54 m² y base 4,5 m: se busca la altura. */
+function AlturaSolar({ beat }: { beat: number }) {
+  const x = 150,
+    y = 30,
+    w = 120,
+    h = 200;
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 280" role="img" aria-label="Rectángulo con la altura por averiguar">
+      <rect x={x} y={y} width={w} height={h} fill={`${C.curve}44`} stroke={C.ink} strokeWidth={2} />
+      <text x={x + w / 2} y={y + h / 2 + 6} textAnchor="middle" fontSize={19} fill={C.ink}>
+        54 m²
+      </text>
+      <text x={x + w / 2} y={y + h + 26} textAnchor="middle" fontSize={17} fill={C.ink}>
+        4,5 m
+      </text>
+      <text x={x - 10} y={y + h / 2 + 6} textAnchor="end" fontSize={17} fill={C.secant}>
+        {beat >= 3 ? "h = 12 m" : "h = ?"}
+      </text>
+      <Show at={1} beat={beat}>
+        <text x={x + w + 20} y={y + h / 2 + 6} fontSize={18} fill={C.curve}>
+          área = base · altura
+        </text>
+      </Show>
+    </svg>
+  );
+}
+
+/** Rombo con sus diagonales: encaja en un rectángulo del doble de área. */
+function Rombo({ beat }: { beat: number }) {
+  const t = useTween(beat >= 1 ? 1 : 0, beat, 1300);
+  const lap = useTween(beat >= 2 ? 1 : 0, beat, 1400);
+  const u = 16,
+    cx = 240,
+    cy = 130,
+    a = 8 * u,
+    b = 6 * u;
+  const per = 4 * Math.hypot(a, b);
+  const d = `M${cx - a},${cy} L${cx},${cy - b} L${cx + a},${cy} L${cx},${cy + b} z`;
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 280" role="img" aria-label="Rombo con sus diagonales">
+      <rect x={cx - a} y={cy - b} width={2 * a} height={2 * b} fill={`${C.muted}11`} stroke={C.muted} strokeDasharray="6 4" opacity={t} />
+      <path d={d} fill={`${C.curve}44`} stroke={C.ink} strokeWidth={2} />
+      <path d={d} fill="none" stroke={C.derivative} strokeWidth={4} strokeDasharray={`${per * lap} ${per}`} />
+      <line x1={cx - a} x2={cx + a} y1={cy} y2={cy} stroke={C.secant} strokeDasharray="4 4" />
+      <line x1={cx} x2={cx} y1={cy - b} y2={cy + b} stroke={C.secant} strokeDasharray="4 4" />
+      <text x={cx} y={cy + b + 26} textAnchor="middle" fontSize={17} fill={C.secant}>
+        16 cm
+      </text>
+      <text x={cx + a + 10} y={cy + 6} fontSize={17} fill={C.secant}>
+        12 cm
+      </text>
+      <text x={cx + a / 2 + 8} y={cy - b / 2 - 8} fontSize={17} fill={C.ink}>
+        10 cm
+      </text>
+    </svg>
+  );
+}
+
+/** Trapecio isósceles: se recorre el borde y después se rellena. */
+function TrapecioIsosceles({ beat }: { beat: number }) {
+  const lap = useTween(beat >= 1 ? 1 : 0, beat, 1500);
+  const fill = useTween(beat >= 2 ? 1 : 0, beat, 1200);
+  const u = 11,
+    x = 97,
+    y = 60,
+    B = 26 * u,
+    b = 14 * u,
+    h = 8 * u,
+    s = (B - b) / 2;
+  const per = B + b + 2 * Math.hypot(s, h);
+  const d = `M${x},${y + h} h${B} l${-s},${-h} h${-b} z`;
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 240" role="img" aria-label="Trapecio isósceles">
+      <path d={d} fill={`${C.curve}44`} fillOpacity={fill} stroke={C.ink} strokeWidth={2} />
+      <path d={d} fill="none" stroke={C.derivative} strokeWidth={4} strokeDasharray={`${per * lap} ${per}`} />
+      <line x1={x + s} x2={x + s} y1={y} y2={y + h} stroke={C.secant} strokeDasharray="4 4" />
+      <text x={x + B / 2} y={y + h + 26} textAnchor="middle" fontSize={17} fill={C.ink}>
+        26 cm
+      </text>
+      <text x={x + B / 2} y={y - 10} textAnchor="middle" fontSize={17} fill={C.ink}>
+        14 cm
+      </text>
+      <text x={x + s + 8} y={y + h / 2 + 6} fontSize={17} fill={C.secant}>
+        8 cm
+      </text>
+      <text x={x + B - s / 2 + 12} y={y + h / 2 + 6} fontSize={17} fill={C.ink}>
+        10 cm
+      </text>
+    </svg>
+  );
+}
+
+/** Triángulo rectángulo de catetos 9 y 12: la altura sobre la hipotenusa. */
+function TrianguloRectangulo({ beat }: { beat: number }) {
+  const fill = useTween(beat >= 1 ? 1 : 0, beat, 1200);
+  const u = 22,
+    ax = 60,
+    ay = 240,
+    bx = ax + 12 * u,
+    cy = ay - 9 * u;
+  const dx = bx - ax,
+    dy = ay - cy;
+  const k = (dy * dy) / (dx * dx + dy * dy);
+  const fx = ax + k * dx,
+    fy = cy + k * dy;
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 280" role="img" aria-label="Triángulo rectángulo y su altura sobre la hipotenusa">
+      <path d={`M${ax},${ay} L${bx},${ay} L${ax},${cy} z`} fill={`${C.curve}44`} fillOpacity={fill} stroke={C.ink} strokeWidth={2} />
+      <path d={`M${ax},${ay - 14} h14 v14`} fill="none" stroke={C.ink} strokeWidth={1.5} />
+      <text x={(ax + bx) / 2} y={ay + 26} textAnchor="middle" fontSize={17} fill={C.ink}>
+        12 dm
+      </text>
+      <text x={ax - 10} y={(ay + cy) / 2 + 6} textAnchor="end" fontSize={17} fill={C.ink}>
+        9 dm
+      </text>
+      <text x={(bx + ax) / 2 + 24} y={(ay + cy) / 2 - 12} fontSize={17} fill={C.ink}>
+        15 dm
+      </text>
+      <Show at={2} beat={beat}>
+        <line x1={ax} y1={ay} x2={fx} y2={fy} stroke={C.secant} strokeWidth={2} strokeDasharray="5 4" />
+        <text x={(ax + fx) / 2 + 8} y={(ay + fy) / 2 + 18} fontSize={18} fill={C.secant}>
+          a
+        </text>
+      </Show>
+    </svg>
+  );
+}
+
+/** Hexágono regular: perímetro y seis triángulos con la apotema como altura. */
+function Hexagono({ beat }: { beat: number }) {
+  const lap = useTween(beat >= 1 ? 1 : 0, beat, 1500);
+  const tri = useTween(beat >= 2 ? 1 : 0, beat, 1300);
+  const cx = 170,
+    cy = 130,
+    R = 112,
+    ap = (R * Math.sqrt(3)) / 2;
+  const pts = Array.from({ length: 6 }, (_, k) => [cx + R * Math.cos((k * Math.PI) / 3), cy + R * Math.sin((k * Math.PI) / 3)] as const);
+  const d = `M${pts.map((p) => p.join(",")).join(" L")} z`;
+  const per = 6 * R;
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 280" role="img" aria-label="Hexágono regular con su apotema">
+      <path d={d} fill={`${C.curve}44`} fillOpacity={tri} stroke={C.ink} strokeWidth={2} />
+      <path d={d} fill="none" stroke={C.derivative} strokeWidth={4} strokeDasharray={`${per * lap} ${per}`} />
+      {pts.map((p, k) => (
+        <line key={k} x1={cx} y1={cy} x2={p[0]} y2={p[1]} stroke={C.muted} strokeDasharray="4 4" opacity={tri} />
+      ))}
+      <line x1={cx} y1={cy} x2={cx} y2={cy + ap} stroke={C.secant} strokeWidth={2} />
+      <text x={cx + 8} y={cy + ap / 2 + 6} fontSize={17} fill={C.secant}>
+        a = 6,9 cm
+      </text>
+      <text x={cx} y={cy + ap + 24} textAnchor="middle" fontSize={17} fill={C.ink}>
+        l = 8 cm
+      </text>
+      <Show at={2} beat={beat}>
+        <text x={320} y={cy} fontSize={18} fill={C.curve}>
+          6 triángulos iguales
+        </text>
+      </Show>
+    </svg>
+  );
+}
+
+/** Corona circular de radios 7 y 4. */
+function Corona({ beat }: { beat: number }) {
+  const t = useTween(beat >= 1 ? 1 : 0, beat, 1300);
+  const edge = useTween(beat >= 3 ? 1 : 0, beat, 1300);
+  const cx = 180,
+    cy = 140,
+    R = 112,
+    r = 64;
+  const ring = `M${cx - R},${cy} a${R},${R} 0 1,0 ${2 * R},0 a${R},${R} 0 1,0 ${-2 * R},0 z M${cx - r},${cy} a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 ${-2 * r},0 z`;
+  const LR = 2 * Math.PI * R,
+    Lr = 2 * Math.PI * r;
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 280" role="img" aria-label="Corona circular">
+      <path d={ring} fillRule="evenodd" fill={`${C.curve}44`} fillOpacity={t} />
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke={C.ink} strokeWidth={2} />
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={C.ink} strokeWidth={2} />
+      <circle cx={cx} cy={cy} r={R} fill="none" stroke={C.derivative} strokeWidth={4} strokeDasharray={`${LR * edge} ${LR}`} />
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={C.derivative} strokeWidth={4} strokeDasharray={`${Lr * edge} ${Lr}`} />
+      <line x1={cx} y1={cy} x2={cx + R * 0.7} y2={cy - R * 0.7} stroke={C.secant} strokeWidth={2} />
+      <line x1={cx} y1={cy} x2={cx - r} y2={cy} stroke={C.secant} strokeWidth={2} />
+      <text x={cx + R * 0.35 + 6} y={cy - R * 0.35 - 6} fontSize={17} fill={C.secant}>
+        7 m
+      </text>
+      <text x={cx - r / 2} y={cy - 8} textAnchor="middle" fontSize={17} fill={C.secant}>
+        4 m
+      </text>
+      <Show at={3} beat={beat}>
+        <text x={320} y={cy} fontSize={18} fill={C.derivative}>
+          dos bordes
+        </text>
+      </Show>
+    </svg>
+  );
+}
+
+/** Ventana: rectángulo con semicírculo encima. */
+function Ventana({ beat }: { beat: number }) {
+  const rect = useTween(beat >= 1 ? 1 : 0, beat, 1100);
+  const semi = useTween(beat >= 2 ? 1 : 0, beat, 1100);
+  const side = useTween(beat >= 4 ? 1 : 0, beat, 1100);
+  const arc = useTween(beat >= 5 ? 1 : 0, beat, 1100);
+  const x = 150,
+    yb = 250,
+    w = 180,
+    h = 120,
+    r = w / 2,
+    yt = yb - h;
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 280" role="img" aria-label="Ventana con arco semicircular">
+      <rect x={x} y={yt} width={w} height={h} fill={`${C.curve}44`} fillOpacity={rect} />
+      <path d={`M${x + w},${yt} A${r},${r} 0 0 0 ${x},${yt} z`} fill={`${C.secant}44`} fillOpacity={semi} />
+      <path d={`M${x},${yt} V${yb} H${x + w} V${yt} A${r},${r} 0 0 0 ${x},${yt}`} fill="none" stroke={C.ink} strokeWidth={2} />
+      <path d={`M${x},${yt} V${yb} H${x + w} V${yt}`} fill="none" stroke={C.derivative} strokeWidth={4.5} opacity={side} />
+      <path d={`M${x + w},${yt} A${r},${r} 0 0 0 ${x},${yt}`} fill="none" stroke={C.curve} strokeWidth={4.5} opacity={arc} />
+      <text x={x + w / 2} y={yb + 24} textAnchor="middle" fontSize={17} fill={C.ink}>
+        6 dm
+      </text>
+      <text x={x - 10} y={yt + h / 2 + 6} textAnchor="end" fontSize={17} fill={C.ink}>
+        4 dm
+      </text>
+      <line x1={x + w / 2} y1={yt} x2={x + w} y2={yt} stroke={C.secant} strokeWidth={1.5} strokeDasharray="4 4" />
+      <text x={x + w * 0.75} y={yt - 6} textAnchor="middle" fontSize={15} fill={C.secant}>
+        r = 3 dm
+      </text>
+    </svg>
+  );
+}
+
+const FIGURES: (ExerciseFigure | null)[] = [
+  Rectangulo,
+  Triangulo,
+  Cuadrado,
+  AlturaSolar,
+  Romboide,
+  Trapecio,
+  Rombo,
+  TrapecioIsosceles,
+  TrianguloRectangulo,
+  Hexagono,
+  Circulo,
+  PlantaL,
+  Corona,
+  Ventana,
+];
 
 export default function AreasEjercicios() {
   return <ExerciseNotebook id="e1e-areas" title="Áreas y perímetros" level="1.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

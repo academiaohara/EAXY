@@ -105,9 +105,9 @@ export function KeplerFb1Explorador({ block }: { block: ToolBlock }) {
       </Svg>
       <Readout>
         <Stat color={MANIM.blue} label="Periodo T = a^(3/2) (3.ª ley, T en años y a en UA)">{`${fin(T, f2)} años`}</Stat>
-        <Stat color={MANIM.green} label="Perihelio · afelio">{`${f2(el.perihelio)} UA · ${f2(el.afelio)} UA`}</Stat>
-        <Stat color={MANIM.yellow} label="Distancia actual al Sol · velocidad">{`${f2(r)} UA · ${fin(v / 1000, f1)} km/s`}</Stat>
-        <Stat color={MANIM.orange} label="Velocidad en perihelio · en afelio">{`${fin(vP / 1000, f1)} km/s · ${fin(vA / 1000, f1)} km/s (cociente ${fin(vP / vA, f2)} = (1+e)/(1−e))`}</Stat>
+        <Stat color={MANIM.green} label="Perihelio; afelio">{`${f2(el.perihelio)} UA; ${f2(el.afelio)} UA`}</Stat>
+        <Stat color={MANIM.yellow} label="Distancia actual al Sol; velocidad">{`${f2(r)} UA; ${fin(v / 1000, f1)} km/s`}</Stat>
+        <Stat color={MANIM.orange} label="Velocidad en perihelio; en afelio">{`${fin(vP / 1000, f1)} km/s · ${fin(vA / 1000, f1)} km/s (cociente ${fin(vP / vA, f2)} = (1+e)/(1−e))`}</Stat>
         <Stat color={MANIM.purple} label="T²/a³ (constante para todo el sistema solar)">{`${fin(T * T / (s.a ** 3), f2)} años²/UA³`}</Stat>
       </Readout>
       <Note>Las <b>leyes de Kepler</b> describen el movimiento planetario. <b>1.ª</b>: las órbitas son <b>elipses</b> con el Sol en uno de los focos. <b>2.ª (ley de las áreas)</b>: el radio vector barre <b>áreas iguales en tiempos iguales</b>, de modo que la velocidad es mayor en el <b>perihelio</b> (mínima distancia) que en el <b>afelio</b>; equivale a la conservación del <b>momento angular</b> (<b>r·v·sen φ = constante</b>, fuerza central). <b>3.ª</b>: <b>T² = k·a³</b> con k la misma para todos los planetas del Sol (k = 4π²/GM). Si e = 0 la órbita es una circunferencia y la velocidad es constante. La velocidad en cualquier punto sale de la ecuación <b>vis-viva</b>, que no es más que la conservación de la energía.</Note>
@@ -189,7 +189,7 @@ export function SateliteFb1Explorador({ block }: { block: ToolBlock }) {
         <Stat color={MANIM.green} label="Velocidad orbital v = √(G·M/r)">{`${fin(vOrbital(cu.M, r) / 1000, f2)} km/s`}</Stat>
         <Stat color={MANIM.purple} label="Periodo T = 2π·√(r³/GM)">{`${fin(T / 3600, f2)} h (${fin(T / 60, f1)} min)`}</Stat>
         <Stat color={MANIM.orange} label="Velocidad de escape desde la superficie √(2GM/R)">{`${fin(esc / 1000, f2)} km/s`}</Stat>
-        <Stat color={MANIM.yellow} label="Velocidad de escape desde esta órbita">{`${fin(vEscape(cu.M, r) / 1000, f2)} km/s (= √2 · v orbital)`}</Stat>
+        <Stat color={MANIM.yellow} label="Velocidad de escape desde esta órbita">{`${fin(vEscape(cu.M, r) / 1000, f2)} km/s (= √2; v orbital)`}</Stat>
         <Stat color={MANIM.blue} label="Órbita geoestacionaria (T = 23 h 56 min) en este astro">{`r = ${cient(rGeo)} m · altura ${fin((rGeo - cu.R) / 1000, (v) => fmtEs(v, 0))} km`}</Stat>
       </Readout>
       <Note>En una <b>órbita circular</b> la fuerza gravitatoria es la <b>fuerza centrípeta</b>: G·M·m/r² = m·v²/r → <b>v = √(G·M/r)</b>: no depende de la masa del satélite y es <b>menor cuanto más lejos</b>. El <b>periodo</b> es T = 2π·r/v (3.ª ley de Kepler: T² = 4π²·r³/(G·M)). Un satélite <b>geoestacionario</b> tiene T = 24 h, queda fijo sobre un punto del ecuador, y su radio orbital es ≈ 42 164 km (unos 35 786 km de altura sobre la superficie). La <b>velocidad de escape</b> es la mínima para alejarse hasta el infinito (Em = 0): <b>v_e = √(2·G·M/R)</b> = √2·v_orbital rasante (≈ 11,2 km/s en la Tierra). Si a esa altura el valor sale menor que la superficie, el satélite chocaría con el astro.</Note>
@@ -232,7 +232,7 @@ export function EnergiaOrbitalFb1Explorador({ block }: { block: ToolBlock }) {
         <circle cx={210} cy={95} r={Math.min(92, 22 * s.r2)} fill="none" stroke={MANIM.orange} strokeWidth={2} strokeDasharray="5 5" />
       </Svg>
       <Readout>
-        <Stat color={MANIM.green} label="Órbita inicial: Ec · Ep · Em">{`${cient(Ec1)} J · ${cient(Ep1)} J · ${cient(E1)} J`}</Stat>
+        <Stat color={MANIM.green} label="Órbita inicial: Ec; Ep; Em">{`${cient(Ec1)} J; ${cient(Ep1)} J; ${cient(E1)} J`}</Stat>
         <Stat color={MANIM.orange} label="Órbita final: Em = −G·M·m/(2r)">{`${cient(E2)} J`}</Stat>
         <Stat color={MANIM.yellow} label="Energía necesaria para cambiar de órbita ΔEm">{`${cient(c.dE)} J (${c.dE >= 0 ? "hay que aportarla" : "se libera"})`}</Stat>
         <Stat color={MANIM.purple} label="Velocidades orbitales (inicial → final)">{`${fin(c.v1 / 1000, f2)} → ${fin(c.v2 / 1000, f2)} km/s`}</Stat>

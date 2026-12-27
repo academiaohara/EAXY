@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -100,7 +100,7 @@ export default function R03ValorAbsoluto() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · valor absoluto">La distancia al cero</PageHeading>
+              <PageHeading eyebrow="Explicar; valor absoluto">La distancia al cero</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">−5 y 5 están a la misma distancia del 0.</p>
@@ -134,7 +134,7 @@ export default function R03ValorAbsoluto() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · por casos">Definición por casos y propiedades</PageHeading>
+              <PageHeading eyebrow="Explicar; por casos">Definición por casos y propiedades</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -173,7 +173,7 @@ export default function R03ValorAbsoluto() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · distancia">Distancia entre dos números</PageHeading>
+              <PageHeading eyebrow="Explicar; distancia">Distancia entre dos números</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Distancia entre −4 y 3:</p>
@@ -199,16 +199,14 @@ export default function R03ValorAbsoluto() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">|x − 2| = 3</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">|x − 2| = 3</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Toca en la recta <strong>todos</strong> los números que están a <strong>distancia 3 del 2</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -41,7 +41,7 @@ const ETHER = template(
   [[0, 1, 1], [1, 2, 1], [0, 3, 1], [0, 4, 1], [0, 5, 1], [2, 6, 1], [2, 7, 1], [2, 8, 1]],
 );
 
-describe("Física y Química 4.º ESO · 06 Química del carbono", () => {
+describe("Física y Química 4.º ESO; 06 Química del carbono", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     const slugs = ["el-carbono-y-sus-enlaces", "hidrocarburos", "grupos-funcionales", "combustibles-fosiles-petroleo", "polimeros-biomoleculas"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq4`)).toBe(`fq4-${23 + i}`));
@@ -104,6 +104,19 @@ describe("Física y Química 4.º ESO · 06 Química del carbono", () => {
     }
   });
 
+  it("se puede duplicar y retirar un enlace directamente en la cadena", () => {
+    openAt("fq4-24", 2);
+    render(<L24 />);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Añadir carbono");
+    click("Enlace 2 con 3");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+    click("Enlace 2 con 3");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "false");
+  });
+
   it("el eteno se construye pulsando en la mesa", () => {
     openAt("fq4-23", 2);
     render(<L23 />);
@@ -122,5 +135,57 @@ describe("Física y Química 4.º ESO · 06 Química del carbono", () => {
     join(1, 5);
     fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
     expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("cada quemador se puede apagar por separado", () => {
+    openAt("fq4-26", 2);
+    render(<L26 />);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Quemador 8 · encender");
+    click("Quemador 5 · encender");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+    click("Quemador 8 · apagar");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
+  });
+
+  it("se pueden combinar unidades y cortar el último eslabón", () => {
+    openAt("fq4-27", 2);
+    render(<L27 />);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Incorporar 3 de etileno");
+    click("Incorporar 3 de etileno");
+    click("Incorporar 1 de etileno");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+    click("Cortar un eslabón");
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
+  });
+
+  it("ninguna hoja de reto usa cuadros de texto", () => {
+    for (const [id, Comp] of LESSONS) {
+      openAt(id, 2);
+      render(<Comp />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+    }
+  });
+
+  it("ningún SVG genera NaN o Infinity en su geometría", () => {
+    for (const [id, Comp] of LESSONS) {
+      for (const page of [0, 1, 2]) {
+        openAt(id, page);
+        const { container } = render(<Comp />);
+        for (const el of container.querySelectorAll("svg [d], svg [x1], svg [y1], svg [x2], svg [y2], svg [points]")) {
+          for (const attr of ["d", "x1", "y1", "x2", "y2", "points"]) {
+            const val = el.getAttribute(attr);
+            if (val !== null) expect(val).not.toMatch(/NaN|Infinity/);
+          }
+        }
+        cleanup();
+      }
+    }
   });
 });

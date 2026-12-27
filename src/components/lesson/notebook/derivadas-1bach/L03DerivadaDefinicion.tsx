@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { useTween } from "../tween";
@@ -146,7 +146,7 @@ export default function L03DerivadaDefinicion() {
           return <BasicsSheet beat={beat} p={state.p} onP={(p) => setState((s) => ({ ...s, p }))} />;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               La velocidad en una caída libre
             </PageHeading>
             <div className="nb-columns">
@@ -158,9 +158,7 @@ export default function L03DerivadaDefinicion() {
                 </p>
                 <p className="nb-caption">Arrastra el asa H. Se mueve de 0,2 en 0,2.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -206,7 +204,7 @@ function GeneralSheet({ a, beat, onA }: { a: number; beat: number; onA: (a: numb
   ];
   return (
     <>
-      <PageHeading eyebrow="Desarrollar · un punto cualquiera">
+      <PageHeading eyebrow="Desarrollar; un punto cualquiera">
         La derivada de x² en cualquier punto
       </PageHeading>
       <div className="nb-columns">
@@ -246,7 +244,7 @@ function FactorSheet({ beat }: { beat: number }) {
   const a = 1;
   return (
     <>
-      <PageHeading eyebrow="Desarrollar · otra forma">
+      <PageHeading eyebrow="Desarrollar; otra forma">
         Con x − a: factorizar y simplificar
       </PageHeading>
       <div className="nb-columns">
@@ -285,7 +283,7 @@ function BasicsSheet({ beat, p, onP }: { beat: number; p: number; onP: (p: numbe
     slope = item.d(p);
   return (
     <>
-      <PageHeading eyebrow="Resumir · cuatro derivadas básicas">
+      <PageHeading eyebrow="Resumir; cuatro derivadas básicas">
         Más derivadas por la definición
       </PageHeading>
       <div className="nb-columns">
@@ -307,7 +305,7 @@ function BasicsSheet({ beat, p, onP }: { beat: number; p: number; onP: (p: numbe
                 <Line plot={plot} through={[p, fp]} slope={slope} color={C.tangent} dashed />
                 <PointOnCurve plot={plot} f={item.f} x={p} name="P" color={C.curve} side={-1} min={-1.6} max={1.6} onMove={onP} />
                 <text x={plot.left + 8} y={plot.top + 18} fill={C.tangent} fontSize={15}>
-                  {item.name} · pendiente {slope.toLocaleString("es-ES", { maximumFractionDigits: 2 })}
+                  {item.name}; pendiente {slope.toLocaleString("es-ES", { maximumFractionDigits: 2 })}
                 </text>
               </>
             )}

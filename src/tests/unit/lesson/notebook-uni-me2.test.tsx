@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import G01 from "@/components/lesson/notebook/uni-me/G01Maquina";
 import G02 from "@/components/lesson/notebook/uni-me/G02Fasores";
@@ -37,7 +37,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("University · Máquinas Eléctricas · Tema 2 Generadores I", () => {
+describe("University; Máquinas Eléctricas; Tema 2 Generadores I", () => {
   it("el catálogo abre las cinco libretas del tema 2", () => {
     const topic = UNIVERSITY_SUBJECTS.find((s) => s.slug === "maquinas-electricas")!.topics[1]!;
     expect(topic.title).toBe("Generadores I");
@@ -141,12 +141,62 @@ describe("University · Máquinas Eléctricas · Tema 2 Generadores I", () => {
     press(control(/^excitación/), "ArrowLeft");
     expect(check()).toBe("false");
   });
+
+  it("las ilustraciones del tema 2 dibujan geometría SVG válida sin NaN ni cuadros de texto en los retos", () => {
+    const geomAttrs = ["d", "x1", "y1", "x2", "y2", "cx", "cy", "width", "height", "points"];
+    for (const [id, Lesson, sheets, reto] of LESSONS) {
+      let graphSheets = 0;
+      for (let page = 0; page < sheets; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        if (page === reto) expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+        for (let step = 0; step < 4; step += 1) {
+          const svg = container.querySelector("svg.nb-graph");
+          if (svg) {
+            if (step === 0) graphSheets += 1;
+            expect(svg.getAttribute("viewBox")).toBe("0 0 480 320");
+            for (const el of svg.querySelectorAll("*")) {
+              for (const attr of geomAttrs) {
+                const val = el.getAttribute(attr);
+                if (val !== null) expect(val).not.toMatch(/NaN|Infinity/);
+              }
+            }
+          }
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
+      expect(graphSheets).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("todas las hojas del tema 2 tienen dudas del tutor accesibles en un clic desde Illi", () => {
+    for (const [id, Lesson, sheets] of LESSONS) {
+      for (let page = 0; page < sheets; page += 1) {
+        openAt(id, page);
+        render(<Lesson />);
+        fireEvent.click(screen.getByTestId("lesson-tutor-button"));
+        expect(screen.getByTestId("tutor-panel")).toBeInTheDocument();
+        const optionsBox = screen.getByTestId("tutor-help-options");
+        const doubtButtons = within(optionsBox)
+          .getAllByRole("button")
+          .filter((btn) => btn.getAttribute("data-testid") !== "tutor-help-option-nada");
+        expect(doubtButtons.length).toBeGreaterThanOrEqual(2);
+        fireEvent.click(doubtButtons[0]!);
+        expect(screen.getByTestId("tutor-panel-log").querySelectorAll("[data-testid='tutor-log-explanation']").length).toBeGreaterThanOrEqual(1);
+        cleanup();
+      }
+    }
+  });
 });
 
-describe("University · Máquinas Eléctricas · Tema 2: ejercicios resueltos", () => {
-  it("siete ejercicios, uno por tipo de problema, con la lección que practican", () => {
-    expect(EXERCISES).toHaveLength(12);
-    expect(UNIVERSITY_SUBJECTS[0]!.topics[1]!.exercises).toBe(EXERCISES.length);
+describe("University; Máquinas Eléctricas; Tema 2: ejercicios resueltos", () => {
+  it("los 10 problemas de los apuntes, cada uno con su tipo, su origen y la lección que practican", () => {
+    expect(EXERCISES).toHaveLength(10);
+    for (const spec of EXERCISES) expect(spec.source && spec.kind).toBeTruthy();
+    expect(UNIVERSITY_SUBJECTS.find((s) => s.slug === "maquinas-electricas")!.topics[1]!.exercises).toBe(EXERCISES.length);
     for (const spec of EXERCISES) {
       expect(spec.lesson).toBeGreaterThanOrEqual(1);
       expect(spec.lesson).toBeLessThanOrEqual(5);
@@ -166,7 +216,7 @@ describe("University · Máquinas Eléctricas · Tema 2: ejercicios resueltos", 
       openAt("me2-ejercicios", page);
       render(<GeneradoresIEjercicios />);
       expect(screen.getByRole("heading", { level: 2 }).textContent).toContain(EXERCISES[page]!.title);
-      const all = screen.queryByRole("button", { name: "Ver todo" });
+      const all = screen.queryAllByRole("button", { name: /^Ir al paso/ }).at(-1);
       if (all) fireEvent.click(all);
       cleanup();
     }

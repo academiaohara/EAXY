@@ -1,13 +1,14 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { plainRelation } from "../format";
 import { Curve, Dot, Ejes } from "../ejercicios/ejes";
-import { Scale } from "../fq2/movimiento";
+import { Bandeja } from "./electricidad";
+import { Arrow } from "../fq2/fuerzas";
 import { Battery, Meter, Resistor, Wire } from "./circuito";
 
 /** Física y Química 3.º ESO · 09 Electricidad · 3. Resistencia y ley de Ohm. */
@@ -67,12 +68,12 @@ export default function L42Ohm() {
   ];
 
   return (
-    <Notebook lessonId="fq3-42" title="Resistencia y ley de Ohm" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-42" title="Resistencia y ley de Ohm" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · oponerse a la corriente">Resistencia eléctrica</PageHeading>
+              <PageHeading eyebrow="Explicar; oponerse a la corriente">Resistencia eléctrica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -85,18 +86,31 @@ export default function L42Ohm() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Hilo corto y grueso frente a hilo largo y fino">
-                    <rect x={80} y={100} width={120} height={20} rx={4} fill={`${C.secant}88`} />
-                    <text x={140} y={145} textAnchor="middle" fontSize={13} fill={C.ink}>
-                      corto y grueso: poca R
+                    {/* Tarjeta 1: Corto y grueso */}
+                    <rect x={28} y={24} width={424} height={124} rx={12} fill="#fffef7" stroke={C.tangent} strokeWidth={1.3} />
+                    <text x={240} y={50} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.tangent}>
+                      Corto y grueso → pasa fácil (poca R)
                     </text>
-                    {beat >= 1 && (
-                      <>
-                        <rect x={60} y={210} width={360} height={5} rx={2} fill={`${C.secant}88`} />
-                        <text x={240} y={240} textAnchor="middle" fontSize={13} fill={C.ink}>
-                          largo y fino: mucha R
-                        </text>
-                      </>
-                    )}
+                    <rect x={150} y={76} width={160} height={30} rx={6} fill={`${C.secant}44`} stroke={C.ink} strokeWidth={1.5} />
+                    {[78, 88, 98].map((ay) => (
+                      <Arrow key={ay} x1={164} y1={ay} x2={296} y2={ay} color={C.curve} width={1.8} />
+                    ))}
+                    <text x={230} y={130} textAnchor="middle" fontSize={11.5} fill={C.muted}>
+                      mucha sección (S) · poca longitud (L)
+                    </text>
+
+                    {/* Tarjeta 2: Largo y fino */}
+                    <g opacity={beat >= 1 ? 1 : 0.15}>
+                      <rect x={28} y={168} width={424} height={124} rx={12} fill="#fffef7" stroke={C.derivative} strokeWidth={1.3} />
+                      <text x={240} y={194} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.derivative}>
+                        Largo y fino → cuesta más pasar (mucha R)
+                      </text>
+                      <rect x={58} y={230} width={364} height={8} rx={3} fill={`${C.secant}55`} stroke={C.ink} strokeWidth={1.3} />
+                      <Arrow x1={74} y1={234} x2={140} y2={234} color={C.derivative} width={1.6} />
+                      <text x={240} y={268} textAnchor="middle" fontSize={11.5} fill={C.muted}>
+                        mucha longitud (L) · poca sección (S)
+                      </text>
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -105,7 +119,7 @@ export default function L42Ohm() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · V = I · R">La ley de Ohm</PageHeading>
+              <PageHeading eyebrow="Explicar; V = I; R">La ley de Ohm</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -121,13 +135,29 @@ export default function L42Ohm() {
                   <Ejes x0={0} x1={0.5} y0={0} y1={15} sx={0.1} sy={3} label="Gráfica tensión-intensidad de una resistencia de 30 ohmios">
                     {(a) => (
                       <>
+                        <text x={a.X(0.02)} y={a.Y(14)} fontSize={12} fill={C.muted}>
+                          V (V)
+                        </text>
+                        <text x={a.X(0.49)} y={a.Y(0.8)} textAnchor="end" fontSize={12} fill={C.muted}>
+                          I (A)
+                        </text>
+                        <line x1={a.X(0.3)} y1={a.Y(0)} x2={a.X(0.3)} y2={a.Y(9)} stroke={C.muted} strokeWidth={1.2} strokeDasharray="3 3" />
+                        <line x1={a.X(0)} y1={a.Y(9)} x2={a.X(0.3)} y2={a.Y(9)} stroke={C.muted} strokeWidth={1.2} strokeDasharray="3 3" />
                         <Curve a={a} f={(i) => 30 * i} from={0} to={0.5} color={C.curve} />
-                        <Dot a={a} x={0.3} y={9} color={C.derivative} label="(0,3 A, 9 V)" />
-                        {beat >= 1 && <Curve a={a} f={(i) => 15 * i} from={0} to={0.5} color={C.muted} dashed />}
+                        <Dot a={a} x={0.3} y={9} color={C.derivative} />
+                        <text x={a.X(0.315)} y={a.Y(8.05)} fontSize={12} fontWeight={600} fill={C.derivative}>0,3 A · 9 V</text>
+                        <rect x={a.X(0.28)} y={a.Y(14.1)} width={104} height={22} rx={7} fill="#fffef7" stroke={C.curve} strokeWidth={1.1} />
+                        <text x={a.X(0.28) + 52} y={a.Y(14.1) + 15} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.curve}>
+                          pendiente = 30 Ω
+                        </text>
                         {beat >= 1 && (
-                          <text x={a.X(0.42)} y={a.Y(5.4)} fontSize={12} fill={C.muted}>
-                            15 Ω
-                          </text>
+                          <>
+                            <Curve a={a} f={(i) => 15 * i} from={0} to={0.5} color={C.muted} dashed />
+                            <rect x={a.X(0.38)} y={a.Y(5.6)} width={56} height={22} rx={7} fill="#fffef7" stroke={C.muted} strokeWidth={1} />
+                            <text x={a.X(0.38) + 28} y={a.Y(5.6) + 15} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.muted}>
+                              15 Ω
+                            </text>
+                          </>
                         )}
                       </>
                     )}
@@ -138,26 +168,33 @@ export default function L42Ohm() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Elige la resistencia</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Elige la resistencia</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Un circuito tiene una pila de 12 V y una resistencia. ¿Qué resistencia hay que poner para que el amperímetro marque 0,6 A?</p>
-                <p className="nb-caption">Arrastra el punto de la escala de resistencia.</p>
+                <p className="nb-caption">Elige una resistencia de la bandeja para montarla en el circuito. Observa cómo cambia la lectura del amperímetro.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: resistencia para que pasen 0,6 amperios">
-                  <Wire points={[[90, 150], [90, 60], [380, 60], [380, 136]]} color={solved ? C.tangent : C.ink} />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: resistencia para que pasen 0,6 amperios">
+                  <Wire points={[[90, 150], [90, 62], [380, 62], [380, 136]]} color={solved ? C.tangent : C.ink} />
                   <Wire points={[[90, 190], [90, 240], [380, 240], [380, 180]]} color={solved ? C.tangent : C.ink} />
                   <Battery x={90} y={170} label="12 V" />
                   <Resistor x={380} y={158} vertical label={`${state.R} Ω`} />
-                  <Meter x={235} y={60} letter="A" reading={`I ${plainRelation(I, 2)} A`} color={solved ? C.tangent : C.point} />
-                  <Scale x0={110} y={290} width={240} min={10} max={60} step={10} value={state.R} label="R" unit="Ω" color={C.ink} onChange={(R) => setState((s) => (s.R === R ? s : { R, checked: false }))} />
+                  <Meter x={235} y={62} letter="A" reading={`I ${plainRelation(I, 2)} A`} color={solved ? C.tangent : C.point} />
+
+                  <rect x={144} y={128} width={182} height={60} rx={11} fill="#fffef7" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.3} pointerEvents="none" />
+                  <text x={235} y={152} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={solved ? C.tangent : C.ink} pointerEvents="none">
+                    {`I = 12 V / ${state.R} Ω`}
+                  </text>
+                  <text x={235} y={174} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.tangent} pointerEvents="none">
+                    meta: I = 0,6 A
+                  </text>
+
+                  <Bandeja value={state.R} choose={R => setState({R,checked:false})} />
                 </svg>
               </div>
             </div>

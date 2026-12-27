@@ -19,7 +19,7 @@ const LESSONS = [
   ["fq4-41", L41],
 ] as const;
 
-describe("Física y Química 4.º ESO · 09 Fuerzas gravitatorias", () => {
+describe("Física y Química 4.º ESO; 09 Fuerzas gravitatorias", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     const slugs = ["ley-gravitacion-universal", "peso-cuerpos-celestes", "orbitas-satelites", "fenomenos-astronomicos"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq4`)).toBe(`fq4-${38 + i}`));
@@ -40,10 +40,10 @@ describe("Física y Química 4.º ESO · 09 Fuerzas gravitatorias", () => {
     expect(checkDistance(2).ok).toBe(true);
     expect(checkDistance(3).message).toMatch(/F₀ \/ 9/);
     expect(checkPlanet(2, 2).ok).toBe(true);
-    expect(checkPlanet(1, 1).message).toMatch(/= 600 N/);
-    expect(checkPlanet(1, 3).message).toMatch(/≈ 1,11 m\/s²/);
+    expect(checkPlanet(1, 1).message).toMatch(/=\s600 N/);
+    expect(checkPlanet(1, 3).message).toMatch(/≈\s1,11 m\/s²/);
     expect(checkOrbit(4).ok).toBe(true);
-    expect(checkOrbit(2).message).toMatch(/≈ 5,66 h/);
+    expect(checkOrbit(2).message).toMatch(/≈\s5,66 h/);
     expect(checkFullMoon(0).ok).toBe(true);
     expect(checkFullMoon(4).message).toMatch(/luna nueva/);
     expect(checkFullMoon(2).message).toMatch(/un cuarto/);
@@ -77,15 +77,70 @@ describe("Física y Química 4.º ESO · 09 Fuerzas gravitatorias", () => {
     }
   });
 
-  it("el planeta se diseña con el teclado en los dos carriles", () => {
+  it("el planeta se diseña con el teclado cambiando masa y radio", () => {
     openAt("fq4-39", 2);
     render(<L39 />);
-    const rail = (name: string) => screen.getByRole("button", { name: new RegExp(`^${name}: `) });
-    fireEvent.keyDown(rail("masa"), { key: "ArrowRight" });
-    fireEvent.keyDown(rail("radio"), { key: "ArrowRight" });
-    fireEvent.keyDown(rail("radio"), { key: "ArrowRight" });
-    fireEvent.keyDown(rail("radio"), { key: "ArrowLeft" });
+    const surface = () => screen.getByRole("button", { name: /^radio: / });
+    fireEvent.keyDown(screen.getByRole("button", { name: "Masa de 2 Tierras" }), { key: "Enter" });
+    fireEvent.keyDown(surface(), { key: "ArrowRight" });
+    fireEvent.keyDown(surface(), { key: "ArrowRight" });
+    fireEvent.keyDown(surface(), { key: "ArrowLeft" });
     fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
     expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("se duplica la separación entre las esferas", () => {
+    openAt("fq4-38", 2);
+    render(<L38 />);
+    for (let i = 0; i < 2; i++) fireEvent.keyDown(screen.getByRole("button", { name: /^Separación de/ }), { key: "ArrowRight" });
+    fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("el satélite se coloca en la órbita de 16 horas", () => {
+    openAt("fq4-40", 2);
+    render(<L40 />);
+    for (let i = 0; i < 4; i++) fireEvent.keyDown(screen.getByRole("button", { name: /^Radio orbital/ }), { key: "ArrowRight" });
+    fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("se distinguen la luna nueva y la llena desde la Tierra", () => {
+    openAt("fq4-41", 2);
+    render(<L41 />);
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Luna en posición 5 de 8");
+    expect(screen.getByText("0 % iluminado")).toBeTruthy();
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
+    click("Luna en posición 1 de 8");
+    expect(screen.getByText("100 % iluminado")).toBeTruthy();
+    click("Comprobar construcción");
+    expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("ninguna hoja de reto usa cuadros de texto", () => {
+    for (const [id, Comp] of LESSONS) {
+      openAt(id, 2);
+      render(<Comp />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+    }
+  });
+
+  it("ningún SVG genera NaN o Infinity en su geometría", () => {
+    for (const [id, Comp] of LESSONS) {
+      for (const page of [0, 1, 2]) {
+        openAt(id, page);
+        const { container } = render(<Comp />);
+        for (const el of container.querySelectorAll("svg [d], svg [x1], svg [y1], svg [x2], svg [y2], svg [points]")) {
+          for (const attr of ["d", "x1", "y1", "x2", "y2", "points"]) {
+            const val = el.getAttribute(attr);
+            if (val !== null) expect(val).not.toMatch(/NaN|Infinity/);
+          }
+        }
+        cleanup();
+      }
+    }
   });
 });

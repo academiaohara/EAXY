@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -158,7 +158,7 @@ export default function T42FuncionMxN() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · término independiente y pendiente">Pendiente y ordenada en el origen</PageHeading>
+              <PageHeading eyebrow="Explicar; término independiente y pendiente">Pendiente y ordenada en el origen</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -210,7 +210,7 @@ export default function T42FuncionMxN() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · de la fórmula al plano">Representar y = mx + n</PageHeading>
+              <PageHeading eyebrow="Explicar; de la fórmula al plano">Representar y = mx + n</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -261,7 +261,7 @@ export default function T42FuncionMxN() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · misma inclinación">Rectas paralelas</PageHeading>
+              <PageHeading eyebrow="Explicar; misma inclinación">Rectas paralelas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -293,7 +293,7 @@ export default function T42FuncionMxN() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Representa y = −2x + 5</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Representa y = −2x + 5</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -306,9 +306,7 @@ export default function T42FuncionMxN() {
                 </Note>
                 <Formula tex={texLineFrac(slope, state.yN)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

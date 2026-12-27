@@ -126,7 +126,7 @@ export function TrazaExplorador({ block }: { block: ToolBlock }) {
           ))}
           <div className="mt-2 text-xs uppercase tracking-wide text-[color:var(--stage-muted,#b8c2d0)]">Pantalla</div>
           <div className="font-bold" style={{ color: MANIM.green }}>
-            {est.salida.length ? est.salida.join(" · ") : "—"}
+            {est.salida.length ? est.salida.join("; ") : "—"}
           </div>
         </div>
       </div>

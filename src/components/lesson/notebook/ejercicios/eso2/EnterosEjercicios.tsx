@@ -33,6 +33,24 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "El resultado es 3",
   },
   {
+    title: "Cortar dos cuerdas",
+    level: "basico",
+    lesson: 5,
+    statement: (
+      <p>
+        Tenemos dos cuerdas de 20 m y de 30 m. Queremos cortarlas en trozos iguales, lo más largos posible y sin que sobre
+        nada. ¿Cuánto mide cada trozo? ¿Cuántos trozos salen?
+      </p>
+    ),
+    steps: [
+      { say: "El trozo tiene que caber justo en 20 y en 30: buscamos un divisor común, el mayor." },
+      { tex: String.raw`20 = 2^2 \cdot 5 \qquad 30 = 2 \cdot 3 \cdot 5`, say: "Descomponemos los dos números." },
+      { tex: String.raw`\text{m.c.d.}(20,\,30) = 2 \cdot 5 = 10`, say: "Tomamos los primos comunes con el menor exponente." },
+      { tex: String.raw`20 : 10 = 2 \qquad 30 : 10 = 3 \qquad 2 + 3 = 5`, say: "Contamos los trozos de cada cuerda." },
+    ],
+    answer: "Trozos de 10 m; salen 5",
+  },
+  {
     title: "La regla de los signos",
     level: "medio",
     lesson: 7,
@@ -55,6 +73,50 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "(−2)³ · (−2)² = −32",
     answerTex: String.raw`(-2)^3 \cdot (-2)^2 = -32`,
+  },
+  {
+    title: "Los botes de mermelada",
+    level: "medio",
+    lesson: 1,
+    statement: (
+      <p>
+        Queremos envasar 80 botes de mermelada en cajas iguales, todas llenas y con el mismo número de botes. ¿De cuántas
+        formas distintas se puede hacer? Di en cada caso cuántas cajas y cuántos botes por caja.
+      </p>
+    ),
+    steps: [
+      { say: "Si en cada caja van b botes, b tiene que ser un divisor de 80: así no sobra ninguno." },
+      {
+        tex: String.raw`80 = 1 \cdot 80 = 2 \cdot 40 = 4 \cdot 20 = 5 \cdot 16 = 8 \cdot 10`,
+        say: "Buscamos todas las parejas de números que multiplicados dan 80.",
+      },
+      {
+        tex: String.raw`1,\ 2,\ 4,\ 5,\ 8,\ 10,\ 16,\ 20,\ 40,\ 80`,
+        say: "Cada pareja da dos formas: 2 cajas de 40 o 40 cajas de 2. Escribimos los 10 divisores.",
+      },
+    ],
+    answer: "10 formas: tantas como divisores tiene 80",
+  },
+  {
+    title: "Equipos sin mezclar clases",
+    level: "medio",
+    lesson: 5,
+    statement: (
+      <p>
+        En 2.º A hay 24 alumnos y en 2.º B, 30. Queremos hacer equipos, todos con el mismo número de miembros, sin mezclar
+        alumnos de las dos clases. ¿De cuántos miembros pueden ser los equipos?
+      </p>
+    ),
+    steps: [
+      { tex: String.raw`24\!: \ 1,\ 2,\ 3,\ 4,\ 6,\ 8,\ 12,\ 24`, say: "Escribimos los divisores de 24: así repartimos 2.º A sin que sobre nadie." },
+      { tex: String.raw`30\!: \ 1,\ 2,\ 3,\ 5,\ 6,\ 10,\ 15,\ 30`, say: "Hacemos lo mismo con 30, para 2.º B." },
+      { tex: String.raw`1,\ 2,\ 3,\ 6`, say: "Nos quedamos con los divisores comunes: el tamaño tiene que valer para las dos clases." },
+      {
+        tex: String.raw`2\!: \ 12 + 15 = 27 \qquad 3\!: \ 8 + 10 = 18 \qquad 6\!: \ 4 + 5 = 9`,
+        say: "Contamos cuántos equipos salen con cada tamaño (sin contar los equipos de uno).",
+      },
+    ],
+    answer: "De 2, 3 o 6 miembros (27, 18 o 9 equipos)",
   },
   {
     title: "Embaldosar el suelo",
@@ -91,6 +153,62 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`(+4)^2 = 16 \qquad (-4)^2 = 16`, say: "Comprobamos que −16 no tiene raíz: ningún entero al cuadrado da negativo." },
     ],
     answer: "Las raíces de 144 son 12 y −12; −16 no tiene raíz cuadrada",
+  },
+  {
+    title: "Dos líneas de autobús",
+    level: "reto",
+    lesson: 4,
+    statement: (
+      <p>
+        De una parada salen dos líneas de autobús, A y B, las dos a las 7:00. La línea A pasa cada 24 minutos y la B, cada
+        36. ¿A qué hora vuelven a coincidir en la parada?
+      </p>
+    ),
+    steps: [
+      { say: "A pasa a los 24, 48, 72… minutos; B, a los 36, 72… Buscamos el primer múltiplo común: el m.c.m." },
+      { tex: String.raw`24 = 2^3 \cdot 3 \qquad 36 = 2^2 \cdot 3^2`, say: "Descomponemos los dos números." },
+      { tex: String.raw`\text{m.c.m.}(24,\,36) = 2^3 \cdot 3^2 = 72`, say: "Tomamos todos los primos con el mayor exponente." },
+      { tex: String.raw`72 \text{ min} = 60 + 12 = 1 \text{ h } 12 \text{ min}`, say: "Pasamos los minutos a horas y los sumamos a las 7:00." },
+    ],
+    answer: "Vuelven a coincidir a las 8:12",
+  },
+  {
+    title: "El rollo de cable",
+    level: "reto",
+    lesson: 4,
+    statement: (
+      <p>
+        Un rollo de cable mide más de 150 m y menos de 200 m. Se puede cortar entero en trozos de 15 m y también en trozos
+        de 18 m. ¿Cuánto mide exactamente?
+      </p>
+    ),
+    steps: [
+      { say: "Si se corta en trozos de 15 y de 18 sin que sobre, su longitud es múltiplo de los dos." },
+      { tex: String.raw`15 = 3 \cdot 5 \qquad 18 = 2 \cdot 3^2`, say: "Descomponemos los dos números." },
+      { tex: String.raw`\text{m.c.m.}(15,\,18) = 2 \cdot 3^2 \cdot 5 = 90`, say: "Calculamos el m.c.m.: todos los primos con el mayor exponente." },
+      { tex: String.raw`90,\ 180,\ 270,\ \ldots`, say: "Los múltiplos comunes son los múltiplos de 90. El único entre 150 y 200 es 180." },
+    ],
+    answer: "El rollo mide 180 m",
+  },
+  {
+    title: "El batiscafo",
+    level: "reto",
+    lesson: 6,
+    datos: true,
+    statement: (
+      <p>
+        Una plataforma marina está 55 m por encima del agua, en una zona donde el fondo está a 470 m de profundidad. Sobre la
+        plataforma hay una grúa de 35 m. La grúa ha soltado 120 m de cable, con un batiscafo en la punta, y sigue bajando a
+        un tercio de metro por segundo. ¿A qué distancia está del fondo? ¿Cuánto tarda en llegar?
+      </p>
+    ),
+    steps: [
+      { tex: String.raw`+55 + 35 = +90`, say: "Medimos las alturas desde el agua: la punta de la grúa está a 90 m por encima." },
+      { tex: String.raw`+90 - 120 = -30`, say: "Bajamos los 120 m de cable: el batiscafo está 30 m por debajo del agua." },
+      { tex: String.raw`-30 - (-470) = -30 + 470 = 440`, say: "Restamos la altura del fondo a la del batiscafo para saber la distancia.", fig: { from: 0 } },
+      { tex: String.raw`440 \cdot 3 = 1\,320 \text{ s} = 22 \text{ min}`, say: "Cada segundo baja un tercio de metro: un metro le cuesta 3 segundos." },
+    ],
+    answer: "Está a 440 m del fondo; tarda 22 minutos",
   },
 ];
 
@@ -254,7 +372,52 @@ function Cuadrado({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Arbol, Saltos, Signos, null, Suelo, Cuadrado];
+/** Alturas medidas desde el nivel del agua: grúa, batiscafo y fondo. */
+function Batiscafo({ beat }: { beat: number }) {
+  const y = (h: number) => 70 - h * 0.48;
+  const cable = useTween(beat >= 2 ? 120 : 0, beat, 1200);
+  return (
+    <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Plataforma, grúa, batiscafo y fondo del mar">
+      <rect x={20} y={y(0)} width={440} height={y(-470) - y(0)} fill={`${C.curve}14`} />
+      <line x1={20} y1={y(0)} x2={460} y2={y(0)} stroke={C.curve} strokeWidth={2} />
+      <line x1={20} y1={y(-470)} x2={460} y2={y(-470)} stroke={C.secant} strokeWidth={3} />
+      <rect x={150} y={y(55)} width={120} height={8} fill={C.ink} />
+      <line x1={170} y1={y(55)} x2={170} y2={y(0) + 10} stroke={C.ink} strokeWidth={3} />
+      <line x1={250} y1={y(55)} x2={250} y2={y(0) + 10} stroke={C.ink} strokeWidth={3} />
+      <line x1={260} y1={y(55)} x2={260} y2={y(90)} stroke={C.ink} strokeWidth={3} />
+      <line x1={260} y1={y(90)} x2={320} y2={y(90)} stroke={C.ink} strokeWidth={3} />
+      <line x1={320} y1={y(90)} x2={320} y2={y(90 - cable)} stroke={C.muted} strokeWidth={1.5} />
+      <circle cx={320} cy={y(90 - cable)} r={7} fill={C.derivative} />
+      <text x={30} y={y(0) - 6} fontSize={14} fill={C.curve}>agua: 0</text>
+      <text x={30} y={y(-470) - 6} fontSize={14} fill={C.secant}>fondo: −470</text>
+      <Show at={1} beat={beat}>
+        <text x={330} y={y(90) - 4} fontSize={14} fill={C.ink}>+90</text>
+      </Show>
+      <Show at={2} beat={beat}>
+        <text x={332} y={y(-30) + 5} fontSize={14} fill={C.derivative}>−30</text>
+      </Show>
+      <Show at={3} beat={beat}>
+        <line x1={400} y1={y(-30)} x2={400} y2={y(-470)} stroke={C.tangent} strokeWidth={2} />
+        <text x={408} y={(y(-30) + y(-470)) / 2} fontSize={16} fontWeight={600} fill={C.tangent}>440 m</text>
+      </Show>
+    </svg>
+  );
+}
+
+const FIGURES: (ExerciseFigure | null)[] = [
+  Arbol,
+  Saltos,
+  null,
+  Signos,
+  null,
+  null,
+  null,
+  Suelo,
+  Cuadrado,
+  null,
+  null,
+  Batiscafo,
+];
 
 export default function EnterosEjercicios() {
   return (

@@ -14,7 +14,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("Física y Química 2.º ESO · 04 Estructura de la materia", () => {
+describe("Física y Química 2.º ESO; 04 Estructura de la materia", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     const slugs = ["modelos-atomicos", "particulas-atomo-numeros", "iones-isotopos", "tabla-periodica", "atomos-moleculas-iones"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq2`)).toBe(`fq2-${16 + i}`));

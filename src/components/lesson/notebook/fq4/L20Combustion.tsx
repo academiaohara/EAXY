@@ -1,12 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { MOL, ReactionBench, balanceStatus, equation, validCounts, type Counts, type Species } from "../interactivos/Reaccion";
 import { template } from "../interactivos/Moleculas";
+import { FlameTriangle } from "./reacciones";
 
 /** Física y Química 4.º ESO · 05 Reacciones químicas · 4. Reacciones de combustión. */
 
@@ -99,12 +99,12 @@ export default function L20Combustion() {
   ];
 
   return (
-    <Notebook lessonId="fq4-20" title="Reacciones de combustión" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-20" title="Reacciones de combustión" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el triángulo del fuego">Combustible y comburente</PageHeading>
+              <PageHeading eyebrow="Explicar; el triángulo del fuego">Combustible y comburente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -112,26 +112,12 @@ export default function L20Combustion() {
                     <p>En una combustión hacen falta tres cosas: un <strong>combustible</strong> (lo que arde), un <strong>comburente</strong> (el oxígeno) y energía de activación (una chispa, una llama).</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
-                    <p>Si se quita cualquiera de las tres, el fuego se apaga: por eso se echa arena o se cierra el gas.</p>
+                    <p>Pulsa un vértice para retirar o reponer una condición. Observa cuándo puede mantenerse la llama en el modelo.</p>
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Triángulo del fuego">
-                    <path d="M240,60 L370,260 L110,260 Z" fill={`${C.derivative}18`} stroke={C.derivative} strokeWidth={2} />
-                    <text x={240} y={48} textAnchor="middle" fontSize={14} fill={C.ink}>
-                      energía de activación
-                    </text>
-                    <text x={110} y={285} textAnchor="middle" fontSize={14} fill={C.ink}>
-                      combustible
-                    </text>
-                    <text x={370} y={285} textAnchor="middle" fontSize={14} fill={C.ink}>
-                      oxígeno
-                    </text>
-                    {beat >= 1 && (
-                      <text x={240} y={200} textAnchor="middle" fontSize={15} fill={C.tangent}>
-                        sin un lado, no hay fuego
-                      </text>
-                    )}
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="group" data-notebook-interactive aria-label="Triángulo del fuego">
+                    <FlameTriangle />
                   </svg>
                 </div>
               </div>
@@ -140,7 +126,7 @@ export default function L20Combustion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · CO₂ y H₂O">Hidrocarburos que arden</PageHeading>
+              <PageHeading eyebrow="Explicar; CO₂ y H₂O">Hidrocarburos que arden</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -161,20 +147,18 @@ export default function L20Combustion() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ajusta la combustión del eteno</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ajusta la combustión del eteno</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Ajusta la combustión del eteno: C₂H₄ + O₂ → CO₂ + H₂O.</p>
-                <p className="nb-caption">Pulsa «+ fórmula» para añadir una molécula y pulsa una molécula para quitarla. Abajo se cuentan los átomos.</p>
+                <p className="nb-caption">Pulsa una fórmula con + para añadir una molécula y pulsa la molécula para retirarla. Iguala el número de átomos de cada elemento con los menores coeficientes enteros.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: ajustar la combustión del eteno">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" data-notebook-interactive aria-label="Reto: ajustar la combustión del eteno">
                   <ReactionBench species={COMBUSTION} counts={state.counts} onChange={(counts) => setState({ counts, checked: false })} done={solved} />
                 </svg>
               </div>

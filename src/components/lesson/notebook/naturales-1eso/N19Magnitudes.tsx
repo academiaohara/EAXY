@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { C, curvedArrow } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { LinePoint, NotebookFigure, NumberLine, UnitTable } from "./shared";
 
+import { hsub } from "../svg-sub";
 type State = { p: number; checked: boolean };
 const INITIAL: State = { p: 100, checked: false };
 const validate = (raw: unknown): State => {
@@ -113,7 +114,7 @@ export default function N19Magnitudes() {
           const u = beat === 0 ? 70 : 35;
           return (
             <>
-              <PageHeading eyebrow="Explicar · la unidad de medida">Medir es comparar con una unidad</PageHeading>
+              <PageHeading eyebrow="Explicar; la unidad de medida">Medir es comparar con una unidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Medimos la misma mesa con dos palmos distintos.</p>
@@ -148,7 +149,7 @@ export default function N19Magnitudes() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · una referencia común">Metro, litro y gramo</PageHeading>
+              <PageHeading eyebrow="Explicar; una referencia común">Metro, litro y gramo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -178,12 +179,12 @@ export default function N19Magnitudes() {
                     </text>
                     {beat >= 1 && (
                       <text x={150} y={266} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>
-                        1 dm³ = 1 l (1 kg de agua)
+                        {hsub("1 dm³ = 1 l (1 kg de agua)")}
                       </text>
                     )}
                     {beat >= 2 && (
                       <text x={378} y={266} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.secant}>
-                        1 cm³ → 1 g
+                        {hsub("1 cm³ → 1 g")}
                       </text>
                     )}
                   </svg>
@@ -195,7 +196,7 @@ export default function N19Magnitudes() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · múltiplos y submúltiplos">Los prefijos</PageHeading>
+              <PageHeading eyebrow="Explicar; múltiplos y submúltiplos">Los prefijos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -215,15 +216,17 @@ export default function N19Magnitudes() {
                       const W = 440 / PREFIXES.length;
                       const cx = (k: number) => Math.round((240 - (PREFIXES.length * W) / 2 + k * W + (W - 3) / 2) * 100) / 100;
                       const mid = Math.round(((cx(i) + cx(i + 1)) / 2) * 100) / 100;
+                      const top = curvedArrow(cx(i) + 6, 76, mid, 44, cx(i + 1) - 8, 76, { size: 8 });
+                      const bot = curvedArrow(cx(i + 1) - 6, 184, mid, 216, cx(i) + 8, 184, { size: 8 });
                       return (
                         <g key={i}>
-                          <path d={`M${cx(i) + 6},76 Q${mid},44 ${cx(i + 1) - 8},76`} fill="none" stroke={C.secant} strokeWidth={1.6} />
-                          <path d={`M${cx(i + 1) - 8},76 l-2,-9 l-6,6 z`} fill={C.secant} />
+                          <path d={top.arc} fill="none" stroke={C.secant} strokeWidth={1.6} />
+                          <path d={top.head} fill={C.secant} />
                           <text x={mid} y={48} textAnchor="middle" fontSize={13} fill={C.secant}>
                             · 10
                           </text>
-                          <path d={`M${cx(i + 1) - 6},184 Q${mid},216 ${cx(i) + 8},184`} fill="none" stroke={C.curve} strokeWidth={1.6} />
-                          <path d={`M${cx(i) + 8},184 l2,9 l6,-6 z`} fill={C.curve} />
+                          <path d={bot.arc} fill="none" stroke={C.curve} strokeWidth={1.6} />
+                          <path d={bot.head} fill={C.curve} />
                           <text x={mid} y={222} textAnchor="middle" fontSize={13} fill={C.curve}>
                             : 10
                           </text>
@@ -245,15 +248,13 @@ export default function N19Magnitudes() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La marca de la pista</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La marca de la pista</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La pista mide 1 km. Arrastra P hasta 0,35 km desde la salida.</p>
                 <p className="nb-caption">Las marcas pequeñas van de decámetro en decámetro; las grandes, de hectómetro en hectómetro.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { plainRelation } from "../format";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { board, Dot, GridLines } from "../naturales-1eso/geo";
 
+import { hsub } from "../svg-sub";
 const CARTEL_SRC = "/lesson/notebook/areas-3eso/cartel-triangular.png";
 
 function CartelFallback({ x, y, w = 54 }: { x: number; y: number; w?: number }) {
@@ -157,7 +158,7 @@ export default function T53AreaTriangulos() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · mitad del paralelogramo">Un triángulo es medio paralelogramo</PageHeading>
+              <PageHeading eyebrow="Explicar; mitad del paralelogramo">Un triángulo es medio paralelogramo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -228,7 +229,7 @@ export default function T53AreaTriangulos() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · altura mediante Pitágoras">Triángulo rectángulo e isósceles</PageHeading>
+              <PageHeading eyebrow="Explicar; altura mediante Pitágoras">Triángulo rectángulo e isósceles</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -298,7 +299,7 @@ export default function T53AreaTriangulos() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · solo con los tres lados">Fórmula de Herón</PageHeading>
+              <PageHeading eyebrow="Explicar; solo con los tres lados">Fórmula de Herón</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -340,7 +341,7 @@ export default function T53AreaTriangulos() {
                     )}
                     {beat >= 2 && (
                       <text x={240} y={294} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.tangent}>
-                        A = 66 cm²
+                        {hsub("A = 66 cm²")}
                       </text>
                     )}
                   </svg>
@@ -359,7 +360,7 @@ export default function T53AreaTriangulos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Isósceles de lados 5 cm</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Isósceles de lados 5 cm</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -370,9 +371,7 @@ export default function T53AreaTriangulos() {
                   Actual: CA {plainRelation(ca, 2)} cm · CB {plainRelation(cb, 2)} cm · h = {es(h)} cm · A = {es(area)} cm²
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

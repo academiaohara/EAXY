@@ -15,7 +15,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("3.º ESO · 04 Lenguaje algebraico", () => {
+describe("3.º ESO; 04 Lenguaje algebraico", () => {
   it("las seis lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("lenguaje-algebraico-3eso")).toBe("n3e-19");
     expect(notebookTopicForLesson("monomios-3eso")).toBe("n3e-20");

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -156,7 +156,7 @@ export default function T01RacionalesEquivalentes() {
           const lx = (v: number) => 92 + ((v + 4) / 8) * 356;
           return (
             <>
-              <PageHeading eyebrow="Explicar · el conjunto ℚ">Fracciones y números racionales</PageHeading>
+              <PageHeading eyebrow="Explicar; el conjunto ℚ">Fracciones y números racionales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -227,7 +227,7 @@ export default function T01RacionalesEquivalentes() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · el mismo número racional">Equivalentes e irreducible</PageHeading>
+              <PageHeading eyebrow="Explicar; el mismo número racional">Equivalentes e irreducible</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -283,7 +283,7 @@ export default function T01RacionalesEquivalentes() {
           const nx = (v: number) => 60 + ((v + 1) / 2) * 360;
           return (
             <>
-              <PageHeading eyebrow="Explicar · común denominador y recta">Ordenar fracciones</PageHeading>
+              <PageHeading eyebrow="Explicar; común denominador y recta">Ordenar fracciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -353,7 +353,7 @@ export default function T01RacionalesEquivalentes() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Sitúa en la recta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Sitúa en la recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -362,9 +362,7 @@ export default function T01RacionalesEquivalentes() {
                 </p>
                 <Note tone="blue">Cada marca fina de la recta equivale a 1/12. Los negativos están a la izquierda del 0.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { baseVertex, Round, Solid } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 /** Prisma de base cuadrada de la hoja 1 y sus capas, vistas en perspectiva. */
 const PRISM = { cx: 130, cy: 250, r: 72, h: 150 };
 const prismBase = (dy: number) =>
@@ -144,7 +145,7 @@ export default function E56VolumenPrismasCilindros() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · apilar capas iguales">Volumen de una figura prismática</PageHeading>
+              <PageHeading eyebrow="Explicar; apilar capas iguales">Volumen de una figura prismática</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -207,7 +208,7 @@ export default function E56VolumenPrismasCilindros() {
                         ))}
                         <text x={350} y={300} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.secant}>
                           A<tspan fontSize={10} dy={3}>base</tspan>
-                          <tspan dy={-3}> = πr²</tspan>
+                          <tspan dy={-3}>{hsub(" = πr²")}</tspan>
                         </text>
                       </g>
                     )}
@@ -221,7 +222,7 @@ export default function E56VolumenPrismasCilindros() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · primero la base">Ortoedro y prisma triangular</PageHeading>
+              <PageHeading eyebrow="Explicar; primero la base">Ortoedro y prisma triangular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Un ortoedro de base 15 dm × 9 dm y 8 dm de altura:</p>
@@ -288,7 +289,7 @@ export default function E56VolumenPrismasCilindros() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · el radio, al cuadrado">El cilindro: base por altura</PageHeading>
+              <PageHeading eyebrow="Explicar; el radio, al cuadrado">El cilindro: base por altura</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Un cilindro de radio 10 cm y altura 20 cm (usa π ≈ 3,14).</p>
@@ -332,12 +333,12 @@ export default function E56VolumenPrismasCilindros() {
                       </text>
                       {beat >= 1 && (
                         <text x={294} y={268} fontSize={14} fontWeight={600} fill={C.secant}>
-                          314 cm²
+                          {hsub("314 cm²")}
                         </text>
                       )}
                       {beat >= 2 && (
                         <text x={294} y={160} fontSize={15} fontWeight={600} fill={C.tangent}>
-                          6 280 cm³
+                          {hsub("6 280 cm³")}
                         </text>
                       )}
                     </g>
@@ -354,7 +355,7 @@ export default function E56VolumenPrismasCilindros() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Cilindro de 251,2 cm³</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Cilindro de 251,2 cm³</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -363,9 +364,7 @@ export default function E56VolumenPrismasCilindros() {
                 </p>
                 <p>Radio y altura cambian de centímetro en centímetro.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

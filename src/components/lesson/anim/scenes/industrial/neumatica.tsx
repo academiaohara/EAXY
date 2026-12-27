@@ -343,7 +343,7 @@ export function buildValvula32(): AnimBuild {
           <Fade show={beat === 3}>
             <rect x={100} y={340} width={600} height={50} rx={10} fill={MANIM.surface} stroke={MANIM.yellow} strokeWidth={3} />
             <Txt x={400} y={373} size={24} color={MANIM.yellow}>
-              3/2 · normalmente cerrada · pulsador · muelle
+              3/2 · normalmente cerrada; pulsador; muelle
             </Txt>
           </Fade>
         </Canvas>

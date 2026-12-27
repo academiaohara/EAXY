@@ -151,7 +151,7 @@ export const DUDAS_E1E_FIGURAS: ExerciseDoubts[] = [
   {
     id: "e1e-figuras-pentagono",
     setId: "e1e-figuras",
-    index: 2,
+    index: 4,
     course: "1.º de ESO",
     sections: [
       {
@@ -231,7 +231,7 @@ export const DUDAS_E1E_FIGURAS: ExerciseDoubts[] = [
   {
     id: "e1e-figuras-circunferencia",
     setId: "e1e-figuras",
-    index: 3,
+    index: 5,
     course: "1.º de ESO",
     sections: [
       {
@@ -314,7 +314,7 @@ export const DUDAS_E1E_FIGURAS: ExerciseDoubts[] = [
   {
     id: "e1e-figuras-trapecio",
     setId: "e1e-figuras",
-    index: 4,
+    index: 8,
     course: "1.º de ESO",
     sections: [
       {
@@ -402,7 +402,7 @@ export const DUDAS_E1E_FIGURAS: ExerciseDoubts[] = [
   {
     id: "e1e-figuras-hexagono",
     setId: "e1e-figuras",
-    index: 5,
+    index: 9,
     course: "1.º de ESO",
     sections: [
       {
@@ -472,6 +472,258 @@ export const DUDAS_E1E_FIGURAS: ExerciseDoubts[] = [
               { say: "Marcamos con la misma abertura seis veces sobre ella: nos salen los vértices." },
             ],
             result: { say: "Así se dibuja un hexágono regular solo con compás." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 2 · El cuarto ángulo. */
+  {
+    id: "e1e-figuras-cuarto-angulo",
+    setId: "e1e-figuras",
+    index: 2,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fig1b-cuarto-angulo-1",
+            question: "¿Por qué sumamos primero?",
+            steps: [{ say: "Juntamos lo que ya conocemos para ver cuánto falta." }],
+            result: { say: "285°." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fig1b-cuarto-angulo-2",
+            question: "¿Por qué 360°?",
+            steps: [{ say: "Partimos el cuadrilátero por una diagonal: salen dos triángulos de 180° cada uno." }],
+            result: { say: "Los cuatro ángulos suman 360°." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 3 · Caras, vértices y aristas. */
+  {
+    id: "e1e-figuras-euler-prisma",
+    setId: "e1e-figuras",
+    index: 3,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fig1b-euler-prisma-1",
+            question: "¿Por qué + 2?",
+            steps: [{ say: "Contamos también las dos bases, arriba y abajo." }],
+            result: { say: "7 caras." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fig1b-euler-prisma-2",
+            question: "¿Por qué 2 · 5?",
+            steps: [{ say: "Vemos que cada base es un pentágono con 5 vértices, y hay dos bases." }],
+            result: { say: "10 vértices." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fig1b-euler-prisma-3",
+            question: "¿Por qué 3 · 5?",
+            steps: [{ say: "Contamos 5 aristas en la base de abajo, 5 en la de arriba y 5 que las unen." }],
+            result: { say: "15 aristas." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "fig1b-euler-prisma-4",
+            question: "¿Qué dice la fórmula de Euler?",
+            steps: [{ say: "Comprobamos que en todo poliedro sin agujeros caras más vértices es aristas más 2." }],
+            result: { say: "17 = 17: cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 6 · Ángulos del octógono. */
+  {
+    id: "e1e-figuras-octogono",
+    setId: "e1e-figuras",
+    index: 6,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fig1b-octogono-1",
+            question: "¿Por qué 8 − 2?",
+            steps: [{ say: "Trazamos las diagonales desde un vértice: no llegan a los dos vecinos, así que salen 2 triángulos menos que lados." }],
+            result: { say: "6 triángulos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fig1b-octogono-2",
+            question: "¿Por qué 180°?",
+            steps: [{ say: "Recordamos que los ángulos de cualquier triángulo suman 180°." }],
+            result: { say: "1 080°." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fig1b-octogono-3",
+            question: "¿Por qué entre 8?",
+            steps: [{ say: "Repartimos el total a partes iguales porque en un polígono regular todos los ángulos miden lo mismo." }],
+            result: { say: "135° cada uno." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 7 · Vueltas de una rueda. */
+  {
+    id: "e1e-figuras-rueda",
+    setId: "e1e-figuras",
+    index: 7,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fig1b-rueda-1",
+            question: "¿Por qué la circunferencia?",
+            steps: [{ say: "Imaginamos la rueda rodando: en una vuelta avanza lo que mide su borde." }],
+            result: { say: "219,8 cm por vuelta." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fig1b-rueda-2",
+            question: "¿Por qué pasar a centímetros?",
+            steps: [{ say: "Ponemos las dos medidas en la misma unidad antes de dividir." }],
+            result: { say: "2 198 cm." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fig1b-rueda-3",
+            question: "¿Por qué dividir?",
+            steps: [{ say: "Contamos cuántas veces cabe una vuelta en el recorrido total." }],
+            result: { say: "10 vueltas." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 10 · ¿Cuántos lados tiene?. */
+  {
+    id: "e1e-figuras-lados",
+    setId: "e1e-figuras",
+    index: 10,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fig1b-lados-1",
+            question: "¿Qué es el ángulo central?",
+            steps: [{ say: "Unimos el centro con dos vértices seguidos: el ángulo que forman es el central, y hay uno por cada lado." }],
+            result: { say: "360° : 40° = 9 lados." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fig1b-lados-2",
+            question: "¿Por qué 9 − 2?",
+            steps: [{ say: "Partimos el eneágono en triángulos desde un vértice: salen 7." }],
+            result: { say: "1 260°." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fig1b-lados-3",
+            question: "¿Por qué entre 9?",
+            steps: [{ say: "Repartimos la suma porque todos los ángulos son iguales en un polígono regular." }],
+            result: { say: "140°." },
+          },
+        ],
+      },
+    ],
+  },
+  /* 11 · ¿Qué poliedro es?. */
+  {
+    id: "e1e-figuras-poliedro",
+    setId: "e1e-figuras",
+    index: 11,
+    course: "1.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "fig1b-poliedro-1",
+            question: "¿Para qué la fórmula?",
+            steps: [{ say: "Usamos que relaciona caras, vértices y aristas: si sabemos dos, sacamos la tercera." }],
+            result: { say: "C + V = A + 2." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "fig1b-poliedro-2",
+            question: "¿Cómo despejo C?",
+            steps: [{ say: "Restamos los vértices a los dos lados: C = 18 + 2 − 12." }],
+            result: { say: "8 caras." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "fig1b-poliedro-3",
+            question: "¿Por qué entre 2?",
+            steps: [{ say: "Recordamos que un prisma tiene todos sus vértices en las dos bases, la mitad en cada una." }],
+            result: { say: "Base hexagonal." },
           },
         ],
       },

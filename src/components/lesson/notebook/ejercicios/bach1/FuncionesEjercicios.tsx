@@ -33,6 +33,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`f \circ g = (x + 1)^2 \qquad g \circ f = x^2 + 1`,
   },
   {
+    title: "Dominio con logaritmo",
+    level: "basico",
+    lesson: 1,
+    statement: String.raw`Halla el dominio de $f(x) = \ln\left(x^2 - 4x\right)$.`,
+    steps: [
+      { tex: String.raw`x^2 - 4x > 0`, say: "Solo existe el logaritmo de números positivos." },
+      { tex: String.raw`x\,(x - 4) > 0`, say: "Factorizamos: las raíces son 0 y 4." },
+      { tex: String.raw`\text{Dom} f = (-\infty,\ 0) \cup (4,\ +\infty)`, say: "El producto es positivo fuera de las raíces." },
+    ],
+    answer: "(−∞, 0) ∪ (4, +∞)",
+    answerTex: String.raw`(-\infty,\ 0) \cup (4,\ +\infty)`,
+  },
+  {
     title: "Función inversa",
     level: "medio",
     statement: "Halla la inversa de $f(x) = 2x - 3$.",
@@ -57,6 +70,30 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "Curva creciente que pasa por (1, 0), con asíntota x = 0",
   },
   {
+    title: "Lanzamiento hacia arriba",
+    level: "medio",
+    lesson: 3,
+    statement: String.raw`Lanzamos una pelota hacia arriba y su altura es $h(t) = 30t - 5t^2$ (m, s). ¿Cuándo vuelve al suelo? ¿Qué altura máxima alcanza?`,
+    steps: [
+      { tex: String.raw`30t - 5t^2 = 0 \;\Rightarrow\; 5t\,(6 - t) = 0`, say: "Buscamos los cortes con el eje: altura cero." },
+      { tex: String.raw`t = 0 \quad \text{y} \quad t = 6 \text{ s}`, say: "Sale en t = 0 y vuelve a los 6 s." },
+      { tex: String.raw`t_v = 3 \;\Rightarrow\; h(3) = 90 - 45 = 45 \text{ m}`, say: "El vértice de la parábola está a mitad de camino." },
+    ],
+    answer: "Vuelve a los 6 s; altura máxima de 45 m",
+  },
+  {
+    title: "El precio de equilibrio",
+    level: "medio",
+    lesson: 9,
+    statement: String.raw`La demanda de un producto es $D(p) = 120 - 4p$ y la oferta, $O(p) = 6p - 30$ (unidades, €). Halla el precio y la cantidad de equilibrio.`,
+    steps: [
+      { tex: String.raw`120 - 4p = 6p - 30`, say: "En el equilibrio se ofrece lo mismo que se pide." },
+      { tex: String.raw`150 = 10p \;\Rightarrow\; p = 15 \text{ €}`, say: "Despejamos el precio." },
+      { tex: String.raw`D(15) = 120 - 60 = 60`, say: "Sustituimos para hallar la cantidad." },
+    ],
+    answer: "15 € y 60 unidades",
+  },
+  {
     title: "Valor absoluto a trozos",
     level: "reto",
     statement: "Escribe $f(x) = |x - 2|$ a trozos y represéntala.",
@@ -79,6 +116,19 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`y = 3`, say: "Subimos también la asíntota horizontal: pasa de y = 0 a y = 3.", fig: { from: 0 } },
     ],
     answer: "1 a la derecha y 3 arriba; asíntota y = 3",
+  },
+  {
+    title: "Inversa de una función racional",
+    level: "reto",
+    lesson: 11,
+    statement: String.raw`Halla la inversa de $f(x) = \frac{2x + 1}{x - 3}$.`,
+    steps: [
+      { tex: String.raw`y\,(x - 3) = 2x + 1`, say: "Escribimos y = f(x) y quitamos el denominador." },
+      { tex: String.raw`xy - 2x = 3y + 1 \;\Rightarrow\; x\,(y - 2) = 3y + 1`, say: "Juntamos los términos con x y sacamos factor común." },
+      { tex: String.raw`f^{-1}(x) = \frac{3x + 1}{x - 2}`, say: "Despejamos x y cambiamos el nombre de las variables." },
+    ],
+    answer: "f⁻¹(x) = (3x + 1)/(x − 2)",
+    answerTex: String.raw`f^{-1}(x) = \frac{3x + 1}{x - 2}`,
   },
 ];
 
@@ -153,7 +203,18 @@ function Exponencial({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, null, Inversa, Logaritmo, ValorAbsoluto, Exponencial];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  null,
+  null,
+  Inversa,
+  Logaritmo,
+  null,
+  null,
+  ValorAbsoluto,
+  Exponencial,
+  null,
+];
 
 export default function FuncionesEjercicios() {
   return <ExerciseNotebook id="e1b-funciones" title="Funciones" level="1.º de Bachillerato" exercises={EXERCISES} figures={FIGURES} />;

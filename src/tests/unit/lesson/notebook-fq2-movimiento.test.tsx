@@ -35,7 +35,7 @@ describe("Física y Química 2.º ESO · 06 El movimiento", () => {
     expect(checkTrip(100).ok).toBe(true);
     expect(checkTrip(300).message).toMatch(/300 m en total/);
     expect(checkRide(2).ok).toBe(true);
-    expect(checkRide(3.5).message).toMatch(/≈ 10,3 km\/h/);
+    expect(checkRide(3.5).message).toMatch(/≈\s10,3 km\/h/);
     expect(checkRide(1).message).toMatch(/más de 5/);
     expect(checkCar(10, 15).ok).toBe(true);
     expect(checkCar(0, 5).message).toMatch(/Cambia la velocidad/);
@@ -82,7 +82,9 @@ describe("Física y Química 2.º ESO · 06 El movimiento", () => {
       openAt(id, page);
       render(<Lesson />);
       fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
-      expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
+      const feedback = screen.getAllByRole("status").filter(el => el.hasAttribute("data-correct"));
+      expect(feedback).toHaveLength(1);
+      expect(feedback[0]).toHaveAttribute("data-correct", "false");
       cleanup();
       localStorage.clear();
     }

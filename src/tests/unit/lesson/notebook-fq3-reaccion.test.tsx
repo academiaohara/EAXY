@@ -103,6 +103,24 @@ describe("Física y Química 3.º ESO · 04 La reacción química", () => {
     expect(checkEmission(16).message).toMatch(/= 44 g/);
   });
 
+  it.each([
+    ["fq3-17", L17, "Pesa de 10 g de oxígeno", "Pesa de 6 g de oxígeno"],
+    ["fq3-18", L18, "Ensayar a 40 °C", "Ensayar a 30 °C"],
+    ["fq3-20", L20, "Depósito de 32 g de metano", "Depósito de 16 g de metano"],
+  ] as const)("resuelve y modifica el experimento %s", (id, Lesson, solve, undo) => {
+    openAt(id, 2);
+    render(<Lesson />);
+    const button = (name: string) => screen.getByRole("button", { name });
+    fireEvent.keyDown(button(solve), { key: "Enter" });
+    expect(button(solve)).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(button("Comprobar construcción"));
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+    fireEvent.click(button(undo));
+    expect(screen.queryByRole("status")).toBeNull();
+    fireEvent.click(button("Comprobar construcción"));
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "false");
+  });
+
   it("cada hoja se dibuja en todos sus pasos y su título coincide con la pestaña", () => {
     for (const [id, Lesson] of LESSONS) {
       for (let page = 0; page < 3; page += 1) {
@@ -128,6 +146,47 @@ describe("Física y Química 3.º ESO · 04 La reacción química", () => {
       expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
       cleanup();
       localStorage.clear();
+    }
+  });
+
+  it("en las hojas de reto no existen campos de texto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("ningún path, line ni polygon dibujado en las 15 hojas contiene NaN ni Infinity", () => {
+    const assertCleanSvg = (container: HTMLElement) => {
+      for (const p of container.querySelectorAll("path")) {
+        expect(p.getAttribute("d") ?? "").not.toMatch(/NaN|Infinity/);
+      }
+      for (const l of container.querySelectorAll("line")) {
+        for (const attr of ["x1", "y1", "x2", "y2"]) {
+          expect(l.getAttribute(attr) ?? "").not.toMatch(/NaN|Infinity/);
+        }
+      }
+      for (const poly of container.querySelectorAll("polygon")) {
+        expect(poly.getAttribute("points") ?? "").not.toMatch(/NaN|Infinity/);
+      }
+    };
+
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        assertCleanSvg(container);
+        for (let k = 0; k < 6; k += 1) {
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+          assertCleanSvg(container);
+        }
+        cleanup();
+      }
     }
   });
 });

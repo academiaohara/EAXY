@@ -27,11 +27,11 @@ export function buildMonomioPartes(): AnimBuild {
           <Fade show={prod} dy={10}>
             <Txt x={400} y={170} size={80} weight={800}>
               <tspan fill={MANIM.yellow}>−3</tspan>
-              <tspan fill={MANIM.muted}> · </tspan>
+              <tspan fill={MANIM.muted}>; </tspan>
               <tspan fill={MANIM.blue}>x</tspan>
-              <tspan fill={MANIM.muted}> · </tspan>
+              <tspan fill={MANIM.muted}>; </tspan>
               <tspan fill={MANIM.blue}>x</tspan>
-              <tspan fill={MANIM.muted}> · </tspan>
+              <tspan fill={MANIM.muted}>; </tspan>
               <tspan fill={MANIM.blue}>y</tspan>
             </Txt>
           </Fade>

@@ -33,6 +33,30 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`(1,\ +\infty) \qquad (-\infty,\ 0]`,
   },
   {
+    title: "El error de tomar 3,14",
+    level: "basico",
+    lesson: 11,
+    statement: String.raw`Tomamos 3,14 como valor de $\pi = 3{,}14159\ldots$ Calcula el error absoluto y el error relativo.`,
+    steps: [
+      { tex: String.raw`E_a = |3{,}14159 - 3{,}14| = 0{,}00159`, say: "El error absoluto es la diferencia entre el valor real y el aproximado, en positivo." },
+      { tex: String.raw`E_r = \frac{0{,}00159}{3{,}14159} \approx 0{,}0005`, say: "El error relativo compara ese error con el tamaño del valor real." },
+      { tex: String.raw`0{,}0005 = 0{,}05\,\%`, say: "Lo expresamos en porcentaje." },
+    ],
+    answer: "Error absoluto 0,00159; error relativo del 0,05 %, aproximadamente",
+  },
+  {
+    title: "Simplificar índices",
+    level: "basico",
+    lesson: 7,
+    statement: String.raw`Simplifica: a) $\sqrt[6]{a^4}$ b) $\sqrt[4]{9}$`,
+    steps: [
+      { tex: String.raw`\sqrt[6]{a^4} = a^{4/6} = a^{2/3} = \sqrt[3]{a^2}`, say: "Pasamos a potencia y simplificamos la fracción del exponente." },
+      { tex: String.raw`\sqrt[4]{9} = \sqrt[4]{3^2} = 3^{2/4} = 3^{1/2} = \sqrt{3}`, say: "Escribimos 9 como 3² y hacemos lo mismo." },
+    ],
+    answer: "a) ∛(a²); b) √3",
+    answerTex: String.raw`\sqrt[3]{a^2} \qquad \sqrt{3}`,
+  },
+  {
     title: "Intersección de intervalos",
     level: "medio",
     lesson: 3,
@@ -57,6 +81,32 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "La raíz sexta de 32",
     answerTex: String.raw`\sqrt{2} \cdot \sqrt[3]{2} = \sqrt[6]{32}`,
+  },
+  {
+    title: "El cuadrado de un binomio con raíces",
+    level: "medio",
+    lesson: 8,
+    statement: String.raw`Desarrolla y simplifica: $$\left(2\sqrt{3} - 1\right)^2$$`,
+    steps: [
+      { tex: String.raw`(2\sqrt{3})^2 - 2 \cdot 2\sqrt{3} \cdot 1 + 1^2`, say: "Aplicamos el cuadrado de una diferencia." },
+      { tex: String.raw`(2\sqrt{3})^2 = 4 \cdot 3 = 12`, say: "Elevamos al cuadrado el número y la raíz por separado." },
+      { tex: String.raw`12 - 4\sqrt{3} + 1 = 13 - 4\sqrt{3}`, say: "Juntamos los números sin raíz." },
+    ],
+    answer: "13 − 4√3",
+    answerTex: String.raw`13 - 4\sqrt{3}`,
+  },
+  {
+    title: "La luz del Sol",
+    level: "medio",
+    lesson: 13,
+    statement: String.raw`La luz del Sol tarda unos 8 minutos y 20 segundos en llegar a la Tierra y viaja a $3 \cdot 10^5$ km/s. ¿A qué distancia está el Sol?`,
+    steps: [
+      { tex: String.raw`8 \cdot 60 + 20 = 500 \text{ s} = 5 \cdot 10^2 \text{ s}`, say: "Pasamos el tiempo a segundos, como la velocidad." },
+      { tex: String.raw`d = 3 \cdot 10^5 \cdot 5 \cdot 10^2 = 15 \cdot 10^7`, say: "Multiplicamos velocidad por tiempo: números por un lado y potencias por otro." },
+      { tex: String.raw`15 \cdot 10^7 = 1{,}5 \cdot 10^8 \text{ km}`, say: "Ajustamos a notación científica." },
+    ],
+    answer: "Unos 1,5 · 10⁸ km, 150 millones de kilómetros",
+    answerTex: String.raw`1{,}5 \cdot 10^8 \text{ km}`,
   },
   {
     title: "Racionalizar con el conjugado",
@@ -139,7 +189,18 @@ function Interseccion({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Intervalo, Semirrectas, Interseccion, null, null, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Intervalo,
+  Semirrectas,
+  null,
+  null,
+  Interseccion,
+  null,
+  null,
+  null,
+  null,
+  null,
+];
 
 export default function RealesEjercicios() {
   return <ExerciseNotebook id="e4b-reales" title="Números reales" level="4.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, Tag } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const MIN_COORD = -6;
 const MAX_COORD = 6;
 
@@ -148,7 +149,7 @@ export default function A54SistemasNoLineales() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · interpretación geométrica">Recta y circunferencia: 0, 1 o 2 cortes</PageHeading>
+              <PageHeading eyebrow="Explicar; interpretación geométrica">Recta y circunferencia: 0, 1 o 2 cortes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -217,7 +218,7 @@ export default function A54SistemasNoLineales() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · método de sustitución">Por sustitución: recta y curva</PageHeading>
+              <PageHeading eyebrow="Explicar; método de sustitución">Por sustitución: recta y curva</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Despejamos la incógnita en la ecuación lineal y la sustituimos en la no lineal:</p>
@@ -275,7 +276,7 @@ export default function A54SistemasNoLineales() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · combinar signos">Por reducción: cuatro soluciones</PageHeading>
+              <PageHeading eyebrow="Explicar; combinar signos">Por reducción: cuatro soluciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Si ambas ecuaciones solo tienen <strong>x²</strong> e <strong>y²</strong>, la reducción directa es inmediata:</p>
@@ -359,7 +360,7 @@ export default function A54SistemasNoLineales() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Los dos puntos de corte</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Los dos puntos de corte</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -370,9 +371,7 @@ export default function A54SistemasNoLineales() {
                   P({es(state.px)}, {es(state.py)}) · Q({es(state.qx)}, {es(state.qy)})
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -398,7 +397,7 @@ export default function A54SistemasNoLineales() {
                         />
                         <Line plot={plot} through={[0, -1]} slope={1} color={C.secant} />
                         <text x={plot.x(-5.4)} y={plot.y(4.9)} fontSize={12} fill={C.curve}>
-                          x² + y² = 25
+                          {hsub("x² + y² = 25")}
                         </text>
                         <text x={plot.x(1.3)} y={plot.y(-0.3)} fontSize={12} fill={C.secant}>
                           x − y = 1

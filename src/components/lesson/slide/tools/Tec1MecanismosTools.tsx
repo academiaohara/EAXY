@@ -584,7 +584,7 @@ export function PalancaExplorador({ block }: { block: ToolBlock }) {
           {Number.isFinite(Fnec) ? `${f1(Fnec)} N` : "—"}
         </Stat>
         <Stat color={MANIM.purple} label="Género / ventaja mecánica">
-          {gen}.º género · {Number.isFinite(ventaja) ? f2(ventaja) : "—"}
+          {gen}.º género; {Number.isFinite(ventaja) ? f2(ventaja) : "—"}
         </Stat>
       </Readout>
       <Note>Condición de equilibrio: F·b_F = Q·g·b_Q (suma de momentos respecto al apoyo igual a cero). Ventaja mecánica = Q·g / F; en el 3.º género es menor que 1: se pierde fuerza para ganar recorrido y velocidad.</Note>

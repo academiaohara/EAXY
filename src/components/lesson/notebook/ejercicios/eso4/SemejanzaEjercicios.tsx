@@ -30,6 +30,17 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "Mide 5 m por 4 m",
   },
   {
+    title: "La foto de los amigos",
+    level: "basico",
+    lesson: 2,
+    statement: "En una foto, Alberto mide 9 cm y su amigo Iván, 8,5 cm. Alberto mide en realidad 1,80 m. ¿Cuánto mide Iván?",
+    steps: [
+      { tex: String.raw`k = \frac{180}{9} = 20`, say: "Calculamos la escala con Alberto: cada centímetro de la foto son 20 de verdad." },
+      { tex: String.raw`8{,}5 \cdot 20 = 170 \text{ cm}`, say: "Aplicamos la misma escala a Iván." },
+    ],
+    answer: "Iván mide 1,70 m",
+  },
+  {
     title: "Teorema de Tales",
     level: "medio",
     lesson: 4,
@@ -53,6 +64,41 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`k^3 = 27`, say: "Elevamos al cubo para los volúmenes: caben 27 cubos pequeños.", fig: { from: 0 } },
     ],
     answer: "El área es 9 veces mayor y el volumen, 27 veces",
+  },
+  {
+    title: "La profundidad del pozo",
+    level: "medio",
+    lesson: 5,
+    statement: "Un pozo mide 1,5 m de ancho. Si me alejo 0,6 m del borde, con los ojos a 1,6 m de altura, veo alineados el borde del pozo y la esquina del fondo del otro lado. ¿Qué profundidad tiene?",
+    steps: [
+      { say: "Vemos dos triángulos rectángulos semejantes: uno fuera, con mis ojos, y otro dentro del pozo." },
+      { tex: String.raw`\frac{p}{1{,}5} = \frac{1{,}6}{0{,}6}`, say: "Los catetos son proporcionales: profundidad con anchura y altura de los ojos con distancia al borde." },
+      { tex: String.raw`p = \frac{1{,}5 \cdot 1{,}6}{0{,}6} = 4 \text{ m}`, say: "Despejamos." },
+    ],
+    answer: "El pozo tiene 4 m de profundidad",
+  },
+  {
+    title: "El árbol en el charco",
+    level: "medio",
+    lesson: 5,
+    statement: "Álvaro se pone a 2,5 m de un charco y ve reflejada en él la copa de un árbol que está a 12 m del charco. Sus ojos están a 1,60 m del suelo. ¿Cuánto mide el árbol?",
+    steps: [
+      { say: "Por la reflexión, los ángulos con el suelo son iguales: los dos triángulos son semejantes." },
+      { tex: String.raw`\frac{h}{12} = \frac{1{,}60}{2{,}5}`, say: "Escribimos la proporción entre alturas y distancias al charco." },
+      { tex: String.raw`h = \frac{12 \cdot 1{,}60}{2{,}5} = 7{,}68 \text{ m}`, say: "Despejamos." },
+    ],
+    answer: "El árbol mide 7,68 m",
+  },
+  {
+    title: "La sombra del cuadrado",
+    level: "medio",
+    lesson: 5,
+    statement: "Una lámpara está a 30 cm de una lámina cuadrada de 15 cm de lado. Detrás, a 1,8 m de la lámpara, hay una pantalla paralela. ¿Cuánto mide el lado de la sombra?",
+    steps: [
+      { tex: String.raw`k = \frac{180}{30} = 6`, say: "La sombra y la lámina forman figuras semejantes con centro en la lámpara: la razón es el cociente de distancias." },
+      { tex: String.raw`15 \cdot 6 = 90 \text{ cm}`, say: "Multiplicamos el lado por la razón." },
+    ],
+    answer: "La sombra mide 90 cm de lado",
   },
   {
     title: "Teorema de la altura",
@@ -81,6 +127,19 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`5 \cdot 10^{9}\ \text{cm}^2 = 500\,000\ \text{m}^2 = 50\ \text{ha}`, say: "Pasamos a metros cuadrados y hectáreas.", note: "Un metro cuadrado son 10 000 cm², y una hectárea, 10 000 m²." },
     ],
     answer: "Distancia 3,5 km; superficie 50 ha",
+  },
+  {
+    title: "La base de la escultura",
+    level: "reto",
+    lesson: 7,
+    statement: "La base de una escultura es un tronco de pirámide cuadrangular regular de bases de 60 cm y 120 cm de lado y 90 cm de altura. ¿Qué volumen tiene?",
+    steps: [
+      { tex: String.raw`\frac{H}{H - 90} = \frac{120}{60}`, say: "Completamos la pirámide: la grande y la pequeña que quitamos son semejantes." },
+      { tex: String.raw`H = 2\,(H - 90) \;\Rightarrow\; H = 180 \text{ cm}`, say: "Despejamos la altura de la pirámide entera." },
+      { tex: String.raw`V = \frac{120^2 \cdot 180}{3} - \frac{60^2 \cdot 90}{3} = 864\,000 - 108\,000`, say: "Restamos la pirámide pequeña a la grande." },
+      { tex: String.raw`V = 756\,000 \text{ cm}^3 = 0{,}756 \text{ m}^3`, say: "Pasamos a metros cúbicos." },
+    ],
+    answer: "756 000 cm³, es decir, 0,756 m³",
   },
 ];
 
@@ -234,7 +293,19 @@ function Altura({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Triangulos, Plano, Tales, Cubos, Altura, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Triangulos,
+  Plano,
+  null,
+  Tales,
+  Cubos,
+  null,
+  null,
+  null,
+  Altura,
+  null,
+  null,
+];
 
 export default function SemejanzaEjercicios() {
   return (

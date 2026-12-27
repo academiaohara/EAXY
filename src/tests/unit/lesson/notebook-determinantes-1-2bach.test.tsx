@@ -32,7 +32,7 @@ const tap = (name: string) => fireEvent.click(screen.getByRole("button", { name 
 const comprobar = () => fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
 const correct = () => screen.getByRole("status").getAttribute("data-correct");
 
-describe("2.º Bachillerato · 02 Determinantes (1 a 6)", () => {
+describe("2.º Bachillerato; 02 Determinantes (1 a 6)", () => {
   it("cada lección abre su libreta", () => {
     LESSONS.forEach(([slug], i) => expect(notebookTopicForLesson(`${slug}-2bach`)).toBe(key(i)));
   });
@@ -61,8 +61,39 @@ describe("2.º Bachillerato · 02 Determinantes (1 a 6)", () => {
       for (const page of [0, 1, 2, 3]) {
         openAt(key(i), page);
         render(<Lesson />);
-        if (page < 3) fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
-        else {
+        if (page < 3) {
+          const steps = screen.getAllByRole("button", { name: /^Ir al paso/ });
+          expect(steps.length).toBeGreaterThanOrEqual(4);
+          const frames = new Set<string>();
+          for (const step of steps) {
+            fireEvent.click(step);
+            frames.add(document.querySelector(".nb-graph")!.textContent!);
+          }
+          expect(frames.size, file + " · " + page).toBe(steps.length);
+          if (i >= 1 && i <= 3) {
+            const last = [...frames].at(-1)!;
+            expect(last.match(/\|[^|]+\| =/g)?.length).toBeGreaterThanOrEqual(3);
+          }
+          if (i === 0 && page === 2) {
+            const sums = [...frames].map((frame) => frame.replaceAll("-", "−"));
+            expect(sums[4]).toContain("15 + (−6) + 48 = 57");
+            expect(sums[6]).toContain("27 + (−4) = 23");
+            expect(sums[7]).toContain("27 + (−4) + 40 = 63");
+            expect(sums[8]).toContain("15 + (−6) + 48 = 57");
+            expect(sums[8]).toContain("27 + (−4) + 40 = 63");
+            expect(sums[8]).toContain("57 − 63 = −6");
+          }
+          if (i === 1 && page === 1) {
+            const comparison = [...frames].at(-1);
+            expect(comparison).toContain("|A| = 2 · 2 − 1 · 0 = 4");
+            expect(comparison).toContain("|B| = 4 · 2 − 1 · 0 = 8");
+            expect(comparison).toContain("|B| = 2 · |A| = 2 · 4 = 8");
+          }
+        } else {
+          if (i >= 1 && i <= 3) {
+            expect(document.querySelector(".nb-columns > div:first-child .nb-drag-point")).toBeTruthy();
+            expect(document.querySelector(".nb-graph .nb-drag-point")).toBeNull();
+          }
           expect(screen.queryByRole("textbox")).toBeNull();
           expect(screen.queryByRole("spinbutton")).toBeNull();
           comprobar();

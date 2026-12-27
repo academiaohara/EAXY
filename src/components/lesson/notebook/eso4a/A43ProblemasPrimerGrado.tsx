@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const COCHE_SRC = "/lesson/notebook/ecuaciones-1-4esoa/coche-ruta.png";
 const ENTRADA_SRC = "/lesson/notebook/ecuaciones-1-4esoa/entrada-cine.png";
 
@@ -165,11 +166,11 @@ export default function A43ProblemasPrimerGrado() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · traducir el enunciado">Cuatro pasos y modelo de barras</PageHeading>
+              <PageHeading eyebrow="Explicar; traducir el enunciado">Cuatro pasos y modelo de barras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
-                    <strong>Método:</strong> 1. Elige x · 2. Expresa el resto con x · 3. Plantea · 4. Resuelve y comprueba.
+                    <strong>Método:</strong> 1. Elige x · 2. Expresa el resto con x · 3. Plantea; 4. Resuelve y comprueba.
                   </p>
                   <Reveal at={0} beat={beat}>
                     <p>«Un número más su tercera parte suma 48»:</p>
@@ -233,7 +234,7 @@ export default function A43ProblemasPrimerGrado() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · el tiempo pasa igual para todos">Problemas de edades y consecutivos</PageHeading>
+              <PageHeading eyebrow="Explicar; el tiempo pasa igual para todos">Problemas de edades y consecutivos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -300,7 +301,7 @@ export default function A43ProblemasPrimerGrado() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · e = v · t">Móviles que se encuentran</PageHeading>
+              <PageHeading eyebrow="Explicar; e = v; t">Móviles que se encuentran</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -361,11 +362,11 @@ export default function A43ProblemasPrimerGrado() {
                     )}
 
                     <text x={240} y={248} textAnchor="middle" fontSize={15} fontWeight={700} fill={beat >= 1 ? C.tangent : C.ink}>
-                      {beat === 0
+                      {hsub(beat === 0
                         ? "e₁ + e₂ = 300 km"
                         : beat === 1
                           ? "60t + 40t = 300 → 100t = 300 → t = 3 h"
-                          : "180 km + 120 km = 300 km"}
+                          : "180 km + 120 km = 300 km")}
                     </text>
                   </svg>
                 </div>
@@ -376,7 +377,7 @@ export default function A43ProblemasPrimerGrado() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reparte las 50 entradas (340 €)</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reparte las 50 entradas (340 €)</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -384,12 +385,10 @@ export default function A43ProblemasPrimerGrado() {
                 </p>
                 <Formula tex="8x + 5(50 - x) = 340" />
                 <Note tone="blue">
-                  De 8 €: {es(state.n8)} · De 5 €: {es(state.n5)} → Total: {es(count)} entradas, {es(totalEur)} €.
+                  De 8 €: {es(state.n8)}; De 5 €: {es(state.n5)} → Total: {es(count)} entradas, {es(totalEur)} €.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

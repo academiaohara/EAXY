@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const CASETILLA_SRC = "/lesson/notebook/algebra-3eso/casetilla-campo.png";
 
 function CasetillaFallback({ x, y }: { x: number; y: number }) {
@@ -147,7 +148,7 @@ export default function T19LenguajeAlgebraico() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · variables y paréntesis">Traducir enunciados a expresiones</PageHeading>
+              <PageHeading eyebrow="Explicar; variables y paréntesis">Traducir enunciados a expresiones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -230,7 +231,7 @@ export default function T19LenguajeAlgebraico() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · perímetro, área y edades">Con dos incógnitas</PageHeading>
+              <PageHeading eyebrow="Explicar; perímetro, área y edades">Con dos incógnitas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -266,7 +267,7 @@ export default function T19LenguajeAlgebraico() {
                       {beat >= 1 ? "y = 5 m" : "ancho y"}
                     </text>
                     <text x={256} y={124} textAnchor="middle" fontSize={16} fill={C.tangent}>
-                      {beat >= 1 ? "A = 8 · 5 = 40 m²" : "A = x · y"}
+                      {hsub(beat >= 1 ? "A = 8 · 5 = 40 m²" : "A = x · y")}
                     </text>
                     <text x={238} y={206} textAnchor="middle" fontSize={15} fill={C.curve}>
                       {beat >= 1 ? "P = 2·8 + 2·5 = 26 m" : "P = x + y + x + y = 2x + 2y"}
@@ -293,7 +294,7 @@ export default function T19LenguajeAlgebraico() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · plantear ecuaciones">De la expresión a la igualdad</PageHeading>
+              <PageHeading eyebrow="Explicar; plantear ecuaciones">De la expresión a la igualdad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -362,7 +363,7 @@ export default function T19LenguajeAlgebraico() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Las medidas de la parcela</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Las medidas de la parcela</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -373,9 +374,7 @@ export default function T19LenguajeAlgebraico() {
                   Ahora: x = {es(state.x)} m, y = {es(state.y)} m → 2x + 2y = {es(perim)} m y 2y + 3 = {es(condExpr)} m.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

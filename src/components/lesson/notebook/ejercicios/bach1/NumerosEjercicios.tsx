@@ -35,6 +35,19 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`(3 + 2i)(1 - i) = 5 - i`,
   },
   {
+    title: "A distancia 6 de −3",
+    level: "basico",
+    lesson: 3,
+    statement: String.raw`Halla los números reales que están a distancia 6 de $-3$.`,
+    steps: [
+      { tex: String.raw`|x - (-3)| = 6 \;\Rightarrow\; |x + 3| = 6`, say: "La distancia entre dos números es el valor absoluto de su diferencia." },
+      { tex: String.raw`x + 3 = 6 \quad \text{o} \quad x + 3 = -6`, say: "Un valor absoluto igual a 6 deja dos posibilidades." },
+      { tex: String.raw`x = 3 \quad \text{o} \quad x = -9`, say: "Despejamos en cada una." },
+    ],
+    answer: "3 y −9",
+    answerTex: String.raw`x = 3,\ x = -9`,
+  },
+  {
     title: "Cociente de complejos",
     level: "medio",
     lesson: 9,
@@ -61,6 +74,44 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`z = 2_{60^{\circ}}`,
   },
   {
+    title: "El inverso de un complejo",
+    level: "medio",
+    lesson: 9,
+    statement: String.raw`Calcula el inverso de $z = 2 + 3i$ en forma binómica.`,
+    steps: [
+      { tex: String.raw`\frac{1}{2 + 3i} = \frac{2 - 3i}{(2 + 3i)(2 - 3i)}`, say: "Multiplicamos arriba y abajo por el conjugado." },
+      { tex: String.raw`(2 + 3i)(2 - 3i) = 4 + 9 = 13`, say: "Abajo queda la suma de los cuadrados: un número real." },
+      { tex: String.raw`z^{-1} = \frac{2}{13} - \frac{3}{13}\,i`, say: "Separamos parte real y parte imaginaria." },
+    ],
+    answer: "2/13 − (3/13) i",
+    answerTex: String.raw`\frac{2}{13} - \frac{3}{13}\,i`,
+  },
+  {
+    title: "Parte real igual a la imaginaria",
+    level: "medio",
+    lesson: 9,
+    statement: String.raw`Halla $a$ para que el producto $(a + i)(2 - i)$ tenga la parte real igual a la imaginaria.`,
+    steps: [
+      { tex: String.raw`(a + i)(2 - i) = 2a - ai + 2i - i^2`, say: "Multiplicamos como binomios." },
+      { tex: String.raw`= (2a + 1) + (2 - a)\,i`, say: "Usamos i² = −1 y agrupamos." },
+      { tex: String.raw`2a + 1 = 2 - a \;\Rightarrow\; a = \frac{1}{3}`, say: "Igualamos las dos partes y despejamos." },
+    ],
+    answer: "a = 1/3",
+    answerTex: String.raw`a = \frac{1}{3}`,
+  },
+  {
+    title: "La energía de un terremoto",
+    level: "medio",
+    lesson: 14,
+    statement: String.raw`La energía $E$ (en ergios) de un terremoto de magnitud $M$ cumple $\log E = 11{,}4 + 1{,}5\,M$. ¿Cuántas veces más energía libera un terremoto de magnitud 6 que uno de magnitud 4?`,
+    steps: [
+      { tex: String.raw`\log E_6 = 11{,}4 + 9 = 20{,}4 \qquad \log E_4 = 11{,}4 + 6 = 17{,}4`, say: "Sustituimos cada magnitud." },
+      { tex: String.raw`\log \frac{E_6}{E_4} = 20{,}4 - 17{,}4 = 3`, say: "El logaritmo de un cociente es la resta de logaritmos." },
+      { tex: String.raw`\frac{E_6}{E_4} = 10^3 = 1\,000`, say: "Deshacemos el logaritmo decimal." },
+    ],
+    answer: "Mil veces más",
+  },
+  {
     title: "Raíces cúbicas de 8",
     level: "reto",
     lesson: 13,
@@ -85,6 +136,20 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`5 - (-2) + (-2) = 5`, say: "Operamos con cuidado con los signos al restar." },
     ],
     answer: "El resultado es 5",
+  },
+  {
+    title: "Las raíces cuartas de −16",
+    level: "reto",
+    lesson: 13,
+    statement: String.raw`Resuelve $z^4 + 16 = 0$ en los complejos.`,
+    steps: [
+      { tex: String.raw`z^4 = -16 = 16_{180^\circ}`, say: "Despejamos y escribimos −16 en forma polar: módulo 16 y argumento 180°." },
+      { tex: String.raw`r = \sqrt[4]{16} = 2`, say: "El módulo de las raíces es la raíz cuarta del módulo." },
+      { tex: String.raw`\theta = \frac{180^\circ + 360^\circ k}{4} = 45^\circ,\ 135^\circ,\ 225^\circ,\ 315^\circ`, say: "Los argumentos se reparten cada 90°." },
+      { tex: String.raw`z = \pm\sqrt{2} \pm \sqrt{2}\,i`, say: "Pasamos a binómica: 2 cos 45° = 2 sen 45° = raíz de 2." },
+    ],
+    answer: "Las cuatro combinaciones de ±√2 ± √2 i",
+    answerTex: String.raw`z = \pm\sqrt{2} \pm \sqrt{2}\,i`,
   },
 ];
 
@@ -167,7 +232,19 @@ function RaicesCubicas({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Entorno, null, null, Polar, RaicesCubicas, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Entorno,
+  null,
+  null,
+  null,
+  Polar,
+  null,
+  null,
+  null,
+  RaicesCubicas,
+  null,
+  null,
+];
 
 export default function NumerosEjercicios() {
   return (

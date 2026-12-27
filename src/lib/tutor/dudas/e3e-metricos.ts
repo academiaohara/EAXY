@@ -188,7 +188,7 @@ export const DUDAS_E3E_METRICOS: ExerciseDoubts[] = [
   {
     id: "e3e-metricos-mediatriz",
     setId: "e3e-metricos",
-    index: 2,
+    index: 4,
     course: "3.º de ESO",
     sections: [
       {
@@ -268,7 +268,7 @@ export const DUDAS_E3E_METRICOS: ExerciseDoubts[] = [
   {
     id: "e3e-metricos-trapecio",
     setId: "e3e-metricos",
-    index: 3,
+    index: 5,
     course: "3.º de ESO",
     sections: [
       {
@@ -349,7 +349,7 @@ export const DUDAS_E3E_METRICOS: ExerciseDoubts[] = [
   {
     id: "e3e-metricos-corona",
     setId: "e3e-metricos",
-    index: 4,
+    index: 8,
     course: "3.º de ESO",
     sections: [
       {
@@ -437,7 +437,7 @@ export const DUDAS_E3E_METRICOS: ExerciseDoubts[] = [
   {
     id: "e3e-metricos-sector",
     setId: "e3e-metricos",
-    index: 5,
+    index: 9,
     course: "3.º de ESO",
     sections: [
       {
@@ -515,6 +515,336 @@ export const DUDAS_E3E_METRICOS: ExerciseDoubts[] = [
               { say: "Sumamos el arco y los dos radios.", tex: String.raw`2\pi + 6 + 6 \approx 18{,}28` },
             ],
             result: { say: "El perímetro son unos 18,28 cm." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-metricos-diagonal-area",
+    setId: "e3e-metricos",
+    index: 2,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "met3-dia-restar",
+            question: "¿Por qué se restan los cuadrados?",
+            steps: [
+              { say: "Buscamos un cateto, no la hipotenusa: al cuadrado de la hipotenusa le quitamos el del otro cateto." },
+            ],
+            result: { say: "Cateto² = hipotenusa² − otro cateto²." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "met3-dia-perimetro",
+            question: "¿Por qué dos veces cada lado?",
+            steps: [
+              { say: "Contamos los lados del rectángulo: dos de 20 y dos de 21." },
+            ],
+            result: { say: "P = 82 cm." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "met3-dia-unidades",
+            question: "¿Por qué cm²?",
+            steps: [
+              { say: "Multiplicamos centímetros por centímetros: el área se mide en unidades cuadradas." },
+            ],
+            result: { say: "420 cm²." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-metricos-clasificar",
+    setId: "e3e-metricos",
+    index: 3,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "met3-cla-mayor",
+            question: "¿Por qué el lado mayor?",
+            steps: [
+              { say: "Buscamos el ángulo más grande del triángulo, que está siempre frente al lado mayor." },
+            ],
+            result: { say: "Es el único que puede ser recto u obtuso." },
+          },
+          {
+            id: "met3-cla-obtuso",
+            question: "¿Por qué si es mayor es obtuso?",
+            steps: [
+              { say: "Imaginamos que abrimos el ángulo entre los lados de 12 y 14: el tercer lado se alarga." },
+              { say: "Calculamos que con 90° mediría la raíz de 340; si mide más, el ángulo es mayor de 90°." },
+            ],
+            result: { say: "Lado más largo que el de Pitágoras: ángulo obtuso." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "met3-cla-cuentas",
+            question: "¿Cómo sale 1 681?",
+            steps: [
+              { say: "Calculamos 81 + 1 600 = 1 681, y 41 · 41 = 1 681." },
+            ],
+            result: { say: "Coinciden: ángulo recto." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "met3-cla-agudo",
+            question: "¿Y los otros ángulos?",
+            steps: [
+              { say: "Comprobamos solo el mayor: si el ángulo más grande es agudo, los otros también lo son." },
+            ],
+            result: { say: "Tres ángulos agudos: acutángulo." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-metricos-hexagono",
+    setId: "e3e-metricos",
+    index: 6,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "met3-hex-equilateros",
+            question: "¿Por qué el radio es igual al lado?",
+            steps: [
+              { say: "Unimos el centro con los seis vértices: nos salen seis triángulos iguales." },
+              { say: "Dividimos 360° entre 6: el ángulo central es de 60°, así que los triángulos son equiláteros." },
+            ],
+            result: { say: "Radio = lado = 8 cm." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "met3-hex-mitad",
+            question: "¿Por qué 4 y no 8?",
+            steps: [
+              { say: "Vemos que la apotema cae en el punto medio del lado: el cateto es la mitad, 4 cm." },
+            ],
+            result: { say: "Hipotenusa 8 (radio), catetos 4 y la apotema." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "met3-hex-formula",
+            question: "¿De dónde sale la fórmula?",
+            steps: [
+              { say: "Sumamos las áreas de los seis triángulos: cada uno tiene base 8 y altura la apotema." },
+              { say: "Juntamos las seis bases: es el perímetro, 48." },
+            ],
+            result: { say: "Área = perímetro · apotema : 2." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-metricos-elipse",
+    setId: "e3e-metricos",
+    index: 7,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "met3-eli-cuerda",
+            question: "¿Por qué sale una elipse?",
+            steps: [
+              { say: "Imaginamos una cuerda de 20 cm atada a dos chinchetas: si la tensamos con el lápiz y giramos, dibujamos una elipse." },
+            ],
+            result: { say: "Es el método del jardinero." },
+          },
+          {
+            id: "met3-eli-hiperbola",
+            question: "¿Y si fuera la diferencia?",
+            steps: [
+              { say: "Cambiamos suma por diferencia y obtenemos otra cónica: la hipérbola." },
+            ],
+            result: { say: "Suma constante, elipse; diferencia constante, hipérbola." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "met3-eli-2a",
+            question: "¿Por qué la suma es el eje mayor?",
+            steps: [
+              { say: "Ponemos el lápiz en un extremo del eje mayor y sumamos sus distancias a los dos focos." },
+              { say: "Nos da justo la longitud del eje mayor." },
+            ],
+            result: { say: "2a = 20, a = 10." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "met3-eli-b",
+            question: "¿Por qué la hipotenusa es a?",
+            steps: [
+              { say: "Ponemos el punto en lo alto del eje menor: está igual de lejos de los dos focos." },
+              { say: "Repartimos la suma, 20, entre dos: cada distancia mide 10." },
+            ],
+            result: { say: "Catetos c = 6 y b, hipotenusa a = 10: b = 8, eje menor 16." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-metricos-heron",
+    setId: "e3e-metricos",
+    index: 10,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "met3-her-mayor",
+            question: "¿Cuál es la hipotenusa?",
+            steps: [
+              { say: "Tomamos el lado mayor, 25: en un triángulo rectángulo la hipotenusa es siempre la mayor." },
+            ],
+            result: { say: "15 y 20 son los catetos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "met3-her-catetos",
+            question: "¿Por qué los catetos son base y altura?",
+            steps: [
+              { say: "Comprobamos que son perpendiculares: uno mide la altura sobre el otro." },
+            ],
+            result: { say: "Área = cateto · cateto : 2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "met3-her-semi",
+            question: "¿Qué es el semiperímetro?",
+            steps: [
+              { say: "Sumamos los tres lados y dividimos entre 2: la mitad del perímetro." },
+            ],
+            result: { say: "s = 30." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "met3-her-restas",
+            question: "¿De dónde salen 15, 10 y 5?",
+            steps: [
+              { say: "Restamos cada lado al semiperímetro: 30 − 15, 30 − 20 y 30 − 25." },
+            ],
+            result: { say: "Herón sirve cuando solo conocemos los tres lados." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-metricos-rombo-elipse",
+    setId: "e3e-metricos",
+    index: 11,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "met3-rom-semiejes",
+            question: "¿Por qué la mitad?",
+            steps: [
+              { say: "Medimos los semiejes desde el centro hasta el borde: son la mitad de cada eje." },
+            ],
+            result: { say: "a = 20 : 2 y b = 12 : 2." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "met3-rom-pi-ab",
+            question: "¿De dónde sale pi · a · b?",
+            steps: [
+              { say: "Pensamos en un círculo de radio r: su área es pi · r · r." },
+              { say: "Estiramos el círculo para tener una elipse: un radio pasa a ser a y el otro, b." },
+            ],
+            result: { say: "Si a = b, es un círculo." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "met3-rom-diagonales",
+            question: "¿Por qué diagonal por diagonal entre 2?",
+            steps: [
+              { say: "Encerramos el rombo en un rectángulo de 20 por 12: el rombo ocupa justo la mitad." },
+            ],
+            result: { say: "120 cm²." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "met3-rom-restar",
+            question: "¿Por qué restamos?",
+            steps: [
+              { say: "Quitamos a la elipse el trozo que tapa el rombo: nos quedan las cuatro lunas de los bordes." },
+            ],
+            result: { say: "Unos 68,50 cm²." },
           },
         ],
       },

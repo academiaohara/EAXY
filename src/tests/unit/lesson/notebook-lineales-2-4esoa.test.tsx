@@ -92,7 +92,7 @@ describe("4.º ESO A · 09 Funciones lineales (lecciones 5–8)", () => {
         render(<Lesson />);
         expect(screen.getByRole("heading", { level: 2 })).toBeInTheDocument();
         expect(screen.getByLabelText(/4\.º de ESO A/)).toBeInTheDocument();
-        fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+        fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
         cleanup();
       }
     }

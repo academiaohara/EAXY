@@ -173,7 +173,7 @@ export const DUDAS_E4E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e4e-sistemas-reduccion",
     setId: "e4e-sistemas",
-    index: 2,
+    index: 3,
     course: "4.º de ESO",
     sections: [
       {
@@ -258,7 +258,7 @@ export const DUDAS_E4E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e4e-sistemas-no-lineal",
     setId: "e4e-sistemas",
-    index: 3,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -355,7 +355,7 @@ export const DUDAS_E4E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e4e-sistemas-rectangulo",
     setId: "e4e-sistemas",
-    index: 4,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -460,7 +460,7 @@ export const DUDAS_E4E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e4e-sistemas-edades",
     setId: "e4e-sistemas",
-    index: 5,
+    index: 10,
     course: "4.º de ESO",
     sections: [
       {
@@ -550,6 +550,337 @@ export const DUDAS_E4E_SISTEMAS: ExerciseDoubts[] = [
               { say: "Resolvemos.", tex: String.raw`4h - 10 = 2h + 10 \to h = 10` },
             ],
             result: { say: "Sí, pero con dos incógnitas cada frase del enunciado se traduce de forma más directa." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-sistemas-suma-doble",
+    setId: "e4e-sistemas",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis4-suma-doble-1a",
+            question: "¿Cómo se traduce la segunda?",
+            steps: [
+              { say: "Escribimos «al mayor le sumamos 1» como x + 1 y «el doble del menor» como 2y." },
+            ],
+            result: { say: "x + 1 = 2y." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis4-suma-doble-2a",
+            question: "¿Por qué despejamos x?",
+            steps: [
+              { say: "Elegimos la incógnita que se despeja sin fracciones." },
+            ],
+            result: { say: "x = 2y − 1." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis4-suma-doble-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos 13 + 7 = 20 y calculamos 13 + 1 = 14 = 2 · 7." },
+            ],
+            result: { say: "Cumple las dos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-sistemas-rebajas",
+    setId: "e4e-sistemas",
+    index: 5,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis4-rebajas-1a",
+            question: "¿Por qué 0,80?",
+            steps: [
+              { say: "Quitamos el 20 % de rebaja: pagamos el 80 % del precio." },
+            ],
+            result: { say: "0,80x es la camisa rebajada." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis4-rebajas-2a",
+            question: "¿Por qué 90 − x?",
+            steps: [
+              { say: "Despejamos y en la primera ecuación." },
+            ],
+            result: { say: "Lo llevamos a la segunda." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis4-rebajas-3a",
+            question: "¿Cómo sale 81?",
+            steps: [
+              { say: "Multiplicamos 0,90 · 90 = 81 y juntamos 0,80x − 0,90x = −0,10x." },
+            ],
+            result: { say: "0,10x = 5, x = 50." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-sistemas-perdidas",
+    setId: "e4e-sistemas",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis4-perdidas-1a",
+            question: "¿Por qué 0,90?",
+            steps: [
+              { say: "Restamos el 10 % que pierde: recuperamos el 90 % de lo que costó." },
+            ],
+            result: { say: "0,90x." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis4-perdidas-2a",
+            question: "¿Por qué sustituimos?",
+            steps: [
+              { say: "Despejamos y en la ecuación sencilla y la llevamos a la otra: nos queda solo x." },
+            ],
+            result: { say: "Una ecuación de primer grado." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis4-perdidas-3a",
+            question: "¿De dónde sale 0,05x?",
+            steps: [
+              { say: "Juntamos 0,90x − 0,85x = 0,05x y calculamos 0,85 · 2 000 = 1 700." },
+            ],
+            result: { say: "0,05x = 60, x = 1 200." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-sistemas-cafe",
+    setId: "e4e-sistemas",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis4-cafe-1a",
+            question: "¿Por qué 6 · 30?",
+            steps: [
+              { say: "Calculamos lo que cuesta toda la mezcla: 30 kg a 6 €." },
+            ],
+            result: { say: "180 €." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis4-cafe-2a",
+            question: "¿Cómo sale −3x?",
+            steps: [
+              { say: "Juntamos 5x − 8x = −3x." },
+            ],
+            result: { say: "−3x = −60." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis4-cafe-3a",
+            question: "¿Tiene sentido que haya más del barato?",
+            steps: [
+              { say: "Comparamos: 6 está más cerca de 5 que de 8, así que ponemos más del barato." },
+            ],
+            result: { say: "Sí: 20 kg frente a 10." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-sistemas-padre-hijo",
+    setId: "e4e-sistemas",
+    index: 8,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis4-padre-hijo-1a",
+            question: "¿Por qué y + 12 entre paréntesis?",
+            steps: [
+              { say: "Multiplicamos por 3 la edad futura del hijo entera." },
+            ],
+            result: { say: "3(y + 12)." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis4-padre-hijo-2a",
+            question: "¿Por qué 36?",
+            steps: [
+              { say: "Calculamos 3 · 12 = 36 al quitar el paréntesis." },
+            ],
+            result: { say: "6y + 12 = 3y + 36." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis4-padre-hijo-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos las edades dentro de 12 años: 60 y 20." },
+              { say: "Comprobamos que 60 es el triple de 20." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-sistemas-encuentro",
+    setId: "e4e-sistemas",
+    index: 11,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis4-encuentro-1a",
+            question: "¿Por qué 360 − x?",
+            steps: [
+              { say: "Medimos lo que recorre el segundo: lo que falta desde el encuentro hasta B." },
+            ],
+            result: { say: "Entre los dos recorren 360 km." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis4-encuentro-2a",
+            question: "¿Por qué sumamos?",
+            steps: [
+              { say: "Sumamos las ecuaciones: x y −x se anulan." },
+              { say: "Vemos que se acercan a 180 km por hora." },
+            ],
+            result: { say: "t = 2 h." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis4-encuentro-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos lo del segundo: 80 · 2 = 160 km; 200 + 160 = 360." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4e-sistemas-area-perimetro",
+    setId: "e4e-sistemas",
+    index: 12,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis4-area-perimetro-1a",
+            question: "¿Por qué es no lineal?",
+            steps: [
+              { say: "Vemos que en el área las incógnitas se multiplican: x · y." },
+            ],
+            result: { say: "Sale una ecuación de segundo grado." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis4-area-perimetro-2a",
+            question: "¿Cómo queda la ecuación?",
+            steps: [
+              { say: "Quitamos el paréntesis: 17x − x² = 60, y pasamos todo a la derecha." },
+            ],
+            result: { say: "x² − 17x + 60 = 0." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis4-area-perimetro-3a",
+            question: "¿Por qué 7?",
+            steps: [
+              { say: "Calculamos el discriminante: 289 − 240 = 49, cuya raíz es 7." },
+            ],
+            result: { say: "x = 12 o x = 5: el mismo rectángulo." },
           },
         ],
       },

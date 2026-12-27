@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve, Tag, type Fn } from "../kit";
@@ -149,7 +149,7 @@ export default function D11Curvatura() {
           const kind = Math.abs(f2) < 1e-9 ? "cambia de curvatura" : f2 > 0 ? "es convexa (∪): queda por encima de la tangente" : "es cóncava (∩): queda por debajo de la tangente";
           return (
             <>
-              <PageHeading eyebrow="Explicar · el signo de f″">Convexa y cóncava</PageHeading>
+              <PageHeading eyebrow="Explicar; el signo de f″">Convexa y cóncava</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Mueve P por y = x³ − 3x y mira la tangente.</p>
@@ -189,7 +189,7 @@ export default function D11Curvatura() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Calcular · donde cambia la curvatura">Puntos de inflexión</PageHeading>
+              <PageHeading eyebrow="Calcular; donde cambia la curvatura">Puntos de inflexión</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">f(x) = x⁴ − 6x²</p>
@@ -247,7 +247,7 @@ export default function D11Curvatura() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Aplicar · máximos y mínimos">Criterio de la segunda derivada</PageHeading>
+              <PageHeading eyebrow="Aplicar; máximos y mínimos">Criterio de la segunda derivada</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">f(x) = x³ − 3x tiene tangente horizontal en x = −1 y x = 1.</p>
@@ -291,7 +291,7 @@ export default function D11Curvatura() {
           });
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Las dos inflexiones</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Las dos inflexiones</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -300,9 +300,7 @@ export default function D11Curvatura() {
                 </p>
                 <p className="nb-caption">Los puntos se mueven de 0,1 en 0,1.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

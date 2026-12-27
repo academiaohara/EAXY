@@ -64,7 +64,7 @@ function Resolution({ exercise, number }: { exercise: ExerciseSpec; number: numb
       <header className="pz-chunk pz-statement tz-question" data-testid="doubt-resolution-statement">
         <div className="tz-question-body">
           <p className="tz-topic">
-            Ejercicio {number} · {exercise.title}
+            Ejercicio {number}; {exercise.title}
           </p>
           <div className="pz-text pz-statement-body">
             {typeof exercise.statement === "string" ? <StatementText text={exercise.statement} /> : exercise.statement}

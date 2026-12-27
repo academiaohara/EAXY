@@ -160,7 +160,7 @@ export const DUDAS_E2B_VECTORES: ExerciseDoubts[] = [
   {
     id: "e2b-vectores-dependencia",
     setId: "e2b-vectores",
-    index: 2,
+    index: 3,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -257,7 +257,7 @@ export const DUDAS_E2B_VECTORES: ExerciseDoubts[] = [
   {
     id: "e2b-vectores-vectorial",
     setId: "e2b-vectores",
-    index: 3,
+    index: 4,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -354,7 +354,7 @@ export const DUDAS_E2B_VECTORES: ExerciseDoubts[] = [
   {
     id: "e2b-vectores-mixto",
     setId: "e2b-vectores",
-    index: 4,
+    index: 6,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -439,7 +439,7 @@ export const DUDAS_E2B_VECTORES: ExerciseDoubts[] = [
   {
     id: "e2b-vectores-perpendicular",
     setId: "e2b-vectores",
-    index: 5,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -489,6 +489,160 @@ export const DUDAS_E2B_VECTORES: ExerciseDoubts[] = [
               { say: "Sustituimos k = 5 y hacemos el producto escalar.", tex: String.raw`(1,\ 5,\ 2) \cdot (3,\ -1,\ 1) = 3 - 5 + 2 = 0` },
             ],
             result: { say: "Da 0: son perpendiculares." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-vectores-perpendicular-m",
+    setId: "e2b-vectores",
+    index: 2,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "veb2-perpendicular-m-1a",
+            question: "¿Por qué cero?",
+            steps: [
+              { say: "Recordamos que el producto escalar es |u| |v| cos α, y cos 90° = 0." },
+            ],
+            result: { say: "Perpendiculares." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "veb2-perpendicular-m-2a",
+            question: "¿Cómo se calcula?",
+            steps: [
+              { say: "Multiplicamos coordenada a coordenada y sumamos: m · 1 + 1 · 2 + 3 · (−2)." },
+            ],
+            result: { say: "m − 4 = 0." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "veb2-perpendicular-m-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sustituimos m = 4: 4 + 2 − 6 = 0." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-vectores-area-triangulo",
+    setId: "e2b-vectores",
+    index: 5,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "veb2-area-triangulo-1a",
+            question: "¿Por qué desde A?",
+            steps: [
+              { say: "Elegimos un vértice común para que los dos vectores formen el ángulo del triángulo." },
+            ],
+            result: { say: "AB y AC." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "veb2-area-triangulo-2a",
+            question: "¿Cómo sale (6, 3, 2)?",
+            steps: [
+              { say: "Calculamos cada coordenada con un determinante 2 × 2: la primera, 2 · 3 − 0 · 0 = 6." },
+            ],
+            result: { say: "(6, 3, 2)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "veb2-area-triangulo-3a",
+            question: "¿Por qué el módulo?",
+            steps: [
+              { say: "Recordamos que el módulo del producto vectorial es |u| |v| sen α: base por altura." },
+            ],
+            result: { say: "Paralelogramo de área 7." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "veb2-area-triangulo-4a",
+            question: "¿Por qué la mitad?",
+            steps: [
+              { say: "Partimos el paralelogramo por la diagonal en dos triángulos iguales." },
+            ],
+            result: { say: "3,5." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-vectores-tetraedro",
+    setId: "e2b-vectores",
+    index: 8,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "veb2-tetraedro-1a",
+            question: "¿Por qué tres aristas?",
+            steps: [
+              { say: "Buscamos los tres vectores que forman el paralelepípedo que contiene al tetraedro." },
+            ],
+            result: { say: "AB, AC y AD." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "veb2-tetraedro-2a",
+            question: "¿Puedo usar un determinante?",
+            steps: [
+              { say: "Escribimos los tres vectores en filas y calculamos el determinante: sale 5 igual." },
+            ],
+            result: { say: "Producto mixto = 5." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "veb2-tetraedro-3a",
+            question: "¿Por qué entre 6?",
+            steps: [
+              { say: "Recordamos que una pirámide es un tercio de su prisma y la base triangular es la mitad del paralelogramo." },
+            ],
+            result: { say: "1/3 · 1/2 = 1/6." },
           },
         ],
       },

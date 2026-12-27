@@ -158,7 +158,7 @@ export const DUDAS_E2B_METRICA: ExerciseDoubts[] = [
   {
     id: "e2b-metrica-recta-plano",
     setId: "e2b-metrica",
-    index: 2,
+    index: 3,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -229,7 +229,7 @@ export const DUDAS_E2B_METRICA: ExerciseDoubts[] = [
   {
     id: "e2b-metrica-proyeccion",
     setId: "e2b-metrica",
-    index: 3,
+    index: 4,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -313,7 +313,7 @@ export const DUDAS_E2B_METRICA: ExerciseDoubts[] = [
   {
     id: "e2b-metrica-simetrico",
     setId: "e2b-metrica",
-    index: 4,
+    index: 6,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -375,7 +375,7 @@ export const DUDAS_E2B_METRICA: ExerciseDoubts[] = [
   {
     id: "e2b-metrica-punto-recta",
     setId: "e2b-metrica",
-    index: 5,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -431,6 +431,121 @@ export const DUDAS_E2B_METRICA: ExerciseDoubts[] = [
               { say: "Aplicamos Pitágoras.", tex: String.raw`\sqrt{1^2 + 1^2} = \sqrt{2}` },
             ],
             result: { say: "Sí: con los ejes, basta Pitágoras en las otras dos coordenadas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-metrica-planos-paralelos",
+    setId: "e2b-metrica",
+    index: 2,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "meb2-planos-paralelos-1a",
+            question: "¿Por qué paralelos?",
+            steps: [
+              { say: "Comparamos los coeficientes de x, y, z: son los mismos." },
+            ],
+            result: { say: "Mismo normal." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "meb2-planos-paralelos-2a",
+            question: "¿De dónde sale la fórmula?",
+            steps: [
+              { say: "Tomamos un punto de un plano, como (0, −1, 0) del primero, y calculamos su distancia al segundo: |1 − 10| / 3." },
+            ],
+            result: { say: "3." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-metrica-angulo-rectas",
+    setId: "e2b-metrica",
+    index: 5,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "meb2-angulo-rectas-1a",
+            question: "¿Por qué valor absoluto?",
+            steps: [
+              { say: "Tomamos el ángulo agudo: entre dos rectas no hay sentido, solo dirección." },
+            ],
+            result: { say: "1/2." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "meb2-angulo-rectas-2a",
+            question: "¿Y si se cruzan?",
+            steps: [
+              { say: "Medimos igual el ángulo de sus direcciones aunque no se toquen." },
+            ],
+            result: { say: "60°." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-metrica-se-cruzan",
+    setId: "e2b-metrica",
+    index: 8,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "meb2-se-cruzan-1a",
+            question: "¿Para qué PQ?",
+            steps: [
+              { say: "Unimos un punto de cada recta: su proyección sobre la perpendicular común es la distancia." },
+            ],
+            result: { say: "(0, 1, 2)." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "meb2-se-cruzan-2a",
+            question: "¿Por qué el producto vectorial?",
+            steps: [
+              { say: "Buscamos una dirección perpendicular a las dos rectas a la vez." },
+            ],
+            result: { say: "(0, −1, 1)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "meb2-se-cruzan-3a",
+            question: "¿Cómo sale el 1?",
+            steps: [
+              { say: "Calculamos 0 · 0 + 1 · (−1) + 2 · 1 = 1." },
+            ],
+            result: { say: "1 entre raíz de 2." },
           },
         ],
       },

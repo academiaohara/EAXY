@@ -27,7 +27,7 @@ const press = (name: string, k: string, times: number) => {
 const comprobar = () => fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
 const correct = () => screen.getByRole("status").getAttribute("data-correct");
 
-describe("2.º Bach y CCSS II · lecciones que abrían los pilotos", () => {
+describe("2.º Bach y CCSS II; lecciones que abrían los pilotos", () => {
   it("cada lección abre su libreta", () => {
     LESSONS.forEach(([slug, , twin], i) => {
       expect(notebookTopicForLesson(`${slug}-2bach`)).toBe(key(i));
@@ -52,7 +52,7 @@ describe("2.º Bach y CCSS II · lecciones que abrían los pilotos", () => {
       for (const page of [0, 1, 2, 3]) {
         openAt(key(i), page);
         render(<Lesson />);
-        if (page < 3) fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
+        if (page < 3) fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
         else {
           expect(screen.queryByRole("textbox")).toBeNull();
           expect(screen.queryByRole("spinbutton")).toBeNull();
@@ -63,6 +63,31 @@ describe("2.º Bach y CCSS II · lecciones que abrían los pilotos", () => {
       }
     }
   }, 60_000);
+
+  it("muestra la dimensión de C después de comparar las dimensiones interiores", async () => {
+    openAt(key(0), 1);
+    const Lesson = await load("Pt163Producto");
+    render(<Lesson />);
+    const drawing = screen.getByRole("img", { name: "Dimensiones del producto de A por B" });
+    const step = screen.getAllByRole("button", { name: /^Ir al paso/ });
+    fireEvent.click(step[1]!);
+    expect(drawing.textContent).toContain("3 columnas y 3 filas");
+    expect(drawing.textContent).not.toContain("2 filas × 2 columnas");
+    fireEvent.click(step[2]!);
+    expect(drawing.textContent).toContain("2 filas × 2 columnas");
+  });
+
+  it("mantiene los factores visibles en ambos órdenes", async () => {
+    openAt(key(0), 2);
+    const Lesson = await load("Pt163Producto");
+    render(<Lesson />);
+    fireEvent.click(screen.getAllByRole("button", { name: /^Ir al paso/ }).at(-1)!);
+    const drawing = screen.getByRole("img", { name: "Comparación de AB y BA" });
+    const labels = Array.from(drawing.querySelectorAll("text"), (node) => node.textContent);
+    expect(labels.filter((v) => v && /^[AB]+$/.test(v))).toEqual(["A", "B", "AB", "B", "A", "BA"]);
+    expect(drawing.textContent).toContain("2×2");
+    expect(drawing.textContent).toContain("3×3");
+  });
 
   it("los retos se resuelven manipulando el dibujo", async () => {
     const tap = (name: string) => fireEvent.click(screen.getByRole("button", { name }));

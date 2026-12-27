@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { Round, Solid } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const DEPOSITO_SRC = "/lesson/notebook/cuerpos-vol-3eso/deposito-cilindrico.png";
 
 function DepositoFallback({ x, y }: { x: number; y: number }) {
@@ -143,7 +144,7 @@ export default function T62VolumenPrismaCilindro() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos bases iguales y paralelas">Área de la base por la altura</PageHeading>
+              <PageHeading eyebrow="Explicar; dos bases iguales y paralelas">Área de la base por la altura</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -180,7 +181,7 @@ export default function T62VolumenPrismaCilindro() {
                       <g>
                         <Round kind="cilindro" cx={376} cy={236} r={52} h={138} color={C.tangent} />
                         <text x={376} y={278} textAnchor="middle" fontSize={13} fill={C.tangent}>
-                          Cilindro: πr² · h
+                          {hsub("Cilindro: πr² · h")}
                         </text>
                       </g>
                     )}
@@ -194,7 +195,7 @@ export default function T62VolumenPrismaCilindro() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · paso a paso">Ejemplos de prisma y cilindro</PageHeading>
+              <PageHeading eyebrow="Explicar; paso a paso">Ejemplos de prisma y cilindro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -215,10 +216,10 @@ export default function T62VolumenPrismaCilindro() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Prisma triangular y cilindro con sus dimensiones">
                     <Solid kind="prisma" n={3} cx={126} cy={226} r={62} h={132} color={C.curve} />
                     <text x={126} y={262} textAnchor="middle" fontSize={13} fill={C.curve}>
-                      base: 3 · 4 / 2 = 6 cm²
+                      {hsub("base: 3 · 4 / 2 = 6 cm²")}
                     </text>
                     <text x={126} y={282} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.ink}>
-                      h = 10 cm → V = 60 cm³
+                      {hsub("h = 10 cm → V = 60 cm³")}
                     </text>
 
                     {beat >= 2 && (
@@ -232,7 +233,7 @@ export default function T62VolumenPrismaCilindro() {
                           h = 8 cm
                         </text>
                         <text x={344} y={266} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.tangent}>
-                          V = 200π ≈ 628 cm³
+                          {hsub("V = 200π ≈ 628 cm³")}
                         </text>
                       </g>
                     )}
@@ -246,7 +247,7 @@ export default function T62VolumenPrismaCilindro() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · 1 dm³ = 1 litro">Capacidad: de dm³ a litros</PageHeading>
+              <PageHeading eyebrow="Explicar; 1 dm³ = 1 litro">Capacidad: de dm³ a litros</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -278,7 +279,7 @@ export default function T62VolumenPrismaCilindro() {
                       </text>
                       {beat >= 1 && (
                         <text x={122} y={252} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                          30 dm³ = 30 l
+                          {hsub("30 dm³ = 30 l")}
                         </text>
                       )}
                     </g>
@@ -315,7 +316,7 @@ export default function T62VolumenPrismaCilindro() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Depósito de 282,6 litros</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Depósito de 282,6 litros</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -326,9 +327,7 @@ export default function T62VolumenPrismaCilindro() {
                   Medidas actuales: r = {state.r} dm · h = {state.h} dm. Cada paso equivale a 1 dm.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

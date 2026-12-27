@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -107,7 +107,7 @@ export default function N56Revolucion() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · girar alrededor de un eje">Girar una figura</PageHeading>
+              <PageHeading eyebrow="Explicar; girar alrededor de un eje">Girar una figura</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -150,7 +150,7 @@ export default function N56Revolucion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · bases y superficie curva">Cilindro y cono</PageHeading>
+              <PageHeading eyebrow="Explicar; bases y superficie curva">Cilindro y cono</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -177,7 +177,7 @@ export default function N56Revolucion() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sin caras planas">La esfera</PageHeading>
+              <PageHeading eyebrow="Explicar; sin caras planas">La esfera</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -206,7 +206,7 @@ export default function N56Revolucion() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El cilindro pedido</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El cilindro pedido</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -214,9 +214,7 @@ export default function N56Revolucion() {
                 </p>
                 <p className="nb-caption">Cada cuadrícula es 1 cm.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

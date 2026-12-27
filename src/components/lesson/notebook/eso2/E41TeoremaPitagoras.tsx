@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { decimalNumber, plainRelation } from "../format";
 import { es, Feedback, num, tx } from "../derivadas-1bach/shared";
 import { useTween } from "../tween";
 
+import { hsub } from "../svg-sub";
 const COMETA_SRC = "/lesson/notebook/pitagoras-semejanza-2eso/cometa.png";
 
 function CometaFallback({ x, y }: { x: number; y: number }) {
@@ -167,7 +168,7 @@ function RightTriangleExplore({
             fontSize={15}
             fill={C.curve}
           >
-            a²
+            {hsub("a²")}
           </text>
           <text
             x={px(-b / 2)}
@@ -176,7 +177,7 @@ function RightTriangleExplore({
             fontSize={15}
             fill={C.tangent}
           >
-            b²
+            {hsub("b²")}
           </text>
           <text
             x={px((a + b) / 2)}
@@ -185,16 +186,16 @@ function RightTriangleExplore({
             fontSize={15}
             fill={C.point}
           >
-            c²
+            {hsub("c²")}
           </text>
           <text x={82} y={322} textAnchor="middle" fontSize={15} fill={C.curve}>
-            a² {plainRelation(a * a)}
+            {hsub("a² ")}{plainRelation(a * a)}
           </text>
           <text x={240} y={322} textAnchor="middle" fontSize={15} fill={C.tangent}>
-            b² {plainRelation(b * b)}
+            {hsub("b² ")}{plainRelation(b * b)}
           </text>
           <text x={398} y={322} textAnchor="middle" fontSize={15} fill={C.point}>
-            c² {plainRelation(a * a + b * b)}
+            {hsub("c² ")}{plainRelation(a * a + b * b)}
           </text>
         </g>
       )}
@@ -583,7 +584,7 @@ function PitagorasExplorePage({
   const areaC = a * a + b * b;
   return (
     <>
-      <PageHeading eyebrow="Explicar · áreas sobre los lados">
+      <PageHeading eyebrow="Explicar; áreas sobre los lados">
         Catetos, hipotenusa y el teorema
       </PageHeading>
       <div className="nb-columns">
@@ -708,7 +709,7 @@ export default function E41TeoremaPitagoras() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sumar o restar cuadrados">
+              <PageHeading eyebrow="Explicar; sumar o restar cuadrados">
                 Calcular la hipotenusa o un cateto
               </PageHeading>
               <div className="nb-columns">
@@ -740,7 +741,7 @@ export default function E41TeoremaPitagoras() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · recíproco del teorema">
+              <PageHeading eyebrow="Explicar; recíproco del teorema">
                 El recíproco: ¿es rectángulo?
               </PageHeading>
               <div className="nb-columns">
@@ -769,7 +770,7 @@ export default function E41TeoremaPitagoras() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Hipotenusa 10 y área 24
             </PageHeading>
             <div className="nb-columns">
@@ -781,9 +782,7 @@ export default function E41TeoremaPitagoras() {
                 <Formula tex={String.raw`a^2 + b^2 = 10^2 \qquad \dfrac{a\cdot b}{2} = 24`} />
                 <Note tone="blue">Lee los catetos en la cuadrícula y calcula. Cada paso mueve 0,5 unidades.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

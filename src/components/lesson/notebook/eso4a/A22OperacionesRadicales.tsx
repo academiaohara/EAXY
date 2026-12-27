@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { decimalNumber } from "../format";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { PrimeChips } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 const LEFT = 78;
 const RIGHT = 440;
 
@@ -162,7 +163,7 @@ export default function A22OperacionesRadicales() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar y elevar">Producto y potencia de radicales</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar y elevar">Producto y potencia de radicales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -203,7 +204,7 @@ export default function A22OperacionesRadicales() {
                       √20
                     </text>
                     <text x={301} y={102} textAnchor="middle" fontSize={12} fill={C.muted}>
-                      2² · 5
+                      {hsub("2² · 5")}
                     </text>
 
                     {beat >= 1 && (
@@ -212,7 +213,7 @@ export default function A22OperacionesRadicales() {
                         <path d="M210,150 l-5,-8 h10 z" fill={C.ink} />
                         <rect x={76} y={158} width={328} height={60} rx={10} fill={`${C.point}14`} stroke={C.point} strokeWidth={1.6} />
                         <text x={240} y={182} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.point}>
-                          √300 = √(2² · 5² · 3)
+                          {hsub("√300 = √(2² · 5² · 3)")}
                         </text>
                         <g transform="translate(108, 200)">
                           <PrimeChips x={0} y={0} primes={[2, 2, 5, 5, 3]} dim={beat >= 2 ? [0, 1, 2, 3] : []} r={12} />
@@ -235,7 +236,7 @@ export default function A22OperacionesRadicales() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar índices">Raíz de una raíz</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar índices">Raíz de una raíz</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -259,7 +260,7 @@ export default function A22OperacionesRadicales() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Raíz cúbica de raíz cuadrada igual a raíz sexta multiplicando 3 por 2">
                     <rect x={44} y={48} width={392} height={82} rx={12} fill={`${C.curve}12`} stroke={C.curve} strokeWidth={1.6} />
                     <text x={240} y={82} textAnchor="middle" fontSize={22} fontWeight={700} fill={C.curve}>
-                      ³√(²√7)
+                      {hsub("³√(²√7)")}
                     </text>
                     <text x={240} y={112} textAnchor="middle" fontSize={14} fill={C.muted}>
                       índice exterior 3 · índice interior 2
@@ -271,10 +272,10 @@ export default function A22OperacionesRadicales() {
                         <path d="M240,164 l-5,-8 h10 z" fill={C.ink} />
                         <rect x={76} y={172} width={328} height={64} rx={10} fill={`${C.tangent}14`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={240} y={200} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.tangent}>
-                          (7^(1/2))^(1/3) = 7^(1/(2·3)) = ⁶√7
+                          {hsub("(7^(1/2))^(1/3) = 7^(1/(2·3)) = ⁶√7")}
                         </text>
                         <text x={240} y={222} textAnchor="middle" fontSize={13} fill={C.muted}>
-                          3 · 2 = 6 (también √(√5) = ⁴√5)
+                          {hsub("3 · 2 = 6 (también √(√5) = ⁴√5)")}
                         </text>
                       </g>
                     )}
@@ -297,7 +298,7 @@ export default function A22OperacionesRadicales() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · términos semejantes">Sumar y restar: solo radicales idénticos</PageHeading>
+              <PageHeading eyebrow="Explicar; términos semejantes">Sumar y restar: solo radicales idénticos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -384,7 +385,7 @@ export default function A22OperacionesRadicales() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Suma oculta con radicales</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Suma oculta con radicales</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -395,9 +396,7 @@ export default function A22OperacionesRadicales() {
                   Tu construcción: {es(state.a)}√7 {state.b < 0 ? `− ${es(-state.b)}` : `+ ${es(state.b)}`}√7 + {es(state.c)}√7 (suma {es(nowSum)}√7), y marcaste k = {es(state.k)}.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

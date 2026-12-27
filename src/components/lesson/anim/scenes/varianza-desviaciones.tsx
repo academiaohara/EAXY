@@ -47,7 +47,7 @@ export function buildVarianzaDesviaciones(params: { nums?: number[] }): AnimBuil
           ))}
         </Fade>
         <Fade show={beat >= 2}>
-          <Txt x={400} y={330} size={24} color={MANIM.orange}>{`cuadrados: ${sq.map((s) => f(s)).join(" · ")}`}</Txt>
+          <Txt x={400} y={330} size={24} color={MANIM.orange}>{`cuadrados: ${sq.map((s) => f(s)).join("; ")}`}</Txt>
         </Fade>
         <Fade show={beat >= 3}>
           <Txt x={620} y={90} size={26} color={MANIM.orange}>{`Var = ${f(variance)}`}</Txt>

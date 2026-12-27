@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve, Tag } from "../kit";
@@ -140,7 +140,7 @@ export default function L15Optimizacion() {
             k = 15; // píxeles por metro
           return (
             <>
-              <PageHeading eyebrow="Explorar · el mismo perímetro">El rectángulo de área máxima</PageHeading>
+              <PageHeading eyebrow="Explorar; el mismo perímetro">El rectángulo de área máxima</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -182,7 +182,7 @@ export default function L15Optimizacion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Método · cuatro pasos">Una ventana de 1 m² con el mínimo perfil</PageHeading>
+              <PageHeading eyebrow="Método; cuatro pasos">Una ventana de 1 m² con el mínimo perfil</PageHeading>
               <div className="nb-columns">
                 <div>
                   {[
@@ -221,7 +221,7 @@ export default function L15Optimizacion() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Atención · el dominio">Cuando el dominio manda</PageHeading>
+              <PageHeading eyebrow="Atención; el dominio">Cuando el dominio manda</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -267,7 +267,7 @@ export default function L15Optimizacion() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Aplicar · dos variables y una condición">Depósito cilíndrico de 4 m³</PageHeading>
+              <PageHeading eyebrow="Aplicar; dos variables y una condición">Depósito cilíndrico de 4 m³</PageHeading>
               <div className="nb-columns">
                 <div>
                   {[
@@ -311,7 +311,7 @@ export default function L15Optimizacion() {
           k = 12; // píxeles por unidad de chapa
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               La caja de mayor volumen
             </PageHeading>
             <div className="nb-columns">
@@ -341,9 +341,7 @@ export default function L15Optimizacion() {
                   </text>
                 </svg>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -66,7 +66,7 @@ export default function A103EstadisticaCaja() {
           const s = scale(0, 11);
           return (
             <>
-              <PageHeading eyebrow="Explicar · caja y bigotes">Cinco números en un dibujo</PageHeading>
+              <PageHeading eyebrow="Explicar; caja y bigotes">Cinco números en un dibujo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Doce notas: 2, 3, 4, 4, 5, 5, 6, 6, 7, 8, 9 y 10.</p>
@@ -97,7 +97,7 @@ export default function A103EstadisticaCaja() {
           const s = scale(145, 195);
           return (
             <>
-              <PageHeading eyebrow="Explicar · atípicos">Valores atípicos</PageHeading>
+              <PageHeading eyebrow="Explicar; atípicos">Valores atípicos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Doce estaturas con Q₁ = 156 y Q₃ = 166. Un alumno mide 185 cm.</p>
@@ -146,7 +146,7 @@ export default function A103EstadisticaCaja() {
           const s = scale(0, 11);
           return (
             <>
-              <PageHeading eyebrow="Explicar · comparar">Comparar dos grupos</PageHeading>
+              <PageHeading eyebrow="Explicar; comparar">Comparar dos grupos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Notas de dos grupos en el mismo examen.</p>
@@ -182,16 +182,14 @@ export default function A103EstadisticaCaja() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Hasta dónde llega el bigote</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Hasta dónde llega el bigote</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Estaturas de 20 alumnos: Q₁ = 160,5, Me = 165,5 y Q₃ = 169,5. Arrastra el final del <strong>bigote derecho</strong> hasta donde debe acabar.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

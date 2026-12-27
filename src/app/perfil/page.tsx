@@ -35,13 +35,13 @@ export default async function PerfilPage() {
       <PageHero
         leading={
           <span
-            className="flex size-14 items-center justify-center rounded-2xl bg-brand-gradient font-brand text-xl font-medium text-white ring-1 ring-white/20"
+            className="flex size-14 items-center justify-center rounded-2xl bg-brand-gradient font-brand text-xl font-medium text-white"
             aria-hidden
           >
             {user ? initials(user.displayName) : <UserRoundIcon className="size-6" />}
           </span>
         }
-        eyebrow={profile ? `Mi progreso · ${studyLevelLabel(profile.level)}` : "Mi progreso"}
+        eyebrow={profile ? `Mi progreso; ${studyLevelLabel(profile.level)}` : "Mi progreso"}
         title={user ? user.displayName : "Tu progreso"}
         description={
           user ? (
@@ -49,7 +49,7 @@ export default async function PerfilPage() {
           ) : (
             <p data-testid="progreso-guest-notice">
               Sin cuenta, tu progreso se guarda solo en este navegador.{" "}
-              <Link href="/registro" className="font-semibold text-sky underline-offset-4 hover:underline">
+              <Link href="/registro" className="font-semibold text-indigo-brand underline-offset-4 hover:underline">
                 Crea una cuenta
               </Link>{" "}
               para no perderlo.

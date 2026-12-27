@@ -229,7 +229,7 @@ export function GruposFuncionalesFq4Explorador({ block }: { block: ToolBlock }) 
       </Svg>
       <Readout>
         <Stat color={MANIM.orange} label="Grupo funcional">{fam.grupo}</Stat>
-        <Stat color={MANIM.blue} label="Fórmula general · sufijo">{`${fam.general} · ${fam.sufijo}`}</Stat>
+        <Stat color={MANIM.blue} label="Fórmula general; sufijo">{`${fam.general}; ${fam.sufijo}`}</Stat>
         <Stat color={MANIM.green} label="Ejemplo de uso">{fam.uso}</Stat>
       </Readout>
       <Note>Un <b>grupo funcional</b> es un átomo o grupo de átomos que da a la molécula sus propiedades características. <b>Alcoholes</b> (–OH), <b>aldehídos</b> (–CHO, en un extremo), <b>cetonas</b> (–CO– en el interior), <b>ácidos carboxílicos</b> (–COOH), <b>aminas</b> (–NH₂), y también <b>éteres</b> (–O–), <b>ésteres</b> (–COO–) y <b>amidas</b> (–CONH₂). En el nombre, la <b>cadena principal</b> más larga que contiene el grupo da la raíz y el grupo da la <b>terminación</b>: etano → <i>etanol</i>, <i>etanal</i>, <i>ácido etanoico</i>. Se muestran solo cadenas lineales con el grupo en el extremo (las cetonas, en el carbono 2).</Note>

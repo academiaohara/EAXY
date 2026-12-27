@@ -1,11 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Rail } from "../fq2/atomo";
+import { BalanzaPesasSketch } from "./tema7-sketches";
 
 /** Física y Química 1.º Bachillerato · 07 Reacciones químicas · 1. Ajuste de ecuaciones y estequiometría. */
 
@@ -80,12 +82,12 @@ export default function L26Ajuste() {
   ];
 
   return (
-    <Notebook lessonId="fq1b-26" title="Ajuste de ecuaciones y estequiometría" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq1b-26" title="Ajuste de ecuaciones y estequiometría" level="Física y Química; 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · conservar los átomos">Ajustar una ecuación</PageHeading>
+              <PageHeading eyebrow="Explicar; conservar los átomos">Ajustar una ecuación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -100,27 +102,26 @@ export default function L26Ajuste() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Ajuste de la combustión del propano">
-                    <text x={240} y={90} textAnchor="middle" fontSize={22} fill={C.ink}>
-                      {beat >= 1 ? "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O" : "C₃H₈ + O₂ → CO₂ + H₂O"}
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <BalanzaPesasSketch x={418} y={48} w={46} />
+                    <rect x={36} y={76} width={408} height={54} rx={10} fill="#fffef7" stroke={beat >= 1 ? C.tangent : "#d9d0be"} strokeWidth={1.5} />
+                    <text x={240} y={110} textAnchor="middle" fontSize={21} fontWeight={700} fill={C.ink}>
+                      {hsub(beat >= 1 ? "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O" : "C₃H₈ + O₂ → CO₂ + H₂O")}
                     </text>
+
                     {beat >= 1 &&
                       [
-                        { el: "C", l: 3, r: 3 },
-                        { el: "H", l: 8, r: 8 },
-                        { el: "O", l: 10, r: 10 },
+                        { el: "Carbono (C)", l: 3, r: 3 },
+                        { el: "Hidrógeno (H)", l: 8, r: 8 },
+                        { el: "Oxígeno (O)", l: 10, r: 10 },
                       ].map((row, i) => (
                         <g key={row.el}>
-                          <text x={150} y={150 + i * 36} textAnchor="end" fontSize={15} fill={C.ink}>
+                          <rect x={80} y={150 + i * 44} width={320} height={34} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                          <text x={200} y={172 + i * 44} textAnchor="end" fontSize={13.5} fontWeight={600} fill={C.ink}>
                             {row.el}
                           </text>
-                          <text x={200} y={150 + i * 36} textAnchor="middle" fontSize={15} fill={C.derivative}>
-                            {row.l}
-                          </text>
-                          <text x={260} y={150 + i * 36} textAnchor="middle" fontSize={15} fill={C.muted}>
-                            =
-                          </text>
-                          <text x={320} y={150 + i * 36} textAnchor="middle" fontSize={15} fill={C.derivative}>
-                            {row.r}
+                          <text x={260} y={172 + i * 44} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.derivative}>
+                            {`${row.l} = ${row.r} ✓`}
                           </text>
                         </g>
                       ))}
@@ -132,7 +133,7 @@ export default function L26Ajuste() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la receta">Proporciones en moles</PageHeading>
+              <PageHeading eyebrow="Explicar; la receta">Proporciones en moles</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -145,22 +146,32 @@ export default function L26Ajuste() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Moles de cada sustancia al quemar propano">
+                    <rect x={18} y={14} width={444} height={292} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <rect x={32} y={24} width={246} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={155} y={39} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      Moles al quemar 2 mol de propano
+                    </text>
+                    <line x1={44} x2={436} y1={212} y2={212} stroke={C.muted} />
                     {[
                       { f: "C₃H₈", k: 1 },
                       { f: "O₂", k: 5 },
                       { f: "CO₂", k: 3 },
                       { f: "H₂O", k: 4 },
-                    ].map((sp, i) => (
-                      <g key={sp.f}>
-                        <rect x={60 + i * 100} y={200 - sp.k * 2 * 14} width={60} height={sp.k * 2 * 14} fill={`${i < 2 ? C.curve : C.derivative}44`} stroke={i < 2 ? C.curve : C.derivative} opacity={beat >= 1 ? 1 : 0.25} />
-                        <text x={90 + i * 100} y={224} textAnchor="middle" fontSize={14} fill={C.ink}>
-                          {sp.f}
-                        </text>
-                        <text x={90 + i * 100} y={248} textAnchor="middle" fontSize={12} fill={C.muted}>
-                          {beat >= 1 ? `${sp.k * 2} mol` : `${sp.k}`}
-                        </text>
-                      </g>
-                    ))}
+                    ].map((sp, i) => {
+                      const col = i < 2 ? C.curve : C.derivative;
+                      return (
+                        <g key={sp.f}>
+                          <rect x={60 + i * 96} y={212 - sp.k * 2 * 13} width={60} height={sp.k * 2 * 13} rx={4} fill={`${col}44`} stroke={col} strokeWidth={1.5} opacity={beat >= 1 ? 1 : 0.25} />
+                          <text x={90 + i * 96} y={236} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.ink}>
+                            {hsub(sp.f)}
+                          </text>
+                          <rect x={64 + i * 96} y={248} width={52} height={22} rx={7} fill="#fffef7" stroke={col} />
+                          <text x={90 + i * 96} y={263} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={col}>
+                            {beat >= 1 ? `${sp.k * 2} mol` : `coef. ${sp.k}`}
+                          </text>
+                        </g>
+                      );
+                    })}
                   </svg>
                 </div>
               </div>
@@ -168,44 +179,43 @@ export default function L26Ajuste() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ajusta el alto horno</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ajusta el alto horno</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Ajusta la reducción del óxido de hierro(III) en el alto horno: Fe₂O₃ + CO → Fe + CO₂.</p>
                 <p className="nb-caption">Arrastra el punto de cada carril para cambiar los coeficientes. La tabla cuenta los átomos a cada lado.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: coeficientes de la reducción del óxido de hierro">
-                  <text x={240} y={40} textAnchor="middle" fontSize={20} fill={solved ? C.tangent : C.ink}>
-                    {`${coefText(state.k[0])}Fe₂O₃ + ${coefText(state.k[1])}CO → ${coefText(state.k[2])}Fe + ${coefText(state.k[3])}CO₂`}
+                  <rect x={14} y={10} width={452} height={130} rx={12} fill="#faf6ec" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.5} />
+                  <rect x={28} y={18} width={424} height={36} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                  <text x={240} y={42} textAnchor="middle" fontSize={19} fontWeight={700} fill={solved ? C.tangent : C.ink}>
+                    {hsub(`${coefText(state.k[0])}Fe₂O₃ + ${coefText(state.k[1])}CO → ${coefText(state.k[2])}Fe + ${coefText(state.k[3])}CO₂`)}
                   </text>
+
                   {(["Fe", "C", "O"] as const).map((el, i) => {
                     const [l, r] = t[el];
+                    const eq = l === r;
+                    const bx = 28 + i * 144;
                     return (
                       <g key={el}>
-                        <text x={170} y={78 + i * 24} textAnchor="end" fontSize={14} fill={C.ink}>
-                          {el}
+                        <rect x={bx} y={64} width={136} height={62} rx={9} fill={eq ? `${C.tangent}18` : "#fffef7"} stroke={eq ? C.tangent : "#d9d0be"} strokeWidth={1.4} />
+                        <text x={bx + 68} y={84} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
+                          {`Átomos ${el}`}
                         </text>
-                        <text x={210} y={78 + i * 24} textAnchor="middle" fontSize={14} fill={l === r ? C.tangent : C.curve}>
-                          {l}
-                        </text>
-                        <text x={250} y={78 + i * 24} textAnchor="middle" fontSize={14} fill={C.muted}>
-                          {l === r ? "=" : "≠"}
-                        </text>
-                        <text x={290} y={78 + i * 24} textAnchor="middle" fontSize={14} fill={l === r ? C.tangent : C.curve}>
-                          {r}
+                        <text x={bx + 68} y={110} textAnchor="middle" fontSize={15} fontWeight={700} fill={eq ? C.tangent : C.curve}>
+                          {`${l} ${eq ? "=" : "≠"} ${r}${eq ? " ✓" : ""}`}
                         </text>
                       </g>
                     );
                   })}
+
                   {SPECIES.map((sp, i) => (
-                    <Rail key={sp} x0={150} y={164 + i * 38} width={200} value={state.k[i]} max={MAX_COEF} label={sp} color={i < 2 ? C.curve : C.derivative} onChange={set(i)} />
+                    <Rail key={sp} x0={150} y={168 + i * 38} width={200} value={state.k[i]} max={MAX_COEF} label={sp} color={i < 2 ? C.curve : C.derivative} onChange={set(i)} />
                   ))}
                 </svg>
               </div>

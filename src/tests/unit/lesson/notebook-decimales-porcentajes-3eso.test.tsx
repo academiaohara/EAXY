@@ -13,7 +13,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("3.º ESO · 01 Fracciones y decimales (lecciones 6–9)", () => {
+describe("3.º ESO; 01 Fracciones y decimales (lecciones 6–9)", () => {
   it("las cuatro últimas lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("fraccion-operador-3eso")).toBe("n3e-06");
     expect(notebookTopicForLesson("numeros-decimales-3eso")).toBe("n3e-07");

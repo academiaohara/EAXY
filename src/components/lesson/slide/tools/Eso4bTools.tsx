@@ -387,7 +387,7 @@ export function TrigExplorador({ block }: { block: ToolBlock }) {
       }
     >
       <div className={`flex flex-wrap gap-x-8 gap-y-1 ${ink}`} data-testid="tool-readout">
-        <p className="text-lg" data-testid="tool-trig-lados">{`Opuesto ${fmtEs(op, 2)} · Contiguo ${fmtEs(co, 2)} · Hipotenusa ${v.h}`}</p>
+        <p className="text-lg" data-testid="tool-trig-lados">{`Opuesto ${fmtEs(op, 2)}; Contiguo ${fmtEs(co, 2)}; Hipotenusa ${v.h}`}</p>
         <p className="text-xl font-bold" style={{ color: MANIM.green }}>
           <span data-testid="tool-trig-sen">{`sen α = ${f3(op / v.h)}`}</span>
           {"   "}
@@ -441,8 +441,8 @@ export function TrigResolverExplorador({ block }: { block: ToolBlock }) {
       }
     >
       <div className={`flex flex-col gap-1 ${ink}`} data-testid="tool-readout">
-        <p className="text-lg" data-testid="tool-res-lados">{`Opuesto ${fmtEs(res.op, 2)} · Contiguo ${fmtEs(res.co, 2)} · Hipotenusa ${fmtEs(res.hip, 2)}`}</p>
-        <p className="text-xl font-bold" style={{ color: MANIM.green }} data-testid="tool-res-angulos">{`α = ${dms(res.alpha)} · β = ${dms(res.beta)}`}</p>
+        <p className="text-lg" data-testid="tool-res-lados">{`Opuesto ${fmtEs(res.op, 2)}; Contiguo ${fmtEs(res.co, 2)}; Hipotenusa ${fmtEs(res.hip, 2)}`}</p>
+        <p className="text-xl font-bold" style={{ color: MANIM.green }} data-testid="tool-res-angulos">{`α = ${dms(res.alpha)}; β = ${dms(res.beta)}`}</p>
         <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-res-metodo">
           {v.mode === 0 ? "Lados: opuesto = hip · sen α, contiguo = hip · cos α. Ángulo β = 90° − α." : "Hipotenusa por Pitágoras; α con tg α = opuesto / contiguo."}
         </p>

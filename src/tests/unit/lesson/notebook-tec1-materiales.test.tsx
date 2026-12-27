@@ -51,7 +51,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Tecnología 1.º ESO · 03 Materiales de uso técnico", () => {
+describe("Tecnología 1.º ESO; 03 Materiales de uso técnico", () => {
   it("las nueve lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("materias-primas-materiales")).toBe("tec1-15");
     expect(notebookTopicForLesson("propiedades-materiales")).toBe("tec1-16");
@@ -160,5 +160,60 @@ describe("Tecnología 1.º ESO · 03 Materiales de uso técnico", () => {
     render(<L22 />);
     for (const name of [/^gafas: /, /^pieza: /, /^cúter: /, /^cable del taladro: /]) press(control(name), "Enter");
     expect(check()).toBe("true");
+  });
+
+  it("ninguna página de reto contiene campos textbox", () => {
+    for (const [id, Lesson] of WITH_RETO) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryByRole("textbox")).toBeNull();
+      cleanup();
+    }
+  });
+
+  it("las exploraciones interactivas de L18, L19 y L21 responden y actualizan su estado", () => {
+    openAt("tec1-18", 0);
+    render(<L18 />);
+    const magBtn = control(/electroimán separador/);
+    expect(magBtn).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(magBtn);
+    expect(magBtn).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByText("Piezas en reposo")).toBeInTheDocument();
+    cleanup();
+
+    openAt("tec1-19", 2);
+    render(<L19 />);
+    const heatBtn = control(/Calentar o enfriar la cámara térmica/);
+    expect(heatBtn).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(heatBtn);
+    expect(heatBtn).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByText("Sólido a 20 °C")).toBeInTheDocument();
+    cleanup();
+
+    openAt("tec1-21", 1);
+    render(<L21 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const steelHandle = control(/Mango conductor/);
+    fireEvent.click(steelHandle);
+    expect(steelHandle).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(/Mango acero/)).toBeInTheDocument();
+  });
+
+  it("ningún path ni polygon del Tema 03 contiene NaN ni Infinity", () => {
+    for (const [id, Lesson, pages] of LESSONS) {
+      for (let page = 0; page < pages; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of container.querySelectorAll("path")) {
+          const d = el.getAttribute("d") ?? "";
+          expect(d).not.toMatch(/NaN|Infinity/);
+        }
+        for (const el of container.querySelectorAll("polygon")) {
+          const pts = el.getAttribute("points") ?? "";
+          expect(pts).not.toMatch(/NaN|Infinity/);
+        }
+        cleanup();
+      }
+    }
   });
 });

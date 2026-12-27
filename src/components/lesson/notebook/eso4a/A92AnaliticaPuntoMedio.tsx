@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -84,7 +84,7 @@ export default function A92AnaliticaPuntoMedio() {
           const B: V = [4, 3];
           return (
             <>
-              <PageHeading eyebrow="Explicar · punto medio">La semisuma de las coordenadas</PageHeading>
+              <PageHeading eyebrow="Explicar; punto medio">La semisuma de las coordenadas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">El punto medio M de A(−2, 1) y B(4, 3):</p>
@@ -121,7 +121,7 @@ export default function A92AnaliticaPuntoMedio() {
           const B: V = [4, 0];
           return (
             <>
-              <PageHeading eyebrow="Explicar · fracciones">Puntos medios fraccionarios</PageHeading>
+              <PageHeading eyebrow="Explicar; fracciones">Puntos medios fraccionarios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Punto medio de A(−3, 5) y B(4, 0):</p>
@@ -159,7 +159,7 @@ export default function A92AnaliticaPuntoMedio() {
           const B: V = [5, 4];
           return (
             <>
-              <PageHeading eyebrow="Explicar · simétrico">Del punto medio al extremo</PageHeading>
+              <PageHeading eyebrow="Explicar; simétrico">Del punto medio al extremo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">M(2, 2) es el punto medio de A(−1, 0) y de un punto B que no conocemos.</p>
@@ -197,16 +197,14 @@ export default function A92AnaliticaPuntoMedio() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El otro extremo</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El otro extremo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra B para que <strong>M</strong> sea el punto medio del segmento <strong>AB</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

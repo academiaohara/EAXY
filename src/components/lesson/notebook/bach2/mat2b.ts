@@ -62,13 +62,13 @@ export const C03: M2 = [
   [5, 2],
 ];
 export function checkEscalar(k: number): Check {
-  if (k === -2) return { ok: true, message: "Conseguido: −2A = (−2 −4; 2 0) y −2A + B = (−1 −4; 5 2) = C. El número multiplica a todos los elementos." };
+  if (k === -2) return { ok: true, message: "Con k = −2, las cuatro posiciones coinciden con C. El mismo factor multiplica a todos los elementos de A antes de sumar B." };
   return { ok: false, message: `Con k = ${es(k)}, el elemento (1, 1) es ${es(k)} · 1 + 1 = ${es(k + 1)} y tiene que ser −1.` };
 }
 
 /** n2b-05 · A = (1 1; 0 1) y B = diag(a, d): AB = BA solo si a = d. */
 export function checkConmuta(a: number, d: number): Check {
-  if (a === d) return { ok: true, message: `Conseguido: con a = d = ${es(a)}, B = ${es(a)}·I y AB = BA = (${es(a)} ${es(a)}; 0 ${es(a)}). Los múltiplos de la identidad conmutan con todas.` };
+  if (a === d) return { ok: true, message: `Con a = d = ${es(a)}, B es un múltiplo de la identidad. En ambos órdenes multiplicas cada elemento de A por ${es(a)}. Por eso AB = BA.` };
   return { ok: false, message: `AB tiene ${es(d)} en la casilla (1, 2) y BA tiene ${es(a)}. Mientras a ≠ d, AB ≠ BA.` };
 }
 
@@ -78,10 +78,11 @@ export const ROT: M2 = [
   [1, 0],
 ];
 export function checkPotencia(n: number): Check {
-  if (n === 4) return { ok: true, message: "Conseguido: cuatro giros de 90° dan la vuelta completa, A⁴ = I. Por eso A⁵⁰ = A⁴·¹² · A² = A² = −I." };
-  const p = pow2(ROT, n);
-  if (n === 2) return { ok: false, message: "A² = −I: la figura ha girado 180°, no ha vuelto a su sitio." };
-  return { ok: false, message: `A${"⁰¹²³⁴⁵⁶⁷⁸"[n] ?? ""} = (${es(p[0][0])} ${es(p[0][1])}; ${es(p[1][0])} ${es(p[1][1])}): todavía no es la identidad.` };
+  if (n === 4) return { ok: true, message: String.raw`Cuatro giros de 90° dan una vuelta completa, así que $A^4=I$. Por eso $A^{50}=(A^4)^{12}\cdot A^2=A^2=-I$.` };
+  if (n === 8) return { ok: false, message: "La bandera ha dado dos vueltas completas. Busca el primer exponente que la devuelve al inicio." };
+  if (n % 4 === 0) return { ok: false, message: "La bandera ha vuelto al inicio más de una vez. Busca el menor exponente positivo que la devuelve a su sitio." };
+  if (n % 4 === 2) return { ok: false, message: "La figura queda girada 180° respecto a su posición inicial." };
+  return { ok: false, message: "La bandera queda en otra posición. Prueba con otro exponente." };
 }
 
 /* ── Operaciones elementales por filas (Gauss) ── */
@@ -126,8 +127,9 @@ export function checkInversa(b: number[]): Check {
     [b[2]!, b[3]!],
   ];
   const P = mul2(B, A08);
-  if (P[0][0] === 1 && P[0][1] === 0 && P[1][0] === 0 && P[1][1] === 1) return { ok: true, message: "Conseguido: B = (1 −1; −1 2) deshace lo que hace A: B·A = A·B = I. Es A⁻¹." };
-  return { ok: false, message: `Ahora B·A = (${es(P[0][0])} ${es(P[0][1])}; ${es(P[1][0])} ${es(P[1][1])}). Tiene que dar la identidad: la bandera vuelve a su sitio.` };
+  if (P[0][0] === 1 && P[0][1] === 0 && P[1][0] === 0 && P[1][1] === 1) return { ok: true, message: "El producto BA es la identidad. Has encontrado la inversa de A." };
+  const row = P[0][0] === 1 && P[0][1] === 0 ? 1 : 0;
+  return { ok: false, message: `Ajusta la fila ${row + 1} de B. En el producto obtienes ${es(P[row][0])} y ${es(P[row][1])}. Para formar la identidad necesitas ${row === 0 ? "1 y 0" : "0 y 1"} en esa fila.` };
 }
 
 /** n2b-09 · [A | I] con A = (1 2; 1 3) hasta [I | A⁻¹], A⁻¹ = (3 −2; −1 1). */
@@ -135,13 +137,92 @@ export const START09: Rows = [
   [1, 2, 1, 0],
   [1, 3, 0, 1],
 ];
-export const OPS09 = [addOp(2, 1, -1), addOp(1, 2, -2), swapOp(1, 2), addOp(2, 1, 1), addOp(1, 2, 2)];
-export function checkGaussJordan(ids: string[]): Check {
-  const m = runOps(START09, OPS09, ids);
-  const left = m.map((r) => r.slice(0, 2));
-  if (left[0]![0] === 1 && left[0]![1] === 0 && left[1]![0] === 0 && left[1]![1] === 1)
-    return { ok: true, message: `Conseguido: a la izquierda queda I y a la derecha A⁻¹ = (${es(m[0]![2]!)} ${es(m[0]![3]!)}; ${es(m[1]![2]!)} ${es(m[1]![3]!)}).` };
-  return { ok: false, message: "A la izquierda todavía no está la identidad. Primero un cero debajo del primer pivote; luego, encima del segundo." };
+const START09_ORDER3 = [
+  [1, 1, 0, 1, 0, 0],
+  [2, 3, 1, 0, 1, 0],
+  [1, 2, 2, 0, 0, 1],
+];
+export type GaussOrder = 2 | 3;
+export const gaussLimit = (order: GaussOrder) => order === 3 ? 20 : 10;
+export const gaussRow = (row: number) => "F" + "₀₁₂₃"[row];
+export const GAUSS_SIGNS = ["+", "−", "÷", "×"] as const;
+export type GaussSign = typeof GAUSS_SIGNS[number];
+
+export function gaussOperation(row: number, sign: GaussSign, value: number, other: number) {
+  if (!Number.isSafeInteger(value) || !value) return null;
+
+  if (sign === "+" || sign === "−") {
+    if (row === other) return null;
+    const factor = sign === "−" ? -value : value;
+    const { id, label } = addOp(row, other, factor);
+    return { id, label, row, other, factor, kind: "add" as const };
+  }
+  const name = gaussRow(row);
+  const kind: "divide" | "multiply" = sign === "÷" ? "divide" : "multiply";
+  const label = name + " → " + name + " " + sign + " " + (value < 0 ? "(" + es(value) + ")" : es(value));
+  return { id: kind[0] + String(row) + ":" + value, label, row, other, factor: value, kind } as const;
+}
+
+// Conserva los identificadores de las soluciones y partidas anteriores.
+export function readGaussOp(id: string, order: GaussOrder = 2) {
+  const row = Number(id[1]);
+  if (!(row >= 1 && row <= order)) return null;
+  if (/^[sa][123][123]/.test(id)) {
+    const other = Number(id[2]);
+    if (other > order || other === row) return null;
+    if (/^s\d\d$/.test(id)) return { kind: "swap" as const, label: swapOp(row, other).label, row, other };
+    if (/^a\d\d-?[1-9]\d*$/.test(id)) return gaussOperation(row, "+", Number(id.slice(3)), other);
+  }
+  if (/^[dm][123]:-?[1-9]\d*$/.test(id))
+    return gaussOperation(row, id[0] === "d" ? "÷" : "×", Number(id.slice(3)), 0);
+  return null;
+}
+
+function gaussFraction(n: bigint, denominator: bigint) {
+  let a = n;
+  let b = denominator;
+  while (b) [a, b] = [b, a % b];
+  const gcd = a < 0 ? -a : a;
+  const sign = (n < 0) !== (denominator < 0) && n ? "−" : "";
+  const num = (n < 0 ? -n : n) / gcd;
+  const den = (denominator < 0 ? -denominator : denominator) / gcd;
+  return sign + num.toString() + (den === BigInt(1) ? "" : "/" + den);
+}
+
+// Un denominador común mantiene exactas las divisiones al repetir el historial.
+export function gaussMatrix(ids: string[], order: GaussOrder = 2) {
+  return applyRowOperations(order === 3 ? START09_ORDER3 : START09, ids, order);
+}
+
+function applyRowOperations(start: Rows, ids: string[], order: GaussOrder) {
+  const matrix = start.map((r) => r.map(BigInt));
+  let denominator = BigInt(1);
+  for (const id of ids) {
+    const op = readGaussOp(id, order);
+    if (!op) continue;
+    if (op.kind === "swap") {
+      const i = op.row - 1, j = op.other - 1;
+      [matrix[i], matrix[j]] = [matrix[j]!, matrix[i]!];
+      continue;
+    }
+    const target = op.row - 1;
+    const other = op.other - 1;
+    const k = BigInt(op.factor);
+    if (op.kind === "divide") {
+      denominator *= k;
+      for (let i = 0; i < order; i++) if (i !== target) matrix[i] = matrix[i]!.map((n) => n * k);
+    } else {
+      matrix[target] = matrix[target]!.map((n, j) => op.kind === "add" ? n + k * matrix[other]![j]! : n * k);
+    }
+  }
+  return matrix.map((r) => r.map((n) => gaussFraction(n, denominator)));
+}
+
+export function checkGaussJordan(ids: string[], order: GaussOrder = 2): Check {
+  const matrix = gaussMatrix(ids, order);
+  if (matrix.every((row, i) => row.slice(0, order).every((n, j) => n === String(Number(i === j)))))
+    return { ok: true, message: "Conseguido. A la izquierda está la identidad y a la derecha, la inversa de A." };
+  return { ok: false, message: "A la izquierda todavía no está la identidad. Busca un 1 en cada posición de la diagonal y ceros fuera de ella." };
 }
 
 /** n2b-10 · X · A = B: se multiplica por A⁻¹ por la derecha. */
@@ -157,19 +238,33 @@ export const START11: Rows = [
   [2, 4, 3],
   [3, 6, 4],
 ];
-export const OPS11 = [addOp(2, 1, -2), addOp(3, 1, -3), addOp(3, 2, -1), addOp(3, 1, -1), swapOp(2, 3)];
-const isZero = (r: number[]) => r.every((v) => v === 0);
-const lead = (r: number[]) => r.findIndex((v) => v !== 0);
-export function checkRango(ids: string[]): Check {
-  const m = runOps(START11, OPS11, ids);
-  for (let i = 1; i < m.length; i++) {
-    const a = m[i - 1]!,
-      b = m[i]!;
-    if (isZero(a) && !isZero(b)) return { ok: false, message: "Las filas nulas tienen que quedar abajo." };
-    if (!isZero(b) && lead(b) <= lead(a)) return { ok: false, message: "La matriz aún no está escalonada: cada fila debe empezar más a la derecha que la de encima." };
+export const rankMatrix = (ids: string[]) => applyRowOperations(START11, ids, 3);
+
+// Solo hay pivotes para marcar cuando las filas ya forman una escalera.
+export function rankPivots(matrix: string[][]): string[] | null {
+  const pivots: string[] = [];
+  let previous = -1;
+  for (const [i, row] of matrix.entries()) {
+    const j = row.findIndex((value) => value !== "0");
+    if (j === -1) {
+      previous = row.length;
+      continue;
+    }
+    if (j <= previous) return null;
+    pivots.push(`${i + 1}${j + 1}`);
+    previous = j;
   }
-  const r = m.filter((x) => !isZero(x)).length;
-  return { ok: true, message: `Conseguido: escalonada con ${r} filas no nulas. rg(A) = ${r}: la tercera fila dependía de las otras dos.` };
+  return pivots;
+}
+
+export function checkRango(ids: string[], selected: string[] = []): Check {
+  const pivots = rankPivots(rankMatrix(ids));
+  if (!pivots) return { ok: false, message: "Cada fila no nula debe empezar más a la derecha que la anterior. Deja las filas de ceros abajo." };
+  if (selected.some((cell) => !pivots.includes(cell)))
+    return { ok: false, message: "Revisa las casillas rojas. El pivote es el primer valor distinto de cero de su fila." };
+  if (!sameSet(pivots, selected))
+    return { ok: false, message: "Falta marcar el primer valor distinto de cero de alguna fila." };
+  return { ok: true, message: `Has identificado los ${pivots.length} pivotes. La fila nula no cuenta para el rango.` };
 }
 
 /** n2b-12 · Grafo dirigido de 4 nodos: aristas 1→2, 2→3, 3→1, 3→4, 4→2. */

@@ -1,13 +1,15 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { Formula, Note, PageHeading } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { plainRelation } from "../format";
-import { Scale } from "../fq2/movimiento";
+import { Trineo } from "./fuerzas";
 import { Arrow, Block } from "../fq2/fuerzas";
+import { hsub } from "../svg-sub";
+import { Cronometro, Persona } from "./instrumentos";
 
 /** Física y Química 3.º ESO · 08 Energía y calor · 1. Trabajo mecánico y potencia. */
 
@@ -15,6 +17,8 @@ import { Arrow, Block } from "../fq2/fuerzas";
 export const FORCE = 100;
 export const DIST = 10;
 export const TARGET_W = 500;
+
+const r2 = (n: number) => Number(n.toFixed(2));
 
 type State = { angle: number; checked: boolean };
 const INITIAL: State = { angle: 30, checked: false };
@@ -40,10 +44,18 @@ export default function L35Trabajo() {
   const [state, setState] = useNotebookState("fq3-35", INITIAL, validate);
   const result = state.checked ? checkWork(state.angle) : null;
   const solved = result?.ok === true;
+  const setAngle = (raw: number) => {
+    const angle = Math.max(0, Math.min(90, 15*Math.round(raw/15)));
+    setState(s => s.angle === angle ? s : {angle, checked:false});
+  };
   const rad = (state.angle * Math.PI) / 180;
-  const L = 150;
-  const bx = 200;
-  const by = 210;
+  const L = 140;
+  const bx = 160;
+  const by = 252;
+  const ox = bx + 20;
+  const oy = by - 20;
+  const fx = r2(ox + L * Math.cos(rad));
+  const fy = r2(oy - L * Math.sin(rad));
 
   const pages: NotebookPage[] = [
     {
@@ -73,12 +85,12 @@ export default function L35Trabajo() {
   ];
 
   return (
-    <Notebook lessonId="fq3-35" title="Trabajo mecánico y potencia" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-35" title="Trabajo mecánico y potencia" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fuerza por distancia">Trabajo: energía transferida</PageHeading>
+              <PageHeading eyebrow="Explicar; fuerza por distancia">Trabajo: energía transferida</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -94,18 +106,42 @@ export default function L35Trabajo() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Fuerza en la dirección del movimiento y fuerza perpendicular">
-                    <line x1={40} x2={440} y1={140} y2={140} stroke={C.ink} />
-                    <Block x={150} y={140} />
-                    <Arrow x1={190} y1={112} x2={300} y2={112} color={C.curve} label="F" />
-                    <Arrow x1={150} y1={160} x2={330} y2={160} color={C.muted} label="d" />
-                    {beat >= 1 && (
-                      <g>
-                        <line x1={40} x2={440} y1={290} y2={290} stroke={C.ink} />
-                        <rect x={190} y={230} width={50} height={40} rx={6} fill={`${C.secant}33`} stroke={C.ink} />
-                        <Arrow x1={215} y1={230} x2={215} y2={190} color={C.derivative} label="sujetar · W = 0" />
-                        <Arrow x1={250} y1={278} x2={360} y2={278} color={C.muted} label="d" />
-                      </g>
-                    )}
+                    {/* Tarjeta 1: trabajo positivo */}
+                    <rect x={22} y={14} width={436} height={134} rx={12} fill="#fffef7" stroke={C.curve} strokeWidth={1.3} />
+                    <text x={38} y={36} fontSize={12} fontWeight={600} fill={C.curve}>
+                      α = 0° · fuerza y movimiento en el mismo sentido
+                    </text>
+                    <line x1={46} x2={340} y1={116} y2={116} stroke={C.ink} strokeWidth={1.4} />
+                    <Block x={110} y={116} w={64} h={42} />
+                    <Arrow x1={144} y1={94} x2={264} y2={94} color={C.curve} label="F = 50 N" labelSide="above" />
+                    <Arrow x1={110} y1={130} x2={290} y2={130} color={C.muted} label="d = 20 m" labelSide="right" />
+                    <rect x={346} y={66} width={96} height={30} rx={9} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.1} />
+                    <text x={394} y={85} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.tangent}>
+                      W = 1000 J
+                    </text>
+
+                    {/* Tarjeta 2: perpendicular */}
+                    <g opacity={beat >= 1 ? 1 : 0.15}>
+                      <rect x={22} y={162} width={210} height={140} rx={12} fill="#fffef7" stroke={C.derivative} strokeWidth={1.2} />
+                      <text x={127} y={184} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.derivative}>
+                        α = 90° → W = 0
+                      </text>
+                      <line x1={38} x2={216} y1={276} y2={276} stroke={C.ink} strokeWidth={1.3} />
+                      <rect x={54} y={236} width={46} height={34} rx={6} fill={`${C.secant}33`} stroke={C.ink} strokeWidth={1.4} />
+                      <Arrow x1={77} y1={236} x2={77} y2={196} color={C.derivative} label="sujetar" labelSide="right" />
+                      <Arrow x1={116} y1={264} x2={198} y2={264} color={C.muted} label="d" labelSide="above" />
+                    </g>
+
+                    {/* Tarjeta 3: sin desplazamiento */}
+                    <g opacity={beat >= 2 ? 1 : 0.15}>
+                      <rect x={248} y={162} width={210} height={140} rx={12} fill="#fffef7" stroke={C.derivative} strokeWidth={1.2} />
+                      <text x={353} y={184} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.derivative}>
+                        sin movimiento (d = 0) → W = 0
+                      </text>
+                      <line x1={264} x2={442} y1={276} y2={276} stroke={C.ink} strokeWidth={1.3} />
+                      <rect x={386} y={200} width={34} height={76} rx={3} fill={`${C.muted}44`} stroke={C.ink} strokeWidth={1.4} />
+                      <Arrow x1={282} y1={238} x2={380} y2={238} color={C.derivative} label="F (d = 0)" labelSide="above" />
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -114,7 +150,7 @@ export default function L35Trabajo() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · trabajo por segundo">Potencia</PageHeading>
+              <PageHeading eyebrow="Explicar; trabajo por segundo">Potencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -128,51 +164,121 @@ export default function L35Trabajo() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="La misma escalera subida despacio y deprisa">
-                    {Array.from({ length: 6 }, (_, i) => (
-                      <rect key={i} x={120 + i * 40} y={250 - i * 30} width={40} height={30 + i * 30} fill={`${C.muted}22`} stroke={C.ink} />
-                    ))}
-                    <text x={120} y={300} fontSize={13} fill={C.curve}>
-                      andando: 3000 J en 20 s → 150 W
+                    {/* Tarjetas comparativas a la izquierda */}
+                    <rect x={20} y={32} width={202} height={80} rx={11} fill="#fffef7" stroke={C.curve} strokeWidth={1.4} />
+                    <text x={121} y={56} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.muted}>
+                      Andando · t = 20 s
                     </text>
-                    {beat >= 1 && (
-                      <text x={120} y={70} fontSize={13} fill={C.derivative}>
-                        corriendo: 3000 J en 10 s → 300 W
+                    <text x={121} y={84} textAnchor="middle" fontSize={14.5} fontWeight={700} fill={C.curve}>
+                      3000 J / 20 s = 150 W
+                    </text>
+
+                    <g opacity={beat >= 1 ? 1 : 0.15}>
+                      <rect x={20} y={132} width={202} height={84} rx={11} fill="#fffef7" stroke={C.derivative} strokeWidth={1.4} />
+                      <text x={121} y={156} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.muted}>
+                        Corriendo · t = 10 s
                       </text>
-                    )}
+                      <text x={121} y={182} textAnchor="middle" fontSize={14.5} fontWeight={700} fill={C.derivative}>
+                        3000 J / 10 s = 300 W
+                      </text>
+                      <text x={121} y={204} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.derivative}>
+                        mitad de tiempo → ×2 potencia
+                      </text>
+                    </g>
+
+                    {/* Escalera con figura y cronómetro */}
+                    <g pointerEvents="none">
+                      <Cronometro x={428} y={48} w={36} h={40} />
+                    </g>
+                    {Array.from({ length: 6 }, (_, i) => (
+                      <rect key={i} x={246 + i * 32} y={240 - i * 24} width={32} height={24 + i * 24} fill={`${C.muted}22`} stroke={C.ink} strokeWidth={1.3} />
+                    ))}
+                    <line x1={236} y1={264} x2={446} y2={264} stroke={C.ink} strokeWidth={1.6} />
+                    <g pointerEvents="none">
+                      <Persona x={310} y={178} w={28} h={42} />
+                    </g>
+                    <text x={240} y={294} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.ink}>
+                      Subir la misma altura cuesta el mismo trabajo (3000 J)
+                    </text>
                   </svg>
                 </div>
               </div>
             </>
           );
+        const wVal = work(FORCE, DIST, state.angle);
+        const arcX = r2(ox + 34 * Math.cos(rad));
+        const arcY = r2(oy - 34 * Math.sin(rad));
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Inclina la cuerda del trineo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Inclina la cuerda del trineo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Tiras de un trineo con una cuerda y una fuerza de 100 N a lo largo de 10 m de suelo horizontal. ¿Qué ángulo tiene que formar la cuerda con el suelo para que el trabajo sea 500 J?</p>
-                <p className="nb-caption">Arrastra el punto de la escala de ángulo. La flecha discontinua es la parte de la fuerza que avanza con el trineo.</p>
+                <p className="nb-caption">Arrastra el extremo de la cuerda para cambiar su inclinación. Compara la fuerza horizontal con los 100 N que ejerce la cuerda.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: ángulo de la cuerda para un trabajo de 500 julios">
-                  <line x1={30} x2={450} y1={by} y2={by} stroke={C.ink} />
-                  <path d={`M${bx - 80},${by - 6} h90 q12,0 14,-12 M${bx - 80},${by - 6} v-26 h86`} fill={`${C.secant}22`} stroke={C.ink} strokeWidth={1.6} />
-                  <Arrow x1={bx + 20} y1={by - 20} x2={bx + 20 + L * Math.cos(rad)} y2={by - 20 - L * Math.sin(rad)} color={solved ? C.tangent : C.curve} label="100 N" />
-                  {state.angle < 90 && (
-                    <line x1={bx + 20} x2={bx + 20 + L * Math.cos(rad)} y1={by - 20} y2={by - 20} stroke={C.derivative} strokeWidth={3} strokeDasharray="6 4" />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: ángulo de la cuerda para un trabajo de 500 julios">
+                  <rect x={60} y={16} width={360} height={52} rx={11} fill="#fffef7" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.3} />
+                  <text x={240} y={38} textAnchor="middle" fontSize={14.5} fontWeight={700} fill={solved ? C.tangent : C.ink}>
+                    {`W = 100 · 10 · cos ${state.angle}° ${plainRelation(wVal, 1)} J`}
+                  </text>
+                  <text x={240} y={58} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.tangent}>
+                    meta: W = 500 J
+                  </text>
+
+                  {/* Suelo nevado y trineo */}
+                  <rect x={30} y={by} width={420} height={14} rx={4} fill={`${C.curve}12`} />
+                  <line x1={30} x2={450} y1={by} y2={by} stroke={C.ink} strokeWidth={1.6} />
+                  <g pointerEvents="none">
+                    <Trineo x={bx - 36} y={by - 22} w={120} h={54} />
+                  </g>
+
+                  <path d={`M${ox} ${oy-L} A${L} ${L} 0 0 1 ${ox+L} ${oy}`} fill="none" stroke="#7997ad" strokeDasharray="3 4" />
+                  {Array.from({length:7},(_,i) => {
+                    const a = i*Math.PI/12;
+                    return <circle key={i} cx={r2(ox+L*Math.cos(a))} cy={r2(oy-L*Math.sin(a))} r={3.5} fill="#7997ad" />;
+                  })}
+                  {/* Proyección vertical y componente útil Fx */}
+                  {state.angle > 0 && state.angle < 90 && (
+                    <line x1={fx} y1={fy} x2={fx} y2={oy} stroke={C.muted} strokeWidth={1.2} strokeDasharray="3 3" />
                   )}
-                  <text x={bx + 30} y={by - 28} fontSize={12} fill={C.muted}>
-                    {`${state.angle}°`}
-                  </text>
-                  <text x={240} y={60} textAnchor="middle" fontSize={15} fill={solved ? C.tangent : C.ink}>
-                    {`W = 100 · 10 · cos ${state.angle}°`}
-                  </text>
-                  <Scale x0={110} y={280} width={240} min={0} max={90} step={15} value={state.angle} label="α" unit="°" color={C.curve} onChange={(angle) => setState((s) => (s.angle === angle ? s : { angle, checked: false }))} />
+                  {state.angle < 90 && (
+                    <>
+                      <line x1={ox} x2={fx} y1={oy} y2={oy} stroke={C.derivative} strokeWidth={3.2} strokeDasharray="6 4" />
+
+                    </>
+                  )}
+                  {state.angle > 0 && (
+                    <path d={`M${ox + 34},${oy} A34,34 0 0 0 ${arcX},${arcY}`} fill="none" stroke={C.muted} strokeWidth={1.4} />
+                  )}
+                  <Arrow x1={ox} y1={oy} x2={fx} y2={fy} color={solved ? C.tangent : C.curve} />
+                  <text x={r2(ox + L*0.55*Math.cos(rad) - 25*Math.sin(rad))}
+                    y={r2(oy - L*0.55*Math.sin(rad) - 22*Math.cos(rad))}
+                    textAnchor="middle" fill={C.ink} fontSize={14} fontWeight={700}>100 N</text>
+                  <g transform="translate(346 124)">
+                    <rect width={116} height={83} rx={12} fill="#edf6fb" stroke="#a4bdce" />
+                    <text x={58} y={26} textAnchor="middle" fill={C.ink} fontSize={17} fontWeight={700}>{state.angle}°</text>
+                    <text x={58} y={48} textAnchor="middle" fill={C.derivative} fontSize={13}>Fuerza horizontal</text>
+                    <text x={58} y={69} textAnchor="middle" fill={C.derivative} fontWeight={700} fontSize={15}>{hsub(`Fₓ ${plainRelation(wVal/DIST,1)} N`)}</text>
+                  </g>
+                  <Arrow x1={74} y1={295} x2={412} y2={295} color={C.muted} label="Desplazamiento · 10 m" labelSide="above" />
+                  <g onKeyDownCapture={ev => {
+                    if (!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(ev.key)) return;
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    setAngle(state.angle + (ev.key==="ArrowUp" || ev.key==="ArrowLeft" ? 15 : -15));
+                  }}>
+                    <DraggablePoint x={fx} y={fy} color={C.curve} label={`Inclinación de la cuerda: ${state.angle}°`}
+                      onMove={(x,y) => {
+                        const dx = Math.max(0,x-ox);
+                        const dy = Math.max(0,oy-y);
+                        if (dx+dy > 8) setAngle(Math.atan2(dy,dx)*180/Math.PI);
+                      }} />
+                  </g>
                 </svg>
               </div>
             </div>

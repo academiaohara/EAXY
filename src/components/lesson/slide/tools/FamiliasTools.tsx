@@ -88,10 +88,10 @@ export function ParabolaExplorador({ block }: { block: ToolBlock }) {
         <p className="text-lg font-semibold" style={{ color: MANIM.yellow }} data-testid="tool-parab-vertice">
           <MathRenderer text={`Vértice $\\left(${fracTex(vt.x)},\\ ${fracTex(vt.y)}\\right)$`} className="inline" />
         </p>
-        <p className="text-base" style={{ color: a > 0 ? MANIM.green : MANIM.red }} data-testid="tool-parab-forma">{forma} · {ancho}</p>
+        <p className="text-base" style={{ color: a > 0 ? MANIM.green : MANIM.red }} data-testid="tool-parab-forma">{forma}; {ancho}</p>
         <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-parab-cortes">
           {`Corta al eje Y en (0, ${v.c})`.replace("-", "−")}
-          {cuts.xs.length === 0 ? " · No corta al eje X" : ` · Corta al eje X en ${cuts.xs.map((x) => `(${dec(x)}, 0)`).join(" y ")}`.replace(/-/g, "−")}
+          {cuts.xs.length === 0 ? " · No corta al eje X" : `; Corta al eje X en ${cuts.xs.map((x) => `(${dec(x)}, 0)`).join(" y ")}`.replace(/-/g, "−")}
         </p>
       </div>
       <Plane id="tool-parab">
@@ -133,7 +133,7 @@ export function HiperbolaExplorador({ block }: { block: ToolBlock }) {
         <MathRenderer text={`$y = \\dfrac{${k}}{x ${s.h === 0 ? "" : s.h > 0 ? `- ${s.h}` : `+ ${-s.h}`}} ${s.v === 0 ? "" : s.v > 0 ? `+ ${s.v}` : `- ${-s.v}`}$`.replace("{x }", "{x}")} className="text-xl" />
         <p className="text-lg font-semibold" data-testid="tool-hip-asintotas">
           <span style={{ color: MANIM.red }}>{`Asíntota vertical x = ${s.h}`.replace("-", "−")}</span>
-          {" · "}
+          {"; "}
           <span style={{ color: MANIM.yellow }}>{`Asíntota horizontal y = ${s.v}`.replace("-", "−")}</span>
         </p>
         <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-hip-valor">
@@ -186,7 +186,7 @@ export function RadicalExplorador({ block }: { block: ToolBlock }) {
       <div className="flex flex-col gap-1 text-[color:var(--stage-ink,#fff)]" data-testid="tool-readout">
         <MathRenderer text={`$y = ${d.a === 1 ? "" : d.a === -1 ? "-" : d.a}\\sqrt{${inner}} ${s.k === 0 ? "" : s.k > 0 ? `+ ${s.k}` : `- ${-s.k}`}$`} className="text-xl" />
         <p className="text-lg font-semibold" style={{ color: MANIM.green }} data-testid="tool-rad-dominio">{`Dominio ${dText}`}</p>
-        <p className="text-base" data-testid="tool-rad-recorrido">{`Recorrido ${rText} · arranca en (${s.h}, ${fmtEs(start, 2)})`.replace(/-(?=\d)/g, "−")}</p>
+        <p className="text-base" data-testid="tool-rad-recorrido">{`Recorrido ${rText}; arranca en (${s.h}, ${fmtEs(start, 2)})`.replace(/-(?=\d)/g, "−")}</p>
       </div>
       <Plane id="tool-rad">
         <Curve
@@ -231,7 +231,7 @@ export function ExponencialExplorador({ block }: { block: ToolBlock }) {
         </p>
         <p className="text-base" data-testid="tool-exp-puntos">{`Pasa por (0, ${s.c}) y (1, ${fmtEs(y(1), 3)}) · siempre positiva`}</p>
         <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]">
-          {[-3, -2, -1, 0, 1, 2, 3].map((x) => `x = ${x}: ${fmtEs(y(x), 3)}`).join(" · ").replace(/-(?=\d)/g, "−")}
+          {[-3, -2, -1, 0, 1, 2, 3].map((x) => `x = ${x}: ${fmtEs(y(x), 3)}`).join("; ").replace(/-(?=\d)/g, "−")}
         </p>
       </div>
       <Plane id="tool-exp">

@@ -95,7 +95,7 @@ export function evaluateWorkshop(
         ? "Escuadra comprobada: lados compatibles y ángulo de 90°. La medición comprueba este caso; la demostración explica la propiedad general."
         : "Ajusta C hasta cumplir ambas longitudes. Compara AB² + AC² con BC²: el ángulo debe ser recto en A.",
       readings: [
-        `AC = ${fmt(ac)} · BC = ${fmt(bc)} · A = ${fmt(angle)}°`,
+        `AC = ${fmt(ac)}; BC = ${fmt(bc)}; A = ${fmt(angle)}°`,
         `${fmt(spec.base ** 2)} + ${fmt(ac ** 2)} frente a ${fmt(bc ** 2)}`,
         "Precisión del taller: 0,05 unidades en longitudes y 0,5° en ángulo.",
       ],
@@ -138,8 +138,8 @@ export function evaluateWorkshop(
         ? `El ángulo actual es ${fmt(angle)}°. Cambia también la coordenada x: desde esta vertical no siempre se alcanza el ángulo objetivo.`
         : `El ángulo actual es ${fmt(angle)}°. ${angle > spec.alpha ? "Aleja" : "Acerca"} P respecto a AB y vuelve a observar.`,
     readings: [
-      `Ángulo APB = ${fmt(angle)}° · objetivo ${spec.alpha}°`,
-      `PA = ${fmt(pa)} · PB = ${fmt(pb)} · tolerancia 0,5°`,
+      `Ángulo APB = ${fmt(angle)}°; objetivo ${spec.alpha}°`,
+      `PA = ${fmt(pa)}; PB = ${fmt(pb)}; tolerancia 0,5°`,
     ],
   };
 }

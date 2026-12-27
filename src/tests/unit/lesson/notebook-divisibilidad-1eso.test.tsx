@@ -14,7 +14,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("1.º ESO · Divisibilidad", () => {
+describe("1.º ESO; Divisibilidad", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("divisibilidad")).toBe("n1e-07");
     expect(notebookTopicForLesson("criterios-divisibilidad")).toBe("n1e-08");

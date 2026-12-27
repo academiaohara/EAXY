@@ -1,11 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { arrowHeadPath, C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { Arrow } from "../fq2/fuerzas";
+import { ArbolFinca, LlamaFuego, Surtidor } from "./industria";
+import { hsub } from "../svg-sub";
 
 /** Física y Química 3.º ESO · 04 La reacción química · 4. Combustión, oxidación y energía de las reacciones. */
 
@@ -31,33 +33,65 @@ export function checkLevel(E: number) {
 }
 
 /** Diagrama de energía: reactivos en 0, productos en E, con la joroba de activación. */
-const Y = (E: number) => 90 - E / 5;
+const Y = (E: number) => 104 - E * 0.18;
 function Diagram({ E, hump = 300, color = C.curve, labels = true }: { E: number; hump?: number; color?: string; labels?: boolean }) {
+  const col = E < 0 ? C.derivative : C.curve;
   return (
-    <g>
-      <line x1={60} x2={60} y1={10} y2={265} stroke={C.ink} />
-      <text x={66} y={20} fontSize={12} fill={C.muted}>
+    <g pointerEvents="none">
+      {/* Ejes */}
+      <line x1={58} x2={58} y1={14} y2={264} stroke={C.ink} strokeWidth={1.6} />
+      <path d={arrowHeadPath(58, 28, 58, 10, 6)} fill={C.ink} />
+      <line x1={58} x2={412} y1={264} y2={264} stroke={C.muted} strokeWidth={1.3} />
+      <text x={66} y={20} fontSize={11.5} fontWeight={600} fill={C.muted}>
         energía
       </text>
-      <line x1={70} x2={170} y1={Y(0)} y2={Y(0)} stroke={C.ink} strokeWidth={3} />
-      <path d={`M170,${Y(0)} C210,${Y(0)} 220,${Y(hump)} 250,${Y(hump)} C280,${Y(hump)} 290,${Y(E)} 330,${Y(E)}`} fill="none" stroke={C.muted} strokeDasharray="5 4" />
-      <line x1={330} x2={430} y1={Y(E)} y2={Y(E)} stroke={color} strokeWidth={3} />
+      <text x={410} y={279} textAnchor="end" fontSize={11} fill={C.muted}>
+        avance →
+      </text>
+      {[400, 0, -400, -800].map((v) => (
+        <g key={v}>
+          <line x1={54} x2={62} y1={Y(v)} y2={Y(v)} stroke={C.muted} strokeWidth={1.2} />
+          <text x={50} y={Y(v) + 4} textAnchor="end" fontSize={10.5} fill={C.muted}>
+            {v < 0 ? `−${-v}` : v}
+          </text>
+        </g>
+      ))}
+
+      {/* Niveles y curva de activación */}
+      <line x1={70} x2={162} y1={Y(0)} y2={Y(0)} stroke={C.ink} strokeWidth={3} strokeLinecap="round" />
+      <path
+        d={`M162,${Y(0)} C202,${Y(0)} 212,${Y(hump)} 238,${Y(hump)} C264,${Y(hump)} 274,${Y(E)} 312,${Y(E)}`}
+        fill="none"
+        stroke={C.muted}
+        strokeDasharray="5 4"
+        strokeWidth={1.7}
+      />
+      <text x={238} y={Y(hump) - 6} textAnchor="middle" fontSize={10.5} fontWeight={600} fill={C.muted}>
+        {hsub("E_a")}
+      </text>
+      <line x1={312} x2={406} y1={Y(E)} y2={Y(E)} stroke={color} strokeWidth={3} strokeLinecap="round" />
+
       {labels && (
         <>
-          <text x={120} y={Y(0) - 8} textAnchor="middle" fontSize={13} fill={C.ink}>
+          <text x={116} y={Y(0) - 8} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.ink}>
             reactivos
           </text>
-          <text x={380} y={Y(E) - 8} textAnchor="middle" fontSize={13} fill={color}>
+          <text x={358} y={Y(E) - 10} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={color}>
             productos
           </text>
         </>
       )}
+
       {E !== 0 && (
         <>
-          <Arrow x1={450} y1={Y(0)} x2={450} y2={Y(E)} color={E < 0 ? C.derivative : C.curve} />
-          <line x1={330} x2={455} y1={Y(0)} y2={Y(0)} stroke={C.muted} strokeDasharray="2 4" />
-          <text x={445} y={(Y(0) + Y(E)) / 2 + 4} textAnchor="end" fontSize={13} fill={E < 0 ? C.derivative : C.curve}>
-            {E < 0 ? `desprende ${-E} kJ` : `absorbe ${E} kJ`}
+          <line x1={162} x2={424} y1={Y(0)} y2={Y(0)} stroke={C.muted} strokeOpacity={0.5} strokeDasharray="2 4" />
+          <Arrow x1={418} y1={Y(0)} x2={418} y2={Y(E)} color={col} />
+          <text x={425} y={(Y(0) + Y(E)) / 2 + 4} fontSize={11.5} fontWeight={700} fill={col}>
+            {E < 0 ? `−${-E}` : `+${E}`} kJ
+          </text>
+          <rect x={112} y={276} width={256} height={28} rx={14} fill={`${col}16`} stroke={col} strokeOpacity={0.45} />
+          <text x={240} y={295} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={col}>
+            {E < 0 ? `Exotérmica · desprende ${-E} kJ` : `Endotérmica · absorbe ${E} kJ`}
           </text>
         </>
       )}
@@ -98,12 +132,12 @@ export default function L19Energia() {
   ];
 
   return (
-    <Notebook lessonId="fq3-19" title="Combustión, oxidación y energía de las reacciones" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-19" title="Combustión, oxidación y energía de las reacciones" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · reacciones con oxígeno">Combustión y oxidación</PageHeading>
+              <PageHeading eyebrow="Explicar; reacciones con oxígeno">Combustión y oxidación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -115,19 +149,53 @@ export default function L19Energia() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="El triángulo del fuego">
-                    <path d="M240,170 c-30,-30 -10,-70 0,-90 c10,30 40,40 25,80 c-5,15 -20,15 -25,10 z" fill={`${C.secant}88`} stroke={C.derivative} />
-                    {beat >= 1 && (
-                      <g>
-                        <path d="M240,40 L380,270 H100 z" fill="none" stroke={C.ink} strokeWidth={2.4} />
-                        <text x={150} y={150} textAnchor="end" fontSize={13} fill={C.ink}>
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Combustión, oxidación y el triángulo del fuego">
+                    {beat === 0 ? (
+                      <g pointerEvents="none">
+                        <rect x={20} y={32} width={206} height={248} rx={11} fill="#fffef7" stroke={C.derivative} strokeOpacity={0.45} strokeWidth={1.3} />
+                        <text x={123} y={58} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.derivative}>
+                          Combustión
+                        </text>
+                        <LlamaFuego x={123} y={136} w={54} h={64} />
+                        <text x={123} y={208} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.ink}>
+                          rápida · luz y calor
+                        </text>
+                        <text x={123} y={232} textAnchor="middle" fontSize={12.5} fill={C.muted}>
+                          {hsub("combustible + O₂ → CO₂ + H₂O")}
+                        </text>
+
+                        <rect x={254} y={32} width={206} height={248} rx={11} fill="#fffef7" stroke={C.secant} strokeOpacity={0.45} strokeWidth={1.3} />
+                        <text x={357} y={58} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.secant}>
+                          Oxidación lenta
+                        </text>
+                        <rect x={312} y={118} width={90} height={32} rx={5} fill={`${C.muted}33`} stroke={C.ink} strokeWidth={1.5} />
+                        <rect x={356} y={118} width={46} height={32} rx={4} fill={`${C.secant}55`} />
+                        <text x={357} y={208} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.ink}>
+                          lenta · sin llama
+                        </text>
+                        <text x={357} y={232} textAnchor="middle" fontSize={12.5} fill={C.muted}>
+                          {hsub("Fe + O₂ → herrumbre")}
+                        </text>
+                      </g>
+                    ) : (
+                      <g pointerEvents="none">
+                        <Surtidor x={54} y={148} w={36} h={46} />
+                        <path d="M240,36 L372,248 H108 Z" fill={`${C.secant}0e`} stroke={C.ink} strokeWidth={2.2} strokeLinejoin="round" />
+                        <LlamaFuego x={240} y={176} w={48} h={58} />
+                        <rect x={80} y={120} width={104} height={26} rx={13} fill="#fffef7" stroke={C.derivative} strokeOpacity={0.5} />
+                        <text x={132} y={138} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.derivative}>
                           combustible
                         </text>
-                        <text x={330} y={150} fontSize={13} fill={C.ink}>
-                          oxígeno
+                        <rect x={296} y={120} width={104} height={26} rx={13} fill="#fffef7" stroke={C.curve} strokeOpacity={0.5} />
+                        <text x={348} y={138} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.curve}>
+                          {hsub("oxígeno (O₂)")}
                         </text>
-                        <text x={240} y={295} textAnchor="middle" fontSize={13} fill={C.ink}>
+                        <rect x={150} y={236} width={180} height={26} rx={13} fill="#fffef7" stroke={C.secant} strokeOpacity={0.55} />
+                        <text x={240} y={254} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.secant}>
                           energía de activación
+                        </text>
+                        <text x={240} y={294} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.muted}>
+                          si falta uno de los tres, el fuego se apaga
                         </text>
                       </g>
                     )}
@@ -139,7 +207,7 @@ export default function L19Energia() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el balance de energía">Exotérmicas y endotérmicas</PageHeading>
+              <PageHeading eyebrow="Explicar; el balance de energía">Exotérmicas y endotérmicas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -151,7 +219,8 @@ export default function L19Energia() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Diagramas de energía exotérmico y endotérmico">
-                    <Diagram E={beat >= 1 ? 200 : -400} hump={beat >= 1 ? 350 : 250} color={beat >= 1 ? C.curve : C.derivative} />
+                    <Diagram E={beat >= 1 ? 200 : -400} hump={beat >= 1 ? 340 : 240} color={beat >= 1 ? C.curve : C.derivative} />
+                    {beat === 0 ? <LlamaFuego x={116} y={190} w={42} h={50} opacity={0.9} /> : <ArbolFinca x={116} y={190} w={46} h={54} opacity={0.9} />}
                   </svg>
                 </div>
               </div>
@@ -159,32 +228,29 @@ export default function L19Energia() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Dibuja el balance de la combustión</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Dibuja el balance de la combustión</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La combustión de una cantidad de gas desprende 600 kJ. Los reactivos están en el nivel 0. ¿Dónde queda el nivel de los productos?</p>
                 <p className="nb-caption">Arrastra arriba o abajo el punto de la línea de los productos. Cada paso son 100 kJ.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: nivel de energía de los productos de una combustión">
-                  <Diagram E={state.E} hump={Math.min(420, Math.max(0, state.E) + 250)} color={solved ? C.tangent : C.point} />
-                  <text x={56} y={Y(0) + 4} textAnchor="end" fontSize={12} fill={C.muted}>
-                    0
-                  </text>
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: nivel de energía de los productos de una combustión">
+                  <Diagram E={state.E} hump={Math.min(490, Math.max(0, state.E) + 230)} color={solved ? C.tangent : C.point} />
+                  <Surtidor x={112} y={194} w={34} h={44} opacity={0.8} />
+                  <line x1={358} y1={Y(400)} x2={358} y2={Y(-800)} stroke={C.muted} strokeOpacity={0.3} strokeDasharray="3 4" pointerEvents="none" />
                   <DraggablePoint
-                    x={380}
+                    x={358}
                     y={Y(state.E)}
                     label={`Productos en ${state.E > 0 ? "+" : state.E < 0 ? "−" : ""}${Math.abs(state.E)} kJ`}
                     color={C.point}
-                    step={20}
+                    step={18}
                     onMove={(_, py) => {
-                      const E = Math.max(-800, Math.min(400, Math.round(((90 - py) * 5) / 100) * 100));
+                      const E = Math.max(-800, Math.min(400, Math.round((104 - py) / 18) * 100));
                       setState((s) => (s.E === E ? s : { E, checked: false }));
                     }}
                   />

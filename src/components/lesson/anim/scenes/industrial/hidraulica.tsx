@@ -46,7 +46,7 @@ export function buildViscosidadPlacas(): AnimBuild {
           <Fade show={beat >= 1}>
             <Arrow x1={640} y1={99} x2={730} y2={99} color={MANIM.red} width={6} />
             <Txt x={690} y={78} size={22} color={MANIM.red}>
-              F · U
+              F; U
             </Txt>
           </Fade>
           <Fade show={beat >= 2}>
@@ -105,7 +105,7 @@ export function buildFlujoLaminarTurbulento(): AnimBuild {
           </Txt>
         </Fade>
         <Txt x={320} y={330} size={22} color={beat >= 2 && beat !== 3 ? MANIM.orange : MANIM.blue}>
-          {beat === 2 ? "turbulento: remolinos" : beat === 3 ? "1,5–2,5 m/s aspiración · 2,5–5 m/s presión" : "laminar: líneas de corriente"}
+          {beat === 2 ? "turbulento: remolinos" : beat === 3 ? "1,5–2,5 m/s aspiración; 2,5–5 m/s presión" : "laminar: líneas de corriente"}
         </Txt>
       </Canvas>
     ),

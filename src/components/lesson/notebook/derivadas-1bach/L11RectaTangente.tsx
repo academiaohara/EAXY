@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve } from "../kit";
@@ -122,7 +122,7 @@ export default function L11RectaTangente() {
             m = dCubic(a);
           return (
             <>
-              <PageHeading eyebrow="Explicar · un punto y una pendiente">
+              <PageHeading eyebrow="Explicar; un punto y una pendiente">
                 La ecuación de la recta tangente
               </PageHeading>
               <div className="nb-columns">
@@ -175,7 +175,7 @@ export default function L11RectaTangente() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Ejemplos · tres pasos">Dos tangentes calculadas</PageHeading>
+              <PageHeading eyebrow="Ejemplos; tres pasos">Dos tangentes calculadas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">y = x³ + 3x en x = 1</p>
@@ -204,7 +204,7 @@ export default function L11RectaTangente() {
             slope = 0.05 - 0.02 * mm;
           return (
             <>
-              <PageHeading eyebrow="Aplicar · el perfil de una montaña">Tangente horizontal</PageHeading>
+              <PageHeading eyebrow="Aplicar; el perfil de una montaña">Tangente horizontal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -240,7 +240,7 @@ export default function L11RectaTangente() {
           fp = cubic(p);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               Una tangente paralela a y = 9x
             </PageHeading>
             <div className="nb-columns">
@@ -251,9 +251,7 @@ export default function L11RectaTangente() {
                 </p>
                 <p className="nb-caption">P se mueve de 0,1 en 0,1.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

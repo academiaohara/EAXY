@@ -189,7 +189,7 @@ const FIGURES: (ExerciseFigure | null)[] = [Sodio, null, null, Abundancias, Tabl
 
 export default function EstructuraEjercicios() {
   return (
-    <ExerciseNotebook id="f2e-estructura" title="Estructura de la materia" level="Física y Química · 2.º ESO" exercises={EXERCISES} figures={FIGURES} />
+    <ExerciseNotebook id="f2e-estructura" title="Estructura de la materia" level="Física y Química; 2.º ESO" exercises={EXERCISES} figures={FIGURES} />
   );
 }
 

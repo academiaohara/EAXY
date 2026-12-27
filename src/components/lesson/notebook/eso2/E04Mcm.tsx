@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -73,7 +73,7 @@ export default function E04Mcm() {
             k = 16;
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuándo coinciden">Múltiplos comunes</PageHeading>
+              <PageHeading eyebrow="Explicar; cuándo coinciden">Múltiplos comunes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -109,7 +109,7 @@ export default function E04Mcm() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el mayor exponente">Con factores primos</PageHeading>
+              <PageHeading eyebrow="Explicar; el mayor exponente">Con factores primos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -133,7 +133,7 @@ export default function E04Mcm() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un atajo">Cuando uno es múltiplo del otro</PageHeading>
+              <PageHeading eyebrow="Explicar; un atajo">Cuando uno es múltiplo del otro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>18 = 2 · 3² ya contiene todas las fichas de 6 = 2 · 3.</p>
@@ -153,7 +153,7 @@ export default function E04Mcm() {
         const change = (i: number, d: number) => setState((s) => ({ e: s.e.map((v, j) => (j === i ? Math.max(0, Math.min(3, v + d)) : v)), checked: false }));
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: m.c.m.(12, 18, 40)</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: m.c.m.(12, 18, 40)</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Construye con fichas de primos el mínimo común múltiplo de 12, 18 y 40.</p>
@@ -168,9 +168,7 @@ export default function E04Mcm() {
                   </div>
                 ))}
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

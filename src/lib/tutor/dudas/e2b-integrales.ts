@@ -196,7 +196,7 @@ export const DUDAS_E2B_INTEGRALES: ExerciseDoubts[] = [
   {
     id: "e2b-integrales-cambio-variable",
     setId: "e2b-integrales",
-    index: 2,
+    index: 4,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -298,7 +298,7 @@ export const DUDAS_E2B_INTEGRALES: ExerciseDoubts[] = [
   {
     id: "e2b-integrales-partes",
     setId: "e2b-integrales",
-    index: 3,
+    index: 5,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -404,7 +404,7 @@ export const DUDAS_E2B_INTEGRALES: ExerciseDoubts[] = [
   {
     id: "e2b-integrales-area-parabola",
     setId: "e2b-integrales",
-    index: 4,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -486,7 +486,7 @@ export const DUDAS_E2B_INTEGRALES: ExerciseDoubts[] = [
   {
     id: "e2b-integrales-area-dos-curvas",
     setId: "e2b-integrales",
-    index: 5,
+    index: 8,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -579,6 +579,168 @@ export const DUDAS_E2B_INTEGRALES: ExerciseDoubts[] = [
             question: "¿Qué significa u²?",
             steps: [{ say: "Escribimos u² para indicar unidades cuadradas: las del dibujo, sin centímetros ni metros concretos." }],
             result: { say: "Son unidades de área." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-integrales-barrow",
+    setId: "e2b-integrales",
+    index: 2,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "inb2-barrow-1a",
+            question: "¿Y la constante?",
+            steps: [
+              { say: "Comprobamos que la C se suma arriba y se resta abajo: se anula." },
+            ],
+            result: { say: "No hace falta." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "inb2-barrow-2a",
+            question: "¿Qué significa 4?",
+            steps: [
+              { say: "Interpretamos: es el área con signo entre la curva y el eje de 0 a 2." },
+            ],
+            result: { say: "Área neta." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-integrales-cadena",
+    setId: "e2b-integrales",
+    index: 3,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "inb2-cadena-1a",
+            question: "¿Por qué fijarme en 2x?",
+            steps: [
+              { say: "Buscamos si junto a la función compuesta está la derivada de lo de dentro." },
+            ],
+            result: { say: "Integral inmediata." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "inb2-cadena-2a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Derivamos e elevado a x²: sale 2x por e elevado a x²." },
+            ],
+            result: { say: "Coincide." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-integrales-racional",
+    setId: "e2b-integrales",
+    index: 6,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "inb2-racional-1a",
+            question: "¿Por qué descomponer?",
+            steps: [
+              { say: "Partimos la fracción en trozos que sabemos integrar." },
+            ],
+            result: { say: "Raíces reales simples." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "inb2-racional-2a",
+            question: "¿Cómo salen A y B?",
+            steps: [
+              { say: "Sustituimos x = 1: 1 = 2A; y x = −1: 1 = −2B." },
+            ],
+            result: { say: "1/2 y −1/2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "inb2-racional-3a",
+            question: "¿Por qué logaritmo?",
+            steps: [
+              { say: "Recordamos que la integral de 1/(x − a) es ln|x − a|." },
+            ],
+            result: { say: "Se pueden juntar en un cociente." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-integrales-revolucion",
+    setId: "e2b-integrales",
+    index: 9,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "inb2-revolucion-1a",
+            question: "¿Por qué pi y al cuadrado?",
+            steps: [
+              { say: "Calculamos el área de cada corte: pi por radio al cuadrado, y el radio es la altura de la curva." },
+            ],
+            result: { say: "pi por y al cuadrado." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "inb2-revolucion-2a",
+            question: "¿Qué forma tiene?",
+            steps: [
+              { say: "Imaginamos la curva girando: sale un paraboloide, como una copa." },
+            ],
+            result: { say: "Volumen 8 pi." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "inb2-revolucion-3a",
+            question: "¿Cómo sale 8?",
+            steps: [
+              { say: "Sustituimos 4: 16/2 = 8." },
+            ],
+            result: { say: "8 pi." },
           },
         ],
       },

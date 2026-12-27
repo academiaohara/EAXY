@@ -1,4 +1,4 @@
-import { Canvas, Fade, Txt } from "@/components/lesson/anim/primitives";
+import { Canvas, Fade, quadArrowHead, Txt } from "@/components/lesson/anim/primitives";
 import { MANIM } from "@/components/lesson/anim/palette";
 import type { AnimBuild } from "@/components/lesson/anim/types";
 import { Arrow, Box } from "@/components/lesson/anim/scenes/industrial/termicos";
@@ -381,7 +381,7 @@ export function buildCableadoLadder(): AnimBuild {
                   {p.t}
                 </Txt>
                 <Txt x={p.x - 15} y={330} size={16} color={MANIM.muted}>
-                  {p.on ? "NA cerrado · NC abierto" : "NA abierto · NC cerrado"}
+                  {p.on ? "NA cerrado; NC abierto" : "NA abierto; NC cerrado"}
                 </Txt>
               </g>
             ))}
@@ -462,7 +462,7 @@ export function buildGrafoBimodal(): AnimBuild {
             SB₁ (marcha)
           </Txt>
           <path d="M 108 192 C 70 110 190 110 152 192" fill="none" stroke={MANIM.red} strokeWidth={4} className="anim-t" />
-          <polygon points="152,192 140,182 158,176" fill={MANIM.red} />
+          <polygon points={quadArrowHead(190, 110, 152, 192, 14)} fill={MANIM.red} />
           <Txt x={130} y={118} size={17} color={MANIM.red}>
             SB̄₂ (paro)
           </Txt>

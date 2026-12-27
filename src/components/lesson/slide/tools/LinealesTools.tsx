@@ -169,7 +169,7 @@ export function TrozosExplorador({ block }: { block: ToolBlock }) {
           {`Tramo ${piece + 1} (y = ${label[piece]!.replace(/\{,\}/g, ",")}): f(${fmtEs(x, 1)}) = ${fmtEs(y, 2)}`.replace(/-/g, "−")}
         </p>
         <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-trozos-corte">
-          {jp.map((j) => (j.gap === 0 ? `En x = ${j.x} los tramos empalman` : `En x = ${j.x} hay un salto de ${fmtEs(Math.abs(j.gap), 2)}`)).join(" · ").replace(/-/g, "−")}
+          {jp.map((j) => (j.gap === 0 ? `En x = ${j.x} los tramos empalman` : `En x = ${j.x} hay un salto de ${fmtEs(Math.abs(j.gap), 2)}`)).join("; ").replace(/-/g, "−")}
         </p>
       </div>
       <Plane testId="tool-trozos">

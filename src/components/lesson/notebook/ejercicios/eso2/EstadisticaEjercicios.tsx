@@ -38,6 +38,31 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\bar{x} \approx 6{,}57 \qquad \text{Me} = 7 \qquad \text{Mo} = 7`,
   },
   {
+    title: "Tabla de doble entrada",
+    level: "basico",
+    lesson: 1,
+    statement: "En una clase de 30 alumnos hay 17 chicas. En total, 14 llevan gafas, y de ellas 6 son chicas. ¿Cuántos chicos no llevan gafas?",
+    steps: [
+      { tex: String.raw`\text{chicos: } 30 - 17 = 13`, say: "Hacemos una tabla con chicas y chicos en las filas, y gafas y sin gafas en las columnas. Empezamos por el total de chicos." },
+      { tex: String.raw`\text{chicos con gafas: } 14 - 6 = 8`, say: "De los 14 con gafas, 6 son chicas: el resto son chicos." },
+      { tex: String.raw`\text{chicos sin gafas: } 13 - 8 = 5`, say: "Restamos a los chicos los que llevan gafas." },
+    ],
+    answer: "5 chicos no llevan gafas",
+  },
+  {
+    title: "Los ángulos de los sectores",
+    level: "basico",
+    lesson: 2,
+    statement: "En clase de Música, 7 alumnos eligen flauta, 8 clarinete, 9 piano y 12 guitarra. ¿Qué ángulo corresponde a cada instrumento en un diagrama de sectores? ¿Hay alguno que elija exactamente el 25 %?",
+    steps: [
+      { tex: String.raw`7 + 8 + 9 + 12 = 36`, say: "Contamos el total de alumnos." },
+      { tex: String.raw`360^\circ : 36 = 10^\circ`, say: "El círculo entero son 360°: a cada alumno le tocan 10°." },
+      { tex: String.raw`70^\circ \quad 80^\circ \quad 90^\circ \quad 120^\circ`, say: "Multiplicamos por los alumnos de cada instrumento." },
+      { tex: String.raw`25\,\% \text{ de } 36 = 9`, say: "El 25 % es un cuarto de la clase: el piano, con 90°, un ángulo recto." },
+    ],
+    answer: "Flauta 70°, clarinete 80°, piano 90° y guitarra 120°; el piano es el 25 %",
+  },
+  {
     title: "Media con una tabla de frecuencias",
     level: "medio",
     lesson: 3,
@@ -66,6 +91,19 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`\text{DM} = \frac{4 + 2 + 0 + 2 + 4}{5} = \frac{12}{5} = 2{,}4`, say: "Hacemos la media de esas distancias." },
     ],
     answer: "Rango 8; desviación media 2,4",
+  },
+  {
+    title: "Media, mediana, moda y desviación",
+    level: "medio",
+    lesson: 4,
+    statement: "Halla la media, la mediana, la moda y la desviación media de: $$10,\ 12,\ 19,\ 15,\ 8,\ 10,\ 10$$",
+    steps: [
+      { tex: String.raw`\bar{x} = \frac{10 + 12 + 19 + 15 + 8 + 10 + 10}{7} = \frac{84}{7} = 12`, say: "Sumamos los 7 datos y dividimos entre 7." },
+      { tex: String.raw`8,\ 10,\ 10,\ \mathbf{10},\ 12,\ 15,\ 19`, say: "Los ordenamos: el del centro, el cuarto, es la mediana. El que más se repite es la moda." },
+      { tex: String.raw`4 + 2 + 2 + 2 + 0 + 3 + 7 = 20`, say: "Sumamos las distancias de cada dato a la media, sin signo." },
+      { tex: String.raw`DM = \frac{20}{7} \approx 2{,}86`, say: "Dividimos entre el número de datos." },
+    ],
+    answer: "Media 12, mediana 10, moda 10 y desviación media 2,86 (aproximada)",
   },
   {
     title: "Diagrama de sectores",
@@ -98,6 +136,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Q1 = 3,5; Q2 = 7; Q3 = 11",
     answerTex: String.raw`Q_1 = 3{,}5 \qquad Q_2 = 7 \qquad Q_3 = 11`,
+  },
+  {
+    title: "Media, mediana y asimetría",
+    level: "reto",
+    lesson: 3,
+    statement: "Compara la media y la mediana de estos datos y explica qué te dice sobre la forma de la distribución: $$1,\ 2,\ 3,\ 4,\ 6,\ 8,\ 8,\ 8,\ 8,\ 9,\ 9,\ 9$$",
+    steps: [
+      { tex: String.raw`\bar{x} = \frac{75}{12} = 6{,}25`, say: "Sumamos los 12 datos y dividimos entre 12." },
+      { tex: String.raw`Me = \frac{8 + 8}{2} = 8`, say: "Hay 12 datos, un número par: la mediana es la media de los dos centrales, el sexto y el séptimo." },
+      { tex: String.raw`\bar{x} = 6{,}25 < 8 = Me`, say: "La media queda por debajo de la mediana." },
+      { say: "La mayoría de datos está arriba, entre 8 y 9, y unos pocos datos bajos (1, 2, 3, 4) arrastran la media hacia abajo: la cola está a la izquierda." },
+    ],
+    answer: "Media 6,25 y mediana 8: asimétrica, con la cola a la izquierda",
   },
 ];
 
@@ -273,7 +324,18 @@ function Caja({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, Notas, Barras, Distancias, Sectores, Caja];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  Notas,
+  null,
+  null,
+  Barras,
+  Distancias,
+  null,
+  Sectores,
+  Caja,
+  null,
+];
 
 export default function EstadisticaEjercicios() {
   return <ExerciseNotebook id="e2e-estadistica" title="Estadística" level="2.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

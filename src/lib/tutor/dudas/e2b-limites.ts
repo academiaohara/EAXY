@@ -193,7 +193,7 @@ export const DUDAS_E2B_LIMITES: ExerciseDoubts[] = [
   {
     id: "e2b-limites-numero-e",
     setId: "e2b-limites",
-    index: 2,
+    index: 3,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -292,7 +292,7 @@ export const DUDAS_E2B_LIMITES: ExerciseDoubts[] = [
   {
     id: "e2b-limites-discontinuidad",
     setId: "e2b-limites",
-    index: 3,
+    index: 4,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -378,7 +378,7 @@ export const DUDAS_E2B_LIMITES: ExerciseDoubts[] = [
   {
     id: "e2b-limites-parametro",
     setId: "e2b-limites",
-    index: 4,
+    index: 6,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -476,7 +476,7 @@ export const DUDAS_E2B_LIMITES: ExerciseDoubts[] = [
   {
     id: "e2b-limites-bolzano",
     setId: "e2b-limites",
-    index: 5,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -566,6 +566,134 @@ export const DUDAS_E2B_LIMITES: ExerciseDoubts[] = [
               { say: "Vemos que es negativa en todo el intervalo: el seno es positivo y le restamos 1." },
             ],
             result: { say: "No: f siempre decrece, así que solo cruza el eje una vez." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-limites-conjugado",
+    setId: "e2b-limites",
+    index: 2,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lmb2-conjugado-1a",
+            question: "¿Por qué no es 0?",
+            steps: [
+              { say: "Comparamos: la raíz es un poco mayor que x, y esa diferencia no se hace pequeña." },
+            ],
+            result: { say: "Indeterminación." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lmb2-conjugado-2a",
+            question: "¿Por qué el conjugado?",
+            steps: [
+              { say: "Usamos suma por diferencia para quitar la raíz de arriba." },
+            ],
+            result: { say: "4x arriba." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lmb2-conjugado-3a",
+            question: "¿Por qué 1 + 1?",
+            steps: [
+              { say: "Dividimos la raíz entre x: es la raíz de 1 + 4/x, que tiende a 1." },
+            ],
+            result: { say: "4/2 = 2." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-limites-uno-infinito",
+    setId: "e2b-limites",
+    index: 5,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lmb2-uno-infinito-1a",
+            question: "¿Por qué no es 1?",
+            steps: [
+              { say: "Comprobamos que la base se acerca a 1 pero el exponente crece sin parar." },
+            ],
+            result: { say: "Indeterminación." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lmb2-uno-infinito-2a",
+            question: "¿De dónde sale la regla?",
+            steps: [
+              { say: "Recordamos que (1 + h) elevado a 1/h tiende a e cuando h tiende a 0; aquí h = 2x." },
+            ],
+            result: { say: "e elevado a 2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "lmb2-uno-infinito-3a",
+            question: "¿Cuánto vale?",
+            steps: [
+              { say: "Calculamos e² con la calculadora." },
+            ],
+            result: { say: "Unos 7,39." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-limites-tres-trozos",
+    setId: "e2b-limites",
+    index: 8,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "lmb2-tres-trozos-1a",
+            question: "¿Por qué empezar por 2?",
+            steps: [
+              { say: "Vemos que en 2 solo aparece b: la sacamos directamente." },
+            ],
+            result: { say: "b = 1." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "lmb2-tres-trozos-2a",
+            question: "¿Y los demás puntos?",
+            steps: [
+              { say: "Comprobamos que cada trozo es un polinomio, continuo en su intervalo." },
+            ],
+            result: { say: "Solo hay que mirar 1 y 2." },
           },
         ],
       },

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { Feedback, num } from "../derivadas-1bach/shared";
 import { Axis, AxisHandle, DotPlot, Mark, scale } from "./estadistica-dibujo";
 import { checkCuartiles, DATOS_Q, es } from "./estadistica";
 
+import { hsub } from "../svg-sub";
 export { checkCuartiles };
 
 type State = { q1: number; me: number; q3: number; checked: boolean };
@@ -97,7 +98,7 @@ export default function A102EstadisticaPosicion() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · mediana">La mediana</PageHeading>
+              <PageHeading eyebrow="Explicar; mediana">La mediana</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Nueve datos ya ordenados.</p>
@@ -127,7 +128,7 @@ export default function A102EstadisticaPosicion() {
           const s = scale(0, 13);
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuartiles">Los cuartiles</PageHeading>
+              <PageHeading eyebrow="Explicar; cuartiles">Los cuartiles</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Doce datos ordenados.</p>
@@ -164,7 +165,7 @@ export default function A102EstadisticaPosicion() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · posiciones">Cómo se calculan</PageHeading>
+              <PageHeading eyebrow="Explicar; posiciones">Cómo se calculan</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Con los nueve datos de antes, N = 9:</p>
@@ -183,12 +184,12 @@ export default function A102EstadisticaPosicion() {
                     <Cards values={ODD} y={110} hi={[...(beat >= 0 ? [2] : []), ...(beat >= 1 ? [6] : [])]} />
                     {beat >= 0 && (
                       <text x={240 - 4.5 * 38 + 2.5 * 38} y={96} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.point}>
-                        Q₁
+                        {hsub("Q₁")}
                       </text>
                     )}
                     {beat >= 1 && (
                       <text x={240 - 4.5 * 38 + 6.5 * 38} y={96} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.point}>
-                        Q₃
+                        {hsub("Q₃")}
                       </text>
                     )}
                   </svg>
@@ -201,16 +202,14 @@ export default function A102EstadisticaPosicion() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Q₁, Me y Q₃</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Q₁, Me y Q₃</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra los marcadores <strong>Q₁</strong>, <strong>Me</strong> y <strong>Q₃</strong> sobre el eje hasta su valor para estos 11 datos.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

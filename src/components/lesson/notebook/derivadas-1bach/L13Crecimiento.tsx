@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve, type Fn } from "../kit";
 import { es, Feedback, num } from "./shared";
 
+import { hsub } from "../svg-sub";
 const UP = C.tangent;
 const DOWN = "#c0392b";
 
@@ -131,7 +132,7 @@ export default function L13Crecimiento() {
           const tone = Math.abs(m) < 1e-9 ? C.point : m > 0 ? UP : DOWN;
           return (
             <>
-              <PageHeading eyebrow="Explicar · subir o bajar">El signo de la derivada</PageHeading>
+              <PageHeading eyebrow="Explicar; subir o bajar">El signo de la derivada</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -169,7 +170,7 @@ export default function L13Crecimiento() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Método · el signo de f′ por intervalos">Crecimiento de x³ − 3x</PageHeading>
+              <PageHeading eyebrow="Método; el signo de f′ por intervalos">Crecimiento de x³ − 3x</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -229,7 +230,7 @@ export default function L13Crecimiento() {
                         {[-1, 1].map((z) => (
                           <circle key={z} cx={plot.x(z)} cy={plot.y(0)} r={5} fill={C.derivative} />
                         ))}
-                        <text x={plot.left + 8} y={plot.top + 16} fill={C.derivative} fontSize={14}>f′(x) = 3x² − 3</text>
+                        <text x={plot.left + 8} y={plot.top + 16} fill={C.derivative} fontSize={14}>{hsub("f′(x) = 3x² − 3")}</text>
                       </>
                     )}
                   </CartesianPlane>
@@ -240,7 +241,7 @@ export default function L13Crecimiento() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Aplicar · dos casos">Siempre creciente, y una parábola</PageHeading>
+              <PageHeading eyebrow="Aplicar; dos casos">Siempre creciente, y una parábola</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">f(x) = x³ + 3x</p>
@@ -271,8 +272,8 @@ export default function L13Crecimiento() {
                           </>
                         )}
                         {beat >= 2 && <circle cx={plot.x(2)} cy={plot.y(-1)} r={5.5} fill={C.point} />}
-                        <text x={plot.left + 8} y={plot.top + 16} fill={UP} fontSize={14}>x³ + 3x</text>
-                        {beat >= 1 && <text x={plot.left + 8} y={plot.top + 34} fill={C.ink} fontSize={14}>x² − 4x + 3</text>}
+                        <text x={plot.left + 8} y={plot.top + 16} fill={UP} fontSize={14}>{hsub("x³ + 3x")}</text>
+                        {beat >= 1 && <text x={plot.left + 8} y={plot.top + 34} fill={C.ink} fontSize={14}>{hsub("x² − 4x + 3")}</text>}
                       </>
                     )}
                   </CartesianPlane>
@@ -283,7 +284,7 @@ export default function L13Crecimiento() {
         const [l, r] = [...state.b].sort((p, q) => p - q) as [number, number];
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               Dónde cambia el crecimiento
             </PageHeading>
             <div className="nb-columns">
@@ -298,9 +299,7 @@ export default function L13Crecimiento() {
                   decrece. Las fronteras se mueven de 0,5 en 0,5.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

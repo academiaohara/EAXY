@@ -13,7 +13,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("2.º ESO · 07 Sistemas de ecuaciones", () => {
+describe("2.º ESO; 07 Sistemas de ecuaciones", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("ecuaciones-dos-incognitas-2eso")).toBe("n2e-37");
     expect(notebookTopicForLesson("sistemas-ecuaciones-2eso")).toBe("n2e-38");

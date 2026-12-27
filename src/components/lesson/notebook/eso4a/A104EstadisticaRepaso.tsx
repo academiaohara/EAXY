@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { Feedback, num } from "../derivadas-1bach/shared";
 import { Axis, AxisHandle, BoxPlot, DotPlot, Mark, scale } from "./estadistica-dibujo";
 import { checkPercentil, es, NOTAS_A } from "./estadistica";
 
+import { hsub } from "../svg-sub";
 export { checkPercentil };
 
 type State = { p: number; checked: boolean };
@@ -67,7 +68,7 @@ export default function A104EstadisticaRepaso() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · percentiles">Percentiles</PageHeading>
+              <PageHeading eyebrow="Explicar; percentiles">Percentiles</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Los cuartiles parten los datos en 4; los percentiles, en 100.</p>
@@ -122,7 +123,7 @@ export default function A104EstadisticaRepaso() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cálculo">Mediana y cuartiles del grupo A</PageHeading>
+              <PageHeading eyebrow="Explicar; cálculo">Mediana y cuartiles del grupo A</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">15 notas del grupo A, ordenadas.</p>
@@ -152,7 +153,7 @@ export default function A104EstadisticaRepaso() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · comparar">Comparar dos grupos</PageHeading>
+              <PageHeading eyebrow="Explicar; comparar">Comparar dos grupos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">El grupo B tiene 7 notas: 19, 21, 22, 25, 27, 30 y 32.</p>
@@ -191,16 +192,14 @@ export default function A104EstadisticaRepaso() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El percentil 60</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El percentil 60</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra <strong>P₆₀</strong> sobre el eje hasta el percentil 60 de las 15 notas del grupo A.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -210,7 +209,7 @@ export default function A104EstadisticaRepaso() {
                   <Axis s={s} y={240} step={1} labelEvery={5} />
                   <line x1={s.sx(state.p)} x2={s.sx(state.p)} y1={120} y2={240} stroke={ink} strokeDasharray="4 4" pointerEvents="none" />
                   <text x={s.sx(state.p) + 12} y={114} fontSize={13} fontWeight={700} fill={ink} pointerEvents="none">
-                    P₆₀ ({es(state.p, 1)})
+                    {hsub("P₆₀ (")}{es(state.p, 1)})
                   </text>
                   <AxisHandle s={s} y={120} value={state.p} label="Marcador P₆₀" color={ink} snap={0.5} onChange={(p) => setState(() => ({ p, checked: false }))} />
                 </svg>

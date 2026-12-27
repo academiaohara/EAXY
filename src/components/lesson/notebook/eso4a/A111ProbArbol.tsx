@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -126,7 +126,7 @@ export default function A111ProbArbol() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · árbol">Describir la experiencia con un árbol</PageHeading>
+              <PageHeading eyebrow="Explicar; árbol">Describir la experiencia con un árbol</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Urna con 3 verdes y 2 rojas; se sacan dos bolas sin reemplazamiento.</p>
@@ -153,7 +153,7 @@ export default function A111ProbArbol() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · varios caminos">Sumar caminos</PageHeading>
+              <PageHeading eyebrow="Explicar; varios caminos">Sumar caminos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">«Una bola de cada color».</p>
@@ -179,7 +179,7 @@ export default function A111ProbArbol() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · al menos uno">Algún as: el contrario</PageHeading>
+              <PageHeading eyebrow="Explicar; al menos uno">Algún as: el contrario</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Se sacan tres cartas de una baraja de 40 (4 ases), sin devolver.</p>
@@ -222,16 +222,14 @@ export default function A111ProbArbol() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La segunda bola es verde</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La segunda bola es verde</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Pulsa los caminos del árbol que forman el suceso <strong>«la segunda bola es verde»</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -5,6 +5,7 @@ import { useTween } from "../../tween";
 import { ExerciseNotebook, Show, type ExerciseFigure, type ExerciseSpec } from "../ExerciseSheet";
 import { Curve, Dot, Ejes } from "../ejes";
 
+import { hsub } from "../../svg-sub";
 /** 1.º Bachillerato · 08 Derivadas: ejercicios resueltos en pizarra. */
 const EXERCISES: ExerciseSpec[] = [
   {
@@ -30,6 +31,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "f′(x) = 12x³ − 4x + 5",
     answerTex: String.raw`f'(x) = 12x^3 - 4x + 5`,
+  },
+  {
+    title: "Derivada con la definición",
+    level: "basico",
+    lesson: 3,
+    statement: String.raw`Usa la definición para calcular la derivada de $f(x) = x^3$ en $x = 2$.`,
+    steps: [
+      { tex: String.raw`f'(2) = \lim_{h \to 0} \frac{(2 + h)^3 - 8}{h}`, say: "Escribimos el límite del cociente incremental." },
+      { tex: String.raw`\frac{12h + 6h^2 + h^3}{h} = 12 + 6h + h^2`, say: "Desarrollamos el cubo, el 8 se va y dividimos entre h." },
+      { tex: String.raw`f'(2) = 12`, say: "Hacemos que h tienda a 0." },
+    ],
+    answer: "La derivada en 2 vale 12",
+    answerTex: String.raw`f'(2) = 12`,
   },
   {
     title: "Producto y cociente",
@@ -58,6 +72,43 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`y = -x - 1`,
   },
   {
+    title: "La regla de la cadena",
+    level: "medio",
+    lesson: 7,
+    statement: String.raw`Deriva $y = \left(3x^2 - 1\right)^5$.`,
+    steps: [
+      { tex: String.raw`y = u^5 \quad \text{con} \quad u = 3x^2 - 1`, say: "Vemos una función dentro de otra." },
+      { tex: String.raw`y' = 5u^4 \cdot u'`, say: "Derivamos la de fuera y multiplicamos por la derivada de la de dentro." },
+      { tex: String.raw`y' = 5\,(3x^2 - 1)^4 \cdot 6x = 30x\,(3x^2 - 1)^4`, say: "Sustituimos la derivada de dentro, 6x." },
+    ],
+    answer: "y′ = 30x(3x² − 1) elevado a 4",
+    answerTex: String.raw`y' = 30x\,(3x^2 - 1)^4`,
+  },
+  {
+    title: "Tangentes paralelas",
+    level: "medio",
+    lesson: 11,
+    statement: String.raw`Halla los puntos de $y = x^3 - 3x + 2$ en los que la tangente es paralela a $y = 9x$.`,
+    steps: [
+      { tex: String.raw`y' = 3x^2 - 3`, say: "La pendiente de la tangente es la derivada." },
+      { tex: String.raw`3x^2 - 3 = 9 \;\Rightarrow\; x = \pm 2`, say: "Paralela a y = 9x significa pendiente 9." },
+      { tex: String.raw`(2,\ 4) \qquad (-2,\ 0)`, say: "Calculamos la altura de cada punto en la curva." },
+    ],
+    answer: "(2, 4) y (−2, 0)",
+  },
+  {
+    title: "Máximo y mínimo de una cúbica",
+    level: "medio",
+    lesson: 14,
+    statement: String.raw`Halla los extremos relativos de $f(x) = x^3 - 6x^2 + 9x$.`,
+    steps: [
+      { tex: String.raw`f'(x) = 3x^2 - 12x + 9 = 3\,(x - 1)(x - 3)`, say: "Derivamos y factorizamos." },
+      { tex: String.raw`f''(x) = 6x - 12: \quad f''(1) = -6 < 0, \quad f''(3) = 6 > 0`, say: "Miramos la segunda derivada en cada punto crítico." },
+      { tex: String.raw`\text{máx. } (1,\ 4) \qquad \text{mín. } (3,\ 0)`, say: "Calculamos las alturas." },
+    ],
+    answer: "Máximo en (1, 4) y mínimo en (3, 0)",
+  },
+  {
     title: "Crecimiento y extremos",
     level: "reto",
     statement: "Estudia el crecimiento y los extremos de $f(x) = x^3 - 3x^2$.",
@@ -81,6 +132,19 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`A'(x) = 10 - 2x = 0 \to x = 5`, say: "Derivamos e igualamos a cero.", note: { q: "¿Cómo sabemos que es un máximo?", a: "La segunda derivada vale −2, negativa: la curva es cóncava hacia abajo." }, fig: { from: 0 } },
     ],
     answer: "El cuadrado de 5 cm de lado, con 25 cm²",
+  },
+  {
+    title: "La caja de volumen máximo",
+    level: "reto",
+    lesson: 15,
+    statement: String.raw`De una lámina cuadrada de 30 cm de lado cortamos un cuadrado de lado $x$ en cada esquina y doblamos para hacer una caja sin tapa. ¿Qué $x$ da el volumen máximo?`,
+    steps: [
+      { tex: String.raw`V(x) = x\,(30 - 2x)^2, \quad 0 < x < 15`, say: "Base de lado 30 − 2x y altura x." },
+      { tex: String.raw`V'(x) = (30 - 2x)^2 - 4x\,(30 - 2x) = (30 - 2x)(30 - 6x)`, say: "Derivamos con la regla del producto y sacamos factor común." },
+      { tex: String.raw`x = 5 \quad (x = 15 \text{ no da caja})`, say: "Igualamos a cero." },
+      { tex: String.raw`V(5) = 5 \cdot 20^2 = 2\,000 \text{ cm}^3`, say: "Calculamos el volumen." },
+    ],
+    answer: "x = 5 cm, con un volumen de 2 000 cm³",
   },
 ];
 
@@ -161,14 +225,26 @@ function Area({ beat }: { beat: number }) {
       <circle cx={280 + x * 17} cy={220 - x * (10 - x) * 6.4} r={6} fill={C.derivative} />
       <Show at={3} beat={beat}>
         <text x={280 + 5 * 17} y={220 - 25 * 6.4 - 10} textAnchor="middle" fontSize={15} fill={C.derivative}>
-          25 cm²
+          {hsub("25 cm²")}
         </text>
       </Show>
     </svg>
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Secante, null, null, Tangente, Extremos, Area];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Secante,
+  null,
+  null,
+  null,
+  Tangente,
+  null,
+  null,
+  null,
+  Extremos,
+  Area,
+  null,
+];
 
 export default function DerivadasEjercicios() {
   return <ExerciseNotebook id="e1b-derivadas" title="Derivadas" level="1.º de Bachillerato" exercises={EXERCISES} figures={FIGURES} />;

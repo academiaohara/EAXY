@@ -95,11 +95,11 @@ export const DUDAS_TEMA_2: TestDoubts = {
           [
             { say: "Tomamos la tensión de red como referencia y despejamos la corriente del circuito equivalente:", tex: String.raw`\vec I = \frac{\vec E_0 - \vec U}{j \cdot X_s}` },
             {
-              say: "Partimos E0 en dos trozos respecto a U: uno alineado con ella y otro a 90°.",
+              say: "Partimos E_0 en dos trozos respecto a U: uno alineado con ella y otro a 90°.",
               tex: String.raw`\vec E_0 = E_0 \cdot \cos\delta + j \cdot E_0 \cdot \operatorname{sen}\delta`,
             },
             {
-              say: "Dividir entre j · Xs gira 90° hacia atrás. El trozo alineado de E0 − U da la parte de la corriente que va 90° retrasada respecto a U, que es la que lleva la reactiva:",
+              say: "Dividir entre j · X_s gira 90° hacia atrás. El trozo alineado de E_0 − U da la parte de la corriente que va 90° retrasada respecto a U, que es la que lleva la reactiva:",
               tex: String.raw`I \cdot \operatorname{sen}\varphi = \frac{E_0 \cdot \cos\delta - U}{X_s}`,
             },
             {
@@ -107,7 +107,7 @@ export const DUDAS_TEMA_2: TestDoubts = {
               tex: String.raw`Q = 3 \cdot U \cdot I \cdot \operatorname{sen}\varphi \paso{Sustituyo} Q = \frac{3 \cdot U \cdot (E_0 \cdot \cos\delta - U)}{X_s}`,
             },
           ],
-          "Q depende de cuánto supera E0 · cos δ a la tensión de la red.",
+          "Q depende de cuánto supera E_0 · cos δ a la tensión de la red.",
         ),
       ],
     },
@@ -119,7 +119,7 @@ export const DUDAS_TEMA_2: TestDoubts = {
           "¿Qué significa sobreexcitado?",
           [
             { say: "Comparamos la tensión interna con la de la red: depende de la corriente de excitación." },
-            { say: "Si damos más excitación de la que hace falta para que E0 · cos δ iguale a U, la máquina está sobreexcitada." },
+            { say: "Si damos más excitación de la que hace falta para que E_0 · cos δ iguale a U, la máquina está sobreexcitada." },
           ],
           "Sobreexcitado: cede reactiva; subexcitado: la absorbe.",
         ),
@@ -147,13 +147,13 @@ export const DUDAS_TEMA_2: TestDoubts = {
       doubts: [
         duda(
           "t2-excitacion-proyeccion",
-          "¿Por qué crece E0 · cos δ si δ baja y E0 sube?",
+          "¿Por qué crece E_0 · cos δ si δ baja y E_0 sube?",
           [
-            { say: "Pensamos en el extremo del fasor E0: su altura, E0 · sen δ, se queda fija porque la potencia no cambia." },
-            { say: "Al crecer E0 con la altura fija, el extremo solo puede moverse en horizontal, alejándose: la proyección horizontal crece.", tex: String.raw`E_0 \cdot \operatorname{sen}\delta = \text{cte}
-                E_0 \cdot \cos\delta = \sqrt{E_0^2 - (E_0 \cdot \operatorname{sen}\delta)^2} \paso{Crece E0, lo de dentro de la raíz crece} E_0 \cdot \cos\delta \text{ sube}` },
+            { say: "Pensamos en el extremo del fasor E_0: su altura, E_0 · sen δ, se queda fija porque la potencia no cambia." },
+            { say: "Al crecer E_0 con la altura fija, el extremo solo puede moverse en horizontal, alejándose: la proyección horizontal crece.", tex: String.raw`E_0 \cdot \operatorname{sen}\delta = \text{cte}
+                E_0 \cdot \cos\delta = \sqrt{E_0^2 - (E_0 \cdot \operatorname{sen}\delta)^2} \paso{Crece E_0, lo de dentro de la raíz crece} E_0 \cdot \cos\delta \text{ sube}` },
           ],
-          "El extremo de E0 se mueve por una recta horizontal: crece la reactiva.",
+          "El extremo de E_0 se mueve por una recta horizontal: crece la reactiva.",
         ),
       ],
     },
@@ -390,6 +390,22 @@ export const DUDAS_TEMA_2: TestDoubts = {
   ],
   "t2-amortiguador-regimen": [
     {
+      at: 2,
+      doubts: [
+        duda(
+          "t2-amortiguador-sin-tension",
+          "¿Por qué no se induce tensión si las barras están dentro del campo?",
+          [
+            { say: "Se induce tensión cuando cambia el flujo que abraza cada espira que forman las barras con los anillos." },
+            { say: "En sincronismo, cada barra ve siempre la misma inducción: el flujo que abraza no cambia." },
+          ],
+          "Sin variación de flujo no hay tensión inducida.",
+        ),
+      ],
+    },
+  ],
+  "t2-amortiguador-cuando": [
+    {
       at: 3,
       doubts: [
         duda(
@@ -451,17 +467,19 @@ export const DUDAS_TEMA_2: TestDoubts = {
         ),
       ],
     },
+  ],
+  "t2-potier-obtiene": [
     {
-      at: 4,
+      at: 1,
       doubts: [
         duda(
           "t2-potier-catetos",
           "¿Qué nos dice cada cateto?",
           [
-            { say: "El vertical es la caída en la reactancia de dispersión con la corriente nominal: dividiendo por In sale Xσ.", tex: String.raw`X_\sigma = \frac{\text{cateto vertical}}{I_n}` },
+            { say: "El vertical es la caída en la reactancia de dispersión con la corriente nominal: dividiendo por I_n sale X_σ.", tex: String.raw`X_\sigma = \frac{\text{cateto vertical}}{I_n}` },
             { say: "El horizontal es la excitación que se gasta en compensar la reacción de inducido." },
           ],
-          "Vertical: Xσ · In. Horizontal: reacción de inducido.",
+          "Vertical: X_σ · I_n. Horizontal: reacción de inducido.",
         ),
       ],
     },

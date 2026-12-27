@@ -158,7 +158,7 @@ const FIGURES: (ExerciseFigure | null)[] = [null, null, Medidas, null, Muelle, P
 
 export default function CientificaEjercicios() {
   return (
-    <ExerciseNotebook id="f2e-cientifica" title="La actividad científica" level="Física y Química · 2.º ESO" exercises={EXERCISES} figures={FIGURES} />
+    <ExerciseNotebook id="f2e-cientifica" title="La actividad científica" level="Física y Química; 2.º ESO" exercises={EXERCISES} figures={FIGURES} />
   );
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -64,7 +64,7 @@ export default function R09OperacionesBinomica() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sumar">Suma y resta: parte a parte</PageHeading>
+              <PageHeading eyebrow="Explicar; sumar">Suma y resta: parte a parte</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -93,7 +93,7 @@ export default function R09OperacionesBinomica() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar">Producto: distributiva e i² = −1</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar">Producto: distributiva e i² = −1</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(2 − i)(1 + 2i)</p>
@@ -123,7 +123,7 @@ export default function R09OperacionesBinomica() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dividir">Conjugado y división</PageHeading>
+              <PageHeading eyebrow="Explicar; dividir">Conjugado y división</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(3 + i) / (1 − i)</p>
@@ -154,16 +154,14 @@ export default function R09OperacionesBinomica() {
         const prod = mul(Z09, state.w);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">(1 + i) · w = 4</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">(1 + i) · w = 4</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra <strong>w</strong>. El punto verde es el producto <strong>(1 + i) · w</strong>: llévalo hasta el <strong>4</strong> del eje real.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

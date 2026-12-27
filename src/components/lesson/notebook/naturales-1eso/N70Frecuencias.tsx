@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -118,7 +118,7 @@ export default function N70Frecuencias() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar y dividir">Frecuencias</PageHeading>
+              <PageHeading eyebrow="Explicar; contar y dividir">Frecuencias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -151,7 +151,7 @@ export default function N70Frecuencias() {
           const pts = RUN.filter(([n]) => beat >= 1 || n <= 60);
           return (
             <>
-              <PageHeading eyebrow="Explicar · repetir muchas veces">Las frecuencias se estabilizan</PageHeading>
+              <PageHeading eyebrow="Explicar; repetir muchas veces">Las frecuencias se estabilizan</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -194,7 +194,7 @@ export default function N70Frecuencias() {
           const A = [3, 6, 9];
           return (
             <>
-              <PageHeading eyebrow="Explicar · sumar frecuencias">Un suceso compuesto</PageHeading>
+              <PageHeading eyebrow="Explicar; sumar frecuencias">Un suceso compuesto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -230,15 +230,13 @@ export default function N70Frecuencias() {
         const flip = (k: number) => setState((s) => ({ side: s.side.map((v, j) => (j === k ? (v === "C" ? "X" : "C") : v)), checked: false }));
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">20 lanzamientos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">20 lanzamientos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Una moneda se lanzó 20 veces y la frecuencia relativa de cruz fue 0,65. Pulsa las monedas para que la serie dé ese resultado.</p>
                 <p className="nb-caption">Pulsar una moneda le da la vuelta.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

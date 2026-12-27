@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -142,7 +142,7 @@ export default function A51MetodoSustitucion() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · evitar fracciones">Elegir qué incógnita despejar</PageHeading>
+              <PageHeading eyebrow="Explicar; evitar fracciones">Elegir qué incógnita despejar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -219,7 +219,7 @@ export default function A51MetodoSustitucion() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · los cinco pasos">Ejemplo paso a paso</PageHeading>
+              <PageHeading eyebrow="Explicar; los cinco pasos">Ejemplo paso a paso</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\begin{cases} 4x + y = 9 \\ 3x + 2y = 8 \end{cases}" />
@@ -293,7 +293,7 @@ export default function A51MetodoSustitucion() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · verificación obligatoria">Resolver y comprobar las dos</PageHeading>
+              <PageHeading eyebrow="Explicar; verificación obligatoria">Resolver y comprobar las dos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="\begin{cases} 3x - 5y = 1 \\ x + 2y = 15 \end{cases}" />
@@ -367,7 +367,7 @@ export default function A51MetodoSustitucion() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Sustituye y resuelve</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Sustituye y resuelve</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -376,12 +376,10 @@ export default function A51MetodoSustitucion() {
                 </p>
                 <Formula tex="\begin{cases} 2x - 3y = 9 \\ 3x - y = 10 \end{cases}" />
                 <Note tone="blue">
-                  Valores actuales: x = {es(state.x)} · y = {es(state.y)}
+                  Valores actuales: x = {es(state.x)}; y = {es(state.y)}
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

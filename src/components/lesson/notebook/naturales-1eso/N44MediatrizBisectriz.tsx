@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -124,7 +124,7 @@ export default function N44MediatrizBisectriz() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · perpendicular por el punto medio">Mediatriz de un segmento</PageHeading>
+              <PageHeading eyebrow="Explicar; perpendicular por el punto medio">Mediatriz de un segmento</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -165,7 +165,7 @@ export default function N44MediatrizBisectriz() {
           const h = Math.round(Math.sqrt(r * r - (3 * U) ** 2) * 100) / 100;
           return (
             <>
-              <PageHeading eyebrow="Explicar · construcción">Trazarla con regla y compás</PageHeading>
+              <PageHeading eyebrow="Explicar; construcción">Trazarla con regla y compás</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -210,7 +210,7 @@ export default function N44MediatrizBisectriz() {
           const [f2x, f2y] = polar(vx, vy, 230 * Math.cos(rad(open / 2)), open);
           return (
             <>
-              <PageHeading eyebrow="Explicar · partir un ángulo">Bisectriz de un ángulo</PageHeading>
+              <PageHeading eyebrow="Explicar; partir un ángulo">Bisectriz de un ángulo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -255,15 +255,13 @@ export default function N44MediatrizBisectriz() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Un punto que equidiste</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Un punto que equidiste</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Mueve P hasta un punto que esté a la misma distancia de A que de B y que no esté en el segmento AB.</p>
                 <p className="nb-caption">P se mueve de media cuadrícula en media cuadrícula.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

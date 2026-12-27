@@ -1,27 +1,28 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale } from "../fq2/movimiento";
+import { Chamber, Cup, Interactions, PhaseCell, temperatures } from "./enlaces";
+import { hsub } from "../svg-sub";
 
 /** Física y Química 4.º ESO · 03 Enlace químico · 4. Fuerzas intermoleculares. */
 
-/** Tres sustancias de masa parecida con fuerzas intermoleculares distintas; punto de ebullición en °C. */
+/** Tres sustancias con fuerzas intermoleculares distintas; punto de ebullición en °C. */
 export const SUBSTANCES = [
-  { name: "CH₄", force: "London", bp: -162, color: C.muted },
-  { name: "HCl", force: "dipolo-dipolo", bp: -85, color: C.secant },
-  { name: "H₂O", force: "enlace de hidrógeno", bp: 100, color: C.curve },
+  { name: "CH₄", force: "London", mp: -182.5, bp: -162, color: C.muted },
+  { name: "HCl", force: "dipolo-dipolo", mp: -114, bp: -85, color: C.secant },
+  { name: "H₂O", force: "enlace de hidrógeno", mp: 0, bp: 100, color: C.curve },
 ];
 
 type State = { T: number; checked: boolean };
 const INITIAL: State = { T: -180, checked: false };
 const validate = (raw: unknown): State => {
   const s = (raw ?? {}) as Partial<State>;
-  const ok = typeof s.T === "number" && Number.isInteger(s.T / 20) && s.T >= -200 && s.T <= 120;
-  return { T: ok ? (s.T as number) : -180, checked: s.checked === true };
+  const ok = typeof s.T === "number" && temperatures.includes(s.T);
+  return { T: ok ? (s.T as number) : -180, checked: ok && s.checked === true };
 };
 
 /** ¿Está en estado gaseoso a T °C (a 1 atm)? */
@@ -30,32 +31,20 @@ export const isGas = (bp: number, T: number) => T >= bp;
 /** Temperatura con signo menos tipográfico. */
 const deg = (T: number) => (T < 0 ? `−${-T}` : String(T));
 
-export function checkBoiling(T: number) {
-  const [ch4, hcl, h2o] = SUBSTANCES.map((s) => isGas(s.bp, T));
-  if (ch4 && hcl && !h2o) return { ok: true, message: `Conseguido: a ${deg(T)} °C el metano (−162 °C) y el HCl (−85 °C) ya han hervido, pero el agua sigue líquida hasta 100 °C. Sus enlaces de hidrógeno son las fuerzas intermoleculares más fuertes.` };
-  if (h2o) return { ok: false, message: `A ${deg(T)} °C también hierve el agua. Baja la temperatura.` };
-  if (!ch4) return { ok: false, message: `A ${deg(T)} °C los tres siguen líquidos: ni siquiera ha hervido el metano. Sube la temperatura.` };
-  return { ok: false, message: `A ${deg(T)} °C el metano ya es gas, pero el HCl sigue líquido: sus moléculas polares se atraen más. Sube la temperatura.` };
+export function phaseAt({ mp, bp }: {mp: number; bp: number}, T: number) {
+  if (T === mp) return "Fusión";
+  if (T === bp) return "Ebullición";
+  return T < mp ? "Sólido" : isGas(bp,T) ? "Gas" : "Líquido";
 }
 
-/** Matraz con las moléculas juntas (líquido) o repartidas (gas). */
-function Flask({ x, gas, label, sub, color }: { x: number; gas: boolean; label: string; sub: string; color: string }) {
-  const pts = Array.from({ length: 9 }, (_, i) => (gas ? { dx: -30 + ((i * 23) % 60), dy: -150 + ((i * 37) % 110) } : { dx: -26 + (i % 5) * 13, dy: -14 - Math.floor(i / 5) * 12 }));
-  return (
-    <g>
-      <path d={`M${x - 14},${70} V${110} L${x - 45},${220} H${x + 45} L${x + 14},${110} V${70}`} fill={`${color}10`} stroke={C.ink} strokeWidth={1.6} />
-      {!gas && <path d={`M${x - 40},${200} H${x + 40} L${x + 45},${220} H${x - 45} z`} fill={`${color}44`} />}
-      {pts.map((p, i) => (
-        <circle key={i} cx={x + p.dx} cy={220 + p.dy} r={4} fill={color} />
-      ))}
-      <text x={x} y={245} textAnchor="middle" fontSize={14} fill={C.ink}>
-        {label}
-      </text>
-      <text x={x} y={262} textAnchor="middle" fontSize={10} fill={C.muted}>
-        {sub}
-      </text>
-    </g>
-  );
+export function checkBoiling(T: number) {
+  const [ch4, hcl, water] = SUBSTANCES.map(s => phaseAt(s,T));
+  const start = `A ${deg(T)} °C`;
+  if (water === "Gas" || water === "Ebullición") return {ok:false, message:`${start} el agua ya alcanza o supera su punto de ebullición. Busca una temperatura inferior a 100 °C.`};
+  if (ch4 !== "Gas") return {ok:false, message:`${start} el metano todavía no es gas y el agua sigue sólida. Prueba una temperatura más alta.`};
+  if (hcl !== "Gas") return {ok:false, message:`${start} el metano es gas, pero el HCl ${hcl === "Líquido" ? "sigue líquido" : "aún no es gas"}. Sube la temperatura.`};
+  if (water !== "Líquido") return {ok:false, message:`${start} el metano y el HCl ya son gases. Para fundir todo el hielo, supera los 0 °C.`};
+  return {ok:true, message:`Conseguido. A ${deg(T)} °C el metano y el HCl son gases y el agua es líquida. A 1 atm, cualquier temperatura entre 0 °C y 100 °C, sin incluir los extremos, cumple el reto.`};
 }
 
 export default function L10Intermoleculares() {
@@ -76,7 +65,7 @@ export default function L10Intermoleculares() {
       title: "Tipos de fuerzas",
       beats: 3,
       tutor: {
-        say: ["De más débil a más fuerte: London, dipolo-dipolo y enlace de hidrógeno."],
+        say: ["Compara la dispersión de London, la atracción entre dipolos permanentes y los puentes de hidrógeno."],
         doubts: [{ id: "hielo", label: "¿Por qué flota el hielo?", message: "En el sólido, los enlaces de hidrógeno forman una red abierta, menos densa que el agua líquida." }],
       },
     },
@@ -84,42 +73,81 @@ export default function L10Intermoleculares() {
       title: "Haz hervir dos de tres",
       done: solved,
       tutor: {
-        say: ["Tres sustancias de masa parecida: CH₄, HCl y H₂O. Elige una temperatura a la que el metano y el HCl ya sean gases, pero el agua siga líquida."],
+        say: ["Compara tres sustancias a 1 atm. CH₄, HCl y H₂O. Elige una temperatura a la que el metano y el HCl ya sean gases, pero el agua siga líquida."],
         doubts: [{ id: "pista", label: "Dame una pista", message: "Cuanto más fuertes son las fuerzas intermoleculares, más alto es el punto de ebullición. El agua tiene enlaces de hidrógeno." }],
       },
     },
   ];
 
   return (
-    <Notebook lessonId="fq4-10" title="Fuerzas intermoleculares" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-10" title="Fuerzas intermoleculares" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fuerzas débiles">Entre moléculas</PageHeading>
+              <PageHeading eyebrow="Explicar; fuerzas débiles">Entre moléculas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
                     <p>Dentro de cada molécula, los átomos están unidos por enlaces covalentes, fuertes. Entre una molécula y otra hay fuerzas mucho más débiles.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
-                    <p>Al fundir o hervir se vencen esas fuerzas intermoleculares. Cuanto más intensas, más altos son los puntos de fusión y ebullición.</p>
+                    <p>Al fundir o hervir se vencen esas fuerzas intermoleculares. Para moléculas similares, una atracción más intensa suele elevar el punto de ebullición.</p>
                   </Reveal>
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Enlaces dentro de las moléculas y fuerzas entre ellas">
-                    {[0, 1].map((k) => (
-                      <g key={k}>
-                        <circle cx={170 + k * 140} cy={160} r={22} fill={`${C.derivative}44`} stroke={C.derivative} />
-                        <circle cx={140 + k * 140} cy={185} r={13} fill={`${C.muted}44`} stroke={C.muted} />
-                        <circle cx={200 + k * 140} cy={185} r={13} fill={`${C.muted}44`} stroke={C.muted} />
-                      </g>
-                    ))}
-                    {beat >= 1 && <line x1={213} x2={288} y1={185} y2={160} stroke={C.curve} strokeWidth={2} strokeDasharray="5 4" />}
+                    <rect x={14} y={12} width={452} height={296} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                    <rect x={28} y={24} width={310} height={22} rx={11} fill={`${C.curve}1c`} stroke={`${C.curve}60`} />
+                    <text x={183} y={39} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.curve}>
+                      ENLACE INTERNO (fuerte) VS FUERZA ENTRE MOLÉCULAS
+                    </text>
+
+                    {[0, 1].map((k) => {
+                      const ox = 136 + k * 206;
+                      const oy = 148;
+                      return (
+                        <g key={k}>
+                          <line x1={ox} y1={oy} x2={ox - 34} y2={oy + 34} stroke={C.ink} strokeWidth={3.2} strokeLinecap="round" />
+                          <line x1={ox} y1={oy} x2={ox + 34} y2={oy + 34} stroke={C.ink} strokeWidth={3.2} strokeLinecap="round" />
+                          <circle cx={ox} cy={oy} r={20} fill="#fffef7" />
+                          <circle cx={ox} cy={oy} r={20} fill={`${C.derivative}34`} stroke={C.derivative} strokeWidth={1.8} />
+                          <text x={ox} y={oy + 5} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.derivative}>
+                            O
+                          </text>
+                          <circle cx={ox - 34} cy={oy + 34} r={12} fill="#fffef7" />
+                          <circle cx={ox - 34} cy={oy + 34} r={12} fill={`${C.muted}30`} stroke={C.ink} strokeWidth={1.4} />
+                          <text x={ox - 34} y={oy + 38} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.ink}>
+                            H
+                          </text>
+                          <circle cx={ox + 34} cy={oy + 34} r={12} fill="#fffef7" />
+                          <circle cx={ox + 34} cy={oy + 34} r={12} fill={`${C.muted}30`} stroke={C.ink} strokeWidth={1.4} />
+                          <text x={ox + 34} y={oy + 38} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.ink}>
+                            H
+                          </text>
+                        </g>
+                      );
+                    })}
+
+                    <text x={98} y={208} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.ink}>
+                      enlace covalente (fuerte)
+                    </text>
+
                     {beat >= 1 && (
-                      <text x={250} y={140} textAnchor="middle" fontSize={12} fill={C.curve}>
-                        fuerza intermolecular
-                      </text>
+                      <g>
+                        <line x1={184} x2={318} y1={182} y2={150} stroke={C.curve} strokeWidth={2.5} strokeDasharray="6 4" />
+                        <rect x={164} y={84} width={162} height={24} rx={8} fill={`${C.curve}1c`} stroke={C.curve} />
+                        <text x={245} y={100} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.curve}>
+                          fuerza intermolecular (débil)
+                        </text>
+                        <line x1={245} x2={250} y1={108} y2={162} stroke={C.curve} strokeOpacity={0.5} strokeDasharray="2 2" />
+
+                        <rect x={28} y={236} width={424} height={56} rx={10} fill="#faf6ec" stroke="#d9d0be" />
+                        <Cup />
+                        <text x={262} y={268} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                          {hsub("Al hervir se vencen estas fuerzas; cada H₂O sigue intacta.")}
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -129,7 +157,7 @@ export default function L10Intermoleculares() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · London, dipolos y puentes de H">Tipos de fuerzas</PageHeading>
+              <PageHeading eyebrow="Explicar; London, dipolos y puentes de H">Tipos de fuerzas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -139,23 +167,13 @@ export default function L10Intermoleculares() {
                     <p><strong>Dipolo-dipolo</strong>: entre moléculas polares (HCl): el extremo δ+ de una atrae al δ− de otra.</p>
                   </Reveal>
                   <Reveal at={2} beat={beat}>
-                    <p><strong>Enlace de hidrógeno</strong>: un H unido a F, O o N atrae un par solitario de otra molécula. Es el más fuerte.</p>
+                    <p><strong>Enlace de hidrógeno</strong>: un H unido a F, O o N atrae un par solitario de otra molécula. En el agua, estos enlaces elevan la temperatura de ebullición.</p>
                     <Note tone="blue">Sin él, el agua (masa 18) sería un gas, como el H₂S (masa 34), que hierve a −60 °C.</Note>
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Intensidad de las tres fuerzas intermoleculares">
-                    {SUBSTANCES.map((s, i) => (
-                      <g key={s.name} opacity={beat >= i ? 1 : 0.15}>
-                        <text x={150} y={94 + i * 70} textAnchor="end" fontSize={13} fill={C.ink}>
-                          {s.force}
-                        </text>
-                        <rect x={160} y={80 + i * 70} width={[40, 110, 260][i]} height={20} fill={`${s.color}88`} />
-                        <text x={166 + [40, 110, 260][i]} y={95 + i * 70} fontSize={12} fill={C.muted}>
-                          {`${s.name}: hierve a ${s.bp < 0 ? `−${-s.bp}` : s.bp} °C`}
-                        </text>
-                      </g>
-                    ))}
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Atracciones entre moléculas y temperaturas de ebullición a 1 atm">
+                    <Interactions beat={beat} />
                   </svg>
                 </div>
               </div>
@@ -163,36 +181,20 @@ export default function L10Intermoleculares() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Haz hervir dos de tres</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Haz hervir dos de tres</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">El metano, el cloruro de hidrógeno y el agua tienen moléculas de masa parecida. Elige una temperatura a la que el metano y el HCl ya sean gases, pero el agua siga líquida.</p>
-                <p className="nb-caption">Arrastra el punto de la escala de temperatura y mira cada matraz.</p>
+                <p className="nb-lead">A 1 atm, compara el metano (CH₄), el cloruro de hidrógeno (HCl) y el agua (H₂O). Busca una temperatura a la que solo el agua sea líquida y las otras dos sustancias sean gases.</p>
+                <p className="nb-caption">Pulsa una temperatura de ensayo. Observa si las partículas están ordenadas, juntas y desordenadas o dispersas.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: temperatura a la que hierven el metano y el HCl pero no el agua">
-                  {SUBSTANCES.map((s, i) => (
-                    <Flask key={s.name} x={100 + i * 140} gas={isGas(s.bp, state.T)} label={s.name} sub={s.force} color={solved ? C.tangent : s.color} />
-                  ))}
-                  <Scale
-                    x0={110}
-                    y={295}
-                    width={240}
-                    min={-200}
-                    max={120}
-                    step={20}
-                    value={state.T}
-                    label="T"
-                    unit="°C"
-                    color={C.derivative}
-                    onChange={(T) => setState((s) => (s.T === T ? s : { T, checked: false }))}
-                  />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" data-notebook-interactive aria-label="Reto: dos gases y agua líquida a una atmósfera">
+                  <Chamber T={state.T} setT={(T) => setState({T, checked:false})} />
+                  {SUBSTANCES.map((s,i) => <PhaseCell key={s.name} x={88+152*i} name={s.name} color={s.color} phase={phaseAt(s,state.T)} />)}
                 </svg>
               </div>
             </div>

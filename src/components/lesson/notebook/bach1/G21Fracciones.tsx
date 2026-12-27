@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -104,7 +104,7 @@ export default function G21Fracciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · qué es">Cociente de polinomios</PageHeading>
+              <PageHeading eyebrow="Explicar; qué es">Cociente de polinomios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -131,7 +131,7 @@ export default function G21Fracciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · simplificar">Simplificar: factorizar y tachar</PageHeading>
+              <PageHeading eyebrow="Explicar; simplificar">Simplificar: factorizar y tachar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x² − 4) / (x² − 2x)</p>
@@ -161,7 +161,7 @@ export default function G21Fracciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · operar">Suma, producto y cociente</PageHeading>
+              <PageHeading eyebrow="Explicar; operar">Suma, producto y cociente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -191,16 +191,14 @@ export default function G21Fracciones() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Simplifica</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Simplifica</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   (x² − 1) / (x² + x), ya factorizada. Toca un factor de arriba y luego el factor <strong>igual</strong> de abajo para tacharlos.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

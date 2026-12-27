@@ -20,7 +20,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("3.º ESO · 01 Fracciones y decimales (lecciones 1–5)", () => {
+describe("3.º ESO; 01 Fracciones y decimales (lecciones 1–5)", () => {
   it("las cinco primeras lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("racionales-equivalentes-3eso")).toBe("n3e-01");
     expect(notebookTopicForLesson("suma-resta-fracciones-3eso")).toBe("n3e-02");

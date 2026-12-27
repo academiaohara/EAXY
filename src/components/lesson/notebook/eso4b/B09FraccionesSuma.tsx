@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -83,7 +83,7 @@ export default function B09FraccionesSuma() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · mismo denominador">Con el mismo denominador</PageHeading>
+              <PageHeading eyebrow="Explicar; mismo denominador">Con el mismo denominador</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Igual que con fracciones numéricas.</p>
@@ -121,7 +121,7 @@ export default function B09FraccionesSuma() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · denominador común">Con distinto denominador</PageHeading>
+              <PageHeading eyebrow="Explicar; denominador común">Con distinto denominador</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">2/x + 3/(2x)</p>
@@ -168,7 +168,7 @@ export default function B09FraccionesSuma() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · binomios">Denominadores con binomios</PageHeading>
+              <PageHeading eyebrow="Explicar; binomios">Denominadores con binomios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">1/x + 2/(x + 1)</p>
@@ -226,16 +226,14 @@ export default function B09FraccionesSuma() {
           });
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El mismo denominador</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El mismo denominador</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Para restar <strong>3/(x − 1) − 2/(x + 1)</strong>, elige por qué multiplicar arriba y abajo cada fracción hasta que las dos tengan el mismo denominador.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

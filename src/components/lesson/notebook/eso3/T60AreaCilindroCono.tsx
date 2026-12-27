@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -8,6 +8,7 @@ import { es, Feedback, num } from "../derivadas-1bach/shared";
 import { board, GridLines } from "../naturales-1eso/geo";
 import { Round } from "../naturales-1eso/solidos";
 
+import { hsub } from "../svg-sub";
 const MACETA_SRC = "/lesson/notebook/cuerpos-areas-3eso/maceta-troncoconica.png";
 
 function MacetaFallback({ x, y }: { x: number; y: number }) {
@@ -151,7 +152,7 @@ export default function T60AreaCilindroCono() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · rectángulo + 2 círculos">Área del cilindro</PageHeading>
+              <PageHeading eyebrow="Explicar; rectángulo + 2 círculos">Área del cilindro</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -199,7 +200,7 @@ export default function T60AreaCilindroCono() {
 
                     {beat >= 2 && (
                       <text x={315} y={306} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                        r = 5, h = 10 → 471 cm²
+                        {hsub("r = 5, h = 10 → 471 cm²")}
                       </text>
                     )}
                   </svg>
@@ -212,7 +213,7 @@ export default function T60AreaCilindroCono() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · sector circular + base">Área del cono</PageHeading>
+              <PageHeading eyebrow="Explicar; sector circular + base">Área del cono</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -265,7 +266,7 @@ export default function T60AreaCilindroCono() {
 
                     {beat >= 2 && (
                       <text x={342} y={302} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                        r = 6, h = 8, g = 10 → 301,44 cm²
+                        {hsub("r = 6, h = 8, g = 10 → 301,44 cm²")}
                       </text>
                     )}
                   </svg>
@@ -278,7 +279,7 @@ export default function T60AreaCilindroCono() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · diferencia de radios">Tronco de cono</PageHeading>
+              <PageHeading eyebrow="Explicar; diferencia de radios">Tronco de cono</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -340,7 +341,7 @@ export default function T60AreaCilindroCono() {
 
                     {beat >= 2 && (
                       <text x={275} y={294} textAnchor="middle" fontSize={13.5} fontWeight={600} fill={C.tangent}>
-                        r = 9, r′ = 6, h = 4 → g = 5, total ≈ 602,88 cm²
+                        {hsub("r = 9, r′ = 6, h = 4 → g = 5, total ≈ 602,88 cm²")}
                       </text>
                     )}
                   </svg>
@@ -360,7 +361,7 @@ export default function T60AreaCilindroCono() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Tronco de cono de generatriz 5 cm</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Tronco de cono de generatriz 5 cm</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -370,9 +371,7 @@ export default function T60AreaCilindroCono() {
                 </p>
                 <Note tone="blue">Cada división de la cuadrícula vale 1 cm. El cuerpo de la derecha gira al instante.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

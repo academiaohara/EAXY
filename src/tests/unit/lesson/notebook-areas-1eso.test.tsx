@@ -12,7 +12,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("1.º ESO · Áreas y perímetros", () => {
+describe("1.º ESO; Áreas y perímetros", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     const pairs: [string, string][] = [
       ["areas-cuadrilateros", "n1e-57"],

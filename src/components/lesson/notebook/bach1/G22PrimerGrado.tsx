@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -67,7 +67,7 @@ export default function G22PrimerGrado() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · despejar">Resolver una ecuación de primer grado</PageHeading>
+              <PageHeading eyebrow="Explicar; despejar">Resolver una ecuación de primer grado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x + 1)/2 + (x − 1)/3 = 6</p>
@@ -99,7 +99,7 @@ export default function G22PrimerGrado() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · interpretar">Cada miembro es una recta</PageHeading>
+              <PageHeading eyebrow="Explicar; interpretar">Cada miembro es una recta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">3x − 7 = x + 1</p>
@@ -135,7 +135,7 @@ export default function G22PrimerGrado() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres casos">¿Cuántas soluciones?</PageHeading>
+              <PageHeading eyebrow="Explicar; tres casos">¿Cuántas soluciones?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -183,16 +183,14 @@ export default function G22PrimerGrado() {
         );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Sin solución</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Sin solución</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   2x + 1 = {polyText([a, state.r0])}. Arrastra los dos puntos de la recta naranja para que la ecuación <strong>no tenga ninguna solución</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

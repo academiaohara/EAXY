@@ -17,7 +17,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("1.º ESO · Figuras geométricas", () => {
+describe("1.º ESO; Figuras geométricas", () => {
   it("las ocho lecciones del tema abren su libreta", () => {
     const pairs: [string, string][] = [
       ["figuras-geometricas-triangulos", "n1e-49"],

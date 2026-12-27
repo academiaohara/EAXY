@@ -29,6 +29,17 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "3 360 €",
   },
   {
+    title: "Sube un 10 % y baja un 10 %",
+    level: "basico",
+    lesson: 1,
+    statement: "Un producto sube un 10 % y después baja un 10 %. ¿Vuelve al precio inicial?",
+    steps: [
+      { tex: String.raw`1{,}10 \cdot 0{,}90 = 0{,}99`, say: "Multiplicamos los índices de variación." },
+      { tex: String.raw`0{,}99 = 1 - 0{,}01`, say: "El índice final es menor que 1: ha bajado." },
+    ],
+    answer: "No: queda un 1 % más barato",
+  },
+  {
     title: "Interés compuesto",
     level: "medio",
     lesson: 3,
@@ -52,6 +63,40 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "TAE ≈ 6,17 %",
     answerTex: String.raw`TAE \approx 6{,}17\,\%`,
+  },
+  {
+    title: "El regalo de la abuela",
+    level: "medio",
+    lesson: 3,
+    statement: "Al nacer Marta, su abuela ingresa 6 000 € al 3 % anual compuesto. ¿Cuánto habrá a los 18 años? ¿Y si los intereses se abonan cada semestre?",
+    steps: [
+      { tex: String.raw`C_{18} = 6\,000 \cdot 1{,}03^{18} \approx 10\,214{,}60 \text{ €}`, say: "Capitalización anual: 18 periodos al 3 %." },
+      { tex: String.raw`6\,000 \cdot 1{,}015^{36} \approx 10\,254{,}84 \text{ €}`, say: "Semestral: el doble de periodos a la mitad de interés." },
+    ],
+    answer: "10 214,60 € con abono anual y 10 254,84 € con abono semestral",
+  },
+  {
+    title: "Ahorrar 100 € cada mes",
+    level: "medio",
+    lesson: 4,
+    statement: "Ingresamos 100 € al principio de cada mes durante 4 años al 6 % anual con capitalización mensual. ¿Cuánto tendremos al final?",
+    steps: [
+      { tex: String.raw`i = \frac{0{,}06}{12} = 0{,}005 \qquad n = 48`, say: "Pasamos el interés y el tiempo a meses." },
+      { tex: String.raw`C = 100 \cdot 1{,}005 \cdot \frac{1{,}005^{48} - 1}{0{,}005}`, say: "Cada ingreso crece un número distinto de meses: es la suma de una progresión geométrica." },
+      { tex: String.raw`C \approx 5\,436{,}83 \text{ €}`, say: "Calculamos con la calculadora." },
+    ],
+    answer: "Unos 5 436,83 €",
+  },
+  {
+    title: "¿Qué oferta es mejor?",
+    level: "medio",
+    lesson: 7,
+    statement: "Un banco ofrece un 4 % anual con abono anual y otro, un 3,9 % anual con abono mensual. ¿Cuál rinde más en un año?",
+    steps: [
+      { tex: String.raw`\text{TAE}_2 = \left(1 + \frac{0{,}039}{12}\right)^{12} - 1 \approx 0{,}0397`, say: "Calculamos la TAE del abono mensual." },
+      { tex: String.raw`3{,}97\,\% < 4\,\%`, say: "Comparamos las dos tasas anuales efectivas." },
+    ],
+    answer: "La del 4 % anual (la otra equivale a un 3,97 %)",
   },
   {
     title: "Plan de ahorro",
@@ -78,6 +123,18 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Cuota de unos 2 373,96 € al año",
     answerTex: String.raw`a \approx 2\,373{,}96\ \text{€}`,
+  },
+  {
+    title: "La cuota de la hipoteca",
+    level: "reto",
+    lesson: 6,
+    statement: "Pedimos un préstamo de 120 000 € a 20 años al 3 % anual, que se paga en cuotas mensuales iguales. ¿Cuánto es la cuota? ¿Cuánto pagamos en total?",
+    steps: [
+      { tex: String.raw`i = \frac{0{,}03}{12} = 0{,}0025 \qquad n = 240`, say: "Pasamos a meses." },
+      { tex: String.raw`a = \frac{120\,000 \cdot 0{,}0025}{1 - 1{,}0025^{-240}}`, say: "Fórmula de la anualidad de amortización." },
+      { tex: String.raw`a \approx 665{,}52 \text{ €} \qquad 240 \cdot 665{,}52 \approx 159\,724 \text{ €}`, say: "Calculamos la cuota y multiplicamos por el número de cuotas." },
+    ],
+    answer: "Cuota de 665,52 €; en total, unos 159 724 €",
   },
 ];
 
@@ -149,7 +206,19 @@ function Ahorro({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, Simple, Compuesto, null, Ahorro, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  Simple,
+  null,
+  Compuesto,
+  null,
+  null,
+  null,
+  null,
+  Ahorro,
+  null,
+  null,
+];
 
 export default function FinancieraEjercicios() {
   return (

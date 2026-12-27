@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook } from "./notebook";
+import { Notebook, CheckButton } from "./notebook";
 import { useNotebookState } from "./state";
 import {
   CartesianPlane,
@@ -307,7 +307,7 @@ export function IntegralsLesson() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explorar · límites y orientación">
+              <PageHeading eyebrow="Explorar; límites y orientación">
                 El recorrido también tiene signo
               </PageHeading>
               <div className="nb-columns">
@@ -344,7 +344,7 @@ export function IntegralsLesson() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Distinguir · balance y superficie">
+              <PageHeading eyebrow="Distinguir; balance y superficie">
                 El área no resta regiones
               </PageHeading>
               <div className="nb-columns">
@@ -379,7 +379,7 @@ export function IntegralsLesson() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Aproximar · subdivisión local">
+              <PageHeading eyebrow="Aproximar; subdivisión local">
                 Parte un rectángulo y observa el error
               </PageHeading>
               <div className="nb-columns">
@@ -407,7 +407,7 @@ export function IntegralsLesson() {
                   />
                   <div className="nb-controls" data-notebook-interactive>
                     <span>
-                      {state.partition.length - 1} rectángulos · máximo{" "}
+                      {state.partition.length - 1} rectángulos; máximo{" "}
                       {MAX_RECTANGLES}
                     </span>
                     <button
@@ -439,7 +439,7 @@ export function IntegralsLesson() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Conectar · integral y derivada">
+              <PageHeading eyebrow="Conectar; integral y derivada">
                 Una función que acumula
               </PageHeading>
               <div className="nb-columns">
@@ -556,7 +556,7 @@ export function IntegralsLesson() {
         if (page === 4)
           return (
             <>
-              <PageHeading eyebrow="Desarrollar · regla de Barrow">
+              <PageHeading eyebrow="Desarrollar; regla de Barrow">
                 El mismo intervalo, dos cálculos
               </PageHeading>
               <p className="nb-lead">
@@ -598,7 +598,7 @@ export function IntegralsLesson() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · explorar y comprobar">
+            <PageHeading eyebrow="Tu construcción; explorar y comprobar">
               Dos signos, un balance negativo
             </PageHeading>
             <div className="nb-columns">
@@ -610,7 +610,7 @@ export function IntegralsLesson() {
                   máximo 0,025 y comprueba la construcción.
                 </p>
                 <p className="nb-caption">
-                  I {prel(exact)} · A {prel(area)}
+                  I {prel(exact)}; A {prel(area)}
                   <br />
                   Error {prel(error)} · {state.partition.length - 1} rectángulos
                 </p>
@@ -646,12 +646,7 @@ export function IntegralsLesson() {
                   >
                     Refinar todos
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setChecked({ signature })}
-                  >
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setChecked({ signature })} />
                   <button
                     type="button"
                     onClick={() => {

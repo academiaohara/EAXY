@@ -14,7 +14,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("3.º ESO · 09 Problemas métricos en el plano (5–9)", () => {
+describe("3.º ESO; 09 Problemas métricos en el plano (5–9)", () => {
   it("las cinco últimas lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("area-cuadrilateros-3eso")).toBe("n3e-52");
     expect(notebookTopicForLesson("area-triangulos-3eso")).toBe("n3e-53");

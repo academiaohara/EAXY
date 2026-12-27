@@ -25,7 +25,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Física y Química 1.º Bachillerato · 02 Sistema periódico", () => {
+describe("Física y Química 1.º Bachillerato; 02 Sistema periódico", () => {
   it("las tres lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("organizacion-tabla-periodica-fb1")).toBe("fq1b-05");
     expect(notebookTopicForLesson("propiedades-periodicas-fb1")).toBe("fq1b-06");
@@ -85,28 +85,71 @@ describe("Física y Química 1.º Bachillerato · 02 Sistema periódico", () => 
     }
   });
 
-  it("el bromo se coloca con el teclado", () => {
+  it("el bromo se coloca con el teclado y pulsando su casilla", () => {
     openAt("fq1b-05", 2);
     render(<L05 />);
     press(screen.getByRole("button", { name: /^Ficha en el periodo/ }), "ArrowRight", 17);
     press(screen.getByRole("button", { name: /^Ficha en el periodo/ }), "ArrowLeft");
     press(screen.getByRole("button", { name: /^Ficha en el periodo/ }), "ArrowDown", 3);
     expect(check()).toBe("true");
+    cleanup();
+    localStorage.clear();
+
+    openAt("fq1b-05", 2);
+    render(<L05 />);
+    fireEvent.click(screen.getByRole("button", { name: "Casilla periodo 1, grupo 18" }));
+    expect(screen.getByText("Z = 2")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Casilla periodo 4, grupo 17" }));
+    expect(screen.getByText("Z = 35")).toBeTruthy();
+    expect(check()).toBe("true");
   });
 
-  it("el ion y el óxido se construyen con el teclado", () => {
+  it("el ion y el óxido se construyen con el teclado y pulsando en la serie", () => {
     openAt("fq1b-06", 2);
     render(<L06 />);
-    press(screen.getByRole("button", { name: /^protones: / }), "ArrowRight", 6);
-    press(screen.getByRole("button", { name: /^protones: / }), "ArrowLeft");
+    press(screen.getByRole("button", { name: "Elegir Z = 12" }), "Enter");
+    expect(check()).toBe("true");
+    cleanup();
+    localStorage.clear();
+
+    openAt("fq1b-06", 2);
+    render(<L06 />);
+    fireEvent.click(screen.getByRole("button", { name: "Elegir Z = 12" }));
     expect(check()).toBe("true");
     cleanup();
 
     openAt("fq1b-07", 2);
     render(<L07 />);
-    press(screen.getByRole("button", { name: /^iones Al³⁺: / }), "ArrowRight");
-    press(screen.getByRole("button", { name: /^iones O²⁻: / }), "ArrowRight", 3);
-    press(screen.getByRole("button", { name: /^iones O²⁻: / }), "ArrowLeft");
+    press(screen.getByRole("button", { name: "Añadir aluminio" }), "Enter");
+    press(screen.getByRole("button", { name: "Añadir oxígeno" }), "Enter", 3);
+    press(screen.getByRole("button", { name: "Retirar oxígeno 3" }), "Enter");
     expect(check()).toBe("true");
+  });
+
+  it("sin cuadros de texto en la página de reto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("geometría SVG libre de NaN e Infinity en todas las hojas", () => {
+    const attrs = ["d", "x1", "y1", "x2", "y2", "points"] as const;
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of Array.from(container.querySelectorAll("svg *"))) {
+          for (const attr of attrs) {
+            const v = el.getAttribute(attr);
+            if (v !== null) expect(v).not.toMatch(/NaN|Infinity/);
+          }
+        }
+        cleanup();
+      }
+    }
   });
 });

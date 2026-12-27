@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -151,7 +151,7 @@ export default function E69Dispersion() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · agrupación y recorrido">Misma media, distinta dispersión</PageHeading>
+              <PageHeading eyebrow="Explicar; agrupación y recorrido">Misma media, distinta dispersión</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -238,7 +238,7 @@ export default function E69Dispersion() {
           const ex = [3, 5, 7, 9];
           return (
             <>
-              <PageHeading eyebrow="Explicar · distancia promedio a la media">Desviación media</PageHeading>
+              <PageHeading eyebrow="Explicar; distancia promedio a la media">Desviación media</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -320,7 +320,7 @@ export default function E69Dispersion() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · leer R y DM juntos">Comparar distribuciones</PageHeading>
+              <PageHeading eyebrow="Explicar; leer R y DM juntos">Comparar distribuciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -359,7 +359,7 @@ export default function E69Dispersion() {
                             {g.name}: {g.data.join(", ")}
                           </text>
                           <text x={RIGHT} y={g.y - 36} textAnchor="end" fontSize={14} fontWeight={600} fill={g.color}>
-                            R = {g.r} · DM = {g.dm}
+                            R = {g.r}; DM = {g.dm}
                           </text>
                           <line x1={LEFT} y1={g.y} x2={RIGHT} y2={g.y} stroke="#cbd5e1" strokeWidth={1.5} />
                           {beat >= 2 &&
@@ -405,7 +405,7 @@ export default function E69Dispersion() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye la dispersión</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye la dispersión</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -415,9 +415,7 @@ export default function E69Dispersion() {
                 <Formula tex="\bar{x} = 5 \qquad R = 6 \qquad DM = 2" />
                 <p className="nb-caption">La línea discontinua marca dónde tiene que quedar la media.</p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -32,6 +32,18 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`y = 1{,}5\,x`,
   },
   {
+    title: "Una recta que baja",
+    level: "basico",
+    lesson: 4,
+    statement: String.raw`Representa la función $$y = -\frac{4}{3}\,x + 1$$`,
+    steps: [
+      { tex: String.raw`x = 0 \;\Rightarrow\; y = 1`, say: "Empezamos por la ordenada en el origen: la recta corta al eje vertical en 1." },
+      { tex: String.raw`x = 3 \;\Rightarrow\; y = -\frac{4}{3} \cdot 3 + 1 = -3`, say: "Elegimos x = 3 para que el 3 del denominador se vaya.", fig: { from: 0 } },
+      { tex: String.raw`m = -\frac{4}{3}`, say: "Lo vemos con la pendiente: cada 3 pasos a la derecha, la recta baja 4. Unimos los dos puntos.", fig: { from: 2 } },
+    ],
+    answer: "Recta por (0, 1) y (3, −3), decreciente",
+  },
+  {
     title: "Pendiente y ordenada en el origen",
     level: "medio",
     lesson: 6,
@@ -56,6 +68,37 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`\text{máximo en } (3,\,6) \qquad \text{mínimo en } (7,\,1)`, say: "Buscamos los extremos: donde pasa de subir a bajar hay un máximo y, al revés, un mínimo." },
     ],
     answer: "Crece de 0 a 3 y de 7 a 9, decrece de 3 a 7; máximo en (3, 6) y mínimo en (7, 1)",
+  },
+  {
+    title: "El paseo de Margarita",
+    level: "medio",
+    lesson: 4,
+    statement: "Margarita se aleja de su pueblo paseando a 2 km/h. Ahora está a 4 km del pueblo. ¿Dónde estará dentro de una hora? ¿Dónde estaba hace una hora? Escribe la función que da su distancia y al pueblo según las horas x que pasan desde ahora.",
+    steps: [
+      { tex: String.raw`4 + 2 = 6 \text{ km} \qquad 4 - 2 = 2 \text{ km}`, say: "Cada hora se aleja 2 km más: dentro de una hora, 6 km; hace una hora, 2 km." },
+      { tex: String.raw`y = 2x + 4`, say: "Parte de 4 km y suma 2 por cada hora: pendiente 2 y ordenada en el origen 4." },
+      { tex: String.raw`x = 1 \to y = 6 \qquad x = -1 \to y = 2`, say: "Comprobamos con la función: el tiempo pasado lleva x negativo.", fig: { from: 0 } },
+    ],
+    answer: "A 6 km dentro de una hora; a 2 km hace una hora; y = 2x + 4",
+    answerTex: String.raw`y = 2x + 4`,
+  },
+  {
+    title: "La estatura del bebé",
+    level: "medio",
+    lesson: 2,
+    statement: (
+      <p>
+        Medimos cada mes la estatura de un bebé durante su primer año. Al nacer mide 54 cm; a los 3 meses, 64 cm; a los 6
+        meses, 71 cm; a los 9 meses, 75 cm, y a los 12 meses, 80 cm. ¿Es creciente la función? ¿Crece siempre igual de
+        deprisa?
+      </p>
+    ),
+    steps: [
+      { tex: String.raw`54 < 64 < 71 < 75 < 80`, say: "Cada medida es mayor que la anterior: la función es creciente." },
+      { tex: String.raw`+10 \qquad +7 \qquad +4 \qquad +5`, say: "Calculamos cuánto crece en cada tramo de 3 meses." },
+      { say: "Crece mucho al principio y cada vez menos: la gráfica sube, pero se va aplanando." },
+    ],
+    answer: "Es creciente, pero crece cada vez más despacio",
   },
   {
     title: "La tarifa del taxi",
@@ -85,6 +128,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "y = −2x + 2",
     answerTex: String.raw`y = -2x + 2`,
+  },
+  {
+    title: "La recta por dos puntos",
+    level: "reto",
+    lesson: 6,
+    statement: "Escribe la ecuación de la recta que pasa por los puntos A(1, 2) y B(4, −4).",
+    steps: [
+      { tex: String.raw`m = \frac{-4 - 2}{4 - 1} = \frac{-6}{3} = -2`, say: "Calculamos la pendiente: lo que cambia y entre lo que cambia x.", fig: { from: 0 } },
+      { tex: String.raw`2 = -2 \cdot 1 + n \;\Rightarrow\; n = 4`, say: "Sustituimos el punto A en y = −2x + n para hallar la ordenada en el origen." },
+      { tex: String.raw`y = -2x + 4`, say: "Escribimos la ecuación y comprobamos con B: −2 · 4 + 4 = −4.", fig: { from: 1 } },
+    ],
+    answer: "y = −2x + 4",
+    answerTex: String.raw`y = -2x + 4`,
   },
 ];
 
@@ -275,7 +331,91 @@ function Recta({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Tabla, Naranjas, Pendiente, Lectura, Taxi, Recta];
+function PendienteNegativa({ beat }: { beat: number }) {
+  const k = useTween(beat >= 3 ? 1 : 0, beat, 1600);
+  return (
+    <Ejes x0={-3} x1={5} y0={-4} y1={5} label="Recta y = −4/3 x + 1">
+      {(a) => (
+        <>
+          <Line a={a} m={-4 / 3} n={1} from={-2.5} to={4.2} k={k} />
+          <Dot a={a} x={0} y={1} label="(0, 1)" />
+          <Show at={2} beat={beat}>
+            <Dot a={a} x={3} y={-3} label="(3, −3)" />
+          </Show>
+          <Show at={3} beat={beat}>
+            <line x1={a.X(0)} y1={a.Y(1)} x2={a.X(3)} y2={a.Y(1)} stroke={C.secant} strokeWidth={2} strokeDasharray="5 4" />
+            <line x1={a.X(3)} y1={a.Y(1)} x2={a.X(3)} y2={a.Y(-3)} stroke={C.secant} strokeWidth={2} strokeDasharray="5 4" />
+            <text x={a.X(1.5)} y={a.Y(1) - 6} textAnchor="middle" fontSize={14} fill={C.secant}>
+              +3
+            </text>
+            <text x={a.X(3) + 8} y={a.Y(-1)} fontSize={14} fill={C.secant}>
+              −4
+            </text>
+          </Show>
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+function Margarita({ beat }: { beat: number }) {
+  const k = useTween(beat >= 2 ? 1 : 0, beat, 1600);
+  return (
+    <Ejes x0={-2} x1={4} y0={0} y1={12} label="Distancia de Margarita al pueblo">
+      {(a) => (
+        <>
+          <Line a={a} m={2} n={4} from={-2} to={4} k={k} color={C.tangent} />
+          <Dot a={a} x={0} y={4} label="ahora" color={C.tangent} />
+          <Show at={3} beat={beat}>
+            <Dot a={a} x={1} y={6} label="(1, 6)" />
+            <Dot a={a} x={-1} y={2} label="(−1, 2)" />
+          </Show>
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+function DosPuntos({ beat }: { beat: number }) {
+  const k = useTween(beat >= 3 ? 1 : 0, beat, 1600);
+  return (
+    <Ejes x0={-1} x1={5} y0={-5} y1={6} label="Recta por A(1, 2) y B(4, −4)">
+      {(a) => (
+        <>
+          <Line a={a} m={-2} n={4} from={-0.8} to={4.4} k={k} />
+          <Dot a={a} x={1} y={2} label="A" />
+          <Dot a={a} x={4} y={-4} label="B" />
+          <Show at={1} beat={beat}>
+            <line x1={a.X(1)} y1={a.Y(2)} x2={a.X(4)} y2={a.Y(2)} stroke={C.secant} strokeWidth={2} strokeDasharray="5 4" />
+            <line x1={a.X(4)} y1={a.Y(2)} x2={a.X(4)} y2={a.Y(-4)} stroke={C.secant} strokeWidth={2} strokeDasharray="5 4" />
+            <text x={a.X(2.5)} y={a.Y(2) - 6} textAnchor="middle" fontSize={14} fill={C.secant}>
+              +3
+            </text>
+            <text x={a.X(4) + 8} y={a.Y(-1)} fontSize={14} fill={C.secant}>
+              −6
+            </text>
+          </Show>
+          <Show at={3} beat={beat}>
+            <Dot a={a} x={0} y={4} label="(0, 4)" color={C.tangent} />
+          </Show>
+        </>
+      )}
+    </Ejes>
+  );
+}
+
+const FIGURES: (ExerciseFigure | null)[] = [
+  Tabla,
+  Naranjas,
+  PendienteNegativa,
+  Pendiente,
+  Lectura,
+  Margarita,
+  null,
+  Taxi,
+  Recta,
+  DosPuntos,
+];
 
 export default function FuncionesEjercicios() {
   return <ExerciseNotebook id="e2e-funciones" title="Funciones" level="2.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

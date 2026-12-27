@@ -334,7 +334,7 @@ export function buildIonNaCl(): AnimBuild {
               Cristal de NaCl
             </Txt>
             <Txt x={400} y={408} size={18} color={MANIM.muted}>
-              Na⁺ pequeño (azul) · Cl⁻ grande (verde) · cada ion rodeado por iones de signo contrario
+              Na⁺ pequeño (azul); Cl⁻ grande (verde); cada ion rodeado por iones de signo contrario
             </Txt>
           </Fade>
         </Canvas>
@@ -430,7 +430,7 @@ export function buildCovalenteMultiple(): AnimBuild {
         </Fade>
         <Fade show={beat >= 2}>
           <Txt x={400} y={400} size={18} color={MANIM.muted}>
-            Amarillo: pares compartidos · gris: pares no enlazantes
+            Amarillo: pares compartidos; gris: pares no enlazantes
           </Txt>
         </Fade>
       </Canvas>

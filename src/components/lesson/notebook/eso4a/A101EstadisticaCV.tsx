@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -89,7 +89,7 @@ export default function A101EstadisticaCV() {
         if (page === 0 || page === 1) {
           return (
             <>
-              <PageHeading eyebrow={page === 0 ? "Explicar · el problema" : "Explicar · C.V."}>
+              <PageHeading eyebrow={page === 0 ? "Explicar; el problema" : "Explicar; C.V."}>
                 {page === 0 ? "Comparar dispersiones" : "El coeficiente de variación"}
               </PageHeading>
               <div className="nb-columns">
@@ -156,7 +156,7 @@ export default function A101EstadisticaCV() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un ejemplo">Un ejemplo con pesos</PageHeading>
+              <PageHeading eyebrow="Explicar; un ejemplo">Un ejemplo con pesos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un grupo tiene x̄ = 77,1 kg y σ = 11,2 kg.</p>
@@ -187,16 +187,14 @@ export default function A101EstadisticaCV() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La misma variación relativa</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La misma variación relativa</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Estaturas de adultos (A): x̄ = 160 cm, σ = 8 cm. Estaturas de niños (B): x̄ = 120 cm. Arrastra el borde de la banda de B para que los dos grupos tengan el <strong>mismo C.V.</strong>
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -41,9 +41,15 @@ function Pot({ x, water, power, color, label }: { x: number; water: number; powe
   return (
     <g>
       <rect x={x - 62} y={bottom - level} width={124} height={level} fill={`${C.curve}44`} />
-      <path d={`M${x - 66},${bottom - 120} V${bottom} H${x + 66} V${bottom - 120}`} fill="none" stroke={C.ink} strokeWidth={2.6} />
-      <line x1={x - 80} x2={x - 66} y1={bottom - 112} y2={bottom - 112} stroke={C.ink} strokeWidth={4} />
-      <line x1={x + 66} x2={x + 80} y1={bottom - 112} y2={bottom - 112} stroke={C.ink} strokeWidth={4} />
+      <g transform={`translate(${x} ${bottom})`} stroke={C.ink} fill="none" strokeWidth={2.5} strokeLinejoin="round">
+        <path d="M-66 -120 V-8 Q-66 0 -58 0 H58 Q66 0 66 -8 V-120" />
+        <rect x={-70} y={-124} width={140} height={6} rx={3} fill="#fffef7" />
+        <path d="M-66 -110 h-16 q-8 0 -5 7 l6 10 h15 M66 -110 h16 q8 0 5 7 l-6 10 h-15" />
+        <path d={`M-62 -${level} H62`} stroke={C.curve} strokeWidth={1.8} />
+        {[1, 2, 3].map((litres) => (
+          <path key={litres} d={`M-62 -${24 + litres * 22} h12`} strokeWidth={1.6} />
+        ))}
+      </g>
       <rect x={x - 70} y={bottom + 4} width={140} height={10} rx={3} fill={C.muted} />
       {Array.from({ length: power * 2 + 1 }, (_, i) => {
         const fx = x - power * 14 + i * 14;
@@ -97,20 +103,24 @@ export default function L01Metodo() {
   ];
 
   return (
-    <Notebook lessonId="fq2-01" title="El método científico" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-01" title="El método científico" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0) {
-          const cx = 240,
-            cy = 160,
-            r = 110;
-          const pos = (i: number) => {
-            const a = -Math.PI / 2 + (2 * Math.PI * i) / STAGES.length;
-            return [cx + r * Math.cos(a), cy + r * Math.sin(a)] as const;
-          };
-          const shown = beat === 0 ? 2 : beat === 1 ? 5 : 5;
+          const cx = 205,
+            boxW = 148,
+            boxH = 28,
+            topY = 26,
+            stepY = 46;
+          const stageY = (i: number) => topY + i * stepY;
+          const shown = beat === 0 ? 2 : STAGES.length;
+          const dy = 276,
+            dw = 78,
+            dh = 34,
+            loopX = 356,
+            yHip = stageY(1);
           return (
             <>
-              <PageHeading eyebrow="Explicar · un camino ordenado">Preguntar y comprobar</PageHeading>
+              <PageHeading eyebrow="Explicar; un camino ordenado">Preguntar y comprobar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -124,7 +134,7 @@ export default function L01Metodo() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Ciclo del método científico">
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Diagrama vertical del método científico con vuelta a la hipótesis si no se confirma">
                     <defs>
                       <marker id="fq2-01-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                         <path d="M0 0 L10 5 L0 10 z" fill={C.muted} />
@@ -132,39 +142,81 @@ export default function L01Metodo() {
                       <marker id="fq2-01-back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                         <path d="M0 0 L10 5 L0 10 z" fill={C.derivative} />
                       </marker>
+                      <marker id="fq2-01-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M0 0 L10 5 L0 10 z" fill={C.tangent} />
+                      </marker>
                     </defs>
                     {STAGES.slice(0, shown).map((t, i) => {
-                      const [x, y] = pos(i);
-                      const [nx, ny] = pos(i + 1);
+                      const y = stageY(i);
                       return (
                         <g key={t}>
                           {i < shown - 1 && (
                             <line
-                              x1={x + (nx - x) * 0.3}
-                              y1={y + (ny - y) * 0.3}
-                              x2={x + (nx - x) * 0.7}
-                              y2={y + (ny - y) * 0.7}
+                              x1={cx}
+                              y1={y + boxH / 2 + 1}
+                              x2={cx}
+                              y2={y + stepY - boxH / 2 - 2}
                               stroke={C.muted}
                               strokeWidth={1.8}
                               markerEnd="url(#fq2-01-arrow)"
                             />
                           )}
-                          <rect x={x - 62} y={y - 18} width={124} height={36} rx={18} fill="#fffef7" stroke={C.curve} strokeWidth={2} />
-                          <text x={x} y={y + 6} textAnchor="middle" fontSize={15} fill={C.curve}>
+                          <rect x={cx - boxW / 2} y={y - boxH / 2} width={boxW} height={boxH} rx={12} fill="#fffef7" stroke={C.curve} strokeWidth={2} />
+                          <text x={cx} y={y + 5} textAnchor="middle" fontSize={14} fill={C.curve}>
                             {t}
                           </text>
                         </g>
                       );
                     })}
                     {beat >= 2 && (
-                      <path
-                        d={`M${pos(4)[0] + 40},${pos(4)[1] - 20} Q${cx},${cy} ${pos(1)[0] - 40},${pos(1)[1] + 14}`}
-                        fill="none"
-                        stroke={C.derivative}
-                        strokeWidth={2}
-                        strokeDasharray="6 4"
-                        markerEnd="url(#fq2-01-back)"
-                      />
+                      <g>
+                        <line
+                          x1={cx}
+                          y1={stageY(4) + boxH / 2 + 1}
+                          x2={cx}
+                          y2={dy - dh - 2}
+                          stroke={C.muted}
+                          strokeWidth={1.8}
+                          markerEnd="url(#fq2-01-arrow)"
+                        />
+                        <polygon
+                          points={`${cx},${dy - dh} ${cx + dw},${dy} ${cx},${dy + dh} ${cx - dw},${dy}`}
+                          fill="#fffef7"
+                          stroke={C.secant}
+                          strokeWidth={2}
+                        />
+                        <text x={cx} y={dy - 3} textAnchor="middle" fontSize={13} fill={C.ink}>
+                          ¿Confirma la
+                        </text>
+                        <text x={cx} y={dy + 13} textAnchor="middle" fontSize={13} fill={C.ink}>
+                          hipótesis?
+                        </text>
+                        <line x1={cx - dw} y1={dy} x2={86} y2={dy} stroke={C.tangent} strokeWidth={1.8} markerEnd="url(#fq2-01-ok)" />
+                        <text x={109} y={dy - 7} textAnchor="middle" fontSize={14} fill={C.tangent}>
+                          Sí
+                        </text>
+                        <rect x={8} y={dy - 14} width={76} height={28} rx={14} fill="#fffef7" stroke={C.tangent} strokeWidth={2} />
+                        <text x={46} y={dy + 5} textAnchor="middle" fontSize={14} fill={C.tangent}>
+                          Se acepta
+                        </text>
+                        <path
+                          d={`M${cx + dw},${dy} H${loopX - 12} Q${loopX},${dy} ${loopX},${dy - 12} V${yHip + 12} Q${loopX},${yHip} ${loopX - 12},${yHip} H${cx + boxW / 2 + 3}`}
+                          fill="none"
+                          stroke={C.derivative}
+                          strokeWidth={2}
+                          strokeDasharray="6 4"
+                          markerEnd="url(#fq2-01-back)"
+                        />
+                        <text x={314} y={dy - 7} textAnchor="middle" fontSize={14} fill={C.derivative}>
+                          No
+                        </text>
+                        <text x={368} y={166} textAnchor="start" fontSize={14} fill={C.derivative}>
+                          se plantea
+                        </text>
+                        <text x={368} y={184} textAnchor="start" fontSize={14} fill={C.derivative}>
+                          otra hipótesis
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -180,7 +232,7 @@ export default function L01Metodo() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · una idea comprobable">¿Qué es una hipótesis?</PageHeading>
+              <PageHeading eyebrow="Explicar; una idea comprobable">¿Qué es una hipótesis?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -220,7 +272,7 @@ export default function L01Metodo() {
           const hi = (k: number) => beat === k;
           return (
             <>
-              <PageHeading eyebrow="Explicar · cambiar una sola cosa">Las variables</PageHeading>
+              <PageHeading eyebrow="Explicar; cambiar una sola cosa">Las variables</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -235,23 +287,35 @@ export default function L01Metodo() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Olla al fuego con las variables señaladas">
-                    <Pot x={180} water={2} power={2} color={C.ink} label="" />
+                    <Pot x={155} water={2} power={2} color={C.ink} label="" />
+                    <g fill="none" stroke={C.curve} strokeWidth={1.8} strokeLinecap="round">
+                      <path d="M132 118 q-8 -10 0 -20 t0 -20 M155 110 q-8 -10 0 -20 t0 -20 M178 118 q-8 -10 0 -20 t0 -20" opacity={0.55} />
+                      <circle cx={124} cy={157} r={5} />
+                      <circle cx={147} cy={184} r={3} />
+                      <circle cx={166} cy={168} r={6} />
+                      <circle cx={181} cy={150} r={3} />
+                    </g>
                     <g opacity={hi(0) ? 1 : 0.35}>
-                      <path d="M250,150 h60" stroke={C.curve} strokeWidth={2} />
-                      <text x={316} y={155} fontSize={15} fill={C.curve}>
+                      <path d="M203,165 H310" stroke={C.curve} strokeWidth={2} />
+                      <circle cx={203} cy={165} r={3} fill={C.curve} />
+                      <text x={316} y={170} fontSize={15} fill={C.curve}>
                         agua: la cambio
                       </text>
                     </g>
                     <g opacity={hi(1) ? 1 : 0.35}>
-                      <circle cx={360} cy={70} r={30} fill="#fffef7" stroke={C.secant} strokeWidth={2} />
-                      <line x1={360} y1={70} x2={360} y2={48} stroke={C.secant} strokeWidth={2} />
-                      <line x1={360} y1={70} x2={376} y2={78} stroke={C.secant} strokeWidth={2} />
+                      <g stroke={C.secant} strokeWidth={2.2} strokeLinecap="round" fill="none">
+                        <path d="M360 38 V28 M353 28 H367 M382 47 l6 -6 M385 38 l6 6" />
+                        <circle cx={360} cy={70} r={32} fill="#fffef7" />
+                        <path d="M360 43 v4 M387 70 h-4 M360 97 v-4 M333 70 h4 M360 70 l14 -17" />
+                        <circle cx={360} cy={70} r={2} fill={C.secant} />
+                      </g>
                       <text x={360} y={122} textAnchor="middle" fontSize={15} fill={C.secant}>
                         tiempo: lo mido
                       </text>
                     </g>
                     <g opacity={hi(2) ? 1 : 0.35}>
-                      <path d="M250,236 h50" stroke={C.tangent} strokeWidth={2} />
+                      <path d="M182,236 H300" stroke={C.tangent} strokeWidth={2} />
+                      <circle cx={182} cy={236} r={3} fill={C.tangent} />
                       <text x={306} y={241} fontSize={15} fill={C.tangent}>
                         fuego: no cambia
                       </text>
@@ -265,15 +329,13 @@ export default function L01Metodo() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Diseña un experimento justo</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Diseña un experimento justo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Quieres saber si la cantidad de agua cambia el tiempo que tarda en hervir. La olla A ya está preparada: prepara la olla B.</p>
                 <p className="nb-caption">Arrastra el punto azul para poner más o menos agua, y el naranja para subir o bajar el fuego.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -306,10 +368,10 @@ export default function L01Metodo() {
                     />
                   </g>
                   <text x={120} y={24} textAnchor="middle" fontSize={13} fill={C.muted}>
-                    {`${POT_A.water} L · fuego ${POT_A.power}`}
+                    {`${POT_A.water} L // fuego ${POT_A.power}`}
                   </text>
                   <text x={350} y={24} textAnchor="middle" fontSize={13} fill={C.ink}>
-                    {`${state.water} L · fuego ${state.power}`}
+                    {`${state.water} L // fuego ${state.power}`}
                   </text>
                 </svg>
               </div>

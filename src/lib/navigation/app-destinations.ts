@@ -1,4 +1,4 @@
-export type AppDestinationKey = "inicio" | "aprender" | "explorar" | "repasar" | "progreso";
+export type AppDestinationKey = "inicio" | "aprender" | "explorar" | "progreso";
 
 export type AppDestination = {
   key: AppDestinationKey;
@@ -10,7 +10,6 @@ export const APP_DESTINATIONS: readonly AppDestination[] = [
   { key: "inicio", label: "Inicio", href: "/school" },
   { key: "aprender", label: "Mi curso", href: "/aprender" },
   { key: "explorar", label: "Explorar", href: "/aprender/explorar" },
-  { key: "repasar", label: "Repasar", href: "/repasar" },
   { key: "progreso", label: "Mi progreso", href: "/perfil" },
 ];
 
@@ -28,14 +27,6 @@ export function getActiveAppDestination(
   }
   if (pathname === "/aprender" || pathname.startsWith("/aprender/")) {
     return "aprender";
-  }
-  if (
-    pathname === "/repasar" ||
-    pathname.startsWith("/repasar/") ||
-    pathname === "/practicar" ||
-    pathname.startsWith("/practicar/")
-  ) {
-    return "repasar";
   }
   if (pathname === "/perfil" || pathname === "/progreso") {
     return "progreso";

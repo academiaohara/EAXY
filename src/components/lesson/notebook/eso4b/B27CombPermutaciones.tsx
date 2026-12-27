@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -91,7 +91,7 @@ export default function B27CombPermutaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · permutaciones">Ordenar todos los elementos</PageHeading>
+              <PageHeading eyebrow="Explicar; permutaciones">Ordenar todos los elementos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">¿Cuántas ordenaciones hay de las seis letras de «premio»?</p>
@@ -129,7 +129,7 @@ export default function B27CombPermutaciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · no confundir">Permutación o variación</PageHeading>
+              <PageHeading eyebrow="Explicar; no confundir">Permutación o variación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">3 personas se sientan en un banco de 5 asientos.</p>
@@ -170,7 +170,7 @@ export default function B27CombPermutaciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · simplificar">Cocientes de factoriales</PageHeading>
+              <PageHeading eyebrow="Explicar; simplificar">Cocientes de factoriales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">No hace falta calcular los factoriales enteros:</p>
@@ -202,16 +202,14 @@ export default function B27CombPermutaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Seis bancos</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Seis bancos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Toca a dos amigos del mismo banco para que se <strong>cambien de sitio</strong>. Consigue que los <strong>6 bancos</strong> tengan órdenes distintos.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

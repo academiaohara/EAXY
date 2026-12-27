@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -97,7 +97,7 @@ export default function N37LetrasNumeros() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · una cantidad desconocida">El montón egipcio</PageHeading>
+              <PageHeading eyebrow="Explicar; una cantidad desconocida">El montón egipcio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un papiro de hacia 1650 a. C.: el montón y un séptimo del montón suman 24. ¿Cuánto es el montón?</p>
@@ -142,7 +142,7 @@ export default function N37LetrasNumeros() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · generalizar">Una fórmula para todos los casos</PageHeading>
+              <PageHeading eyebrow="Explicar; generalizar">Una fórmula para todos los casos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un campo rectangular mide x de largo e y de ancho.</p>
@@ -179,7 +179,7 @@ export default function N37LetrasNumeros() {
           const rows = [1, 2, 3, 4, 5];
           return (
             <>
-              <PageHeading eyebrow="Explicar · la regla general">La regla de una máquina</PageHeading>
+              <PageHeading eyebrow="Explicar; la regla general">La regla de una máquina</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una máquina devuelve el doble del número que entra, más 3.</p>
@@ -243,14 +243,12 @@ export default function N37LetrasNumeros() {
         const xOut = (v: number) => Math.round((x0 + (v / 25) * w) * 100) / 100;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Deshacer la máquina</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Deshacer la máquina</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La máquina hace n → 2n + 3. Arrastra la entrada n hasta que la salida sea 17.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

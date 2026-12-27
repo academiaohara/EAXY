@@ -39,7 +39,7 @@ const check = () => {
 /** Cables del montaje: + con interruptor, interruptor con lámpara, lámpara con −, + con lámpara, interruptor con −, + con −. */
 const wires = (...on: number[]) => Array.from({ length: 6 }, (_, k) => on.includes(k));
 
-describe("Tecnología 1.º ESO · 06 Iniciación a la electricidad", () => {
+describe("Tecnología 1.º ESO; 06 Iniciación a la electricidad", () => {
   it("las siete lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("corriente-electrica-basica")).toBe("tec1-38");
     expect(notebookTopicForLesson("circuito-electrico-componentes")).toBe("tec1-39");
@@ -73,8 +73,8 @@ describe("Tecnología 1.º ESO · 06 Iniciación a la electricidad", () => {
     expect(checkStairs(2, 2).message).toMatch(/borne b2/);
     expect(checkGarland("serie", 3).ok).toBe(true);
     expect(checkGarland("paralelo", 3).message).toMatch(/se funden/);
-    expect(checkGarland("serie", 2).message).toMatch(/= 2,25 V, más de 1,5/);
-    expect(checkGarland("serie", 4).message).toMatch(/≈ 1,13 V, menos de 1,5/);
+    expect(checkGarland("serie", 2).message).toMatch(/=\s2,25\sV,\smás\sde\s1,5/);
+    expect(checkGarland("serie", 4).message).toMatch(/≈\s1,13\sV,\smenos\sde\s1,5/);
     expect(checkBoard(wires(0, 1, 2)).ok).toBe(true);
     expect(checkBoard(wires(0, 1, 2, 5)).message).toMatch(/Cortocircuito: con el interruptor abierto/);
     expect(checkBoard(wires(0, 1, 2, 4)).message).toMatch(/Cortocircuito: con el interruptor cerrado/);
@@ -158,5 +158,59 @@ describe("Tecnología 1.º ESO · 06 Iniciación a la electricidad", () => {
     press(control(/^fusible: /), "Enter", 2);
     expect(control("fusible: 10 A")).toBeTruthy();
     expect(check()).toBe("true");
+  });
+
+  it("ninguna página de reto contiene campos textbox", () => {
+    for (const [id, Lesson] of WITH_RETO) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+    }
+  });
+
+  it("las exploraciones interactivas de L38, L39 y L42 responden y actualizan su estado", () => {
+    openAt("tec1-38", 2);
+    render(<L38 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const plastic = screen.getByRole("button", { name: "Probar plástico" });
+    expect(plastic.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(plastic);
+    expect(plastic.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("AÍSLA")).toBeTruthy();
+    cleanup();
+
+    openAt("tec1-39", 1);
+    render(<L39 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const motorBtn = screen.getByRole("button", { name: "Probar receptor motor" });
+    expect(motorBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(motorBtn);
+    expect(motorBtn.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("receptor: movimiento")).toBeTruthy();
+    cleanup();
+
+    openAt("tec1-42", 1);
+    render(<L42 />);
+    const faultToggle = screen.getByRole("button", { name: "Fundir o reponer la segunda lámpara para comparar serie y paralelo" });
+    expect(faultToggle.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(faultToggle);
+    expect(faultToggle.getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByText("serie: ambas lucen débiles")).toBeTruthy();
+  });
+
+  it("ningún path ni polygon del Tema 06 contiene NaN ni Infinity", () => {
+    for (const [id, Lesson, pages] of LESSONS) {
+      for (let page = 0; page < pages; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of container.querySelectorAll("path, polygon")) {
+          const d = el.getAttribute("d") ?? "";
+          const points = el.getAttribute("points") ?? "";
+          expect(`${d} ${points}`).not.toMatch(/NaN|Infinity/);
+        }
+        cleanup();
+      }
+    }
   });
 });

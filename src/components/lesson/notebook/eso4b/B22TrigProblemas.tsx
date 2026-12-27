@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -81,7 +81,7 @@ export default function B22TrigProblemas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · altura inaccesible">Alturas con la sombra</PageHeading>
+              <PageHeading eyebrow="Explicar; altura inaccesible">Alturas con la sombra</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una torre da una sombra de 25 m cuando el sol está a 32° sobre el horizonte.</p>
@@ -120,7 +120,7 @@ export default function B22TrigProblemas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · triángulo isósceles">Partir en triángulos rectángulos</PageHeading>
+              <PageHeading eyebrow="Explicar; triángulo isósceles">Partir en triángulos rectángulos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Triángulo isósceles de base 10 cm con ángulos iguales de 70°.</p>
@@ -160,7 +160,7 @@ export default function B22TrigProblemas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · mirar hacia abajo">Ángulo de depresión</PageHeading>
+              <PageHeading eyebrow="Explicar; mirar hacia abajo">Ángulo de depresión</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Desde lo alto de un faro de 40 m se ve un barco 20° por debajo de la horizontal.</p>
@@ -209,16 +209,14 @@ export default function B22TrigProblemas() {
         const top = Y0 - state.h * M;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La copa toca el rayo</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La copa toca el rayo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   La sombra del árbol mide <strong>18 m</strong> y el sol está a <strong>40°</strong>. Estira o encoge el árbol hasta que su copa toque justo el rayo que pasa por el extremo de la sombra.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

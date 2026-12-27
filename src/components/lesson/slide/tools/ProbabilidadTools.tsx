@@ -45,7 +45,7 @@ export function UrnaArbolExplorador({ block }: { block: ToolBlock }) {
         <p className="text-base" style={{ color: MANIM.green }} data-testid="tool-urna-vv">{`P(verde y verde) = ${vv.n}/${vv.d} ≈ ${d3(fracValue(vv))}`}</p>
         <p className="text-base" style={{ color: MANIM.red }} data-testid="tool-urna-rr">{`P(roja y roja) = ${rr.n}/${rr.d} ≈ ${d3(fracValue(rr))}`}</p>
         <p className="text-base" style={{ color: MANIM.yellow }} data-testid="tool-urna-distintas">{`P(una de cada color) = ${distintas.n}/${distintas.d} ≈ ${d3(fracValue(distintas))}`}</p>
-        <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-urna-ramas">{`V,R: ${vr.n}/${vr.d} · R,V: ${rv.n}/${rv.d}`}</p>
+        <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-urna-ramas">{`V,R: ${vr.n}/${vr.d}; R,V: ${rv.n}/${rv.d}`}</p>
       </div>
     </Frame>
   );
@@ -100,7 +100,7 @@ export function DosDadosExplorador({ block }: { block: ToolBlock }) {
     >
       <div className="flex flex-col gap-1 text-[color:var(--stage-ink,#fff)]" data-testid="tool-readout">
         <p className="text-lg font-semibold" style={{ color: MANIM.yellow }} data-testid="tool-dados-p">{`P(${OPS.find((o) => o.id === op)!.label.toLowerCase()} ${cmp} ${k}) = ${favorable}/36 ≈ ${d3(favorable / 36)}`}</p>
-        <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-dados-dist">{`Distribución: ${[...dist.entries()].map(([v, n]) => `${v}: ${n}/36`).join(" · ")}`}</p>
+        <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-dados-dist">{`Distribución: ${[...dist.entries()].map(([v, n]) => `${v}: ${n}/36`).join("; ")}`}</p>
       </div>
       <svg viewBox="0 0 260 260" className="mx-auto w-full max-w-xs" aria-hidden data-testid="tool-dados">
         {Array.from({ length: 6 }, (_, i) => i + 1).map((a) =>

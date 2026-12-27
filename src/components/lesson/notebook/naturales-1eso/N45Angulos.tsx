@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -103,7 +103,7 @@ export default function N45Angulos() {
           const shown = beat === 0 ? 1 : beat === 1 ? 2 : 4;
           return (
             <>
-              <PageHeading eyebrow="Explicar · según la abertura">Tipos de ángulos</PageHeading>
+              <PageHeading eyebrow="Explicar; según la abertura">Tipos de ángulos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -148,7 +148,7 @@ export default function N45Angulos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · completar">Complementarios y suplementarios</PageHeading>
+              <PageHeading eyebrow="Explicar; completar">Complementarios y suplementarios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -187,7 +187,7 @@ export default function N45Angulos() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos rectas que se cortan">Opuestos por el vértice</PageHeading>
+              <PageHeading eyebrow="Explicar; dos rectas que se cortan">Opuestos por el vértice</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -225,15 +225,13 @@ export default function N45Angulos() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El complementario</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El complementario</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El ángulo α mide 26°. Arrastra G para construir en el transportador el complementario de α.</p>
                 <p className="nb-caption">El lado gira de 2° en 2°.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

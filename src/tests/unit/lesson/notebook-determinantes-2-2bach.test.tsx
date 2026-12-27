@@ -32,7 +32,7 @@ const tap = (name: string) => fireEvent.click(screen.getByRole("button", { name 
 const comprobar = () => fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
 const correct = () => screen.getByRole("status").getAttribute("data-correct");
 
-describe("2.º Bachillerato · 02 Determinantes (7 a 12)", () => {
+describe("2.º Bachillerato; 02 Determinantes (7 a 12)", () => {
   it("cada lección abre su libreta", () => {
     LESSONS.forEach(([slug], i) => expect(notebookTopicForLesson(`${slug}-2bach`)).toBe(key(i)));
   });
@@ -58,8 +58,16 @@ describe("2.º Bachillerato · 02 Determinantes (7 a 12)", () => {
       for (const page of [0, 1, 2, 3]) {
         openAt(key(i), page);
         render(<Lesson />);
-        if (page < 3) fireEvent.click(screen.getByRole("button", { name: "Ver todo" }));
-        else {
+        if (page < 3) {
+          const steps = screen.getAllByRole("button", { name: /^Ir al paso/ });
+          expect(steps.length).toBeGreaterThanOrEqual(4);
+          const frames = new Set<string>();
+          for (const step of steps) {
+            fireEvent.click(step);
+            frames.add(document.querySelector(".nb-graph")!.textContent!);
+          }
+          expect(frames.size, file + " · " + page).toBe(steps.length);
+        } else {
           expect(screen.queryByRole("textbox")).toBeNull();
           expect(screen.queryByRole("spinbutton")).toBeNull();
           comprobar();

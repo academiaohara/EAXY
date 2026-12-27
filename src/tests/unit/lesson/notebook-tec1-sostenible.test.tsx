@@ -37,7 +37,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Tecnología 1.º ESO · 08 Tecnología sostenible", () => {
+describe("Tecnología 1.º ESO; 08 Tecnología sostenible", () => {
   it("las siete lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("impacto-ambiental-productos-eso")).toBe("tec1-52");
     expect(notebookTopicForLesson("consumo-responsable-eso")).toBe("tec1-53");
@@ -61,12 +61,12 @@ describe("Tecnología 1.º ESO · 08 Tecnología sostenible", () => {
 
   it("los retos del tema", () => {
     expect(checkLifespan(5).ok).toBe(true);
-    expect(checkLifespan(2).message).toMatch(/70 ÷ 2 = 35 kg/);
-    expect(checkLifespan(3).message).toMatch(/70 ÷ 3 ≈ 23,3 kg/);
+    expect(checkLifespan(2).message).toMatch(/70\s÷\s2\s=\s35\skg/);
+    expect(checkLifespan(3).message).toMatch(/70\s÷\s3\s≈\s23,3\skg/);
     expect(checkLifespan(7).message).toMatch(/exactamente 14/);
     expect(checkLamp(2, 5).ok).toBe(true);
-    expect(checkLamp(0, 2).message).toMatch(/60 · 2 · 30 ÷ 1000 = 3,6 kWh al mes, más/);
-    expect(checkLamp(2, 4).message).toMatch(/= 0,96 kWh al mes, menos/);
+    expect(checkLamp(0, 2).message).toMatch(/60\s·\s2\s·\s30\s÷\s1000\s=\s3,6\skWh\sal\smes,\smás/);
+    expect(checkLamp(2, 4).message).toMatch(/=\s0,96\skWh\sal\smes,\smenos/);
     expect(checkBins(WASTE.map((w) => w.answer)).ok).toBe(true);
     expect(checkBins([4, 0, 3, 1, -1]).message).toMatch(/Queda.* 1 residuo sin/);
     expect(checkBins([4, 1, 3, 0, 2]).message).toMatch(/^La lata no va al azul/);
@@ -75,8 +75,8 @@ describe("Tecnología 1.º ESO · 08 Tecnología sostenible", () => {
     expect(checkCircle(50, 60).ok).toBe(true);
     expect(checkCircle(0, 20).message).toMatch(/80 kg, más de 20/);
     expect(checkRamp(5).ok).toBe(true);
-    expect(checkRamp(2).message).toMatch(/0,40 ÷ 2 · 100 = 20 %, más del 8/);
-    expect(checkRamp(6).message).toMatch(/≈ 6,7 %: cumple, pero/);
+    expect(checkRamp(2).message).toMatch(/0,40\s÷\s2\s·\s100\s=\s20\s%,\smás\sdel\s8/);
+    expect(checkRamp(6).message).toMatch(/≈\s6,7\s%:\scumple,\spero/);
   });
 
   it("cada hoja se dibuja en todos sus pasos y su título coincide con la pestaña", () => {
@@ -152,5 +152,60 @@ describe("Tecnología 1.º ESO · 08 Tecnología sostenible", () => {
     render(<L57 />);
     press(control(/^longitud: /), "ArrowRight", 6);
     expect(check()).toBe("true");
+  });
+
+  it("ninguna página de reto contiene campos textbox", () => {
+    for (const [id, Lesson] of WITH_RETO) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+    }
+  });
+
+  it("las exploraciones interactivas de L53, L54 y L57 responden y actualizan su estado", () => {
+    openAt("tec1-53", 1);
+    render(<L53 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const obsBtn = screen.getByRole("button", { name: "Alternar entre obsolescencia programada y percibida" });
+    expect(obsBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(obsBtn);
+    expect(obsBtn.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("Viendo: percibida")).toBeTruthy();
+    cleanup();
+
+    openAt("tec1-54", 1);
+    render(<L54 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const ledBtn = screen.getByRole("button", { name: "Comparar bombilla de 60 W frente a LED de 8 W en el gráfico de energía" });
+    expect(ledBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(ledBtn);
+    expect(ledBtn.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText(/40 Wh/)).toBeTruthy();
+    cleanup();
+
+    openAt("tec1-57", 1);
+    render(<L57 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const postureBtn = screen.getByRole("button", { name: "Comparar postura correcta frente a postura encorvada" });
+    expect(postureBtn.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(postureBtn);
+    expect(postureBtn.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("cuello forzado")).toBeTruthy();
+  });
+
+  it("ningún path ni polygon del Tema 08 contiene NaN ni Infinity", () => {
+    for (const [id, Lesson, pages] of LESSONS) {
+      for (let page = 0; page < pages; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of container.querySelectorAll("path, polygon")) {
+          const d = el.getAttribute("d") ?? "";
+          const points = el.getAttribute("points") ?? "";
+          expect(`${d} ${points}`).not.toMatch(/NaN|Infinity/);
+        }
+        cleanup();
+      }
+    }
   });
 });

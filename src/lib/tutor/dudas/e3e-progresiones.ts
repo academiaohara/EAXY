@@ -144,7 +144,7 @@ export const DUDAS_E3E_PROGRESIONES: ExerciseDoubts[] = [
   {
     id: "e3e-progresiones-dos-terminos",
     setId: "e3e-progresiones",
-    index: 2,
+    index: 4,
     course: "3.º de ESO",
     sections: [
       {
@@ -205,7 +205,7 @@ export const DUDAS_E3E_PROGRESIONES: ExerciseDoubts[] = [
   {
     id: "e3e-progresiones-gauss",
     setId: "e3e-progresiones",
-    index: 3,
+    index: 5,
     course: "3.º de ESO",
     sections: [
       {
@@ -264,7 +264,7 @@ export const DUDAS_E3E_PROGRESIONES: ExerciseDoubts[] = [
   {
     id: "e3e-progresiones-hucha",
     setId: "e3e-progresiones",
-    index: 4,
+    index: 8,
     course: "3.º de ESO",
     sections: [
       {
@@ -316,7 +316,7 @@ export const DUDAS_E3E_PROGRESIONES: ExerciseDoubts[] = [
   {
     id: "e3e-progresiones-pelota",
     setId: "e3e-progresiones",
-    index: 5,
+    index: 9,
     course: "3.º de ESO",
     sections: [
       {
@@ -379,6 +379,309 @@ export const DUDAS_E3E_PROGRESIONES: ExerciseDoubts[] = [
               { say: "En la realidad la vemos pararse cuando los botes son tan pequeños que no se notan." },
             ],
             result: { say: "Matemáticamente se acerca a 0 sin llegar." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-progresiones-carrera",
+    setId: "e3e-progresiones",
+    index: 2,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro3-car-aritmetica",
+            question: "¿Cómo sé que es aritmética?",
+            steps: [
+              { say: "Comprobamos que de un día al siguiente siempre sumamos la misma cantidad, 1,5 km." },
+            ],
+            result: { say: "Sumar siempre lo mismo es una progresión aritmética." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro3-car-n-1",
+            question: "¿Por qué n − 1 y no n?",
+            steps: [
+              { say: "Contamos los saltos: del día 1 al día 2 hay un salto; del día 1 al día n, n − 1 saltos." },
+            ],
+            result: { say: "La diferencia se suma una vez menos que el número del día." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro3-car-despejar",
+            question: "¿Cómo sale n − 1 = 8?",
+            steps: [
+              { say: "Restamos 3 a los dos lados: nos queda 12." },
+              { say: "Dividimos 12 entre 1,5: 8." },
+            ],
+            result: { say: "n − 1 = 8." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "pro3-car-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos 8 veces 1,5 a los 3 km del primer día: 3 + 12 = 15." },
+            ],
+            result: { say: "El día 9 corre 15 km." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-progresiones-halley",
+    setId: "e3e-progresiones",
+    index: 3,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro3-hal-cuarto",
+            question: "¿Por qué 1986 es a₄?",
+            steps: [
+              { say: "Contamos las visitas: la primera es la del descubrimiento y la de 1986 es la cuarta." },
+            ],
+            result: { say: "1986 ocupa el cuarto lugar." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro3-hal-tres",
+            question: "¿Por qué 3 veces 76?",
+            steps: [
+              { say: "Vamos hacia atrás del cuarto al primero: pasamos por el tercero y el segundo." },
+              { say: "Damos tres saltos de 76 años." },
+            ],
+            result: { say: "Retrocedemos 228 años." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro3-hal-siglo",
+            question: "¿2062 es del siglo XXI?",
+            steps: [
+              { say: "Recordamos que el siglo XXI va del año 2001 al 2100." },
+            ],
+            result: { say: "Sí: y la siguiente, 2138, ya cae en el XXII." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-progresiones-teatro",
+    setId: "e3e-progresiones",
+    index: 6,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro3-tea-siete",
+            question: "¿Por qué 7 y no 8?",
+            steps: [
+              { say: "Contamos los huecos entre las filas 1 y 8: 1-2, 2-3, … 7-8. Son 7." },
+            ],
+            result: { say: "Entre la fila 1 y la n hay n − 1 huecos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro3-tea-d",
+            question: "¿Cómo sale 0,75?",
+            steps: [
+              { say: "Restamos 9,75 − 4,5 = 5,25: lo que ocupan los 7 huecos." },
+              { say: "Dividimos entre 7: 0,75." },
+            ],
+            result: { say: "Cada hueco mide 0,75 m." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro3-tea-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos la octava con la fórmula: 4,5 + 7 · 0,75 = 9,75." },
+            ],
+            result: { say: "Coincide con el dato: la diferencia está bien." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-progresiones-medicamento",
+    setId: "e3e-progresiones",
+    index: 7,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro3-med-negativa",
+            question: "¿Una diferencia negativa?",
+            steps: [
+              { say: "Restamos 5 cada día, que es lo mismo que sumar −5." },
+            ],
+            result: { say: "Diferencia negativa: la progresión baja." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro3-med-ultimo",
+            question: "¿Para qué necesito el último?",
+            steps: [
+              { say: "Usamos la fórmula de la suma, que pide el primero y el último término." },
+            ],
+            result: { say: "El último día se toman 45 mg." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro3-med-gauss",
+            question: "¿Por qué funciona la fórmula?",
+            steps: [
+              { say: "Emparejamos el primero con el último: 100 + 45 = 145." },
+              { say: "Emparejamos el segundo con el penúltimo: 95 + 50 = 145. Todas las parejas suman igual." },
+              { say: "Contamos 6 parejas: 6 · 145 = 870." },
+            ],
+            result: { say: "Es el truco de Gauss." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-progresiones-bacterias",
+    setId: "e3e-progresiones",
+    index: 10,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro3-bac-24",
+            question: "¿Por qué 24?",
+            steps: [
+              { say: "Contamos los cuartos de hora que caben en 6 horas: 4 por hora." },
+            ],
+            result: { say: "Se dividen 24 veces." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro3-bac-geometrica",
+            question: "¿Por qué geométrica y no aritmética?",
+            steps: [
+              { say: "Comparamos: no sumamos siempre lo mismo, multiplicamos siempre por 2." },
+            ],
+            result: { say: "Multiplicar siempre por lo mismo es una progresión geométrica." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro3-bac-exponente",
+            question: "¿Por qué 2²⁴ y no 2²⁵?",
+            steps: [
+              { say: "Empezamos con 1 = 2⁰ bacterias: tras una división tenemos 2¹." },
+              { say: "Tras 24 divisiones tenemos 2²⁴." },
+            ],
+            result: { say: "El exponente cuenta las divisiones." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-progresiones-poblacion",
+    setId: "e3e-progresiones",
+    index: 11,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pro3-pob-razon",
+            question: "¿Por qué 1,025?",
+            steps: [
+              { say: "Sumamos al 100 % de la población su 2,5 %: el 102,5 %." },
+              { say: "Lo escribimos como decimal: 1,025." },
+            ],
+            result: { say: "Subir un 2,5 % es multiplicar por 1,025." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pro3-pob-no-25",
+            question: "¿Por qué no sumo 10 veces el 2,5 %?",
+            steps: [
+              { say: "Calculamos cada subida sobre la población del año anterior, que ya ha crecido." },
+              { say: "Si sumamos 25 %, nos saldrían 3,75 millones: nos quedamos cortos." },
+            ],
+            result: { say: "Las subidas se acumulan multiplicando." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pro3-pob-calculadora",
+            question: "¿Cómo calculo la potencia?",
+            steps: [
+              { say: "Tecleamos 1,025, la tecla de potencia y 10 en la calculadora." },
+            ],
+            result: { say: "Da 1,2800…" },
           },
         ],
       },

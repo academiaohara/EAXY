@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const PAN_SRC = "/lesson/notebook/sistemas-2-4esoa/barra-pan.png";
 const LECHE_SRC = "/lesson/notebook/sistemas-2-4esoa/carton-leche.png";
 
@@ -157,7 +158,7 @@ export default function A55ProblemasCompras() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · compras y tickets">De dos compras a dos ecuaciones</PageHeading>
+              <PageHeading eyebrow="Explicar; compras y tickets">De dos compras a dos ecuaciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -221,7 +222,7 @@ export default function A55ProblemasCompras() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · conteo y puntuación">Contar aciertos y errores</PageHeading>
+              <PageHeading eyebrow="Explicar; conteo y puntuación">Contar aciertos y errores</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -285,7 +286,7 @@ export default function A55ProblemasCompras() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · perímetro y área">Rectángulo con perímetro y área</PageHeading>
+              <PageHeading eyebrow="Explicar; perímetro y área">Rectángulo con perímetro y área</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -312,7 +313,7 @@ export default function A55ProblemasCompras() {
                       {beat >= 2 ? "y = 26 m" : "y = 66 − x"}
                     </text>
                     <text x={240} y={132} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.ink}>
-                      Área = x · y = 1 040 m²
+                      {hsub("Área = x · y = 1 040 m²")}
                     </text>
                     <text x={240} y={156} textAnchor="middle" fontSize={14} fill={C.muted}>
                       Perímetro = 2(x + y) = 132 m
@@ -322,11 +323,11 @@ export default function A55ProblemasCompras() {
                       <g>
                         <rect x={44} y={244} width={392} height={54} rx={8} fill={`${beat >= 2 ? C.tangent : C.point}18`} stroke={beat >= 2 ? C.tangent : C.point} strokeWidth={1.6} />
                         <text x={240} y={268} textAnchor="middle" fontSize={14} fontWeight={600} fill={beat >= 2 ? C.tangent : C.point}>
-                          {beat >= 2 ? "40 + 26 = 66 (P = 132 m)  ·  40 · 26 = 1 040 m² ✓" : "x² − 66x + 1 040 = 0  →  x = (66 ± 14) / 2"}
+                          {hsub(beat >= 2 ? "40 + 26 = 66 (P = 132 m)  ·  40 · 26 = 1 040 m² ✓" : "x² − 66x + 1 040 = 0  →  x = (66 ± 14) / 2")}
                         </text>
                         {beat >= 2 && (
                           <text x={240} y={288} textAnchor="middle" fontSize={12} fill={C.tangent}>
-                            Lado mayor: 40 m · Lado menor: 26 m
+                            Lado mayor: 40 m; Lado menor: 26 m
                           </text>
                         )}
                       </g>
@@ -347,7 +348,7 @@ export default function A55ProblemasCompras() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Pan y leche en la cesta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Pan y leche en la cesta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -355,12 +356,10 @@ export default function A55ProblemasCompras() {
                 </p>
                 <p>Arrastra cada punto sobre la escala de precios (pasos de 0,10 €) hasta cuadrar los dos tickets:</p>
                 <Note tone="blue">
-                  Barra de pan (p): {es(state.bread)} € · Litro de leche (l): {es(state.milk)} €
+                  Barra de pan (p): {es(state.bread)} €; Litro de leche (l): {es(state.milk)} €
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

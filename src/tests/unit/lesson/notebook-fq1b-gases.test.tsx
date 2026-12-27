@@ -30,7 +30,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Física y Química 1.º Bachillerato · 06 Gases y disoluciones", () => {
+describe("Física y Química 1.º Bachillerato; 06 Gases y disoluciones", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("variables-leyes-gases-fb1")).toBe("fq1b-21");
     expect(notebookTopicForLesson("ecuacion-gases-ideales-fb1")).toBe("fq1b-22");
@@ -129,5 +129,32 @@ describe("Física y Química 1.º Bachillerato · 06 Gases y disoluciones", () =
     press(control(/^glucosa: /), "ArrowRight", 19);
     press(control(/^glucosa: /), "ArrowLeft");
     expect(check()).toBe("true");
+  });
+
+  it("sin cuadros de texto en la página de reto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("geometría SVG libre de NaN e Infinity en todas las hojas", () => {
+    const attrs = ["d", "x1", "y1", "x2", "y2", "points"] as const;
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of Array.from(container.querySelectorAll("svg *"))) {
+          for (const attr of attrs) {
+            const v = el.getAttribute(attr);
+            if (v !== null) expect(v).not.toMatch(/NaN|Infinity/);
+          }
+        }
+        cleanup();
+      }
+    }
   });
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -66,7 +66,7 @@ export default function T41Radianes() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · unidad">El radián</PageHeading>
+              <PageHeading eyebrow="Explicar; unidad">El radián</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -110,7 +110,7 @@ export default function T41Radianes() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · equivalencias">Equivalencias</PageHeading>
+              <PageHeading eyebrow="Explicar; equivalencias">Equivalencias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -137,7 +137,7 @@ export default function T41Radianes() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · convertir">Pasar de grados a radianes</PageHeading>
+              <PageHeading eyebrow="Explicar; convertir">Pasar de grados a radianes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -164,16 +164,14 @@ export default function T41Radianes() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">3π/4 rad</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">3π/4 rad</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Gira el punto (salta de 15° en 15°) hasta el ángulo de <strong>3π/4 radianes</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

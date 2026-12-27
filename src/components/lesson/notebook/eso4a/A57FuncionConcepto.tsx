@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, PointOnCurve, Tag } from "../kit";
@@ -225,7 +225,7 @@ export default function A57FuncionConcepto() {
           const sueldo = salaryFn(state.hours);
           return (
             <>
-              <PageHeading eyebrow="Explicar · variables y notación">Una función liga dos variables</PageHeading>
+              <PageHeading eyebrow="Explicar; variables y notación">Una función liga dos variables</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -288,7 +288,7 @@ export default function A57FuncionConcepto() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · test de la recta vertical">Un único valor para cada x</PageHeading>
+              <PageHeading eyebrow="Explicar; test de la recta vertical">Un único valor para cada x</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -358,7 +358,7 @@ export default function A57FuncionConcepto() {
           const ej = Math.round(plantsFn(state.alt));
           return (
             <>
-              <PageHeading eyebrow="Explorar · proyección sobre los ejes">Dominio y recorrido</PageHeading>
+              <PageHeading eyebrow="Explorar; proyección sobre los ejes">Dominio y recorrido</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -442,7 +442,7 @@ export default function A57FuncionConcepto() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Dominio, recorrido y función</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Dominio, recorrido y función</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -454,9 +454,7 @@ export default function A57FuncionConcepto() {
                   <br />• El valor <strong>máximo</strong> se alcanza en <strong>(4, 6)</strong>.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

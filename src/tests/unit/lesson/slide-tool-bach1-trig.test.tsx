@@ -27,7 +27,7 @@ describe("radianes-explorador", () => {
 describe("circulo-trig-explorador", () => {
   it("150°: cuadrante II, seno 1/2, coseno −√3/2", () => {
     render(<SlideTool block={{ kind: "tool", tool: "circulo-trig-explorador", initial: [150] }} />);
-    expect(screen.getByTestId("tool-ct-cuadrante")).toHaveTextContent("cuadrante 2 · referencia 30°");
+    expect(screen.getByTestId("tool-ct-cuadrante")).toHaveTextContent("cuadrante 2; referencia 30°");
     expect(screen.getByTestId("tool-ct-sen")).toHaveTextContent("0,5");
     expect(screen.getByTestId("tool-ct-cos")).toHaveTextContent("−0,866");
     expect(screen.getByTestId("tool-ct-cos")).toHaveTextContent("−√3/2");

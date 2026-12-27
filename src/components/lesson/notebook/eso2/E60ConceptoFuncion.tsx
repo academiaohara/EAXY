@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, INK, Note, PageHeading, Sketch, type Plot } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Tag } from "../kit";
@@ -244,7 +244,7 @@ export default function E60ConceptoFuncion() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos variables">Las gráficas describen relaciones</PageHeading>
+              <PageHeading eyebrow="Explicar; dos variables">Las gráficas describen relaciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -323,7 +323,7 @@ export default function E60ConceptoFuncion() {
           const cutColor = beat === 0 ? C.tangent : INK.red;
           return (
             <>
-              <PageHeading eyebrow="Explicar · criterio de la vertical">¿Es una función?</PageHeading>
+              <PageHeading eyebrow="Explicar; criterio de la vertical">¿Es una función?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -399,7 +399,7 @@ export default function E60ConceptoFuncion() {
           const place = inspectTagPlace(state.inspectX);
           return (
             <>
-              <PageHeading eyebrow="Explorar · lectura de puntos">Leer un valor en la gráfica</PageHeading>
+              <PageHeading eyebrow="Explorar; lectura de puntos">Leer un valor en la gráfica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -485,7 +485,7 @@ export default function E60ConceptoFuncion() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Demuestra que no es función</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Demuestra que no es función</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -494,9 +494,7 @@ export default function E60ConceptoFuncion() {
                 </p>
                 <Note tone="blue">La línea discontinua es la vertical que pasa por P.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

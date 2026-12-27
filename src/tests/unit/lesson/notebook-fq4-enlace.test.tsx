@@ -26,7 +26,7 @@ function ammonia(bonds: number[]) {
   return bonds.reduce((acc, n, i) => Array.from({ length: n }).reduce<typeof acc>((a) => addBond(a, "N1", `H${i + 1}`), acc), m);
 }
 
-describe("Física y Química 4.º ESO · 03 Enlace químico", () => {
+describe("Física y Química 4.º ESO; 03 Enlace químico", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     const slugs = ["enlace-ionico-redes-cristalinas", "enlace-covalente-lewis-geometria", "enlace-metalico-propiedades-sustancias", "fuerzas-intermoleculares"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq4`)).toBe(`fq4-${String(7 + i).padStart(2, "0")}`));
@@ -63,9 +63,9 @@ describe("Física y Química 4.º ESO · 03 Enlace químico", () => {
     expect(checkHammer(0, 1).message).toMatch(/metal/);
     expect(checkHammer(2, 2).message).toMatch(/2 posiciones/);
     expect(checkBoiling(20).ok).toBe(true);
-    expect(checkBoiling(-180).message).toMatch(/los tres siguen líquidos/);
+    expect(checkBoiling(-180).message).toMatch(/agua sigue sólida/);
     expect(checkBoiling(-100).message).toMatch(/A −100 °C.*HCl sigue líquido/);
-    expect(checkBoiling(120).message).toMatch(/también hierve el agua/);
+    expect(checkBoiling(120).message).toMatch(/punto de ebullición/);
   });
 
   it("cada hoja se dibuja en todos sus pasos y su título coincide con la pestaña", () => {
@@ -96,6 +96,21 @@ describe("Física y Química 4.º ESO · 03 Enlace químico", () => {
     }
   });
 
+  it("distingue el hielo del agua líquida en la cámara", () => {
+    for (const t of [-80, -40, 0, 100]) expect(checkBoiling(t).ok).toBe(false);
+    expect(checkBoiling(80).ok).toBe(true);
+    openAt("fq4-10", 2);
+    render(<L10 />);
+    const click = (name:string) => fireEvent.click(screen.getByRole("button", { name }));
+    click("Ensayar a -40 °C");
+    expect(screen.getAllByText("Gas")).toHaveLength(2);
+    expect(screen.getByText("Sólido")).toBeInTheDocument();
+    click("Ensayar a 20 °C");
+    expect(screen.getByText("Líquido")).toBeInTheDocument();
+    click("Comprobar construcción");
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+  });
+
   it("los iones cambian de carga pulsándolos", () => {
     openAt("fq4-07", 2);
     render(<L07 />);
@@ -103,5 +118,38 @@ describe("Física y Química 4.º ESO · 03 Enlace químico", () => {
     fireEvent.keyDown(screen.getByRole("button", { name: /^Anión de carga 1−/ }), { key: "Enter" });
     fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
     expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("los retos no usan cuadros de texto para teclear respuestas", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("las geometrías SVG de todas las hojas carecen de NaN o Infinity", () => {
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (let k = 0; k < 6; k += 1) {
+          for (const el of container.querySelectorAll("path, line, polygon, polyline")) {
+            for (const attr of ["d", "x1", "y1", "x2", "y2", "points"]) {
+              const v = el.getAttribute(attr);
+              if (v !== null) {
+                expect(v).not.toMatch(/NaN|Infinity/);
+              }
+            }
+          }
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
+    }
   });
 });

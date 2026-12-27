@@ -119,7 +119,7 @@ export const DUDAS_E2E_SEXAGESIMAL: ExerciseDoubts[] = [
   {
     id: "e2e-sexagesimal-dividir",
     setId: "e2e-sexagesimal",
-    index: 2,
+    index: 3,
     course: "2.º de ESO",
     sections: [
       {
@@ -171,7 +171,7 @@ export const DUDAS_E2E_SEXAGESIMAL: ExerciseDoubts[] = [
   {
     id: "e2e-sexagesimal-segundos",
     setId: "e2e-sexagesimal",
-    index: 3,
+    index: 4,
     course: "2.º de ESO",
     sections: [
       {
@@ -222,7 +222,7 @@ export const DUDAS_E2E_SEXAGESIMAL: ExerciseDoubts[] = [
   {
     id: "e2e-sexagesimal-angulos",
     setId: "e2e-sexagesimal",
-    index: 4,
+    index: 7,
     course: "2.º de ESO",
     sections: [
       {
@@ -301,7 +301,7 @@ export const DUDAS_E2E_SEXAGESIMAL: ExerciseDoubts[] = [
   {
     id: "e2e-sexagesimal-decimal",
     setId: "e2e-sexagesimal",
-    index: 5,
+    index: 8,
     course: "2.º de ESO",
     sections: [
       {
@@ -357,6 +357,310 @@ export const DUDAS_E2E_SEXAGESIMAL: ExerciseDoubts[] = [
               { say: "Sumamos.", tex: String.raw`25 + 0{,}35 + 0{,}01 = 25{,}36` },
             ],
             result: { say: "Sale 25,36°: está bien." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-sexagesimal-salmon",
+    setId: "e2e-sexagesimal",
+    index: 2,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sex2-sal-multiplicar",
+            question: "¿Por qué se multiplica?",
+            steps: [
+              { say: "Pensamos en un caso fácil: 2 kg costarían 2 veces 9,75 €." },
+              { say: "Con 1,083 kg hacemos lo mismo: multiplicamos el peso por el precio del kilo." },
+            ],
+            result: { say: "Precio total = kilos por euros cada kilo." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sex2-sal-sin-comas",
+            question: "¿Puedo quitar las comas sin más?",
+            steps: [
+              { say: "Quitamos las comas para multiplicar cómodo, y apuntamos cuántas cifras decimales había." },
+              { say: "Las volvemos a poner al final." },
+            ],
+            result: { say: "Sí, siempre que luego coloquemos bien la coma." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sex2-sal-coma",
+            question: "¿Por qué cinco cifras decimales?",
+            steps: [
+              { say: "Contamos: 1,083 tiene tres cifras detrás de la coma y 9,75 tiene dos." },
+              { say: "Sumamos: 3 + 2 = 5 cifras decimales en el resultado." },
+            ],
+            result: { say: "El producto lleva tantos decimales como los dos factores juntos." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sex2-sal-redondeo",
+            question: "¿Por qué 10,56 y no 10,55?",
+            steps: [
+              { say: "Nos quedamos con dos decimales, los céntimos: 10,55|925." },
+              { say: "Miramos la primera cifra que quitamos: es un 9, mayor o igual que 5." },
+              { say: "Subimos una unidad la última cifra que dejamos: 10,56." },
+            ],
+            result: { say: "Redondeamos hacia arriba porque la cifra siguiente es un 9." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-sexagesimal-dosis",
+    setId: "e2e-sexagesimal",
+    index: 5,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sex2-dos-gramos",
+            question: "¿Por qué pasamos a gramos al principio?",
+            steps: [
+              { say: "Nos piden la respuesta en gramos." },
+              { say: "Si dividimos en kilos, nos sale 0,00056 kg y luego tenemos que pasarlo a gramos igualmente." },
+            ],
+            result: { say: "Cambiamos antes para trabajar con números más cómodos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sex2-dos-dividir",
+            question: "¿Por qué dividimos 1 960 entre 3 500 y no al revés?",
+            steps: [
+              { say: "Repartimos la cantidad total entre el número de partes." },
+              { say: "El total son los gramos; las partes, las dosis." },
+            ],
+            result: { say: "Gramos totales entre número de dosis." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sex2-dos-cociente",
+            question: "¿Cómo se hace la división?",
+            steps: [
+              { say: "Simplificamos quitando un cero a cada número.", tex: String.raw`196 : 350` },
+              { say: "Añadimos un cero y la coma: 1 960 entre 350 da 5 y sobran 210." },
+              { say: "Bajamos otro cero: 2 100 entre 350 da 6 justo.", tex: String.raw`0{,}56` },
+            ],
+            result: { say: "La división es exacta: 0,56 g." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-sexagesimal-autobus",
+    setId: "e2e-sexagesimal",
+    index: 6,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sex2-bus-no-112",
+            question: "¿Por qué no vale 1,12 horas?",
+            steps: [
+              { say: "Recordamos que una hora tiene 60 minutos, no 100." },
+              { say: "Calculamos 12 minutos en horas: 12 : 60 = 0,2. Son 1,2 horas, no 1,12." },
+            ],
+            result: { say: "Los minutos no son décimas de hora: pasamos todo a minutos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sex2-bus-misma",
+            question: "¿Hace falta pasar también las 12 horas?",
+            steps: [
+              { say: "Dividimos dos tiempos: tienen que estar en la misma unidad." },
+            ],
+            result: { say: "Sí: minutos entre minutos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sex2-bus-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Multiplicamos 10 vueltas por 1 h 12 min: 10 h y 120 min." },
+              { say: "Pasamos 120 min a horas: 2 h. En total, 12 h." },
+            ],
+            result: { say: "Cuadra: 10 vueltas llenan las 12 horas." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-sexagesimal-camion",
+    setId: "e2e-sexagesimal",
+    index: 9,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sex2-cam-dividir",
+            question: "¿Por qué dividimos 300 entre 90?",
+            steps: [
+              { say: "Contamos cuántas veces caben 90 km en 300 km: una por cada hora." },
+              { say: "Caben 3 veces enteras: 270 km, y nos sobran 30 km." },
+            ],
+            result: { say: "Tiempo = distancia entre velocidad." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sex2-cam-tercio",
+            question: "¿De dónde sale un tercio?",
+            steps: [
+              { say: "Comparamos los 30 km que faltan con los 90 km de una hora.", tex: String.raw`\frac{30}{90} = \frac{1}{3}` },
+            ],
+            result: { say: "Le falta la tercera parte de una hora." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sex2-cam-minutos",
+            question: "¿Por qué multiplicamos por 60?",
+            steps: [
+              { say: "Una hora tiene 60 minutos; la tercera parte de 60 la calculamos dividiendo entre 3.", tex: String.raw`60 : 3 = 20` },
+            ],
+            result: { say: "Un tercio de hora son 20 minutos." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sex2-cam-error",
+            question: "¿Por qué 3,33 horas no son 3 h 33 min?",
+            steps: [
+              { say: "Leemos 0,33 como 33 centésimas de hora, no como 33 minutos." },
+              { say: "Multiplicamos por 60 para pasarlo a minutos.", tex: String.raw`0{,}333\ldots \cdot 60 = 20` },
+            ],
+            result: { say: "La parte decimal de las horas se multiplica por 60." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-sexagesimal-fiesta",
+    setId: "e2e-sexagesimal",
+    index: 10,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sex2-fie-por-partes",
+            question: "¿Por qué no lo sumamos todo de golpe?",
+            steps: [
+              { say: "Calculamos primero lo que cuesta cada cosa: unas van por unidades y otras por kilos." },
+              { say: "Cuando tenemos todos los precios, los sumamos." },
+            ],
+            result: { say: "Primero cada producto, después la suma." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sex2-fie-jamon",
+            question: "¿Cómo sale 31,08?",
+            steps: [
+              { say: "Multiplicamos sin comas.", tex: String.raw`112 \cdot 2\,775 = 310\,800` },
+              { say: "Ponemos cuatro decimales, dos de cada factor: 31,0800." },
+            ],
+            result: { say: "El jamón cuesta 31,08 €." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sex2-fie-gramos",
+            question: "¿Por qué 350 g son 0,35 kg?",
+            steps: [
+              { say: "Dividimos entre 1 000 para pasar de gramos a kilos: movemos la coma tres lugares." },
+            ],
+            result: { say: "350 g = 0,35 kg." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sex2-fie-suma",
+            question: "¿Cómo sumo tantos decimales sin liarme?",
+            steps: [
+              { say: "Colocamos los números en columna, con las comas una debajo de otra." },
+              { say: "Sumamos de derecha a izquierda, como siempre." },
+            ],
+            result: { say: "Con las comas alineadas sale 53,23 €." },
+          },
+        ],
+      },
+      {
+        at: 5,
+        doubts: [
+          {
+            id: "sex2-fie-redondeo",
+            question: "¿Y si cada uno pone 4,09 € falta dinero?",
+            steps: [
+              { say: "Multiplicamos: 13 · 4,09 = 53,17 €; nos faltan 6 céntimos." },
+              { say: "Si ponen 4,10 € cada uno, juntamos 53,30 € y sobran 7 céntimos." },
+            ],
+            result: { say: "En la práctica ponen 4,10 € cada uno." },
           },
         ],
       },

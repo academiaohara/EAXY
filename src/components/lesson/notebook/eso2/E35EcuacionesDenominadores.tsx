@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -180,7 +180,7 @@ export default function E35EcuacionesDenominadores() {
           const X0 = 100;
           return (
             <>
-              <PageHeading eyebrow="Explicar · trozos iguales">Multiplicar por el m.c.m.</PageHeading>
+              <PageHeading eyebrow="Explicar; trozos iguales">Multiplicar por el m.c.m.</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -236,7 +236,7 @@ export default function E35EcuacionesDenominadores() {
           const U = 12;
           return (
             <>
-              <PageHeading eyebrow="Explicar · también los enteros">Multiplicar todos los términos</PageHeading>
+              <PageHeading eyebrow="Explicar; también los enteros">Multiplicar todos los términos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -314,7 +314,7 @@ export default function E35EcuacionesDenominadores() {
           const groupX = (g: number) => X0 + g * 112;
           return (
             <>
-              <PageHeading eyebrow="Explicar · paréntesis en el numerador">Numeradores con varios términos</PageHeading>
+              <PageHeading eyebrow="Explicar; paréntesis en el numerador">Numeradores con varios términos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>La raya de fracción agrupa todo el numerador. Al multiplicar por el m.c.m., el numerador va entre paréntesis.</p>
@@ -377,7 +377,7 @@ export default function E35EcuacionesDenominadores() {
         const cuts = Array.from({ length: m - 1 }, (_, k) => RX0 + ((k + 1) * barW) / m);
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Quita denominadores</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Quita denominadores</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -388,9 +388,7 @@ export default function E35EcuacionesDenominadores() {
                   Después arrastra el <strong>extremo</strong> de la barra para darle a x la longitud que cumple la ecuación. Las cinco casillas de abajo miden 5.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

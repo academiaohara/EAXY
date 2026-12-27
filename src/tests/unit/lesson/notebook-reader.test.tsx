@@ -121,6 +121,34 @@ describe("notebook reading", () => {
     expect(screen.getByRole("group", { name: "Explicación paso a paso" })).toBeInTheDocument();
   });
 
+  it("allows hiding side pagination dots while keeping normal notebooks paginated", () => {
+    const { rerender } = render(
+      <Notebook
+        lessonId="hidden-dots"
+        title="Sin puntos"
+        level="ESO"
+        pages={["Uno", "Dos"]}
+        hidePagination
+        onReset={() => {}}
+      >
+        {(page) => <p>Hoja {page + 1}</p>}
+      </Notebook>,
+    );
+    expect(screen.queryByRole("navigation", { name: "Hojas del cuaderno" })).toBeNull();
+    rerender(
+      <Notebook
+        lessonId="visible-dots"
+        title="Con puntos"
+        level="ESO"
+        pages={["Uno", "Dos"]}
+        onReset={() => {}}
+      >
+        {(page) => <p>Hoja {page + 1}</p>}
+      </Notebook>,
+    );
+    expect(screen.getByRole("navigation", { name: "Hojas del cuaderno" })).toBeInTheDocument();
+  });
+
   it("opens the tutor panel without a backdrop shadow over the sheet", () => {
     render(
       <Notebook

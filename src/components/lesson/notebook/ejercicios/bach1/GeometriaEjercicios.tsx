@@ -34,6 +34,18 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`x - 3y + 5 = 0`,
   },
   {
+    title: "Dividir un segmento en tres",
+    level: "basico",
+    lesson: 2,
+    statement: String.raw`Halla los puntos que dividen el segmento de extremos $P(1,\ -3)$ y $Q(7,\ 6)$ en tres partes iguales.`,
+    steps: [
+      { tex: String.raw`\overrightarrow{PQ} = (6,\ 9) \;\Rightarrow\; \frac{1}{3}\overrightarrow{PQ} = (2,\ 3)`, say: "Calculamos el vector y tomamos su tercera parte." },
+      { tex: String.raw`P + (2,\ 3) = (3,\ 0)`, say: "Avanzamos un tercio desde P." },
+      { tex: String.raw`(3,\ 0) + (2,\ 3) = (5,\ 3)`, say: "Avanzamos otro tercio." },
+    ],
+    answer: "(3, 0) y (5, 3)",
+  },
+  {
     title: "Posición relativa",
     level: "medio",
     lesson: 6,
@@ -54,6 +66,31 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`d = \frac{|9 + 4 - 3|}{\sqrt{9 + 16}} = \frac{10}{5} = 2`, say: "Sustituimos el punto en la ecuación.", fig: { from: 0 } },
     ],
     answer: "La distancia es 2",
+  },
+  {
+    title: "El ángulo de las diagonales",
+    level: "medio",
+    lesson: 3,
+    statement: String.raw`Calcula el ángulo agudo que forman las diagonales del rectángulo de vértices $A(1,\ 1)$, $B(5,\ 1)$, $C(5,\ 4)$ y $D(1,\ 4)$.`,
+    steps: [
+      { tex: String.raw`\overrightarrow{AC} = (4,\ 3) \qquad \overrightarrow{BD} = (-4,\ 3)`, say: "Calculamos los vectores de las diagonales." },
+      { tex: String.raw`\cos\alpha = \frac{|-16 + 9|}{5 \cdot 5} = \frac{7}{25}`, say: "Producto escalar entre producto de módulos; el valor absoluto da el ángulo agudo." },
+      { tex: String.raw`\alpha \approx 73{,}74^\circ`, say: "Sacamos el ángulo." },
+    ],
+    answer: "Unos 73,74°",
+  },
+  {
+    title: "Dos rectas que se cortan",
+    level: "medio",
+    lesson: 6,
+    statement: String.raw`Estudia la posición de $r: 2x - y + 1 = 0$ y $s: x + 3y - 10 = 0$; si se cortan, halla el punto y el ángulo.`,
+    steps: [
+      { tex: String.raw`\frac{2}{1} \neq \frac{-1}{3}`, say: "Los coeficientes no son proporcionales: las rectas se cortan." },
+      { tex: String.raw`y = 2x + 1 \;\Rightarrow\; x + 6x + 3 - 10 = 0 \;\Rightarrow\; (1,\ 3)`, say: "Resolvemos el sistema por sustitución." },
+      { tex: String.raw`\cos\alpha = \frac{|2 \cdot 1 + (-1) \cdot 3|}{\sqrt{5}\,\sqrt{10}} = \frac{1}{\sqrt{50}}`, say: "Usamos los vectores normales (2, −1) y (1, 3)." },
+      { tex: String.raw`\alpha \approx 81{,}87^\circ`, say: "Sacamos el ángulo." },
+    ],
+    answer: "Se cortan en (1, 3) formando unos 81,87°",
   },
   {
     title: "Centro y radio de una circunferencia",
@@ -80,6 +117,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "a = 5, b = 3, focos (±4, 0) y e = 0,8",
     answerTex: String.raw`a = 5 \quad b = 3 \quad F(\pm 4,\ 0) \quad e = 0{,}8`,
+  },
+  {
+    title: "Área con la distancia",
+    level: "reto",
+    lesson: 7,
+    statement: String.raw`Calcula el área del triángulo de vértices $A(1,\ 1)$, $B(5,\ 4)$ y $C(2,\ 6)$.`,
+    steps: [
+      { tex: String.raw`|\overrightarrow{AB}| = |(4,\ 3)| = 5`, say: "Tomamos AB como base." },
+      { tex: String.raw`AB: \ 3x - 4y + 1 = 0`, say: "Escribimos la recta AB con vector normal (3, −4)." },
+      { tex: String.raw`h = d(C,\ AB) = \frac{|6 - 24 + 1|}{5} = \frac{17}{5}`, say: "La altura es la distancia de C a la recta AB." },
+      { tex: String.raw`S = \frac{5 \cdot \frac{17}{5}}{2} = 8{,}5`, say: "Base por altura entre dos." },
+    ],
+    answer: "8,5 unidades cuadradas",
   },
 ];
 
@@ -229,7 +279,18 @@ function Elipse({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Vectores, Recta, Paralelas, Distancia, Circunferencia, Elipse];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Vectores,
+  Recta,
+  null,
+  Paralelas,
+  Distancia,
+  null,
+  null,
+  Circunferencia,
+  Elipse,
+  null,
+];
 
 export default function GeometriaEjercicios() {
   return <ExerciseNotebook id="e1b-geometria" title="Geometría" level="1.º de Bachillerato" exercises={EXERCISES} figures={FIGURES} />;

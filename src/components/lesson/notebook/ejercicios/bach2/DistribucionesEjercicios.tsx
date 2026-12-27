@@ -35,6 +35,18 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`P(X = 2) = 0{,}3087`,
   },
   {
+    title: "El juego de las cuatro monedas",
+    level: "basico",
+    lesson: 2,
+    statement: "Lanzamos 4 monedas: por cada cara ganamos 5 € y por cada cruz pagamos 3 €. ¿Cuánto esperamos ganar por partida?",
+    steps: [
+      { tex: String.raw`G = 5X - 3\,(4 - X) = 8X - 12`, say: "Con X caras, hay 4 − X cruces." },
+      { tex: String.raw`E(X) = 4 \cdot \frac{1}{2} = 2`, say: "X es binomial de n = 4 y p = 1/2." },
+      { tex: String.raw`E(G) = 8 \cdot 2 - 12 = 4 \text{ €}`, say: "La esperanza de una expresión lineal se calcula sustituyendo." },
+    ],
+    answer: "4 € por partida",
+  },
+  {
     title: "Media y desviación de una binomial",
     level: "medio",
     lesson: 4,
@@ -57,6 +69,30 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "El 93,32 %",
     answerTex: String.raw`P(X < 185) = 0{,}9332`,
+  },
+  {
+    title: "Una función de densidad",
+    level: "medio",
+    lesson: 6,
+    statement: String.raw`Halla $k$ para que $f(x) = kx$ en $[0,\ 2]$ (y 0 fuera) sea una función de densidad, y calcula $P(X < 1)$.`,
+    steps: [
+      { tex: String.raw`\int_0^2 kx\,dx = k \left[\frac{x^2}{2}\right]_0^2 = 2k = 1`, say: "El área total bajo una densidad es 1." },
+      { tex: String.raw`k = \frac{1}{2}`, say: "Despejamos." },
+      { tex: String.raw`P(X < 1) = \int_0^1 \frac{x}{2}\,dx = \frac{1}{4}`, say: "La probabilidad es el área hasta 1." },
+    ],
+    answer: "k = 1/2 y P(X < 1) = 1/4",
+    answerTex: String.raw`k = \frac{1}{2} \qquad P(X < 1) = \frac{1}{4}`,
+  },
+  {
+    title: "Las notas de un examen",
+    level: "medio",
+    lesson: 9,
+    statement: "Las notas de un examen siguen una normal de media 6 y desviación típica 1,5. ¿Qué porcentaje de alumnos saca más de un 7,5?",
+    steps: [
+      { tex: String.raw`Z = \frac{7{,}5 - 6}{1{,}5} = 1`, say: "Tipificamos la nota." },
+      { tex: String.raw`P(Z > 1) = 1 - 0{,}8413 = 0{,}1587`, say: "Miramos la tabla y restamos de 1." },
+    ],
+    answer: "Un 15,87 %",
   },
   {
     title: "Probabilidad entre dos valores",
@@ -82,6 +118,18 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "(48,04; 51,96)",
     answerTex: String.raw`(48{,}04;\ 51{,}96)`,
+  },
+  {
+    title: "De binomial a normal",
+    level: "reto",
+    lesson: 10,
+    statement: "Lanzamos un dado 720 veces. ¿Qué probabilidad hay de sacar entre 110 y 130 seises, ambos incluidos?",
+    steps: [
+      { tex: String.raw`\mu = 720 \cdot \frac{1}{6} = 120 \qquad \sigma = \sqrt{720 \cdot \frac{1}{6} \cdot \frac{5}{6}} = 10`, say: "Calculamos media y desviación de la binomial." },
+      { tex: String.raw`P(109{,}5 \le Y \le 130{,}5)`, say: "Aproximamos por una normal N(120, 10) con corrección de continuidad." },
+      { tex: String.raw`P(-1{,}05 \le Z \le 1{,}05) = 2 \cdot 0{,}8531 - 1 = 0{,}7062`, say: "Tipificamos y usamos la simetría." },
+    ],
+    answer: "Unos 0,706",
   },
 ];
 
@@ -197,7 +245,18 @@ function Intervalo({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [DosMonedas, Binomial, null, Menor, Entre, Intervalo];
+const FIGURES: (ExerciseFigure | null)[] = [
+  DosMonedas,
+  Binomial,
+  null,
+  null,
+  Menor,
+  null,
+  null,
+  Entre,
+  Intervalo,
+  null,
+];
 
 export default function DistribucionesEjercicios() {
   return (

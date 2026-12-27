@@ -464,7 +464,7 @@ export function LaminaExplorador({ block }: { block: ToolBlock }) {
             <rect x={260} y={180} width={140} height={40} />
             <line x1={260} y1={200} x2={400} y2={200} />
             <text x={266} y={194} fill={MANIM.orange} fontSize={10} stroke="none">
-              Título · Nombre
+              Título; Nombre
             </text>
           </g>
         ) : null}

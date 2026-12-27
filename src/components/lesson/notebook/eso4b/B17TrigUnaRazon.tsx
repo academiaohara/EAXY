@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -63,7 +63,7 @@ export default function B17TrigUnaRazon() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · del coseno a las demás">Conocido el coseno</PageHeading>
+              <PageHeading eyebrow="Explicar; del coseno a las demás">Conocido el coseno</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">cos α = 0,63, α agudo.</p>
@@ -89,7 +89,7 @@ export default function B17TrigUnaRazon() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un caso exacto">Seno desde el coseno</PageHeading>
+              <PageHeading eyebrow="Explicar; un caso exacto">Seno desde el coseno</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">cos α = 0,8</p>
@@ -115,7 +115,7 @@ export default function B17TrigUnaRazon() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · desde la tangente">Conocida la tangente</PageHeading>
+              <PageHeading eyebrow="Explicar; desde la tangente">Conocida la tangente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">tg α = 2, α agudo.</p>
@@ -140,16 +140,14 @@ export default function B17TrigUnaRazon() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">tg α = 1/2</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">tg α = 1/2</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra <strong>P</strong> hasta que la recta OP corte la vertical x = 1 a altura <strong>0,5</strong>: entonces tg α = 1/2.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

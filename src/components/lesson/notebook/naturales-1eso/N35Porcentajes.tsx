@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -102,7 +102,7 @@ export default function N35Porcentajes() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · por ciento">Partes de cada 100</PageHeading>
+              <PageHeading eyebrow="Explicar; por ciento">Partes de cada 100</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -130,7 +130,7 @@ export default function N35Porcentajes() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dividir entre 100 y multiplicar">El a % de una cantidad</PageHeading>
+              <PageHeading eyebrow="Explicar; dividir entre 100 y multiplicar">El a % de una cantidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">En un aparcamiento hay 300 coches y el 20 % son rojos.</p>
@@ -154,7 +154,7 @@ export default function N35Porcentajes() {
                       </text>
                     ))}
                     <text x={240} y={90} textAnchor="middle" fontSize={15} fill={C.muted}>
-                      300 coches · cada trozo es el 10 %
+                      300 coches; cada trozo es el 10 %
                     </text>
                     {beat >= 1 && (
                       <text x={72} y={200} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.derivative}>
@@ -174,7 +174,7 @@ export default function N35Porcentajes() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · cálculo mental">Porcentajes de cabeza</PageHeading>
+              <PageHeading eyebrow="Explicar; cálculo mental">Porcentajes de cabeza</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -210,14 +210,12 @@ export default function N35Porcentajes() {
         const u = 44;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El 35 % de la cuadrícula</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El 35 % de la cuadrícula</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La cuadrícula tiene 40 casillas. Pulsa casillas hasta colorear el 35 %.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

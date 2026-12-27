@@ -186,7 +186,7 @@ export const DUDAS_E2B_DISTRIBUCIONES: ExerciseDoubts[] = [
   {
     id: "e2b-distribuciones-media-binomial",
     setId: "e2b-distribuciones",
-    index: 2,
+    index: 3,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -250,7 +250,7 @@ export const DUDAS_E2B_DISTRIBUCIONES: ExerciseDoubts[] = [
   {
     id: "e2b-distribuciones-tipificar",
     setId: "e2b-distribuciones",
-    index: 3,
+    index: 4,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -326,7 +326,7 @@ export const DUDAS_E2B_DISTRIBUCIONES: ExerciseDoubts[] = [
   {
     id: "e2b-distribuciones-entre-dos",
     setId: "e2b-distribuciones",
-    index: 4,
+    index: 7,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -404,7 +404,7 @@ export const DUDAS_E2B_DISTRIBUCIONES: ExerciseDoubts[] = [
   {
     id: "e2b-distribuciones-intervalo",
     setId: "e2b-distribuciones",
-    index: 5,
+    index: 8,
     course: "2.º de Bachillerato",
     sections: [
       {
@@ -489,6 +489,181 @@ export const DUDAS_E2B_DISTRIBUCIONES: ExerciseDoubts[] = [
             question: "¿Seguro que la media real está dentro?",
             steps: [{ say: "Pensamos en repetir el muestreo muchas veces: unos 95 de cada 100 intervalos contendrían la media real." }],
             result: { say: "No es seguro: es un 95 % de confianza, no un 100 %." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-distribuciones-monedas",
+    setId: "e2b-distribuciones",
+    index: 2,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dsb2-monedas-1a",
+            question: "¿Cómo sale 8X?",
+            steps: [
+              { say: "Juntamos 5X + 3X." },
+            ],
+            result: { say: "8X − 12." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dsb2-monedas-2a",
+            question: "¿Por qué 2?",
+            steps: [
+              { say: "Calculamos la media de una binomial: n por p." },
+            ],
+            result: { say: "2 caras de media." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dsb2-monedas-3a",
+            question: "¿Es favorable?",
+            steps: [
+              { say: "Comparamos con 0: ganamos 4 € de media cada partida." },
+            ],
+            result: { say: "Sí." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-distribuciones-densidad",
+    setId: "e2b-distribuciones",
+    index: 5,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dsb2-densidad-1a",
+            question: "¿Por qué igual a 1?",
+            steps: [
+              { say: "Recordamos que la probabilidad de todo el espacio es 1, y en una continua es el área." },
+            ],
+            result: { say: "2k = 1." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dsb2-densidad-2a",
+            question: "¿Y además?",
+            steps: [
+              { say: "Comprobamos que f no es negativa en [0, 2] con k = 1/2." },
+            ],
+            result: { say: "Es densidad." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dsb2-densidad-3a",
+            question: "¿Por qué solo 1/4?",
+            steps: [
+              { say: "Vemos que la densidad crece: hay más probabilidad a la derecha." },
+            ],
+            result: { say: "1/4 < 1/2." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-distribuciones-normal-notas",
+    setId: "e2b-distribuciones",
+    index: 6,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dsb2-normal-notas-1a",
+            question: "¿Qué es tipificar?",
+            steps: [
+              { say: "Restamos la media y dividimos entre la desviación: medimos cuántas desviaciones está por encima." },
+            ],
+            result: { say: "Una desviación." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dsb2-normal-notas-2a",
+            question: "¿Por qué restar de 1?",
+            steps: [
+              { say: "Leemos que la tabla da el área a la izquierda, y queremos la de la derecha." },
+            ],
+            result: { say: "0,1587." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2b-distribuciones-aproximar",
+    setId: "e2b-distribuciones",
+    index: 9,
+    course: "2.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "dsb2-aproximar-1a",
+            question: "¿Por qué se puede aproximar?",
+            steps: [
+              { say: "Comprobamos que np = 120 y n(1 − p) = 600 son mayores que 5." },
+            ],
+            result: { say: "Normal N(120, 10)." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "dsb2-aproximar-2a",
+            question: "¿Por qué 109,5?",
+            steps: [
+              { say: "Ensanchamos medio punto cada extremo para que los valores 110 y 130 entren enteros." },
+            ],
+            result: { say: "Corrección de continuidad." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "dsb2-aproximar-3a",
+            question: "¿Por qué 2 · 0,8531 − 1?",
+            steps: [
+              { say: "Usamos la simetría: el área entre −z y z es dos veces el área hasta z menos 1." },
+            ],
+            result: { say: "0,7062." },
           },
         ],
       },

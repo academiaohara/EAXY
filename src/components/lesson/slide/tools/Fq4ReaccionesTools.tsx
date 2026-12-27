@@ -185,7 +185,7 @@ export function MolGasesFq4Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.purple} label={`Masa molar de ${bonita(f)}`}>{`${f1(M)} g/mol`}</Stat>
         <Stat color={MANIM.green} label="Cantidad de sustancia">{`${f2(n)} mol`}</Stat>
-        <Stat color={MANIM.orange} label="Moléculas o unidades fórmula">{`${fmtEs(particulas(n) / 1e23, 2)} · 10²³`}</Stat>
+        <Stat color={MANIM.orange} label="Moléculas o unidades fórmula">{`${fmtEs(particulas(n) / 1e23, 2)}; 10²³`}</Stat>
         <Stat color={MANIM.blue} label={gas ? "Volumen del gas (a la T y P elegidas)" : "Volumen en CN (si fuera gas)"}>{gas ? `${f1(volumenGas(n, st.T, st.P))} L · en CN: ${f1(volumenCN(n))} L` : "no es un gas: no se aplica"}</Stat>
       </Readout>
       <Note>El <b>mol</b> es la unidad de cantidad de sustancia: 1 mol contiene el <b>número de Avogadro</b>, 6,022·10²³, de partículas. La <b>masa molar</b> M (g/mol) coincide con la masa molecular en u. <b>n = m / M</b>. Para un <b>gas ideal</b>: <b>P·V = n·R·T</b>, con R = 0,082 atm·L/(mol·K). En <b>condiciones normales</b> (0 °C = 273 K y 1 atm), <b>1 mol</b> de cualquier gas ocupa <b>22,4 L</b> (volumen molar). Masas atómicas redondeadas.</Note>
@@ -232,7 +232,7 @@ export function EstequiometriaFq4Explorador({ block }: { block: ToolBlock }) {
       </Svg>
       <Readout>
         {res.map((x, i) => (
-          <Stat key={`${x.f}${i}`} color={i < nr ? MANIM.orange : MANIM.green} label={`${i < nr ? "Reactivo" : "Producto"} ${bonita(x.f)}`}>{`${f2(x.moles)} mol · ${f1(x.masa)} g${x.volumenCN !== null ? ` · ${f1(x.volumenCN)} L (CN)` : ""}`}</Stat>
+          <Stat key={`${x.f}${i}`} color={i < nr ? MANIM.orange : MANIM.green} label={`${i < nr ? "Reactivo" : "Producto"} ${bonita(x.f)}`}>{`${f2(x.moles)} mol; ${f1(x.masa)} g${x.volumenCN !== null ? ` · ${f1(x.volumenCN)} L (CN)` : ""}`}</Stat>
         ))}
       </Readout>
       <Note>Los coeficientes de una ecuación <b>ajustada</b> dan la proporción en <b>moles</b> (y, en gases a igual P y T, en <b>volumen</b>). Método: <b>1)</b> pasar la masa conocida a moles (n = m/M); <b>2)</b> usar los coeficientes para hallar los moles de la sustancia buscada; <b>3)</b> pasar a masa (m = n·M) o a volumen del gas (V = n·22,4 L en CN). Aquí se supone que el reactivo 1 se consume por completo y que el otro está en exceso. Masas atómicas redondeadas (H 1, C 12, O 16, Mg 24, Cl 35,5, Ca 40, Zn 65,4).</Note>

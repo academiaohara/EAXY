@@ -13,7 +13,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("1.º ESO · Probabilidad", () => {
+describe("1.º ESO; Probabilidad", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     const slugs = ["experimento-aleatorio-determinista", "espacio-muestral", "sucesos-seguro-imposible", "frecuencias", "laplace"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`probabilidad-${s}`)).toBe(`n1e-${67 + i}`));

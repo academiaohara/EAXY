@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -290,7 +290,7 @@ export default function T58PoliedrosSemirregulares() {
           const hex = regular(6, 344, 218, 36);
           return (
             <>
-              <PageHeading eyebrow="Explicar · sólidos arquimedianos">Poliedros semirregulares</PageHeading>
+              <PageHeading eyebrow="Explicar; sólidos arquimedianos">Poliedros semirregulares</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -359,7 +359,7 @@ export default function T58PoliedrosSemirregulares() {
           const demoFaces = cubeFaces(tDemo, 240, 148, 72);
           return (
             <>
-              <PageHeading eyebrow="Explicar · cortar los vértices">Truncar un poliedro regular</PageHeading>
+              <PageHeading eyebrow="Explicar; cortar los vértices">Truncar un poliedro regular</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -410,7 +410,7 @@ export default function T58PoliedrosSemirregulares() {
           const tFaces = tetraFaces(tTetra, 240, 152, 68);
           return (
             <>
-              <PageHeading eyebrow="Explicar · puntos medios y tercios">Más truncamientos y dualidad</PageHeading>
+              <PageHeading eyebrow="Explicar; puntos medios y tercios">Más truncamientos y dualidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -462,7 +462,7 @@ export default function T58PoliedrosSemirregulares() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye dos truncamientos</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye dos truncamientos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -473,9 +473,7 @@ export default function T58PoliedrosSemirregulares() {
                   <br />• Un <strong>tetraedro truncado regular</strong> (4 hexágonos regulares y 4 triángulos).
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

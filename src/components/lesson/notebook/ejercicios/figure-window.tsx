@@ -6,6 +6,19 @@ import { ChevronDown, ChevronUp, Maximize2, Minimize2, PictureInPicture2, Undo2 
 
 type Box = { x: number; y: number; w: number };
 
+/** Tiradores de tamaño: bordes y esquinas, con hacia dónde crece cada uno en horizontal (`h`) y vertical (`v`). */
+const HANDLES = [
+  { dir: "n", h: 0, v: -1 },
+  { dir: "s", h: 0, v: 1 },
+  { dir: "e", h: 1, v: 0 },
+  { dir: "w", h: -1, v: 0 },
+  { dir: "ne", h: 1, v: -1 },
+  { dir: "nw", h: -1, v: -1 },
+  { dir: "se", h: 1, v: 1 },
+  { dir: "sw", h: -1, v: 1 },
+] as const;
+type Handle = (typeof HANDLES)[number];
+
 const MIN_W = 260;
 const MARGIN = 12;
 /** Barra + márgenes de la ventana, por encima del dibujo (marco 480 × 320). */
@@ -25,8 +38,8 @@ const clampBox = (box: Box): Box => {
 
 /**
  * Dibujo de la pizarra dentro de una ventanita: en su sitio lleva una barra con «minimizar» y «abrir en ventana».
- * En ventana se puede mover (arrastrando la barra), ampliar (esquina inferior derecha, «maximizar» o doble clic en
- * la barra) y minimizar; «Devolver» la deja otra vez en su sitio y con su tamaño inicial.
+ * En ventana se puede mover (arrastrando la barra), cambiar de tamaño (desde cualquier borde o esquina; el dibujo
+ * guarda su proporción y el lado contrario queda quieto), maximizar («maximizar» o doble clic en la barra) y minimizar; «Devolver» la deja otra vez en su sitio y con su tamaño inicial.
  *
  * La ventana se pinta en `document.body` (la hoja lleva un `transform` que rompería `position: fixed`), dentro de
  * un `nb-reader` + `pz-board` para que el dibujo conserve los estilos de la pizarra.
@@ -38,7 +51,7 @@ export function FigureWindow({ title, children }: { title: string; children: Rea
   const [maximized, setMaximized] = useState(false);
   const [box, setBox] = useState<Box>({ x: 0, y: 0, w: 480 });
   const drag = useRef<{ id: number; dx: number; dy: number } | null>(null);
-  const resize = useRef<{ id: number; x: number; w: number } | null>(null);
+  const resize = useRef<{ id: number; px: number; py: number; start: Box; handle: Handle } | null>(null);
 
   // Al desplegar el dibujo en su sitio, si cae por debajo de lo visible de la pizarra, se desplaza hasta él.
   const unfolded = useRef(false);
@@ -80,14 +93,24 @@ export function FigureWindow({ title, children }: { title: string; children: Rea
     if (!d || d.id !== event.pointerId) return;
     setBox((prev) => clampBox({ ...prev, x: event.clientX - d.dx, y: event.clientY - d.dy }));
   };
-  const onGripDown = (event: ReactPointerEvent<HTMLSpanElement>) => {
+  const onGripDown = (handle: Handle) => (event: ReactPointerEvent<HTMLSpanElement>) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
-    resize.current = { id: event.pointerId, x: event.clientX, w: box.w };
+    resize.current = { id: event.pointerId, px: event.clientX, py: event.clientY, start: box, handle };
   };
   const onGripMove = (event: ReactPointerEvent<HTMLSpanElement>) => {
     const r = resize.current;
     if (!r || r.id !== event.pointerId) return;
-    setBox((prev) => clampBox({ ...prev, w: r.w + event.clientX - r.x }));
+    const { start, handle } = r;
+    // Lo que crece el ancho según cada eje; en una esquina manda el que más se ha movido.
+    const byX = handle.h * (event.clientX - r.px);
+    const byY = (handle.v * (event.clientY - r.py) * 480) / 320;
+    const dw = handle.h === 0 ? byY : handle.v === 0 ? byX : Math.abs(byX) > Math.abs(byY) ? byX : byY;
+    const w = clampBox({ ...start, w: start.w + dw }).w;
+    const x = handle.h === -1 ? start.x + start.w - w : handle.h === 0 ? start.x + (start.w - w) / 2 : start.x;
+    const y = handle.v === -1 ? start.y + heightFor(start.w) - heightFor(w) : start.y;
+    setBox(clampBox({ x, y, w }));
   };
 
   const toggleMin = (
@@ -185,14 +208,21 @@ export function FigureWindow({ title, children }: { title: string; children: Rea
             </div>
             {!minimized && <div className="pz-win-body">{children}</div>}
             {!minimized && !maximized && (
-              <span
-                className="pz-win-grip"
-                aria-hidden
-                onPointerDown={onGripDown}
-                onPointerMove={onGripMove}
-                onPointerUp={() => (resize.current = null)}
-                onPointerCancel={() => (resize.current = null)}
-              />
+              <>
+                {HANDLES.map((handle) => (
+                  <span
+                    key={handle.dir}
+                    className={handle.dir === "se" ? "pz-win-edge pz-win-grip" : "pz-win-edge"}
+                    data-dir={handle.dir}
+                    data-testid={`figure-window-resize-${handle.dir}`}
+                    aria-hidden
+                    onPointerDown={onGripDown(handle)}
+                    onPointerMove={onGripMove}
+                    onPointerUp={() => (resize.current = null)}
+                    onPointerCancel={() => (resize.current = null)}
+                  />
+                ))}
+              </>
             )}
           </div>
         </div>,

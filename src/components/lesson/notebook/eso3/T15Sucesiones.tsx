@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const CARACOLA_SRC = "/lesson/notebook/progresiones-3eso/caracola.png";
 
 function CaracolaFallback({ x, y }: { x: number; y: number }) {
@@ -157,7 +158,7 @@ export default function T15Sucesiones() {
           const top = (v: number) => base - v * unit;
           return (
             <>
-              <PageHeading eyebrow="Explicar · lugar n y término aₙ">Qué es una sucesión</PageHeading>
+              <PageHeading eyebrow="Explicar; lugar n y término aₙ">Qué es una sucesión</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -212,7 +213,7 @@ export default function T15Sucesiones() {
                             </>
                           )}
                           <text x={cx(i)} y={top(v) - 8} textAnchor="middle" fontSize={14} fill={col}>
-                            {hi ? `a₃ = ${v}` : es(v)}
+                            {hsub(hi ? `a₃ = ${v}` : es(v))}
                           </text>
                           <text x={cx(i)} y={base + 20} textAnchor="middle" fontSize={13} fill={hi ? C.point : C.ink}>
                             {n}
@@ -235,7 +236,7 @@ export default function T15Sucesiones() {
           const cx = (n: number) => 84 + (n - 1) * 78;
           return (
             <>
-              <PageHeading eyebrow="Explicar · fórmula en n">Término general</PageHeading>
+              <PageHeading eyebrow="Explicar; fórmula en n">Término general</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -310,7 +311,7 @@ export default function T15Sucesiones() {
           const cx = (i: number) => 66 + i * 58;
           return (
             <>
-              <PageHeading eyebrow="Explicar · apoyarse en los anteriores">Sucesiones recurrentes</PageHeading>
+              <PageHeading eyebrow="Explicar; apoyarse en los anteriores">Sucesiones recurrentes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -379,7 +380,7 @@ export default function T15Sucesiones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye aₙ = 3n − 2</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye aₙ = 3n − 2</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -388,9 +389,7 @@ export default function T15Sucesiones() {
                 <Formula tex={String.raw`a_n = 3n - 2`} />
                 <Note tone="blue">Cada división vertical vale 1 unidad. Sustituye n = 1, 2, 3 y 4.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

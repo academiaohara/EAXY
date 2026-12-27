@@ -183,7 +183,7 @@ export const DUDAS_E3E_CUERPOS: ExerciseDoubts[] = [
   {
     id: "e3e-cuerpos-tronco-cono",
     setId: "e3e-cuerpos",
-    index: 2,
+    index: 4,
     course: "3.º de ESO",
     sections: [
       {
@@ -272,7 +272,7 @@ export const DUDAS_E3E_CUERPOS: ExerciseDoubts[] = [
   {
     id: "e3e-cuerpos-cono",
     setId: "e3e-cuerpos",
-    index: 3,
+    index: 5,
     course: "3.º de ESO",
     sections: [
       {
@@ -347,7 +347,7 @@ export const DUDAS_E3E_CUERPOS: ExerciseDoubts[] = [
   {
     id: "e3e-cuerpos-esfera",
     setId: "e3e-cuerpos",
-    index: 4,
+    index: 9,
     course: "3.º de ESO",
     sections: [
       {
@@ -416,7 +416,7 @@ export const DUDAS_E3E_CUERPOS: ExerciseDoubts[] = [
   {
     id: "e3e-cuerpos-husos",
     setId: "e3e-cuerpos",
-    index: 5,
+    index: 10,
     course: "3.º de ESO",
     sections: [
       {
@@ -485,6 +485,387 @@ export const DUDAS_E3E_CUERPOS: ExerciseDoubts[] = [
             question: "¿Qué ciudad podría ser?",
             steps: [{ say: "Buscamos ciudades cerca de 75° oeste: por ejemplo, Nueva York o Bogotá." }],
             result: { say: "Cuando en Madrid es mediodía, allí son las 6 de la mañana." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-cuerpos-cilindro",
+    setId: "e3e-cuerpos",
+    index: 2,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue3-cil-rectangulo",
+            question: "¿Por qué la cara lateral es un rectángulo?",
+            steps: [
+              { say: "Cortamos la etiqueta de una lata y la estiramos: sale un rectángulo." },
+              { say: "Medimos su largo: es la vuelta entera a la base, la circunferencia." },
+            ],
+            result: { say: "Lateral = circunferencia · altura." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue3-cil-radio",
+            question: "¿Cómo se despeja el radio?",
+            steps: [
+              { say: "Partimos de L = 2 pi r y dividimos entre 2 pi los dos lados." },
+            ],
+            result: { say: "r = 50 : (2 pi)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue3-cil-dos",
+            question: "¿Por qué dos bases?",
+            steps: [
+              { say: "Contamos los círculos del cilindro: uno abajo y otro arriba." },
+            ],
+            result: { say: "Bases = 2 · pi · r²." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "cue3-cil-redondeo",
+            question: "¿Por qué sale aproximado?",
+            steps: [
+              { say: "Redondeamos el radio porque pi no tiene fin; si lo dejamos con más decimales, el resultado cambia poco." },
+            ],
+            result: { say: "Unos 1 397,9 cm²." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-cuerpos-cono-generatriz",
+    setId: "e3e-cuerpos",
+    index: 3,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue3-con-generatriz",
+            question: "¿Qué es la generatriz?",
+            steps: [
+              { say: "Medimos desde la punta del cono hasta el borde de la base, por la superficie." },
+            ],
+            result: { say: "Es la hipotenusa del triángulo de altura y radio." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue3-con-altura",
+            question: "¿Por qué no uso la generatriz en el volumen?",
+            steps: [
+              { say: "Usamos la altura, que es la distancia vertical; la generatriz va inclinada." },
+            ],
+            result: { say: "Por eso primero calculamos h." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue3-con-dejar-pi",
+            question: "¿Puedo dejarlo como 100 pi?",
+            steps: [
+              { say: "Dejamos pi si piden el valor exacto; si queremos un número, lo multiplicamos." },
+            ],
+            result: { say: "Los dos son correctos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-cuerpos-dos-conos",
+    setId: "e3e-cuerpos",
+    index: 6,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue3-dco-hipotenusa",
+            question: "¿Por qué la hipotenusa es la generatriz?",
+            steps: [
+              { say: "Giramos el triángulo: la hipotenusa barre la superficie inclinada del cono." },
+            ],
+            result: { say: "g = 10 en los dos conos." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue3-dco-lateral",
+            question: "¿Por qué pi · r · g?",
+            steps: [
+              { say: "Desenrollamos la cara lateral: es un sector circular de radio g." },
+              { say: "Calculamos su área: pi por el radio de la base por la generatriz." },
+            ],
+            result: { say: "Lateral + base = área total." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue3-dco-distintos",
+            question: "¿Por qué no salen iguales?",
+            steps: [
+              { say: "Comparamos los radios: el segundo cono tiene la base mucho más grande." },
+            ],
+            result: { say: "El cono bajo y ancho tiene más área." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-cuerpos-piramide",
+    setId: "e3e-cuerpos",
+    index: 7,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue3-pir-triangulo",
+            question: "¿Qué triángulo es ese?",
+            steps: [
+              { say: "Bajamos la altura desde la punta al centro de la base." },
+              { say: "Unimos el centro con un vértice de la base: es el radio, 5 cm; la arista lateral cierra el triángulo." },
+            ],
+            result: { say: "Hipotenusa 13, cateto 5: altura 12." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue3-pir-apotema",
+            question: "¿Por qué 2,5?",
+            steps: [
+              { say: "Vemos que la apotema llega al punto medio del lado: el cateto es medio lado." },
+            ],
+            result: { say: "Igual que en el hexágono regular plano." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue3-pir-30",
+            question: "¿De dónde sale 30?",
+            steps: [
+              { say: "Calculamos el perímetro del hexágono: 6 lados de 5 cm." },
+            ],
+            result: { say: "P = 30 cm." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "cue3-pir-tercio",
+            question: "¿Por qué un tercio?",
+            steps: [
+              { say: "Comparamos con el prisma de la misma base y altura: caben tres pirámides." },
+            ],
+            result: { say: "V = base · altura : 3." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-cuerpos-inscrito",
+    setId: "e3e-cuerpos",
+    index: 8,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue3-ins-radio",
+            question: "¿Por qué el radio es 5?",
+            steps: [
+              { say: "Dibujamos el mayor círculo dentro del cuadrado: va de un lado al opuesto." },
+              { say: "Partimos el diámetro, 10, por la mitad." },
+            ],
+            result: { say: "r = 5 cm." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue3-ins-misma",
+            question: "¿Por qué la misma altura?",
+            steps: [
+              { say: "Buscamos el cilindro más grande: lo hacemos tan alto como el prisma." },
+            ],
+            result: { say: "h = 12 cm." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue3-ins-prisma",
+            question: "¿Por qué 10²?",
+            steps: [
+              { say: "Calculamos el área de la base cuadrada: lado por lado." },
+            ],
+            result: { say: "100 cm² por 12 cm de altura." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "cue3-ins-porcentaje",
+            question: "¿Qué parte ocupa el cilindro?",
+            steps: [
+              { say: "Dividimos 942,48 entre 1 200: nos da 0,785, más o menos pi entre 4." },
+            ],
+            result: { say: "El cilindro llena el 78,5 % del prisma." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-cuerpos-zona",
+    setId: "e3e-cuerpos",
+    index: 11,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue3-zon-suma",
+            question: "¿Y si estuvieran al mismo lado?",
+            steps: [
+              { say: "Restamos en ese caso: la zona iría de 3 a 5 cm, con 2 cm de altura." },
+            ],
+            result: { say: "Lados opuestos, se suman; mismo lado, se restan." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue3-zon-cilindro",
+            question: "¿Por qué es como un cilindro?",
+            steps: [
+              { say: "Envolvemos la esfera en un cilindro de radio R: Arquímedes vio que cada franja de la esfera mide lo mismo que la franja del cilindro de igual altura." },
+            ],
+            result: { say: "Área = 2 pi R por la altura." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue3-zon-total",
+            question: "¿Cómo compruebo la fórmula?",
+            steps: [
+              { say: "Ponemos la altura de toda la esfera, h = 2R: 2 pi R · 2R = 4 pi R²." },
+            ],
+            result: { say: "Es el área de la esfera entera." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-cuerpos-meridiano",
+    setId: "e3e-cuerpos",
+    index: 12,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "cue3-mer-minutos",
+            question: "¿Cómo se suman los minutos?",
+            steps: [
+              { say: "Sumamos 15 minutos + 45 minutos = 60 minutos, que es 1°." },
+              { say: "Lo añadimos a 28° + 16° = 44°: nos da 45°." },
+            ],
+            result: { say: "45° exactos." },
+          },
+          {
+            id: "cue3-mer-sumar",
+            question: "¿Por qué se suman y no se restan?",
+            steps: [
+              { say: "Contamos desde el ecuador: una sube 28° y la otra baja 16°, así que entre ellas está todo." },
+            ],
+            result: { say: "Hemisferios distintos, se suman." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "cue3-mer-360",
+            question: "¿Por qué entre 360?",
+            steps: [
+              { say: "Damos una vuelta entera al meridiano: son 360°." },
+            ],
+            result: { say: "45° es un octavo de vuelta." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "cue3-mer-40000",
+            question: "¿Por qué 40 000 km?",
+            steps: [
+              { say: "Medimos la vuelta a la Tierra por los polos: unos 40 000 km." },
+            ],
+            result: { say: "Un octavo: 5 000 km." },
           },
         ],
       },

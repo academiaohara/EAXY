@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -67,7 +67,7 @@ export default function A89AnaliticaVectores() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · coordenadas de un vector">Una flecha entre dos puntos</PageHeading>
+              <PageHeading eyebrow="Explicar; coordenadas de un vector">Una flecha entre dos puntos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -111,7 +111,7 @@ export default function A89AnaliticaVectores() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · vector opuesto">Sentido contrario</PageHeading>
+              <PageHeading eyebrow="Explicar; vector opuesto">Sentido contrario</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Si se recorre la flecha al revés, de B a A:</p>
@@ -151,7 +151,7 @@ export default function A89AnaliticaVectores() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · vectores equipolentes">Vectores iguales</PageHeading>
+              <PageHeading eyebrow="Explicar; vectores equipolentes">Vectores iguales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un vector no depende de dónde empiece: solo de cuánto avanza y cuánto sube.</p>
@@ -188,16 +188,14 @@ export default function A89AnaliticaVectores() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Un vector igual</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Un vector igual</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra D para que el vector <strong>CD</strong> sea igual al vector <strong>AB</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

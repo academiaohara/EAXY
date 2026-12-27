@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -119,7 +119,7 @@ export default function E62ProporcionalidadMx() {
           const hours = [1, 2, 3, 4];
           return (
             <>
-              <PageHeading eyebrow="Explicar · y = mx">Una función de proporcionalidad</PageHeading>
+              <PageHeading eyebrow="Explicar; y = mx">Una función de proporcionalidad</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -181,7 +181,7 @@ export default function E62ProporcionalidadMx() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · pendiente e inclinación">Patines, monopatines y bicicletas</PageHeading>
+              <PageHeading eyebrow="Explicar; pendiente e inclinación">Patines, monopatines y bicicletas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -229,7 +229,7 @@ export default function E62ProporcionalidadMx() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · creciente o decreciente">El signo de la pendiente</PageHeading>
+              <PageHeading eyebrow="Explicar; creciente o decreciente">El signo de la pendiente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -301,7 +301,7 @@ export default function E62ProporcionalidadMx() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Traza la función y = mx</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Traza la función y = mx</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -313,9 +313,7 @@ export default function E62ProporcionalidadMx() {
                   2. Coloca <strong>Q</strong> (en x = 3) sobre la recta.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

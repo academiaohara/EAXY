@@ -32,10 +32,21 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\bar X \sim N(100,\ 3)`,
   },
   {
+    title: "Una muestra por etapas",
+    level: "basico",
+    lesson: 2,
+    statement: "Un instituto tiene 1 200 alumnos: 500 de ESO, 400 de Bachillerato y 300 de FP. Queremos una muestra de 60 con afijación proporcional. ¿Cuántos elegimos de cada etapa?",
+    steps: [
+      { tex: String.raw`\frac{60}{1\,200} = \frac{1}{20}`, say: "Calculamos la fracción de alumnos que entra en la muestra." },
+      { tex: String.raw`500 \cdot \frac{1}{20} = 25 \quad 400 \cdot \frac{1}{20} = 20 \quad 300 \cdot \frac{1}{20} = 15`, say: "Aplicamos la misma fracción a cada estrato." },
+    ],
+    answer: "25 de ESO, 20 de Bachillerato y 15 de FP",
+  },
+  {
     title: "Probabilidad de una media",
     level: "medio",
     lesson: 5,
-    statement: <p>Con los datos anteriores, ¿qué probabilidad hay de que la media de una muestra de 25 supere 106?</p>,
+    statement: <p>Una variable sigue una N(100, 15). ¿Qué probabilidad hay de que la media de una muestra de 25 supere 106?</p>,
     steps: [
       { tex: String.raw`Z = \frac{106 - 100}{3} = 2`, say: "Tipificamos con la desviación de la media muestral, 3." },
       { tex: String.raw`P(Z > 2) = 1 - 0{,}9772 = 0{,}0228`, say: "Restamos de 1, porque la tabla da el área a la izquierda.", fig: { from: 0 } },
@@ -55,6 +66,43 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "(0,255; 0,345)",
     answerTex: String.raw`(0{,}255;\ 0{,}345)`,
+  },
+  {
+    title: "Intervalo para la estatura media",
+    level: "medio",
+    lesson: 8,
+    statement: "En una muestra de 64 personas la estatura media es 172 cm. La desviación típica de la población es 8 cm. Halla el intervalo de confianza del 95 % para la media.",
+    steps: [
+      { tex: String.raw`z_{\alpha/2} = 1{,}96`, say: "Valor crítico del 95 %." },
+      { tex: String.raw`E = 1{,}96 \cdot \frac{8}{\sqrt{64}} = 1{,}96`, say: "Error máximo: valor crítico por la desviación de la media muestral." },
+      { tex: String.raw`(172 - 1{,}96;\ 172 + 1{,}96) = (170{,}04;\ 173{,}96)`, say: "Restamos y sumamos el error a la media." },
+    ],
+    answer: "Entre 170,04 cm y 173,96 cm",
+    answerTex: String.raw`(170{,}04;\ 173{,}96)`,
+  },
+  {
+    title: "¿A cuántos hay que medir?",
+    level: "medio",
+    lesson: 9,
+    statement: "Queremos estimar una media con un error máximo de 2 unidades y un 99 % de confianza. La desviación típica es 12. ¿Qué tamaño mínimo debe tener la muestra?",
+    steps: [
+      { tex: String.raw`2{,}575 \cdot \frac{12}{\sqrt{n}} \le 2`, say: "Pedimos que el error no pase de 2, con el valor crítico del 99 %." },
+      { tex: String.raw`\sqrt{n} \ge \frac{2{,}575 \cdot 12}{2} = 15{,}45 \;\Rightarrow\; n \ge 238{,}7`, say: "Despejamos y elevamos al cuadrado." },
+      { tex: String.raw`n = 239`, say: "Redondeamos hacia arriba: con 238 el error se pasaría." },
+    ],
+    answer: "239 personas",
+  },
+  {
+    title: "La proporción en una muestra",
+    level: "medio",
+    lesson: 6,
+    statement: "El 40 % de los votantes apoya una propuesta. En una muestra de 150 personas, ¿qué probabilidad hay de que la apoyen más del 46 %?",
+    steps: [
+      { tex: String.raw`\sigma = \sqrt{\frac{0{,}4 \cdot 0{,}6}{150}} = \sqrt{0{,}0016} = 0{,}04`, say: "La proporción muestral es aproximadamente normal de media 0,4 y esta desviación." },
+      { tex: String.raw`Z = \frac{0{,}46 - 0{,}40}{0{,}04} = 1{,}5`, say: "Tipificamos." },
+      { tex: String.raw`P(Z > 1{,}5) = 1 - 0{,}9332 = 0{,}0668`, say: "Miramos la tabla." },
+    ],
+    answer: "Un 6,68 %",
   },
   {
     title: "Tamaño de la muestra",
@@ -81,6 +129,19 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Se rechaza que la media sea 50",
     answerTex: String.raw`z = 2{,}5 > 1{,}96 \Rightarrow \text{se rechaza } H_0`,
+  },
+  {
+    title: "¿Va más gente en bici?",
+    level: "reto",
+    lesson: 12,
+    statement: "Se dice que el 30 % de los estudiantes va en bici. En una muestra de 200, van 70. Con un nivel de significación del 5 %, ¿podemos decir que la proporción ha cambiado?",
+    steps: [
+      { tex: String.raw`H_0: p = 0{,}30 \qquad H_1: p \neq 0{,}30`, say: "Planteamos las hipótesis: contraste bilateral." },
+      { tex: String.raw`Z = \frac{0{,}35 - 0{,}30}{\sqrt{\frac{0{,}3 \cdot 0{,}7}{200}}} = \frac{0{,}05}{0{,}0324} \approx 1{,}54`, say: "Calculamos el estadístico con la proporción de la muestra, 70/200." },
+      { tex: String.raw`|1{,}54| < 1{,}96`, say: "Comparamos con el valor crítico del 5 % bilateral." },
+      { say: "Está en la zona de aceptación: no hay pruebas suficientes para decir que ha cambiado." },
+    ],
+    answer: "No: no rechazamos que siga siendo el 30 %",
   },
 ];
 
@@ -204,7 +265,19 @@ function Contraste({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Estratos, DosCampanas, Cola, Proporcion, null, Contraste];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Estratos,
+  DosCampanas,
+  null,
+  Cola,
+  Proporcion,
+  null,
+  null,
+  null,
+  null,
+  Contraste,
+  null,
+];
 
 export default function EstimacionEjercicios() {
   return (

@@ -197,7 +197,7 @@ describe("sucesion-explorador", () => {
   it("1/n es convergente a 0, decreciente y acotada", () => {
     render(<SlideTool block={{ kind: "tool", tool: "sucesion-explorador", initial: [1, 4] }} />);
     expect(screen.getByTestId("tool-su-tipo")).toHaveTextContent("Convergente: límite 0");
-    expect(screen.getByTestId("tool-su-mono")).toHaveTextContent("decreciente · acotada");
+    expect(screen.getByTestId("tool-su-mono")).toHaveTextContent("decreciente; acotada");
     expect(screen.getByTestId("tool-su-termino")).toHaveTextContent("a4 = 0,25");
   });
 

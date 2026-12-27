@@ -177,9 +177,9 @@ export function AjusteEcuacionFq2Explorador({ block }: { block: ToolBlock }) {
       </Svg>
       <Readout>
         {els.map((e) => (
-          <Stat key={e} color={(L[e] ?? 0) === (R[e] ?? 0) ? MANIM.green : MANIM.red} label={`Átomos de ${e} (izq. · der.)`}>{`${L[e] ?? 0} · ${R[e] ?? 0}`}</Stat>
+          <Stat key={e} color={(L[e] ?? 0) === (R[e] ?? 0) ? MANIM.green : MANIM.red} label={`Átomos de ${e} (izq.; der.)`}>{`${L[e] ?? 0}; ${R[e] ?? 0}`}</Stat>
         ))}
-        <Stat color={Math.abs(mL - mR) < 1e-9 ? MANIM.green : MANIM.red} label="Masa reactivos · productos (u)">{`${f1(mL)} · ${f1(mR)}`}</Stat>
+        <Stat color={Math.abs(mL - mR) < 1e-9 ? MANIM.green : MANIM.red} label="Masa reactivos; productos (u)">{`${f1(mL)}; ${f1(mR)}`}</Stat>
       </Readout>
       <Note>Según la <b>ley de conservación de la masa</b> (Lavoisier, 1789) la masa total <b>no cambia</b> en una reacción: la de los reactivos es igual a la de los productos, porque los <b>átomos no se crean ni se destruyen</b>, solo se reordenan. En la ecuación química esto significa que debe haber <b>los mismos átomos de cada elemento</b> a los dos lados. Para <b>ajustarla</b> se ponen <b>coeficientes</b> delante de las fórmulas (nunca se cambian los subíndices, porque cambiarían la sustancia). Prueba a ajustar cada reacción hasta que se pongan en verde todos los elementos.</Note>
     </Frame>

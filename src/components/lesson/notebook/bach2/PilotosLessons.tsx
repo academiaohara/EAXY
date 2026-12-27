@@ -5,7 +5,7 @@ import { C } from "../kit";
 import { FnLesson, Graph } from "../bach1/FuncionesLessons";
 import { ci } from "../bach1/LimitesLessons";
 import { BLUE, Svg, T } from "../bach1/ProbabilidadLessons";
-import { LEVEL, Mat, Slider } from "./MatricesLessons";
+import { DotProduct, pairColors, LEVEL, Mat, ProductLine, Slider } from "./MatricesLessons";
 import { A163, B163, c163, checkFilaColumna, checkValorMedio, es } from "./piloto2b";
 
 const isBool = (v: unknown) => v === true;
@@ -15,14 +15,14 @@ const r2 = (v: number) => Math.round(v * 100) / 100;
 function Product({ row, col, ink, onRow, onCol, show }: { row: number; col: number; ink: string; onRow?: (i: number) => void; onCol?: (j: number) => void; show?: (i: number, j: number) => boolean }) {
   return (
     <>
-      <Mat x={40} y={100} rows={2} cols={3} cw={40} ch={38} cell={(i, j) => es(A163[i - 1]![j - 1]!)} lit={(i) => i === row} color={ink} onTap={onRow && ((i) => onRow(i))} name={(i, j) => `Fila ${i} de A (elemento ${i}${j})`} />
+      <Mat x={40} y={100} rows={2} cols={3} cw={40} ch={38} cell={(i, j) => es(A163[i - 1]![j - 1]!)} lit={(i) => i === row} cellColor={(i, j) => i === row ? pairColors[j - 1] : undefined} onTap={onRow && ((i) => onRow(i))} name={(i, j) => `Fila ${i} de A (elemento ${i}${j})`} />
       <T x={100} y={84} size={14} bold>
         A
       </T>
       <T x={185} y={143} size={18} bold>
         ·
       </T>
-      <Mat x={210} y={80} rows={3} cols={2} cw={40} ch={38} cell={(i, j) => es(B163[i - 1]![j - 1]!)} lit={(_, j) => j === col} color={ink} onTap={onCol && ((_, j) => onCol(j))} name={(i, j) => `Columna ${j} de B (elemento ${i}${j})`} />
+      <Mat x={210} y={80} rows={3} cols={2} cw={40} ch={38} cell={(i, j) => es(B163[i - 1]![j - 1]!)} lit={(_, j) => j === col} cellColor={(i, j) => j === col ? pairColors[i - 1] : undefined} onTap={onCol && ((_, j) => onCol(j))} name={(i, j) => `Columna ${j} de B (elemento ${i}${j})`} />
       <T x={250} y={64} size={14} bold>
         B
       </T>
@@ -33,6 +33,7 @@ function Product({ row, col, ink, onRow, onCol, show }: { row: number; col: numb
       <T x={393} y={84} size={14} bold>
         C
       </T>
+      {row > 0 && col > 0 && <DotProduct row={row} col={col} left={A163} right={B163} result={c163(row, col)} ink={ink} />}
     </>
   );
 }
@@ -53,38 +54,63 @@ export function Pt163Producto() {
       check={(s) => checkFilaColumna(s.row, s.col)}
       theory={[
         {
-          eyebrow: "Explicar · fila por columna",
+          eyebrow: "Fila por columna",
           title: "Cada elemento es fila por columna",
           say: "Si A es m × n y B es n × p, el producto C = A · B es m × p. El elemento cᵢⱼ se obtiene multiplicando por parejas la fila i de A por la columna j de B y sumando.",
           doubt: ["¿Y si no coinciden las dimensiones?", "Si las columnas de A no son tantas como las filas de B, el producto no existe."],
-          text: [<Formula key="0" tex="c_{ij} = \sum_{k} a_{ik}\,b_{kj}" />, <p key="1">(2 × 3) · (3 × 2) = 2 × 2.</p>, <Note key="2" tone="blue">Fila de A, columna de B.</Note>],
+          text: [
+            <p key="0">Para calcular una casilla de C = AB, toma una <strong>fila de A</strong> y una <strong>columna de B</strong>. Multiplica los números por parejas y suma los productos.</p>,
+            <div key="1">
+              <p>Los números del mismo color se multiplican entre sí. Para avanzar a la derecha, conserva la fila y cambia de columna.</p>
+              <Formula tex="c_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}" />
+            </div>,
+          ],
+          beats: 5,
           draw: (beat) => (
             <Svg label="Producto de matrices">
-              <Product row={beat >= 1 ? 1 : 0} col={beat >= 1 ? 1 : 0} ink={C.secant} show={(i, j) => beat >= 2 || (i === 1 && j === 1 && beat >= 1)} />
+              <T x={240} y={28} size={17} bold>{beat ? "Multiplica por parejas y suma" : "Dos filas y dos columnas dan cuatro casillas"}</T>
+              <Product row={Math.ceil(beat / 2)} col={beat ? beat % 2 || 2 : 0} ink={C.point} show={(i, j) => 2 * (i - 1) + j <= beat} />
             </Svg>
           ),
         },
         {
-          eyebrow: "Explicar · dimensión",
+          eyebrow: "Dimensión",
           title: "Dimensión del producto",
           say: "Las dimensiones «interiores» tienen que coincidir y las «exteriores» dan la del resultado: (m × n) · (n × p) = m × p.",
           doubt: ["¿2 × 3 por 3 × 4?", "2 × 4."],
-          text: [<Formula key="0" tex="(m\times n)\cdot(n\times p) = m\times p" />, <p key="1">(2 × 3) · (3 × 4) = 2 × 4.</p>, <Note key="2" tone="green">Las interiores coinciden.</Note>],
-          draw: () => (
-            <Svg label="Resultado completo">
-              <Product row={0} col={0} ink={C.secant} show={() => true} />
+          text: [
+            <p key="0">El producto existe cuando cada elemento de una fila de A tiene pareja en una columna de B. Por tanto, el <strong>número de columnas de A</strong> debe coincidir con el <strong>número de filas de B</strong>.</p>,
+            <p key="1"><strong>Ejemplo.</strong> A tiene 3 columnas y B tiene 3 filas. Los dos 3 interiores coinciden, así que podemos multiplicar las matrices.</p>,
+            <p key="2">Para saber el tamaño de C, fíjate en los números exteriores. De A tomamos las <strong style={{ color: BLUE }}>2 filas</strong> y de B, las <strong style={{ color: C.secant }}>2 columnas</strong>. Por eso C es de 2 × 2. En general, si A es m × n y B es n × p, AB es m × p.</p>,
+          ],
+          draw: (beat) => (
+            <Svg label="Dimensiones del producto de A por B">
+              <g transform="translate(0 136)">
+                <ProductLine a={A163} b={B163} step={beat} />
+              </g>
             </Svg>
           ),
         },
         {
-          eyebrow: "Explicar · orden",
+          eyebrow: "Orden",
           title: "A · B y B · A",
-          say: "Que exista A · B no implica que exista B · A. Aunque existan los dos, casi nunca coinciden: el producto de matrices no es conmutativo.",
-          doubt: ["¿Aquí existe B · A?", "B es 3 × 2 y A es 2 × 3: B · A existe y es 3 × 3, distinta de A · B."],
-          text: [<p key="0">A · B: 2 × 2.</p>, <p key="1">B · A: 3 × 3.</p>, <Note key="2" tone="red">No conmutativo.</Note>],
-          draw: () => (
-            <Svg label="Elemento c₁₂">
-              <Product row={1} col={2} ink={C.secant} show={(i, j) => i === 1 && j === 2} />
+          say: "Al cambiar el orden de los factores, la primera matriz aporta las filas y la segunda las columnas. Los resultados pueden tener tamaños distintos.",
+          doubt: ["¿Aquí existe B · A?", "B es 3 × 2 y A es 2 × 3. Las dos dimensiones interiores coinciden, así que BA existe y es de 3 × 3."],
+          text: [
+            <p key="0">Vamos a multiplicar las mismas matrices en los dos órdenes. En <strong>AB</strong>, combinamos la primera fila de A con la primera columna de B. La primera casilla vale 1 · 2 + 2 · 3 + 3 · 4 = 20.</p>,
+            <p key="1">En <strong>BA</strong>, la primera fila es ahora la de B y la primera columna es la de A. Esta vez solo hay dos parejas. La primera casilla vale 2 · 1 + 1 · 4 = 6.</p>,
+            <p key="2">También cambia el tamaño. AB tiene las 2 filas de A y las 2 columnas de B. BA tiene las 3 filas de B y las 3 columnas de A. Aquí existen ambos productos, pero son distintos.</p>,
+          ],
+          draw: (beat) => (
+            <Svg label="Comparación de AB y BA">
+              <g transform="translate(0 77)">
+                <ProductLine a={A163} b={B163} />
+              </g>
+              {beat >= 1 && (
+                <g transform="translate(0 239)">
+                  <ProductLine a={A163} b={B163} reverse />
+                </g>
+              )}
             </Svg>
           ),
         },
@@ -95,17 +121,12 @@ export function Pt163Producto() {
         hint: "El primer índice dice la fila de A; el segundo, la columna de B.",
         lead: (
           <>
-            Toca la <strong>fila de A</strong> y la <strong>columna de B</strong> que dan <strong>c₂₁</strong>.
+            Toca la <strong>fila de A</strong> y la <strong>columna de B</strong> que dan <strong>c₂₁</strong>. Prueba otras parejas y observa qué casilla de C cambia y cómo se calcula.
           </>
         ),
-        draw: (s, set, ink, solved) => (
+        draw: (s, set, ink) => (
           <Svg label="Reto: producto de matrices" group>
-            <Product row={s.row} col={s.col} ink={ink} onRow={(row) => set((q) => ({ ...q, row }))} onCol={(col) => set((q) => ({ ...q, col }))} show={(i, j) => solved && i === 2 && j === 1} />
-            {s.row > 0 && s.col > 0 && (
-              <T x={240} y={260} size={13} color={C.muted}>
-                {A163[s.row - 1]!.map((a, k) => `${es(a)} · ${es(B163[k]![s.col - 1]!)}`).join(" + ")}
-              </T>
-            )}
+            <Product row={s.row} col={s.col} ink={ink} onRow={(row) => set((q) => ({ ...q, row }))} onCol={(col) => set((q) => ({ ...q, col }))} show={(i, j) => i === s.row && j === s.col} />
           </Svg>
         ),
       }}
@@ -132,7 +153,7 @@ export function Pt164Integral() {
       check={(s) => checkValorMedio(s.h)}
       theory={[
         {
-          eyebrow: "Explicar · definición",
+          eyebrow: "Explicar; definición",
           title: "La integral definida",
           say: "La integral definida de f entre a y b es el límite de las sumas de Riemann. Si f ≥ 0, es el área bajo la curva.",
           doubt: ["¿Y si f es negativa?", "La integral resta esa parte: no siempre es un área."],
@@ -149,7 +170,7 @@ export function Pt164Integral() {
           ),
         },
         {
-          eyebrow: "Explicar · teorema fundamental",
+          eyebrow: "Explicar; teorema fundamental",
           title: "Teorema fundamental del cálculo",
           say: "La función integral F(x) = ∫ₐˣ f(t) dt acumula el área desde a. El teorema fundamental dice que F′(x) = f(x): derivar e integrar son operaciones inversas.",
           doubt: ["¿F(x) = ∫₁ˣ (t² + 1) dt?", "F′(x) = x² + 1, así que F′(2) = 5."],
@@ -166,7 +187,7 @@ export function Pt164Integral() {
           ),
         },
         {
-          eyebrow: "Explicar · propiedades",
+          eyebrow: "Explicar; propiedades",
           title: "Aditividad y valor medio",
           say: "∫ₐᶜ f = ∫ₐᵇ f + ∫ᵦᶜ f. Y si f es continua, existe c con f(c)(b − a) = ∫ₐᵇ f: un rectángulo de altura f(c) con la misma área.",
           doubt: ["¿∫₀² f = 5 y ∫₂⁶ f = 3?", "∫₀⁶ f = 8."],

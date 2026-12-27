@@ -1,11 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { MOL, ReactionBench, balanceStatus, equation, validCounts, type Counts, type Species } from "../interactivos/Reaccion";
+import { BalanzaPesas } from "./materiales";
+import { hsub } from "../svg-sub";
 
 /** Física y Química 3.º ESO · 04 La reacción química · 1. Ecuaciones químicas y ajuste. */
 
@@ -78,12 +80,12 @@ export default function L16Ajuste() {
   ];
 
   return (
-    <Notebook lessonId="fq3-16" title="Ecuaciones químicas y ajuste" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-16" title="Ecuaciones químicas y ajuste" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · reactivos y productos">Escribir una reacción</PageHeading>
+              <PageHeading eyebrow="Explicar; reactivos y productos">Escribir una reacción</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -96,6 +98,21 @@ export default function L16Ajuste() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Formación del agua, sin ajustar y ajustada">
                     <ReactionBench species={WATER} counts={beat >= 1 ? { H2: 2, O2: 1, H2O: 2 } : { H2: 1, O2: 1, H2O: 1 }} interactive={false} done={beat >= 1} />
+                    <g pointerEvents="none">
+                      <rect
+                        x={24}
+                        y={242}
+                        width={432}
+                        height={32}
+                        rx={16}
+                        fill={beat >= 1 ? `${C.tangent}18` : `${C.derivative}14`}
+                        stroke={beat >= 1 ? C.tangent : C.derivative}
+                        strokeOpacity={0.5}
+                      />
+                      <text x={240} y={263} textAnchor="middle" fontSize={13.5} fontWeight={600} fill={beat >= 1 ? C.tangent : C.derivative}>
+                        {hsub(beat >= 1 ? "Ajustada: 2 H₂ + O₂ → 2 H₂O · mismos átomos a cada lado ✓" : "Sin ajustar: falta oxígeno a la derecha (2 ≠ 1)")}
+                      </text>
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -104,7 +121,7 @@ export default function L16Ajuste() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · contar átomos">Ajustar y leer la ecuación</PageHeading>
+              <PageHeading eyebrow="Explicar; contar átomos">Ajustar y leer la ecuación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -117,15 +134,25 @@ export default function L16Ajuste() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Lectura de la ecuación del agua en moléculas y en gramos">
-                    <ReactionBench species={WATER} counts={{ H2: 2, O2: 1, H2O: 2 }} interactive={false} />
-                    {beat >= 1 && (
-                      <g>
-                        <rect x={8} y={240} width={464} height={34} rx={8} fill="#fffef7" stroke={C.muted} />
-                        <text x={240} y={262} textAnchor="middle" fontSize={15} fill={C.ink}>
-                          4 g + 32 g → 36 g
-                        </text>
-                      </g>
-                    )}
+                    <ReactionBench species={WATER} counts={{ H2: 2, O2: 1, H2O: 2 }} interactive={false} done />
+                    <g pointerEvents="none">
+                      {beat === 0 ? (
+                        <>
+                          <rect x={24} y={242} width={432} height={32} rx={16} fill={`${C.curve}14`} stroke={C.curve} strokeOpacity={0.45} />
+                          <text x={240} y={263} textAnchor="middle" fontSize={13.5} fontWeight={600} fill={C.curve}>
+                            {hsub("En moles: 2 mol H₂ + 1 mol O₂ → 2 mol H₂O")}
+                          </text>
+                        </>
+                      ) : (
+                        <>
+                          <rect x={24} y={240} width={432} height={36} rx={18} fill={`${C.tangent}16`} stroke={C.tangent} strokeOpacity={0.5} />
+                          <BalanzaPesas x={56} y={258} w={34} h={28} />
+                          <text x={256} y={263} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.tangent}>
+                            En masa: 4 g + 32 g = 36 g (conservada ✓)
+                          </text>
+                        </>
+                      )}
+                    </g>
                   </svg>
                 </div>
               </div>
@@ -133,20 +160,18 @@ export default function L16Ajuste() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ajusta la combustión del metano</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ajusta la combustión del metano</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">El metano arde con oxígeno y da dióxido de carbono y agua. Ajusta la ecuación.</p>
                 <p className="nb-caption">Pulsa «+» bajo una sustancia para añadir una molécula y pulsa una molécula para quitarla. Abajo se cuentan los átomos de cada lado.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: ajustar la combustión del metano">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: ajustar la combustión del metano">
                   <ReactionBench species={METHANE} counts={state.counts} onChange={(counts) => setState({ counts, checked: false })} done={solved} />
                 </svg>
               </div>

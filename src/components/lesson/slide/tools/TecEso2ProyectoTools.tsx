@@ -42,7 +42,7 @@ export const IDEAS_SCAMPER: readonly (readonly string[])[] = [
   ["Cambiar la bombilla por un LED de bajo consumo.", "Lámpara con cargador inalámbrico en la base.", "Adaptar el brazo para sujetarla a la mesa con pinza.", "Hacer el brazo extensible y regulable.", "Usarla como luz de lectura para la cama.", "Quitar el cable y usar una batería recargable.", "Pasar el interruptor a la base, con un sensor táctil."],
 ];
 
-export const IDEAS_SOPORTE = ["A · Soporte plegable de cartón", "B · Soporte de madera fijo", "C · Soporte impreso en 3D"] as const;
+export const IDEAS_SOPORTE = ["A; Soporte plegable de cartón", "B; Soporte de madera fijo", "C; Soporte impreso en 3D"] as const;
 export const CRITERIOS_IDEAS = ["Cumple requisitos", "Bajo coste", "Facilidad de construcción", "Seguridad", "Aspecto"] as const;
 export const NOTAS_IDEAS: readonly (readonly number[])[] = [
   [3, 5, 4, 4, 2],

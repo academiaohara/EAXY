@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const fCubic = (x: number) => x * x * x - 4 * x;
 
 type State = { r1: number; r2: number; r3: number; checked: boolean };
@@ -134,7 +135,7 @@ export default function A45SegundoGradoIncompletas() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · falta el término en x">Sin término en x: ax² + c = 0</PageHeading>
+              <PageHeading eyebrow="Explicar; falta el término en x">Sin término en x: ax² + c = 0</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -169,7 +170,7 @@ export default function A45SegundoGradoIncompletas() {
                           <>
                             <Curve plot={plot} f={(x) => x * x + 3} color={INK.red} dashed />
                             <text x={plot.x(0)} y={plot.y(4.4)} textAnchor="middle" fontSize={13} fontWeight={600} fill={INK.red}>
-                              Sin cortes reales (x² &lt; 0)
+                              {hsub("Sin cortes reales (x² < 0)")}
                             </text>
                           </>
                         )}
@@ -185,7 +186,7 @@ export default function A45SegundoGradoIncompletas() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · falta el término independiente">Sin término independiente: ax² + bx = 0</PageHeading>
+              <PageHeading eyebrow="Explicar; falta el término independiente">Sin término independiente: ax² + bx = 0</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -210,19 +211,19 @@ export default function A45SegundoGradoIncompletas() {
                         <Curve plot={plot} f={(x) => 2 * x * x - 8 * x} color={C.curve} />
                         <circle cx={plot.x(0)} cy={plot.y(0)} r={6} fill={C.tangent} />
                         <text x={plot.x(0) + 8} y={plot.y(0) - 10} fontSize={13} fontWeight={700} fill={C.tangent}>
-                          x₁ = 0
+                          {hsub("x₁ = 0")}
                         </text>
                         {beat >= 1 && (
                           <>
                             <circle cx={plot.x(4)} cy={plot.y(0)} r={6} fill={C.point} />
                             <text x={plot.x(4) - 8} y={plot.y(0) - 10} textAnchor="end" fontSize={13} fontWeight={700} fill={C.point}>
-                              x₂ = 4
+                              {hsub("x₂ = 4")}
                             </text>
                           </>
                         )}
                         {beat >= 2 && (
                           <text x={plot.x(2)} y={plot.y(-8) - 12} textAnchor="middle" fontSize={12} fontWeight={600} fill={INK.red}>
-                            Toda ax² + bx = 0 pasa por (0, 0)
+                            {hsub("Toda ax² + bx = 0 pasa por (0, 0)")}
                           </text>
                         )}
                       </g>
@@ -237,7 +238,7 @@ export default function A45SegundoGradoIncompletas() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · factorización">Producto igual a cero</PageHeading>
+              <PageHeading eyebrow="Explicar; factorización">Producto igual a cero</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -297,7 +298,7 @@ export default function A45SegundoGradoIncompletas() {
                           Error típico: x(x − 3) = 10 ⇏ x = 10 o x − 3 = 10
                         </text>
                         <text x={240} y={258} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.tangent}>
-                          Correcto: x² − 3x − 10 = (x − 5)(x + 2) = 0 → x = 5, −2
+                          {hsub("Correcto: x² − 3x − 10 = (x − 5)(x + 2) = 0 → x = 5, −2")}
                         </text>
                       </g>
                     )}
@@ -319,7 +320,7 @@ export default function A45SegundoGradoIncompletas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Raíces de x³ − 4x = 0</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Raíces de x³ − 4x = 0</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -330,9 +331,7 @@ export default function A45SegundoGradoIncompletas() {
                   R₁ ({es(state.r1)}) → {es(y1)} · R₂ ({es(state.r2)}) → {es(y2)} · R₃ ({es(state.r3)}) → {es(y3)}.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

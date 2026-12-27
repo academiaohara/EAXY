@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -117,7 +117,7 @@ export default function N68EspacioMuestral() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · todos los resultados">Espacio muestral</PageHeading>
+              <PageHeading eyebrow="Explicar; todos los resultados">Espacio muestral</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -156,7 +156,7 @@ export default function N68EspacioMuestral() {
           const color = [C.curve, C.secant, C.tangent];
           return (
             <>
-              <PageHeading eyebrow="Explicar · un diagrama de árbol">Sacar bolas de una urna</PageHeading>
+              <PageHeading eyebrow="Explicar; un diagrama de árbol">Sacar bolas de una urna</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -208,7 +208,7 @@ export default function N68EspacioMuestral() {
             y0 = 60;
           return (
             <>
-              <PageHeading eyebrow="Explicar · una tabla de doble entrada">Sumar dos dados</PageHeading>
+              <PageHeading eyebrow="Explicar; una tabla de doble entrada">Sumar dos dados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -252,15 +252,13 @@ export default function N68EspacioMuestral() {
         const toggle = (k: number) => setState((s) => ({ on: s.on.map((v, j) => (j === k ? !v : v)), checked: false }));
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Dos bolas</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Dos bolas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Se sacan dos bolas de la urna, una detrás de otra, sin devolver la primera. Marca todos los resultados posibles.</p>
                 <p className="nb-caption">Fila: primera bola. Columna: segunda bola. Pulsar una casilla la marca o la desmarca.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

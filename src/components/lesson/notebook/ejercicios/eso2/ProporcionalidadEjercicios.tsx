@@ -33,6 +33,31 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "8 grifos tardarían 3 horas",
   },
   {
+    title: "El tren más rápido",
+    level: "basico",
+    lesson: 2,
+    statement: "Un tren a 90 km/h hace un recorrido en 6 horas. ¿Cuánto tardaría a 100 km/h?",
+    steps: [
+      { say: "A más velocidad, menos tiempo: es una proporcionalidad inversa." },
+      { tex: String.raw`90 \cdot 6 = 540 \text{ km}`, say: "Calculamos lo que se mantiene fijo: la longitud del recorrido." },
+      { tex: String.raw`540 : 100 = 5{,}4 \text{ h}`, say: "Dividimos el recorrido entre la nueva velocidad." },
+      { tex: String.raw`0{,}4 \cdot 60 = 24 \text{ min}`, say: "Pasamos la parte decimal de la hora a minutos." },
+    ],
+    answer: "Tardaría 5 h 24 min",
+  },
+  {
+    title: "El jersey rebajado",
+    level: "basico",
+    lesson: 4,
+    statement: "Un jersey que costaba 50 € se vende en rebajas por 42 €. ¿Qué tanto por ciento se ha rebajado?",
+    steps: [
+      { tex: String.raw`50 - 42 = 8`, say: "Calculamos cuántos euros se ha rebajado." },
+      { tex: String.raw`\frac{8}{50} = \frac{16}{100}`, say: "Escribimos la rebaja como fracción del precio de antes y la pasamos a centésimas." },
+      { tex: String.raw`\frac{16}{100} = 16\,\%`, say: "16 de cada 100 es el 16 %." },
+    ],
+    answer: "Se ha rebajado un 16 %",
+  },
+  {
     title: "Calcular un porcentaje",
     level: "medio",
     lesson: 3,
@@ -54,6 +79,44 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`1\,250 \cdot 1{,}04 = 1\,300`, say: "Hacemos una sola multiplicación.", fig: { from: 0 } },
     ],
     answer: "El sueldo nuevo es 1 300 €",
+  },
+  {
+    title: "La etapa del ciclista",
+    level: "medio",
+    lesson: 1,
+    statement: "Un ciclista recorre 30 km en una hora y cuarto. A esa velocidad, ¿cuánto tardaría en hacer una etapa de 66 km?",
+    steps: [
+      { tex: String.raw`1 \text{ h } 15 \text{ min} = 1{,}25 \text{ h}`, say: "Escribimos una hora y cuarto en horas: un cuarto de hora es 0,25 h." },
+      { tex: String.raw`30 : 1{,}25 = 24 \text{ km/h}`, say: "Reducimos a la unidad: los kilómetros que hace en una hora." },
+      { tex: String.raw`66 : 24 = 2{,}75 \text{ h}`, say: "A más kilómetros, más tiempo: es directa. Dividimos la etapa entre lo que hace en una hora." },
+      { tex: String.raw`0{,}75 \cdot 60 = 45 \text{ min}`, say: "Pasamos 0,75 h a minutos." },
+    ],
+    answer: "Tardaría 2 h 45 min",
+  },
+  {
+    title: "Las habitaciones del hotel",
+    level: "medio",
+    lesson: 3,
+    statement: "Un hotel tiene 153 habitaciones ocupadas, que son el 85 % del total. ¿Cuántas habitaciones tiene el hotel?",
+    steps: [
+      { tex: String.raw`85\,\% \text{ de } x = 153`, say: "Conocemos la parte y el porcentaje; nos falta el total." },
+      { tex: String.raw`153 : 85 = 1{,}8`, say: "Calculamos cuántas habitaciones son el 1 %." },
+      { tex: String.raw`1{,}8 \cdot 100 = 180`, say: "El total es el 100 %." },
+      { tex: String.raw`x = \frac{153}{0{,}85} = 180`, say: "En una sola cuenta: dividimos la parte entre el porcentaje en forma decimal." },
+    ],
+    answer: "El hotel tiene 180 habitaciones",
+  },
+  {
+    title: "El embalse en verano",
+    level: "medio",
+    lesson: 4,
+    statement: "Un embalse tenía 750 dam³ de agua a principios de verano. Durante el verano sus reservas bajan un 68 %. ¿Cuánta agua tiene al final?",
+    steps: [
+      { tex: String.raw`100\,\% - 68\,\% = 32\,\%`, say: "Si baja un 68 %, queda el 32 % del agua." },
+      { tex: String.raw`750 \cdot 0{,}32 = 240`, say: "Multiplicamos por el índice de variación, 0,32." },
+    ],
+    answer: "Le quedan 240 dam³",
+    answerTex: String.raw`240 \text{ dam}^3`,
   },
   {
     title: "Dos descuentos seguidos",
@@ -85,6 +148,18 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`80 \cdot 0{,}85 = 68`, say: "Comprobamos el resultado." },
     ],
     answer: "Costaban 80 €",
+  },
+  {
+    title: "Los intereses del préstamo",
+    level: "reto",
+    lesson: 3,
+    statement: "Pedimos un préstamo de 8 000 € al 4,5 % anual. ¿Cuántos intereses pagamos si lo devolvemos a los 4 meses?",
+    steps: [
+      { tex: String.raw`8\,000 \cdot 0{,}045 = 360`, say: "Calculamos los intereses de un año entero: el 4,5 % de 8 000." },
+      { tex: String.raw`360 : 12 = 30`, say: "El porcentaje es anual: repartimos entre los 12 meses." },
+      { tex: String.raw`30 \cdot 4 = 120`, say: "Multiplicamos por los 4 meses del préstamo." },
+    ],
+    answer: "Pagamos 120 € de intereses",
   },
 ];
 
@@ -242,7 +317,20 @@ function Original({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Tabla, Grifos, Cien, Sueldo, Descuentos, Original];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Tabla,
+  Grifos,
+  null,
+  null,
+  Cien,
+  Sueldo,
+  null,
+  null,
+  null,
+  Descuentos,
+  Original,
+  null,
+];
 
 export default function ProporcionalidadEjercicios() {
   return (

@@ -131,7 +131,7 @@ export function FuerzasResultanteFb1Explorador({ block }: { block: ToolBlock }) 
       </Svg>
       <Readout>
         <Stat color={MANIM.yellow} label="Resultante ΣF (componentes)">{`(${f1(cero(R.x))}, ${f1(cero(R.y))}) N`}</Stat>
-        <Stat color={MANIM.yellow} label="Módulo · ángulo">{`${f1(R.R)} N · ${Number.isFinite(R.ang) ? `${f1(R.ang < 0 ? R.ang + 360 : R.ang)}°` : "—"}`}</Stat>
+        <Stat color={MANIM.yellow} label="Módulo; ángulo">{`${f1(R.R)} N; ${Number.isFinite(R.ang) ? `${f1(R.ang < 0 ? R.ang + 360 : R.ang)}°` : "—"}`}</Stat>
         <Stat color={equilibrio ? MANIM.green : MANIM.red} label="Estado del cuerpo (1.ª ley)">{equilibrio ? "ΣF = 0: reposo o MRU (equilibrio)" : "ΣF ≠ 0: cambia su velocidad (2.ª ley)"}</Stat>
       </Readout>
       <Note>La <b>fuerza</b> es una magnitud <b>vectorial</b>: se mide en <b>newton</b> (1 N = 1 kg·m/s²). Varias fuerzas sobre un cuerpo equivalen a su <b>resultante</b>, la <b>suma vectorial</b>: se descompone cada una en x e y (Fₓ = F·cos α; F_y = F·sen α), se suman las componentes y se calcula el módulo √(Rₓ² + R_y²). Si <b>ΣF = 0</b> se cumple la <b>1.ª ley de Newton</b> (inercia): el cuerpo sigue en reposo o con MRU. Con tres fuerzas, el equilibrio exige que formen un <b>triángulo cerrado</b>. Prueba F₁ = F₂ = F₃ = 20 N con ángulos de 0°, 120° y 240°: se anulan (triángulo equilátero).</Note>
@@ -180,7 +180,7 @@ export function PlanoInclinadoFb1Explorador({ block }: { block: ToolBlock }) {
       </Svg>
       <Readout>
         <Stat color={MANIM.red} label="Peso P = m·g">{`${f1(r.P)} N`}</Stat>
-        <Stat color={MANIM.yellow} label="Pₓ = P·sen θ (paralela) · P_y = P·cos θ (perpendicular)">{`${f1(r.Px)} N · ${f1(r.N)} N`}</Stat>
+        <Stat color={MANIM.yellow} label="Pₓ = P·sen θ (paralela) · P_y = P·cos θ (perpendicular)">{`${f1(r.Px)} N; ${f1(r.N)} N`}</Stat>
         <Stat color={MANIM.green} label="Normal N = P·cos θ">{`${f1(r.N)} N`}</Stat>
         <Stat color={MANIM.orange} label="Rozamiento (máximo μ·N)">{`${f1(r.Fr)} N (máx. ${f1(r.frMax)} N)`}</Stat>
         <Stat color={r.desliza ? MANIM.red : MANIM.green} label="Movimiento">{r.desliza ? `Desliza hacia abajo con a = ${f2(r.a)} m/s²` : `Permanece en reposo (se desliza si θ > ${f1(r.angLimite)}°)`}</Stat>
@@ -328,7 +328,7 @@ export function ChoqueFb1Explorador({ block }: { block: ToolBlock }) {
       </Svg>
       <Readout>
         <Stat color={MANIM.purple} label="Momento lineal total p (se conserva)">{`${f1(r.p)} kg·m/s`}</Stat>
-        <Stat color={MANIM.blue} label="Velocidades finales (v₁′ · v₂′)">{`${fin(cero(r.v1f), f2)} · ${fin(cero(r.v2f), f2)} m/s`}</Stat>
+        <Stat color={MANIM.blue} label="Velocidades finales (v₁′; v₂′)">{`${fin(cero(r.v1f), f2)}; ${fin(cero(r.v2f), f2)} m/s`}</Stat>
         <Stat color={MANIM.orange} label="Energía cinética antes → después">{`${f1(r.Ec0)} J → ${fin(r.Ecf, f1)} J`}</Stat>
         <Stat color={MANIM.red} label="Energía disipada">{`${fin(r.perdida, f1)} J`}</Stat>
         <Stat color={MANIM.yellow} label="Tipo de choque">{tipo}</Stat>

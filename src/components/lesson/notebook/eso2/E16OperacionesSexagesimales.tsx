@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { C, curvedArrow } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 
 const COLS = [110, 240, 370];
@@ -69,11 +69,11 @@ function SexaTable({
       {arrows.map((ar) => {
         const a = COLS[ar.from]! - 2,
           b = COLS[ar.to]! - 2;
-        const dir = Math.sign(b - a);
+        const { arc, head } = curvedArrow(a, y - 4, (a + b) / 2, y - 36, b, y - 4, { size: 9 });
         return (
           <g key={ar.label}>
-            <path d={`M${a},${y - 4} Q${(a + b) / 2},${y - 36} ${b},${y - 4}`} fill="none" stroke={C.secant} strokeWidth={2} />
-            <path d={`M${b},${y - 4} l${-9 * dir},-5 l${2 * dir},9 z`} fill={C.secant} />
+            <path d={arc} fill="none" stroke={C.secant} strokeWidth={2} />
+            <path d={head} fill={C.secant} />
             <text x={(a + b) / 2} y={y - 26} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.secant}>
               {ar.label}
             </text>
@@ -165,7 +165,7 @@ export default function E16OperacionesSexagesimales() {
           const arrows = beat === 1 ? [{ from: 2, to: 1, label: "60 s → 1 min" }] : beat >= 2 ? [{ from: 1, to: 0, label: "60 min → 1 h" }] : [];
           return (
             <>
-              <PageHeading eyebrow="Explicar · llevar de 60 en 60">Sumar</PageHeading>
+              <PageHeading eyebrow="Explicar; llevar de 60 en 60">Sumar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Ida: 2 h 12 min 34 s. Vuelta: 1 h 57 min 46 s.</p>
@@ -199,7 +199,7 @@ export default function E16OperacionesSexagesimales() {
           ][Math.min(beat, 2)]!;
           return (
             <>
-              <PageHeading eyebrow="Explicar · pedir 60">Restar</PageHeading>
+              <PageHeading eyebrow="Explicar; pedir 60">Restar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Una ambulancia recibe el aviso a las 18 h 56 min 45 s y llega a las 19 h 8 min 15 s. ¿Cuánto tarda?</p>
@@ -246,7 +246,7 @@ export default function E16OperacionesSexagesimales() {
           const arrows = beat === 1 ? [{ from: 2, to: 1, label: "10 grupos → 10 min" }] : beat >= 2 ? [{ from: 1, to: 0, label: "4 grupos → 4 h" }] : [];
           return (
             <>
-              <PageHeading eyebrow="Explicar · repetir una duración">Multiplicar</PageHeading>
+              <PageHeading eyebrow="Explicar; repetir una duración">Multiplicar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Una fábrica monta un lavavajillas cada 5 min 13 s. ¿Cuánto tarda en montar 50?</p>
@@ -282,7 +282,7 @@ export default function E16OperacionesSexagesimales() {
           const mid = ang(0.5);
           return (
             <>
-              <PageHeading eyebrow="Explicar · el resto baja">Dividir</PageHeading>
+              <PageHeading eyebrow="Explicar; el resto baja">Dividir</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Una rotonda de 360° en 7 sectores iguales.</p>
@@ -331,7 +331,7 @@ export default function E16OperacionesSexagesimales() {
         };
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Llevar y pedir</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Llevar y pedir</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arriba: 2 h 50 min + 1 h 40 min, que da 3 h 90 min. Déjalo en forma correcta.</p>
@@ -363,9 +363,7 @@ export default function E16OperacionesSexagesimales() {
                 </div>
                 {warn && <Note tone="purple">{warn}</Note>}
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

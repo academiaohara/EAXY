@@ -1,5 +1,7 @@
 # Revisar un tema creado por otro agente (Composer u otro)
 
+> **Aviso (27-12-2026):** `src/data/lessons/` y `interactive-lesson-page.tsx` ya solo sirven a Dibujo Técnico. Las lecciones de las demás asignaturas se escriben en libreta (`docs/cuaderno-libreta.md`); lo que diga lo contrario más abajo es histórico. `scripts/review-tema.ts` solo funciona con temas de Dibujo Técnico.
+
 Objetivo: revisar rápido y bien un tema nuevo (ver la receta en `docs/pdf-a-tema.md`). Hazlo **en este orden**; casi todo lo mecánico lo cubre el script.
 
 ## 1. Alcance (1 min)

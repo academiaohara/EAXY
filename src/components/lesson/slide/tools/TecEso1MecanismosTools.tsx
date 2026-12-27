@@ -167,10 +167,10 @@ export function PalancaEquilibrioExplorador({ block }: { block: ToolBlock }) {
         <line x1={20} y1={fy + 70} x2={500} y2={fy + 70} stroke={MANIM.grid} strokeWidth={4} />
       </Svg>
       <Readout>
-        <Stat color={MANIM.orange} label="R · dR">
+        <Stat color={MANIM.orange} label="R; dR">
           {f0(mR)} kg·cm
         </Stat>
-        <Stat color={MANIM.blue} label="F · dF">
+        <Stat color={MANIM.blue} label="F; dF">
           {f0(mF)} kg·cm
         </Stat>
         <Stat color={eq ? MANIM.green : MANIM.red} label="Resultado">

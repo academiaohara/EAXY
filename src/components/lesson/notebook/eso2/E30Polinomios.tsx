@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 /** Fichas de álgebra: cuadrado x² (lado TX), tira x (TX por TU) y cuadradito 1 (TU). */
 const TX = 56;
 const TU = 18;
@@ -229,7 +230,7 @@ export default function E30Polinomios() {
           });
           return (
             <>
-              <PageHeading eyebrow="Explicar · suma de monomios no semejantes">Términos, binomios y trinomios</PageHeading>
+              <PageHeading eyebrow="Explicar; suma de monomios no semejantes">Términos, binomios y trinomios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -289,7 +290,7 @@ export default function E30Polinomios() {
           const B = 26;
           return (
             <>
-              <PageHeading eyebrow="Explicar · el término de mayor grado">Grado y término independiente</PageHeading>
+              <PageHeading eyebrow="Explicar; el término de mayor grado">Grado y término independiente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -366,7 +367,7 @@ export default function E30Polinomios() {
           const oneX = 280;
           return (
             <>
-              <PageHeading eyebrow="Explicar · evaluar con cuidado en los signos">Valor numérico de un polinomio</PageHeading>
+              <PageHeading eyebrow="Explicar; evaluar con cuidado en los signos">Valor numérico de un polinomio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -404,7 +405,7 @@ export default function E30Polinomios() {
                       ))}
                     {beat >= 1 && (
                       <text x={sqX[0]! + 59} y={OUT + 44} textAnchor="middle" fontSize={14} fill={C.point}>
-                        (−1)² = +1
+                        {hsub("(−1)² = +1")}
                       </text>
                     )}
 
@@ -448,7 +449,7 @@ export default function E30Polinomios() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye el trinomio</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye el trinomio</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -460,9 +461,7 @@ export default function E30Polinomios() {
                   <li>su valor numérico para x = 1 es P(1) = 0.</li>
                 </ul>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -517,7 +516,7 @@ export default function E30Polinomios() {
                   {/* Zona x² */}
                   <g pointerEvents="none">
                     <text x={100} y={98} textAnchor="middle" fontSize={13} fill={C.muted}>
-                      x²
+                      {hsub("x²")}
                     </text>
                     {Array.from({ length: Math.abs(state.x2) }, (_, i) => {
                       const pos = state.x2 > 0;
@@ -538,7 +537,7 @@ export default function E30Polinomios() {
                             strokeWidth={1.8}
                           />
                           <text x={gx + 23} y={gy + 28} textAnchor="middle" fontSize={14} fontWeight={600} fill={col}>
-                            {pos ? "+x²" : "−x²"}
+                            {hsub(pos ? "+x²" : "−x²")}
                           </text>
                         </g>
                       );

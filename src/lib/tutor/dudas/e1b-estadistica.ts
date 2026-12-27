@@ -234,7 +234,7 @@ export const DUDAS_E1B_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e1b-estadistica-covarianza",
     setId: "e1b-estadistica",
-    index: 2,
+    index: 3,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -333,7 +333,7 @@ export const DUDAS_E1B_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e1b-estadistica-correlacion",
     setId: "e1b-estadistica",
-    index: 3,
+    index: 4,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -444,7 +444,7 @@ export const DUDAS_E1B_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e1b-estadistica-regresion",
     setId: "e1b-estadistica",
-    index: 4,
+    index: 7,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -546,7 +546,7 @@ export const DUDAS_E1B_ESTADISTICA: ExerciseDoubts[] = [
   {
     id: "e1b-estadistica-estimar",
     setId: "e1b-estadistica",
-    index: 5,
+    index: 8,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -638,6 +638,160 @@ export const DUDAS_E1B_ESTADISTICA: ExerciseDoubts[] = [
               { say: "Añadimos la advertencia: al salirnos de los datos, el valor real podría ser distinto." },
             ],
             result: { say: "Es una buena estimación, pero con reservas por estar fuera del rango." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-estadistica-hermanos",
+    setId: "e1b-estadistica",
+    index: 2,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "esb1-hermanos-1a",
+            question: "¿Por qué multiplicar?",
+            steps: [
+              { say: "Contamos cada valor tantas veces como aparece: 10 alumnos con 1 hermano suman 10." },
+            ],
+            result: { say: "21 hermanos en total." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "esb1-hermanos-2a",
+            question: "¿Por qué 16?",
+            steps: [
+              { say: "Calculamos 2² · 4: el cuadrado del valor por su frecuencia." },
+            ],
+            result: { say: "Suma 35." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "esb1-hermanos-3a",
+            question: "¿Qué significa 0,80?",
+            steps: [
+              { say: "Interpretamos: los datos se separan de la media, de forma típica, menos de un hermano." },
+            ],
+            result: { say: "Poca dispersión." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-estadistica-regresion",
+    setId: "e1b-estadistica",
+    index: 5,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "esb1-regresion-1a",
+            question: "¿Cómo salen las medias?",
+            steps: [
+              { say: "Sumamos 1 + 2 + 3 + 4 + 5 = 15 y 50 + 44 + 40 + 34 + 32 = 200, y dividimos entre 5." },
+            ],
+            result: { say: "3 y 40." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "esb1-regresion-2a",
+            question: "¿Qué son esos productos?",
+            steps: [
+              { say: "Restamos la media a cada dato y multiplicamos x por y: si la mayoría salen negativos, la relación es decreciente." },
+            ],
+            result: { say: "−9,2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "esb1-regresion-3a",
+            question: "¿Qué significa −4,6?",
+            steps: [
+              { say: "Interpretamos: cada euro más de precio vende unas 4,6 unidades menos." },
+            ],
+            result: { say: "Pendiente negativa." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "esb1-regresion-4a",
+            question: "¿Puedo estimar a 10 €?",
+            steps: [
+              { say: "Comprobamos que 10 € queda muy fuera de los datos: la estimación no sería fiable." },
+            ],
+            result: { say: "Solo cerca de los datos." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-estadistica-correlacion",
+    setId: "e1b-estadistica",
+    index: 6,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "esb1-correlacion-1a",
+            question: "¿Por qué 2?",
+            steps: [
+              { say: "Calculamos la varianza de 1, 2, 3, 4, 5: los cuadrados de las desviaciones, 4, 1, 0, 1, 4, entre 5." },
+            ],
+            result: { say: "Raíz de 2." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "esb1-correlacion-2a",
+            question: "¿De dónde sale 100?",
+            steps: [
+              { say: "Restamos la media 40 a cada venta: 10, 4, 0, −6 y −8, y los elevamos al cuadrado." },
+            ],
+            result: { say: "43,2." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "esb1-correlacion-3a",
+            question: "¿Qué dice −0,99?",
+            steps: [
+              { say: "Comparamos con −1: los puntos están casi en una recta que baja." },
+            ],
+            result: { say: "Las estimaciones son fiables." },
           },
         ],
       },

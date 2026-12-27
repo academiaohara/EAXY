@@ -35,7 +35,7 @@ export function PracticeTopicView({
         eyebrow={courseContext}
         title={
           <>
-            <span className="text-white/55">Práctica:</span> {moduleTitle}
+            <span className="text-ink-muted">Práctica:</span> {moduleTitle}
           </>
         }
         description="Ejercicios de refuerzo del tema. Ábrelos, intenta resolverlos y consulta la solución cuando lo necesites."

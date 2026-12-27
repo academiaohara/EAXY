@@ -4,6 +4,10 @@ Plan técnico de Eaxy — plataforma de aprendizaje adaptativo de matemáticas.
 
 ## Índice
 
+**[Diseño de prácticas interactivas para todas las asignaturas](./diseno-interactivo/README.md)** · 26 encargos de ESO, Bachillerato y Universidad, con dirección de arte, ejemplos resueltos, variantes y prioridades de prototipado.
+
+**[Fichas de Física y Química por concepto](./diseno-interactivo/README.md#fichas-de-física-y-química-por-concepto)** · 195 propuestas para 296 lecciones, desde 2.º de ESO hasta 2.º de Bachillerato.
+
 | Documento                                    | Contenido                                      |
 | -------------------------------------------- | ---------------------------------------------- |
 | [product.md](./product.md)                   | Visión, modos de uso, personas, principios     |

@@ -211,7 +211,7 @@ export function TablaBloquesFq4Explorador({ block }: { block: ToolBlock }) {
       </Svg>
       <Readout>
         <Stat color={MANIM.yellow} label="Elemento">{`${nombre(Z)} (${simbolo(Z)})`}</Stat>
-        <Stat color={MANIM.green} label="Periodo · grupo · bloque">{`${p.periodo} · ${p.grupo} · ${p.bloque}`}</Stat>
+        <Stat color={MANIM.green} label="Periodo; grupo; bloque">{`${p.periodo}; ${p.grupo}; ${p.bloque}`}</Stat>
         <Stat color={MANIM.blue} label="Configuración">{textoConfiguracion(Z)}</Stat>
         <Stat color={MANIM.purple} label="Ion más probable">{q === null ? "no forma iones habitualmente" : q > 0 ? `catión ${q}+` : `anión ${-q}−`}</Stat>
       </Readout>
@@ -258,7 +258,7 @@ export function PropiedadesPeriodicasFq4Explorador({ block }: { block: ToolBlock
         })}
       </Svg>
       <Readout>
-        <Stat color={MANIM.yellow} label="Elemento">{`${nombre(s.Z)} (${simbolo(s.Z)}) · periodo ${pos.periodo}, grupo ${pos.grupo}`}</Stat>
+        <Stat color={MANIM.yellow} label="Elemento">{`${nombre(s.Z)} (${simbolo(s.Z)}); periodo ${pos.periodo}, grupo ${pos.grupo}`}</Stat>
         <Stat color={MANIM.orange} label={NOMBRE_PROP[s.p]}>{v === null ? "no se define (gas noble)" : `${fmtEs(v, s.p === "electroneg" ? 2 : 0)} ${UNIDAD[s.p]}`.trim()}</Stat>
       </Readout>
       <Note>Las propiedades periódicas varían de forma regular con Z. El <b>radio atómico</b> <b>disminuye</b> a lo largo de un periodo (la carga nuclear efectiva aumenta y atrae más a los electrones de la misma capa) y <b>aumenta</b> al bajar en un grupo (hay más capas). La <b>energía de ionización</b> (energía para arrancar el electrón más externo) y la <b>electronegatividad</b> (tendencia a atraer electrones en un enlace) siguen la tendencia contraria: <b>aumentan</b> en un periodo y <b>disminuyen</b> en un grupo. Los <b>gases nobles</b> tienen las mayores energías de ionización. Valores aproximados (radios covalentes, escala de Pauling); no se define la electronegatividad del He, Ne y Ar.</Note>

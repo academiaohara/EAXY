@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -139,7 +139,7 @@ export default function N50Cuadrilateros() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · lados paralelos">Tres familias</PageHeading>
+              <PageHeading eyebrow="Explicar; lados paralelos">Tres familias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -179,7 +179,7 @@ export default function N50Cuadrilateros() {
           const shown = beat === 0 ? 1 : beat === 1 ? 3 : 4;
           return (
             <>
-              <PageHeading eyebrow="Explicar · del romboide al cuadrado">Paralelogramos</PageHeading>
+              <PageHeading eyebrow="Explicar; del romboide al cuadrado">Paralelogramos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -217,7 +217,7 @@ export default function N50Cuadrilateros() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un par de paralelas">Trapecios</PageHeading>
+              <PageHeading eyebrow="Explicar; un par de paralelas">Trapecios</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -258,15 +258,13 @@ export default function N50Cuadrilateros() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Un paralelogramo</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Un paralelogramo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">A, B y C están fijos. Mueve D hasta que ABCD sea un paralelogramo.</p>
                 <p className="nb-caption">D salta de cuadrícula en cuadrícula.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

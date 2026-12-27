@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { useTween } from "../tween";
 import { C, Curve } from "../kit";
 import { checkTangent, Feedback, num, TangentBuilder } from "./shared";
 
+import { hsub } from "../svg-sub";
 const fifth = (x: number) => (2 * x + 1) ** 5;
 
 type State = { slope: number; checked: boolean };
@@ -92,7 +93,7 @@ export default function L07ReglaCadena() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Ejemplos · de fuera hacia dentro">
+              <PageHeading eyebrow="Ejemplos; de fuera hacia dentro">
                 Derivar una función compuesta
               </PageHeading>
               <div className="nb-columns">
@@ -121,8 +122,8 @@ export default function L07ReglaCadena() {
                           <>
                             <Curve plot={plot} f={(x) => Math.sin(x * x)} />
                             <Curve plot={plot} f={(x) => Math.sin(x) ** 2} color={C.secant} />
-                            <text x={plot.left + 8} y={plot.top + 16} fill={C.curve} fontSize={14}>sen(x²)</text>
-                            <text x={plot.left + 8} y={plot.top + 34} fill={C.secant} fontSize={14}>(sen x)²</text>
+                            <text x={plot.left + 8} y={plot.top + 16} fill={C.curve} fontSize={14}>{hsub("sen(x²)")}</text>
+                            <text x={plot.left + 8} y={plot.top + 34} fill={C.secant} fontSize={14}>{hsub("(sen x)²")}</text>
                           </>
                         )}
                       </>
@@ -135,7 +136,7 @@ export default function L07ReglaCadena() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Aplicar · sin fórmulas">Con valores de una tabla</PageHeading>
+              <PageHeading eyebrow="Aplicar; sin fórmulas">Con valores de una tabla</PageHeading>
               <div className="nb-columns">
                 <div>
                   <table className="nb-table">
@@ -181,7 +182,7 @@ export default function L07ReglaCadena() {
           );
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">
               La tangente a y = (2x + 1)⁵ en x = 0
             </PageHeading>
             <div className="nb-columns">
@@ -192,9 +193,7 @@ export default function L07ReglaCadena() {
                 </p>
                 <p className="nb-caption">La pendiente cambia de 0,5 en 0,5.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -235,7 +234,7 @@ function ChainSheet({ beat }: { beat: number }) {
   ];
   return (
     <>
-      <PageHeading eyebrow="Explicar · ritmos que se multiplican">
+      <PageHeading eyebrow="Explicar; ritmos que se multiplican">
         Cambios encadenados
       </PageHeading>
       <div className="nb-columns">

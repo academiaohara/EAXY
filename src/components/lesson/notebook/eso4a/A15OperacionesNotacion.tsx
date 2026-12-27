@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const LEFT = 56;
 const RIGHT = 236;
 const EXP_L = 266;
@@ -161,7 +162,7 @@ export default function A15OperacionesNotacion() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · multiplicar y dividir">Producto y cociente</PageHeading>
+              <PageHeading eyebrow="Explicar; multiplicar y dividir">Producto y cociente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -183,7 +184,7 @@ export default function A15OperacionesNotacion() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Separación de mantisas y exponentes en producto y reajuste">
                     <rect x={36} y={40} width={408} height={66} rx={8} fill={`${C.curve}14`} stroke={C.curve} strokeWidth={1.5} />
                     <text x={54} y={66} fontSize={13} fontWeight={600} fill={C.curve}>
-                      Producto: (4,5 · 10¹²) · (2,1 · 10⁻⁸)
+                      {hsub("Producto: (4,5 · 10¹²) · (2,1 · 10⁻⁸)")}
                     </text>
                     <text x={54} y={90} fontSize={14} fill={C.ink}>
                       Mantisas: 4,5 · 2,1 = 9,45  |  Exponentes: 12 + (−8) = 4
@@ -193,10 +194,10 @@ export default function A15OperacionesNotacion() {
                       <g>
                         <rect x={36} y={124} width={408} height={68} rx={8} fill={`${C.point}14`} stroke={C.point} strokeWidth={1.5} />
                         <text x={54} y={150} fontSize={13} fontWeight={600} fill={C.point}>
-                          Cociente con negativo: (6 · 10⁸) : (1,6 · 10⁻²)
+                          {hsub("Cociente con negativo: (6 · 10⁸) : (1,6 · 10⁻²)")}
                         </text>
                         <text x={54} y={176} fontSize={14} fill={C.ink}>
-                          6 : 1,6 = 3,75  |  8 − (−2) = 8 + 2 = 10 ⇒ 3,75 · 10¹⁰
+                          {hsub("6 : 1,6 = 3,75  |  8 − (−2) = 8 + 2 = 10 ⇒ 3,75 · 10¹⁰")}
                         </text>
                       </g>
                     )}
@@ -208,7 +209,7 @@ export default function A15OperacionesNotacion() {
                           Normalizar cuando a ≥ 10:
                         </text>
                         <text x={54} y={262} fontSize={14} fill={C.ink}>
-                          37,665 · 10⁸ → (3,7665 · 10¹) · 10⁸ = 3,7665 · 10⁹
+                          {hsub("37,665 · 10⁸ → (3,7665 · 10¹) · 10⁸ = 3,7665 · 10⁹")}
                         </text>
                       </g>
                     )}
@@ -222,7 +223,7 @@ export default function A15OperacionesNotacion() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · elevar una potencia">Potencias en notación científica</PageHeading>
+              <PageHeading eyebrow="Explicar; elevar una potencia">Potencias en notación científica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -239,10 +240,10 @@ export default function A15OperacionesNotacion() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cálculo de (5 · 10³)³ paso a paso y normalización a 1,25 · 10¹¹">
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cálculo de (5; 10³)³ paso a paso y normalización a 1,25; 10¹¹">
                     <rect x={44} y={48} width={392} height={64} rx={8} fill={`${C.curve}14`} stroke={C.curve} strokeWidth={1.5} />
                     <text x={240} y={76} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.curve}>
-                      (3 · 10³)² = 3² · (10³)² = 9 · 10⁶
+                      {hsub("(3 · 10³)² = 3² · (10³)² = 9 · 10⁶")}
                     </text>
                     <text x={240} y={98} textAnchor="middle" fontSize={12} fill={C.muted}>
                       Mantisa 9 en [1, 10): no hace falta reajustar
@@ -252,7 +253,7 @@ export default function A15OperacionesNotacion() {
                       <g>
                         <rect x={44} y={132} width={392} height={68} rx={8} fill={`${C.point}14`} stroke={C.point} strokeWidth={1.5} />
                         <text x={240} y={160} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.point}>
-                          5 000³ = (5 · 10³)³ = 5³ · 10³·³ = 125 · 10⁹
+                          {hsub("5 000³ = (5 · 10³)³ = 5³ · 10³·³ = 125 · 10⁹")}
                         </text>
                         <text x={240} y={184} textAnchor="middle" fontSize={12} fill={INK.red}>
                           125 ≥ 10 → todavía no está en notación científica
@@ -264,7 +265,7 @@ export default function A15OperacionesNotacion() {
                       <g>
                         <rect x={44} y={220} width={392} height={66} rx={8} fill={`${C.tangent}16`} stroke={C.tangent} strokeWidth={1.5} />
                         <text x={240} y={248} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.tangent}>
-                          125 · 10⁹ = (1,25 · 10²) · 10⁹ = 1,25 · 10¹¹
+                          {hsub("125 · 10⁹ = (1,25 · 10²) · 10⁹ = 1,25 · 10¹¹")}
                         </text>
                         <text x={240} y={272} textAnchor="middle" fontSize={12} fill={C.ink}>
                           La coma corre 2 lugares a la izquierda → el exponente sube +2
@@ -281,7 +282,7 @@ export default function A15OperacionesNotacion() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · misma unidad">Sumar y restar: igualar exponentes</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; misma unidad">Sumar y restar: igualar exponentes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -301,9 +302,9 @@ export default function A15OperacionesNotacion() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Igualación de exponentes a 10⁻³ para sumar 6 · 10⁻³ + 5 · 10⁻⁴">
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Igualación de exponentes a 10⁻³ para sumar 6; 10⁻³ + 5; 10⁻⁴">
                     <text x={44} y={44} fontSize={13} fill={C.muted}>
-                      Cada bloque representa 1 unidad de 10⁻³:
+                      {hsub("Cada bloque representa 1 unidad de 10⁻³:")}
                     </text>
 
                     {/* 6 bloques de 10^-3 */}
@@ -321,7 +322,7 @@ export default function A15OperacionesNotacion() {
                       />
                     ))}
                     <text x={324} y={84} fontSize={14} fontWeight={600} fill={C.curve}>
-                      6 · 10⁻³
+                      {hsub("6 · 10⁻³")}
                     </text>
 
                     {/* Segundo sumando */}
@@ -329,7 +330,7 @@ export default function A15OperacionesNotacion() {
                       <g>
                         <rect x={44} y={118} width={20} height={34} rx={4} fill={`${C.point}22`} stroke={C.point} strokeWidth={1.5} />
                         <text x={80} y={140} fontSize={14} fontWeight={600} fill={C.point}>
-                          5 · 10⁻⁴ (distinta unidad: 10⁻⁴)
+                          {hsub("5 · 10⁻⁴ (distinta unidad: 10⁻⁴)")}
                         </text>
                       </g>
                     )}
@@ -338,7 +339,7 @@ export default function A15OperacionesNotacion() {
                       <g>
                         <rect x={44} y={118} width={20} height={34} rx={4} fill={`${C.point}33`} stroke={C.point} strokeWidth={1.5} />
                         <text x={80} y={140} fontSize={14} fontWeight={600} fill={C.point}>
-                          = 0,5 · 10⁻³ (medio bloque de 10⁻³)
+                          {hsub("= 0,5 · 10⁻³ (medio bloque de 10⁻³)")}
                         </text>
 
                         <line x1={44} y1={174} x2={420} y2={174} stroke={C.ink} strokeWidth={1.5} />
@@ -357,7 +358,7 @@ export default function A15OperacionesNotacion() {
                         ))}
                         <rect x={44 + 6 * 44} y={190} width={20} height={34} rx={4} fill={`${C.tangent}44`} stroke={C.tangent} strokeWidth={1.5} />
                         <text x={340} y={212} fontSize={15} fontWeight={700} fill={C.tangent}>
-                          = 6,5 · 10⁻³
+                          {hsub("= 6,5 · 10⁻³")}
                         </text>
                       </g>
                     )}
@@ -366,7 +367,7 @@ export default function A15OperacionesNotacion() {
                       <g>
                         <rect x={44} y={248} width={392} height={42} rx={8} fill={`${INK.red}14`} stroke={INK.red} strokeWidth={1.4} />
                         <text x={240} y={274} textAnchor="middle" fontSize={13} fontWeight={600} fill={INK.red}>
-                          Error frecuente: 1,1 · 10⁻⁷ (no se suman exponentes)
+                          {hsub("Error frecuente: 1,1 · 10⁻⁷ (no se suman exponentes)")}
                         </text>
                       </g>
                     )}
@@ -382,7 +383,7 @@ export default function A15OperacionesNotacion() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Construye el cociente y la suma</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Construye el cociente y la suma</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -391,9 +392,7 @@ export default function A15OperacionesNotacion() {
                 <Formula tex={`1.\\;(6 \\cdot 10^{8}) : (1{,}6 \\cdot 10^{-2}) = ${es(state.m1, 2).replace(",", "{,}")} \\cdot 10^{${state.e1}}`} />
                 <Formula tex={`2.\\;6 \\cdot 10^{-3} + 5 \\cdot 10^{-4} = ${es(state.m2, 1).replace(",", "{,}")} \\cdot 10^{${state.e2}}`} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -401,7 +400,7 @@ export default function A15OperacionesNotacion() {
                 <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: ajustar mantisa y exponente del cociente y de la suma">
                   {/* Bloque 1: Cociente */}
                   <text x={LEFT} y={34} fontSize={13} fontWeight={600} fill={C.ink} pointerEvents="none">
-                    1. Cociente (6 · 10⁸) : (1,6 · 10⁻²)
+                    {hsub("1. Cociente (6 · 10⁸) : (1,6 · 10⁻²)")}
                   </text>
                   <text x={LEFT} y={56} fontSize={11} fill={C.muted} pointerEvents="none">
                     Mantisa a (pasos de 0,25)
@@ -462,7 +461,7 @@ export default function A15OperacionesNotacion() {
 
                   {/* Bloque 2: Suma */}
                   <text x={LEFT} y={182} fontSize={13} fontWeight={600} fill={C.ink} pointerEvents="none">
-                    2. Suma 6 · 10⁻³ + 5 · 10⁻⁴
+                    {hsub("2. Suma 6 · 10⁻³ + 5 · 10⁻⁴")}
                   </text>
                   <text x={LEFT} y={204} fontSize={11} fill={C.muted} pointerEvents="none">
                     Mantisa a (pasos de 0,5)

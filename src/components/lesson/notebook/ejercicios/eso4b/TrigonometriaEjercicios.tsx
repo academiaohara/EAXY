@@ -35,6 +35,30 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\cos\alpha = 0{,}8 \qquad \operatorname{tg}\alpha = 0{,}75`,
   },
   {
+    title: "Del coseno a las demás razones",
+    level: "basico",
+    lesson: 4,
+    statement: String.raw`El ángulo agudo $\alpha$ cumple $\cos\alpha = 0{,}6$. Calcula $\sin\alpha$ y $\tan\alpha$.`,
+    steps: [
+      { tex: String.raw`\sin^2\alpha + \cos^2\alpha = 1`, say: "Usamos la relación fundamental." },
+      { tex: String.raw`\sin\alpha = \sqrt{1 - 0{,}36} = \sqrt{0{,}64} = 0{,}8`, say: "Despejamos el seno; es positivo porque el ángulo es agudo." },
+      { tex: String.raw`\tan\alpha = \frac{0{,}8}{0{,}6} = \frac{4}{3}`, say: "La tangente es seno entre coseno." },
+    ],
+    answer: "sen α = 0,8 y tg α = 4/3",
+    answerTex: String.raw`\sin\alpha = 0{,}8 \qquad \tan\alpha = \frac{4}{3}`,
+  },
+  {
+    title: "La sombra del árbol",
+    level: "basico",
+    lesson: 8,
+    statement: "Cuando los rayos del sol forman 35° con el suelo, la sombra de un árbol mide 20 m. ¿Cuánto mide el árbol?",
+    steps: [
+      { tex: String.raw`\tan 35^\circ = \frac{h}{20}`, say: "La altura y la sombra son los catetos: usamos la tangente." },
+      { tex: String.raw`h = 20 \cdot \tan 35^\circ \approx 20 \cdot 0{,}700 = 14{,}0 \text{ m}`, say: "Despejamos la altura y usamos la calculadora." },
+    ],
+    answer: "Unos 14 m",
+  },
+  {
     title: "Ángulos de 30° y 60°",
     level: "medio",
     lesson: 5,
@@ -61,6 +85,29 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`5\ \text{cm} \qquad 5\sqrt{3} \approx 8{,}66\ \text{cm} \qquad 60^{\circ}`,
   },
   {
+    title: "La abertura del compás",
+    level: "medio",
+    lesson: 9,
+    statement: "Los brazos de un compás miden 10 cm y forman un ángulo de 60°. ¿Qué radio tiene la circunferencia que trazamos?",
+    steps: [
+      { say: "Trazamos la altura desde la bisagra: parte el triángulo isósceles en dos rectángulos con ángulo de 30°." },
+      { tex: String.raw`\frac{r}{2} = 10 \cdot \sin 30^\circ = 5`, say: "Medio radio es el cateto opuesto a 30° con hipotenusa 10." },
+      { tex: String.raw`r = 10 \text{ cm}`, say: "El radio es el doble." },
+    ],
+    answer: "El radio es de 10 cm",
+  },
+  {
+    title: "La escalera apoyada",
+    level: "medio",
+    lesson: 7,
+    statement: "Una escalera de 4 m está apoyada en una pared y su pie está a 1 m de ella. ¿Qué ángulo forma con el suelo?",
+    steps: [
+      { tex: String.raw`\cos\alpha = \frac{1}{4} = 0{,}25`, say: "La distancia a la pared es el cateto contiguo al ángulo del suelo; la escalera, la hipotenusa." },
+      { tex: String.raw`\alpha = \arccos 0{,}25 \approx 75{,}5^\circ`, say: "Buscamos el ángulo con la tecla inversa del coseno." },
+    ],
+    answer: "Unos 75,5°",
+  },
+  {
     title: "La altura del edificio",
     level: "reto",
     lesson: 8,
@@ -85,6 +132,18 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "Unos 8,63°",
     answerTex: String.raw`\alpha \approx 8{,}63^{\circ}`,
+  },
+  {
+    title: "Los ángulos del isósceles",
+    level: "reto",
+    lesson: 9,
+    statement: "Un triángulo isósceles tiene el lado desigual de 16 m y la altura sobre él de 6 m. Calcula sus ángulos.",
+    steps: [
+      { tex: String.raw`\tan\alpha = \frac{6}{8} = 0{,}75`, say: "La altura parte la base en dos trozos de 8 m: usamos la tangente del ángulo de la base." },
+      { tex: String.raw`\alpha \approx 36{,}87^\circ`, say: "Sacamos el ángulo con la calculadora." },
+      { tex: String.raw`180^\circ - 2 \cdot 36{,}87^\circ = 106{,}26^\circ`, say: "Los tres ángulos suman 180°." },
+    ],
+    answer: "Dos ángulos de unos 36,87° y uno de 106,26°",
   },
 ];
 
@@ -272,7 +331,19 @@ function Rampa({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Triangulo, Unidad, Equilatero, Resolver, Edificio, Rampa];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Triangulo,
+  Unidad,
+  null,
+  null,
+  Equilatero,
+  Resolver,
+  null,
+  null,
+  Edificio,
+  Rampa,
+  null,
+];
 
 export default function TrigonometriaEjercicios() {
   return <ExerciseNotebook id="e4b-trigonometria" title="Trigonometría" level="4.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

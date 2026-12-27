@@ -29,6 +29,28 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "10 000 códigos",
   },
   {
+    title: "Números con cifras impares",
+    level: "basico",
+    lesson: 3,
+    statement: "¿Cuántos números de 4 cifras podemos formar usando solo cifras impares?",
+    steps: [
+      { tex: String.raw`1,\ 3,\ 5,\ 7,\ 9`, say: "Hay 5 cifras impares y se pueden repetir." },
+      { tex: String.raw`5 \cdot 5 \cdot 5 \cdot 5 = 5^4 = 625`, say: "Cada una de las 4 posiciones tiene 5 opciones: variaciones con repetición." },
+    ],
+    answer: "625 números",
+  },
+  {
+    title: "Acertar la quiniela seguro",
+    level: "basico",
+    lesson: 3,
+    statement: "Una quiniela tiene 15 partidos y en cada uno se marca 1, X o 2. ¿Cuántas quinielas hay que rellenar para acertar seguro?",
+    steps: [
+      { tex: String.raw`3 \text{ opciones por partido}`, say: "Cada partido tiene tres resultados posibles." },
+      { tex: String.raw`3^{15} = 14\,348\,907`, say: "Hay que cubrir todas las combinaciones de los 15: variaciones con repetición." },
+    ],
+    answer: "14 348 907 quinielas",
+  },
+  {
     title: "El podio",
     level: "medio",
     lesson: 4,
@@ -51,6 +73,39 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`5! = 120`, say: "Operamos." },
     ],
     answer: "120 formas",
+  },
+  {
+    title: "Banderas de tres franjas",
+    level: "medio",
+    lesson: 4,
+    statement: "Tenemos 5 colores para pintar una bandera de tres franjas horizontales sin repetir color. ¿Cuántas banderas distintas salen? ¿Y si se puede repetir?",
+    steps: [
+      { tex: String.raw`V_{5,3} = 5 \cdot 4 \cdot 3 = 60`, say: "Sin repetir: la primera franja tiene 5 opciones, la segunda 4 y la tercera 3." },
+      { tex: String.raw`VR_{5,3} = 5^3 = 125`, say: "Con repetición, cada franja tiene siempre 5 opciones." },
+    ],
+    answer: "60 sin repetir y 125 repitiendo",
+  },
+  {
+    title: "Las letras de LIBRO",
+    level: "medio",
+    lesson: 5,
+    statement: "¿De cuántas formas se pueden ordenar las letras de la palabra LIBRO? ¿Cuántas empiezan por vocal?",
+    steps: [
+      { tex: String.raw`P_5 = 5! = 120`, say: "Ordenamos 5 letras distintas: permutaciones." },
+      { tex: String.raw`2 \cdot 4! = 2 \cdot 24 = 48`, say: "La primera tiene que ser I u O; las otras 4 letras se ordenan como quieran." },
+    ],
+    answer: "120 ordenaciones; 48 empiezan por vocal",
+  },
+  {
+    title: "Una liga de seis equipos",
+    level: "medio",
+    lesson: 7,
+    statement: "Seis equipos juegan una liga todos contra todos. ¿Cuántos partidos hay a una vuelta? ¿Y a ida y vuelta?",
+    steps: [
+      { tex: String.raw`C_{6,2} = \frac{6 \cdot 5}{2} = 15`, say: "Un partido es una pareja de equipos y no importa el orden: combinaciones." },
+      { tex: String.raw`2 \cdot 15 = 30`, say: "A ida y vuelta cada pareja juega dos veces: ahora sí importa quién es local." },
+    ],
+    answer: "15 partidos a una vuelta y 30 a ida y vuelta",
   },
   {
     title: "Elegir sin orden",
@@ -76,6 +131,18 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`V_{5,2} = 5 \cdot 4 = 20`, say: "Contamos presidente y secretario con variaciones: ahora el orden importa." },
     ],
     answer: "10 formas sin cargos y 20 con cargos",
+  },
+  {
+    title: "Una comisión con al menos una chica",
+    level: "reto",
+    lesson: 7,
+    statement: "En un grupo hay 5 chicos y 4 chicas. ¿Cuántas comisiones de 3 personas se pueden formar? ¿En cuántas hay al menos una chica?",
+    steps: [
+      { tex: String.raw`C_{9,3} = \frac{9 \cdot 8 \cdot 7}{3 \cdot 2 \cdot 1} = 84`, say: "Una comisión no tiene orden: combinaciones de 9 tomadas de 3 en 3." },
+      { tex: String.raw`C_{5,3} = \frac{5 \cdot 4 \cdot 3}{3 \cdot 2 \cdot 1} = 10`, say: "Contamos las que no tienen ninguna chica: solo chicos." },
+      { tex: String.raw`84 - 10 = 74`, say: "Restamos: todas menos las que no tienen chicas." },
+    ],
+    answer: "84 comisiones; 74 con al menos una chica",
   },
 ];
 
@@ -188,7 +255,20 @@ function Grupos({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Menu, null, Podio, Estanteria, Grupos, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Menu,
+  null,
+  null,
+  null,
+  Podio,
+  Estanteria,
+  null,
+  null,
+  null,
+  Grupos,
+  null,
+  null,
+];
 
 export default function CombinatoriaEjercicios() {
   return <ExerciseNotebook id="e4b-combinatoria" title="Combinatoria" level="4.º de ESO" exercises={EXERCISES} figures={FIGURES} />;

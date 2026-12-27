@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Line, Tag } from "../kit";
@@ -156,7 +156,7 @@ export default function A69LinealPuntoPendiente() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · fórmula general">Un punto y una pendiente bastan</PageHeading>
+              <PageHeading eyebrow="Explicar; fórmula general">Un punto y una pendiente bastan</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -212,7 +212,7 @@ export default function A69LinealPuntoPendiente() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos puntos">Desde dos puntos da igual cuál elijas</PageHeading>
+              <PageHeading eyebrow="Explicar; dos puntos">Desde dos puntos da igual cuál elijas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -269,7 +269,7 @@ export default function A69LinealPuntoPendiente() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · eje Y y fracciones">Cortes con Y y signos negativos</PageHeading>
+              <PageHeading eyebrow="Explicar; eje Y y fracciones">Cortes con Y y signos negativos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -329,7 +329,7 @@ export default function A69LinealPuntoPendiente() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Recta por (−5, 7) con m = −3/5
             </PageHeading>
             <div className="nb-columns">
@@ -345,9 +345,7 @@ export default function A69LinealPuntoPendiente() {
                 </Note>
                 <Formula tex={texPointSlope(state.px, state.py, state.hx, state.hy)} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

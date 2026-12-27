@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -77,7 +77,7 @@ export default function B13SistemasInecuaciones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sistemas">Soluciones comunes</PageHeading>
+              <PageHeading eyebrow="Explicar; sistemas">Soluciones comunes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">2x − 1 ≥ 3 y x + 4 &lt; 9</p>
@@ -105,7 +105,7 @@ export default function B13SistemasInecuaciones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · casos especiales">Sin solución o un solo punto</PageHeading>
+              <PageHeading eyebrow="Explicar; casos especiales">Sin solución o un solo punto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">No siempre sale un intervalo.</p>
@@ -141,7 +141,7 @@ export default function B13SistemasInecuaciones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un problema">Un problema con dos condiciones</PageHeading>
+              <PageHeading eyebrow="Explicar; un problema">Un problema con dos condiciones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Ayer 6 personas gastaron más de 20 € en chocolate con churros; hoy, 8 personas gastaron menos de 30 €. ¿Precio por persona, x?</p>
@@ -186,15 +186,13 @@ export default function B13SistemasInecuaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Resuelve el sistema</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Resuelve el sistema</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Construye en la recta la solución del sistema:</p>
                 <Formula tex="\begin{cases} 3x + 2 \le 17 \\ 5 - x < 2 \end{cases}" />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

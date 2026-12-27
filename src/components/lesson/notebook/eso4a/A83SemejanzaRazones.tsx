@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -76,7 +76,7 @@ export default function A83SemejanzaRazones() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · áreas">Las áreas, por k²</PageHeading>
+              <PageHeading eyebrow="Explicar; áreas">Las áreas, por k²</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un cuadrado de lado 1 ampliado con razón k:</p>
@@ -128,7 +128,7 @@ export default function A83SemejanzaRazones() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · volúmenes">Los volúmenes, por k³</PageHeading>
+              <PageHeading eyebrow="Explicar; volúmenes">Los volúmenes, por k³</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Ahora un cubo de arista 1:</p>
@@ -174,7 +174,7 @@ export default function A83SemejanzaRazones() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ejemplos">Usar las razones</PageHeading>
+              <PageHeading eyebrow="Explicar; ejemplos">Usar las razones</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Dos rectángulos semejantes tienen 18 cm² y 50 cm². ¿Cuál es la razón de semejanza?</p>
@@ -219,16 +219,14 @@ export default function A83SemejanzaRazones() {
         const handle: [number, number] = [O[0] + 2 * state.k, O[1]];
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Nueve veces más área</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Nueve veces más área</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   La L azul ocupa 3 u². Arrastra la esquina de la L morada para ampliarla desde O hasta que su área sea <strong>27 u²</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

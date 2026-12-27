@@ -139,7 +139,7 @@ export function ExactaEnteraInteractive({
         <span>{total}</span>
         <span className="text-[color:var(--stage-muted,#94a3b8)]"> = </span>
         <span style={{ color: COLOR_BOX }}>{BOXES}</span>
-        <span className="text-[color:var(--stage-muted,#94a3b8)]"> · </span>
+        <span className="text-[color:var(--stage-muted,#94a3b8)]">; </span>
         <span style={{ color: COLOR_EACH }}>{perBox}</span>
         {!exact ? (
           <>

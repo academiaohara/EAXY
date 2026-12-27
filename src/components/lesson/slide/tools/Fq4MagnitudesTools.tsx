@@ -106,7 +106,7 @@ export function VectoresFq4Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.blue} label="Componentes de A">{`(${f2(A.x)}; ${f2(A.y)})`}</Stat>
         <Stat color={MANIM.orange} label="Componentes de B">{`(${f2(B.x)}; ${f2(B.y)})`}</Stat>
-        <Stat color={MANIM.green} label={s.op === "suma" ? "A + B" : "A − B"}>{`(${f2(R.x)}; ${f2(R.y)}) · módulo ${f2(modulo(R))} · ${Number.isNaN(direccion(R)) ? "—" : `${f1(direccion(R))}°`}`}</Stat>
+        <Stat color={MANIM.green} label={s.op === "suma" ? "A + B" : "A − B"}>{`(${f2(R.x)}; ${f2(R.y)}) · módulo ${f2(modulo(R))}; ${Number.isNaN(direccion(R)) ? "—" : `${f1(direccion(R))}°`}`}</Stat>
         <Stat color={MANIM.purple} label="Producto escalar A·B">{f2(productoEscalar(A, B))}</Stat>
         <Stat color={MANIM.muted} label="Posición relativa">{colinea ? "vectores paralelos" : "no paralelos"}</Stat>
       </Readout>
@@ -195,7 +195,7 @@ export function AjusteLinealFq4Explorador({ block }: { block: ToolBlock }) {
       <Readout>
         <Stat color={MANIM.orange} label="Recta y = a·x + b">{`y = ${f2(aUso)}·x ${bUso < 0 ? "−" : "+"} ${f2(Math.abs(bUso))}`}</Stat>
         <Stat color={MANIM.red} label="Suma de residuos² (tu recta)">{f2(sr)}</Stat>
-        <Stat color={MANIM.green} label="Mejor ajuste">{`a = ${f2(fit.a)} · b = ${f2(fit.b)} · r² = ${fmtEs(fit.r2, 4)}`}</Stat>
+        <Stat color={MANIM.green} label="Mejor ajuste">{`a = ${f2(fit.a)}; b = ${f2(fit.b)}; r² = ${fmtEs(fit.r2, 4)}`}</Stat>
         <Stat color={MANIM.purple} label={`La pendiente es la ${set.pendiente.split(" (")[0]}`}>{`${f2(fit.a)} ${set.pendiente.split("(")[1]?.replace(")", "") ?? ""}`}</Stat>
       </Readout>
       <Note>Cuando los datos siguen una tendencia lineal, se ajusta una <b>recta y = a·x + b</b>. El método de <b>mínimos cuadrados</b> elige a y b de modo que la <b>suma de los cuadrados de los residuos</b> (diferencias entre cada dato y la recta) sea mínima. La <b>pendiente</b> suele tener un significado físico (k del muelle, g, la densidad) y la <b>ordenada</b> indica el valor cuando x = 0. El coeficiente <b>r²</b> (entre 0 y 1) mide lo bien que explica la recta los datos: cuanto más cerca de 1, mejor. Los datos son <b>simulados</b>.</Note>

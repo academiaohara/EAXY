@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const CILINDRO_SRC = "/lesson/notebook/algebra-2-4esoa/lata-cilindro.png";
 const MARCO_SRC = "/lesson/notebook/algebra-2-4esoa/marco-rectangulo.png";
 
@@ -172,7 +173,7 @@ export default function A40ExpresionesSegundoGrado() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · orden y doble producto">Efectuar productos y cuadrados</PageHeading>
+              <PageHeading eyebrow="Explicar; orden y doble producto">Efectuar productos y cuadrados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -195,10 +196,10 @@ export default function A40ExpresionesSegundoGrado() {
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Desarrollo de (x + 5)² − 2(x + 1)(x − 3) paso a paso">
                     <rect x={36} y={32} width={196} height={86} rx={10} fill={`${C.curve}16`} stroke={C.curve} strokeWidth={1.7} />
                     <text x={134} y={58} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>
-                      (x + 5)²
+                      {hsub("(x + 5)²")}
                     </text>
                     <text x={134} y={92} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.ink}>
-                      x² + 10x + 25
+                      {hsub("x² + 10x + 25")}
                     </text>
 
                     <text x={246} y={80} textAnchor="middle" fontSize={20} fontWeight={700} fill={INK.red}>
@@ -210,17 +211,17 @@ export default function A40ExpresionesSegundoGrado() {
                       2(x + 1)(x − 3)
                     </text>
                     <text x={352} y={92} textAnchor="middle" fontSize={15} fontWeight={700} fill={INK.red}>
-                      {beat >= 1 ? "−2x² + 4x + 6" : "2(x² − 2x − 3)"}
+                      {hsub(beat >= 1 ? "−2x² + 4x + 6" : "2(x² − 2x − 3)")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <rect x={60} y={144} width={360} height={58} rx={10} fill={`${C.tangent}18`} stroke={C.tangent} strokeWidth={1.8} />
                         <text x={240} y={169} textAnchor="middle" fontSize={14} fill={C.tangent}>
-                          Reducimos grados (1 − 2)x² + (10 + 4)x + (25 + 6):
+                          {hsub("Reducimos grados (1 − 2)x² + (10 + 4)x + (25 + 6):")}
                         </text>
                         <text x={240} y={192} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.tangent}>
-                          −x² + 14x + 31
+                          {hsub("−x² + 14x + 31")}
                         </text>
                       </g>
                     )}
@@ -229,10 +230,10 @@ export default function A40ExpresionesSegundoGrado() {
                       <g>
                         <rect x={60} y={226} width={360} height={60} rx={10} fill={`${INK.red}10`} stroke={INK.red} strokeWidth={1.5} />
                         <text x={240} y={252} textAnchor="middle" fontSize={14} fontWeight={600} fill={INK.red}>
-                          ¡Cuidado! (x − 2)² = x² − 4x + 4
+                          {hsub("¡Cuidado! (x − 2)² = x² − 4x + 4")}
                         </text>
                         <text x={240} y={274} textAnchor="middle" fontSize={13} fill={C.muted}>
-                          x² − 4 corresponde a (x + 2)(x − 2), no al cuadrado
+                          {hsub("x² − 4 corresponde a (x + 2)(x − 2), no al cuadrado")}
                         </text>
                       </g>
                     )}
@@ -246,7 +247,7 @@ export default function A40ExpresionesSegundoGrado() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · quitar denominadores primero">Con denominadores y cuadrados</PageHeading>
+              <PageHeading eyebrow="Explicar; quitar denominadores primero">Con denominadores y cuadrados</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -296,7 +297,7 @@ export default function A40ExpresionesSegundoGrado() {
                           Sumando los tres resultados (× 4):
                         </text>
                         <text x={240} y={259} textAnchor="middle" fontSize={18} fontWeight={700} fill={C.tangent}>
-                          x² − 4x + 3
+                          {hsub("x² − 4x + 3")}
                         </text>
                       </g>
                     )}
@@ -310,7 +311,7 @@ export default function A40ExpresionesSegundoGrado() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · una sola incógnita">Traducir problemas a grado 2</PageHeading>
+              <PageHeading eyebrow="Explicar; una sola incógnita">Traducir problemas a grado 2</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -337,7 +338,7 @@ export default function A40ExpresionesSegundoGrado() {
                       Producto de dos pares consecutivos: 2x · (2x + 2)
                     </text>
                     <text x={240} y={78} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
-                      = 4x² + 4x (no 4x² + 2x ni 2x² + 2x)
+                      {hsub("= 4x² + 4x (no 4x² + 2x ni 2x² + 2x)")}
                     </text>
 
                     {beat >= 1 && (
@@ -354,7 +355,7 @@ export default function A40ExpresionesSegundoGrado() {
                           h = 15 cm
                         </text>
                         <text x={172} y={168} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.ink}>
-                          2πr² + 30πr
+                          {hsub("2πr² + 30πr")}
                         </text>
 
                         <rect x={248} y={108} width={196} height={96} rx={10} fill="#f8fafc" stroke={C.tangent} strokeWidth={1.5} />
@@ -369,7 +370,7 @@ export default function A40ExpresionesSegundoGrado() {
                           l + a = 11
                         </text>
                         <text x={386} y={168} textAnchor="middle" fontSize={13} fontWeight={700} fill={C.ink}>
-                          A = 11x − x²
+                          {hsub("A = 11x − x²")}
                         </text>
                       </g>
                     )}
@@ -381,7 +382,7 @@ export default function A40ExpresionesSegundoGrado() {
                           Pitágoras con catetos x y x + 5:
                         </text>
                         <text x={240} y={274} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
-                          h² = x² + (x + 5)² = 2x² + 10x + 25
+                          {hsub("h² = x² + (x + 5)² = 2x² + 10x + 25")}
                         </text>
                       </g>
                     )}
@@ -405,7 +406,7 @@ export default function A40ExpresionesSegundoGrado() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Simplifica (x − 1)(x + 1) + (x − 2)² − 3
             </PageHeading>
             <div className="nb-columns">
@@ -414,12 +415,10 @@ export default function A40ExpresionesSegundoGrado() {
                   Desarrolla cada parte y arrastra las tres barras de coeficientes hasta formar el polinomio reducido.
                 </p>
                 <Note tone="blue">
-                  Tu polinomio: <strong>{exprText}</strong> · En x = 3: original = <strong>{es(targetAt3)}</strong>, el tuyo = <strong>{es(userAt3)}</strong>.
+                  Tu polinomio: <strong>{exprText}</strong>; En x = 3: original = <strong>{es(targetAt3)}</strong>, el tuyo = <strong>{es(userAt3)}</strong>.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -448,7 +447,7 @@ export default function A40ExpresionesSegundoGrado() {
                       Cuadrado
                     </text>
                     <text x={310} y={70} textAnchor="middle" fontSize={15} fontWeight={700} fill={C.ink}>
-                      (x − 2)²
+                      {hsub("(x − 2)²")}
                     </text>
 
                     <rect x={392} y={24} width={54} height={60} rx={8} fill={`${INK.red}14`} stroke={INK.red} strokeWidth={1.5} />

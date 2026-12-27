@@ -21,7 +21,7 @@ const LESSONS = [
   ["fq3-50", L50],
 ] as const;
 
-describe("Física y Química 3.º ESO · 10 Química y sociedad", () => {
+describe("Física y Química 3.º ESO; 10 Química y sociedad", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     const slugs = ["productos-cotidianos-acidos-bases-ph", "seguridad-etiquetado-productos", "combustibles-contaminacion-atmosferica", "efecto-invernadero-cambio-climatico", "residuos-sostenibilidad"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq3`)).toBe(`fq3-${46 + i}`));
@@ -44,12 +44,12 @@ describe("Física y Química 3.º ESO · 10 Química y sociedad", () => {
     expect(checkRain(-2).message).toMatch(/es menos ácida/);
     expect(checkRain(1).message).toMatch(/pH 4,6.*1 unidad.*10 veces/);
     expect(checkDose(100).ok).toBe(true);
-    expect(checkDose(40).message).toMatch(/8 mL por litro.*no desinfecta/);
+    expect(checkDose(40).message).toMatch(/8 mL por litro.*menos de lo que/);
     expect(checkDose(160).message).toMatch(/32 mL por litro.*más de lo que/);
     expect(checkTrip(400).ok).toBe(true);
-    expect(checkTrip(200).message).toMatch(/18000 g = 18 kg/);
+    expect(checkTrip(200).message).toMatch(/18000\sg\s=\s18\skg/);
     expect(checkCO2(420).ok).toBe(true);
-    expect(checkCO2(340).message).toMatch(/≈ 21,4 %/);
+    expect(checkCO2(340).message).toMatch(/≈\s21,4\s%/);
     expect(checkRecycling(40).ok).toBe(true);
     expect(checkRecycling(70).message).toMatch(/49 kg.*menos porcentaje/);
     expect(checkRecycling(25).message).toMatch(/17,5 kg.*más porcentaje/);
@@ -83,17 +83,75 @@ describe("Física y Química 3.º ESO · 10 Química y sociedad", () => {
     }
   });
 
-  it("la gota de pH se mueve con el teclado en los dos sentidos", () => {
+  it("la selección de pH se mueve con el teclado en los dos sentidos", () => {
     openAt("fq3-46", 2);
     render(<L46 />);
-    const drop = () => screen.getByRole("button", { name: /^Lluvia ácida/ });
+    const drop = () => screen.getByRole("button", { name: /^Muestra elegida/ });
     fireEvent.keyDown(drop(), { key: "ArrowLeft" });
     fireEvent.keyDown(drop(), { key: "ArrowLeft" });
     fireEvent.keyDown(drop(), { key: "ArrowLeft" });
-    expect(drop()).toHaveAccessibleName("Lluvia ácida con pH 2,6");
+    expect(drop()).toHaveAccessibleName("Muestra elegida de pH 2,6");
     fireEvent.keyDown(drop(), { key: "ArrowRight" });
-    expect(drop()).toHaveAccessibleName("Lluvia ácida con pH 3,6");
+    expect(drop()).toHaveAccessibleName("Muestra elegida de pH 3,6");
     fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
     expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("permite resolver los cinco retos y volver a modificar cada selección", () => {
+    const actions = [
+      ["Muestra de pH 3,6", "Muestra de pH 4,6"],
+      [...Array(3).fill("Dosificar 20 mL"), "Retirar 20 mL"],
+      ["Destino a 400 km", "Destino a 600 km"],
+      [14, 6, 8, 11].map(n => `Añadir grupo ${n}`).concat("Quitar grupo 14"),
+      [1, 3, 5, 6, 8, 13, 17, 20, 3].map(n => `Paquete ${n}`),
+    ];
+    LESSONS.forEach(([id, Lesson], i) => {
+      openAt(id, 2);
+      render(<Lesson />);
+      const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+      actions[i].slice(0, -1).forEach(click);
+      click("Comprobar construcción");
+      expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+      cleanup();
+      openAt(id, 2);
+      render(<Lesson />);
+      click(actions[i][actions[i].length - 1]);
+      click("Comprobar construcción");
+      expect(screen.getByRole("status")).toHaveAttribute("data-correct", "false");
+      cleanup();
+    });
+  });
+
+  it("ningún reto incluye entradas de texto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox").length).toBe(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("ninguna hoja dibuja trazos con NaN o Infinity", () => {
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (let k = 0; k < 6; k += 1) {
+          for (const el of container.querySelectorAll("path, line, polygon, polyline")) {
+            for (const attr of ["d", "x1", "y1", "x2", "y2", "points"]) {
+              const val = el.getAttribute(attr);
+              if (val) {
+                expect(val).not.toMatch(/NaN|Infinity/);
+              }
+            }
+          }
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
+    }
   });
 });

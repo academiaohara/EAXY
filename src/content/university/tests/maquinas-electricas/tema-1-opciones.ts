@@ -23,7 +23,7 @@ export const OPCIONES_TEMA_1: Record<string, OptionWhy> = {
   "t1-vacio": [
     null,
     "En vacío la corriente es muy pequeña, así que las pérdidas en el cobre son despreciables. Esas se miden en el ensayo de cortocircuito.",
-    "La tensión de cortocircuito se mide en el ensayo de cortocircuito, con el secundario en corto y corriente nominal.",
+    "La tensión y la impedancia de cortocircuito se miden en el ensayo de cortocircuito, con el secundario en corto y corriente nominal.",
     "Las resistencias de los devanados salen del ensayo de cortocircuito (o de medirlas en continua), no del de vacío.",
   ],
   "t1-cortocircuito": [
@@ -31,6 +31,12 @@ export const OPCIONES_TEMA_1: Record<string, OptionWhy> = {
     null,
     "Se hace a la frecuencia nominal. Lo que se reduce es la tensión, no la frecuencia.",
     "Con la tensión tan baja el flujo es pequeño: el núcleo está lejos de saturarse.",
+  ],
+  "t1-cc-obtiene": [
+    "Eso sale del ensayo de vacío, a tensión nominal y con el secundario abierto.",
+    null,
+    "La relación de transformación se mide en vacío, comparando las tensiones de los dos lados con el secundario abierto.",
+    "La corriente de vacío se mide en el ensayo de vacío. En el de cortocircuito circula la nominal.",
   ],
   "t1-laminado": [
     "La histéresis depende del material, por eso se usa acero al silicio de grano orientado. El laminado no la cambia.",
@@ -86,6 +92,12 @@ export const OPCIONES_TEMA_1: Record<string, OptionWhy> = {
     "La impedancia de cortocircuito es del transformador, no de lo que se le conecta.",
     "Vale lo que diga la tensión de cortocircuito, por ejemplo 0,06. Lo que vale 1 son la tensión y la corriente nominales.",
   ],
+  "t1-pu-valor": [
+    "Vale 1 la impedancia base, no la de cortocircuito: esta es mucho menor, de un 4 a un 12 % de la base.",
+    null,
+    "Por unidad la relación de transformación desaparece: el valor es el mismo visto desde los dos lados.",
+    "Z_cc es una característica del transformador y su base sale de los valores nominales: ninguna depende de la carga.",
+  ],
   "t1-altitud": [
     "En altura el aire es menos denso y se lleva menos calor, aunque esté más frío. Admite menos carga, no más.",
     "La potencia nominal vale para las condiciones de la norma. Por encima de 1 000 m hay que reducirla.",
@@ -103,6 +115,12 @@ export const OPCIONES_TEMA_1: Record<string, OptionWhy> = {
     null,
     "La relación de transformación se da aparte, como cociente de tensiones.",
     "La tensión de cortocircuito se da aparte, en %. El número del grupo es un ángulo.",
+  ],
+  "t1-dy11-desfase": [
+    "330° es el retraso, no el adelanto. Y un retraso de 330° equivale a un adelanto de 30°.",
+    null,
+    "En fase estaría con índice 0, como un Yy0 o un Dd0.",
+    "El número no son grados: cada unidad son 30°, como las horas de un reloj.",
   ],
   "t1-paralelo-indice": [
     "Pueden tener distinta potencia, mientras no sea muy distinta: se reparten la carga según su tensión de cortocircuito.",

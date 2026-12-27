@@ -1,0 +1,55 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { crearVista } from "./crear-vista";
+
+/** Libretas de una asignatura de University (algebra-lineal): se cargan solo cuando se abren. */
+export const PIEZAS = {
+  "alg1-01": dynamic(() => import("../uni-alg/A01Reales")),
+  "alg1-02": dynamic(() => import("../uni-alg/A02Binomica")),
+  "alg1-03": dynamic(() => import("../uni-alg/A03Polar")),
+  "alg1-04": dynamic(() => import("../uni-alg/A04Potencias")),
+  "alg1-05": dynamic(() => import("../uni-alg/A05Raices")),
+  "alg1-06": dynamic(() => import("../uni-alg/A06Condiciones")),
+  "alg1-07": dynamic(() => import("../uni-alg/A07Polinomios")),
+  "alg2-01": dynamic(() => import("../uni-alg/B01Matrices")),
+  "alg2-02": dynamic(() => import("../uni-alg/B02Determinante")),
+  "alg2-03": dynamic(() => import("../uni-alg/B03Propiedades")),
+  "alg2-04": dynamic(() => import("../uni-alg/B04Rango")),
+  "alg2-05": dynamic(() => import("../uni-alg/B05Sistemas")),
+  "alg2-06": dynamic(() => import("../uni-alg/B06Parametros")),
+  "alg2-07": dynamic(() => import("../uni-alg/B07Inversa")),
+  "alg3-01": dynamic(() => import("../uni-alg/C01Espacio")),
+  "alg3-02": dynamic(() => import("../uni-alg/C02Combinacion")),
+  "alg3-03": dynamic(() => import("../uni-alg/C03Independencia")),
+  "alg3-04": dynamic(() => import("../uni-alg/C04Base")),
+  "alg3-05": dynamic(() => import("../uni-alg/C05CambioBase")),
+  "alg3-06": dynamic(() => import("../uni-alg/C06Ecuaciones")),
+  "alg3-07": dynamic(() => import("../uni-alg/C07SumaInterseccion")),
+  "alg4-01": dynamic(() => import("../uni-alg/D01Lineal")),
+  "alg4-02": dynamic(() => import("../uni-alg/D02Base")),
+  "alg4-03": dynamic(() => import("../uni-alg/D03Matriz")),
+  "alg4-04": dynamic(() => import("../uni-alg/D04CambioBase")),
+  "alg4-05": dynamic(() => import("../uni-alg/D05NucleoImagen")),
+  "alg4-06": dynamic(() => import("../uni-alg/D06Dimension")),
+  "alg4-07": dynamic(() => import("../uni-alg/D07Antiimagen")),
+  "alg5-01": dynamic(() => import("../uni-alg/E01Propios")),
+  "alg5-02": dynamic(() => import("../uni-alg/E02Caracteristico")),
+  "alg5-03": dynamic(() => import("../uni-alg/E03Subespacios")),
+  "alg5-04": dynamic(() => import("../uni-alg/E04Criterio")),
+  "alg5-05": dynamic(() => import("../uni-alg/E05Diagonalizar")),
+  "alg5-06": dynamic(() => import("../uni-alg/E06Complejos")),
+  "alg5-07": dynamic(() => import("../uni-alg/E07SistemasReales")),
+  "alg5-08": dynamic(() => import("../uni-alg/E08SistemasComplejos")),
+  "alg6-01": dynamic(() => import("../uni-alg/F01ProductoEscalar")),
+  "alg6-02": dynamic(() => import("../uni-alg/F02Gram")),
+  "alg6-03": dynamic(() => import("../uni-alg/F03Positivo")),
+  "alg6-04": dynamic(() => import("../uni-alg/F04Norma")),
+  "alg6-05": dynamic(() => import("../uni-alg/F05GramSchmidt")),
+  "alg6-06": dynamic(() => import("../uni-alg/F06Suplemento")),
+  "alg6-07": dynamic(() => import("../uni-alg/F07Proyeccion")),
+  "alg6-08": dynamic(() => import("../uni-alg/F08Simetrico")),
+  "alg6-09": dynamic(() => import("../uni-alg/F09Ortogonal")),
+} as const;
+
+export default crearVista(PIEZAS);

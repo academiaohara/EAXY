@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -112,7 +112,7 @@ export default function N62InformacionPuntos() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · qué mide cada eje">Dos variables en un diagrama</PageHeading>
+              <PageHeading eyebrow="Explicar; qué mide cada eje">Dos variables en un diagrama</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -143,7 +143,7 @@ export default function N62InformacionPuntos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · comparar con los demás">Situar un punto nuevo</PageHeading>
+              <PageHeading eyebrow="Explicar; comparar con los demás">Situar un punto nuevo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -176,7 +176,7 @@ export default function N62InformacionPuntos() {
           setState((s) => ({ ...s, [key]: [Math.max(1, Math.min(10, Math.round(rp.unx(mx)))), Math.max(1, Math.min(8, Math.round(rp.uny(my))))] as P, checked: false }));
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Dos motos nuevas</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Dos motos nuevas</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Coloca las dos motos nuevas:</p>
@@ -189,9 +189,7 @@ export default function N62InformacionPuntos() {
                   </li>
                 </ul>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

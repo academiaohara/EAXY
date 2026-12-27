@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -79,7 +79,7 @@ export default function B10FraccionesProducto() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · producto">Producto</PageHeading>
+              <PageHeading eyebrow="Explicar; producto">Producto</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(2x − 7)/x · 3/(x + 1)</p>
@@ -119,7 +119,7 @@ export default function B10FraccionesProducto() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cociente">Cociente</PageHeading>
+              <PageHeading eyebrow="Explicar; cociente">Cociente</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x + 2)/x : (x − 3)/5</p>
@@ -157,7 +157,7 @@ export default function B10FraccionesProducto() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tachar factores">Simplificar el resultado</PageHeading>
+              <PageHeading eyebrow="Explicar; tachar factores">Simplificar el resultado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">(x + 2)/(x² − 9) · (x + 3)/(x + 2)</p>
@@ -189,16 +189,14 @@ export default function B10FraccionesProducto() {
         const cx = (n: string) => state.crossed.includes(n);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Divide y simplifica</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Divide y simplifica</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Efectúa <strong>(x² − 1)/x : (x − 1)/x²</strong>. Pulsa la segunda fracción para darle la vuelta y después pulsa los factores que se tachan. (x² − 1 = (x − 1)(x + 1).)
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

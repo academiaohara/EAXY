@@ -56,4 +56,10 @@ describe("subdominios de illi", () => {
       expect(resolveHostRoute(host, "/robots.txt", ROOT)).toEqual({ kind: "next" });
     }
   });
+
+  it("/comunidad vive en el dominio raíz", () => {
+    expect(resolveHostRoute("illi.com", "/comunidad", ROOT)).toEqual({ kind: "next" });
+    expect(resolveHostRoute("school.illi.com", "/comunidad", ROOT)).toEqual({ kind: "redirect", site: "root", pathname: "/comunidad" });
+    expect(resolveHostRoute("university.illi.com", "/comunidad", ROOT)).toEqual({ kind: "redirect", site: "root", pathname: "/comunidad" });
+  });
 });

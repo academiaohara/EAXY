@@ -46,7 +46,7 @@ const check = () => {
 };
 const on = (...names: string[]) => DIAGONALS.map(([i, j]) => names.includes(`${"ABCDEF"[i]}${"ABCDEF"[j]}`));
 
-describe("Tecnología 1.º ESO · 04 Estructuras", () => {
+describe("Tecnología 1.º ESO; 04 Estructuras", () => {
   it("las siete lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("concepto-estructura-tipos")).toBe("tec1-24");
     expect(notebookTopicForLesson("elementos-estructurales")).toBe("tec1-25");
@@ -151,5 +151,59 @@ describe("Tecnología 1.º ESO · 04 Estructuras", () => {
     render(<L29 />);
     press(control(/^inclinación: /), "ArrowRight", 4);
     expect(check()).toBe("true");
+  });
+
+  it("ninguna página de reto contiene campos textbox", () => {
+    for (const [id, Component] of WITH_RETO) {
+      openAt(id, 2);
+      render(<Component />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+    }
+  });
+
+  it("las exploraciones interactivas de L26, L28 y L30 responden y actualizan su estado", () => {
+    openAt("tec1-26", 0);
+    render(<L26 />);
+    const toggleForces = screen.getByRole("button", { name: "Aplicar o soltar las fuerzas en los cinco esfuerzos" });
+    expect(toggleForces.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(toggleForces);
+    expect(toggleForces.getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByText(/Probetas en reposo/)).toBeTruthy();
+    cleanup();
+
+    openAt("tec1-28", 0);
+    render(<L28 />);
+    const togglePush = screen.getByRole("button", { name: "Empujar lateralmente ambos marcos articulados" });
+    expect(togglePush.getAttribute("aria-pressed")).toBe("true");
+    fireEvent.click(togglePush);
+    expect(togglePush.getAttribute("aria-pressed")).toBe("false");
+    expect(screen.getByText(/Sin empuje/)).toBeTruthy();
+    cleanup();
+
+    openAt("tec1-30", 1);
+    render(<L30 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const toggleMetric = screen.getByRole("button", { name: "Comparar solo carga máxima" });
+    expect(toggleMetric.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(toggleMetric);
+    expect(toggleMetric.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("500 g")).toBeTruthy();
+    expect(screen.getByText("800 g")).toBeTruthy();
+  });
+
+  it("ningún path ni polygon del Tema 04 contiene NaN ni Infinity", () => {
+    for (const [id, Component] of LESSONS) {
+      for (const page of [0, 1, 2]) {
+        openAt(id, page);
+        const { container } = render(<Component />);
+        for (const el of container.querySelectorAll("path, polygon")) {
+          const d = el.getAttribute("d") ?? "";
+          const points = el.getAttribute("points") ?? "";
+          expect(`${d} ${points}`).not.toMatch(/NaN|Infinity/);
+        }
+        cleanup();
+      }
+    }
   });
 });

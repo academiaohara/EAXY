@@ -77,7 +77,7 @@ describe("racionalizar-explorador", () => {
   it("el valor decimal no cambia", () => {
     render(<SlideTool block={{ kind: "tool", tool: "racionalizar-explorador", params: { a: 3, b: 8 } }} />);
     const txt = screen.getByTestId("tool-racionaliza-valor").textContent ?? "";
-    const [antes, despues] = txt.replace("Antes: ", "").split(" · Después: ");
+    const [antes, despues] = txt.replace("Antes: ", "").split("; Después: ");
     expect(antes).toBe(despues);
   });
 });

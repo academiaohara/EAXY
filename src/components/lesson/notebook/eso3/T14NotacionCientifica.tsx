@@ -1,11 +1,12 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { es, Feedback, num } from "../derivadas-1bach/shared";
 
+import { hsub } from "../svg-sub";
 const TELESCOPIO_SRC = "/lesson/notebook/potencias-raices-3eso/telescopio.png";
 const MICROSCOPIO_SRC = "/lesson/notebook/potencias-raices-3eso/microscopio.png";
 
@@ -185,7 +186,7 @@ export default function T14NotacionCientifica() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · orden de magnitud">Forma normalizada a · 10ⁿ</PageHeading>
+              <PageHeading eyebrow="Explicar; orden de magnitud">Forma normalizada a · 10ⁿ</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -215,7 +216,7 @@ export default function T14NotacionCientifica() {
                     <circle cx={372} cy={164} r={6} fill={C.curve} />
 
                     <text x={240} y={192} textAnchor="middle" fontSize={13} fill={C.muted}>
-                      10⁰ = 1 m
+                      {hsub("10⁰ = 1 m")}
                     </text>
 
                     {beat >= 1 && (
@@ -228,7 +229,7 @@ export default function T14NotacionCientifica() {
                           fallback={<TelescopioFallback x={372} y={84} />}
                         />
                         <text x={372} y={140} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.curve}>
-                          1,5 · 10¹¹ m
+                          {hsub("1,5 · 10¹¹ m")}
                         </text>
                         <text x={372} y={192} textAnchor="middle" fontSize={12} fill={C.curve}>
                           n &gt; 0 (grande)
@@ -246,7 +247,7 @@ export default function T14NotacionCientifica() {
                           fallback={<MicroscopioFallback x={108} y={84} />}
                         />
                         <text x={108} y={140} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.point}>
-                          2,5 · 10⁻⁶ m
+                          {hsub("2,5 · 10⁻⁶ m")}
                         </text>
                         <text x={108} y={192} textAnchor="middle" fontSize={12} fill={C.point}>
                           n &lt; 0 (entre 0 y 1)
@@ -265,7 +266,7 @@ export default function T14NotacionCientifica() {
           const small = ["0", "0", "0", "0", "0", "0", "9", "2"];
           return (
             <>
-              <PageHeading eyebrow="Explicar · mover la coma">Pasar a notación científica</PageHeading>
+              <PageHeading eyebrow="Explicar; mover la coma">Pasar a notación científica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -329,7 +330,7 @@ export default function T14NotacionCientifica() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · separar y normalizar">Operar en notación científica</PageHeading>
+              <PageHeading eyebrow="Ejemplo desarrollado; separar y normalizar">Operar en notación científica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -346,23 +347,23 @@ export default function T14NotacionCientifica() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reajuste de 20 · 10¹⁰ a 2 · 10¹¹ e igualación de exponentes en sumas">
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reajuste de 20; 10¹⁰ a 2; 10¹¹ e igualación de exponentes en sumas">
                     <rect x={40} y={40} width={400} height={74} rx={10} fill={`${C.curve}12`} stroke={C.curve} strokeWidth={1.5} />
                     <text x={240} y={68} textAnchor="middle" fontSize={14} fill={C.muted}>
                       Producto: separa mantisas y potencias
                     </text>
                     <text x={240} y={96} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.curve}>
-                      2,5 · 8 = 20   |   10⁷ · 10³ = 10¹⁰
+                      {hsub("2,5 · 8 = 20   |   10⁷ · 10³ = 10¹⁰")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <rect x={40} y={132} width={400} height={68} rx={10} fill={`${C.tangent}14`} stroke={C.tangent} strokeWidth={1.5} />
                         <text x={240} y={158} textAnchor="middle" fontSize={14} fill={C.muted}>
-                          Normaliza: 20 = 2 · 10¹
+                          {hsub("Normaliza: 20 = 2 · 10¹")}
                         </text>
                         <text x={240} y={184} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.tangent}>
-                          20 · 10¹⁰ = 2 · 10¹¹
+                          {hsub("20 · 10¹⁰ = 2 · 10¹¹")}
                         </text>
                       </g>
                     )}
@@ -371,10 +372,10 @@ export default function T14NotacionCientifica() {
                       <g>
                         <rect x={40} y={218} width={400} height={72} rx={10} fill={`${C.point}14`} stroke={C.point} strokeWidth={1.5} />
                         <text x={240} y={244} textAnchor="middle" fontSize={14} fill={C.muted}>
-                          Suma: primero mismo exponente (10⁷)
+                          {hsub("Suma: primero mismo exponente (10⁷)")}
                         </text>
                         <text x={240} y={272} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.point}>
-                          (32 + 7) · 10⁷ = 39 · 10⁷ = 3,9 · 10⁸
+                          {hsub("(32 + 7) · 10⁷ = 39 · 10⁷ = 3,9 · 10⁸")}
                         </text>
                       </g>
                     )}
@@ -404,16 +405,14 @@ export default function T14NotacionCientifica() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Mueve la coma y el exponente</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Mueve la coma y el exponente</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Expresa las dos cantidades en notación científica moviendo cada coma roja y el exponente n:</p>
                 <Formula tex={`27\\,800\\,000 \\quad\\rightarrow\\quad ${formatMantissa(DIGITS_BIG, state.c1).replace(",", "{,}")} \\cdot 10^{${state.n1}}`} />
                 <Formula tex={`0{,}00057 \\quad\\rightarrow\\quad ${formatMantissa(DIGITS_SMALL, state.c2).replace(",", "{,}")} \\cdot 10^{${state.n2}}`} />
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -173,7 +173,7 @@ const FIGURES: (ExerciseFigure | null)[] = [null, null, null, Flotar, Calentamie
 
 export default function MateriaEjercicios() {
   return (
-    <ExerciseNotebook id="f2e-materia" title="La materia y sus propiedades" level="Física y Química · 2.º ESO" exercises={EXERCISES} figures={FIGURES} />
+    <ExerciseNotebook id="f2e-materia" title="La materia y sus propiedades" level="Física y Química; 2.º ESO" exercises={EXERCISES} figures={FIGURES} />
   );
 }
 

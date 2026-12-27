@@ -94,6 +94,20 @@ const SETS: Record<ExerciseSetId, ComponentType> = {
   "f2e-materia": dynamic(() => import("./fisica2/MateriaEjercicios")),
   "f2e-mezclas": dynamic(() => import("./fisica2/MezclasEjercicios")),
   "f2e-estructura": dynamic(() => import("./fisica2/EstructuraEjercicios")),
+  "t2b-ensayos": dynamic(() => import("./tec2b/EnsayosEjercicios")),
+  "t2b-aleaciones": dynamic(() => import("./tec2b/AleacionesEjercicios")),
+  "t2b-noferreos": dynamic(() => import("./tec2b/NoFerreosEjercicios")),
+  "t2b-tratamientos": dynamic(() => import("./tec2b/TratamientosEjercicios")),
+  "t2b-principios": dynamic(() => import("./tec2b/PrincipiosEjercicios")),
+  "t2b-termicos": dynamic(() => import("./tec2b/TermicosEjercicios")),
+  "t2b-electricos": dynamic(() => import("./tec2b/ElectricosEjercicios")),
+  "t2b-neumatica": dynamic(() => import("./tec2b/NeumaticaEjercicios")),
+  "t2b-hidraulica": dynamic(() => import("./tec2b/HidraulicaEjercicios")),
+  "t2b-automaticos": dynamic(() => import("./tec2b/AutomaticosEjercicios")),
+  "t2b-componentes": dynamic(() => import("./tec2b/ComponentesEjercicios")),
+  "t2b-boole": dynamic(() => import("./tec2b/BooleEjercicios")),
+  "t2b-secuenciales": dynamic(() => import("./tec2b/SecuencialesEjercicios")),
+  "t2b-ordenador": dynamic(() => import("./tec2b/OrdenadorEjercicios")),
 };
 
 /** Dibuja el cuaderno de ejercicios resueltos de un tema; con `only` (desde 0), solo ese ejercicio. */

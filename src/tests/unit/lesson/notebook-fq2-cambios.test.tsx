@@ -12,7 +12,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("Física y Química 2.º ESO · 05 Cambios físicos y químicos", () => {
+describe("Física y Química 2.º ESO; 05 Cambios físicos y químicos", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     const slugs = ["cambios-fisicos-quimicos", "reacciones-quimicas", "conservacion-masa-ajuste", "combustion-oxidacion"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq2`)).toBe(`fq2-${21 + i}`));
@@ -84,5 +84,20 @@ describe("Física y Química 2.º ESO · 05 Cambios físicos y químicos", () =>
       cleanup();
       localStorage.clear();
     }
+  });
+
+  it("permite ajustar el amoniaco añadiendo y quitando moléculas con ratón o teclado", () => {
+    openAt("fq2-23", 2);
+    render(<L23 />);
+    const addHydrogen = screen.getByRole("button", { name: "Añadir una molécula de H₂" });
+    fireEvent.click(addHydrogen);
+    fireEvent.click(addHydrogen);
+    fireEvent.click(addHydrogen);
+    fireEvent.click(screen.getAllByRole("button", { name: "Quitar una molécula de H₂ (hay 4)" })[0]!);
+    fireEvent.keyDown(screen.getByRole("button", { name: "Añadir una molécula de NH₃" }), { key: "Enter" });
+    expect(screen.getByText("N: 2 = 2")).toBeInTheDocument();
+    expect(screen.getByText("H: 6 = 6")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+    expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
   });
 });

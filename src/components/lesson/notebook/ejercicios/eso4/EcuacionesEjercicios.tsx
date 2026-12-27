@@ -35,6 +35,31 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`x_1 = 2 \qquad x_2 = -\frac{1}{2}`,
   },
   {
+    title: "La cena de amigos",
+    level: "basico",
+    lesson: 3,
+    statement: "Unos amigos salen a cenar y pagan 20 € cada uno. Si hubieran ido tres menos, cada uno habría pagado 10 € más por la misma cuenta. ¿Cuántos son? ¿Cuánto costó la cena?",
+    steps: [
+      { tex: String.raw`20x \qquad 30\,(x - 3)`, say: "Escribimos la cuenta de dos maneras: x amigos a 20 €, o x − 3 amigos a 30 €." },
+      { tex: String.raw`20x = 30\,(x - 3)`, say: "La cuenta es la misma: igualamos." },
+      { tex: String.raw`20x = 30x - 90 \;\Rightarrow\; x = 9`, say: "Quitamos el paréntesis y despejamos." },
+      { tex: String.raw`9 \cdot 20 = 180 \text{ €}`, say: "Calculamos la cuenta." },
+    ],
+    answer: "Son 9 amigos y la cena costó 180 €",
+  },
+  {
+    title: "Jorge y Berta",
+    level: "basico",
+    lesson: 3,
+    statement: "Jorge tiene 7 años menos que su hermana Berta y entre los dos suman 41. ¿Qué edad tiene cada uno?",
+    steps: [
+      { tex: String.raw`x + (x - 7) = 41`, say: "Llamamos x a Berta: Jorge tiene x − 7." },
+      { tex: String.raw`2x = 48 \;\Rightarrow\; x = 24`, say: "Reducimos y despejamos." },
+      { tex: String.raw`24 - 7 = 17`, say: "Calculamos la edad de Jorge." },
+    ],
+    answer: "Berta tiene 24 años y Jorge, 17",
+  },
+  {
     title: "Producto igual a cero",
     level: "medio",
     lesson: 5,
@@ -61,6 +86,43 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`x = \pm 3 \qquad x = \pm 2`,
   },
   {
+    title: "El precio del aceite barato",
+    level: "medio",
+    lesson: 3,
+    statement: "Un aceite de 4,25 €/L se obtiene mezclando un 70 % de aceite virgen de 5 €/L y un 30 % de otro más barato. ¿Cuánto cuesta el litro del barato?",
+    steps: [
+      { tex: String.raw`0{,}70 \cdot 5 + 0{,}30\,x = 4{,}25`, say: "En un litro de mezcla hay 0,7 L del virgen y 0,3 L del barato: sumamos sus costes." },
+      { tex: String.raw`3{,}5 + 0{,}3x = 4{,}25 \;\Rightarrow\; 0{,}3x = 0{,}75`, say: "Calculamos el primer producto y pasamos el número." },
+      { tex: String.raw`x = 2{,}5 \text{ €/L}`, say: "Dividimos entre 0,3." },
+    ],
+    answer: "2,50 € el litro",
+  },
+  {
+    title: "La nota que necesita",
+    level: "medio",
+    lesson: 8,
+    statement: "La nota final de una asignatura es el 70 % del examen escrito y el 30 % de la lectura. Ana tiene un 5 en lectura. ¿Qué nota necesita en el escrito para aprobar con al menos un 6?",
+    steps: [
+      { tex: String.raw`0{,}7\,x + 0{,}3 \cdot 5 \geq 6`, say: "Escribimos la nota final y pedimos que sea 6 o más." },
+      { tex: String.raw`0{,}7\,x \geq 4{,}5`, say: "Pasamos el 1,5 al otro lado." },
+      { tex: String.raw`x \geq \frac{4{,}5}{0{,}7} \approx 6{,}43`, say: "Dividimos entre 0,7, que es positivo: el sentido no cambia." },
+    ],
+    answer: "Necesita al menos un 6,43 en el escrito",
+  },
+  {
+    title: "Área 40 y perímetro 26",
+    level: "medio",
+    lesson: 6,
+    statement: "Un rectángulo tiene 40 cm² de área y 26 cm de perímetro. ¿Cuánto miden sus lados?",
+    steps: [
+      { tex: String.raw`x + y = 13 \;\Rightarrow\; y = 13 - x`, say: "La mitad del perímetro es base más altura." },
+      { tex: String.raw`x\,(13 - x) = 40 \;\Rightarrow\; x^2 - 13x + 40 = 0`, say: "Escribimos el área y lo pasamos todo a un lado." },
+      { tex: String.raw`x = \frac{13 \pm \sqrt{169 - 160}}{2} = \frac{13 \pm 3}{2}`, say: "Aplicamos la fórmula." },
+      { tex: String.raw`x = 8 \;\text{ o }\; x = 5`, say: "Las dos soluciones dan el mismo rectángulo, girado." },
+    ],
+    answer: "Los lados miden 5 cm y 8 cm",
+  },
+  {
     title: "Una inecuación",
     level: "reto",
     lesson: 8,
@@ -84,6 +146,32 @@ const EXERCISES: ExerciseSpec[] = [
       { tex: String.raw`x = \frac{-1 \pm 25}{2} \qquad x_1 = 12 \quad x_2 = -13`, say: "Aplicamos la fórmula: las dos soluciones valen, porque son enteros." },
     ],
     answer: "12 y 13, o bien −13 y −12",
+  },
+  {
+    title: "Un cateto de 4/5 de la hipotenusa",
+    level: "reto",
+    lesson: 6,
+    statement: String.raw`En un triángulo rectángulo, un cateto mide $\frac{4}{5}$ de la hipotenusa y el otro, 8 cm menos que la hipotenusa. Halla su perímetro.`,
+    steps: [
+      { tex: String.raw`\left(\frac{4h}{5}\right)^2 + (h - 8)^2 = h^2`, say: "Llamamos h a la hipotenusa y aplicamos Pitágoras." },
+      { tex: String.raw`\frac{16h^2}{25} - 16h + 64 = 0 \;\Rightarrow\; h^2 - 25h + 100 = 0`, say: "Los h² se anulan con el de la derecha; multiplicamos por 25 y dividimos entre 16." },
+      { tex: String.raw`h = \frac{25 \pm 15}{2} \;\Rightarrow\; h = 20 \ \text{o}\ h = 5`, say: "Resolvemos." },
+      { tex: String.raw`h = 20: \ 16,\ 12,\ 20 \qquad P = 48 \text{ cm}`, say: "Con h = 5 el segundo cateto saldría negativo: nos quedamos con 20." },
+    ],
+    answer: "Catetos de 16 y 12 cm, hipotenusa de 20 cm: perímetro de 48 cm",
+  },
+  {
+    title: "Dos personas haciendo un trabajo",
+    level: "reto",
+    lesson: 7,
+    statement: "Una persona tarda 5 horas más que otra en hacer un trabajo. Juntas lo terminan en 6 horas. ¿Cuánto tarda cada una por separado?",
+    steps: [
+      { tex: String.raw`\frac{1}{x} + \frac{1}{x + 5} = \frac{1}{6}`, say: "En una hora, cada una hace una fracción del trabajo; juntas hacen un sexto." },
+      { tex: String.raw`6\,(x + 5) + 6x = x\,(x + 5)`, say: "Multiplicamos por 6x(x + 5) para quitar denominadores." },
+      { tex: String.raw`x^2 - 7x - 30 = 0 \;\Rightarrow\; x = \frac{7 \pm 13}{2}`, say: "Lo pasamos todo a un lado y aplicamos la fórmula." },
+      { tex: String.raw`x = 10 \qquad x + 5 = 15`, say: "La solución negativa no vale: un tiempo es positivo." },
+    ],
+    answer: "Una tarda 10 horas y la otra, 15",
   },
 ];
 
@@ -118,7 +206,21 @@ function Inecuacion({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [null, Parabola, null, null, Inecuacion, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  null,
+  Parabola,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  Inecuacion,
+  null,
+  null,
+  null,
+];
 
 export default function EcuacionesEjercicios() {
   return (

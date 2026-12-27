@@ -29,7 +29,7 @@ const PO4: Ion = { sym: "PO₄", q: -3, name: "fosfato", poly: true };
 const OH: Ion = { sym: "OH", q: -1, name: "hidróxido", poly: true };
 const Fe3: Ion = { sym: "Fe", q: 3, name: "hierro(III)" };
 
-describe("Física y Química 4.º ESO · 04 Formulación y nomenclatura", () => {
+describe("Física y Química 4.º ESO; 04 Formulación y nomenclatura", () => {
   it("las seis lecciones del tema abren su libreta", () => {
     const slugs = ["numeros-oxidacion", "oxidos", "hidruros-hidracidos", "sales-binarias", "hidroxidos-oxoacidos", "oxisales"];
     slugs.forEach((s, i) => expect(notebookTopicForLesson(`${s}-fq4`)).toBe(`fq4-${11 + i}`));
@@ -92,16 +92,75 @@ describe("Física y Química 4.º ESO · 04 Formulación y nomenclatura", () => 
     }
   });
 
+  it("permite construir, corregir y recuperar las cinco fórmulas", () => {
+    const steps = [
+      ["Ajustar azufre +2", "Ajustar azufre +2", "Ajustar azufre +2"],
+      ["Elegir hierro(III)", "Añadir hierro(III)", "Añadir óxido", "Añadir óxido"],
+      ["Elegir hidruro", "Añadir hidruro", "Añadir hidruro"],
+      ["Elegir nitruro", "Añadir magnesio", "Añadir magnesio", "Añadir nitruro"],
+      ["Elegir hierro(III)", "Elegir hidróxido", "Añadir hidróxido", "Añadir hidróxido"],
+    ];
+    const undo = ["Ajustar azufre −1", "Retirar óxido 1", "Retirar hidruro 1", "Retirar magnesio 1", "Retirar hidróxido 1"];
+    const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
+    LESSONS.slice(0, 5).forEach(([id, Lesson], i) => {
+      openAt(id, 2);
+      render(<Lesson />);
+      steps[i].forEach(click);
+      click("Comprobar construcción");
+      expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+      cleanup();
+      openAt(id, 2);
+      render(<Lesson />);
+      click(undo[i]);
+      click("Comprobar construcción");
+      expect(screen.getByRole("status")).toHaveAttribute("data-correct", "false");
+      cleanup();
+    });
+  });
+
   it("el banco de iones se maneja pulsando", () => {
     openAt("fq4-16", 2);
     render(<L16 />);
-    fireEvent.click(screen.getByRole("button", { name: /^anión: fosfito/ }));
-    const cations = () => screen.getByRole("button", { name: /(ion|iones) Ca²⁺/ });
+    fireEvent.click(screen.getByRole("button", { name: "Elegir fosfato" }));
+    const cations = () => screen.getByRole("button", { name: "Añadir calcio" });
     fireEvent.click(cations());
     fireEvent.keyDown(cations(), { key: "Enter" });
-    fireEvent.click(screen.getByRole("button", { name: /(ion|iones) PO₄³⁻/ }));
-    expect(screen.getByText("Ca₃(PO₄)₂")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Añadir fosfato" }));
+    expect(screen.getByRole("img", { name: "Ca₃(PO₄)₂" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
     expect(screen.getByRole("status").getAttribute("data-correct")).toBe("true");
+  });
+
+  it("los retos no usan cuadros de texto para teclear respuestas", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("las geometrías SVG de todas las hojas carecen de NaN o Infinity", () => {
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (let k = 0; k < 6; k += 1) {
+          for (const el of container.querySelectorAll("path, line, polygon, polyline")) {
+            for (const attr of ["d", "x1", "y1", "x2", "y2", "points"]) {
+              const v = el.getAttribute(attr);
+              if (v !== null) {
+                expect(v).not.toMatch(/NaN|Infinity/);
+              }
+            }
+          }
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+        }
+        cleanup();
+      }
+    }
   });
 });

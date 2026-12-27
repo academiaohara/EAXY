@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback, num } from "../derivadas-1bach/shared";
 import { Jump, LinePoint, Mark, nat, NumberLine, StairJump } from "./shared";
 
+import { hsub } from "../svg-sub";
 /** Reto: dibujar −4 + 9 − 7 como tres saltos desde 0. */
 export const MOVES = [-4, 9, -7] as const;
 const signed = (n: number) => (n > 0 ? `+${n}` : nat(n));
@@ -114,7 +115,7 @@ export default function N13SumaRestaEnteros() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · saltos en el mismo sentido">Mismo signo</PageHeading>
+              <PageHeading eyebrow="Explicar; saltos en el mismo sentido">Mismo signo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Te quitan 3 € y, un rato después, otros 8 €.</p>
@@ -147,7 +148,7 @@ export default function N13SumaRestaEnteros() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · saltos que se compensan">Distinto signo</PageHeading>
+              <PageHeading eyebrow="Explicar; saltos que se compensan">Distinto signo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Ganas 2 € y gastas 5 €.</p>
@@ -180,7 +181,7 @@ export default function N13SumaRestaEnteros() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos caminos">Varios números: agrupar</PageHeading>
+              <PageHeading eyebrow="Explicar; dos caminos">Varios números: agrupar</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">3 − 8 + 6 − 4</p>
@@ -227,16 +228,14 @@ export default function N13SumaRestaEnteros() {
         const p = state.p;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Dibuja la cuenta</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Dibuja la cuenta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Dibuja −4 + 9 − 7 en la recta. Arrastra P₁, P₂ y P₃ al final de cada salto, empezando en 0.
                 </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
@@ -253,7 +252,7 @@ export default function N13SumaRestaEnteros() {
                       })}
                       {p.map((v, i) => (
                         <text key={`t${i}`} x={line.x(v)} y={line.y + 48 + i * 18} textAnchor="middle" fontSize={14} fontWeight={600} fill={C.point}>
-                          P{["₁", "₂", "₃"][i]}
+                          P{hsub(["₁", "₂", "₃"][i])}
                         </text>
                       ))}
                       {p.map((v, i) => (

@@ -31,6 +31,18 @@ const EXERCISES: ExerciseSpec[] = [
     answer: "120 formas",
   },
   {
+    title: "Siete parejas en una sala",
+    level: "basico",
+    lesson: 12,
+    statement: "En una sala hay siete parejas. Elegimos dos personas al azar. ¿Qué probabilidad hay de que sean pareja?",
+    steps: [
+      { tex: String.raw`\binom{14}{2} = \frac{14 \cdot 13}{2} = 91`, say: "Contamos las formas de elegir 2 de 14 personas sin orden." },
+      { tex: String.raw`P = \frac{7}{91} = \frac{1}{13}`, say: "Solo 7 de esas elecciones son una pareja." },
+    ],
+    answer: "1/13",
+    answerTex: String.raw`\frac{1}{13}`,
+  },
+  {
     title: "Binomio de Newton",
     level: "medio",
     statement: "Desarrolla: $$(x + 2)^4$$",
@@ -56,6 +68,32 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "0,1 en vacunados y 0,3 en no vacunados",
     answerTex: String.raw`P(E \mid V) = 0{,}1 \qquad P(E \mid \overline{V}) = 0{,}3`,
+  },
+  {
+    title: "Un coeficiente del binomio",
+    level: "medio",
+    lesson: 11,
+    statement: String.raw`Halla el coeficiente de $x^3$ en el desarrollo de $(2x - 1)^5$.`,
+    steps: [
+      { tex: String.raw`\binom{5}{k}\,(2x)^{k}\,(-1)^{5 - k}`, say: "Escribimos el término general del binomio de Newton." },
+      { tex: String.raw`k = 3: \quad \binom{5}{3}\,(2x)^3\,(-1)^2 = 10 \cdot 8x^3`, say: "Elegimos k para que salga x³." },
+      { tex: String.raw`80`, say: "Multiplicamos los números." },
+    ],
+    answer: "80",
+    answerTex: String.raw`80`,
+  },
+  {
+    title: "Pasar una bola de urna",
+    level: "medio",
+    lesson: 7,
+    statement: "La urna A tiene 3 bolas blancas y 2 negras; la B, 2 blancas y 3 negras. Pasamos una bola de A a B sin mirarla y después sacamos una bola de B. ¿Qué probabilidad hay de que sea blanca?",
+    steps: [
+      { tex: String.raw`P(B_1) = \frac{3}{5} \qquad P(N_1) = \frac{2}{5}`, say: "Primero, el color de la bola que pasa." },
+      { tex: String.raw`P(B \mid B_1) = \frac{3}{6} \qquad P(B \mid N_1) = \frac{2}{6}`, say: "Después B tiene 6 bolas, con 3 o 2 blancas." },
+      { tex: String.raw`P(B) = \frac{3}{5} \cdot \frac{3}{6} + \frac{2}{5} \cdot \frac{2}{6} = \frac{13}{30}`, say: "Sumamos las dos ramas: probabilidad total." },
+    ],
+    answer: "13/30",
+    answerTex: String.raw`\frac{13}{30}`,
   },
   {
     title: "Teorema de Bayes",
@@ -85,6 +123,18 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "P = 5/14",
     answerTex: String.raw`P = \frac{5}{14}`,
+  },
+  {
+    title: "¿Qué bola pasó?",
+    level: "reto",
+    lesson: 8,
+    statement: "La urna A tiene 3 bolas blancas y 2 negras; la B, 2 blancas y 3 negras. Pasamos una bola de A a B sin mirarla y sacamos una de B: ha salido blanca. ¿Qué probabilidad hay de que la bola que pasó fuera blanca?",
+    steps: [
+      { tex: String.raw`P(B_1 \mid B) = \frac{P(B_1) \cdot P(B \mid B_1)}{P(B)}`, say: "Aplicamos el teorema de Bayes." },
+      { tex: String.raw`= \frac{\frac{9}{30}}{\frac{13}{30}} = \frac{9}{13}`, say: "La rama favorable entre la probabilidad total." },
+    ],
+    answer: "9/13",
+    answerTex: String.raw`\frac{9}{13}`,
   },
 ];
 
@@ -195,7 +245,18 @@ function Maquinas({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Venn, null, Tartaglia, Contingencia, Maquinas, null];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Venn,
+  null,
+  null,
+  Tartaglia,
+  Contingencia,
+  null,
+  null,
+  Maquinas,
+  null,
+  null,
+];
 
 export default function ProbabilidadEjercicios() {
   return (

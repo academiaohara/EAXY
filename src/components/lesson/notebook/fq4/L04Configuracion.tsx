@@ -1,12 +1,13 @@
 "use client";
 
 import type { KeyboardEvent } from "react";
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-
+import { hsub } from "../svg-sub";
+import { Control, Atom, Magnet, Lobes } from "./laboratorio";
 /** Física y Química 4.º ESO · 02 El átomo y la tabla periódica · 1. Configuración electrónica. */
 
 /** Subniveles que se rellenan sobre el núcleo de argón, en orden de energía, con su número de orbitales. */
@@ -52,7 +53,7 @@ export function checkIron(e: Record<Key, number>) {
   const total = e["4s"] + e["3d"] + e["4p"];
   if (total !== VALENCE_E) return { ok: false, message: `Has colocado ${total} electrones. El hierro tiene 26: 18 del argón y 8 más.` };
   if (e["4p"] > 0) return { ok: false, message: "El 4p tiene más energía que el 3d: no se ocupa hasta que el 3d está lleno." };
-  if (e["4s"] < 2) return { ok: false, message: "El 4s tiene menos energía que el 3d: se llena antes." };
+  if (e["4s"] < 2) return { ok: false, message: "En el hierro, completa el 4s antes de repartir los electrones en 3d." };
   return { ok: true, message: `Conseguido: [Ar] 4s² 3d⁶. Por la regla de Hund, el 3d queda con un orbital apareado y ${unpaired(6, 5)} electrones desapareados.` };
 }
 
@@ -63,15 +64,18 @@ export function Boxes({ x, y, n, orbitals, label, color }: { x: number; y: numbe
   const fill = hund(n, orbitals);
   return (
     <g>
-      {fill.map((k, i) => (
-        <g key={i}>
-          <rect x={x0 + i * w} y={y - 20} width={w} height={40} fill="#fffef7" stroke={C.ink} />
-          {k >= 1 && <path d={`M${x0 + i * w + 11},${y + 12} V${y - 12} m-5,6 l5,-6 l5,6`} fill="none" stroke={color} strokeWidth={2} />}
-          {k >= 2 && <path d={`M${x0 + i * w + 23},${y - 12} V${y + 12} m-5,-6 l5,6 l5,-6`} fill="none" stroke={color} strokeWidth={2} />}
-        </g>
-      ))}
-      <text x={x0 - 10} y={y + 5} textAnchor="end" fontSize={15} fill={C.ink}>
-        {label}
+      {fill.map((k, i) => {
+        const bx = x0 + i * w;
+        return (
+          <g key={i}>
+            <rect x={bx + 1} y={y - 20} width={w - 2} height={40} rx={4} fill={k > 0 ? `${color}14` : "#fffef7"} stroke={k > 0 ? color : C.ink} strokeWidth={k > 0 ? 1.5 : 1.2} />
+            {k >= 1 && <path d={`M${bx + 11},${y + 12} V${y - 12} m-4.5,5.5 l4.5,-5.5 l4.5,5.5`} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />}
+            {k >= 2 && <path d={`M${bx + 23},${y - 12} V${y + 12} m-4.5,-5.5 l4.5,5.5 l4.5,-5.5`} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />}
+          </g>
+        );
+      })}
+      <text x={x0 - 10} y={y + 5} textAnchor="end" fontSize={14} fontWeight={600} fill={C.ink}>
+        {hsub(label)}
       </text>
     </g>
   );
@@ -84,7 +88,7 @@ export default function L04Configuracion() {
   const result = state.checked ? checkIron(state.e) : null;
   const solved = result?.ok === true;
   const add = (key: Key, max: number) =>
-    setState((s) => ({ e: { ...s.e, [key]: s.e[key] >= max ? 0 : s.e[key] + 1 }, checked: false }));
+    setState((s) => ({ e: { ...s.e, [key]: Math.min(max, s.e[key] + 1) }, checked: false }));
 
   const pages: NotebookPage[] = [
     {
@@ -107,19 +111,19 @@ export default function L04Configuracion() {
       title: "Llena los orbitales del hierro",
       done: solved,
       tutor: {
-        say: ["El hierro tiene Z = 26. Sobre el núcleo de argón (18 electrones), coloca los 8 que faltan en sus orbitales."],
+        say: ["El hierro tiene Z = 26. Partiendo de la configuración [Ar] (18 electrones), coloca los 8 que faltan en sus orbitales."],
         doubts: [{ id: "pista", label: "Dame una pista", message: "Orden de energía: 4s, después 3d, después 4p. En el 3d, primero un electrón en cada caja y luego se aparean." }],
       },
     },
   ];
 
   return (
-    <Notebook lessonId="fq4-04" title="Configuración electrónica" level="Física y Química · 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq4-04" title="Configuración electrónica" level="Física y Química; 4.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · s, p, d, f">Niveles, subniveles y orbitales</PageHeading>
+              <PageHeading eyebrow="Explicar; s, p, d, f">Niveles, subniveles y orbitales</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -132,9 +136,41 @@ export default function L04Configuracion() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cajas de orbitales s, p y d">
-                    <Boxes x={300} y={70} n={beat >= 1 ? 2 : 0} orbitals={1} label="s · 2 e⁻" color={C.curve} />
-                    <Boxes x={300} y={150} n={beat >= 1 ? 5 : 0} orbitals={3} label="p · 6 e⁻" color={C.curve} />
-                    <Boxes x={300} y={230} n={0} orbitals={5} label="d · 10 e⁻" color={C.curve} />
+                    <rect x={14} y={10} width={452} height={300} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                    <rect x={28} y={22} width={256} height={22} rx={11} fill={`${C.curve}1c`} stroke={`${C.curve}60`} />
+                    <text x={156} y={37} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.curve}>
+                      SUBNIVELES Y CAPACIDAD MÁXIMA
+                    </text>
+                    <Lobes x={422} y={44} w={48} h={40} />
+
+                    <text x={32} y={96} fontSize={11.5} fontWeight={600} fill={C.muted}>
+                      1 orbital
+                    </text>
+                    <Boxes x={298} y={92} n={beat >= 1 ? 2 : 0} orbitals={1} label="s · 2 e⁻" color={C.curve} />
+
+                    <text x={32} y={164} fontSize={11.5} fontWeight={600} fill={C.muted}>
+                      3 orbitales
+                    </text>
+                    <Boxes x={298} y={160} n={beat >= 1 ? 5 : 0} orbitals={3} label="p · 6 e⁻" color={C.curve} />
+
+                    <text x={32} y={232} fontSize={11.5} fontWeight={600} fill={C.muted}>
+                      5 orbitales
+                    </text>
+                    <Boxes x={298} y={228} n={0} orbitals={5} label="d · 10 e⁻" color={C.curve} />
+
+                    {beat === 0 ? (
+                      <text x={240} y={286} textAnchor="middle" fontSize={12} fill={C.muted}>
+                        {hsub("Subnivel f: 7 orbitales (máximo 14 e⁻)")}
+                      </text>
+                    ) : (
+                      <g>
+                        <Atom x={60} y={282} w={34} h={34} />
+                        <rect x={88} y={268} width={358} height={28} rx={9} fill={`${C.curve}14`} stroke={`${C.curve}55`} />
+                        <text x={267} y={286} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.curve}>
+                          {hsub("Cl (Z = 17): 1s² 2s² 2p⁶ 3s² 3p⁵")}
+                        </text>
+                      </g>
+                    )}
                   </svg>
                 </div>
               </div>
@@ -143,7 +179,7 @@ export default function L04Configuracion() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · energía, Pauli y Hund">Reglas de llenado</PageHeading>
+              <PageHeading eyebrow="Explicar; energía, Pauli y Hund">Reglas de llenado</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -159,11 +195,83 @@ export default function L04Configuracion() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Orbitales 2p del nitrógeno según la regla de Hund">
-                    <Boxes x={300} y={120} n={beat >= 2 ? 3 : beat >= 1 ? 2 : 0} orbitals={3} label="2p" color={C.derivative} />
+                    <rect x={14} y={12} width={192} height={296} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                    <rect x={26} y={22} width={168} height={22} rx={11} fill={`${C.curve}1c`} stroke={`${C.curve}60`} />
+                    <text x={110} y={37} textAnchor="middle" fontSize={10.5} fontWeight={700} fill={C.curve}>
+                      ORDEN DE ENERGÍA
+                    </text>
+
+                    {[
+                      { lbl: "1s", x: 52, y: 78, hi: false },
+                      { lbl: "2s", x: 52, y: 118, hi: false },
+                      { lbl: "2p", x: 100, y: 118, hi: false },
+                      { lbl: "3s", x: 52, y: 158, hi: false },
+                      { lbl: "3p", x: 100, y: 158, hi: false },
+                      { lbl: "3d", x: 148, y: 158, hi: true },
+                      { lbl: "4s", x: 52, y: 198, hi: true },
+                      { lbl: "4p", x: 100, y: 198, hi: false },
+                    ].map((node) => (
+                      <g key={node.lbl}>
+                        <circle
+                          cx={node.x}
+                          cy={node.y}
+                          r={14}
+                          fill={node.hi ? `${C.derivative}22` : "#faf6ec"}
+                          stroke={node.hi ? C.derivative : C.ink}
+                          strokeWidth={node.hi ? 1.6 : 1.1}
+                        />
+                        <text x={node.x} y={node.y + 4} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={node.hi ? C.derivative : C.ink}>
+                          {node.lbl}
+                        </text>
+                      </g>
+                    ))}
+                    <line x1={116} y1={145} x2={36} y2={210} stroke={C.derivative} strokeWidth={1.5} strokeDasharray="3 2" />
+                    <line x1={164} y1={145} x2={84} y2={210} stroke={C.curve} strokeWidth={1.3} strokeDasharray="3 2" />
+                    <text x={110} y={244} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.ink}>
+                      3p → 4s → 3d → 4p
+                    </text>
+                    <text x={110} y={266} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.derivative}>
+                      En el orden de llenado,
+                    </text>
+                    <text x={110} y={282} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.derivative}>
+                      4s precede a 3d
+                    </text>
+
+                    <rect x={216} y={12} width={250} height={296} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                    {beat >= 1 && (
+                      <g>
+                        <text x={232} y={36} fontSize={12} fontWeight={700} fill={C.ink}>
+                          Principio de Pauli
+                        </text>
+                        <rect x={256} y={50} width={38} height={42} rx={4} fill={`${C.tangent}14`} stroke={C.tangent} strokeWidth={1.5} />
+                        <path d="M268,83 V59 m-4.5,5.5 l4.5,-5.5 l4.5,5.5" fill="none" stroke={C.tangent} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M282,59 V83 m-4.5,-5.5 l4.5,5.5 l4.5,-5.5" fill="none" stroke={C.tangent} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+                        <text x={275} y={110} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.tangent}>
+                          espines opuestos
+                        </text>
+
+                        <rect x={372} y={50} width={38} height={42} rx={4} fill={`${C.derivative}14`} stroke={C.derivative} strokeWidth={1.5} />
+                        <path d="M384,83 V59 m-4,5 l4,-5 l4,5" fill="none" stroke={C.derivative} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M398,83 V59 m-4,5 l4,-5 l4,5" fill="none" stroke={C.derivative} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+                        <line x1={368} y1={50} x2={414} y2={92} stroke={C.derivative} strokeWidth={1.8} />
+                        <text x={391} y={110} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.derivative}>
+                          mismo espín: no
+                        </text>
+                      </g>
+                    )}
+
+                    <line x1={230} y1={132} x2={452} y2={132} stroke="#d9d0be" />
+                    <text x={232} y={156} fontSize={12} fontWeight={700} fill={C.ink}>
+                      Regla de Hund
+                    </text>
+                    <Boxes x={364} y={206} n={beat >= 2 ? 3 : beat >= 1 ? 2 : 0} orbitals={3} label="2p" color={C.derivative} />
                     {beat >= 2 && (
-                      <text x={300} y={190} textAnchor="middle" fontSize={13} fill={C.ink}>
-                        N: 2p³ → ↑ ↑ ↑
-                      </text>
+                      <g>
+                        <rect x={232} y={252} width={218} height={34} rx={8} fill={`${C.derivative}18`} stroke={`${C.derivative}60`} />
+                        <text x={341} y={273} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.derivative}>
+                          {hsub("N: 2p³ → ↑ ↑ ↑ (3 desapareados)")}
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -172,50 +280,80 @@ export default function L04Configuracion() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Llena los orbitales del hierro</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Llena los orbitales del hierro</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">El hierro tiene Z = 26. Sobre el núcleo de argón ([Ar], 18 electrones), coloca los 8 electrones que faltan.</p>
-                <p className="nb-caption">Pulsa una fila de orbitales para añadir un electrón. Cuando está llena, otra pulsación la vacía.</p>
+                <p className="nb-lead">El hierro tiene Z = 26. A partir de la configuración [Ar] (18 electrones), coloca los 8 electrones que faltan.</p>
+                <p className="nb-caption">Pulsa una fila de orbitales para añadir un electrón. Usa el signo − para retirar un electrón de esa fila.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: diagrama de orbitales del hierro">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" data-notebook-interactive aria-label="Reto: diagrama de orbitales del hierro">
+                  <g pointerEvents="none">
+                    <rect x={50} y={12} width={418} height={240} rx={12} fill="#fffef7" stroke="#d9d0be" strokeWidth={1.3} />
+                    <line x1={30} y1={242} x2={30} y2={26} stroke={C.muted} strokeWidth={1.6} />
+                    <polygon points="30,18 26,27 34,27" fill={C.muted} />
+                    <text x={18} y={145} fontSize={11} fontWeight={600} fill={C.muted} transform="rotate(-90 18 145)">
+                      energía
+                    </text>
+                  </g>
+
                   {SUBSHELLS.map((sh) => {
                     const r = ROWS[sh.key];
                     const max = sh.orbitals * 2;
-                    const press = () => add(sh.key, max);
+                    const press = () => { if (state.e[sh.key] < max) add(sh.key, max); };
+                    const count = state.e[sh.key];
                     return (
-                      <g
-                        key={sh.key}
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`Subnivel ${sh.key}: ${state.e[sh.key]} de ${max} electrones. Pulsa para añadir uno`}
-                        style={{ cursor: "pointer" }}
-                        onClick={press}
-                        onKeyDown={(ev: KeyboardEvent) => {
-                          if (ev.key === "Enter" || ev.key === " ") {
-                            ev.preventDefault();
-                            press();
-                          }
-                        }}
-                      >
-                        <rect x={60} y={r.y - 28} width={400} height={56} fill="transparent" />
-                        <Boxes x={r.x} y={r.y} n={state.e[sh.key]} orbitals={sh.orbitals} label={sh.key} color={solved ? C.tangent : C.curve} />
+                      <g key={sh.key}>
+                        <g aria-disabled={count === max}
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`Subnivel ${sh.key}: ${count} de ${max} electrones. ${count === max ? "Subnivel lleno" : "Pulsa para añadir uno"}`}
+                          style={{ cursor: count === max ? "default" : "pointer" }}
+                          onClick={press}
+                          onKeyDown={(ev: KeyboardEvent) => {
+                            if (ev.key === "Enter" || ev.key === " ") {
+                              ev.preventDefault();
+                              press();
+                            }
+                          }}
+                        >
+                          <rect
+                            x={108}
+                            y={r.y - 26}
+                            width={348}
+                            height={52}
+                            rx={9}
+                            fill={count > 0 ? (solved ? `${C.tangent}10` : `${C.curve}08`) : "#faf6ec"}
+                            stroke={count > 0 ? (solved ? C.tangent : `${C.curve}55`) : "#d9d0be"}
+                            strokeWidth={1.1}
+                          />
+                          <Boxes x={r.x} y={r.y} n={count} orbitals={sh.orbitals} label={sh.key} color={solved ? C.tangent : C.curve} />
+                          <text x={444} y={r.y + 4} textAnchor="end" fontSize={11.5} fontWeight={700} fill={count > 0 ? (solved ? C.tangent : C.curve) : C.muted}>
+                            {hsub(`${count} / ${max} e⁻`)}
+                          </text>
+                        </g>
+                        <Control disabled={count === 0} label={`Retirar electrón de ${sh.key}`} act={() => setState(s => ({ e: {...s.e, [sh.key]: Math.max(0, s.e[sh.key]-1)}, checked:false }))}>
+                          <rect x={61} y={r.y-20} width={40} height={40} rx={10} fill="#fbe8de" stroke={C.derivative}/>
+                          <text x={81} y={r.y+7} textAnchor="middle" fontSize={24} fill={C.derivative}>−</text>
+                        </Control>
                       </g>
                     );
                   })}
-                  <text x={20} y={140} fontSize={11} fill={C.muted} transform="rotate(-90 20 140)">
-                    energía →
-                  </text>
-                  <text x={240} y={290} textAnchor="middle" fontSize={16} fill={solved ? C.tangent : C.ink}>
-                    {configText(state.e)}
-                  </text>
+
+                  <g pointerEvents="none">
+                    <rect x={50} y={262} width={418} height={48} rx={10} fill="#fffef7" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={solved ? 1.5 : 1.2} />
+                    <Magnet x={78} y={286} w={34} h={34} />
+                    <text x={246} y={292} textAnchor="middle" fontSize={16} fontWeight={700} fill={solved ? C.tangent : C.ink}>
+                      {hsub(configText(state.e))}
+                    </text>
+                    <text x={454} y={291} textAnchor="end" fontSize={11.5} fontWeight={600} fill={C.muted}>
+                      {hsub(`${state.e["4s"] + state.e["3d"] + state.e["4p"]} / ${VALENCE_E} e⁻`)}
+                    </text>
+                  </g>
                 </svg>
               </div>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, PointOnCurve, Tag } from "../kit";
@@ -204,7 +204,7 @@ export default function T37CrecimientoExtremos() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · intervalos de monotonía">Creciente, decreciente y constante</PageHeading>
+              <PageHeading eyebrow="Explicar; intervalos de monotonía">Creciente, decreciente y constante</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -257,7 +257,7 @@ export default function T37CrecimientoExtremos() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · extremos locales y globales">Máximos y mínimos relativos y absolutos</PageHeading>
+              <PageHeading eyebrow="Explicar; extremos locales y globales">Máximos y mínimos relativos y absolutos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -323,7 +323,7 @@ export default function T37CrecimientoExtremos() {
                         : "decrece";
           return (
             <>
-              <PageHeading eyebrow="Explorar · lectura completa">Estudio por tramos</PageHeading>
+              <PageHeading eyebrow="Explorar; lectura completa">Estudio por tramos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>Para describir una función indicamos sus tramos y dónde cambia de sentido:</p>
@@ -397,7 +397,7 @@ export default function T37CrecimientoExtremos() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Crecimiento y extremos</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Crecimiento y extremos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -414,9 +414,7 @@ export default function T37CrecimientoExtremos() {
                   hasta <strong>(10, 3)</strong>.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

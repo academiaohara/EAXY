@@ -1,12 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { PrimeChips } from "../naturales-1eso/shared";
 
+import { hsub } from "../svg-sub";
 /**
  * Reto: simplificar (−6)² · (−5)³ / [(−3)² · 5²]
  *  - Signo global: (−6)² (+) · (−5)³ (−) / [(−3)² (+) · 5² (+)] → −
@@ -228,7 +229,7 @@ export default function A03PotenciasEntera() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · base negativa y paréntesis">El signo y el paréntesis</PageHeading>
+              <PageHeading eyebrow="Explicar; base negativa y paréntesis">El signo y el paréntesis</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -280,7 +281,7 @@ export default function A03PotenciasEntera() {
                       <g>
                         <rect x={36} y={160} width={196} height={92} rx={10} fill={`${INK.red}12`} stroke={INK.red} strokeWidth={1.6} />
                         <text x={134} y={190} textAnchor="middle" fontSize={17} fontWeight={700} fill={INK.red}>
-                          −3² = −(3 · 3) = −9
+                          {hsub("−3² = −(3 · 3) = −9")}
                         </text>
                         <text x={134} y={222} textAnchor="middle" fontSize={13} fill={C.muted}>
                           La base es 3; el «−» espera fuera
@@ -288,7 +289,7 @@ export default function A03PotenciasEntera() {
 
                         <rect x={248} y={160} width={196} height={92} rx={10} fill={`${C.tangent}12`} stroke={C.tangent} strokeWidth={1.6} />
                         <text x={346} y={190} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.tangent}>
-                          (−3)² = (−3)(−3) = 9
+                          {hsub("(−3)² = (−3)(−3) = 9")}
                         </text>
                         <text x={346} y={222} textAnchor="middle" fontSize={13} fill={C.muted}>
                           El paréntesis incluye al «−»
@@ -298,7 +299,7 @@ export default function A03PotenciasEntera() {
 
                     {beat >= 2 && (
                       <text x={240} y={288} textAnchor="middle" fontSize={14.5} fontWeight={600} fill={C.point}>
-                        −(−10)⁵ = −(−100 000) = +100 000
+                        {hsub("−(−10)⁵ = −(−100 000) = +100 000")}
                       </text>
                     )}
                   </svg>
@@ -311,7 +312,7 @@ export default function A03PotenciasEntera() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · exponentes con misma base">Misma base y potencia de potencia</PageHeading>
+              <PageHeading eyebrow="Explicar; exponentes con misma base">Misma base y potencia de potencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -342,19 +343,19 @@ export default function A03PotenciasEntera() {
                     </text>
                     <PrimeChips x={158} y={66} primes={[2, 2, 2, 2, 2]} r={12} />
                     <text x={324} y={71} fontSize={15} fontWeight={600} fill={C.curve}>
-                      = (−2)⁸
+                      {hsub("= (−2)⁸")}
                     </text>
 
                     {beat >= 1 && (
                       <g>
                         <text x={44} y={120} fontSize={13.5} fontWeight={600} fill={C.secant}>
-                          Cociente 10⁷ : 10⁴ = 10³ (se tachan 4 parejas)
+                          {hsub("Cociente 10⁷ : 10⁴ = 10³ (se tachan 4 parejas)")}
                         </text>
                         <PrimeChips x={44} y={148} primes={[10, 10, 10, 10, 10, 10, 10]} dim={[0, 1, 2, 3]} r={13} />
                         <line x1={44} y1={170} x2={300} y2={170} stroke={C.ink} strokeWidth={1.6} />
                         <PrimeChips x={44} y={192} primes={[10, 10, 10, 10]} dim={[0, 1, 2, 3]} r={13} />
                         <text x={324} y={175} fontSize={15} fontWeight={600} fill={C.secant}>
-                          = 10³
+                          {hsub("= 10³")}
                         </text>
                       </g>
                     )}
@@ -362,7 +363,7 @@ export default function A03PotenciasEntera() {
                     {beat >= 2 && (
                       <g>
                         <text x={44} y={240} fontSize={13.5} fontWeight={600} fill={C.point}>
-                          (2³)⁴ · 2⁵ = 4 grupos de 3 doses más 5 = 2¹⁷
+                          {hsub("(2³)⁴ · 2⁵ = 4 grupos de 3 doses más 5 = 2¹⁷")}
                         </text>
                         {[0, 1, 2, 3].map((g) => (
                           <g key={g}>
@@ -394,7 +395,7 @@ export default function A03PotenciasEntera() {
           const y0 = 42;
           return (
             <>
-              <PageHeading eyebrow="Explicar · repartir en productos y combinadas">Potencia de un producto y combinadas</PageHeading>
+              <PageHeading eyebrow="Explicar; repartir en productos y combinadas">Potencia de un producto y combinadas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -418,15 +419,15 @@ export default function A03PotenciasEntera() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Cuadrado de (2+3)² frente a 2²+3² y ejemplo de combinada con potencias">
                     <text x={x0} y={28} fontSize={13} fontWeight={600} fill={C.muted}>
-                      Por qué (2 + 3)² ≠ 2² + 3²
+                      {hsub("Por qué (2 + 3)² ≠ 2² + 3²")}
                     </text>
                     <rect x={x0} y={y0} width={2 * u} height={2 * u} fill={`${C.curve}44`} stroke={C.curve} strokeWidth={1.6} />
                     <text x={x0 + u} y={y0 + u + 5} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.curve}>
-                      2² = 4
+                      {hsub("2² = 4")}
                     </text>
                     <rect x={x0 + 2 * u} y={y0 + 2 * u} width={3 * u} height={3 * u} fill={`${C.tangent}44`} stroke={C.tangent} strokeWidth={1.6} />
                     <text x={x0 + 3.5 * u} y={y0 + 3.5 * u + 5} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.tangent}>
-                      3² = 9
+                      {hsub("3² = 9")}
                     </text>
 
                     <rect
@@ -467,13 +468,13 @@ export default function A03PotenciasEntera() {
                       <g>
                         <rect x={210} y={42} width={246} height={240} rx={10} fill={`${C.point}10`} stroke={C.point} strokeWidth={1.5} />
                         <text x={333} y={72} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={C.point}>
-                          Jerarquía con (−1)ⁿ
+                          {hsub("Jerarquía con (−1)ⁿ")}
                         </text>
                         <text x={333} y={108} textAnchor="middle" fontSize={13} fill={C.ink}>
-                          1. (−3+1)³ + (5−8)⁴·(−1)⁹ − (−5)²·(−1)⁴
+                          {hsub("1. (−3+1)³ + (5−8)⁴·(−1)⁹ − (−5)²·(−1)⁴")}
                         </text>
                         <text x={333} y={144} textAnchor="middle" fontSize={13} fill={C.ink}>
-                          2. (−2)³ + (−3)⁴·(−1)⁹ − (−5)²·(−1)⁴
+                          {hsub("2. (−2)³ + (−3)⁴·(−1)⁹ − (−5)²·(−1)⁴")}
                         </text>
                         <text x={333} y={180} textAnchor="middle" fontSize={13} fill={C.ink}>
                           3. −8 + 81·(−1) − 25·1
@@ -538,7 +539,7 @@ export default function A03PotenciasEntera() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Simplifica signo y factores</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Simplifica signo y factores</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -550,20 +551,18 @@ export default function A03PotenciasEntera() {
                   <strong>2 · 3</strong> y luego empareja primos iguales arriba y abajo.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
                 <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: simplificar (−6)² · (−5)³ / [(−3)² · 5²]">
                   <text x={262} y={54} textAnchor="middle" fontSize={13} fill={C.muted} pointerEvents="none">
-                    Numerador: (−6)² · (−5)³ → pulsa 6 para partir
+                    {hsub("Numerador: (−6)² · (−5)³ → pulsa 6 para partir")}
                   </text>
                   <line x1={116} y1={160} x2={436} y2={160} stroke={C.ink} strokeWidth={2} pointerEvents="none" />
                   <text x={262} y={272} textAnchor="middle" fontSize={13} fill={C.muted} pointerEvents="none">
-                    Denominador: (−3)² · 5²
+                    {hsub("Denominador: (−3)² · 5²")}
                   </text>
 
                   <g data-notebook-interactive="true">
@@ -610,7 +609,7 @@ export default function A03PotenciasEntera() {
 
                   {solved && (
                     <text x={262} y={146} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.tangent} pointerEvents="none">
-                      = −(2² · 5) = −20
+                      {hsub("= −(2² · 5) = −20")}
                     </text>
                   )}
                 </svg>

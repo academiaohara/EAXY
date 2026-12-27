@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve } from "../kit";
@@ -127,7 +127,7 @@ export default function D09Lhopital() {
           const fx = expm1(x);
           return (
             <>
-              <PageHeading eyebrow="Explicar · el cociente de dos pendientes">Por qué funciona L’Hôpital</PageHeading>
+              <PageHeading eyebrow="Explicar; el cociente de dos pendientes">Por qué funciona L’Hôpital</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -173,7 +173,7 @@ export default function D09Lhopital() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Ejemplo · repetir la regla">Dos veces L’Hôpital</PageHeading>
+              <PageHeading eyebrow="Ejemplo; repetir la regla">Dos veces L’Hôpital</PageHeading>
               <div className="nb-columns">
                 <div>
                   {[
@@ -201,7 +201,7 @@ export default function D09Lhopital() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Ampliar · infinito entre infinito">Con infinito</PageHeading>
+              <PageHeading eyebrow="Ampliar; infinito entre infinito">Con infinito</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">lim ln x / x cuando x → +∞</p>
@@ -231,7 +231,7 @@ export default function D09Lhopital() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Tapa el hueco</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Tapa el hueco</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -240,9 +240,7 @@ export default function D09Lhopital() {
                 </p>
                 <p className="nb-caption">H se mueve de 0,05 en 0,05.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

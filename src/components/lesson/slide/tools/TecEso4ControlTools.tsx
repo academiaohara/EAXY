@@ -94,7 +94,7 @@ export const PROTOCOLOS = [
 ];
 export const protocolosValidos = (alcanceM: number, bajoConsumo: boolean, kbps: number) => PROTOCOLOS.filter((p) => p.alcance >= alcanceM && p.kbps >= kbps && (!bajoConsumo || p.bajo));
 
-export const ETAPAS = ["E0 · Reposo", "E1 · La cinta avanza", "E2 · El taladro baja", "E3 · El taladro sube"] as const;
+export const ETAPAS = ["E0; Reposo", "E1 · La cinta avanza", "E2 · El taladro baja", "E3 · El taladro sube"] as const;
 export type EntradasSeq = { pulsador: boolean; pieza: boolean; abajo: boolean; arriba: boolean };
 /** Siguiente etapa de la secuencia (GRAFCET) de una taladradora automática. */
 export function siguienteEtapa(etapa: number, e: EntradasSeq) {
@@ -263,10 +263,10 @@ export function SecuenciaExplorador({ block }: { block: ToolBlock }) {
           <g key={n}>
             <rect x={15 + i * 125} y={20} width={110} height={55} rx={6} fill={i === s.etapa ? MANIM.green : MANIM.surface} fillOpacity={i === s.etapa ? 0.6 : 0.5} stroke={i === s.etapa ? MANIM.green : MANIM.muted} strokeWidth={i === s.etapa ? 3 : 1.5} />
             <text x={70 + i * 125} y={44} textAnchor="middle" fill={MANIM.ink} fontSize={11} fontWeight={700}>
-              {n.split(" · ")[0]}
+              {n.split("; ")[0]}
             </text>
             <text x={70 + i * 125} y={62} textAnchor="middle" fill={MANIM.ink} fontSize={10}>
-              {n.split(" · ")[1]}
+              {n.split("; ")[1]}
             </text>
             {i < 3 ? <text x={127 + i * 125} y={52} fill={MANIM.muted} fontSize={14}>→</text> : null}
           </g>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -120,7 +120,7 @@ export default function N52Circunferencia() {
             [bx, by] = polar(cx, cy, rr, 30);
           return (
             <>
-              <PageHeading eyebrow="Explicar · elementos">Circunferencia y círculo</PageHeading>
+              <PageHeading eyebrow="Explicar; elementos">Circunferencia y círculo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -183,7 +183,7 @@ export default function N52Circunferencia() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · distancia y radio">Una recta y una circunferencia</PageHeading>
+              <PageHeading eyebrow="Explicar; distancia y radio">Una recta y una circunferencia</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -229,7 +229,7 @@ export default function N52Circunferencia() {
           ];
           return (
             <>
-              <PageHeading eyebrow="Explicar · distancia entre centros">Dos circunferencias</PageHeading>
+              <PageHeading eyebrow="Explicar; distancia entre centros">Dos circunferencias</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -269,15 +269,13 @@ export default function N52Circunferencia() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Que se toquen por fuera</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Que se toquen por fuera</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La grande tiene radio 3 y la pequeña, radio 2. Arrastra el centro de la pequeña hasta que sean tangentes exteriores.</p>
                 <p className="nb-caption">El centro se mueve de media cuadrícula en media cuadrícula.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

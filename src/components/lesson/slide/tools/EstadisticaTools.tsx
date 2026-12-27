@@ -116,9 +116,9 @@ export function AgruparExplorador({ block }: { block: ToolBlock }) {
       }
     >
       <div className="flex flex-col gap-1 text-[color:var(--stage-ink,#fff)]" data-testid="tool-readout">
-        <p className="text-base" data-testid="tool-agr-len">{`Recorrido r = ${range} · r′ = ${rPrime} · longitud de cada intervalo = ${len}`}</p>
-        <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-agr-marcas">{`Marcas de clase: ${groups.map((g) => fmtEs(g.mark, 2)).join(" · ")}`}</p>
-        <p className="text-sm" data-testid="tool-agr-freq">{`Frecuencias: ${groups.map((g) => g.count).join(" · ")} (total ${groups.reduce((a, g) => a + g.count, 0)})`}</p>
+        <p className="text-base" data-testid="tool-agr-len">{`Recorrido r = ${range}; r′ = ${rPrime}; longitud de cada intervalo = ${len}`}</p>
+        <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]" data-testid="tool-agr-marcas">{`Marcas de clase: ${groups.map((g) => fmtEs(g.mark, 2)).join("; ")}`}</p>
+        <p className="text-sm" data-testid="tool-agr-freq">{`Frecuencias: ${groups.map((g) => g.count).join("; ")} (total ${groups.reduce((a, g) => a + g.count, 0)})`}</p>
         <p className="text-sm text-[color:var(--stage-muted,#b8c2d0)]">{`Media con marcas: ${d2(s.mean)} cm · σ = ${d2(s.sd)} cm`}</p>
       </div>
       <svg viewBox="0 0 420 170" className="w-full" aria-hidden data-testid="tool-agr">
@@ -181,8 +181,8 @@ export function CuartilesExplorador({ block }: { block: ToolBlock }) {
       }
     >
       <div className="flex flex-col gap-1 text-[color:var(--stage-ink,#fff)]" data-testid="tool-readout">
-        <p className="text-lg font-semibold" style={{ color: MANIM.yellow }} data-testid="tool-cuart-valores">{`Q1 = ${f1(b.q1)} · Me = ${f1(b.me)} · Q3 = ${f1(b.q3)}`}</p>
-        <p className="text-sm" data-testid="tool-cuart-caja">{`N = ${b.n} · caja = ${f1(b.iqr)} · bigotes hasta ${f1(b.low)} y ${f1(b.high)} como máximo`}</p>
+        <p className="text-lg font-semibold" style={{ color: MANIM.yellow }} data-testid="tool-cuart-valores">{`Q1 = ${f1(b.q1)}; Me = ${f1(b.me)}; Q3 = ${f1(b.q3)}`}</p>
+        <p className="text-sm" data-testid="tool-cuart-caja">{`N = ${b.n}; caja = ${f1(b.iqr)}; bigotes hasta ${f1(b.low)} y ${f1(b.high)} como máximo`}</p>
         <p className="text-sm" style={{ color: b.highOut.length + b.lowOut.length > 0 ? MANIM.red : MANIM.muted }} data-testid="tool-cuart-atipicos">
           {b.highOut.length + b.lowOut.length > 0 ? `Valores atípicos: ${[...b.lowOut, ...b.highOut].join(", ")}` : "No hay valores atípicos"}
         </p>

@@ -8,7 +8,14 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# EAXY — flujo Git (Cloud Agents)
+# EAXY — carpeta única para todos los agentes locales
+
+- Trabaja directamente en la carpeta principal `eaxy` del escritorio. Esta regla también se aplica a los subagentes. Si la sesión empieza en otra copia, comprueba la ruta con `git rev-parse --show-toplevel` y usa la carpeta principal para editar, ejecutar pruebas y arrancar el servidor.
+- No crees carpetas auxiliares en el escritorio, ni clones, copias del proyecto o árboles de trabajo adicionales (`git worktree add`) en otra ubicación, salvo petición expresa del usuario.
+- Mantén la rama activa y respeta los cambios pendientes de otros agentes. Revisa `git status --short` antes de editar y coordina los cambios en archivos compartidos. No cambies de rama, sincronices, guardes en stash ni descartes trabajo ajeno para aislar tu tarea.
+- Si delegas trabajo, indica a cada agente la misma carpeta principal y los archivos que le corresponden.
+
+# EAXY — flujo Git (solo Cloud Agents en entornos independientes)
 
 - Al iniciar tarea: `npm run git:sync-main`, luego rama nueva `cursor/<descripcion>-3464` desde `main` actualizado.
 - No reutilizar ramas `cursor/*` viejas salvo continuar una PR explícita; en ese caso, `git:sync-main` antes de editar.
@@ -30,13 +37,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # EAXY — ilustraciones de lecciones
 
-- PNG de escenarios: estilo **libro 1.º ESO** (dibujo, no foto), fondo transparente, sin números del ejercicio en la imagen.
-- Flujo: `Assets/` → `public/lesson/<carpeta>/`; detalle, prompts y tamaños en **`docs/lesson-illustrations.md`** (regla Cursor: `.cursor/rules/lesson-illustrations.mdc`).
-
-- **PNG dentro de animaciones**: la escena usa `<Sprite>` (con forma vectorial de reserva) y el encargo se anota en `docs/animaciones-png/<escena>.md`; Codex genera las imágenes leyendo esos `.md`. Formato y estilo: **`docs/animaciones-png/README.md`**.
+- **Ilustraciones nuevas de cualquier asignatura: SVG técnico** para teoría, animaciones, escenarios y prácticas. La referencia de acabado es Máquinas Eléctricas (illi university). Usar contornos regulares y evitar el estilo sketch. Pauta completa en **`docs/lesson-illustrations.md`**.
+- Los PNG existentes y los encargos antiguos se documentan en `docs/lesson-illustrations.md` y `docs/animaciones-png/README.md`. Al retomar un encargo pendiente, dibujar en SVG.
 
 # EAXY — diapositivas de lección
 
+- Las lecciones en `src/data/lessons/` (pasos `slide`, `bench_task`…) son ya **solo de Dibujo Técnico**; el resto de asignaturas va en libreta. «Repasar» se retiró el 27-12-2026.
 - Teoría nueva = paso `type: "slide"`: bloques de texto con forma propia + animación tipo Manim o ilustración. Guía, catálogo de bloques/animaciones y tono (sin tratar al alumno como niño): **`docs/lessons-slides.md`**.
 - Animaciones nuevas: `src/components/lesson/anim/` (registro en `registry.tsx`); el test `slide-anim.test.tsx` dibuja todos sus pasos.
 
@@ -51,7 +57,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - **Desde el 25-11-2026, las lecciones de Matemáticas se hacen en formato libreta** (`src/components/lesson/notebook/`, rutas `/aprender/cuaderno/*`). Las antiguas se migran tema a tema. **Desde el 01-12-2026, Física y Química y Tecnología también pasan a libreta**, con las mismas reglas (lecciones en `notebook/fq2/`, `notebook/tec1/`…). Dibujo Técnico no cambia.
 - En la práctica («Construye y comprueba») la respuesta **solo se alcanza manipulando el dibujo**, nunca tecleando un número. Notación con `notebook/format.ts`: coma decimal, «=» si es exacto y «≈» solo si se redondea. Matrices con paréntesis.
-- Para objetos reales que aporten calidez visual en animaciones y escenas de la libreta, se puede usar `<Sketch>` (`src/components/lesson/notebook/primitives.tsx`) con PNG estilo **garabato de apuntes en libreta** (contornos negros irregulares y rayados imperfectos de color, fondo transparente incluyendo espacios vacíos interiores; referencia `docs/animaciones-png/referencia-libreta-garabato.png`), siempre con `fallback` vectorial obligatorio y anotando el encargo en `docs/animaciones-png/libreta-<tema>.md`.
+- En Física y Química, usar contornos regulares y colores planos en las figuras de teoría y práctica. Seguir `docs/lesson-illustrations.md` → «Física y Química».
+- En la libreta, integrar las piezas nuevas como componentes SVG. Conservar la escritura manuscrita en las fórmulas y anotaciones. Detalle en `docs/cuaderno-libreta.md`, regla 11.
 - **Interactivos** (balanza, ábaco y los que vengan, también los de Física cuando pase a libreta): piezas en `notebook/interactivos/`, dibujadas en el marco 480 × 320 de la hoja y manipuladas sobre el propio dibujo. Reglas y catálogo en `docs/cuaderno-libreta.md` → «Interactivos de la libreta».
 - El cuaderno anterior está retirado y archivado en `_archivo/cuaderno-anterior/` (fuera de `src/`, sin compilar): no se recupera ni se amplía.
 - **Símbolos manuscritos en la pizarra de ejercicios**: todo símbolo matemático nuevo que se use en `tex` o `answerTex` de un ejercicio y que no exista en la fuente *Caveat* (`latin`) debe tener su versión manuscrita en `src/components/lesson/notebook/ejercicios/hand-math.tsx` (`SHAPES`, `INLINE_GLYPHS`, `MATHBB_GLYPHS` o `handTex`). Lo comprueba automáticamente `src/tests/unit/lesson/notebook-ejercicios-hand-math.test.tsx`.
@@ -65,5 +72,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 # EAXY — equipo de agentes y /swarm
 
 - Subagentes y skills del proyecto viven en `.agents/` (`.agents/agents/verifier.md`, `.agents/skills/*/SKILL.md`).
-- **Archivos compartidos protegidos** (los *workers* paralelos no deben editarlos a la vez sin coordinar; los actualiza el coordinador al integrar): `src/components/lesson/notebook/registry.ts`, `src/components/lesson/notebook/NotebookTopicView.tsx`, `src/components/lesson/anim/registry.tsx`, índices/seeds generados y `.env*`.
+- **Archivos compartidos protegidos** (los *workers* paralelos no deben editarlos a la vez sin coordinar; los actualiza el coordinador al integrar): `src/components/lesson/notebook/registry.ts`, `src/components/lesson/notebook/vistas/` (incluidas `vistas/curso/`), `src/components/lesson/anim/registry.tsx`, índices/seeds generados y `.env*`.
 - **Definición de «hecho»**: tests unitarios afectados + `eslint` sobre archivos tocados + `tsc --noEmit` pasando, rutas relativas con línea base 1 en los reportes y salida real de los comandos (sin datos inventados).

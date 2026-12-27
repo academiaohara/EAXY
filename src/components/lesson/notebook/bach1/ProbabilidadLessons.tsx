@@ -197,7 +197,7 @@ export function P91Experimentos() {
       check={(s) => checkCaraPar(s.sel)}
       theory={[
         {
-          eyebrow: "Explicar · aleatorio",
+          eyebrow: "Explicar; aleatorio",
           title: "Experimento aleatorio",
           say: "Un experimento es aleatorio si, repetido en las mismas condiciones, no se puede predecir el resultado.",
           doubt: ["¿Soltar una piedra es aleatorio?", "No: se sabe de antemano que cae."],
@@ -216,7 +216,7 @@ export function P91Experimentos() {
           ),
         },
         {
-          eyebrow: "Explicar · sucesos",
+          eyebrow: "Explicar; sucesos",
           title: "Sucesos",
           say: "Un suceso es cualquier subconjunto de E. Si tiene un solo resultado es elemental.",
           doubt: ["¿Y E y el vacío?", "E es el suceso seguro y ∅, el imposible."],
@@ -230,7 +230,7 @@ export function P91Experimentos() {
           ),
         },
         {
-          eyebrow: "Explicar · compuestos",
+          eyebrow: "Explicar; compuestos",
           title: "Experimentos compuestos",
           say: "Si se lanzan dos monedas, cada resultado es una pareja ordenada. El espacio muestral tiene 2 · 2 = 4 resultados.",
           doubt: ["¿(C, X) y (X, C) son lo mismo?", "No: importa qué moneda sale cara."],
@@ -308,7 +308,7 @@ export function P92Operaciones() {
       check={(s) => checkNiNi(s.sel)}
       theory={[
         {
-          eyebrow: "Explicar · unión e intersección",
+          eyebrow: "Explicar; unión e intersección",
           title: "A o B, A y B",
           say: "A ∪ B ocurre si ocurre A o B (o los dos). A ∩ B, si ocurren los dos a la vez.",
           doubt: ["¿Qué son incompatibles?", "Sucesos que no pueden ocurrir a la vez: A ∩ B = ∅."],
@@ -316,7 +316,7 @@ export function P92Operaciones() {
           draw: (beat) => <Svg label="Unión e intersección en un diagrama de Venn"><DiceVenn lit={beat === 1 ? [2, 3, 4, 6] : beat >= 2 ? [6] : []} /></Svg>,
         },
         {
-          eyebrow: "Explicar · diferencia y contrario",
+          eyebrow: "Explicar; diferencia y contrario",
           title: "A − B y Aᶜ",
           say: "A − B ocurre si ocurre A y no B. El contrario Aᶜ ocurre cuando no ocurre A.",
           doubt: ["¿Cuánto suman A y Aᶜ?", "Juntos forman E y no se solapan."],
@@ -324,7 +324,7 @@ export function P92Operaciones() {
           draw: (beat) => <Svg label="Diferencia y contrario en un diagrama de Venn"><DiceVenn lit={[[2, 4], [1, 3, 5], [1, 2, 4, 5]][Math.min(beat, 2)]} /></Svg>,
         },
         {
-          eyebrow: "Explicar · De Morgan",
+          eyebrow: "Explicar; De Morgan",
           title: "Leyes de De Morgan",
           say: "«No (A o B)» es «ni A ni B». «No (A y B)» es «no A o no B».",
           doubt: ["¿Para qué sirven?", "Para pasar de un contrario de unión a una intersección de contrarios, y al revés."],
@@ -375,7 +375,7 @@ export function P93Asignacion() {
       check={(s) => checkUrna38(s.r, s.b)}
       theory={[
         {
-          eyebrow: "Explicar · Laplace",
+          eyebrow: "Explicar; Laplace",
           title: "La regla de Laplace",
           say: "Si todos los resultados son igual de probables, la probabilidad es casos favorables entre casos posibles.",
           doubt: ["¿Cuándo vale?", "Con dados, monedas y bolas sin trucar: hay una simetría."],
@@ -383,7 +383,7 @@ export function P93Asignacion() {
           draw: (beat) => <Svg label="Urna con 7 rojas y 3 azules"><Urn cx={240} r={beat >= 1 ? 7 : 0} b={beat >= 1 ? 3 : 0} label="7 rojas y 3 azules" /></Svg>,
         },
         {
-          eyebrow: "Explicar · baraja",
+          eyebrow: "Explicar; baraja",
           title: "Laplace con la baraja",
           say: "La baraja española tiene 40 cartas: 4 palos de 10. Un suceso compuesto suma sus casos.",
           doubt: ["¿Qué son las figuras?", "El as, la sota, el caballo y el rey: 16 cartas."],
@@ -395,7 +395,7 @@ export function P93Asignacion() {
           ),
         },
         {
-          eyebrow: "Explicar · frecuencias",
+          eyebrow: "Explicar; frecuencias",
           title: "Frecuencias relativas",
           say: "Si no hay simetría, se repite el experimento muchas veces: la frecuencia relativa se estabiliza cerca de la probabilidad.",
           doubt: ["¿Dos casos dan 1/2?", "No siempre: zurdo o diestro no son igual de probables."],
@@ -482,7 +482,7 @@ export function P94Axiomas() {
       check={(s) => checkDadoCargado(s.k)}
       theory={[
         {
-          eyebrow: "Explicar · axiomas",
+          eyebrow: "Explicar; axiomas",
           title: "Los tres axiomas",
           say: "Una probabilidad da a cada suceso un número: el total vale 1, nunca es negativo y, si dos sucesos son incompatibles, la de su unión es la suma.",
           doubt: ["¿Por qué esos tres?", "Son las reglas de cualquier medida, como el área, con el total igual a 1."],
@@ -490,7 +490,7 @@ export function P94Axiomas() {
           draw: (beat) => <Svg label="Probabilidades de un dado normal"><Bars values={[10 / 3, 10 / 3, 10 / 3, 10 / 3, 10 / 3, 10 / 3]} color={(i) => (beat >= 2 && i < 2 ? C.point : BLUE)} /></Svg>,
         },
         {
-          eyebrow: "Explicar · contrario",
+          eyebrow: "Explicar; contrario",
           title: "El suceso contrario",
           say: "A y Aᶜ son incompatibles y juntos forman E, así que P(A) + P(Aᶜ) = 1.",
           doubt: ["¿Y P(∅)?", "∅ es el contrario de E: P(∅) = 1 − 1 = 0."],
@@ -508,7 +508,7 @@ export function P94Axiomas() {
           ),
         },
         {
-          eyebrow: "Explicar · al menos uno",
+          eyebrow: "Explicar; al menos uno",
           title: "«Al menos uno» por el contrario",
           say: "«Al menos una cara» tiene muchos casos; su contrario, «ninguna cara», solo uno.",
           doubt: ["¿Siempre conviene?", "Cuando el contrario tiene menos casos, sí."],
@@ -569,7 +569,7 @@ export function P95Union() {
       check={(s) => checkBastoFigura(s.rows, s.cols)}
       theory={[
         {
-          eyebrow: "Explicar · solapamiento",
+          eyebrow: "Explicar; solapamiento",
           title: "Cuando los sucesos se solapan",
           say: "Al sumar P(A) y P(B), lo que está en los dos se cuenta dos veces. Hay que restarlo una vez.",
           doubt: ["¿Y si son incompatibles?", "Entonces P(A ∩ B) = 0 y basta con sumar."],
@@ -577,7 +577,7 @@ export function P95Union() {
           draw: (beat) => <Svg label="El 6 está en los dos sucesos"><DiceVenn lit={beat >= 2 ? [2, 3, 4, 6] : beat >= 1 ? [6] : []} /></Svg>,
         },
         {
-          eyebrow: "Explicar · baraja",
+          eyebrow: "Explicar; baraja",
           title: "As u oro",
           say: "Hay 4 ases y 10 oros, pero el as de oros está en los dos grupos.",
           doubt: ["¿Por qué 13 y no 14?", "Porque el as de oros solo es una carta."],
@@ -589,7 +589,7 @@ export function P95Union() {
           ),
         },
         {
-          eyebrow: "Explicar · incompatibles",
+          eyebrow: "Explicar; incompatibles",
           title: "Copa u oro",
           say: "Una carta no puede ser copa y oro a la vez: son incompatibles y las probabilidades se suman sin restar nada.",
           doubt: ["¿Incompatible es lo mismo que contrario?", "No: copa y oro son incompatibles, pero hay cartas que no son ninguna de las dos."],
@@ -635,7 +635,7 @@ export function P96Condicionada() {
       check={(s) => checkIndependientes(s.ha, s.hn)}
       theory={[
         {
-          eyebrow: "Explicar · reemplazamiento",
+          eyebrow: "Explicar; reemplazamiento",
           title: "Con y sin reemplazamiento",
           say: "Urna con 3 verdes y 2 rojas. Si la primera bola se devuelve, la segunda extracción no cambia; si no se devuelve, sí.",
           doubt: ["¿Qué significa la barra?", "P(V/V) se lee «probabilidad de verde sabiendo que salió verde»."],
@@ -659,7 +659,7 @@ export function P96Condicionada() {
           ),
         },
         {
-          eyebrow: "Explicar · fórmulas",
+          eyebrow: "Explicar; fórmulas",
           title: "Condicionada e intersección",
           say: "P(B/A) es la parte de A que también es B. Por eso P(A ∩ B) = P(A) · P(B/A).",
           doubt: ["¿Vale siempre?", "Sí; si son independientes, P(B/A) = P(B)."],
@@ -671,7 +671,7 @@ export function P96Condicionada() {
           ),
         },
         {
-          eyebrow: "Explicar · independencia",
+          eyebrow: "Explicar; independencia",
           title: "Independientes no es incompatibles",
           say: "A y B son independientes si saber A no cambia la probabilidad de B: P(B/A) = P(B).",
           doubt: ["¿Dos incompatibles son independientes?", "No: si ocurre A, B ya no puede ocurrir. Saber A lo cambia todo."],

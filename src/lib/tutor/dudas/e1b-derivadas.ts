@@ -199,7 +199,7 @@ export const DUDAS_E1B_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e1b-derivadas-producto-cociente",
     setId: "e1b-derivadas",
-    index: 2,
+    index: 3,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -324,7 +324,7 @@ export const DUDAS_E1B_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e1b-derivadas-tangente",
     setId: "e1b-derivadas",
-    index: 3,
+    index: 4,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -432,7 +432,7 @@ export const DUDAS_E1B_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e1b-derivadas-extremos",
     setId: "e1b-derivadas",
-    index: 4,
+    index: 8,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -580,7 +580,7 @@ export const DUDAS_E1B_DERIVADAS: ExerciseDoubts[] = [
   {
     id: "e1b-derivadas-optimizacion",
     setId: "e1b-derivadas",
-    index: 5,
+    index: 9,
     course: "1.º de Bachillerato",
     sections: [
       {
@@ -673,6 +673,254 @@ export const DUDAS_E1B_DERIVADAS: ExerciseDoubts[] = [
               },
             ],
             result: { say: "Con un perímetro fijo, el rectángulo de área máxima es siempre el cuadrado." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-derivadas-definicion",
+    setId: "e1b-derivadas",
+    index: 2,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "deb1-definicion-1a",
+            question: "¿Qué mide ese cociente?",
+            steps: [
+              { say: "Calculamos la pendiente de la recta que une dos puntos de la curva muy próximos." },
+            ],
+            result: { say: "Al acercarlos, la tangente." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "deb1-definicion-2a",
+            question: "¿Cómo se desarrolla el cubo?",
+            steps: [
+              { say: "Aplicamos (a + b)³ = a³ + 3a²b + 3ab² + b³ con a = 2 y b = h." },
+            ],
+            result: { say: "8 + 12h + 6h² + h³." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "deb1-definicion-3a",
+            question: "¿Cuadra con la regla?",
+            steps: [
+              { say: "Derivamos con la regla: 3x², y en 2 sale 12." },
+            ],
+            result: { say: "Coincide." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-derivadas-cadena",
+    setId: "e1b-derivadas",
+    index: 5,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "deb1-cadena-1a",
+            question: "¿Qué es la de dentro?",
+            steps: [
+              { say: "Miramos lo que está dentro del paréntesis: es lo que se eleva a 5." },
+            ],
+            result: { say: "u = 3x² − 1." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "deb1-cadena-2a",
+            question: "¿Por qué multiplicar por u′?",
+            steps: [
+              { say: "Pensamos que si u cambia deprisa, y cambia más deprisa todavía: las velocidades se multiplican." },
+            ],
+            result: { say: "Regla de la cadena." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "deb1-cadena-3a",
+            question: "¿Desarrollo el paréntesis?",
+            steps: [
+              { say: "Lo dejamos así: desarrollar la potencia cuarta no aporta nada." },
+            ],
+            result: { say: "Resultado factorizado." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-derivadas-paralela",
+    setId: "e1b-derivadas",
+    index: 6,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "deb1-paralela-1a",
+            question: "¿Por qué la derivada?",
+            steps: [
+              { say: "Recordamos que la derivada en un punto es la pendiente de la tangente." },
+            ],
+            result: { say: "3x² − 3." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "deb1-paralela-2a",
+            question: "¿Por qué 9?",
+            steps: [
+              { say: "Comparamos: dos rectas paralelas tienen la misma pendiente." },
+            ],
+            result: { say: "x² = 4." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "deb1-paralela-3a",
+            question: "¿Cómo sale 4?",
+            steps: [
+              { say: "Sustituimos en la curva: 8 − 6 + 2." },
+            ],
+            result: { say: "Y en −2, −8 + 6 + 2 = 0." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-derivadas-extremos",
+    setId: "e1b-derivadas",
+    index: 7,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "deb1-extremos-1a",
+            question: "¿Por qué igualar a cero?",
+            steps: [
+              { say: "Buscamos los puntos de tangente horizontal: ahí puede haber máximo o mínimo." },
+            ],
+            result: { say: "x = 1 y x = 3." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "deb1-extremos-2a",
+            question: "¿Qué dice el signo?",
+            steps: [
+              { say: "Usamos que si la segunda derivada es negativa la curva es cóncava hacia abajo: es un máximo." },
+            ],
+            result: { say: "Negativa en 1, positiva en 3." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "deb1-extremos-3a",
+            question: "¿Cómo salen 4 y 0?",
+            steps: [
+              { say: "Sustituimos en f: 1 − 6 + 9 = 4 y 27 − 54 + 27 = 0." },
+            ],
+            result: { say: "(1, 4) y (3, 0)." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e1b-derivadas-caja",
+    setId: "e1b-derivadas",
+    index: 10,
+    course: "1.º de Bachillerato",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "deb1-caja-1a",
+            question: "¿Por qué 30 − 2x?",
+            steps: [
+              { say: "Quitamos un cuadrado en cada extremo de cada lado." },
+            ],
+            result: { say: "Base (30 − 2x)²." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "deb1-caja-2a",
+            question: "¿Por qué −4x?",
+            steps: [
+              { say: "Derivamos (30 − 2x)² con la cadena: 2(30 − 2x) · (−2)." },
+            ],
+            result: { say: "Factor común 30 − 2x." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "deb1-caja-3a",
+            question: "¿Por qué no 15?",
+            steps: [
+              { say: "Comprobamos que con x = 15 la base mide 0." },
+            ],
+            result: { say: "x = 5." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "deb1-caja-4a",
+            question: "¿Cómo sé que es máximo?",
+            steps: [
+              { say: "Probamos x = 4 y x = 6: dan 1 936 y 1 944 cm³, menos que 2 000." },
+            ],
+            result: { say: "Es el mayor." },
           },
         ],
       },

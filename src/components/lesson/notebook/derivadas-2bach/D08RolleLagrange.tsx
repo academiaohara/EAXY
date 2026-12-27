@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve, Line, PointOnCurve, Tag } from "../kit";
@@ -131,7 +131,7 @@ export default function D08RolleLagrange() {
             m = 2 * r - 4;
           return (
             <>
-              <PageHeading eyebrow="Explicar · misma altura en los extremos">Teorema de Rolle</PageHeading>
+              <PageHeading eyebrow="Explicar; misma altura en los extremos">Teorema de Rolle</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">f(x) = x² − 4x + 3 en [1, 3]. Mueve C entre los extremos.</p>
@@ -175,7 +175,7 @@ export default function D08RolleLagrange() {
             m = 2 * l;
           return (
             <>
-              <PageHeading eyebrow="Explicar · tangente paralela a la secante">Teorema del valor medio</PageHeading>
+              <PageHeading eyebrow="Explicar; tangente paralela a la secante">Teorema del valor medio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">f(x) = x² en [0, 3]. Mueve C.</p>
@@ -216,7 +216,7 @@ export default function D08RolleLagrange() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Atención · las hipótesis">Las condiciones importan</PageHeading>
+              <PageHeading eyebrow="Atención; las hipótesis">Las condiciones importan</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">f(x) = |x| en [−1, 1]: f(−1) = f(1) = 1.</p>
@@ -249,7 +249,7 @@ export default function D08RolleLagrange() {
           fc = cubic(c);
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">El punto del valor medio</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">El punto del valor medio</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -259,9 +259,7 @@ export default function D08RolleLagrange() {
                 <Formula tex={String.raw`f'(${tx(c)})=${tx(dCubic(c))}`} />
                 <p className="nb-caption">C se mueve de 0,1 en 0,1, siempre dentro de (−1, 2).</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

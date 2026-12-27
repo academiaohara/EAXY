@@ -34,7 +34,7 @@ const check = () => {
   return screen.getByRole("status").getAttribute("data-correct");
 };
 
-describe("Tecnología 1.º ESO · 02 Expresión y comunicación gráfica", () => {
+describe("Tecnología 1.º ESO; 02 Expresión y comunicación gráfica", () => {
   it("las siete lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("instrumentos-dibujo-trazados")).toBe("tec1-08");
     expect(notebookTopicForLesson("bocetos-croquis")).toBe("tec1-09");
@@ -151,5 +151,57 @@ describe("Tecnología 1.º ESO · 02 Expresión y comunicación gráfica", () =>
     press(control(/^inclinación de los ejes: /), "ArrowRight", 6);
     press(control(/^fondo dibujado: /), "ArrowRight", 10);
     expect(check()).toBe("true");
+  });
+
+  it("ninguna página de reto contiene campos textbox", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryByRole("textbox")).toBeNull();
+      cleanup();
+    }
+  });
+
+  it("las exploraciones e interacciones 3D de L12, L13 y L14 actualizan su estado", () => {
+    openAt("tec1-12", 2);
+    render(<L12 />);
+    fireEvent.click(control(/Apilar cubo en delante izquierda/));
+    expect(control(/^delante izquierda: /)).toHaveAttribute("aria-label", "delante izquierda: 1");
+    cleanup();
+
+    openAt("tec1-13", 1);
+    render(<L13 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 3" }));
+    const cmpBtn = control(/Comparar fondo reducido/);
+    fireEvent.click(cmpBtn);
+    expect(cmpBtn).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Sin reducir: parece estirada")).toBeInTheDocument();
+    cleanup();
+
+    openAt("tec1-14", 1);
+    render(<L14 />);
+    fireEvent.click(screen.getByRole("button", { name: "Ir al paso 2" }));
+    const stepBtn = control(/Escalón en L/);
+    fireEvent.click(stepBtn);
+    expect(stepBtn).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText("Volumen equilibrado")).toBeInTheDocument();
+  });
+
+  it("ningún path ni polygon del Tema 02 contiene NaN ni Infinity", () => {
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        for (const el of container.querySelectorAll("path")) {
+          const d = el.getAttribute("d") ?? "";
+          expect(d).not.toMatch(/NaN|Infinity/);
+        }
+        for (const el of container.querySelectorAll("polygon")) {
+          const pts = el.getAttribute("points") ?? "";
+          expect(pts).not.toMatch(/NaN|Infinity/);
+        }
+        cleanup();
+      }
+    }
   });
 });

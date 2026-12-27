@@ -197,7 +197,7 @@ export const DUDAS_E3E_ALGEBRA: ExerciseDoubts[] = [
   {
     id: "e3e-algebra-cuadrado-diferencia",
     setId: "e3e-algebra",
-    index: 2,
+    index: 5,
     course: "3.º de ESO",
     sections: [
       {
@@ -269,7 +269,7 @@ export const DUDAS_E3E_ALGEBRA: ExerciseDoubts[] = [
   {
     id: "e3e-algebra-suma-diferencia",
     setId: "e3e-algebra",
-    index: 3,
+    index: 6,
     course: "3.º de ESO",
     sections: [
       {
@@ -334,7 +334,7 @@ export const DUDAS_E3E_ALGEBRA: ExerciseDoubts[] = [
   {
     id: "e3e-algebra-factorizar",
     setId: "e3e-algebra",
-    index: 4,
+    index: 9,
     course: "3.º de ESO",
     sections: [
       {
@@ -431,7 +431,7 @@ export const DUDAS_E3E_ALGEBRA: ExerciseDoubts[] = [
   {
     id: "e3e-algebra-producto",
     setId: "e3e-algebra",
-    index: 5,
+    index: 10,
     course: "3.º de ESO",
     sections: [
       {
@@ -508,6 +508,332 @@ export const DUDAS_E3E_ALGEBRA: ExerciseDoubts[] = [
               { say: "Lo damos al resultado.", tex: String.raw`1 - 1 - 5 + 2 = -3` },
             ],
             result: { say: "Coinciden: el producto está bien." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-algebra-deposito",
+    setId: "e3e-algebra",
+    index: 2,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "alg3-dep-de",
+            question: "¿Por qué se multiplica?",
+            steps: [
+              { say: "Traducimos «dos quintos de x» por una multiplicación, como «la mitad de x» es x/2." },
+            ],
+            result: { say: "Dos quintos de x = 2/5 · x." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "alg3-dep-20",
+            question: "¿Los 20 litros son de lo que queda?",
+            steps: [
+              { say: "Leemos: son 20 litros justos, no una fracción, así que los restamos tal cual." },
+            ],
+            result: { say: "Se restan 20 litros sin más." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "alg3-dep-juntar",
+            question: "¿Cómo sale 3/5?",
+            steps: [
+              { say: "Escribimos x como 5/5 de x y restamos 2/5: nos quedan 3/5." },
+            ],
+            result: { say: "Los términos con x se juntan; el 20 se queda aparte." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-algebra-camisetas",
+    setId: "e3e-algebra",
+    index: 3,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "alg3-cam-085",
+            question: "¿Por qué 0,85?",
+            steps: [
+              { say: "Restamos al 100 % del precio el 15 % de rebaja: queda el 85 %." },
+              { say: "Lo escribimos como decimal: 0,85." },
+            ],
+            result: { say: "Rebajar un 15 % es multiplicar por 0,85." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "alg3-cam-misma",
+            question: "¿Por qué la misma x?",
+            steps: [
+              { say: "Leemos que las dos tenían el mismo precio antes de la rebaja." },
+            ],
+            result: { say: "Una sola letra para el precio de las dos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "alg3-cam-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Probamos con x = 20 €: pagamos 17 € y 16 €, en total 33 €." },
+              { say: "Calculamos 1,65 · 20 = 33." },
+            ],
+            result: { say: "Cuadra." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-algebra-factor",
+    setId: "e3e-algebra",
+    index: 4,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "alg3-fac-4",
+            question: "¿Por qué 4 y no 2?",
+            steps: [
+              { say: "Comprobamos que 2 también divide a todos, pero queremos sacar lo máximo posible." },
+            ],
+            result: { say: "Sacamos el máximo común divisor." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "alg3-fac-x",
+            question: "¿Por qué solo una x?",
+            steps: [
+              { say: "Miramos el último término, 4x: solo tiene una x." },
+              { say: "No podemos sacar más x de las que tiene el término que menos tiene." },
+            ],
+            result: { say: "Se saca la menor potencia común." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "alg3-fac-menos1",
+            question: "¿Por qué queda −1 al final?",
+            steps: [
+              { say: "Dividimos −4x entre 4x: nos da −1, no 0." },
+            ],
+            result: { say: "Si un término sale entero, queda un 1 en su lugar." },
+          },
+          {
+            id: "alg3-fac-deshacer",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Multiplicamos 4x por cada término del paréntesis y nos vuelve a salir el polinomio." },
+            ],
+            result: { say: "Sacar factor común es deshacer la propiedad distributiva." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-algebra-reduce",
+    setId: "e3e-algebra",
+    index: 7,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "alg3-red-primero",
+            question: "¿Por qué empiezo por los productos?",
+            steps: [
+              { say: "Respetamos la jerarquía: primero multiplicamos y después restamos." },
+            ],
+            result: { say: "Productos primero, sumas y restas al final." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "alg3-red-cuatro",
+            question: "¿De dónde salen los cuatro términos?",
+            steps: [
+              { say: "Multiplicamos x por 2x y por −1, y después −3 por 2x y por −1." },
+              { say: "Nos sale 2x² − x − 6x + 3." },
+            ],
+            result: { say: "Cada término del primero por cada término del segundo." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "alg3-red-parentesis",
+            question: "¿Por qué pongo el producto entre paréntesis?",
+            steps: [
+              { say: "Restamos el producto entero, no solo su primer término." },
+              { say: "Con el paréntesis nos acordamos de cambiar todos los signos." },
+            ],
+            result: { say: "Es el error más común: cambiar solo el primer signo." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "alg3-red-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Damos un valor, x = 1, al principio: 1 · 1 − (−2) · 1 = 3." },
+              { say: "Lo damos en el resultado: 1 + 5 − 3 = 3." },
+            ],
+            result: { say: "Coinciden." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-algebra-rectangulo",
+    setId: "e3e-algebra",
+    index: 8,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "alg3-rec-mas5",
+            question: "¿Por qué y = x + 5?",
+            steps: [
+              { say: "Leemos que el largo mide 5 más que el corto: sumamos 5 al corto." },
+            ],
+            result: { say: "El lado largo es x + 5." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "alg3-rec-sustituir",
+            question: "¿Para qué sustituimos?",
+            steps: [
+              { say: "Reducimos dos incógnitas a una: así nos queda una sola ecuación." },
+            ],
+            result: { say: "Con una incógnita podemos resolverla." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "alg3-rec-resolver",
+            question: "¿Cuánto miden los lados?",
+            steps: [
+              { say: "Probamos con x = 3: 9 + 15 = 24. Funciona." },
+              { say: "Calculamos el otro lado: 3 + 5 = 8." },
+            ],
+            result: { say: "El rectángulo mide 3 m por 8 m." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e3e-algebra-identidad-resta",
+    setId: "e3e-algebra",
+    index: 11,
+    course: "3.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "alg3-ide-no-x2-4",
+            question: "¿Por qué no es x² − 4?",
+            steps: [
+              { say: "Multiplicamos (x − 2)(x − 2) término a término: x² − 2x − 2x + 4." },
+              { say: "Vemos que aparecen los términos del medio, −4x." },
+            ],
+            result: { say: "El cuadrado de una resta no es la resta de los cuadrados." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "alg3-ide-otra",
+            question: "¿x² − 4 es otra identidad?",
+            steps: [
+              { say: "Reconocemos una suma por diferencia: (x + 2)(x − 2)." },
+              { say: "Aquí no hace falta factorizarlo: solo multiplicamos por 2." },
+            ],
+            result: { say: "Sí, pero en este ejercicio no la necesitamos." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "alg3-ide-signo",
+            question: "¿Por qué el −8 cambia a +8?",
+            steps: [
+              { say: "Restamos 2x² − 8: quitamos 2x² y quitamos −8, que es sumar 8." },
+            ],
+            result: { say: "El menos de delante cambia todos los signos." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "alg3-ide-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Damos x = 0 al principio: 4 − 2 · (−4) = 12." },
+              { say: "Lo damos en el resultado: 12." },
+            ],
+            result: { say: "Coinciden." },
           },
         ],
       },

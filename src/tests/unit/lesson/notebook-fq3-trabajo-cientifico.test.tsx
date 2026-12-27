@@ -43,7 +43,7 @@ describe("Física y Química 3.º ESO · 01 El trabajo científico", () => {
 
   it("los retos del tema", () => {
     expect(checkFair(1, 200, 10).ok).toBe(true);
-    expect(checkFair(1, 200, 10).message).toMatch(/T ≈ 2 s/);
+    expect(checkFair(1, 200, 10).message).toMatch(/T\s≈\s2\ss/);
     expect(checkFair(0.5, 100, 20).message).toMatch(/la longitud y el ángulo/);
     expect(checkFair(1, 100, 10).message).toMatch(/iguales/);
     expect(checkScale(-10, 7).ok).toBe(true);
@@ -55,6 +55,34 @@ describe("Física y Química 3.º ESO · 01 El trabajo científico", () => {
     expect(checkFit(4).ok).toBe(true);
     expect(checkFit(3).message).toMatch(/por encima.*subir/);
     expect(checkFit(5).message).toMatch(/por debajo.*bajar/);
+  });
+
+  it("permite preparar, colocar, girar y ajustar sin introducir números", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      const move = (name: RegExp, key: string, steps: number) => {
+        const handle = screen.getByRole("button", { name });
+        for (let i = 0; i < steps; i++) fireEvent.keyDown(handle, { key });
+      };
+      if (id === "fq3-01") {
+        move(/^Bola B/, "ArrowDown", 2);
+        move(/^Bola B/, "ArrowLeft", 2);
+        fireEvent.click(screen.getByRole("button", { name: "Pesa de 200 g" }));
+      } else if (id === "fq3-02") {
+        move(/^Tierra en/, "ArrowRight", 5);
+        move(/^Átomo en/, "ArrowLeft", 7);
+      } else if (id === "fq3-03") {
+        fireEvent.click(screen.getByRole("button", { name: /^Factor de kilómetros/ }));
+        fireEvent.keyDown(screen.getByRole("button", { name: /^Factor de horas/ }), { key: "Enter" });
+      } else {
+        move(/^Recta: pendiente/, "ArrowUp", 6);
+      }
+      fireEvent.click(screen.getByRole("button", { name: "Comprobar construcción" }));
+      expect(screen.getByRole("status")).toHaveAttribute("data-correct", "true");
+      cleanup();
+      localStorage.clear();
+    }
   });
 
   it("cada hoja se dibuja en todos sus pasos y su título coincide con la pestaña", () => {
@@ -82,6 +110,46 @@ describe("Física y Química 3.º ESO · 01 El trabajo científico", () => {
       expect(screen.getByRole("status").getAttribute("data-correct")).toBe("false");
       cleanup();
       localStorage.clear();
+    }
+  });
+
+  it("en las hojas de reto no existen campos de texto", () => {
+    for (const [id, Lesson] of LESSONS) {
+      openAt(id, 2);
+      render(<Lesson />);
+      expect(screen.queryAllByRole("textbox")).toHaveLength(0);
+      cleanup();
+      localStorage.clear();
+    }
+  });
+
+  it("ningún path ni line dibujado en las 12 hojas contiene NaN ni Infinity", () => {
+    const assertCleanSvg = (container: HTMLElement) => {
+      for (const p of container.querySelectorAll("path")) {
+        const d = p.getAttribute("d") ?? "";
+        expect(d).not.toMatch(/NaN|Infinity/);
+      }
+      for (const l of container.querySelectorAll("line")) {
+        for (const attr of ["x1", "y1", "x2", "y2"]) {
+          const val = l.getAttribute(attr) ?? "";
+          expect(val).not.toMatch(/NaN|Infinity/);
+        }
+      }
+    };
+
+    for (const [id, Lesson] of LESSONS) {
+      for (let page = 0; page < 3; page += 1) {
+        openAt(id, page);
+        const { container } = render(<Lesson />);
+        assertCleanSvg(container);
+        for (let k = 0; k < 6; k += 1) {
+          const next = screen.queryByRole("button", { name: "Paso siguiente" });
+          if (!next || next.hasAttribute("disabled")) break;
+          fireEvent.click(next);
+          assertCleanSvg(container);
+        }
+        cleanup();
+      }
     }
   });
 });

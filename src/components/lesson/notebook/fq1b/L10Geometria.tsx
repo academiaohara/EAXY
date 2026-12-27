@@ -1,13 +1,16 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { Formula, Note, PageHeading } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
+import { hsub } from "../svg-sub";
 import { Feedback } from "../derivadas-1bach/shared";
-import { Scale, num } from "../fq2/movimiento";
+import { num } from "../fq2/movimiento";
+import { Control } from "../fq4/laboratorio";
 import { Arrow } from "../fq2/fuerzas";
 import { plainRelation } from "../format";
+import { GotaAguaSketch } from "./tema3-sketches";
 
 /** Física y Química 1.º Bachillerato · 03 Enlace químico · 3. Geometría molecular y polaridad. */
 
@@ -34,28 +37,43 @@ const validate = (raw: unknown): State => {
 
 export function checkWater(theta: number) {
   const mu = totalDipole(theta);
-  if (Math.abs(mu - MU_WATER) < 0.006) return { ok: true, message: `Conseguido: con θ = ${num(theta, 1)}°, μ = 2 · 1,51 · cos(θ/2) ≈ 1,85 D. Es menor que 109,5° porque los dos pares solitarios del O empujan los enlaces.` };
-  return { ok: false, message: `Con θ = ${num(theta, 1)}° la suma da ${plainRelation(mu)} D y el agua tiene 1,85 D. ${mu > MU_WATER ? "Sobra: abre más el ángulo." : "Falta: cierra el ángulo."}` };
+  if (Math.abs(mu - MU_WATER) < 0.006)
+    return {
+      ok: true,
+      message: `Conseguido: con θ = ${num(theta, 1)}°, μ = 2 · 1,51 · cos(θ/2) ≈ 1,85 D. Es menor que 109,5° porque los dos pares solitarios del O empujan los enlaces.`,
+    };
+  return {
+    ok: false,
+    message: `Con θ = ${num(theta, 1)}° la suma da ${plainRelation(mu)} D y el agua tiene 1,85 D. ${mu > MU_WATER ? "Sobra: abre más el ángulo." : "Falta: cierra el ángulo."}`,
+  };
 }
 
-const PX_PER_D = 40;
-const O = { x: 240, y: 150 };
-const BOND = 80;
+const PX_PER_D = 38;
+const O = { x: 164, y: 158 };
+const BOND = 74;
 
 /** Moléculas de la teoría RPECV, vistas en el plano. */
 const SHAPES = [
-  { n: 2, name: "lineal · 180°", f: "CO₂", angles: [90, 270] },
-  { n: 3, name: "trigonal plana · 120°", f: "BF₃", angles: [90, 210, 330] },
-  { n: 4, name: "tetraédrica · 109,5°", f: "CH₄", angles: [90, 200, 270, 340] },
+  { n: 2, name: "lineal · 180°", f: "CO₂", hyb: "sp", angles: [90, 270] },
+  { n: 3, name: "trigonal plana · 120°", f: "BF₃", hyb: "sp²", angles: [90, 210, 330] },
+  { n: 4, name: "tetraédrica · 109,5°", f: "CH₄", hyb: "sp³", angles: [90, 200, 270, 340] },
 ];
 
 export default function L10Geometria() {
   const [state, setState] = useNotebookState("fq1b-10", INITIAL, validate);
   const result = state.checked ? checkWater(state.theta) : null;
   const solved = result?.ok === true;
+  const adjust = (raw: number) => {
+    const theta = Math.max(A_MIN, Math.min(A_MAX, Math.round(raw / A_STEP) * A_STEP));
+    setState((s) => (s.theta === theta ? s : { theta, checked: false }));
+  };
   const half = ((state.theta / 2) * Math.PI) / 180;
   const mu = totalDipole(state.theta);
+  const exactMu = Math.abs(mu - MU_WATER) < 0.006;
   const H = [-1, 1].map((sgn) => ({ x: O.x + sgn * BOND * Math.sin(half), y: O.y + BOND * Math.cos(half), sgn }));
+  const arcR = 28;
+  const arcDx = arcR * Math.sin(half);
+  const arcDy = arcR * Math.cos(half);
 
   const pages: NotebookPage[] = [
     {
@@ -63,7 +81,13 @@ export default function L10Geometria() {
       beats: 3,
       tutor: {
         say: ["Los pares de electrones del átomo central se repelen y se colocan lo más lejos posible unos de otros."],
-        doubts: [{ id: "doble", label: "¿Un doble enlace cuenta como dos dominios?", message: "No: un enlace sencillo, doble o triple es un solo dominio, igual que un par solitario." }],
+        doubts: [
+          {
+            id: "doble",
+            label: "¿Un doble enlace cuenta como dos dominios?",
+            message: "No: un enlace sencillo, doble o triple es un solo dominio, igual que un par solitario.",
+          },
+        ],
       },
     },
     {
@@ -71,7 +95,13 @@ export default function L10Geometria() {
       beats: 2,
       tutor: {
         say: ["Una molécula es polar si la suma de los dipolos de sus enlaces no es cero, y eso depende de su forma."],
-        doubts: [{ id: "ccl4", label: "¿Por qué el CCl₄ es apolar?", message: "Sus cuatro enlaces C–Cl son polares, pero apuntan a los vértices de un tetraedro y se anulan." }],
+        doubts: [
+          {
+            id: "ccl4",
+            label: "¿Por qué el CCl₄ es apolar?",
+            message: "Sus cuatro enlaces C–Cl son polares, pero apuntan a los vértices de un tetraedro y se anulan.",
+          },
+        ],
       },
     },
     {
@@ -79,18 +109,30 @@ export default function L10Geometria() {
       done: solved,
       tutor: {
         say: ["Cada enlace O–H tiene un dipolo de 1,51 D. Cambia el ángulo H–O–H hasta que la suma dé el momento dipolar medido del agua, 1,85 D."],
-        doubts: [{ id: "pista", label: "Dame una pista", message: "Con los enlaces en línea (180°) los dipolos se anulan; cuanto más cierras el ángulo, mayor es la suma." }],
+        doubts: [
+          {
+            id: "pista",
+            label: "Dame una pista",
+            message: "Con los enlaces en línea (180°) los dipolos se anulan; cuanto más cierras el ángulo, mayor es la suma.",
+          },
+        ],
       },
     },
   ];
 
   return (
-    <Notebook lessonId="fq1b-10" title="Geometría molecular y polaridad" level="Física y Química · 1.º Bachillerato" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook
+      lessonId="fq1b-10"
+      title="Geometría molecular y polaridad"
+      level="Física y Química; 1.º Bachillerato"
+      pages={pages}
+      onReset={() => setState(INITIAL)}
+    >
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · repulsión de pares">Teoría RPECV</PageHeading>
+              <PageHeading eyebrow="Explicar; repulsión de pares">Teoría RPECV</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -107,35 +149,56 @@ export default function L10Geometria() {
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Geometrías lineal, trigonal plana y tetraédrica">
                     {SHAPES.filter((_, i) => i === 0 || beat >= 1).map((sh, i) => {
-                      const cx = 90 + i * 150;
-                      const cy = 140;
+                      const cx = 88 + i * 152;
+                      const cy = 112;
                       return (
                         <g key={sh.f}>
+                          <rect x={cx - 68} y={16} width={136} height={224} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.4} />
+                          <rect x={cx - 32} y={26} width={64} height={22} rx={10} fill="#fffef7" stroke="#d9d0be" />
+                          <text x={cx} y={41} textAnchor="middle" fontSize={11} fontWeight={700} fill={C.derivative}>
+                            {hsub(sh.hyb)}
+                          </text>
                           {sh.angles.map((a) => {
                             const r = (a * Math.PI) / 180;
-                            const x = cx + 50 * Math.sin(r);
-                            const y = cy - 50 * Math.cos(r);
+                            const x = cx + 44 * Math.sin(r);
+                            const y = cy - 44 * Math.cos(r);
                             return (
                               <g key={a}>
-                                <line x1={cx} y1={cy} x2={x} y2={y} stroke={C.ink} strokeWidth={2} />
-                                <circle cx={x} cy={y} r={9} fill={`${C.secant}55`} stroke={C.secant} />
+                                {sh.n === 4 && a === 270 ? (
+                                  <path d={`M${cx} ${cy} L${x} ${y - 6} V${y + 6}Z`} fill={C.ink} />
+                                ) : (
+                                  <line
+                                    x1={cx}
+                                    y1={cy}
+                                    x2={x}
+                                    y2={y}
+                                    stroke={C.ink}
+                                    strokeDasharray={sh.n === 4 && a === 340 ? "3 3" : undefined}
+                                    strokeWidth={2}
+                                  />
+                                )}
+                                <circle cx={x} cy={y} r={8.5} fill={`${C.secant}55`} stroke={C.secant} />
                               </g>
                             );
                           })}
-                          <circle cx={cx} cy={cy} r={12} fill={`${C.curve}55`} stroke={C.curve} />
-                          <text x={cx} y={225} textAnchor="middle" fontSize={14} fill={C.ink}>
-                            {sh.f}
+                          <circle cx={cx} cy={cy} r={11} fill={`${C.curve}55`} stroke={C.curve} />
+                          <rect x={cx - 56} y={178} width={112} height={48} rx={8} fill="#fffef7" stroke="#d9d0be" />
+                          <text x={cx} y={198} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.ink}>
+                            {hsub(sh.f)}
                           </text>
-                          <text x={cx} y={245} textAnchor="middle" fontSize={11} fill={C.muted}>
+                          <text x={cx} y={217} textAnchor="middle" fontSize={10.5} fill={C.muted}>
                             {sh.name}
                           </text>
                         </g>
                       );
                     })}
                     {beat >= 2 && (
-                      <text x={240} y={290} textAnchor="middle" fontSize={13} fill={C.derivative}>
-                        con pares solitarios: NH₃ ≈ 107° · H₂O ≈ 104,5°
-                      </text>
+                      <g>
+                        <rect x={20} y={254} width={440} height={42} rx={12} fill="#fffef7" stroke={C.derivative} strokeWidth={1.4} />
+                        <text x={240} y={280} textAnchor="middle" fontSize={13} fontWeight={600} fill={C.derivative}>
+                          {hsub("con pares solitarios: NH₃ ≈ 107° · H₂O ≈ 104,5°")}
+                        </text>
+                      </g>
                     )}
                   </svg>
                 </div>
@@ -145,11 +208,13 @@ export default function L10Geometria() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · suma de dipolos">Polaridad de las moléculas</PageHeading>
+              <PageHeading eyebrow="Explicar; suma de dipolos">Polaridad de las moléculas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
-                    <p>Un enlace entre átomos de distinta electronegatividad tiene un momento dipolar μ, un vector que apunta al más electronegativo.</p>
+                    <p>
+                      Un enlace entre átomos de distinta electronegatividad tiene un momento dipolar μ, un vector que apunta al más electronegativo.
+                    </p>
                     <p>En el CO₂, lineal, los dos dipolos son iguales y opuestos: la molécula es apolar.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
@@ -159,29 +224,43 @@ export default function L10Geometria() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Dipolos del CO₂ y del H₂O">
-                    <text x={240} y={75} textAnchor="middle" fontSize={22} fill={C.ink}>
+                    <rect x={18} y={14} width={444} height={122} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                    <rect x={32} y={24} width={166} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={115} y={39} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                      {hsub("CO₂ · lineal y apolar")}
+                    </text>
+                    <text x={240} y={76} textAnchor="middle" fontSize={22} fontWeight={700} fill={C.ink}>
                       O = C = O
                     </text>
-                    <Arrow x1={232} y1={90} x2={172} y2={90} color={C.derivative} />
-                    <Arrow x1={248} y1={90} x2={308} y2={90} color={C.derivative} />
-                    <text x={240} y={120} textAnchor="middle" fontSize={12} fill={C.muted}>
-                      μ = 0
+                    <Arrow x1={232} y1={92} x2={168} y2={92} color={C.derivative} />
+                    <Arrow x1={248} y1={92} x2={312} y2={92} color={C.derivative} />
+                    <rect x={198} y={106} width={84} height={20} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                    <text x={240} y={120} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.muted}>
+                      μ = 0 (se anulan)
                     </text>
+
                     {beat >= 1 && (
                       <g>
-                        <text x={240} y={228} textAnchor="middle" fontSize={22} fill={C.ink}>
+                        <rect x={18} y={148} width={444} height={158} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.5} />
+                        <rect x={32} y={158} width={166} height={22} rx={11} fill="#fffef7" stroke="#d9d0be" />
+                        <text x={115} y={173} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.ink}>
+                          {hsub("H₂O · angular y polar")}
+                        </text>
+                        <GotaAguaSketch x={412} y={228} w={54} />
+                        <text x={240} y={228} textAnchor="middle" fontSize={22} fontWeight={700} fill={C.ink}>
                           O
                         </text>
-                        <text x={180} y={288} textAnchor="middle" fontSize={20} fill={C.ink}>
+                        <text x={176} y={288} textAnchor="middle" fontSize={20} fontWeight={700} fill={C.ink}>
                           H
                         </text>
-                        <text x={300} y={288} textAnchor="middle" fontSize={20} fill={C.ink}>
+                        <text x={304} y={288} textAnchor="middle" fontSize={20} fontWeight={700} fill={C.ink}>
                           H
                         </text>
-                        <Arrow x1={192} y1={274} x2={226} y2={236} color={C.derivative} />
-                        <Arrow x1={288} y1={274} x2={254} y2={236} color={C.derivative} />
-                        <Arrow x1={240} y1={206} x2={240} y2={168} color={C.tangent} />
-                        <text x={250} y={186} fontSize={12} fill={C.tangent}>
+                        <Arrow x1={188} y1={274} x2={224} y2={236} color={C.derivative} />
+                        <Arrow x1={292} y1={274} x2={256} y2={236} color={C.derivative} />
+                        <Arrow x1={240} y1={204} x2={240} y2={164} color={C.tangent} />
+                        <rect x={256} y={172} width={66} height={22} rx={9} fill="#fffef7" stroke={C.tangent} />
+                        <text x={289} y={187} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.tangent}>
                           μ ≠ 0
                         </text>
                       </g>
@@ -193,25 +272,54 @@ export default function L10Geometria() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Abre el ángulo del agua</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Abre el ángulo del agua</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">Cada enlace O–H tiene un momento dipolar de 1,51 D. El del agua, medido, es 1,85 D. ¿Qué ángulo H–O–H lo explica?</p>
-                <p className="nb-caption">Arrastra el punto de la escala del ángulo: los hidrógenos se mueven y la flecha vertical suma los dos dipolos. La raya discontinua mide 1,85 D.</p>
+                <p className="nb-lead">
+                  Cada enlace O–H tiene un momento dipolar de 1,51 D. El del agua, medido, es 1,85 D. ¿Qué ángulo H–O–H lo explica?
+                </p>
+                <p className="nb-caption">
+                  Arrastra un hidrógeno y observa la suma de los dipolos. Ajusta de medio grado en medio grado hasta alcanzar 1,85 D.
+                </p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: ángulo de la molécula de agua y su momento dipolar">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: ángulo de la molécula de agua y su momento dipolar">
+                  <rect x={14} y={12} width={302} height={248} rx={12} fill="#faf6ec" stroke="#d9d0be" strokeWidth={1.3} />
+                  <path
+                    d={`M ${(O.x - arcDx).toFixed(1)},${(O.y + arcDy).toFixed(1)} A ${arcR},${arcR} 0 0,0 ${(O.x + arcDx).toFixed(1)},${(O.y + arcDy).toFixed(1)}`}
+                    fill="none"
+                    stroke={C.point}
+                    strokeWidth={1.8}
+                  />
+                  <text x={O.x} y={O.y + arcR + 16} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={C.point}>
+                    {`${num(state.theta, 1)}°`}
+                  </text>
+
                   {H.map((h) => (
                     <g key={h.sgn}>
-                      <line x1={O.x} y1={O.y} x2={h.x} y2={h.y} stroke={C.ink} strokeWidth={2} />
-                      <circle cx={h.x} cy={h.y} r={12} fill="#fffef7" stroke={C.ink} />
-                      <text x={h.x} y={h.y + 5} textAnchor="middle" fontSize={14} fill={C.ink}>
+                      <line x1={O.x} y1={O.y} x2={h.x} y2={h.y} stroke={C.ink} strokeWidth={2.2} />
+                      <g
+                        onKeyDownCapture={(e) => {
+                          if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                            e.stopPropagation();
+                            e.preventDefault();
+                            adjust(state.theta + (e.key === "ArrowLeft" ? -A_STEP : A_STEP));
+                          }
+                        }}
+                      >
+                        <DraggablePoint
+                          x={h.x}
+                          y={h.y}
+                          label={h.sgn === 1 ? `ángulo: ${num(state.theta, 1)}°` : "Mover hidrógeno izquierdo"}
+                          onMove={(x, y) => adjust((360 / Math.PI) * Math.atan2(Math.abs(x - O.x), Math.max(0, y - O.y)))}
+                        />
+                        <circle pointerEvents="none" cx={h.x} cy={h.y} r={13} fill="#fffef7" stroke={C.point} strokeWidth={2} />
+                      </g>
+                      <text pointerEvents="none" x={h.x} y={h.y + 5} textAnchor="middle" fontSize={14} fontWeight={700} fill={C.ink}>
                         H
                       </text>
                       <Arrow
@@ -224,34 +332,71 @@ export default function L10Geometria() {
                       />
                     </g>
                   ))}
-                  <circle cx={O.x} cy={O.y} r={16} fill={`${C.derivative}33`} stroke={C.derivative} />
-                  <text x={O.x} y={O.y + 6} textAnchor="middle" fontSize={16} fill={C.ink}>
+                  <circle cx={O.x} cy={O.y} r={16} fill={`${C.derivative}33`} stroke={C.derivative} strokeWidth={1.6} />
+                  <text x={O.x} y={O.y + 6} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.ink}>
                     O
                   </text>
                   <Arrow x1={O.x} y1={O.y - 18} x2={O.x} y2={O.y - 18 - mu * PX_PER_D} color={solved ? C.tangent : C.secant} />
-                  <line x1={O.x + 40} x2={O.x + 40} y1={O.y - 18} y2={O.y - 18 - MU_WATER * PX_PER_D} stroke={C.muted} strokeWidth={2} strokeDasharray="4 4" />
-                  <text x={O.x + 48} y={O.y - 18 - MU_WATER * PX_PER_D + 4} fontSize={11} fill={C.muted}>
+                  <line
+                    x1={O.x + 38}
+                    x2={O.x + 38}
+                    y1={O.y - 18}
+                    y2={O.y - 18 - MU_WATER * PX_PER_D}
+                    stroke={C.muted}
+                    strokeWidth={2}
+                    strokeDasharray="4 4"
+                  />
+                  <text x={O.x + 46} y={O.y - 18 - MU_WATER * PX_PER_D + 4} fontSize={11} fontWeight={600} fill={C.muted}>
                     1,85 D
                   </text>
-                  <text x={120} y={40} textAnchor="middle" fontSize={14} fill={solved ? C.tangent : C.ink}>
+
+                  <rect x={324} y={12} width={142} height={248} rx={12} fill="#faf6ec" stroke={solved ? C.tangent : "#d9d0be"} strokeWidth={1.5} />
+                  <text x={395} y={32} textAnchor="middle" fontSize={11} fontWeight={600} fill={C.muted}>
+                    Dipolo del agua
+                  </text>
+                  <GotaAguaSketch x={395} y={76} w={52} />
+
+                  <rect x={336} y={118} width={118} height={42} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                  <text x={395} y={135} textAnchor="middle" fontSize={10.5} fill={C.muted}>
+                    resultante
+                  </text>
+                  <text x={395} y={152} textAnchor="middle" fontSize={13.5} fontWeight={700} fill={solved ? C.tangent : C.ink}>
                     {`μ ${plainRelation(mu)} D`}
                   </text>
-                  <Scale
-                    x0={150}
-                    y={292}
-                    width={200}
-                    min={A_MIN}
-                    max={A_MAX}
-                    step={A_STEP}
-                    value={state.theta}
-                    label="ángulo"
-                    unit="°"
-                    color={C.point}
-                    onChange={(v) => {
-                      const t = Math.round(v / A_STEP) * A_STEP;
-                      setState((s) => (s.theta === t ? s : { theta: t, checked: false }));
-                    }}
+
+                  <rect x={336} y={168} width={118} height={36} rx={9} fill="#fffef7" stroke="#d9d0be" />
+                  <text x={395} y={184} textAnchor="middle" fontSize={10.5} fill={C.muted}>
+                    meta experimental
+                  </text>
+                  <text x={395} y={199} textAnchor="middle" fontSize={12} fontWeight={600} fill={C.ink}>
+                    1,85 D
+                  </text>
+
+                  <rect
+                    x={336}
+                    y={214}
+                    width={118}
+                    height={30}
+                    rx={9}
+                    fill={exactMu ? `${C.tangent}1c` : "#fffef7"}
+                    stroke={exactMu ? C.tangent : "#d9d0be"}
                   />
+                  <text x={395} y={233} textAnchor="middle" fontSize={11} fontWeight={600} fill={exactMu ? C.tangent : C.curve}>
+                    {exactMu ? "Coincide ✓" : mu > MU_WATER ? "μ alto → abre θ" : "μ bajo → cierra θ"}
+                  </text>
+
+                  <Control label="Cerrar 0,5°" act={() => adjust(state.theta - A_STEP)} disabled={state.theta <= A_MIN}>
+                    <rect x={28} y={269} width={200} height={42} rx={12} fill={C.point + "14"} stroke={C.point} />
+                    <text x={128} y={295} textAnchor="middle" fill={C.point} fontSize={14} fontWeight={650}>
+                      Cerrar 0,5°
+                    </text>
+                  </Control>
+                  <Control label="Abrir 0,5°" act={() => adjust(state.theta + A_STEP)} disabled={state.theta >= A_MAX}>
+                    <rect x={252} y={269} width={200} height={42} rx={12} fill={C.point + "14"} stroke={C.point} />
+                    <text x={352} y={295} textAnchor="middle" fill={C.point} fontSize={14} fontWeight={650}>
+                      Abrir 0,5°
+                    </text>
+                  </Control>
                 </svg>
               </div>
             </div>

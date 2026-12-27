@@ -1,33 +1,21 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { DraggablePoint, Formula, Note, PageHeading, WorkedSteps } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { Formula, M, Note, PageHeading, WorkedSteps } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
-import { plainRelation } from "../format";
-import { LEVEL3, Stator } from "./motor";
-import { M31, checkM1, m31N1, rotorFreq, slip } from "./asincrona";
-import { es } from "./transformador";
+import { LEVEL3 } from "./motor";
+import { M31, checkM1, rotorFreq, slip } from "./asincrona";
+import { M01_DOUBTS } from "./tema3-dudas";
+import {
+  DistributedMmfFigure,
+  RotatingFieldFigure,
+  RotorSlipFigure,
+  SlipChallengeFigure,
+  TwoWaysFieldFigure,
+} from "./tema3-figuras";
 
 /** Máquinas Eléctricas · Tema 3 · 1. Campo giratorio y deslizamiento. */
-
-/** Fuerza magnetomotriz escalonada de un devanado repartido en seis ranuras por polo, y su fundamental. */
-const MMF = (k: number) =>
-  Array.from({ length: 12 }, (_, i) => i)
-    .flatMap((i) => {
-      const level = Math.round(Math.sin(((i + 0.5) / 12) * 2 * Math.PI) * 3) / 3;
-      return [
-        [40 + (i / 12) * 410, 160 - 60 * k * level],
-        [40 + ((i + 1) / 12) * 410, 160 - 60 * k * level],
-      ];
-    })
-    .map(([x, y], i) => `${i ? "L" : "M"}${Math.round(x * 100) / 100},${Math.round(y * 100) / 100}`)
-    .join(" ");
-const SINE = (k: number) =>
-  Array.from({ length: 61 }, (_, i) => i / 60)
-    .map((t, i) => `${i ? "L" : "M"}${Math.round((40 + t * 410) * 100) / 100},${Math.round((160 - 62 * k * Math.sin(t * 2 * Math.PI)) * 100) / 100}`)
-    .join(" ");
 
 type State = { n: number; checked: boolean };
 const INITIAL: State = { n: 1350, checked: false };
@@ -36,28 +24,20 @@ const validate = (raw: unknown): State => {
   return typeof s.n === "number" && s.n >= M31.min && s.n <= M31.max ? { n: s.n, checked: s.checked === true } : INITIAL;
 };
 
-/** Eje de velocidades del reto: de 1 300 a 1 500 r/min entre x = 50 y x = 430. */
-const AX = { x0: 50, x1: 430, y: 270 };
-const toX = (n: number) => AX.x0 + ((n - M31.min) / (M31.max - M31.min)) * (AX.x1 - AX.x0);
-const toN = (x: number) => {
-  const raw = M31.min + ((x - AX.x0) / (AX.x1 - AX.x0)) * (M31.max - M31.min);
-  return Math.round(Math.max(M31.min, Math.min(M31.max, raw)) / M31.step) * M31.step;
-};
-
 export default function M01Campo() {
   const [state, setState] = useNotebookState("me3-01", INITIAL, validate);
   const result = state.checked ? checkM1(state.n) : null;
   const solved = result?.ok === true;
-  const s = slip(m31N1, state.n);
+  const s = slip(Math.round((60 * M31.f) / M31.pairs), state.n);
   const f2 = rotorFreq(state.n);
 
   const pages: NotebookPage[] = [
-    { title: "Un campo que gira solo", beats: 3 },
-    { title: "El rotor se queda atrás", beats: 2 },
-    { title: "Dos formas de crear un campo giratorio", beats: 2 },
-    { title: "Devanados distribuidos y armónicos", beats: 2 },
-    { title: "Cómo se calcula: deslizamiento y frecuencia del rotor" },
-    { title: "Reto: 2 Hz en el rotor", done: solved },
+    { title: "Un campo que gira solo", beats: 3, tutor: { doubts: M01_DOUBTS[0] } },
+    { title: "El rotor se queda atrás", beats: 2, tutor: { doubts: M01_DOUBTS[1] } },
+    { title: "Dos formas de crear un campo giratorio", beats: 2, tutor: { doubts: M01_DOUBTS[2] } },
+    { title: "Devanados distribuidos y armónicos", beats: 2, tutor: { doubts: M01_DOUBTS[3] } },
+    { title: "Cómo se calcula: deslizamiento y frecuencia del rotor", tutor: { doubts: M01_DOUBTS[4] } },
+    { title: "Reto: 2 Hz en el rotor", done: solved, tutor: { doubts: M01_DOUBTS[5] } },
   ];
 
   return (
@@ -66,7 +46,7 @@ export default function M01Campo() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · tres bobinas y tres corrientes">Un campo que gira solo</PageHeading>
+              <PageHeading eyebrow="Explicar; tres bobinas y tres corrientes">Un campo que gira solo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -81,10 +61,7 @@ export default function M01Campo() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Estátor con tres bobinas y el campo giratorio">
-                    <Stator cx={240} cy={165} r={105} field={-120 * beat} />
-                    <text x={240} y={310} textAnchor="middle" fontSize={13} fill={C.point}>{["corriente máxima en U", "un tercio de periodo después: máxima en V", "y luego en W: el campo da la vuelta"][beat]}</text>
-                  </svg>
+                  <RotatingFieldFigure beat={beat} />
                 </div>
               </div>
             </>
@@ -92,7 +69,7 @@ export default function M01Campo() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · sin diferencia de velocidad no hay par">El rotor se queda atrás</PageHeading>
+              <PageHeading eyebrow="Explicar; sin diferencia de velocidad no hay par">El rotor se queda atrás</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -100,16 +77,13 @@ export default function M01Campo() {
                     <Formula tex={String.raw`s = \frac{n_1 - n}{n_1}`} />
                   </Reveal>
                   <Reveal at={1} beat={beat}>
-                    <p>El rotor ve pasar el campo a n₁ − n: sus corrientes tienen una frecuencia mucho menor que la de red.</p>
+                    <p>El rotor ve pasar el campo a <M tex={String.raw`n_1 - n`} />: sus corrientes tienen una frecuencia mucho menor que la de red.</p>
                     <Formula tex={String.raw`f_2 = s\,f`} />
-                    <Note tone="purple">En marcha normal s vale entre el 1 % y el 6 %. En el arranque, s = 1 y f₂ = f.</Note>
+                    <Note tone="purple">En marcha normal s vale entre el 1 % y el 6 %. En el arranque, <M tex="s = 1" /> y <M tex={String.raw`f_2 = f`} />.</Note>
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="El campo y el rotor giran a velocidades distintas">
-                    <Stator cx={240} cy={150} r={105} field={20} rotor={beat >= 1 ? 0 : 12} />
-                    <text x={240} y={300} textAnchor="middle" fontSize={13} fill={C.secant}>{beat >= 1 ? "el rotor va por detrás del campo" : "campo (morado) y rotor (naranja)"}</text>
-                  </svg>
+                  <RotorSlipFigure beat={beat} />
                 </div>
               </div>
             </>
@@ -117,11 +91,11 @@ export default function M01Campo() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · bobinas fijas o un imán que gira">Dos formas de crear un campo giratorio</PageHeading>
+              <PageHeading eyebrow="Explicar; bobinas fijas o un imán que gira">Dos formas de crear un campo giratorio</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
-                    <p><strong>Con bobinas fijas:</strong> tres bobinas desfasadas 120° en el espacio, alimentadas con tres corrientes desfasadas 120° en el tiempo. El campo gira sin que se mueva nada, a n₁ = 60·f/p. Es lo que hace el estátor.</p>
+                    <p><strong>Con bobinas fijas:</strong> tres bobinas desfasadas 120° en el espacio, alimentadas con tres corrientes desfasadas 120° en el tiempo. El campo gira sin que se mueva nada, a <M tex={String.raw`n_1 = 60\,f/p`} />. Es lo que hace el estátor.</p>
                   </Reveal>
                   <Reveal at={1} beat={beat}>
                     <p><strong>Moviendo un imán:</strong> un imán, o un electroimán alimentado con continua, que se hace girar mecánicamente. Es el rotor de una síncrona. La máquina da par cuando los dos campos giran a la misma velocidad.</p>
@@ -129,23 +103,7 @@ export default function M01Campo() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Estátor trifásico con campo giratorio y un imán que se hace girar">
-                    <Stator cx={130} cy={160} r={70} field={60} />
-                    <text x={130} y={300} textAnchor="middle" fontSize={13} fill={C.ink}>corrientes trifásicas</text>
-                    {beat >= 1 && (
-                      <g>
-                        <g transform="rotate(-30 360 160)">
-                          <rect x={300} y={145} width={60} height={30} fill={C.derivative} opacity={0.8} />
-                          <rect x={360} y={145} width={60} height={30} fill={C.curve} opacity={0.8} />
-                          <text x={330} y={166} textAnchor="middle" fontSize={14} fill="#fff" fontWeight={700}>S</text>
-                          <text x={390} y={166} textAnchor="middle" fontSize={14} fill="#fff" fontWeight={700}>N</text>
-                        </g>
-                        <path d="M410,80 A90,90 0 0 1 450,170" fill="none" stroke={C.point} strokeWidth={2.4} />
-                        <polygon points="450,170 443,156 457,158" fill={C.point} />
-                        <text x={360} y={300} textAnchor="middle" fontSize={13} fill={C.ink}>imán movido por la turbina</text>
-                      </g>
-                    )}
-                  </svg>
+                  <TwoWaysFieldFigure beat={beat} />
                 </div>
               </div>
             </>
@@ -153,7 +111,7 @@ export default function M01Campo() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · repartir el devanado">Devanados distribuidos y armónicos</PageHeading>
+              <PageHeading eyebrow="Explicar; repartir el devanado">Devanados distribuidos y armónicos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -165,16 +123,7 @@ export default function M01Campo() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Fuerza magnetomotriz de una bobina y de un devanado distribuido">
-                    <line x1={40} y1={160} x2={450} y2={160} stroke={C.muted} />
-                    <path d="M40,160 L40,100 L245,100 L245,220 L450,220 L450,160" fill="none" stroke={C.muted} strokeWidth={2} strokeDasharray="6 4" />
-                    <path d={MMF(1)} fill="none" stroke={C.curve} strokeWidth={3} />
-                    <path d={SINE(1)} fill="none" stroke={C.tangent} strokeWidth={1.6} strokeDasharray="3 3" />
-                    {beat >= 1 && <path d={MMF(1.45)} fill="none" stroke={C.point} strokeWidth={2.4} />}
-                    <text x={245} y={290} textAnchor="middle" fontSize={13} fill={C.ink}>
-                      {beat >= 1 ? "más corriente: la misma forma, más grande" : "una bobina (discontinua) y devanado repartido"}
-                    </text>
-                  </svg>
+                  <DistributedMmfFigure beat={beat} />
                 </div>
               </div>
             </>
@@ -182,7 +131,7 @@ export default function M01Campo() {
         if (page === 4)
           return (
             <>
-              <PageHeading eyebrow="Cómo se calcula · fórmula y proceso">Cómo se calcula: deslizamiento y frecuencia del rotor</PageHeading>
+              <PageHeading eyebrow="Cómo se calcula; fórmula y proceso">Cómo se calcula: deslizamiento y frecuencia del rotor</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Datos: polos, frecuencia y velocidad del motor (o su deslizamiento). Se piden la velocidad del campo, el deslizamiento y la frecuencia del rotor.</p>
@@ -202,41 +151,24 @@ export default function M01Campo() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: 2 Hz en el rotor</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: 2 Hz en el rotor</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Un motor de 4 polos está conectado a una red de 50 Hz. Con su carga, las corrientes de la jaula son de 2 Hz. Pon el rotor a su velocidad.</p>
                 <p className="nb-caption">Arrastra la velocidad del rotor sobre el eje.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: velocidad del rotor de un motor de 4 polos">
-                  <Stator cx={240} cy={120} r={80} field={0} rotor={-300 * s} />
-                  <line x1={AX.x0} x2={AX.x1} y1={AX.y} y2={AX.y} stroke={C.muted} strokeWidth={2} />
-                  {[1300, 1350, 1400, 1450, 1500].map((n) => (
-                    <g key={n}>
-                      <line x1={toX(n)} x2={toX(n)} y1={AX.y - 5} y2={AX.y + 5} stroke={C.muted} />
-                      <text x={toX(n)} y={AX.y + 22} textAnchor="middle" fontSize={11} fill={n === 1500 ? C.point : C.muted}>{n === 1500 ? "n₁ = 1 500" : es(n, 0)}</text>
-                    </g>
-                  ))}
-                  <text x={20} y={235} fontSize={13} fill={solved ? C.tangent : C.ink}>{`s ${plainRelation(s * 100, 1)} % · f₂ ${plainRelation(f2, 2)} Hz`}</text>
-                  <DraggablePoint
-                    x={toX(state.n)}
-                    y={AX.y}
-                    label={`velocidad del rotor: ${es(state.n, 0)} r/min`}
-                    color={C.secant}
-                    step={(M31.step / (M31.max - M31.min)) * (AX.x1 - AX.x0)}
-                    onMove={(mx) => {
-                      const n = toN(mx);
-                      setState((st) => (st.n === n ? st : { n, checked: false }));
-                    }}
-                  />
-                </svg>
+                <SlipChallengeFigure
+                  n={state.n}
+                  s={s}
+                  f2={f2}
+                  solved={solved}
+                  onChangeN={(n) => setState((st) => (st.n === n ? st : { n, checked: false }))}
+                />
               </div>
             </div>
           </>

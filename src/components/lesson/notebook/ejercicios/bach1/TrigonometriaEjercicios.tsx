@@ -33,6 +33,30 @@ const EXERCISES: ExerciseSpec[] = [
     answerTex: String.raw`\operatorname{sen} 150^{\circ} = \frac{1}{2} \qquad \cos 210^{\circ} = -\frac{\sqrt{3}}{2}`,
   },
   {
+    title: "Un seno del tercer cuadrante",
+    level: "basico",
+    lesson: 3,
+    statement: String.raw`Sabiendo que $\sin\alpha = -\frac{3}{5}$ y que $\alpha$ está en el tercer cuadrante, halla $\cos\alpha$ y $\tan\alpha$.`,
+    steps: [
+      { tex: String.raw`\cos^2\alpha = 1 - \frac{9}{25} = \frac{16}{25}`, say: "Usamos la relación fundamental." },
+      { tex: String.raw`\cos\alpha = -\frac{4}{5}`, say: "En el tercer cuadrante el coseno es negativo." },
+      { tex: String.raw`\tan\alpha = \frac{-3/5}{-4/5} = \frac{3}{4}`, say: "Seno entre coseno: dos negativos dan positivo." },
+    ],
+    answer: "cos α = −4/5 y tg α = 3/4",
+    answerTex: String.raw`\cos\alpha = -\frac{4}{5} \qquad \tan\alpha = \frac{3}{4}`,
+  },
+  {
+    title: "La pendiente de la carretera",
+    level: "basico",
+    lesson: 13,
+    statement: "Una señal indica que una carretera tiene una pendiente del 8 % (sube 8 m por cada 100 m en horizontal). ¿Qué ángulo forma con la horizontal?",
+    steps: [
+      { tex: String.raw`\tan\alpha = \frac{8}{100} = 0{,}08`, say: "Subida entre avance horizontal: es la tangente." },
+      { tex: String.raw`\alpha = \arctan 0{,}08 \approx 4{,}57^\circ`, say: "Sacamos el ángulo con la calculadora." },
+    ],
+    answer: "Unos 4,57°",
+  },
+  {
     title: "Seno de una suma",
     level: "medio",
     lesson: 5,
@@ -57,6 +81,20 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "x = π/6 y x = 5π/6",
     answerTex: String.raw`x_1 = \frac{\pi}{6} \qquad x_2 = \frac{5\pi}{6}`,
+  },
+  {
+    title: "Ecuación con el ángulo doble",
+    level: "medio",
+    lesson: 9,
+    statement: String.raw`Resuelve $\sin 2x = \cos x$ para $0^\circ \le x < 360^\circ$.`,
+    steps: [
+      { tex: String.raw`2\sin x \cos x - \cos x = 0`, say: "Desarrollamos el seno del ángulo doble y pasamos todo a un lado." },
+      { tex: String.raw`\cos x \,(2\sin x - 1) = 0`, say: "Sacamos factor común: no dividimos entre cos x para no perder soluciones." },
+      { tex: String.raw`\cos x = 0 \Rightarrow x = 90^\circ,\ 270^\circ`, say: "Primer factor." },
+      { tex: String.raw`\sin x = \frac{1}{2} \Rightarrow x = 30^\circ,\ 150^\circ`, say: "Segundo factor." },
+    ],
+    answer: "30°, 90°, 150° y 270°",
+    answerTex: String.raw`x = 30^\circ,\ 90^\circ,\ 150^\circ,\ 270^\circ`,
   },
   {
     title: "Teorema del coseno",
@@ -84,6 +122,32 @@ const EXERCISES: ExerciseSpec[] = [
     ],
     answer: "b = 10√2, unos 14,14",
     answerTex: String.raw`b = 10\sqrt{2} \approx 14{,}14`,
+  },
+  {
+    title: "Dos barcos que se separan",
+    level: "reto",
+    lesson: 10,
+    statement: "Dos barcos salen del mismo puerto con rumbos que forman 120°. Uno va a 20 km/h y el otro a 30 km/h. ¿A qué distancia están al cabo de 2 horas?",
+    steps: [
+      { tex: String.raw`40 \text{ km} \qquad 60 \text{ km}`, say: "Calculamos lo que ha recorrido cada uno." },
+      { tex: String.raw`d^2 = 40^2 + 60^2 - 2 \cdot 40 \cdot 60 \cdot \cos 120^\circ`, say: "Conocemos dos lados y el ángulo entre ellos: teorema del coseno." },
+      { tex: String.raw`d^2 = 1\,600 + 3\,600 + 2\,400 = 7\,600`, say: "Como cos 120° = −1/2, el último término se suma." },
+      { tex: String.raw`d = \sqrt{7\,600} \approx 87{,}2 \text{ km}`, say: "Hacemos la raíz." },
+    ],
+    answer: "Unos 87,2 km",
+  },
+  {
+    title: "Dos ángulos y un lado",
+    level: "reto",
+    lesson: 11,
+    statement: String.raw`Resuelve el triángulo con $A = 50^\circ$, $B = 75^\circ$ y $a = 10$ cm.`,
+    steps: [
+      { tex: String.raw`C = 180^\circ - 50^\circ - 75^\circ = 55^\circ`, say: "Los ángulos suman 180°." },
+      { tex: String.raw`b = \frac{10 \cdot \sin 75^\circ}{\sin 50^\circ} \approx 12{,}61 \text{ cm}`, say: "Teorema del seno con la pareja a y A." },
+      { tex: String.raw`c = \frac{10 \cdot \sin 55^\circ}{\sin 50^\circ} \approx 10{,}69 \text{ cm}`, say: "Lo mismo para c." },
+    ],
+    answer: "C = 55°; b ≈ 12,61 cm; c ≈ 10,69 cm",
+    answerTex: String.raw`C = 55^\circ \quad b \approx 12{,}61 \text{ cm} \quad c \approx 10{,}69 \text{ cm}`,
   },
 ];
 
@@ -221,7 +285,19 @@ function SenoTri({ beat }: { beat: number }) {
   );
 }
 
-const FIGURES: (ExerciseFigure | null)[] = [Radianes, Reduccion, null, Ecuacion, Coseno, SenoTri];
+const FIGURES: (ExerciseFigure | null)[] = [
+  Radianes,
+  Reduccion,
+  null,
+  null,
+  null,
+  Ecuacion,
+  null,
+  Coseno,
+  SenoTri,
+  null,
+  null,
+];
 
 export default function TrigonometriaEjercicios() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -123,7 +123,7 @@ export default function N71Laplace() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · favorables entre posibles">Regla de Laplace</PageHeading>
+              <PageHeading eyebrow="Explicar; favorables entre posibles">Regla de Laplace</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -155,7 +155,7 @@ export default function N71Laplace() {
           const shown = beat === 0 ? [0, 1] : beat === 1 ? [0, 1, 2] : [0, 1, 2, 3];
           return (
             <>
-              <PageHeading eyebrow="Explicar · al menos uno o los dos">«O» frente a «y»</PageHeading>
+              <PageHeading eyebrow="Explicar; al menos uno o los dos">«O» frente a «y»</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -194,7 +194,7 @@ export default function N71Laplace() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cada bola, un caso">Una bolsa de bolas</PageHeading>
+              <PageHeading eyebrow="Explicar; cada bola, un caso">Una bolsa de bolas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -219,7 +219,7 @@ export default function N71Laplace() {
         const change = (c: number, d: number) => setState((s) => ({ n: s.n.map((v, j) => (j === c ? Math.max(0, Math.min(10, v + d)) : v)), checked: false }));
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La bolsa pedida</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La bolsa pedida</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Mete y saca bolas para que, al sacar una sin mirar:</p>
@@ -235,9 +235,7 @@ export default function N71Laplace() {
                   </div>
                 ))}
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

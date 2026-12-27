@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -97,7 +97,7 @@ export default function E07MultDivEnteros() {
             [0, 1, 2].map((i) => <path key={i} d={`M${ox + dir * i * 2 * k},${y} Q${ox + dir * (i * 2 + 1) * k},${y - 40} ${ox + dir * (i + 1) * 2 * k},${y}`} fill="none" stroke={color} strokeWidth={2.2} />);
           return (
             <>
-              <PageHeading eyebrow="Explicar · suma repetida">De dónde sale el signo</PageHeading>
+              <PageHeading eyebrow="Explicar; suma repetida">De dónde sale el signo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -154,7 +154,7 @@ export default function E07MultDivEnteros() {
           );
           return (
             <>
-              <PageHeading eyebrow="Explicar · media vuelta por cada negativo">La regla de los signos</PageHeading>
+              <PageHeading eyebrow="Explicar; media vuelta por cada negativo">La regla de los signos</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -194,7 +194,7 @@ export default function E07MultDivEnteros() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la inversa">Dividir</PageHeading>
+              <PageHeading eyebrow="Explicar; la inversa">Dividir</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -235,7 +235,7 @@ export default function E07MultDivEnteros() {
         if (page === 3)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el orden">Operaciones combinadas</PageHeading>
+              <PageHeading eyebrow="Explicar; el orden">Operaciones combinadas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Formula tex="18 - 5 \cdot (3 - 8)" />
@@ -250,7 +250,7 @@ export default function E07MultDivEnteros() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Los tres pasos de 18 − 5 · (3 − 8) sobre la recta">
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Los tres pasos de 18 − 5; (3 − 8) sobre la recta">
                     {[80, 178, 276].slice(0, beat + 1).map((y, row) => {
                       const line: Line = { x: (v) => 30 + ((v + 30) / 75) * 420, unx: (p) => ((p - 30) / 420) * 75 - 30, y, min: -30, max: 45 };
                       const faded = row < beat;
@@ -307,15 +307,13 @@ export default function E07MultDivEnteros() {
         const ops = ["·", ":", "−", "·"];
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Reto: signos para que valga 14</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Reto: signos para que valga 14</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Pulsa los números para cambiar su signo hasta que la expresión valga 14.</p>
                 <p className="nb-caption">Primero productos y cocientes, después la resta.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((st) => ({ ...st, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((st) => ({ ...st, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

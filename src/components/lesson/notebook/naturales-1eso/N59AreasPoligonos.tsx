@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -128,7 +128,7 @@ export default function N59AreasPoligonos() {
           const colors = [C.curve, C.secant, C.derivative];
           return (
             <>
-              <PageHeading eyebrow="Explicar · partir en triángulos">Polígonos irregulares</PageHeading>
+              <PageHeading eyebrow="Explicar; partir en triángulos">Polígonos irregulares</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -163,7 +163,7 @@ export default function N59AreasPoligonos() {
           const ap = Math.round(r * Math.cos(Math.PI / 6) * 100) / 100;
           return (
             <>
-              <PageHeading eyebrow="Explicar · n triángulos iguales">Polígonos regulares</PageHeading>
+              <PageHeading eyebrow="Explicar; n triángulos iguales">Polígonos regulares</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -219,7 +219,7 @@ export default function N59AreasPoligonos() {
           const down = [0, 1, 2].map((k) => `M${x0 + (k + 0.5) * l},${yb - a} L${x0 + (k + 1.5) * l},${yb - a} L${x0 + (k + 1) * l},${yb} Z`);
           return (
             <>
-              <PageHeading eyebrow="Explicar · los triángulos en fila">Perímetro por apotema</PageHeading>
+              <PageHeading eyebrow="Explicar; los triángulos en fila">Perímetro por apotema</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -257,15 +257,13 @@ export default function N59AreasPoligonos() {
         const pts = [A, B, CC, [x, y] as const];
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">15 cm²</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">15 cm²</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">A, B y C están fijos. Arrastra el vértice D para que el cuadrilátero ABCD tenga 15 cm² de área.</p>
                 <p className="nb-caption">Cada cuadrícula es 1 cm. La diagonal AC está en gris.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

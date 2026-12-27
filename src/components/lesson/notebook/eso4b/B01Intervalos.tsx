@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -70,7 +70,7 @@ export default function B01Intervalos() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · intervalo abierto">Un tramo de la recta</PageHeading>
+              <PageHeading eyebrow="Explicar; intervalo abierto">Un tramo de la recta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -104,7 +104,7 @@ export default function B01Intervalos() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cerrado y semiabierto">Corchete o paréntesis</PageHeading>
+              <PageHeading eyebrow="Explicar; cerrado y semiabierto">Corchete o paréntesis</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Según entren o no los extremos:</p>
@@ -137,7 +137,7 @@ export default function B01Intervalos() {
           const iv: Interval = { a: -2, b: 3, ca: true, cb: false };
           return (
             <>
-              <PageHeading eyebrow="Explicar · pertenencia">¿Está o no está?</PageHeading>
+              <PageHeading eyebrow="Explicar; pertenencia">¿Está o no está?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Intervalo [−2, 3), es decir, −2 ≤ x &lt; 3.</p>
@@ -176,16 +176,14 @@ export default function B01Intervalos() {
 
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Construye el intervalo</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Construye el intervalo</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Arrastra los extremos y pulsa los corchetes para construir el intervalo de los números que cumplen <strong>−2 &lt; x ≤ 3</strong>.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

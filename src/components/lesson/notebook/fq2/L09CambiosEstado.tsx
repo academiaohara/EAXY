@@ -1,15 +1,16 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { DraggablePoint, Note, PageHeading } from "../primitives";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
-import { C } from "../kit";
+import { C, curvedArrow } from "../kit";
+import { Agarre } from "../interactivos/Agarre";
 import { Feedback } from "../derivadas-1bach/shared";
 
 /** Física y Química 2.º ESO · 02 La materia y sus propiedades · 4. Los cambios de estado. */
 
 type Phase = "s" | "l" | "g";
-const NODE: Record<Phase, [number, number]> = { s: [90, 250], l: [390, 250], g: [240, 80] };
+const NODE: Record<Phase, [number, number]> = { s: [86, 250], l: [394, 250], g: [240, 66] };
 const NAME: Record<Phase, string> = { s: "sólido", l: "líquido", g: "gas" };
 
 /** Los seis cambios: de dónde a dónde, y si absorben (true) o desprenden energía. */
@@ -40,22 +41,39 @@ export function checkArrows(a: Phase, b: Phase) {
   return { ok: false, message: `La flecha que sale del gas dibuja la ${changeName("g", b)}, no la condensación: el gas tiene que pasar a líquido.` };
 }
 
-/** Punto de una flecha entre dos estados, recortada para no tapar los rótulos. */
-function arrowEnds(from: Phase, to: Phase, bend = 0) {
-  const [x1, y1] = NODE[from];
-  const [x2, y2] = NODE[to];
-  const dx = x2 - x1,
-    dy = y2 - y1;
-  const len = Math.hypot(dx, dy);
-  const ux = dx / len,
-    uy = dy / len;
-  const sx = x1 + ux * 52,
-    sy = y1 + uy * 30;
-  const ex = x2 - ux * 52,
-    ey = y2 - uy * 30;
-  const mx = (sx + ex) / 2 - uy * bend,
-    my = (sy + ey) / 2 + ux * bend;
-  return { d: `M${sx},${sy} Q${mx},${my} ${ex},${ey}`, mx, my, ex, ey };
+type EdgeSpec = {
+  x0: number;
+  y0: number;
+  cx: number;
+  cy: number;
+  x1: number;
+  y1: number;
+  lx: number;
+  ly: number;
+  anchor: "start" | "middle" | "end";
+  size: number;
+  lines: string[];
+};
+
+const EDGE: Record<string, EdgeSpec> = {
+  "s-l": { x0: 136, y0: 259, cx: 240, cy: 280, x1: 344, y1: 259, lx: 240, ly: 294, anchor: "middle", size: 13, lines: ["fusión"] },
+  "l-s": { x0: 344, y0: 241, cx: 240, cy: 220, x1: 136, y1: 241, lx: 240, ly: 217, anchor: "middle", size: 13, lines: ["solidificación"] },
+  "s-g": { x0: 108, y0: 228, cx: 176, cy: 167, x1: 222, y1: 88, lx: 164, ly: 186, anchor: "start", size: 12.5, lines: ["sublimación"] },
+  "g-s": { x0: 204, y0: 86, cx: 127, cy: 140, x1: 90, y1: 228, lx: 122, ly: 136, anchor: "end", size: 13, lines: ["sublimación", "inversa"] },
+  "l-g": { x0: 390, y0: 228, cx: 353, cy: 140, x1: 276, y1: 86, lx: 358, ly: 144, anchor: "start", size: 13, lines: ["vaporización"] },
+  "g-l": { x0: 258, y0: 88, cx: 304, cy: 167, x1: 372, y1: 228, lx: 316, ly: 186, anchor: "end", size: 12.5, lines: ["condensación"] },
+};
+
+function EdgeLabel({ edge, color }: { edge: EdgeSpec; color: string }) {
+  return (
+    <text x={edge.lx} y={edge.ly} textAnchor={edge.anchor} fontSize={edge.size} fill={color} pointerEvents="none">
+      {edge.lines.map((line, idx) => (
+        <tspan key={idx} x={edge.lx} y={edge.ly + idx * 15}>
+          {line}
+        </tspan>
+      ))}
+    </text>
+  );
 }
 
 function Nodes({ hi }: { hi?: Phase[] }) {
@@ -63,8 +81,13 @@ function Nodes({ hi }: { hi?: Phase[] }) {
     <>
       {(Object.keys(NODE) as Phase[]).map((p) => (
         <g key={p}>
-          <rect x={NODE[p][0] - 50} y={NODE[p][1] - 22} width={100} height={44} rx={22} fill={hi?.includes(p) ? `${C.curve}22` : "#fffef7"} stroke={C.curve} strokeWidth={2} />
-          <text x={NODE[p][0]} y={NODE[p][1] + 6} textAnchor="middle" fontSize={16} fill={C.curve}>
+          <rect x={NODE[p][0] - 48} y={NODE[p][1] - 20} width={96} height={40} rx={20} fill={hi?.includes(p) ? `${C.curve}22` : "#fffef7"} stroke={C.curve} strokeWidth={2} />
+          {Array.from({ length: 6 }, (_, i) => {
+            const dx = p === "s" ? (i % 3) * 7 : p === "l" ? (i % 3) * 7 + (i > 2 ? 3 : 0) : (i * 13) % 25;
+            const dy = p === "g" ? (i * 7) % 22 : Math.floor(i / 3) * 7;
+            return <circle key={i} cx={NODE[p][0] - 13 + dx} cy={NODE[p][1] - 15 + dy} r={2.5} fill={C.curve} />;
+          })}
+          <text x={NODE[p][0]} y={NODE[p][1] + 15} textAnchor="middle" fontSize={12} fill={C.curve}>
             {NAME[p]}
           </text>
         </g>
@@ -113,14 +136,14 @@ export default function L09CambiosEstado() {
   ];
 
   return (
-    <Notebook lessonId="fq2-09" title="Los cambios de estado" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-09" title="Los cambios de estado" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0 || page === 1) {
           const shown = page === 0 ? (beat === 0 ? 2 : beat === 1 ? 4 : 6) : 6;
           const order = [0, 3, 1, 4, 2, 5];
           return (
             <>
-              <PageHeading eyebrow={page === 0 ? "Explicar · de un estado a otro" : "Explicar · energía que entra o sale"}>
+              <PageHeading eyebrow={page === 0 ? "Explicar; de un estado a otro" : "Explicar; energía que entra o sale"}>
                 {page === 0 ? "Seis cambios de estado" : "¿Absorben o desprenden energía?"}
               </PageHeading>
               <div className="nb-columns">
@@ -150,29 +173,32 @@ export default function L09CambiosEstado() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Diagrama de los seis cambios de estado">
-                    <defs>
-                      {[
-                        ["fq2-09-n", C.muted],
-                        ["fq2-09-a", C.derivative],
-                        ["fq2-09-d", C.curve],
-                      ].map(([id, col]) => (
-                        <marker key={id} id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                          <path d="M0 0 L10 5 L0 10 z" fill={col} />
-                        </marker>
-                      ))}
-                    </defs>
+                    {page === 1 && (
+                      <g>
+                        <circle cx={18} cy={22} r={4.5} fill={C.derivative} />
+                        <text x={28} y={26} textAnchor="start" fontSize={13} fill={C.derivative}>
+                          absorben energía
+                        </text>
+                        <g opacity={beat >= 1 ? 1 : 0.25}>
+                          <circle cx={326} cy={22} r={4.5} fill={C.curve} />
+                          <text x={462} y={26} textAnchor="end" fontSize={13} fill={C.curve}>
+                            desprenden energía
+                          </text>
+                        </g>
+                      </g>
+                    )}
                     <Nodes />
                     {order.slice(0, shown).map((idx) => {
                       const [from, to, name, absorbs] = CHANGES[idx]!;
-                      const e = arrowEnds(from, to, 26);
+                      const e = EDGE[`${from}-${to}`]!;
+                      const { arc, head } = curvedArrow(e.x0, e.y0, e.cx, e.cy, e.x1, e.y1, { size: 8 });
                       const col = page === 0 ? C.muted : absorbs ? C.derivative : C.curve;
                       const on = page === 0 || (absorbs ? beat >= 0 : beat >= 1);
                       return (
                         <g key={name} opacity={on ? 1 : 0.2}>
-                          <path d={e.d} fill="none" stroke={col} strokeWidth={2} markerEnd={`url(#fq2-09-${page === 0 ? "n" : absorbs ? "a" : "d"})`} />
-                          <text x={e.mx} y={e.my + 4} textAnchor="middle" fontSize={12} fill={col}>
-                            {name}
-                          </text>
+                          <path d={arc} fill="none" stroke={col} strokeWidth={2} strokeLinecap="round" />
+                          <path d={head} fill={col} />
+                          <EdgeLabel edge={e} color={col} />
                         </g>
                       );
                     })}
@@ -185,7 +211,7 @@ export default function L09CambiosEstado() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · dos formas de pasar a gas">Evaporación y ebullición</PageHeading>
+              <PageHeading eyebrow="Explicar; dos formas de pasar a gas">Evaporación y ebullición</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -198,81 +224,107 @@ export default function L09CambiosEstado() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Agua que se evapora y agua que hierve">
-                    {[0, 1].map((i) => {
-                      const x = 50 + i * 220;
-                      return (
-                        <g key={i} opacity={beat >= i ? 1 : 0.25}>
-                          <rect x={x} y={170} width={160} height={80} fill={`${C.curve}44`} />
-                          <path d={`M${x},110 V250 H${x + 160} V110`} fill="none" stroke={C.ink} strokeWidth={2} />
-                          {i === 0
-                            ? [0, 1, 2].map((k) => <circle key={k} cx={x + 40 + k * 40} cy={150 - k * 8} r={4} fill={C.curve} />)
-                            : [0, 1, 2, 3, 4].map((k) => <circle key={k} cx={x + 24 + k * 28} cy={240 - ((k * 23) % 60)} r={6} fill="#fffef7" stroke={C.curve} />)}
-                          {i === 1 && <rect x={x + 10} y={258} width={140} height={10} rx={3} fill={C.derivative} />}
-                          <text x={x + 80} y={295} textAnchor="middle" fontSize={14} fill={C.ink}>
-                            {i === 0 ? "evaporación" : "ebullición"}
-                          </text>
-                        </g>
-                      );
-                    })}
+                    {[
+                      { x: 46, title: "evaporación", sub1: "solo en la superficie", sub2: "a cualquier temperatura", col: C.curve, boil: false },
+                      { x: 274, title: "ebullición", sub1: "en todo el líquido", sub2: "a 100 °C (agua)", col: C.derivative, boil: true },
+                    ].map(({ x, title, sub1, sub2, col, boil }, i) => (
+                      <g key={title} opacity={beat >= i ? 1 : 0.25}>
+                        <text x={x + 80} y={70} textAnchor="middle" fontSize={13} fill={col}>
+                          {sub1}
+                        </text>
+                        <text x={x + 80} y={88} textAnchor="middle" fontSize={12} fill={C.muted}>
+                          {sub2}
+                        </text>
+                        <rect x={x} y={160} width={160} height={76} fill={`${C.curve}30`} />
+                        <path d={`M${x},160 q40,-4 80,0 t80,0`} fill="none" stroke={C.curve} strokeWidth={1.6} />
+                        <path d={`M${x},104 V236 H${x + 160} V104`} fill="none" stroke={C.ink} strokeWidth={2.2} strokeLinejoin="round" />
+                        {!boil ? (
+                          [42, 80, 118].map((dx, k) => (
+                            <g key={k}>
+                              <path d={`M${x + dx},152 q-6,-14 0,-26 t0,-12`} fill="none" stroke={C.curve} strokeWidth={1.6} strokeLinecap="round" />
+                              <circle cx={x + dx} cy={112} r={3} fill={C.curve} />
+                            </g>
+                          ))
+                        ) : (
+                          <>
+                            {[
+                              [28, 224, 4.5],
+                              [58, 206, 5.5],
+                              [92, 222, 4],
+                              [126, 200, 6],
+                              [44, 182, 6.5],
+                              [80, 174, 5],
+                              [114, 178, 6.5],
+                            ].map(([dx, cy, r], k) => (
+                              <circle key={k} cx={x + dx} cy={cy} r={r} fill="#fffef7" stroke={C.curve} strokeWidth={1.5} />
+                            ))}
+                            {[48, 82, 116].map((dx, k) => (
+                              <path key={k} d={`M${x + dx},150 q6,-14 0,-26 t0,-12`} fill="none" stroke={C.derivative} strokeWidth={1.6} strokeLinecap="round" />
+                            ))}
+                            <rect x={x + 14} y={242} width={132} height={10} rx={4} fill={`${C.derivative}cc`} />
+                            {[34, 58, 82, 106, 130].map((dx, k) => (
+                              <path key={k} d={`M${x + dx - 4},262 l4,-10 l4,10 Z`} fill={`${C.derivative}cc`} />
+                            ))}
+                          </>
+                        )}
+                        <text x={x + 80} y={286} textAnchor="middle" fontSize={15} fontWeight={600} fill={C.ink}>
+                          {title}
+                        </text>
+                      </g>
+                    ))}
                   </svg>
                 </div>
               </div>
             </>
           );
         const solved = result?.ok === true;
-        const ea = arrowEnds("s", state.a, 26);
-        const eb = arrowEnds("g", state.b, 26);
+        const ea = EDGE[`s-${state.a}`]!;
+        const eb = EDGE[`g-${state.b}`]!;
+        const arrA = curvedArrow(ea.x0, ea.y0, ea.cx, ea.cy, ea.x1, ea.y1, { size: 8, tipBack: 8 });
+        const arrB = curvedArrow(eb.x0, eb.y0, eb.cx, eb.cy, eb.x1, eb.y1, { size: 8, tipBack: 8 });
         const nearest = (x: number, y: number, from: Phase): Phase =>
           (Object.keys(NODE) as Phase[])
             .filter((p) => p !== from)
             .reduce((best, p) => (Math.hypot(NODE[p][0] - x, NODE[p][1] - y) < Math.hypot(NODE[best][0] - x, NODE[best][1] - y) ? p : best), from === "s" ? "l" : "s");
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Dibuja los cambios</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Dibuja los cambios</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">La flecha naranja sale del sólido y la verde, del gas. Haz que la naranja sea una sublimación y la verde una condensación.</p>
                 <p className="nb-caption">Arrastra la punta de cada flecha hasta otro estado.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: dos flechas entre estados de la materia">
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: dos flechas entre estados de la materia">
                   <Nodes hi={solved ? ["s", "g", "l"] : undefined} />
-                  <path d={ea.d} fill="none" stroke={C.secant} strokeWidth={2.6} />
-                  <path d={eb.d} fill="none" stroke={C.tangent} strokeWidth={2.6} />
-                  <text x={ea.mx} y={ea.my - 8} textAnchor="middle" fontSize={12} fill={C.secant}>
-                    {changeName("s", state.a)}
-                  </text>
-                  <text x={eb.mx} y={eb.my - 8} textAnchor="middle" fontSize={12} fill={C.tangent}>
-                    {changeName("g", state.b)}
-                  </text>
-                  <DraggablePoint
-                    x={ea.ex}
-                    y={ea.ey}
-                    label={`Punta de la flecha que sale del sólido, en ${NAME[state.a]}`}
-                    color={C.secant}
-                    step={80}
-                    onMove={(mx, my) => {
-                      const p = nearest(mx, my, "s");
-                      setState((s) => (s.a === p ? s : { ...s, a: p, checked: false }));
+                  <g pointerEvents="none">
+                    <path d={arrA.arc} fill="none" stroke={C.secant} strokeWidth={2.4} strokeLinecap="round" />
+                    <path d={arrA.head} fill={C.secant} />
+                    <path d={arrB.arc} fill="none" stroke={C.tangent} strokeWidth={2.4} strokeLinecap="round" />
+                    <path d={arrB.head} fill={C.tangent} />
+                    <EdgeLabel edge={ea} color={C.secant} />
+                    <EdgeLabel edge={eb} color={C.tangent} />
+                  </g>
+                  <Agarre x={ea.x1} y={ea.y1} label={`Flecha del sólido hacia ${NAME[state.a]}`}
+                    onMove={(x, y) => {
+                      const a = nearest(x, y, "s");
+                      setState((s) => s.a === a ? s : { ...s, a, checked: false });
                     }}
-                  />
-                  <DraggablePoint
-                    x={eb.ex}
-                    y={eb.ey}
-                    label={`Punta de la flecha que sale del gas, en ${NAME[state.b]}`}
-                    color={C.tangent}
-                    step={80}
-                    onMove={(mx, my) => {
-                      const p = nearest(mx, my, "g");
-                      setState((s) => (s.b === p ? s : { ...s, b: p, checked: false }));
+                    onStep={() => setState((s) => ({ ...s, a: s.a === "g" ? "l" : "g", checked: false }))}>
+                    <circle r={12} fill="none" stroke={C.secant} strokeWidth={1.6} strokeDasharray="3 2" />
+                  </Agarre>
+                  <Agarre x={eb.x1} y={eb.y1} label={`Flecha del gas hacia ${NAME[state.b]}`}
+                    onMove={(x, y) => {
+                      const b = nearest(x, y, "g");
+                      setState((s) => s.b === b ? s : { ...s, b, checked: false });
                     }}
-                  />
+                    onStep={() => setState((s) => ({ ...s, b: s.b === "l" ? "s" : "l", checked: false }))}>
+                    <circle r={12} fill="none" stroke={C.tangent} strokeWidth={1.6} strokeDasharray="3 2" />
+                  </Agarre>
                 </svg>
               </div>
             </div>

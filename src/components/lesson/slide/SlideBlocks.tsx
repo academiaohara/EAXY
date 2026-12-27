@@ -174,10 +174,10 @@ export function SlideBlockView({ block }: { block: SlideBlock }) {
     case "formula":
       return (
         <div
-          className="flex justify-center text-2xl text-[color:var(--stage-ink,#fff)]"
+          className="flex min-w-0 justify-center text-2xl text-[color:var(--stage-ink,#fff)]"
           data-slide-block="formula"
         >
-          <span className="rounded-xl border border-[#ffd866]/45 bg-[#ffd866]/10 px-6 py-1.5">
+          <span className="min-w-0 max-w-full rounded-xl border border-[#ffd866]/45 bg-[#ffd866]/10 px-6 py-1.5">
             <MathRenderer text={block.tex} display />
           </span>
         </div>

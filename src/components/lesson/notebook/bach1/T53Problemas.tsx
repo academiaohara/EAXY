@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -106,7 +106,7 @@ export default function T53Problemas() {
         if (page < 3)
           return (
             <>
-              <PageHeading eyebrow={["Explicar · una medida", "Explicar · dos medidas", "Explicar · distancias"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
+              <PageHeading eyebrow={["Explicar; una medida", "Explicar; dos medidas", "Explicar; distancias"][page]}>{(pages[page] as { title: string }).title}</PageHeading>
               <div className="nb-columns">
                 <div>
                   {page === 0 && (
@@ -169,7 +169,7 @@ export default function T53Problemas() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La torre inaccesible</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La torre inaccesible</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -179,9 +179,7 @@ export default function T53Problemas() {
                   Torre: {es(state.h, 1)} m de altura, a {es(state.x - 20, 1)} m de Q.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

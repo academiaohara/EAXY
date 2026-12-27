@@ -1,12 +1,13 @@
 "use client";
 
-import { Formula, Note } from "../primitives";
+
+import { detPages, DetSlider } from "./DeterminantSteps";
 import { C } from "../kit";
 import { Tap } from "../eso4a/probabilidad-dibujo";
 import { FnLesson, Graph } from "../bach1/FuncionesLessons";
 import { HHandle, VLine } from "../bach1/LimitesLessons";
-import { RED, Svg, T, clamp } from "../bach1/ProbabilidadLessons";
-import { LEVEL, Mat, Slider } from "./MatricesLessons";
+import { Svg, T, clamp } from "../bach1/ProbabilidadLessons";
+import { LEVEL, Mat } from "./MatricesLessons";
 import { Aug, Btn, OpsPanel } from "./MatricesLessons2";
 import { runOps } from "./mat2b";
 import { B23, OPS19, OPS22, START19, checkAdjunta, checkInversaDet, checkRangoMenor, checkRangoParam, checkSingular, checkTriangula, det3, es, minor23, run22, swaps19 } from "./det2b";
@@ -25,45 +26,25 @@ export function Dt19Triangular() {
       check={(s) => checkTriangula(s.ids)}
       theory={[
         {
-          eyebrow: "Explicar · triangular",
+          eyebrow: "Explicar; triangular",
           title: "Producto de la diagonal",
           say: "El determinante de una matriz triangular (o diagonal) es el producto de los elementos de su diagonal principal.",
           doubt: ["¿Por qué?", "Desarrollando por la primera columna solo sobrevive un término, una y otra vez."],
-          text: [<Formula key="0" tex="\begin{vmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 0 & 0 & 6 \end{vmatrix} = 1\cdot 4\cdot 6 = 24" />, <p key="1">|I| = 1.</p>, <p key="2">Vale para cualquier orden.</p>],
-          draw: (beat) => (
-            <Svg label="Matriz triangular">
-              <Mat x={150} y={70} rows={3} cols={3} cw={60} ch={52} cell={(i, j) => (i > j ? "0" : `${[[1, 2, 3], [0, 4, 5], [0, 0, 6]][i - 1]![j - 1]}`)} lit={(i, j) => (beat === 0 ? i > j : i === j)} color={beat === 0 ? C.muted : C.tangent} />
-            </Svg>
-          ),
+          ...detPages.diagonal,
         },
         {
-          eyebrow: "Explicar · orden 4",
+          eyebrow: "Explicar; orden 4",
           title: "Orden 4 y superior",
           say: "Sarrus solo vale en orden 3. En orden mayor se hace la matriz triangular con operaciones por filas, o se desarrolla por adjuntos.",
           doubt: ["¿Qué operaciones no cambian el valor?", "Sumar a una fila un múltiplo de otra. Intercambiar cambia el signo; multiplicar una fila por k lo multiplica por k."],
-          text: [<Formula key="0" tex="\begin{vmatrix} 1 & 2 & 3 & 4 \\ 0 & -1 & -2 & -3 \\ 0 & 0 & 2 & 3 \\ 0 & 0 & 0 & -2 \end{vmatrix} = 4" />, <p key="1">Con una incógnita: 8a = 24 → a = 3.</p>, <Note key="2" tone="blue">Gauss también sirve para determinantes.</Note>],
-          draw: () => (
-            <Svg label="Triangular de orden 4">
-              <Mat x={140} y={60} rows={4} cols={4} cw={52} ch={48} cell={(i, j) => (i > j ? "0" : `${[[1, 2, 3, 4], [0, -1, -2, -3], [0, 0, 2, 3], [0, 0, 0, -2]][i - 1]![j - 1]}`.replace("-", "−"))} lit={(i, j) => i === j} color={C.tangent} />
-            </Svg>
-          ),
+          ...detPages.orderFour,
         },
         {
-          eyebrow: "Explicar · cuidado",
+          eyebrow: "Explicar; cuidado",
           title: "Lo que cambia y lo que no",
           say: "Al triangular con operaciones hay que llevar la cuenta: los intercambios cambian el signo y los factores que se sacan multiplican.",
           doubt: ["¿Y si un pivote sale 0?", "Se intercambia con una fila de debajo; si toda la columna es 0, el determinante es 0."],
-          text: [<p key="0">Fᵢ + k·Fⱼ: no cambia.</p>, <p key="1">Fᵢ ↔ Fⱼ: cambia el signo.</p>, <p key="2">k·Fᵢ: multiplica por k.</p>],
-          draw: (beat) => (
-            <Svg label="Efecto de cada operación">
-              {["no cambia", "cambia el signo", "se multiplica por k"].map((t, i) => (
-                <g key={t} opacity={beat >= i ? 1 : 0.15} pointerEvents="none">
-                  <rect x={100} y={70 + i * 66} width={280} height={48} rx={10} fill="#fffef7" stroke={[C.tangent, RED, C.secant][i]} strokeWidth={2} />
-                  <T x={240} y={100 + i * 66} bold color={[C.tangent, RED, C.secant][i]}>{t}</T>
-                </g>
-              ))}
-            </Svg>
-          ),
+          ...detPages.rowRules,
         },
       ]}
       reto={{
@@ -108,34 +89,25 @@ export function Dt20Parametros() {
       check={(s) => checkSingular(s.xs)}
       theory={[
         {
-          eyebrow: "Explicar · polinomio",
+          eyebrow: "Explicar; polinomio",
           title: "El determinante como polinomio",
           say: "Si la matriz depende de un parámetro, su determinante es un polinomio en él. Interesa sobre todo cuándo vale 0: ahí la matriz es singular.",
           doubt: ["¿Desarrollo siempre?", "Antes conviene hacer ceros con propiedades: el polinomio sale ya factorizado."],
-          text: [<Formula key="0" tex="\begin{vmatrix} a & a & a \\ a + b & a & a \\ a & a + c & a \end{vmatrix} = abc" />, <p key="1">F₂ − F₁, F₃ − F₁ y desarrollar.</p>, <Note key="2" tone="blue">Mejor factorizado que desarrollado.</Note>],
-          draw: () => <Graph label="Determinante en función de a" x0={-4} x1={3} y0={-6} y1={10} fns={[{ f: D }]} />,
+          ...detPages.polynomial,
         },
         {
-          eyebrow: "Explicar · singular",
+          eyebrow: "Explicar; singular",
           title: "¿Cuándo no hay inversa?",
           say: "La matriz es singular exactamente cuando el determinante se anula: hay que resolver |A| = 0.",
           doubt: ["¿Y si la matriz es triangular?", "Su determinante es el producto de la diagonal: se anula si se anula algún elemento de la diagonal."],
-          text: [<Formula key="0" tex="\begin{vmatrix} a & 1 & 1 \\ 0 & a & 1 \\ 0 & 0 & a - 2 \end{vmatrix} = a^2(a - 2)" />, <p key="1">Se anula en a = 0 y a = 2.</p>, <p key="2">Solo ahí no hay inversa.</p>],
-          draw: (beat) => (
-            <Graph label="a cuadrado por a menos 2" x0={-2} x1={3} y0={-4} y1={4} fns={[{ f: (a) => a * a * (a - 2) }]}>
-              {(plot) => beat >= 1 && [0, 2].map((a) => <circle key={a} cx={plot.x(a)} cy={plot.y(0)} r={6} fill={RED} pointerEvents="none" />)}
-            </Graph>
-          ),
+          ...detPages.singular,
         },
         {
-          eyebrow: "Explicar · ecuaciones",
+          eyebrow: "Explicar; ecuaciones",
           title: "Ecuaciones con determinantes",
           say: "Una igualdad entre determinantes es una ecuación en la incógnita. Se desarrolla y se resuelve.",
           doubt: ["¿Qué grado tendrá?", "Como mucho el orden de la matriz, si la incógnita aparece una vez por fila."],
-          text: [<Formula key="0" tex="\begin{vmatrix} x & 2 \\ 3 & x \end{vmatrix} = 10" />, <p key="1">x² − 6 = 10.</p>, <p key="2">x = ±4.</p>],
-          draw: () => (
-            <Graph label="x cuadrado menos 6 frente a 10" x0={-6} x1={6} y0={-8} y1={14} fns={[{ f: (x) => x * x - 6 }, { f: () => 10, color: C.secant }]} />
-          ),
+          ...detPages.equation,
         },
       ]}
       reto={{
@@ -190,41 +162,25 @@ export function Dt21Adjunta() {
       check={(s) => checkAdjunta(s.place, s.signs)}
       theory={[
         {
-          eyebrow: "Explicar · adjunta",
+          eyebrow: "Explicar; adjunta",
           title: "La matriz de los adjuntos",
           say: "La adjunta Adj(A) se forma poniendo en cada posición el adjunto del elemento que ocupa esa posición en A.",
           doubt: ["¿En orden 2 cómo queda?", "Adj(a b; c d) = (d −c; −b a)."],
-          text: [<Formula key="0" tex="A = \begin{pmatrix} 2 & 5 \\ 1 & 4 \end{pmatrix}" />, <Formula key="1" tex="\mathrm{Adj}(A) = \begin{pmatrix} 4 & -1 \\ -5 & 2 \end{pmatrix}" />, <Note key="2" tone="blue">Cada casilla: tachar y poner signo.</Note>],
-          draw: (beat) => (
-            <Svg label="Adjunta de una matriz 2 por 2">
-              <Mat x={60} y={110} rows={2} cols={2} cell={(i, j) => `${[[2, 5], [1, 4]][i - 1]![j - 1]}`} lit={(i, j) => beat >= 1 && i === 2 && j === 2} />
-              {beat >= 1 && <Mat x={290} y={110} rows={2} cols={2} cell={(i, j) => ["4", "−1", "−5", "2"][2 * (i - 1) + j - 1]!} lit={(i, j) => i === 1 && j === 1} color={C.tangent} />}
-            </Svg>
-          ),
+          ...detPages.cofactorMatrix,
         },
         {
-          eyebrow: "Explicar · propiedad",
+          eyebrow: "Explicar; propiedad",
           title: "A · Adj(A)ᵗ = |A| · I",
           say: "Al multiplicar A por la traspuesta de su adjunta, en la diagonal sale |A| (desarrollo por adjuntos) y fuera de ella 0.",
           doubt: ["¿Por qué 0 fuera?", "Es una fila por los adjuntos de otra fila: el determinante de una matriz con dos filas iguales."],
-          text: [<Formula key="0" tex="A\,[\mathrm{Adj}(A)]^t = |A|\, I" />, <p key="1">Con A = (2 5; 1 4): (3 0; 0 3).</p>, <Note key="2" tone="green">De aquí sale la fórmula de la inversa.</Note>],
-          draw: () => (
-            <Svg label="Producto por la adjunta traspuesta">
-              <Mat x={180} y={110} rows={2} cols={2} cell={(i, j) => (i === j ? "3" : "0")} lit={(i, j) => i === j} color={C.tangent} />
-            </Svg>
-          ),
+          ...detPages.adjProduct,
         },
         {
-          eyebrow: "Explicar · 3 × 3",
+          eyebrow: "Explicar; 3 × 3",
           title: "Un adjunto de una 3 × 3",
           say: "En orden 3, cada adjunto es un determinante de orden 2 con su signo: hay nueve.",
           doubt: ["¿No es mucho trabajo?", "Sí: por eso en orden 3 conviene a menudo Gauss-Jordan."],
-          text: [<Formula key="0" tex="C = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 0 & 2 \\ 1 & 1 & 1 \end{pmatrix}" />, <Formula key="1" tex="A_{22} = +\begin{vmatrix} 2 & 0 \\ 1 & 1 \end{vmatrix} = 2" />, <p key="2">Nueve adjuntos en total.</p>],
-          draw: () => (
-            <Svg label="Matriz de orden 3">
-              <Mat x={150} y={70} rows={3} cols={3} cw={60} ch={52} cell={(i, j) => es([[2, -1, 0], [-1, 0, 2], [1, 1, 1]][i - 1]![j - 1]!)} lit={(i, j) => i !== 2 && j !== 2} />
-            </Svg>
-          ),
+          ...detPages.cofactorThree,
         },
       ]}
       reto={{
@@ -285,41 +241,25 @@ export function Dt22Inversa() {
       check={(s) => checkInversaDet(s.ids)}
       theory={[
         {
-          eyebrow: "Explicar · fórmula",
+          eyebrow: "Explicar; fórmula",
           title: "La fórmula de la inversa",
           say: "De A · Adj(A)ᵗ = |A| · I sale la inversa: se divide la traspuesta de la adjunta entre el determinante.",
           doubt: ["¿Y si |A| = 0?", "Entonces no existe la inversa: no se puede dividir entre 0."],
-          text: [<Formula key="0" tex="A^{-1} = \dfrac{1}{|A|}\,[\mathrm{Adj}(A)]^t" />, <p key="1">1. |A| ≠ 0. 2. Adjunta. 3. Traspuesta. 4. Dividir.</p>, <Note key="2" tone="red">Solo si |A| ≠ 0.</Note>],
-          draw: () => (
-            <Svg label="Fórmula de la inversa">
-              <T x={240} y={150} size={22} bold>A⁻¹ = Adj(A)ᵗ / |A|</T>
-            </Svg>
-          ),
+          ...detPages.inverse,
         },
         {
-          eyebrow: "Explicar · orden 2",
+          eyebrow: "Explicar; orden 2",
           title: "En orden 2, de memoria",
           say: "En orden 2 la receta es corta: se intercambian a y d, se cambia el signo de b y c, y se divide entre ad − bc.",
           doubt: ["¿Y en orden 3?", "Hay que calcular los nueve adjuntos; por ejemplo, |B| = −77 para la B de la lección 5."],
-          text: [<Formula key="0" tex="\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \dfrac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}" />, <Formula key="1" tex="\begin{pmatrix} 1 & 1 \\ 2 & 1 \end{pmatrix}^{-1} = \begin{pmatrix} -1 & 1 \\ 2 & -1 \end{pmatrix}" />, <p key="2">Comprobación: A · A⁻¹ = I.</p>],
-          draw: (beat) => (
-            <Svg label="Inversa de orden 2">
-              <Mat x={60} y={110} rows={2} cols={2} cell={(i, j) => ["a", "b", "c", "d"][2 * (i - 1) + j - 1]!} lit={(i, j) => (beat === 0 ? i === j : i !== j)} />
-              {beat >= 1 && <Mat x={290} y={110} rows={2} cols={2} cell={(i, j) => ["d", "−b", "−c", "a"][2 * (i - 1) + j - 1]!} lit={() => true} color={C.tangent} />}
-            </Svg>
-          ),
+          ...detPages.shortcut,
         },
         {
-          eyebrow: "Explicar · comprobar",
+          eyebrow: "Explicar; comprobar",
           title: "Comprobar siempre",
           say: "Multiplicar A por la inversa obtenida tiene que dar la identidad. Es la mejor forma de detectar un signo equivocado.",
           doubt: ["¿Basta con una casilla?", "Mejor las cuatro: un error de signo puede no notarse en la diagonal."],
-          text: [<p key="0">A · A⁻¹ = I.</p>, <p key="1">Si no sale, revisa signos y traspuesta.</p>, <Note key="2" tone="green">Un minuto que ahorra errores.</Note>],
-          draw: () => (
-            <Svg label="Identidad">
-              <Mat x={180} y={110} rows={2} cols={2} cell={(i, j) => (i === j ? "1" : "0")} lit={(i, j) => i === j} color={C.tangent} />
-            </Svg>
-          ),
+          ...detPages.verify,
         },
       ]}
       reto={{
@@ -366,40 +306,25 @@ export function Dt23RangoMenores() {
       check={(s) => checkRangoMenor(s.rows)}
       theory={[
         {
-          eyebrow: "Explicar · menores",
+          eyebrow: "Explicar; menores",
           title: "Menores y rango",
           say: "Un menor de orden k es el determinante de k filas y k columnas. El rango es el orden del mayor menor distinto de cero.",
           doubt: ["¿Y si todos los de un orden son 0?", "Entonces también lo son los de orden mayor."],
-          text: [<Formula key="0" tex="\operatorname{rg}(A) = \max\{k : \text{hay un menor de orden } k \ne 0\}" />, <p key="1">4 × 2: como mucho rango 2.</p>, <Formula key="2" tex="\begin{vmatrix} 1 & 3 \\ 0 & -2 \end{vmatrix} = -2 \ne 0" />],
-          draw: (beat) => (
-            <Svg label="Un menor de orden 2">
-              <Mat x={180} y={50} rows={4} cols={2} cw={56} ch={48} cell={(i, j) => es([[1, 3], [0, -2], [5, -1], [-2, 3]][i - 1]![j - 1]!)} lit={(i) => beat >= 1 && i <= 2} />
-            </Svg>
-          ),
+          ...detPages.rank,
         },
         {
-          eyebrow: "Explicar · orlar",
+          eyebrow: "Explicar; orlar",
           title: "Menores orlados",
           say: "Se parte de un menor no nulo de orden k y se le añade una fila y una columna: si algún orlado es no nulo, el rango es al menos k + 1.",
           doubt: ["¿Cuántos hay que probar?", "Solo los que contienen al menor anterior: muchos menos que todos."],
-          text: [<Formula key="0" tex="\begin{vmatrix} 1 & 2 \\ 2 & 1 \end{vmatrix} = -3 \ne 0" />, <Formula key="1" tex="\begin{vmatrix} 1 & 2 & -3 \\ 2 & 1 & 0 \\ -2 & -1 & 3 \end{vmatrix} = -9" />, <p key="2">rg(B) = 3.</p>],
-          draw: (beat) => (
-            <Svg label="Menor orlado">
-              <Mat x={160} y={50} rows={4} cols={3} cw={56} ch={48} cell={(i, j) => es(B23[i - 1]![j - 1]!)} lit={(i, j) => (beat === 0 ? i <= 2 && j <= 2 : i <= 3)} />
-            </Svg>
-          ),
+          ...detPages.border,
         },
         {
-          eyebrow: "Explicar · cota",
+          eyebrow: "Explicar; cota",
           title: "El rango nunca supera",
           say: "En una matriz m × n el rango no puede pasar del menor de m y n.",
           doubt: ["¿Por qué?", "No hay menores de orden mayor que el número de filas o de columnas."],
-          text: [<Formula key="0" tex="\operatorname{rg}(A) \le \min(m, n)" />, <p key="1">4 × 3: como mucho 3.</p>, <Note key="2" tone="blue">Si se alcanza el máximo, no hay que seguir.</Note>],
-          draw: () => (
-            <Svg label="Matriz 4 por 3">
-              <Mat x={160} y={50} rows={4} cols={3} cw={56} ch={48} cell={(i, j) => es(B23[i - 1]![j - 1]!)} />
-            </Svg>
-          ),
+          ...detPages.bound,
         },
       ]}
       reto={{
@@ -449,36 +374,25 @@ export function Dt24RangoParam() {
       check={(s) => checkRangoParam(s.a)}
       theory={[
         {
-          eyebrow: "Explicar · método",
+          eyebrow: "Explicar; método",
           title: "Un caso general y casos especiales",
           say: "Se calcula el determinante de mayor orden posible en función del parámetro. Donde no se anula, el rango es máximo; los valores que lo anulan se estudian aparte.",
           doubt: ["¿Por qué aparte?", "Con |A| = 0 el rango baja, pero no se sabe cuánto: hay que mirar menores más pequeños."],
-          text: [<Formula key="0" tex="|A| = (a - 1)^2 (a + 2)" />, <p key="1">a ≠ 1 y a ≠ −2: rango 3.</p>, <Note key="2" tone="blue">Los valores especiales, uno a uno.</Note>],
-          draw: () => <Graph label="Determinante en función de a" x0={-4} x1={3} y0={-6} y1={10} fns={[{ f: (a) => (a - 1) ** 2 * (a + 2) }]} />,
+          ...detPages.cases,
         },
         {
-          eyebrow: "Explicar · a = 1",
+          eyebrow: "Explicar; a = 1",
           title: "Primer valor especial",
           say: "Con a = 1 las tres filas son (1, 1, 1): todos los menores de orden 2 son 0 y el rango es 1.",
           doubt: ["¿Seguro que no es 2?", "Cualquier menor de orden 2 tiene dos filas iguales: vale 0."],
-          text: [<Formula key="0" tex="\begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{pmatrix}" />, <p key="1">Menores de orden 2: todos 0.</p>, <p key="2">rg = 1.</p>],
-          draw: () => (
-            <Svg label="Matriz con a igual a 1">
-              <Mat x={150} y={70} rows={3} cols={3} cw={60} ch={52} cell={() => "1"} lit={() => true} color={RED} />
-            </Svg>
-          ),
+          ...detPages.one,
         },
         {
-          eyebrow: "Explicar · a = −2",
+          eyebrow: "Explicar; a = −2",
           title: "Segundo valor especial",
           say: "Con a = −2, |A| = 0, pero el menor |−2 1; 1 −2| = 3 no es 0: el rango es 2.",
           doubt: ["¿Por qué baja?", "Las tres filas suman (0, 0, 0): una es combinación de las otras."],
-          text: [<Formula key="0" tex="\begin{vmatrix} -2 & 1 \\ 1 & -2 \end{vmatrix} = 3 \ne 0" />, <p key="1">|A| = 0.</p>, <p key="2">rg = 2.</p>],
-          draw: () => (
-            <Svg label="Matriz con a igual a menos 2">
-              <Mat x={150} y={70} rows={3} cols={3} cw={60} ch={52} cell={(i, j) => es(M(-2)[i - 1]![j - 1]!)} lit={(i, j) => i <= 2 && j <= 2} color={C.tangent} />
-            </Svg>
-          ),
+          ...detPages.minusTwo,
         },
       ]}
       reto={{
@@ -490,13 +404,15 @@ export function Dt24RangoParam() {
             A = (a 1 1; 1 a 1; 1 1 a). Arrastra <strong>a</strong> hasta que el <strong>rango sea 2</strong>.
           </>
         ),
-        draw: (s, set, ink) => {
+        controls: (s, set) => (
+          <DetSlider min={-4} max={4} value={s.a} label="Parámetro a" onChange={(a) => set((q) => ({ ...q, a }))} />
+        ),
+        draw: (s, _set, ink) => {
           const m = M(s.a);
           return (
             <Svg label="Reto: rango según un parámetro" group>
               <Mat x={150} y={30} rows={3} cols={3} cw={60} ch={48} cell={(i, j) => es(m[i - 1]![j - 1]!)} lit={(i, j) => i === j} color={ink} />
-              <T x={240} y={210} size={15} bold color={ink}>{`|A| = ${es(det3(m))} · menor |a 1; 1 a| = ${es(s.a * s.a - 1)}`}</T>
-              <Slider x0={150} w={240} y={260} min={-4} max={4} value={s.a} label="Parámetro a" color={ink} text={`a = ${es(s.a)}`} onChange={(a) => set((q) => ({ ...q, a }))} />
+              <T x={240} y={210} size={15} bold color={ink}>{`|A| = ${es(det3(m))}; menor |a 1; 1 a| = ${es(s.a * s.a - 1)}`}</T>
             </Svg>
           );
         },

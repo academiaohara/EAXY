@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch, WorkedSteps } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -143,7 +143,7 @@ export default function T49AplicacionesPitagoras() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ángulos rectos en la circunferencia">
+              <PageHeading eyebrow="Explicar; ángulos rectos en la circunferencia">
                 Tangente y cuerda en una circunferencia
               </PageHeading>
               <div className="nb-columns">
@@ -247,7 +247,7 @@ export default function T49AplicacionesPitagoras() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · rombo, trapecio y tejado">
+              <PageHeading eyebrow="Explicar; rombo, trapecio y tejado">
                 Triángulos rectángulos en figuras planas
               </PageHeading>
               <div className="nb-columns">
@@ -356,7 +356,7 @@ export default function T49AplicacionesPitagoras() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Ejemplo desarrollado · geometría en el espacio">
+              <PageHeading eyebrow="Ejemplo desarrollado; geometría en el espacio">
                 Diagonal de un ortoedro
               </PageHeading>
               <div className="nb-columns">
@@ -448,7 +448,7 @@ export default function T49AplicacionesPitagoras() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Cuerda de 16 cm en circunferencia de radio 10
             </PageHeading>
             <div className="nb-columns">
@@ -461,9 +461,7 @@ export default function T49AplicacionesPitagoras() {
                 />
                 <Note tone="blue">Cada paso mueve M un centímetro. La mitad de 16 cm es 8 cm.</Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -114,13 +114,15 @@ export default function L04Graficas() {
   ];
 
   return (
-    <Notebook lessonId="fq2-04" title="Tablas, gráficas y proporcionalidad" level="Física y Química · 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq2-04" title="Tablas, gráficas y proporcionalidad" level="Física y Química; 2.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0) {
           const shown = beat === 0 ? 0 : beat === 1 ? 2 : 4;
+          const [mass, extension] = DATA[Math.max(0, shown - 1)];
+          const stretch = extension * 6;
           return (
             <>
-              <PageHeading eyebrow="Explicar · ordenar los datos">De la tabla a la gráfica</PageHeading>
+              <PageHeading eyebrow="Explicar; ordenar los datos">De la tabla a la gráfica</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -134,7 +136,7 @@ export default function L04Graficas() {
                       </thead>
                       <tbody>
                         {DATA.map(([g, c]) => (
-                          <tr key={g}>
+                          <tr key={g} style={g === mass ? { backgroundColor: `${C.secant}18` } : undefined}>
                             <td>{g}</td>
                             <td>{decimalNumber(c, 1).plain}</td>
                           </tr>
@@ -150,10 +152,27 @@ export default function L04Graficas() {
                   </Reveal>
                 </div>
                 <div>
-                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Gráfica del alargamiento del muelle">
+                  <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label={`Muelle con ${mass} g y alargamiento de ${decimalNumber(extension, 1).plain} cm. Gráfica de las medidas.`}>
                     <Axes>
+                      <g transform="translate(122 42)">
+                        <rect x={-28} y={-4} width={56} height={8} rx={2} fill={C.ink} />
+                        <path
+                          d={`M0 4 V10 ${Array.from({ length: 13 }, (_, i) => `L${i % 2 ? 10 : -10} ${10 + i * (32 + stretch) / 12}`).join(" ")} l10 4 v6`}
+                          fill="none" stroke={C.ink} strokeWidth={2} strokeLinejoin="round"
+                        />
+                        <rect x={-28} y={52 + stretch} width={56} height={24} rx={4} fill="#fffef7" stroke={C.secant} strokeWidth={2} />
+                        <text y={68 + stretch} textAnchor="middle" fill={C.secant} fontSize={14}>{mass} g</text>
+                        <path d={`M17 52 H45 M38 52 v${stretch} M30 ${52 + stretch} H45`} fill="none" stroke={C.secant} strokeWidth={1.6} />
+                        <text x={51} y={56 + stretch / 2} fontSize={14} fill={C.secant}>{decimalNumber(extension, 1).plain} cm</text>
+                      </g>
+                      {shown > 0 && (
+                        <path
+                          d={`M${X(0)} ${Y(extension)} ${Y(extension) < 124 + stretch ? `H84 M230 ${Y(extension)}` : ""} H${X(mass)} V${Y(0)}`}
+                          fill="none" stroke={C.secant} strokeDasharray="4 4" strokeWidth={1.5}
+                        />
+                      )}
                       {DATA.slice(0, shown).map(([g, c]) => (
-                        <circle key={g} cx={X(g)} cy={Y(c)} r={6} fill={C.curve} />
+                        <circle key={g} cx={X(g)} cy={Y(c)} r={6} fill={g === mass ? C.secant : C.curve} />
                       ))}
                     </Axes>
                   </svg>
@@ -165,7 +184,7 @@ export default function L04Graficas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · el cociente constante">Proporcionalidad directa</PageHeading>
+              <PageHeading eyebrow="Explicar; el cociente constante">Proporcionalidad directa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -192,7 +211,7 @@ export default function L04Graficas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · mirar la gráfica">¿Es proporcional?</PageHeading>
+              <PageHeading eyebrow="Explicar; mirar la gráfica">¿Es proporcional?</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -227,15 +246,13 @@ export default function L04Graficas() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Ajusta la recta</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Ajusta la recta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Traza la recta por el origen que mejor representa las medidas del muelle.</p>
                 <p className="nb-caption">Arrastra el punto morado del final de la recta hacia arriba o hacia abajo.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

@@ -133,7 +133,7 @@ export const DUDAS_E2E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e2e-sistemas-coeficientes",
     setId: "e2e-sistemas",
-    index: 2,
+    index: 3,
     course: "2.º de ESO",
     sections: [
       {
@@ -193,7 +193,7 @@ export const DUDAS_E2E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e2e-sistemas-infinitas",
     setId: "e2e-sistemas",
-    index: 3,
+    index: 4,
     course: "2.º de ESO",
     sections: [
       {
@@ -251,7 +251,7 @@ export const DUDAS_E2E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e2e-sistemas-granja",
     setId: "e2e-sistemas",
-    index: 4,
+    index: 8,
     course: "2.º de ESO",
     sections: [
       {
@@ -317,7 +317,7 @@ export const DUDAS_E2E_SISTEMAS: ExerciseDoubts[] = [
   {
     id: "e2e-sistemas-cine",
     setId: "e2e-sistemas",
-    index: 5,
+    index: 9,
     course: "2.º de ESO",
     sections: [
       {
@@ -387,6 +387,332 @@ export const DUDAS_E2E_SISTEMAS: ExerciseDoubts[] = [
             question: "¿Hace falta comprobar la segunda también?",
             steps: [{ say: "Lo hacemos para estar seguros.", tex: String.raw`2 \cdot 8 + 4 \cdot 3{,}5 = 16 + 14 = 30` }],
             result: { say: "También se cumple." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-sistemas-suma-diferencia",
+    setId: "e2e-sistemas",
+    index: 2,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis2-sd-mayor",
+            question: "¿Por qué x es el mayor?",
+            steps: [
+              { say: "Escribimos la diferencia como mayor menos menor, para que salga positiva: x − y = 11." },
+            ],
+            result: { say: "Así la diferencia es 11 y no −11." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis2-sd-despejar",
+            question: "¿Por qué despejo en la segunda?",
+            steps: [
+              { say: "Elegimos la ecuación donde despejar es más fácil: aquí la x no lleva número delante." },
+              { say: "Pasamos la y sumando al otro lado." },
+            ],
+            result: { say: "x = 11 + y." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis2-sd-sustituir",
+            question: "¿Qué es sustituir?",
+            steps: [
+              { say: "Cambiamos la x de la primera ecuación por lo que vale, 11 + y." },
+              { say: "Nos queda una ecuación con una sola incógnita." },
+            ],
+            result: { say: "Con una incógnita ya sabemos resolver." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sis2-sd-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Sumamos: 37 + 26 = 63. Restamos: 37 − 26 = 11." },
+            ],
+            result: { say: "Cumplen las dos condiciones." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-sistemas-regalo",
+    setId: "e2e-sistemas",
+    index: 5,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis2-reg-dos",
+            question: "¿Por qué dos letras?",
+            steps: [
+              { say: "No conocemos ni lo de Alejandro ni lo de Palmira: usamos una letra para cada uno." },
+              { say: "Necesitamos dos ecuaciones; el enunciado nos da dos datos." },
+            ],
+            result: { say: "Dos incógnitas, dos ecuaciones." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis2-reg-doble",
+            question: "¿Por qué el 2 multiplica a lo de él?",
+            steps: [
+              { say: "Leemos: ella tendría el doble que él. Lo de ella es igual a dos veces lo de él." },
+              { say: "Ponemos el paréntesis porque es el doble de todo x − 1,5." },
+            ],
+            result: { say: "Lo de ella = 2 · lo de él." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis2-reg-45",
+            question: "¿De dónde sale −4,5?",
+            steps: [
+              { say: "Quitamos el paréntesis: 2x − 3." },
+              { say: "Pasamos el 1,5 restando: −3 − 1,5 = −4,5." },
+            ],
+            result: { say: "y = 2x − 4,5." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sis2-reg-195",
+            question: "¿Cómo sale 19,5?",
+            steps: [
+              { say: "Pasamos el −4,5 sumando: 15 + 4,5 = 19,5." },
+              { say: "Dividimos entre 3: 6,5." },
+            ],
+            result: { say: "Alejandro tiene 6,50 €." },
+          },
+        ],
+      },
+      {
+        at: 5,
+        doubts: [
+          {
+            id: "sis2-reg-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Hacemos el regalo: él se queda con 5 € y ella con 10 €." },
+              { say: "Comprobamos que 10 es el doble de 5." },
+            ],
+            result: { say: "Cumple el enunciado." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-sistemas-primas",
+    setId: "e2e-sistemas",
+    index: 6,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis2-pri-triple",
+            question: "¿Por qué x = 3y y no 3x = y?",
+            steps: [
+              { say: "Vemos que Cristina es la mayor: su edad es la que vale tres veces la otra." },
+              { say: "Probamos con números: si María tiene 5, Cristina tiene 15 = 3 · 5." },
+            ],
+            result: { say: "La edad de Cristina es 3 por la de María." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis2-pri-diez",
+            question: "¿Por qué sumamos 10 a las dos?",
+            steps: [
+              { say: "Pasamos diez años para todas: las dos cumplen 10 años más." },
+            ],
+            result: { say: "Dentro de 10 años: x + 10 e y + 10." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis2-pri-paren",
+            question: "¿De dónde sale 2y + 20?",
+            steps: [
+              { say: "Multiplicamos el 2 por los dos términos del paréntesis: 2 · y y 2 · 10." },
+            ],
+            result: { say: "2(y + 10) = 2y + 20." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sis2-pri-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Comprobamos hoy: 30 es el triple de 10." },
+              { say: "Dentro de 10 años tienen 40 y 20: vemos que 40 es el doble de 20." },
+            ],
+            result: { say: "Cumple las dos condiciones." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-sistemas-parcela",
+    setId: "e2e-sistemas",
+    index: 7,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis2-par-perimetro",
+            question: "¿Por qué 2x + 2y?",
+            steps: [
+              { say: "Damos la vuelta a la parcela: dos lados largos y dos lados anchos." },
+            ],
+            result: { say: "El perímetro de un rectángulo es 2x + 2y." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis2-par-mitad",
+            question: "¿Puedo dividir una ecuación entre 2?",
+            steps: [
+              { say: "Dividimos los dos miembros entre el mismo número y la igualdad se mantiene." },
+            ],
+            result: { say: "Sí: x + y = 105 dice lo mismo, con números más pequeños." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis2-par-sumar",
+            question: "¿Por qué sumamos las ecuaciones?",
+            steps: [
+              { say: "Vemos que en una hay −y y en la otra +y: al sumar, se anulan." },
+              { say: "Nos queda x + x = 25 + 105." },
+            ],
+            result: { say: "Es el método de reducción: eliminamos una incógnita." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sis2-par-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Restamos: 65 − 40 = 25. Calculamos el perímetro: 2 · 65 + 2 · 40 = 210." },
+            ],
+            result: { say: "Cumple las dos condiciones." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e2e-sistemas-cafes",
+    setId: "e2e-sistemas",
+    index: 10,
+    course: "2.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "sis2-caf-plantear",
+            question: "¿Por qué 2c + t?",
+            steps: [
+              { say: "Sumamos lo que cuestan dos cafés, 2c, y una tostada, t." },
+            ],
+            result: { say: "Cada pedido es una ecuación." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "sis2-caf-entre3",
+            question: "¿Por qué dividimos entre 3?",
+            steps: [
+              { say: "Vemos que hoy pedimos tres veces lo mismo: tres cafés con tres tostadas." },
+              { say: "Dividimos entre 3 y nos queda lo que cuesta un café con una tostada." },
+            ],
+            result: { say: "Un desayuno de café y tostada: 2,10 €." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "sis2-caf-restar",
+            question: "¿Por qué restamos?",
+            steps: [
+              { say: "Comparamos los dos pedidos: el de ayer tiene un café más y la misma tostada." },
+              { say: "Deducimos que la diferencia de precio es lo que cuesta ese café de más." },
+            ],
+            result: { say: "Un café cuesta 3 − 2,10 = 0,90 €." },
+          },
+        ],
+      },
+      {
+        at: 4,
+        doubts: [
+          {
+            id: "sis2-caf-comprobar",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Calculamos ayer: 2 · 0,90 + 1,20 = 3." },
+              { say: "Calculamos hoy: 3 · 0,90 + 3 · 1,20 = 6,30." },
+            ],
+            result: { say: "Los dos tiques cuadran." },
           },
         ],
       },

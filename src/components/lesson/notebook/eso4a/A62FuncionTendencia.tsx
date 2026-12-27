@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import {
   CartesianPlane,
   DraggablePoint,
@@ -213,7 +213,7 @@ export default function A62FuncionTendencia() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · comportamiento a largo plazo">
+              <PageHeading eyebrow="Explicar; comportamiento a largo plazo">
                 Tendencia hacia un valor
               </PageHeading>
               <div className="nb-columns">
@@ -311,7 +311,7 @@ export default function A62FuncionTendencia() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · definición de periodo">
+              <PageHeading eyebrow="Explicar; definición de periodo">
                 Funciones periódicas
               </PageHeading>
               <div className="nb-columns">
@@ -414,7 +414,7 @@ export default function A62FuncionTendencia() {
           const hVal = Math.round(noria30(state.inspectT) * 10) / 10;
           return (
             <>
-              <PageHeading eyebrow="Explorar · restar vueltas completas">
+              <PageHeading eyebrow="Explorar; restar vueltas completas">
                 Equivalencia dentro de un periodo
               </PageHeading>
               <div className="nb-columns">
@@ -525,7 +525,7 @@ export default function A62FuncionTendencia() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">
               Construye el segundo periodo (T = 8)
             </PageHeading>
             <div className="nb-columns">
@@ -540,12 +540,7 @@ export default function A62FuncionTendencia() {
                   <strong>f(x + 8) = f(x)</strong>.
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button
-                    type="button"
-                    onClick={() => setState((s) => ({ ...s, checked: true }))}
-                  >
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

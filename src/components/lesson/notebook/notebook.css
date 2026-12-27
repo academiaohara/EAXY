@@ -146,6 +146,7 @@
 }
 .nb-sheet {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   width: min(100cqw, calc(100cqh * var(--nb-ratio)));
@@ -165,6 +166,40 @@
     0 18px 40px -18px #121a3d29;
   touch-action: pan-y;
 }
+/* Resultado del reto: la hoja se tiñe desde abajo, verde si está bien y roja si no. */
+.nb-sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transform: scaleY(0.4);
+  transform-origin: bottom;
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s ease;
+}
+.nb-sheet:has(.nb-feedback[data-correct="true"])::before,
+.nb-sheet:has(.nb-feedback[data-correct="false"])::before {
+  opacity: 1;
+  transform: none;
+}
+.nb-sheet:has(.nb-feedback[data-correct="true"])::before {
+  background: linear-gradient(to top, #1f7a5a38 0%, #1f7a5a14 35%, transparent 70%);
+}
+.nb-sheet:has(.nb-feedback[data-correct="false"])::before {
+  background: linear-gradient(to top, #b3423d33 0%, #b3423d12 35%, transparent 70%);
+}
+.nb-sheet:has(.nb-feedback[data-correct="true"]) .nb-check {
+  --nb-check: var(--nb-green);
+  box-shadow: 0 4px 14px #1f7a5a40;
+}
+.nb-sheet:has(.nb-feedback[data-correct="false"]) .nb-check {
+  --nb-check: var(--nb-red);
+  box-shadow: 0 4px 14px #b3423d40;
+}
 /* El contenido llena la hoja; solo si no cabe (pantalla muy baja) se desplaza dentro. */
 .nb-page-content {
   flex: 1;
@@ -176,9 +211,33 @@
   scrollbar-width: thin;
   scrollbar-color: #bdc3c7 transparent;
 }
+/* Texto justificado, como en unos apuntes pasados a limpio; con partición de palabras (la página es `lang="es"`)
+   para que no queden huecos grandes entre palabras en la columna estrecha. */
 .nb-page-content p {
   margin: 0 0 0.75em;
   max-width: 62ch;
+  text-align: justify;
+  hyphens: auto;
+}
+/* Ecuación dentro de la frase (`<M>`): KaTeX a la altura de la letra del texto y sin partirse entre líneas. */
+.nb-m,
+.nb-m .katex {
+  white-space: nowrap;
+  hyphens: none;
+}
+.nb-page-content .nb-m .katex {
+  font-size: 1.08em;
+}
+/* Lo importante (`<strong>`) va resaltado con rotulador lila: un bloque de color claro detrás de toda la altura de la
+   letra y el texto con su tinta normal, para que se siga leyendo bien. */
+.nb-page-content p strong {
+  font-weight: inherit;
+  color: inherit;
+  background: #dccff8;
+  padding: 0.02em 0.14em;
+  border-radius: 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .nb-page-content p:last-child {
   margin-bottom: 0;
@@ -224,7 +283,7 @@
   margin-top: 0.5em !important;
 }
 .nb-note {
-  font-family: var(--font-caveat), cursive;
+  font-family: "Eaxy Subindices", var(--font-caveat), cursive;
   font-size: 1.32em;
   line-height: 1.28;
   padding: 0.15em 0 0.15em 0.7em;
@@ -247,9 +306,29 @@
   min-width: 0;
   font-size: 1.05em;
 }
+/* Fórmula a mano (University): los colores de la pizarra, sin la animación de escritura
+   (la diapositiva ya la hace aparecer con su paso). */
+.nb-formula-hand {
+  --pz-blue: #1d4fa8;
+  --pz-red: #c0392b;
+  --pz-ink: #121a3d;
+}
+.nb-formula-hand .pz-math {
+  font-size: 1.3em;
+  animation: none;
+}
+/* Modelo lineal completo: algo más pequeño que una fórmula suelta para que quepa entero en la columna. */
+.nb-model.nb-formula-hand .pz-math {
+  font-size: 1.12em;
+}
 .nb-formula .math-display {
   text-align: left !important;
-  padding: 2px 0 !important;
+  padding-block: 2px !important;
+}
+/* A mano, el margen interior de la derecha de `.pz-math .math-display` se queda: la letra sobresale de su caja y, si
+   la fórmula no cabe y la columna se desplaza en horizontal, sin él se cortaba el último trazo («460» → «46C»). */
+.nb-formula:not(.nb-formula-hand) .math-display {
+  padding-inline: 0 !important;
 }
 .nb-formula .katex-display {
   text-align: left;
@@ -257,6 +336,24 @@
 }
 .nb-formula .katex {
   color: inherit;
+}
+/* Varias fórmulas en la misma línea (`Formula` las separa con «;»): si no caben, la siguiente baja de línea. */
+.nb-formula[data-parts] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.3em;
+  row-gap: 0.15em;
+}
+/* Restricciones o ecuaciones a mano: una por fila, alineadas a la izquierda. */
+.nb-formula[data-rows] {
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: 0;
+}
+.nb-formula[data-parts] > * {
+  min-width: 0;
+  max-width: 100%;
 }
 .nb-math {
   text-align: left !important;
@@ -292,6 +389,75 @@
   display: flex;
   flex-direction: column;
 }
+/* Si el texto no cabe, solo se desplaza la columna del texto: el dibujo de la derecha se queda quieto a la vista. */
+.nb-columns:not(:has(> .nb-worked)) {
+  grid-template-rows: minmax(0, 1fr);
+}
+.nb-columns:not(:has(> .nb-worked)) > :first-child {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #bdc3c7 transparent;
+  /* Que el texto no quede pegado a la barra de desplazamiento cuando aparece. */
+  padding-right: 0.6em;
+}
+/* «Cómo se calcula» (texto + `WorkedSteps` en la misma fila): el texto arriba a todo el ancho y el desarrollo debajo,
+   como en la pizarra de los ejercicios: «Paso n.» con lo que se hace y, debajo, la fórmula a todo el ancho. */
+.nb-columns:has(> .nb-worked) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 1em;
+}
+.nb-columns:has(> .nb-worked) > :first-child p {
+  max-width: none;
+}
+.nb-columns > .nb-worked {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  /* Que las explicaciones no queden pegadas a la barra de desplazamiento. */
+  padding-right: 1.4em;
+  scrollbar-gutter: stable;
+}
+.nb-columns > .nb-worked li p {
+  font-size: 0.9em;
+}
+/* «Cómo se calcula» con un modelo lineal en los datos (`LinearModel`): el modelo es alto y, apilado encima, dejaba a
+   los pasos una rendija con su propia barra. Con la hoja apaisada, el modelo a la izquierda y los pasos a la derecha
+   (cada fórmula encima de su explicación); si la hoja es estrecha, apilados y con un solo desplazamiento para todo. */
+.nb-columns:has(> .nb-worked):has(> :first-child .nb-model) {
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 2em;
+}
+.nb-columns:has(> .nb-worked):has(> :first-child .nb-model) > :first-child {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #bdc3c7 transparent;
+}
+/* Vista elegida con los botones de arriba (`ModelViewBar`): solo el modelo o solo los pasos, a todo el ancho. */
+.nb-sheet[data-model-view] .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.nb-sheet[data-model-view="modelo"] .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) > .nb-worked,
+.nb-sheet[data-model-view="pasos"] .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) > :first-child {
+  display: none;
+}
+/* Solo el modelo: con toda la hoja para él, más grande. */
+.nb-sheet[data-model-view="modelo"] .nb-columns:has(> .nb-worked) > :first-child .nb-model {
+  font-size: 1.3em;
+}
+@container (max-aspect-ratio: 1.3) {
+  .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-gutter: stable;
+  }
+  .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) > :first-child,
+  .nb-columns:has(> .nb-worked):has(> :first-child .nb-model) > .nb-worked {
+    overflow: visible;
+  }
+}
 .nb-inline {
   display: flex;
   align-items: center;
@@ -307,13 +473,109 @@
   font-family: var(--font-sans), sans-serif;
 }
 /* Dentro de la columna del dibujo, el gráfico ocupa todo el alto libre. */
+@media (prefers-reduced-motion: no-preference) {
+  .nb-transpose-moving {
+    animation: nb-transpose-cell 620ms ease-in-out var(--transpose-delay) both;
+  }
+}
+@keyframes nb-transpose-cell {
+  from {
+    opacity: 0;
+    transform: translate(var(--transpose-dx), var(--transpose-dy));
+  }
+  12% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nb-transpose-dimension {
+    animation: nb-transpose-dimension 1650ms ease-in-out both;
+  }
+}
+@keyframes nb-transpose-dimension {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--transpose-dimension-dx));
+  }
+  8% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(calc(var(--transpose-dimension-dx) / 2), var(--transpose-dimension-arc));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
 .nb-columns > :last-child > .nb-graph {
   flex: 1 1 0;
   min-height: 9em;
   height: 100%;
 }
+/* Rótulos de los dibujos escritos a mano, como en una libreta de apuntes (misma letra que la pizarra de ejercicios).
+   Con `font-size-adjust: 0.5` cada rótulo ocupa algo menos de ancho que con la letra de antes (≈ −8 %), así que sigue
+   cabiendo en el recuadro que se dibujó para él.
+   Caveat no trae letras griegas, y su reserva de next/font («Caveat Fallback») es Arial. Por eso va primero
+   «Hand Greek», que solo cubre el griego: ω, φ, δ… salen en la cursiva de las fórmulas (la de KaTeX, copiada en
+   `public/fonts/`) y no en Arial. */
+@font-face {
+  font-family: "Hand Greek";
+  src: url("/fonts/KaTeX_Math-Italic.woff2") format("woff2");
+  font-weight: 100 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-03FF;
+}
+@font-face {
+  font-family: "Hand Greek";
+  src: url("/fonts/KaTeX_Math-BoldItalic.woff2") format("woff2");
+  font-weight: 601 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0370-03FF;
+}
+/* Subíndices y superíndices que las figuras escriben a mano con `hsub`: el desplazamiento vertical se aplica con `dy`
+   en `<tspan>` para que sea idéntico en Firefox y Chromium, y `font-size-adjust` reduce las mayúsculas del índice
+   para que no queden más altas que la letra base. */
+.nb-graph tspan[baseline-shift="sub"],
+.nb-graph tspan[data-script="sub"] {
+  font-size-adjust: 0.36;
+}
+/* Cifras trazadas expresamente para los tamaños pequeños de la libreta.
+   El resto de los caracteres conserva su letra habitual. */
+@font-face {
+  font-family: "Eaxy Indices";
+  src: url("/fonts/eaxy-indices.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+  unicode-range: U+0030-0039;
+}
+@font-face {
+  font-family: "Eaxy Subindices";
+  src: url("/fonts/eaxy-indices.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+  unicode-range: U+2080-2089;
+}
+.nb-graph tspan[data-script="sub"][data-digits] {
+  font-family: "Eaxy Indices", var(--font-caveat), cursive;
+  font-size-adjust: none;
+}
+.nb-graph tspan[baseline-shift="super"],
+.nb-graph tspan[data-script="super"] {
+  font-size-adjust: 0.38;
+}
 .nb-graph text {
   user-select: none;
+  font-family: "Eaxy Subindices", "Hand Greek", var(--font-caveat), "Comic Sans MS", cursive;
+  font-size-adjust: 0.5;
 }
 /* Ilustración didáctica en PNG (estilo libro 1.º ESO, fondo transparente). */
 .nb-figure {
@@ -389,6 +651,54 @@
   max-width: 14em;
   line-height: 1.3;
 }
+.nb-editable-power {
+  margin-block: 0.6em;
+  font-size: 1.2em;
+}
+.nb-editable-power sup {
+  margin-inline: 0.1em 0.35em;
+  vertical-align: 0.65em;
+  font-size: 0.74em;
+}
+.nb-editable-power input {
+  field-sizing: content;
+  min-inline-size: 1.65em;
+  max-inline-size: 100%;
+  padding: 0.06em 0.2em;
+  border: 1px solid #71508c88;
+  border-radius: 0.25em;
+  background: #fffaf7;
+  color: var(--nb-purple);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.nb-editable-power input:focus {
+  border-color: var(--nb-purple);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+.nb-inverse-entry {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #71508c88;
+  border-radius: 6px;
+  background: #fffaf7;
+  color: var(--nb-purple);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.nb-inverse-entry:focus {
+  border-color: var(--nb-purple);
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+}
+.nb-inverse-entry[aria-invalid="true"] {
+  border-color: var(--nb-red);
+}
+
 .nb-controls {
   display: flex;
   align-items: center;
@@ -425,13 +735,19 @@
 .nb-worked li[aria-current="step"] {
   border-color: #e7c749;
 }
+/* Cada paso como en la pizarra de los ejercicios: arriba «Paso n.» y lo que se hace; debajo, la fórmula con sangría. */
 .nb-worked li p {
-  color: var(--nb-muted);
-  font-size: 0.82em;
+  color: var(--nb-blue);
+  font-size: 0.9em;
   margin: 0;
+  max-width: none;
+}
+.nb-worked-n {
+  font-weight: 700;
+  margin-right: 0.15em;
 }
 .nb-worked li .nb-formula {
-  margin: 0.25em 0;
+  margin: 0.3em 0 0.1em 0.9em;
 }
 
 /* ── Explicación por pasos ── */
@@ -453,32 +769,31 @@
 .nb-step[data-current] {
   border-left-color: #e7c749;
 }
+/* Pie de la hoja: pista de pasos arriba; Anterior · reproductor · Siguiente debajo. */
 .nb-beats {
   flex: none;
   display: flex;
-  align-items: center;
-  gap: 0.35em;
-  margin-top: 0.6em;
-  padding-top: 0.5em;
+  flex-direction: column;
+  gap: 0.2em;
+  margin-top: 0.5em;
+  padding-top: 0.35em;
   border-top: 1px solid #264e8214;
   font-size: 0.9em;
 }
-.nb-beats button {
-  min-width: 2.2em;
-}
-.nb-beats-play {
-  color: var(--nb-purple);
-  border: 1px solid #71508c55 !important;
-  border-radius: 999px !important;
+.nb-beats-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
 }
 .nb-beats-track {
   flex: 1;
   display: flex;
   gap: 0.3em;
   list-style: none;
-  margin: 0 0.6em;
+  margin: 0;
   padding: 0;
-  max-width: 22em;
+  max-width: 24em;
 }
 .nb-beats-track li {
   flex: 1;
@@ -486,8 +801,8 @@
 .nb-beats-track button {
   width: 100%;
   min-width: 0;
-  min-height: 1.1em;
-  padding: 0.45em 0;
+  min-height: 1em !important;
+  padding: 0.4em 0 !important;
   background: none !important;
 }
 .nb-beats-track button::before {
@@ -502,28 +817,104 @@
 .nb-beats-track button[data-on]::before {
   background: var(--nb-purple);
 }
-.nb-beats-count {
-  font-size: 0.78em;
-  color: var(--nb-muted);
-  font-variant-numeric: tabular-nums;
-  min-width: 3em;
+.nb-beats-main {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1em;
 }
-.nb-beats-all {
-  margin-left: auto;
+.nb-beats-side {
+  display: flex;
+}
+.nb-beats-side-end {
+  justify-content: flex-end;
+}
+.nb-beats-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+.nb-reader .nb-solve {
+  min-height: 2.6em;
+  padding: 0.35em 1em;
+  border: 1px solid #5856d652;
+  background: #f5f4ff;
+  color: var(--nb-purple);
+  font-size: 0.95em;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.nb-demo-label {
+  color: var(--nb-purple);
+  font-weight: 650;
+  font-size: 0.9em;
+}
+.nb-page-content[data-solution] .nb-graph {
+  pointer-events: none;
+}
+.nb-check-slot {
+  display: contents;
+}
+/* «Comprobar» de los retos: abajo en el centro, el botón protagonista de la hoja. */
+.nb-reader .nb-check {
+  min-height: 2.6em;
+  padding: 0.35em 1.6em;
+  font-size: 0.95em;
+  font-weight: 700;
+  color: #fff;
+  border: none;
+  background: var(--nb-check, var(--nb-purple));
+  box-shadow: 0 4px 14px #5856d640;
+}
+.nb-reader .nb-check:hover:not(:disabled) {
+  background: var(--nb-check, var(--nb-purple));
+  filter: brightness(1.1);
+}
+.nb-beats-player {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+}
+.nb-beats-skip {
+  width: 2.4em;
+  height: 2.4em;
+  padding: 0 !important;
+  color: var(--nb-purple);
+  border: 1px solid #5856d633 !important;
+  background: #fff;
+}
+.nb-beats-play {
+  width: 3.1em;
+  height: 3.1em;
+  padding: 0 !important;
+  color: #fff;
+  border: none !important;
+  background: var(--nb-purple);
+  box-shadow: 0 4px 14px #5856d640;
+}
+.nb-beats-play:hover:not(:disabled) {
+  background: var(--nb-purple) !important;
+  filter: brightness(1.1);
 }
 
-/* ── Navegación de hojas: puntos y el título de la actual ── */
+/* ── Navegación de hojas: puntos en vertical, en el lateral derecho ── */
 .nb-pagination {
-  flex: none;
-  display: grid;
-  grid-template-columns: 1fr minmax(0, auto) 1fr;
-  align-items: center;
-  gap: 24px;
-  min-height: 52px;
-  padding: 2px 28px 8px;
+  /* La hoja mide min(100cqw, 100cqh·ratio) y va centrada en el hueco del escritorio
+     (28px de margen a la izquierda, 10px arriba): los puntos van justo a su derecha. */
+  --nb-sheet-w: min(100cqw, calc(100cqh * var(--nb-ratio)));
+  position: absolute;
+  top: calc(10px + 50cqh);
+  left: calc(28px + (100cqw + var(--nb-sheet-w)) / 2 + 8px);
+  z-index: 4;
+  transform: translateY(-50%);
+}
+.nb-reader:not([data-single-page]) .nb-desk {
+  padding-right: 52px;
+  /* Hueco para Illi, abajo a la izquierda, sin tapar «Anterior». */
+  padding-bottom: 52px;
 }
 .nb-nav-button {
-  justify-self: end;
   font-size: 13px !important;
   font-weight: 600;
   padding: 0.45em 1.1em !important;
@@ -532,7 +923,6 @@
   color: var(--nb-blue);
 }
 .nb-nav-next {
-  justify-self: start;
   border-color: transparent !important;
   color: #fff;
   background: linear-gradient(120deg, var(--sky, #6cc7f5) 0%, #4f8ef0 45%, var(--indigo, #5856d6) 100%);
@@ -563,14 +953,23 @@
 }
 .nb-dots {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 2px;
+  /* Con muchas hojas los puntos se juntan para no meterse debajo de la cabecera. */
+  max-height: 100cqh;
   list-style: none;
   margin: 0;
   padding: 0;
 }
+.nb-dots > li {
+  flex: 0 1 32px;
+  min-height: 0;
+  display: flex;
+}
 .nb-dot {
   width: 26px;
-  min-height: 22px !important;
+  min-height: 0 !important;
   padding: 0 !important;
   border-radius: 999px;
   background: none !important;
@@ -584,7 +983,7 @@
   border-radius: 999px;
   background: #c9cde6;
   transition:
-    width 0.2s,
+    height 0.2s,
     background 0.2s;
 }
 .nb-dot {
@@ -598,31 +997,19 @@
   background: #9aa0d8;
 }
 .nb-dot[aria-current="page"]::before {
-  width: 22px;
+  height: min(20px, 100%);
   background: var(--nb-purple);
 }
+/* Hoja hecha: verde, sin marca. Hoja que se dejó sin terminar: naranja. La hoja abierta conserva la forma alargada. */
+.nb-dot[data-partial]::before {
+  background: #e8893a;
+}
 .nb-dot[data-done]::before {
-  width: 15px;
-  height: 15px;
   background: var(--nb-green);
 }
 .nb-dot:hover::before {
   background: var(--nb-purple);
 }
-.nb-progress-label {
-  max-width: 34em;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 12px;
-  color: var(--nb-muted);
-}
-.nb-progress-label span {
-  font-weight: 600;
-  color: var(--nb-blue);
-  margin-right: 0.6em;
-}
-
 /* Illi: abajo a la izquierda, en la franja de navegación, fuera de la hoja. */
 .nb-tutor-dock {
   position: absolute;
@@ -658,6 +1045,219 @@
     grid-template-rows: auto minmax(0, 1fr);
     gap: 0.8em;
   }
+}
+
+/* ── Disposición elegida por el alumno (`sheet-layout.tsx`): botones arriba a la derecha de la hoja ──
+   Solo cambia las columnas de texto + dibujo (dos hijos; no «Cómo se calcula»). */
+.nb-layouts {
+  position: absolute;
+  top: 0.85em;
+  right: 1.5em;
+  z-index: 7;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid #e6e6e2;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--nb-paper) 97%, #f1f1ee);
+  box-shadow: 0 4px 14px -10px #121a3d40, 0 1px 3px #121a3d0a;
+}
+.nb-layout-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #747782;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+.nb-layout-btn:hover {
+  color: #20233a;
+  background: #f4f4f1;
+  border-color: #ecece8;
+}
+.nb-layout-btn[aria-pressed="true"] {
+  color: #171a2c;
+  background: #eeefed;
+  border-color: #e6e7e3;
+  box-shadow: inset 0 1px 2px #121a3d0b;
+}
+.nb-layout-btn:focus-visible {
+  outline: 3px solid #a6a4ff;
+  outline-offset: 2px;
+}
+.nb-layout-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  z-index: 12;
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 9px;
+  border: 1px solid #34365b;
+  border-radius: 7px;
+  background: #20243f;
+  color: #fff;
+  box-shadow: 0 5px 14px #121a3d30;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  white-space: normal;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -3px);
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+.nb-layout-btn:hover::after,
+.nb-layout-btn:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.nb-layout-btn:nth-last-child(-n + 2)::after {
+  right: -2px;
+  left: auto;
+  transform: translateY(-3px);
+}
+.nb-layout-btn:nth-last-child(-n + 2):hover::after,
+.nb-layout-btn:nth-last-child(-n + 2):focus-visible::after {
+  transform: translateY(0);
+}
+/* Que el título de la hoja no se meta debajo de los botones. */
+.nb-sheet:has(> .nb-layouts) .nb-page-heading {
+  padding-right: 18em;
+}
+/* «Más texto» solo tiene sentido con las columnas lado a lado. */
+@container (max-aspect-ratio: 1.05) {
+  .nb-layout-btn[data-option="texto"] {
+    display: none;
+  }
+}
+@container not (max-aspect-ratio: 1.05) {
+  .nb-sheet[data-layout="texto"] .nb-columns:not(:has(> .nb-worked)):has(> :nth-child(2):last-child) {
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  }
+}
+/* Solo una de las dos columnas, a todo el ancho (o el texto solo y el dibujo en ventana). */
+.nb-sheet:is([data-layout="solo-texto"], [data-layout="solo-dibujo"], [data-layout="flotante"])
+  .nb-columns:not(:has(> .nb-worked)):has(> :nth-child(2):last-child) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.nb-sheet[data-layout="solo-texto"] .nb-columns:not(:has(> .nb-worked)):has(> :nth-child(2):last-child) > :last-child,
+.nb-sheet[data-layout="solo-dibujo"] .nb-columns:not(:has(> .nb-worked)):has(> :nth-child(2):last-child) > :first-child {
+  display: none;
+}
+.nb-sheet[data-layout="solo-texto"] .nb-columns > :first-child p,
+.nb-sheet[data-layout="flotante"] .nb-columns > :first-child p {
+  max-width: 72ch;
+}
+/* Ventana flotante: el dibujo de la lección (la misma pieza, sigue funcionando) se coloca encima del texto. La barra
+   y el asa de la esquina las pone `SheetLayoutBar` en las mismas coordenadas. */
+.nb-sheet[data-layout="flotante"] .nb-columns:not(:has(> .nb-worked)):has(> :nth-child(2):last-child) > :last-child {
+  position: absolute;
+  z-index: 6;
+  left: var(--nb-fx);
+  top: var(--nb-fy);
+  width: var(--nb-fw);
+  height: var(--nb-fh);
+  padding: 0.4em 0.6em 0.6em;
+  overflow: auto;
+  scrollbar-width: thin;
+  background-color: var(--nb-paper);
+  border: 1px solid var(--nb-line);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 18px 40px -14px #121a3d40;
+  font-size: 0.85em;
+}
+.nb-sheet[data-layout="flotante"][data-float-minimized]
+  .nb-columns:not(:has(> .nb-worked)):has(> :nth-child(2):last-child)
+  > :last-child {
+  display: none;
+}
+.nb-float-bar {
+  position: absolute;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px 0 12px;
+  background: #f1f0fb;
+  border: 1px solid var(--nb-line);
+  border-radius: 12px 12px 0 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  font-size: 13px;
+  line-height: 1;
+}
+.nb-sheet[data-float-minimized] .nb-float-bar {
+  border-radius: 12px;
+  box-shadow: 0 8px 20px -10px #121a3d40;
+}
+.nb-float-bar:active {
+  cursor: grabbing;
+}
+/* Maximizada no se arrastra: doble clic en la barra (o el botón) la reduce. */
+.nb-float-bar[data-maximized],
+.nb-float-bar[data-maximized]:active {
+  cursor: default;
+}
+.nb-float-title {
+  flex: 1;
+  font-weight: 600;
+  color: var(--nb-purple);
+}
+.nb-float-btn {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 22px;
+  border-radius: 6px;
+  color: #6b7385;
+}
+.nb-float-btn:hover {
+  background: #5856d61a;
+  color: var(--nb-blue);
+}
+.nb-float-edge {
+  position: absolute;
+  z-index: 8;
+  touch-action: none;
+}
+.nb-float-edge[data-dir="n"],
+.nb-float-edge[data-dir="s"] {
+  cursor: ns-resize;
+}
+.nb-float-edge[data-dir="e"],
+.nb-float-edge[data-dir="w"] {
+  cursor: ew-resize;
+}
+.nb-float-edge[data-dir="ne"],
+.nb-float-edge[data-dir="sw"] {
+  cursor: nesw-resize;
+}
+.nb-float-edge[data-dir="nw"] {
+  cursor: nwse-resize;
+}
+.nb-float-grip {
+  position: absolute;
+  z-index: 7;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  touch-action: none;
+  background: linear-gradient(135deg, transparent 50%, #b7bccb 50%, #b7bccb 60%, transparent 60%, transparent 75%, #b7bccb 75%, #b7bccb 85%, transparent 85%);
+  border-bottom-right-radius: 12px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -822,4 +1422,34 @@
 .lesson-stage-theme-board .nb-shell .katex-display,
 .lesson-stage-theme-board .nb-shell .katex :is(.mord, .mop, .mbin, .mrel, .mopen, .mclose, .mpunct) {
   color: inherit;
+}
+
+/* PCP; reto de los tramos: el modelo con los valores del alumno, grande, y su marca de si se cumple. */
+.pcp-tramos-model {
+  margin: 0.6em 0 0.4em;
+  font-size: 1.15em;
+}
+.pcp-tramos-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+}
+.pcp-tramos-row .nb-formula {
+  margin: 0.15em 0;
+}
+.pcp-tramos-mark {
+  font-family: var(--font-caveat), cursive;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1;
+}
+.pcp-tramos-row[data-ok="true"] .pcp-tramos-mark {
+  color: var(--nb-green);
+}
+.pcp-tramos-row[data-ok="false"] .pcp-tramos-mark {
+  color: var(--nb-red);
+}
+.pcp-tramos {
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, Formula, INK, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C, Curve } from "../kit";
@@ -217,7 +217,7 @@ export default function A47OtrasEcuaciones() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · cambio de variable t = x²">Ecuaciones bicuadradas</PageHeading>
+              <PageHeading eyebrow="Explicar; cambio de variable t = x²">Ecuaciones bicuadradas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -271,7 +271,7 @@ export default function A47OtrasEcuaciones() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ecuaciones racionales">Con x en el denominador</PageHeading>
+              <PageHeading eyebrow="Explicar; ecuaciones racionales">Con x en el denominador</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -318,7 +318,7 @@ export default function A47OtrasEcuaciones() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · ecuaciones irracionales">Con raíces: ojo a las falsas</PageHeading>
+              <PageHeading eyebrow="Explicar; ecuaciones irracionales">Con raíces: ojo a las falsas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -375,7 +375,7 @@ export default function A47OtrasEcuaciones() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Resuelve √(x + 6) = x</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Resuelve √(x + 6) = x</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -427,9 +427,7 @@ export default function A47OtrasEcuaciones() {
                   </Note>
                 )}
                 <div className="nb-controls" data-notebook-interactive="true" style={{ marginTop: "0.45em" }}>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

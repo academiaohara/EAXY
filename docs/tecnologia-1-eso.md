@@ -1,5 +1,7 @@
 # Tecnología 1.º ESO (Introducción a la Tecnología)
 
+> **Aviso (27-12-2026):** `src/data/lessons/` y `interactive-lesson-page.tsx` ya solo sirven a Dibujo Técnico. Las lecciones de las demás asignaturas se escriben en libreta (`docs/cuaderno-libreta.md`); lo que diga lo contrario más abajo es histórico.
+
 Curso `tecnologia-1-eso`: 10 temas y 69 lecciones, basadas en la propuesta de distribución de `temp/tecnologia/LOMLOE.txt` («1.º de ESO — Introducción a la Tecnología»). Esa organización es una propuesta didáctica, no una lista oficial obligatoria: contrastar con el decreto autonómico y la programación del centro.
 
 | Tema | Carpeta (`src/data/lessons/tecnologia-1-eso/`) | Lecciones | Bloque de contenido |

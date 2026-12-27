@@ -14,7 +14,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("2.º ESO · 12 Estadística", () => {
+describe("2.º ESO; 12 Estadística", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("poblacion-variables-2eso")).toBe("n2e-66");
     expect(notebookTopicForLesson("graficos-estadisticos-2eso")).toBe("n2e-67");

@@ -107,7 +107,7 @@ export function ProductoEscalar3dExplorador({ block }: { block: ToolBlock }) {
       controls={<MatrixEditor name="Filas u, v" m={v.M} rows={2} cols={3} onChange={(M2) => setV({ M: M2 })} />}
     >
       <Readout>
-        <Stat color={MANIM.yellow} label="u · v" plain><span data-testid="tool-pe-dot">{sgn(p)}</span></Stat>
+        <Stat color={MANIM.yellow} label="u; v" plain><span data-testid="tool-pe-dot">{sgn(p)}</span></Stat>
         <Stat color={MANIM.blue} label="|u|" plain><span data-testid="tool-pe-mu">{normaTxt(u)}</span></Stat>
         <Stat color={MANIM.green} label="|v|" plain><span data-testid="tool-pe-mv">{normaTxt(w)}</span></Stat>
       </Readout>

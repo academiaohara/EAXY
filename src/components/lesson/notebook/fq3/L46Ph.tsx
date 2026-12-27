@@ -1,11 +1,13 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
-import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
+import { Samples } from "./sociedad";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
+import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
 import { Feedback } from "../derivadas-1bach/shared";
 import { num } from "../fq2/movimiento";
+import { hsub } from "../svg-sub";
 
 /** Física y Química 3.º ESO · 10 Química y sociedad · 1. Productos químicos cotidianos: ácidos, bases y pH. */
 
@@ -40,21 +42,23 @@ function PhScale({ y }: { y: number }) {
   return (
     <g>
       {COLORS.map((c, i) => (
-        <rect key={i} x={PX(i)} y={y} width={28} height={22} fill={c} opacity={0.75} />
+        <rect key={i} x={PX(i)} y={y} width={28} height={22} fill={c} opacity={0.78} />
       ))}
+      <rect x={PX(0)} y={y} width={28 * 14} height={22} rx={4} fill="none" stroke={C.ink} strokeWidth={1.3} />
+      <line x1={PX(7)} x2={PX(7)} y1={y - 3} y2={y + 25} stroke={C.ink} strokeWidth={1.6} />
       {Array.from({ length: 15 }, (_, i) => (
-        <text key={i} x={PX(i)} y={y + 38} textAnchor="middle" fontSize={11} fill={C.muted}>
+        <text key={i} x={PX(i)} y={y + 39} textAnchor="middle" fontSize={11} fontWeight={i === 7 ? 700 : 400} fill={i === 7 ? C.ink : C.muted}>
           {i}
         </text>
       ))}
-      <text x={PX(1)} y={y - 8} fontSize={12} fill={C.derivative}>
-        ácido
+      <text x={PX(0.5)} y={y - 8} fontSize={12} fontWeight={600} fill={C.derivative}>
+        ácido (&lt; 7)
       </text>
-      <text x={PX(7)} y={y - 8} textAnchor="middle" fontSize={12} fill={C.ink}>
+      <text x={PX(7)} y={y - 8} textAnchor="middle" fontSize={12} fontWeight={700} fill={C.ink}>
         neutro
       </text>
-      <text x={PX(13)} y={y - 8} textAnchor="end" fontSize={12} fill={C.curve}>
-        básico
+      <text x={PX(13.5)} y={y - 8} textAnchor="end" fontSize={12} fontWeight={600} fill={C.curve}>
+        básico (&gt; 7)
       </text>
     </g>
   );
@@ -64,8 +68,8 @@ function Marker({ ph, y, label, color, lift = 0 }: { ph: number; y: number; labe
   return (
     <g>
       <path d={`M${PX(ph)},${y} l-7,-12 h14 z`} fill={color} />
-      {lift > 0 && <line x1={PX(ph)} x2={PX(ph)} y1={y - 12} y2={y - 14 - lift} stroke={color} />}
-      <text x={PX(ph)} y={y - 18 - lift} textAnchor="middle" fontSize={12} fill={color}>
+      {lift > 0 && <line x1={PX(ph)} x2={PX(ph)} y1={y - 12} y2={y - 14 - lift} stroke={color} strokeWidth={1.3} />}
+      <text x={PX(ph)} y={y - 18 - lift} textAnchor="middle" fontSize={12} fontWeight={600} fill={color}>
         {label}
       </text>
     </g>
@@ -76,7 +80,6 @@ export default function L46Ph() {
   const [state, setState] = useNotebookState("fq3-46", INITIAL, validate);
   const result = state.checked ? checkRain(state.k) : null;
   const solved = result?.ok === true;
-  const ph = phOf(state.k);
 
   const pages: NotebookPage[] = [
     {
@@ -96,22 +99,22 @@ export default function L46Ph() {
       },
     },
     {
-      title: "Coloca la lluvia ácida",
+      title: "Identifica la lluvia ácida",
       done: solved,
       tutor: {
-        say: ["La lluvia normal tiene pH 5,6. Coloca en la escala una lluvia ácida 100 veces más ácida."],
+        say: ["La lluvia normal tiene pH 5,6. Elige la muestra 100 veces más ácida."],
         doubts: [{ id: "pista", label: "Dame una pista", message: "La escala es logarítmica: cada unidad de pH que baja, la acidez se multiplica por 10. ¿Cuántas unidades hacen 100?" }],
       },
     },
   ];
 
   return (
-    <Notebook lessonId="fq3-46" title="Productos químicos cotidianos: ácidos, bases y pH" level="Física y Química · 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
+    <Notebook lessonId="fq3-46" title="Productos químicos cotidianos: ácidos, bases y pH" level="Física y Química; 3.º ESO" pages={pages} onReset={() => setState(INITIAL)}>
       {(page, beat) => {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · ácidos y bases">La química en casa</PageHeading>
+              <PageHeading eyebrow="Explicar; ácidos y bases">La química en casa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -123,13 +126,25 @@ export default function L46Ph() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Productos ácidos y básicos de casa">
-                    <PhScale y={150} />
-                    <Marker ph={2} y={148} label="limón" color={C.derivative} />
-                    <Marker ph={3} y={118} label="vinagre" color={C.derivative} />
+                    <PhScale y={154} />
+                    <Marker ph={2} y={152} label="limón" color={C.derivative} lift={14} />
+                    <Marker ph={3.2} y={152} label="vinagre" color={C.derivative} lift={44} />
+                    <g pointerEvents="none">
+                      <g transform="translate(73 248)">
+                        <path d="M9-15Q13-34 34-28Q30-11 9-15" fill="#438960" />
+                        <circle r={24} fill="#ffdb57" stroke="#996326" strokeWidth={1.5} />
+                        <circle r={19} fill="#ffc933" stroke="#fffbea" strokeWidth={3} />
+                        {[0,45,90,135].map(a=><path key={a} transform={`rotate(${a})`} d="M-19 0H19" stroke="#fffbea" strokeWidth={2}/>)}
+                      </g>
+                    </g>
                     {beat >= 1 && (
                       <>
-                        <Marker ph={10} y={148} label="jabón" color={C.curve} />
-                        <Marker ph={12.5} y={118} label="lejía" color={C.curve} />
+                        <Marker ph={10} y={152} label="jabón" color={C.curve} lift={14} />
+                        <Marker ph={12.5} y={152} label="lejía" color={C.curve} lift={44} />
+                        <rect x={122} y={234} width={320} height={30} rx={9} fill="#fffef7" stroke={C.tangent} strokeWidth={1.2} />
+                        <text x={282} y={253} textAnchor="middle" fontSize={12.5} fontWeight={600} fill={C.tangent}>
+                          Ácido + base → sal + agua (neutralización)
+                        </text>
                       </>
                     )}
                   </svg>
@@ -140,7 +155,7 @@ export default function L46Ph() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · una escala logarítmica">La escala de pH</PageHeading>
+              <PageHeading eyebrow="Explicar; una escala logarítmica">La escala de pH</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -154,14 +169,22 @@ export default function L46Ph() {
                 </div>
                 <div>
                   <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="pH 3 y pH 5 en la escala">
-                    <PhScale y={150} />
-                    <Marker ph={5} y={148} label="pH 5" color={C.ink} />
+                    <PhScale y={136} />
+                    <Marker ph={5} y={134} label="pH 5" color={C.ink} lift={14} />
                     {beat >= 1 && (
                       <>
-                        <Marker ph={3} y={148} label="pH 3" color={C.derivative} />
-                        <path d={`M${PX(5)},${200} C${PX(4.5)},${230} ${PX(3.5)},${230} ${PX(3)},${200}`} fill="none" stroke={C.derivative} strokeDasharray="4 4" />
-                        <text x={PX(4)} y={245} textAnchor="middle" fontSize={13} fill={C.derivative}>
-                          × 10 × 10 = 100
+                        <Marker ph={3} y={134} label="pH 3" color={C.derivative} lift={14} />
+                        <path d={`M${PX(5)},186 Q${PX(4.5)},212 ${PX(4)},186`} fill="none" stroke={C.derivative} strokeWidth={1.6} strokeDasharray="3 3" />
+                        <path d={`M${PX(4)},186 Q${PX(3.5)},212 ${PX(3)},186`} fill="none" stroke={C.derivative} strokeWidth={1.6} strokeDasharray="3 3" />
+                        <text x={PX(4.5)} y={214} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.derivative}>
+                          ×10
+                        </text>
+                        <text x={PX(3.5)} y={214} textAnchor="middle" fontSize={11.5} fontWeight={600} fill={C.derivative}>
+                          ×10
+                        </text>
+                        <rect x={68} y={244} width={344} height={30} rx={9} fill={`${C.derivative}14`} stroke={C.derivative} strokeWidth={1.2} />
+                        <text x={240} y={263} textAnchor="middle" fontSize={12.5} fontWeight={700} fill={C.derivative}>
+                          {hsub("2 unidades menos ⇒ 10² = 100 veces más ácido")}
                         </text>
                       </>
                     )}
@@ -172,37 +195,19 @@ export default function L46Ph() {
           );
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Coloca la lluvia ácida</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Identifica la lluvia ácida</PageHeading>
             <div className="nb-columns">
               <div>
-                <p className="nb-lead">La lluvia normal tiene pH 5,6. ¿Qué pH tiene una lluvia ácida 100 veces más ácida?</p>
-                <p className="nb-caption">Arrastra la gota por la escala de pH.</p>
+                <p className="nb-lead">La lluvia normal tiene pH 5,6. ¿Qué muestra es 100 veces más ácida?</p>
+                <p className="nb-caption">Elige un tubo por su pH. También puedes usar las flechas izquierda y derecha.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
               <div>
-                <svg className="nb-graph" viewBox="0 0 480 320" role="img" aria-label="Reto: pH de una lluvia 100 veces más ácida">
-                  <PhScale y={150} />
-                  <Marker ph={RAIN} y={148} label="lluvia normal 5,6" color={C.muted} lift={26} />
-                  <path d={`M${PX(ph)},${200} q-12,20 0,28 q12,-8 0,-28 z`} fill={solved ? C.tangent : C.curve} opacity={0.8} />
-                  <text x={PX(ph)} y={252} textAnchor="middle" fontSize={14} fill={solved ? C.tangent : C.ink}>
-                    {`pH ${num(ph)}`}
-                  </text>
-                  <DraggablePoint
-                    x={PX(ph)}
-                    y={185}
-                    label={`Lluvia ácida con pH ${num(ph)}`}
-                    color={C.point}
-                    step={28}
-                    onMove={(mx) => {
-                      const k = Math.max(-3, Math.min(5, Math.round((PX(RAIN) - mx) / 28)));
-                      setState((s) => (s.k === k ? s : { k, checked: false }));
-                    }}
-                  />
+                <svg className="nb-graph" viewBox="0 0 480 320" role="group" aria-label="Reto: pH de una lluvia 100 veces más ácida" data-notebook-interactive>
+                  <Samples colors={COLORS} phOf={phOf} value={state.k} change={(k) => setState((s) => s.k === k ? s : { k, checked: false })} />
                 </svg>
               </div>
             </div>

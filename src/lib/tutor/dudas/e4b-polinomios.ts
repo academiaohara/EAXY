@@ -217,7 +217,7 @@ export const DUDAS_E4B_POLINOMIOS: ExerciseDoubts[] = [
   {
     id: "e4b-polinomios-resto",
     setId: "e4b-polinomios",
-    index: 2,
+    index: 3,
     course: "4.º de ESO",
     sections: [
       {
@@ -298,7 +298,7 @@ export const DUDAS_E4B_POLINOMIOS: ExerciseDoubts[] = [
   {
     id: "e4b-polinomios-factorizar",
     setId: "e4b-polinomios",
-    index: 3,
+    index: 4,
     course: "4.º de ESO",
     sections: [
       {
@@ -391,7 +391,7 @@ export const DUDAS_E4B_POLINOMIOS: ExerciseDoubts[] = [
   {
     id: "e4b-polinomios-simplificar",
     setId: "e4b-polinomios",
-    index: 4,
+    index: 8,
     course: "4.º de ESO",
     sections: [
       {
@@ -466,7 +466,7 @@ export const DUDAS_E4B_POLINOMIOS: ExerciseDoubts[] = [
   {
     id: "e4b-polinomios-sumar",
     setId: "e4b-polinomios",
-    index: 5,
+    index: 9,
     course: "4.º de ESO",
     sections: [
       {
@@ -539,6 +539,241 @@ export const DUDAS_E4B_POLINOMIOS: ExerciseDoubts[] = [
               { say: "Lo damos también al resultado.", tex: String.raw`\frac{10 - 1}{4 - 1} = \frac{9}{3} = 3` },
             ],
             result: { say: "Coinciden: la suma está bien." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-polinomios-identidades",
+    setId: "e4b-polinomios",
+    index: 2,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pob4-identidades-1a",
+            question: "¿De dónde sale −12x?",
+            steps: [
+              { say: "Calculamos el doble producto: 2 · 2x · 3 = 12x, con signo menos." },
+            ],
+            result: { say: "4x² − 12x + 9." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pob4-identidades-2a",
+            question: "¿Por qué no hay término con x?",
+            steps: [
+              { say: "Multiplicamos todo con todo: +6x y −6x se anulan." },
+            ],
+            result: { say: "4x² − 9." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pob4-identidades-3a",
+            question: "¿Por qué +9 al final?",
+            steps: [
+              { say: "Restamos −9, que es sumar 9." },
+            ],
+            result: { say: "−12x + 18." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-polinomios-valor-k",
+    setId: "e4b-polinomios",
+    index: 5,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pob4-valor-k-1a",
+            question: "¿Por qué P(3)?",
+            steps: [
+              { say: "Recordamos que el resto de dividir entre x − a es P(a): queremos resto cero." },
+            ],
+            result: { say: "P(3) = 0." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pob4-valor-k-2a",
+            question: "¿Cómo salen 27 y 18?",
+            steps: [
+              { say: "Calculamos 3³ = 27 y 2 · 3² = 18." },
+            ],
+            result: { say: "27 − 18 + 3k + 6." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pob4-valor-k-3a",
+            question: "¿Cómo lo compruebo?",
+            steps: [
+              { say: "Dividimos por Ruffini x³ − 2x² − 5x + 6 entre x − 3 y nos da resto 0." },
+            ],
+            result: { say: "Es divisible." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-polinomios-bicuadrado",
+    setId: "e4b-polinomios",
+    index: 6,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pob4-bicuadrado-1a",
+            question: "¿Para qué el cambio?",
+            steps: [
+              { say: "Vemos que solo hay potencias pares: con z = x² nos queda de segundo grado." },
+            ],
+            result: { say: "Raíces z = 1 y z = 4." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pob4-bicuadrado-2a",
+            question: "¿Por qué volvemos a x?",
+            steps: [
+              { say: "Deshacemos el cambio porque nos piden el polinomio en x." },
+            ],
+            result: { say: "(x² − 1)(x² − 4)." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pob4-bicuadrado-3a",
+            question: "¿Cómo compruebo las raíces?",
+            steps: [
+              { say: "Sustituimos x = 2: 16 − 20 + 4 = 0." },
+            ],
+            result: { say: "Raíces 1, −1, 2 y −2." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-polinomios-producto-fracciones",
+    setId: "e4b-polinomios",
+    index: 7,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pob4-producto-fracciones-1a",
+            question: "¿Por qué factorizar antes?",
+            steps: [
+              { say: "Buscamos factores comunes para tachar: sin factorizar no los vemos." },
+            ],
+            result: { say: "Suma por diferencia y factor común." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pob4-producto-fracciones-2a",
+            question: "¿Por qué no multiplicamos ya?",
+            steps: [
+              { say: "Dejamos los productos indicados para poder simplificar." },
+            ],
+            result: { say: "Así se ve qué se repite." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pob4-producto-fracciones-3a",
+            question: "¿Qué se tacha?",
+            steps: [
+              { say: "Tachamos x + 1 y x − 3, que están arriba y abajo." },
+            ],
+            result: { say: "Queda x(x + 3)." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "e4b-polinomios-caja",
+    setId: "e4b-polinomios",
+    index: 10,
+    course: "4.º de ESO",
+    sections: [
+      {
+        at: 1,
+        doubts: [
+          {
+            id: "pob4-caja-1a",
+            question: "¿Por qué 20 − 2x?",
+            steps: [
+              { say: "Quitamos un cuadrado en cada extremo del lado: x por la izquierda y x por la derecha." },
+            ],
+            result: { say: "Base de lado 20 − 2x." },
+          },
+        ],
+      },
+      {
+        at: 2,
+        doubts: [
+          {
+            id: "pob4-caja-2a",
+            question: "¿Por qué la altura es x?",
+            steps: [
+              { say: "Doblamos hacia arriba las pestañas, que miden x." },
+            ],
+            result: { say: "V = x(20 − 2x)²." },
+          },
+        ],
+      },
+      {
+        at: 3,
+        doubts: [
+          {
+            id: "pob4-caja-3a",
+            question: "¿Qué valores puede tomar x?",
+            steps: [
+              { say: "Pensamos que la base tiene que existir: 20 − 2x > 0." },
+            ],
+            result: { say: "x entre 0 y 10." },
           },
         ],
       },

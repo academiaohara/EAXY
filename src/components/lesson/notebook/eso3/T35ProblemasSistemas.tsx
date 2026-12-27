@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, INK, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -168,7 +168,7 @@ export default function T35ProblemasSistemas() {
         if (page === 0) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · método de resolución">Cuatro pasos y test con penalización</PageHeading>
+              <PageHeading eyebrow="Explicar; método de resolución">Cuatro pasos y test con penalización</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -236,7 +236,7 @@ export default function T35ProblemasSistemas() {
         if (page === 1) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · rebajas encadenadas en dos prendas">Sistemas con porcentajes</PageHeading>
+              <PageHeading eyebrow="Explicar; rebajas encadenadas en dos prendas">Sistemas con porcentajes</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -248,7 +248,7 @@ export default function T35ProblemasSistemas() {
                     <Formula tex="0{,}82(70 - y) + 0{,}78y = 55{,}72 \;\Rightarrow\; -0{,}04y = -1{,}68 \;\Rightarrow\; y = 42" />
                   </Reveal>
                   <Reveal at={2} beat={beat}>
-                    <Note tone="green">Camiseta: 28 € · Pantalón: 42 € (22,96 + 32,76 = 55,72 € ✓).</Note>
+                    <Note tone="green">Camiseta: 28 €; Pantalón: 42 € (22,96 + 32,76 = 55,72 € ✓).</Note>
                   </Reveal>
                 </div>
                 <div>
@@ -302,7 +302,7 @@ export default function T35ProblemasSistemas() {
         if (page === 2) {
           return (
             <>
-              <PageHeading eyebrow="Explicar · envases y unidades">Cajas de bombones y conteo</PageHeading>
+              <PageHeading eyebrow="Explicar; envases y unidades">Cajas de bombones y conteo</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p>
@@ -376,7 +376,7 @@ export default function T35ProblemasSistemas() {
 
         return (
           <>
-            <PageHeading eyebrow="Construye y comprueba · sin respuestas escritas">Hamburguesas y refrescos</PageHeading>
+            <PageHeading eyebrow="Construye y comprueba; sin respuestas escritas">Hamburguesas y refrescos</PageHeading>
             <div className="nb-columns">
               <div>
                 <p>
@@ -385,12 +385,10 @@ export default function T35ProblemasSistemas() {
                 </p>
                 <p>Arrastra las dos barras para ajustar el precio de cada producto (en pasos de 0,1 €).</p>
                 <Note tone="blue">
-                  Hamburguesa (h): {es(state.burger)} € · Refresco (r): {es(state.drink)} €
+                  Hamburguesa (h): {es(state.burger)} €; Refresco (r): {es(state.drink)} €
                 </Note>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

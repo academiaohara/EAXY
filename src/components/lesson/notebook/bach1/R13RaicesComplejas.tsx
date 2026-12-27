@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -86,7 +86,7 @@ export default function R13RaicesComplejas() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cuántas raíces">Un complejo tiene n raíces n-ésimas</PageHeading>
+              <PageHeading eyebrow="Explicar; cuántas raíces">Un complejo tiene n raíces n-ésimas</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Las raíces cuartas de 16:</p>
@@ -128,7 +128,7 @@ export default function R13RaicesComplejas() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · fórmula">La fórmula de las raíces</PageHeading>
+              <PageHeading eyebrow="Explicar; fórmula">La fórmula de las raíces</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -156,7 +156,7 @@ export default function R13RaicesComplejas() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · un ejemplo">Ejemplo: la raíz cúbica de −1</PageHeading>
+              <PageHeading eyebrow="Explicar; un ejemplo">Ejemplo: la raíz cúbica de −1</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -201,16 +201,14 @@ export default function R13RaicesComplejas() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Las raíces cúbicas de 8</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Las raíces cúbicas de 8</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   Coloca las <strong>tres raíces cúbicas de 8</strong>. Arrastra cada punto o usa ↑↓ para el módulo y ←→ para girar.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

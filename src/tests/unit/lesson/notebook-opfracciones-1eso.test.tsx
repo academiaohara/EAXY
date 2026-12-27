@@ -12,7 +12,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("1.º ESO · Operaciones con fracciones", () => {
+describe("1.º ESO; Operaciones con fracciones", () => {
   it("las cuatro lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("operaciones-fracciones-comun-denominador")).toBe("n1e-29");
     expect(notebookTopicForLesson("operaciones-fracciones-suma-resta")).toBe("n1e-30");

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { CartesianPlane, DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -104,7 +104,7 @@ export default function N33Proporcionalidad() {
           const pts = [1, 2, 3, 4];
           return (
             <>
-              <PageHeading eyebrow="Explicar · mismo cociente">Proporcionalidad directa</PageHeading>
+              <PageHeading eyebrow="Explicar; mismo cociente">Proporcionalidad directa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Un balón cuesta 12 €.</p>
@@ -163,7 +163,7 @@ export default function N33Proporcionalidad() {
           const shown = beat === 0 ? 2 : 5;
           return (
             <>
-              <PageHeading eyebrow="Explicar · mismo producto">Proporcionalidad inversa</PageHeading>
+              <PageHeading eyebrow="Explicar; mismo producto">Proporcionalidad inversa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">El heno de una granja da para 60 días a un caballo.</p>
@@ -193,7 +193,7 @@ export default function N33Proporcionalidad() {
                       );
                     })}
                     <text x={240} y={308} textAnchor="middle" fontSize={13} fill={C.muted}>
-                      ancho: caballos · alto: días
+                      ancho: caballos; alto: días
                     </text>
                   </svg>
                 </div>
@@ -204,7 +204,7 @@ export default function N33Proporcionalidad() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cociente o producto">Cómo reconocer cada relación</PageHeading>
+              <PageHeading eyebrow="Explicar; cociente o producto">Cómo reconocer cada relación</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -245,15 +245,13 @@ export default function N33Proporcionalidad() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Una relación inversa</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Una relación inversa</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">Arrastra cada punto arriba o abajo para que en todos x · y = 24.</p>
                 <p className="nb-caption">Los puntos se mueven de 1 en 1.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

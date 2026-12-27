@@ -14,7 +14,7 @@ afterEach(cleanup);
 const openAt = (id: string, page: number) =>
   localStorage.setItem(notebookKey(`reading:${id}`), JSON.stringify({ page, visited: [page] }));
 
-describe("2.º ESO · 10 Medida del volumen", () => {
+describe("2.º ESO; 10 Medida del volumen", () => {
   it("las cinco lecciones del tema abren su libreta", () => {
     expect(notebookTopicForLesson("unidades-volumen-2eso")).toBe("n2e-55");
     expect(notebookTopicForLesson("volumen-prismas-cilindros-2eso")).toBe("n2e-56");

@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -122,7 +122,7 @@ export default function N18DivisionDecimales() {
         if (page === 0)
           return (
             <>
-              <PageHeading eyebrow="Explicar · la coma sube al cociente">Dividir entre un natural</PageHeading>
+              <PageHeading eyebrow="Explicar; la coma sube al cociente">Dividir entre un natural</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Cuatro hermanos se reparten 35 €.</p>
@@ -156,7 +156,7 @@ export default function N18DivisionDecimales() {
         if (page === 1)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cociente periódico">Cuando la división no termina</PageHeading>
+              <PageHeading eyebrow="Explicar; cociente periódico">Cuando la división no termina</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">De 7,3 m de tela salen 3 vestidos iguales.</p>
@@ -189,7 +189,7 @@ export default function N18DivisionDecimales() {
         if (page === 2)
           return (
             <>
-              <PageHeading eyebrow="Explicar · cambiar de unidad">Divisor decimal</PageHeading>
+              <PageHeading eyebrow="Explicar; cambiar de unidad">Divisor decimal</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una cinta de 7,5 m se corta en trozos de 0,25 m.</p>
@@ -237,7 +237,7 @@ export default function N18DivisionDecimales() {
           const digits = ["1", "5", "3"];
           return (
             <>
-              <PageHeading eyebrow="Explicar · la coma hacia la izquierda">Entre 10, 100, 1 000</PageHeading>
+              <PageHeading eyebrow="Explicar; la coma hacia la izquierda">Entre 10, 100, 1 000</PageHeading>
               <div className="nb-columns">
                 <div>
                   <Reveal at={0} beat={beat}>
@@ -291,7 +291,7 @@ export default function N18DivisionDecimales() {
         const solved = result?.ok === true;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">Corta la cinta</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">Corta la cinta</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
@@ -300,9 +300,7 @@ export default function N18DivisionDecimales() {
                 </p>
                 <p className="nb-caption">M se mueve de 5 cm en 5 cm.</p>
                 <div className="nb-controls" data-notebook-interactive>
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>

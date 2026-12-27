@@ -1,6 +1,6 @@
 "use client";
 
-import { Notebook, Reveal, type NotebookPage } from "../notebook";
+import { Notebook, Reveal, type NotebookPage, CheckButton } from "../notebook";
 import { DraggablePoint, Formula, Note, PageHeading, Sketch } from "../primitives";
 import { useNotebookState } from "../state";
 import { C } from "../kit";
@@ -92,7 +92,7 @@ export default function A86SemejanzaRectangulos() {
           const t2: [P, P, P] = [[9, 2], [19, 2], [19, r2(2 + 10 * Math.tan((28 * Math.PI) / 180))]];
           return (
             <>
-              <PageHeading eyebrow="Explicar · triángulos rectángulos">Un ángulo agudo basta</PageHeading>
+              <PageHeading eyebrow="Explicar; triángulos rectángulos">Un ángulo agudo basta</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">
@@ -138,7 +138,7 @@ export default function A86SemejanzaRectangulos() {
           const H: P = [r2(Cc[0] + (B[0] - Cc[0]) * t), r2(Cc[1] + (B[1] - Cc[1]) * t)];
           return (
             <>
-              <PageHeading eyebrow="Explicar · altura sobre la hipotenusa">La altura sobre la hipotenusa</PageHeading>
+              <PageHeading eyebrow="Explicar; altura sobre la hipotenusa">La altura sobre la hipotenusa</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Triángulo rectángulo de catetos 3 y 4 e hipotenusa 5.</p>
@@ -184,7 +184,7 @@ export default function A86SemejanzaRectangulos() {
           // Vara de 1 m con sombra de 1,5 m y árbol con sombra de 12 m (1 m = 1 casilla, suelo en y = 1).
           return (
             <>
-              <PageHeading eyebrow="Explicar · un problema">Medir alturas con sombras</PageHeading>
+              <PageHeading eyebrow="Explicar; un problema">Medir alturas con sombras</PageHeading>
               <div className="nb-columns">
                 <div>
                   <p className="nb-lead">Una vara de 1 m da una sombra de 1,5 m. En el mismo instante, un árbol da una sombra de 12 m.</p>
@@ -239,16 +239,14 @@ export default function A86SemejanzaRectangulos() {
         const ink = solved ? C.tangent : C.point;
         return (
           <>
-            <PageHeading eyebrow="Tu construcción · sin respuestas escritas">La vara de Tales</PageHeading>
+            <PageHeading eyebrow="Tu construcción; sin respuestas escritas">La vara de Tales</PageHeading>
             <div className="nb-columns">
               <div>
                 <p className="nb-lead">
                   El edificio da una sombra de 12 m. Arrastra la vara, de <strong>1,5 m</strong>, hasta que la punta de su sombra coincida con la del edificio.
                 </p>
                 <div className="nb-controls" data-notebook-interactive="true">
-                  <button type="button" onClick={() => setState((s) => ({ ...s, checked: true }))}>
-                    Comprobar construcción
-                  </button>
+                  <CheckButton onClick={() => setState((s) => ({ ...s, checked: true }))} />
                 </div>
                 <Feedback result={result} />
               </div>
