@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogOutIcon } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { AppSwitcher } from "@/components/layout/app-switcher";
 import { Button } from "@/components/ui/button";
 import { UNIVERSITY_NAV_ITEMS, UniversityNav } from "@/components/university/university-nav";
 import { signOut } from "@/lib/auth/adult-actions";
@@ -38,6 +39,7 @@ export async function UniversityHeader({
         <BrandLogo className="justify-self-start" tone={tone} section="university" />
         <UniversityNav items={UNIVERSITY_NAV_ITEMS} tone={tone} />
         <div className="flex items-center justify-self-end gap-2">
+          <AppSwitcher tone={tone} />
           {user ? (
             <form action={signOut}>
               <Button

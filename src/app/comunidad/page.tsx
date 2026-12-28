@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { DegreeLogo } from "@/components/comunidad/degree-logos";
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { AppSwitcher } from "@/components/layout/app-switcher";
 import { OrbitMark } from "@/components/marketing/orbit-mark";
 import {
   APUNTES_COMMUNITY,
@@ -69,6 +70,7 @@ export default function ComunidadPage() {
             <Link href={BRAND_HOME.university} className="rounded-full px-4 py-2 transition hover:bg-white/10 hover:text-white">
               {BRAND.university}
             </Link>
+            <AppSwitcher tone="dark" />
           </nav>
         </header>
 

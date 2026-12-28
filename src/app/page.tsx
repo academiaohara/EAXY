@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandLogo } from "@/components/layout/brand-logo";
+import { AppSwitcher } from "@/components/layout/app-switcher";
 import { OrbitMark } from "@/components/marketing/orbit-mark";
 import { SchoolCard } from "@/components/marketing/school-card";
 import { BRAND, BRAND_HOME } from "@/lib/brand/illi";
@@ -29,6 +30,7 @@ export default function LandingPage() {
           >
             Entrar
           </Link>
+          <AppSwitcher tone="dark" />
         </nav>
       </header>
 
