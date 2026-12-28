@@ -1,0 +1,159 @@
+.sky {
+  background:
+    radial-gradient(
+      ellipse at 75% 42%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 44%
+    ),
+    radial-gradient(ellipse at 82% 65%, #23275b, transparent 53%),
+    linear-gradient(125deg, #090f23, #101737 70%, #0a1127);
+  color: white;
+  overflow: hidden;
+}
+.frame {
+  width: min(86%, 1360px);
+  margin: auto;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(22px, 4vh, 52px) 0 clamp(32px, 6vh, 76px);
+}
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: clamp(32px, 6vh, 54px) 0;
+  min-height: min(41vw, 65vh, 630px);
+}
+.copy {
+  z-index: 1;
+  width: 52%;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(10px, 0.92vw, 14px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+.label span {
+  width: 27px;
+  height: 1px;
+  background: currentColor;
+}
+.copy h1 {
+  margin: 0.29em 0;
+  font-size: clamp(46px, 6.25vw, 98px);
+  font-weight: 450;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.copy em {
+  color: var(--accent);
+  font-weight: 400;
+}
+.description {
+  max-width: min(90%, 49ch);
+  color: #c3cbe1;
+  font-size: clamp(16px, 1.31vw, 20px);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 26px;
+  background: white;
+  color: #0e1530;
+  font-weight: 600;
+  border-radius: 40px;
+  margin-top: clamp(24px, 4vh, 44px);
+  transition: background 0.2s;
+}
+.action:hover {
+  background: var(--accent);
+}
+.art {
+  position: absolute;
+  width: min(56%, 95vh);
+  left: 76%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.art svg {
+  overflow: visible;
+}
+.programs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1vw;
+  position: relative;
+}
+.programs button {
+  display: flex;
+  align-items: center;
+  gap: 1.2vw;
+  border: 1px solid #ffffff24;
+  border-radius: 18px;
+  padding: clamp(16px, 1.55vw, 26px);
+  background: #ffffff05;
+  cursor: pointer;
+  text-align: left;
+  font-size: clamp(14px, 1.25vw, 20px);
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.programs button:hover {
+  background: #ffffff10;
+}
+.programs button[aria-current] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+.programs svg {
+  color: var(--accent);
+  width: 1.65em;
+  height: 1.65em;
+  flex: none;
+}
+.programs small {
+  display: block;
+  font-size: 0.79em;
+  font-weight: 400;
+  color: #b6bfd9;
+  margin-top: 3px;
+}
+@media (min-width: 768px) and (width < 1080px) {
+  .frame {
+    width: 92%;
+  }
+  .programs button {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy {
+    animation: appear 0.35s ease-out;
+  }
+  .art svg {
+    animation: drift 9s ease-in-out infinite alternate;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateY(-10px);
+  }
+}
