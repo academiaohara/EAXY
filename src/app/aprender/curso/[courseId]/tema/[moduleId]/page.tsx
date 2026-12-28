@@ -1,5 +1,6 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { CourseWorkspace } from "@/components/learning/course-workspace";
+import { StudyBackground } from "@/components/study/study-background";
 import { getAuthenticatedUserIdOrNull } from "@/lib/classrooms/authorization";
 import { getCourseOutline } from "@/lib/curriculum/queries";
 import { resolveModuleRef } from "@/lib/curriculum/resolve-ref";
@@ -34,13 +35,15 @@ export default async function CourseTopicPage({ params, searchParams }: CourseTo
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 py-8 lg:px-10">
-      <CourseWorkspace
-        initialMode={modo === "ejercicios" ? "ejercicios" : "lecciones"}
-        outline={outline}
-        activeModuleId={resolved.id}
-        mergeLocalProgress={!studentId}
-      />
-    </div>
+    <StudyBackground>
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 py-8 lg:px-10">
+        <CourseWorkspace
+          initialMode={modo === "ejercicios" ? "ejercicios" : "lecciones"}
+          outline={outline}
+          activeModuleId={resolved.id}
+          mergeLocalProgress={!studentId}
+        />
+      </div>
+    </StudyBackground>
   );
 }

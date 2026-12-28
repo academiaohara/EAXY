@@ -1,9 +1,7 @@
 import Link from "next/link";
 import {
   ArrowRightIcon,
-  ArrowUpRightIcon,
   BookOpenIcon,
-  ChevronDownIcon,
   LayersIcon,
 } from "lucide-react";
 import type { CourseCatalogEntry } from "@/lib/curriculum/types";
@@ -35,54 +33,56 @@ function CourseMeta({ course }: { course: CourseCatalogEntry }) {
   );
 }
 
-/**
- * Nombre del año en una sola pieza: numeral grande + etapa («4º ESO»).
- * Es el único sitio donde aparece el año, para no repetirlo.
- */
-function YearTitle({
+/** Curso disponible: una franja que abre directamente el temario. */
+function CourseLink({
+  course,
   label,
-  muted,
-  textClass,
-  as: Tag = "h3",
+  subject,
 }: {
-  label: string;
-  muted?: boolean;
-  textClass: string;
-  as?: "h3" | "span";
+  course: CourseCatalogEntry;
+  label: string | null;
+  subject: SubjectKey;
 }) {
-  const [number, ...rest] = label.split(" ");
+  const theme = SUBJECT_THEME[subject];
+  const math = subject === "matematicas";
   return (
-    <Tag className="flex items-baseline gap-2 leading-none">
-      <span className="sr-only">{label}</span>
-      <span
-        className={cn(
-          "font-brand text-[2.75rem] font-medium tracking-tight",
-          muted ? "text-ink/20" : textClass,
-        )}
-        aria-hidden
-      >
-        {number}
-        <span className="align-super text-xl">º</span>
+    <Link
+      href={courseHref(course.slug)}
+      data-testid={`course-link-${course.id}`}
+      className={cn(
+        "group flex flex-1 items-center outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-brand/60",
+        math
+          ? "gap-2 rounded-2xl px-4 py-3 hover:bg-violet-100 lg:px-5"
+          : "gap-4 px-6 py-5 hover:bg-paper",
+        math && label && "bg-violet-50/80",
+        math && !label && "after:absolute after:inset-0 after:rounded-2xl hover:bg-transparent",
+      )}
+    >
+      <span className="min-w-0">
+        {math && !label ? <span className="sr-only">{course.title}</span> : null}
+        {label ? <span className={cn("mb-1 block font-semibold", theme.text)}>{label}</span> : null}
+        <CourseMeta course={course} />
       </span>
-      <span
-        className={cn(
-          "font-brand text-xl font-medium tracking-tight",
-          muted ? "text-ink/40" : "text-ink",
-        )}
-        aria-hidden
-      >
-        {rest.join(" ")}
+      <span className={cn(
+        "ml-auto inline-flex shrink-0 items-center gap-2",
+        math && "rounded-full text-sm font-semibold text-violet-700 transition group-hover:bg-violet-600 group-hover:text-white",
+        math && (label ? "bg-white p-2" : "bg-violet-50 px-4 py-2"),
+        !math && "text-ink-muted/50 group-hover:text-ink",
+      )}>
+        {math && !label ? "Ver temario" : null}
+        <ArrowRightIcon className="size-4 transition group-hover:translate-x-0.5" aria-hidden />
       </span>
-    </Tag>
+    </Link>
   );
 }
 
 export function CourseLevelCatalog({ courses, subject }: CourseLevelCatalogProps) {
   const groups = groupCoursesByLevel(courses);
   const theme = SUBJECT_THEME[subject];
+  const math = subject === "matematicas";
 
   return (
-    <section className="space-y-10" data-testid="course-catalog" aria-label="Cursos por año">
+    <section className="space-y-8" data-testid="course-catalog" aria-label="Cursos por año">
       {(["ESO", "Bachillerato", "Otros"] as const).map((stage) => {
         const stageGroups = groups.filter((group) => group.stage === stage);
         if (stageGroups.length === 0) {
@@ -90,131 +90,60 @@ export function CourseLevelCatalog({ courses, subject }: CourseLevelCatalogProps
         }
 
         return (
-          <div key={stage} className="space-y-4">
-            <header className="flex items-center gap-4">
-              <h2 className="text-[0.72rem] font-bold uppercase tracking-[0.2em] text-ink-muted">
-                {stage}
-              </h2>
-              <span className="h-px flex-1 bg-border" aria-hidden />
-            </header>
+          <div key={stage} className="space-y-3">
+            <h2 className={math
+              ? "flex items-center gap-4 font-brand text-2xl font-medium tracking-tight text-ink after:h-px after:flex-1 after:bg-border"
+              : "text-[0.72rem] font-bold uppercase tracking-[0.2em] text-ink-muted"}>
+              {stage}
+            </h2>
 
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className={math ? "space-y-3" : "divide-y divide-border overflow-hidden rounded-2xl border border-border bg-white"}>
               {stageGroups.map((group) => {
-                const onlyCourse = group.courses.length === 1 ? group.courses[0] : null;
-                const hasAvailable = group.courses.some((course) => course.lessonCount > 0);
-                const shell = cn(
-                  "relative overflow-hidden rounded-[1.5rem] border bg-white",
-                  hasAvailable ? "border-border" : "border-dashed border-border bg-white/60",
-                );
-
-                if (onlyCourse && onlyCourse.lessonCount > 0) {
-                  return (
-                    <Link
-                      id={group.key}
-                      key={group.key}
-                      href={courseHref(onlyCourse.slug)}
-                      data-testid={`course-link-${onlyCourse.id}`}
-                      className={cn(
-                        shell,
-                        "group flex flex-col gap-4 p-6 outline-none transition duration-300 hover:-translate-y-0.5 hover:border-indigo-brand/20 hover:shadow-[0_26px_50px_-36px_rgb(88_86_214/0.6)] focus-visible:ring-2 focus-visible:ring-indigo-brand/40",
-                      )}
-                    >
-                      <span
-                        className={cn("absolute inset-x-0 top-0 h-1 bg-gradient-to-r", theme.bar)}
-                        aria-hidden
-                      />
-                      <div className="flex items-start justify-between gap-3">
-                        <YearTitle label={group.label} textClass={theme.text} />
-                        <ArrowUpRightIcon
-                          className="size-4 shrink-0 text-ink-muted/50 transition group-hover:text-indigo-brand"
-                          aria-hidden
-                        />
-                      </div>
-                      <CourseMeta course={onlyCourse} />
-                    </Link>
-                  );
-                }
-
-                if (!hasAvailable) {
-                  return (
-                    <article
-                      id={group.key}
-                      key={group.key}
-                      data-testid={`course-level-${group.key}`}
-                      className={cn(shell, "flex flex-col gap-4 p-6")}
-                    >
-                      <YearTitle label={group.label} muted textClass={theme.text} />
-                      <span className="text-xs font-medium text-ink-muted">Próximamente</span>
-                    </article>
-                  );
-                }
-
-                const variants = group.courses.map((course) => getCourseVariantLabel(course.title));
+                const open = group.courses.filter((course) => course.lessonCount > 0);
 
                 return (
-                  <details
+                  <article
                     id={group.key}
                     key={group.key}
                     data-testid={`course-level-${group.key}`}
                     className={cn(
-                      shell,
-                      "group/details open:md:col-span-2 open:xl:col-span-4",
+                      "flex scroll-mt-24 items-stretch",
+                      math
+                        ? "relative min-h-[4.5rem] rounded-3xl border border-border bg-white p-2 shadow-[0_6px_18px_-14px_#30397155] transition-colors focus-within:border-violet-400"
+                        : "min-h-20",
+                      math && open.length > 0 && "hover:border-violet-300",
                     )}
                   >
-                    <summary className="flex cursor-pointer list-none flex-col gap-4 p-6 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-indigo-brand/35 [&::-webkit-details-marker]:hidden">
-                      <span
-                        className={cn("absolute inset-x-0 top-0 h-1 bg-gradient-to-r", theme.bar)}
-                        aria-hidden
-                      />
-                      <span className="flex items-start justify-between gap-3">
-                        <YearTitle as="span" label={group.label} textClass={theme.text} />
-                        <ChevronDownIcon
-                          className="size-4 shrink-0 text-ink-muted/60 transition group-open/details:rotate-180"
-                          aria-hidden
-                        />
+                    <h3
+                      className={cn(
+                        "flex shrink-0 items-center font-brand font-medium tracking-tight",
+                        math
+                          ? "w-44 gap-4 px-3 text-xl before:h-7 before:w-1 before:rounded-full before:bg-violet-400 lg:w-60 lg:px-5 lg:text-2xl"
+                          : "w-56 border-r border-border px-6 text-2xl",
+                        open.length > 0 ? (math ? "text-ink" : theme.text) : "text-ink/30",
+                      )}
+                    >
+                      {group.label}
+                    </h3>
+                    {open.length === 0 ? (
+                      <span className="flex items-center px-6 text-xs font-medium text-ink-muted">
+                        Próximamente
                       </span>
-                      <span className="text-xs font-medium text-ink-muted">
-                        {variants.length} itinerarios: {variants.join("; ")}
-                      </span>
-                    </summary>
-                    <div className="grid gap-3 border-t border-border bg-paper/70 p-4 md:grid-cols-2 xl:grid-cols-3">
-                      {group.courses.map((course) => {
-                        const label = getCourseVariantLabel(course.title);
-                        if (course.lessonCount === 0) {
-                          return (
-                            <div
-                              key={course.id}
-                              className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-border bg-white/60 px-5 py-4"
-                            >
-                              <h3 className="font-semibold text-ink/50">{label}</h3>
-                              <span className="text-[11px] font-semibold text-ink-muted">
-                                Próximamente
-                              </span>
-                            </div>
-                          );
-                        }
-                        return (
-                          <Link
+                    ) : (
+                      <div className={cn("flex flex-1", math ? "gap-2" : "divide-x divide-border")}>
+                        {open.map((course) => (
+                          <CourseLink
                             key={course.id}
-                            href={courseHref(course.slug)}
-                            data-testid={`course-link-${course.id}`}
-                            className="group/variant flex items-center justify-between gap-3 rounded-2xl border border-border bg-white px-5 py-4 outline-none transition hover:border-indigo-brand/30 hover:shadow-[0_18px_40px_-30px_rgb(88_86_214/0.6)] focus-visible:ring-2 focus-visible:ring-indigo-brand/35"
-                          >
-                            <span className="min-w-0">
-                              <h3 className="font-semibold text-ink">{label}</h3>
-                              <span className="mt-1 block">
-                                <CourseMeta course={course} />
-                              </span>
-                            </span>
-                            <ArrowRightIcon
-                              className="size-4 shrink-0 text-ink-muted transition-transform group-hover/variant:translate-x-0.5 group-hover/variant:text-indigo-brand"
-                              aria-hidden
-                            />
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </details>
+                            course={course}
+                            label={
+                              group.courses.length > 1 ? getCourseVariantLabel(course.title) : null
+                            }
+                            subject={subject}
+                          />
+                        ))}
+                      </div>
+                    )}
+                  </article>
                 );
               })}
             </div>

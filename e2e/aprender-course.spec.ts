@@ -33,7 +33,6 @@ async function openCourseCatalog(page: Page) {
 
 async function openCourseTopic(page: Page) {
   await openCourseCatalog(page);
-  await page.getByTestId("course-level-4-eso").locator("summary").click();
   await expect(page.getByRole("link", { name: /Opción A/ })).toBeVisible();
   await page.getByTestId(`course-link-${DEMO_COURSE_ID}`).click();
   await expect(page).toHaveURL(

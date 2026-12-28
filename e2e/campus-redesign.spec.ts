@@ -21,7 +21,6 @@ test("inicio conduce a 4 ESO, revela sus variantes y conserva la URL del curso",
   );
 
   const level = page.getByTestId("course-level-4-eso");
-  await level.locator("summary").click();
   await expect(level.getByRole("link", { name: /Opción A/ })).toBeVisible();
   await expect(level.getByRole("link", { name: /Opción B/ })).toBeVisible();
 
