@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AppNav } from "@/components/layout/app-nav";
+import { AppSwitcher } from "@/components/layout/app-switcher";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { SearchCommand } from "@/components/search/search-command";
 import { signOut } from "@/lib/auth/adult-actions";
@@ -40,6 +41,7 @@ export async function SiteHeader({
 
         <div className="flex items-center justify-self-end gap-2">
           <SearchCommand tone={tone} />
+          <AppSwitcher tone={tone} />
           {user ? (
             <>
               <form action={signOut}>

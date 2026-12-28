@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LogOutIcon, UserRoundIcon } from "lucide-react";
 import { AppNav } from "@/components/layout/app-nav";
+import { AppSwitcher } from "@/components/layout/app-switcher";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { SearchCommand } from "@/components/search/search-command";
 import { GuestProgressBanner } from "@/components/layout/guest-progress-banner";
@@ -44,6 +45,7 @@ export async function AppShell({ children }: AppShellProps) {
 
             <div className="flex items-center justify-self-end gap-2 sm:gap-3">
               <SearchCommand tone="dark" />
+              <AppSwitcher tone="dark" />
               {user ? (
                 <>
                   <Link
