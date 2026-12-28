@@ -66,5 +66,6 @@ test("la portada de illi education reparte a school y university", async ({ page
 
   await expect(page).toHaveTitle(/illi education/);
   await expect(page.getByRole("link", { name: "Entrar en illi school" })).toHaveAttribute("href", "/school");
+  await page.getByTestId("landing-tab-university").click();
   await expect(page.getByRole("link", { name: "Entrar en illi university" })).toHaveAttribute("href", "/universidad");
 });
