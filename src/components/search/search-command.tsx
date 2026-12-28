@@ -314,7 +314,7 @@ export function SearchLauncher({ className }: { className?: string }) {
       )}
     >
       <SearchIcon className="size-5 text-indigo-brand" aria-hidden />
-      <span className="flex-1">¿Qué quieres estudiar hoy? Busca un tema o una lección…</span>
+      <span className="flex-1">Busca un tema o una lección…</span>
       <kbd className="rounded-md border border-border px-1.5 py-0.5 text-[10px] font-semibold">Ctrl K</kbd>
     </button>
   );

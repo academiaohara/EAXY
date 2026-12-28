@@ -1,3 +1,4 @@
+import { StudyBackground } from "@/components/study/study-background";
 import type { Metadata } from "next";
 import { SubjectCards } from "@/components/learning/subject-cards";
 import { PageHero } from "@/components/layout/page-hero";
@@ -9,14 +10,16 @@ export default async function ExplorarPage() {
   const catalog = await getCourseCatalog();
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-10 px-6 py-10 lg:px-10 lg:py-12">
-      <PageHero
-        breadcrumbs={[{ label: "Mi curso", href: "/aprender" }, { label: "Explorar" }]}
-        eyebrow="Explorar"
-        title="Todos los cursos"
-        description="Abre cualquier asignatura y cualquier año: para repasar lo de cursos anteriores o adelantarte."
-      />
-      <SubjectCards courses={catalog} />
-    </div>
+    <StudyBackground>
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-7 px-6 py-8 lg:px-10 lg:py-10">
+        <PageHero
+          breadcrumbs={[{ label: "Mi curso", href: "/aprender" }, { label: "Explorar" }]}
+          className="border-0 pb-0"
+          title="Todos los cursos"
+          description="Elige una casilla para abrir el curso o pulsa el nombre de una asignatura para ver todos sus niveles."
+        />
+        <SubjectCards courses={catalog} />
+      </div>
+    </StudyBackground>
   );
 }

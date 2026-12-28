@@ -7,13 +7,24 @@ import { SUBJECT_ICONS } from "@/components/layout/subject-icons";
 import { Button } from "@/components/ui/button";
 import { useSaveStudyProfile } from "@/components/study/use-study-profile";
 import { sortModules } from "@/lib/curriculum/course-navigation";
-import { findNextLesson, getCourseProgress } from "@/lib/curriculum/course-progress";
+import {
+  findNextLesson,
+  getCourseProgress,
+} from "@/lib/curriculum/course-progress";
 import { resolveLessonHref } from "@/lib/curriculum/lesson-meta";
 import type { CourseOutline } from "@/lib/curriculum/types";
 import { applyLocalProgressToModules } from "@/lib/local-progress/storage";
 import { useLocalProgress } from "@/lib/local-progress/use-local-progress";
-import { courseHref, stripLessonNumber, topicHref } from "@/lib/navigation/learning-trail";
-import { SUBJECT_THEME, getSubject, type SubjectKey } from "@/lib/navigation/subjects";
+import {
+  courseHref,
+  stripLessonNumber,
+  topicHref,
+} from "@/lib/navigation/learning-trail";
+import {
+  SUBJECT_THEME,
+  getSubject,
+  type SubjectKey,
+} from "@/lib/navigation/subjects";
 import type { StudyProfile } from "@/lib/study-profile/profile";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +50,11 @@ type RowState = {
   next: ReturnType<typeof findNextLesson>;
 };
 
-export function MySubjects({ profile, rows, mergeLocalProgress }: MySubjectsProps) {
+export function MySubjects({
+  profile,
+  rows,
+  mergeLocalProgress,
+}: MySubjectsProps) {
   const localStore = useLocalProgress();
   const { save, pending } = useSaveStudyProfile();
 
@@ -50,8 +65,11 @@ export function MySubjects({ profile, rows, mergeLocalProgress }: MySubjectsProp
           return { row, percent: 0, completed: 0, total: 0, next: null };
         }
         const sorted = sortModules(row.outline.modules);
-        const modules = mergeLocalProgress ? applyLocalProgressToModules(sorted, localStore) : sorted;
-        const { percent, completedLessons, totalLessons } = getCourseProgress(modules);
+        const modules = mergeLocalProgress
+          ? applyLocalProgressToModules(sorted, localStore)
+          : sorted;
+        const { percent, completedLessons, totalLessons } =
+          getCourseProgress(modules);
         return {
           row,
           percent,
@@ -68,7 +86,8 @@ export function MySubjects({ profile, rows, mergeLocalProgress }: MySubjectsProp
     states.find(
       (state) =>
         state.next &&
-        (state.next.lesson.pathStatus === "started" || state.next.lesson.pathStatus === "incomplete"),
+        (state.next.lesson.pathStatus === "started" ||
+          state.next.lesson.pathStatus === "incomplete"),
     ) ?? states.find((state) => state.next && !state.next.isReview);
 
   return (
@@ -77,22 +96,28 @@ export function MySubjects({ profile, rows, mergeLocalProgress }: MySubjectsProp
         <ResumeStrip state={resume} />
       ) : null}
 
-      <section aria-labelledby="mis-asignaturas-title" className="space-y-4" data-testid="my-subjects">
+      <section
+        aria-labelledby="mis-asignaturas-title"
+        className="space-y-4"
+        data-testid="my-subjects"
+      >
         <h2
           id="mis-asignaturas-title"
           className="font-brand text-3xl font-medium tracking-[-0.015em] text-ink"
         >
           Tus asignaturas
         </h2>
-        <ul className="overflow-hidden rounded-[1.75rem] border border-border bg-white">
-          {states.map((state, index) => (
+        <ul className="grid gap-5 lg:grid-cols-2">
+          {states.map((state) => (
             <SubjectRow
               key={state.row.subject}
               state={state}
-              first={index === 0}
               pending={pending}
               onPickVariant={(slug) =>
-                save({ ...profile, picks: { ...profile.picks, [state.row.subject]: slug } })
+                save({
+                  ...profile,
+                  picks: { ...profile.picks, [state.row.subject]: slug },
+                })
               }
               selectedSlug={state.row.outline?.course.slug ?? null}
             />
@@ -108,13 +133,17 @@ function ResumeStrip({ state }: { state: RowState }) {
   if (!next || !row.outline) return null;
   const subject = getSubject(row.subject);
   const Icon = SUBJECT_ICONS[row.subject];
-  const started = next.lesson.pathStatus === "started" || next.lesson.pathStatus === "incomplete";
+  const started =
+    next.lesson.pathStatus === "started" ||
+    next.lesson.pathStatus === "incomplete";
 
   return (
     <section
       className="flex items-center gap-5 rounded-2xl border border-indigo-brand/15 bg-white px-6 py-5"
       data-testid="resume-strip"
-      aria-label={started ? "Continúa donde lo dejaste" : "Tu siguiente lección"}
+      aria-label={
+        started ? "Continúa donde lo dejaste" : "Tu siguiente lección"
+      }
     >
       <span
         className={cn(
@@ -133,7 +162,7 @@ function ResumeStrip({ state }: { state: RowState }) {
           {stripLessonNumber(next.lesson.title)}
         </p>
         <p className="truncate text-sm text-ink-muted">
-          {subject?.label}; Tema {next.moduleNumber}: {next.module.title}
+          {subject?.label} · Tema {next.moduleNumber}: {next.module.title}
         </p>
       </div>
       <Button
@@ -141,9 +170,18 @@ function ResumeStrip({ state }: { state: RowState }) {
         size="lg"
         nativeButton={false}
         className="h-11 shrink-0 rounded-full px-6"
-        render={<Link href={resolveLessonHref(next.lesson.id)} data-testid="resume-strip-cta" />}
+        render={
+          <Link
+            href={resolveLessonHref(next.lesson.id)}
+            data-testid="resume-strip-cta"
+          />
+        }
       >
-        <PlayIcon data-icon="inline-start" className="fill-current" aria-hidden />
+        <PlayIcon
+          data-icon="inline-start"
+          className="fill-current"
+          aria-hidden
+        />
         {started ? "Continuar" : "Empezar"}
       </Button>
     </section>
@@ -152,13 +190,17 @@ function ResumeStrip({ state }: { state: RowState }) {
 
 type SubjectRowProps = {
   state: RowState;
-  first: boolean;
   pending: boolean;
   selectedSlug: string | null;
   onPickVariant: (slug: string) => void;
 };
 
-function SubjectRow({ state, first, pending, selectedSlug, onPickVariant }: SubjectRowProps) {
+function SubjectRow({
+  state,
+  pending,
+  selectedSlug,
+  onPickVariant,
+}: SubjectRowProps) {
   const { row, next, percent, completed, total } = state;
   const subject = getSubject(row.subject);
   const theme = SUBJECT_THEME[row.subject];
@@ -167,21 +209,28 @@ function SubjectRow({ state, first, pending, selectedSlug, onPickVariant }: Subj
 
   return (
     <li
-      className={cn("flex items-center gap-6 px-7 py-6", !first && "border-t border-border/70")}
+      className={cn(
+        "flex min-w-0 flex-col gap-5 rounded-3xl border border-border bg-white p-6 shadow-[0_8px_24px_-20px_#26396b55] transition-colors",
+        theme.hoverBorder,
+      )}
       data-testid={`my-subject-${row.subject}`}
     >
-      <span
-        className={cn("flex size-12 shrink-0 items-center justify-center rounded-2xl", theme.solid)}
-        aria-hidden
-      >
-        <Icon className="size-5" />
-      </span>
-
-      <div className="w-44 shrink-0 xl:w-56">
-        <h3 className="font-brand text-xl font-medium tracking-tight text-ink">{subject?.label}</h3>
+      <div className="flex flex-wrap items-center gap-3">
+        <span
+          className={cn(
+            "grid size-11 shrink-0 place-items-center rounded-2xl",
+            theme.solid,
+          )}
+          aria-hidden
+        >
+          <Icon className="size-5" />
+        </span>
+        <h3 className="mr-auto font-brand text-2xl font-medium tracking-tight text-ink">
+          {subject?.label}
+        </h3>
         {row.options.length > 1 ? (
           <div
-            className="mt-1.5 inline-flex gap-0.5 rounded-full bg-paper p-0.5"
+            className="inline-flex gap-1 rounded-full bg-paper p-1"
             role="group"
             aria-label={`Itinerario de ${subject?.label}`}
           >
@@ -191,9 +240,11 @@ function SubjectRow({ state, first, pending, selectedSlug, onPickVariant }: Subj
                 type="button"
                 disabled={pending}
                 aria-pressed={option.slug === selectedSlug}
-                onClick={() => option.slug !== selectedSlug && onPickVariant(option.slug)}
+                onClick={() =>
+                  option.slug !== selectedSlug && onPickVariant(option.slug)
+                }
                 className={cn(
-                  "rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition",
+                  "rounded-full px-2.5 py-1 text-xs font-semibold transition",
                   option.slug === selectedSlug
                     ? "bg-white text-ink shadow-sm"
                     : "text-ink-muted hover:text-ink",
@@ -214,34 +265,35 @@ function SubjectRow({ state, first, pending, selectedSlug, onPickVariant }: Subj
                 href={topicHref(outline.course.slug, next.module.slug)}
                 className="group block min-w-0"
               >
-                <p className="text-xs text-ink-muted">
-                  {next.isReview ? "Curso completado; repasa" : "Ahora"}: Tema {next.moduleNumber}
-                </p>
-                <p className="truncate font-semibold text-ink transition group-hover:text-indigo-brand">
-                  {next.module.title}
-                  <span className="font-normal text-ink-muted">
-                    {" "}
-                    · {stripLessonNumber(next.lesson.title)}
+                <p className="font-semibold leading-snug text-ink transition group-hover:text-indigo-brand">
+                  <span className={theme.text}>
+                    {next.isReview ? "Repasar · " : ""}Tema {next.moduleNumber} ·{" "}
                   </span>
+                  {next.module.title}
+                </p>
+                <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+                  {stripLessonNumber(next.lesson.title)}
                 </p>
               </Link>
             ) : (
               <p className="text-sm text-ink-muted">Sin lecciones todavía.</p>
             )}
-            <div className="mt-2.5 flex items-center gap-3">
-              <div className="h-1.5 w-48 overflow-hidden rounded-full bg-paper">
-                <div className="h-full rounded-full bg-brand-gradient" style={{ width: `${percent}%` }} />
-              </div>
-              <span className="text-xs tabular-nums text-ink-muted">
-                {completed}/{total} lecciones
-              </span>
-              {next && !next.isReview ? (
-                <TopicRemaining lessons={next.module.lessons} />
-              ) : null}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-medium tabular-nums text-ink-muted">
+              {completed} de {total} lecciones
+            </span>
+            {next && !next.isReview ? (
+              <TopicRemaining lessons={next.module.lessons} />
+            ) : null}
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-paper">
+              <div
+                className={cn("h-full rounded-full bg-linear-to-r", theme.bar)}
+                style={{ width: `${percent}%` }}
+              />
             </div>
           </div>
-
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex items-center justify-between gap-2">
             <Button
               variant="ghost"
               nativeButton={false}
@@ -258,7 +310,8 @@ function SubjectRow({ state, first, pending, selectedSlug, onPickVariant }: Subj
                 className="h-9 rounded-full px-4"
                 render={<Link href={resolveLessonHref(next.lesson.id)} />}
               >
-                {next.lesson.pathStatus === "started" || next.lesson.pathStatus === "incomplete"
+                {next.lesson.pathStatus === "started" ||
+                next.lesson.pathStatus === "incomplete"
                   ? "Continuar"
                   : next.isReview
                     ? "Repasar"
@@ -269,7 +322,9 @@ function SubjectRow({ state, first, pending, selectedSlug, onPickVariant }: Subj
           </div>
         </>
       ) : (
-        <p className="flex-1 text-sm text-ink-muted">Estamos preparando este curso.</p>
+        <p className="flex-1 text-sm text-ink-muted">
+          Estamos preparando este curso.
+        </p>
       )}
     </li>
   );
@@ -277,7 +332,9 @@ function SubjectRow({ state, first, pending, selectedSlug, onPickVariant }: Subj
 
 /** «Te quedan 2 lecciones para terminar el tema»: una meta cercana y concreta. */
 function TopicRemaining({ lessons }: { lessons: { pathStatus: string }[] }) {
-  const remaining = lessons.filter((lesson) => lesson.pathStatus !== "completed").length;
+  const remaining = lessons.filter(
+    (lesson) => lesson.pathStatus !== "completed",
+  ).length;
   const done = lessons.length - remaining;
   if (remaining === 0 || done === 0) {
     return null;

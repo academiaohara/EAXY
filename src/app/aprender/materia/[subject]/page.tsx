@@ -1,3 +1,4 @@
+import { StudyBackground } from "@/components/study/study-background";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CourseCatalogView } from "@/components/learning/course-catalog";
@@ -41,13 +42,15 @@ export default async function SubjectPage({ params }: SubjectPageProps) {
   );
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-10 px-6 py-10 lg:px-10 lg:py-12">
-      <SubjectHero
-        subject={subject}
-        courseCount={available.length}
-        lessonCount={lessonCount}
-      />
-      <CourseCatalogView courses={courses} subject={subject.key} />
-    </div>
+    <StudyBackground>
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-7 px-6 py-8 lg:px-10 lg:py-10">
+        <SubjectHero
+          subject={subject}
+          courseCount={available.length}
+          lessonCount={lessonCount}
+        />
+        <CourseCatalogView courses={courses} subject={subject.key} />
+      </div>
+    </StudyBackground>
   );
 }

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { CourseLevelCatalog } from "@/components/learning/course-level-catalog";
 import type { CourseCatalogEntry } from "@/lib/curriculum/types";
@@ -29,13 +29,13 @@ describe("CourseLevelCatalog", () => {
       />,
     );
 
-    expect(screen.getByRole("link", { name: /2 ESO/ })).toHaveAttribute(
+    expect(within(screen.getByTestId("course-level-2-eso")).getByRole("link")).toHaveAttribute(
       "href",
       "/aprender/curso/fisica-2-eso",
     );
   });
 
-  it("muestra una sola entrada de año y revela sus variantes reales", () => {
+  it("muestra una sola entrada de año y enseña sus variantes sin desplegar", () => {
     render(
       <CourseLevelCatalog
         subject="matematicas"
@@ -47,7 +47,6 @@ describe("CourseLevelCatalog", () => {
     );
 
     expect(screen.getAllByText("4 ESO")).toHaveLength(1);
-    fireEvent.click(screen.getByText("4 ESO"));
     const group = screen.getByTestId("course-level-4-eso");
     expect(
       within(group).getByRole("link", { name: /Opción A/ }),

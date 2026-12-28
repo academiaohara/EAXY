@@ -1,0 +1,25 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  background:
+    radial-gradient(ellipse 52rem 30rem at 96% 0%, #d7edff 0%, transparent 76%),
+    radial-gradient(ellipse 50rem 29rem at 58% -8%, #e8e2ff 0%, transparent 74%),
+    radial-gradient(ellipse 34rem 38rem at -6% 46%, #e6eaff, transparent 78%),
+    radial-gradient(ellipse 32rem 38rem at 105% 90%, #e7e5ff, transparent 75%),
+    #f7f9ff;
+}
+
+.lines {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: clamp(350px, 36vw, 600px);
+  fill: none;
+  stroke: #728be3;
+  stroke-width: 1;
+  opacity: 0.19;
+  mask-image: linear-gradient(110deg, transparent 38%, black 97%);
+  pointer-events: none;
+}
