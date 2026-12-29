@@ -49,16 +49,12 @@ test("el logo de la app lleva a inicio", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("enlaces de registro y login no devuelven 404", async ({ page }) => {
-  await page.goto("/registro");
-  await expect(
-    page.getByRole("heading", { name: "Crear cuenta" }),
-  ).toBeVisible();
-
-  await page.goto("/login");
-  await expect(
-    page.getByRole("heading", { name: "Iniciar sesión" }),
-  ).toBeVisible();
+test("registro y login están ocultos y llevan a la portada", async ({ page }) => {
+  for (const path of ["/registro", "/login"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/$/);
+  }
+  await expect(page.getByRole("link", { name: "Entrar", exact: true })).toHaveCount(0);
 });
 
 test("la portada de illi education reparte a school y university", async ({ page }) => {

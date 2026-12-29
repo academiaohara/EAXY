@@ -1,3 +1,4 @@
+import { ACCOUNT_ACCESS_ENABLED } from "@/lib/auth/access";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { LogOutIcon } from "lucide-react";
@@ -44,7 +45,7 @@ export default async function UniversityProfilePage() {
         Cerrar sesión
       </button>
     </form>
-  ) : (
+  ) : ACCOUNT_ACCESS_ENABLED ? (
     <div className="flex items-center gap-2">
       <Link
         href="/login"
@@ -59,7 +60,7 @@ export default async function UniversityProfilePage() {
         Crear cuenta
       </Link>
     </div>
-  );
+  ) : null;
 
   return <UniversityProfile displayName={user?.displayName ?? null} account={account} tests={tests} />;
 }

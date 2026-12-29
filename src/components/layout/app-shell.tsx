@@ -1,3 +1,4 @@
+import { ACCOUNT_ACCESS_ENABLED } from "@/lib/auth/access";
 import Link from "next/link";
 import { LogOutIcon, UserRoundIcon } from "lucide-react";
 import { AppNav } from "@/components/layout/app-nav";
@@ -86,24 +87,28 @@ export async function AppShell({ children }: AppShellProps) {
                   >
                     <UserRoundIcon className="size-[18px]" aria-hidden />
                   </Link>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="text-white/75 hover:bg-white/10 hover:text-white"
-                    nativeButton={false}
-                    render={<Link href="/login" />}
-                  >
-                    Entrar
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="brand"
-                    nativeButton={false}
-                    className="hidden rounded-full px-4 lg:inline-flex"
-                    render={<Link href="/registro" />}
-                  >
-                    Crear cuenta
-                  </Button>
+                  {ACCOUNT_ACCESS_ENABLED ? (
+                    <>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="text-white/75 hover:bg-white/10 hover:text-white"
+                        nativeButton={false}
+                        render={<Link href="/login" />}
+                      >
+                        Entrar
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="brand"
+                        nativeButton={false}
+                        className="hidden rounded-full px-4 lg:inline-flex"
+                        render={<Link href="/registro" />}
+                      >
+                        Crear cuenta
+                      </Button>
+                    </>
+                  ) : null}
                 </>
               )}
             </div>
@@ -115,7 +120,7 @@ export async function AppShell({ children }: AppShellProps) {
         {children}
       </main>
 
-      {isGuest ? (
+      {isGuest && ACCOUNT_ACCESS_ENABLED ? (
         <div className="sticky bottom-0 z-30" data-app-chrome>
           <GuestProgressBanner />
         </div>
