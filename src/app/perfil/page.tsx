@@ -1,3 +1,4 @@
+import { ACCOUNT_ACCESS_ENABLED } from "@/lib/auth/access";
 import Link from "next/link";
 import { UserRoundIcon } from "lucide-react";
 import { PageHero } from "@/components/layout/page-hero";
@@ -48,11 +49,16 @@ export default async function PerfilPage() {
             "Todo lo que has avanzado, asignatura a asignatura y tema a tema."
           ) : (
             <p data-testid="progreso-guest-notice">
-              Sin cuenta, tu progreso se guarda solo en este navegador.{" "}
-              <Link href="/registro" className="font-semibold text-indigo-brand underline-offset-4 hover:underline">
-                Crea una cuenta
-              </Link>{" "}
-              para no perderlo.
+              Tu progreso se guarda solo en este navegador.
+              {ACCOUNT_ACCESS_ENABLED ? (
+                <>
+                  {" "}
+                  <Link href="/registro" className="font-semibold text-indigo-brand underline-offset-4 hover:underline">
+                    Crea una cuenta
+                  </Link>{" "}
+                  para no perderlo.
+                </>
+              ) : null}
             </p>
           )
         }

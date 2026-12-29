@@ -1,3 +1,4 @@
+import { ACCOUNT_ACCESS_ENABLED } from "@/lib/auth/access";
 import Link from "next/link";
 import { AppNav } from "@/components/layout/app-nav";
 import { AppSwitcher } from "@/components/layout/app-switcher";
@@ -66,15 +67,17 @@ export async function SiteHeader({
             </>
           ) : (
             <>
-              <Button
-                variant="ghost"
-                size="sm"
-                className={dark ? "text-white/75 hover:bg-white/10 hover:text-white" : undefined}
-                nativeButton={false}
-                render={<Link href="/login" />}
-              >
-                Entrar
-              </Button>
+              {ACCOUNT_ACCESS_ENABLED ? (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className={dark ? "text-white/75 hover:bg-white/10 hover:text-white" : undefined}
+                  nativeButton={false}
+                  render={<Link href="/login" />}
+                >
+                  Entrar
+                </Button>
+              ) : null}
               <Button
                 size="sm"
                 variant="brand"

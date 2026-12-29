@@ -1,3 +1,4 @@
+import { ACCOUNT_ACCESS_ENABLED } from "@/lib/auth/access";
 import Link from "next/link";
 import { LogOutIcon } from "lucide-react";
 import { BrandLogo } from "@/components/layout/brand-logo";
@@ -53,7 +54,7 @@ export async function UniversityHeader({
                 <span className="hidden sm:inline">Salir</span>
               </Button>
             </form>
-          ) : (
+          ) : ACCOUNT_ACCESS_ENABLED ? (
             <>
               <Button
                 variant="ghost"
@@ -76,7 +77,7 @@ export async function UniversityHeader({
                 Crear cuenta
               </Button>
             </>
-          )}
+          ) : null}
         </div>
       </div>
     </header>

@@ -13,6 +13,7 @@ import { useState, type CSSProperties } from "react";
 import { AppSwitcher } from "@/components/layout/app-switcher";
 import { BrandLogo } from "@/components/layout/brand-logo";
 import { SUNE_ENGLISH_URL } from "@/content/comunidad/apuntes";
+import { ACCOUNT_ACCESS_ENABLED } from "@/lib/auth/access";
 import { BRAND_HOME, BRAND_LABELS } from "@/lib/brand/illi";
 import { ProgramPlanet } from "./program-planet";
 import styles from "./landing.module.css";
@@ -86,12 +87,14 @@ export function LandingLauncher() {
         <header className="flex items-center justify-between">
           <BrandLogo tone="dark" section="general" height={48} />
           <div className="flex items-center gap-4">
-            <Link
-              href="/login"
-              className="rounded-full border border-white/25 px-6 py-2.5 text-sm font-medium transition hover:bg-white/10"
-            >
-              Entrar
-            </Link>
+            {ACCOUNT_ACCESS_ENABLED ? (
+              <Link
+                href="/login"
+                className="rounded-full border border-white/25 px-6 py-2.5 text-sm font-medium transition hover:bg-white/10"
+              >
+                Entrar
+              </Link>
+            ) : null}
             <AppSwitcher tone="dark" />
           </div>
         </header>
